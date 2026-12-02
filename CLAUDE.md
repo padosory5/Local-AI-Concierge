@@ -1075,6 +1075,148 @@ model involved, and only by its whole name, or by one of its words with nothing
 else said: by one word, a request for something that sums up what lands in
 Downloads got a helper that answers in the chat. After that it is a card.
 
+## The workspace (a new window, being tried)
+
+`concierge/ui/workspace/` is a second main window, built to the product specification of
+2 December 2026 ("a visual AI agent workspace": make invisible AI work visible and
+manageable). It stands apart from everything above: it loads none of the pages in
+`ui/web/` and none of `window.py`, hooks no keys, and can be open beside the app (its own
+title and taskbar id). Its one tie to the engine is the task runtime, further down. It keeps the app's stack, plain HTML, CSS
+and JavaScript in a pywebview window with no build step, because the app must work
+offline and be packaged as it is; the specification's React suggestion was only for a
+project with no stack.
+
+Dashboard first: a sidebar (Home, Agents, Spaces, Workflows, Activity, Settings, then the
+user's Spaces), a bar across the top (where you are, Ctrl K, New), the screen, and one
+inspector at the right for whatever is selected (an agent, task, resource, Space or
+workflow; it can be pinned). A Space is laid out in four sections, Agents, Tasks,
+Resources and Outputs, whose blocks can be reordered, shown compact, standard or expanded,
+and whose sections can be swapped, resized and folded.
+
+What exists and how it is tied together are kept apart (`web/store.js`): Space, Agent,
+Task, Resource, Workflow are things; a membership (an agent in a Space, and what it may
+use there), an assignment (an agent given a task) and an attachment (a resource on a task)
+are things of their own. So an agent in two Spaces is one agent, and it joins a Space
+with access to nothing. How a Space is laid out lives in `layouts`, never on the things
+laid out. An agent's capabilities are only ones the engine really has (`CAPABILITIES`),
+and only those a task can be started with today are offered when one is made (`works`,
+which a test keeps the same as the runtime's `NOT_YET`); one set earlier that can't be
+used yet is kept, shown faint, and said to be not available.
+
+Dragging has one rule everywhere (`kit.js`): what is held says what it is, a place says
+what letting go there would do, that sentence shows beside the pointer before the drop,
+and a place that won't take it says why. Agent onto task assigns (a task someone else
+has is asked about first); resource onto task attaches; resource onto agent gives access
+in that Space; agent onto agent offers a workflow; agent onto a Space in the sidebar adds
+it there; agent onto the bar that appears at the foot of a Space removes it (asked about
+when it holds tasks). Every drag has a click that does the same, in the inspector. A drop
+never starts work.
+
+Nothing in it pretends. A status is only ever what the engine said: no page ticks on its
+own, and a task becomes running, review or failed in one place, `store.heard()`
+(`tests/test_workspace.py` keeps it so, and that the starters and the introduction claim
+no work). What the user makes is kept in `workspace.json` in the data folder (`saved.py`:
+written whole and swapped in, an unreadable file set aside); `--practice` keeps nothing
+and has no runtime, and says so.
+
+A workspace that has just been made is given three starter agents, once (`web/starter.js`,
+the product's specification of 2 December 2026, "Starter Agents and First-Time User
+Experience"): Writer (text), Research Analyst (a folder's documents) and Web Scout (the
+web, set to check first), in one Space, Personal Workspace, each with one task that can
+be started as it is. Three ideas are kept apart: a template (`TEMPLATES`: a name, what it
+is for, what it can do, things to try; the New agent form can start from one, which only
+fills the form in), a starter (an agent made from a template for a new workspace: a real,
+saved agent with `starter` and `template` on it, the user's to rename, change or delete)
+and a custom agent (neither). `provision` runs only when nothing was saved (`store.start`)
+and writes down that it ran (`state.starter`), so opening again makes nothing more, a
+starter that was deleted stays deleted, and "Delete everything" does not bring them back.
+A workspace saved before there were starters is left exactly as it is: Home offers them
+in one line (Add them, or Not now, which is remembered), and Settings can add back the
+ones that are missing (`addMissing`: only the missing, a changed one is not touched).
+
+What goes with a first task is sample content and says so wherever it shows (`sample` on
+the resource, a Sample tag, "made-up" in the second line of each file): a note with a
+wordy introduction for Writer, and for Research Analyst two made-up studies that come
+with the app (`workspace/samples/studies`, a resource with `shipped`, whose place is
+asked of the bridge each time, `Bridge.samples`, so it still works after the app moves).
+Nothing of the user's is in them, and their own folder can take the samples' place.
+
+The introduction is one card (`web/guide.js`) on Home and in that Space: the welcome,
+then Meet Writer, Meet Research Analyst, Meet Web Scout, each with its first task, a Run
+button, Skip this step, and Skip the introduction. It starts nothing but the task the user
+pressed Run on, through `store.startTask` like any Start button, and what a step shows
+(ready, working, asking, done, failed, or gone, with Put it back) is read from the task
+and its run (`starter.status`), so it can't say done before the engine did. Web Scout's
+search waits for its yes like any other; a no leaves the task as it was. Where the user
+is (`state.intro`: `step`, `done`, `skipped`, `finished`, `left`, `closed`) is saved, so a
+finished or skipped introduction stays away until Settings' "Show the introduction again",
+which makes nothing. An agent block shows its name, what it is for, its face, its status,
+what it can do in a word each, and its task, or one thing to try when it has none
+(`starter.suggestion`: an idea of its template's it has not been given), which opens the
+task form filled in and starts nothing.
+
+The data scripts are tested as they are: `tests/workspace_starters.js` plays `store.js`
+and `starter.js` with Node (no page) as a new workspace, one opened again, one from
+before, and the introduction run and skipped, and `tests/test_workspace_starters.py`
+checks what came of each and hands each first task's brief to the real `Runtime`. Without
+Node those tests are skipped. Through the real window, engine and model (2 Dec 2026, RTX
+5080, the card's own buttons pressed): Writer's task in 5.4 s with the model to load (33
+words, the opening question kept); Research Analyst's in 2.1 s, both studies' numbers
+with both files named; Web Scout asked first, searched nothing while it waited, then gave
+three reviews from 6 results in 9.4 s; the same data folder opened again had the same
+three agents and no card. Reading that run found one fault first: between a "Don't
+search" and the engine saying it had stopped, the card looked for a question that was
+already answered and the page stopped drawing.
+
+Starting a task is its own step, never a drop. The page hands a brief to the engine's
+side, `concierge/execution.py` (`Runtime`), through the window's `Bridge`: who the agent
+is, the task's words, and what goes with the task, each piece marked with whether this
+agent may use it in this Space. The runtime tells the page what happens as events
+(`Started`, `Step`, `Approval`, `Text`, `Queued`, `Finished`, `Failed`, `Stopped`),
+which the page draws: the live line on the task, the steps and the answer's words in the
+inspector, the agent working (the one face that moves), a question with its two buttons.
+A finished run puts the task in Review and its result in Outputs; the user approves it
+(Completed) or sends it back with a note, which goes to the model with what it wrote
+before. A run still going when the window closed is shown as stopped at the next start.
+
+Code decides in the runtime, and the built-in model only reads and writes (`think` off:
+0.4 s against 28 s for one sentence, 2 Dec 2026). Which capability does the task
+(`Runtime.way`): a folder the agent was given and the documents capability, the engine's
+own search and quoting (`files.SearchIndex`); the web capability, one lookup
+(`research.look_up`), always for an agent that can do nothing else and otherwise only
+when the task's words ask for the web (`research.wants_lookup`); else its text
+capability. Sorting or noting files, highlights and several-step research can't be
+started from a task yet, and Start says which (`NOT_YET`). An agent set to ask first
+asks before anything; a web search is asked about unless the agent works on its own and
+the user has already said yes to lookups; tasks take the model in turn, and one waiting
+says so. What goes with a task and can't be read stops it before it starts
+(`_unreadable`: no access in this Space, no file or folder there, a folder without the
+documents capability, a link), with what to do about it: in the first real runs a task
+to tighten an introduction whose file was not there came back as an introduction the
+model made up, twice, the second time after being told in so many words what it had not
+been given. A first answer after a cold start says "Loading the model into memory".
+
+The same run, through the real window, bridge and model (2 Dec 2026, RTX 5080): the
+sample's "Tighten the introduction" in 4.4 s with the model to load (31 words, opening
+question kept); two made-up studies in a real folder answered with both sample sizes and
+both sources in 1.7 s; one web search asked about, then answered from 6 results in
+6.1 s; the made-up folder and the filing agent each refused with the reason.
+
+The look is the specification's: flat dark surfaces (`--bg` #111315 and the rest in
+`noir.css`), colour for status alone, and Geist asked for first; Geist is not shipped
+yet, so the system's faces stand in. The agents' small faces are drawn in code
+(`cast.py` writes `web/parts.js`; a test keeps the two the same): hair and its style
+chosen once when the agent is made and kept with it (`look`, picked by its name and
+stepping past faces already taken, `cast.pick`; the starters' are fixed, so the three are
+one family and easy to tell apart), coat and what it works at from its first capability
+(a clipboard for text, books for documents, a globe for the web), a still picture that
+changes pose only with real state.
+
+Not connected yet, in the specification's order: agents that work on a folder's new
+files or on highlights (the engine's cards and `FolderWatch`, with their try-out and
+Undo), a workflow actually run, Auto and the plans as the model, pictures and links as
+resources; then groups, longer workflows and plain-words commands.
+
 ## UI technology
 
 The UI technology is the UI developer's choice. A UI not written in Python
@@ -1165,8 +1307,10 @@ python -m concierge.ui       # the app with the real Noir
 python -m concierge.ui --fake # FakeEngine and practice suggestions, no model needed, no files moved
 python -m concierge.ui --fake --setup  # the first run's setup page, fetching nothing
 python -m concierge.ui --check  # load every part, open nothing (what a build is checked with)
+python -m concierge.ui.workspace             # the workspace window being tried (--practice keeps nothing, --check opens nothing)
+python -m concierge.ui.workspace.cast        # draw the agents' faces again into web/parts.js (add sheet.png to look at them)
 python packaging/build.py     # the installer (Windows) or disk image (Mac) for this system
-pytest                       # all tests; none need Ollama
+pytest                       # all tests; none need Ollama (the workspace's starter tests play its page scripts with Node, and are skipped without it)
 python -m concierge.agents.eval_router   # router accuracy with the real model (47 of 47 on 22 Nov 2026, and 47 of 47 counting only whether a helper is wanted)
 python -m concierge.designer_eval        # helpers worked out by talking and then at work: 13 conversations through the real engine with the real models, on made-up homes (every check must pass; 177 of 177 with gemma4:12b on 22 Nov 2026; name a tag to try another model, --only to play some, --list to name them, --plan codex to play one through the ChatGPT plan)
 python -m concierge measure <tag>        # what a model really takes on this computer's card, since Ollama's own figure is often wrong
@@ -1257,3 +1401,8 @@ variables inside a function do not need listing.
 | `concierge/ui/mini.py` | UI | `MINI_SIZE`, `EDGE_GAP`, `DISC_SHARE`, `FRAMES`, `FRAME_SECONDS`, `RESTING`, `BRIGHT`, `FADE_STEP`, `FULL_SCREEN_CHECK_SECONDS`, `IDLE`, `WORKING`, `ASKING`, `BLINK_SECONDS`, `BLINK_DIM`, `LILAC`, `WHITE`, `is_click`, `premultiplied`, `draw_frames`, `Mini` (`blink`) |
 | `concierge/ui/tray.py` | UI | `ICON_SIZE`, `INK`, `DOTS`, `tray_picture`, `Tray` |
 | `concierge/ui/web/` | UI | `today.html`, `today.css`, `today.js` (full window, global `today.refresh()`, `today.show`, `today.closeMenus`, `today.redraw`, `today.spotTried`, `today.chatsArrived`, `today.ui`), `help.js` (global `helpPage`: Help me and Who are you), `about.js` (global `aboutPage`: About you and the first two minutes), `setup.js` (global `setupPage`: the first run's setup page), `chores.js` (global `choresPage`: the Chores page), `room.js` (global `roomPage`: What I see and Reservations), `discover.js` (global `discover`: the Agents page and parts it shares), `models.js` (global `modelPage`: the model menu and the Models page; `modelPage.loadUsage` and `modelPage.openUsage` for the usage meter), `spot.html`, `spot.css`, `spot.js` (the Spot, global `spot.open`), `glass.html`, `glass.css`, `glass.js` (the drawer, with its own `app.onEvent`, `app.mirror`, `app.shown`, `app.refresh`), `fonts/`, `vendor/` (KaTeX and highlight.js, for maths and code offline), `style.css`, `app.js`; JavaScript globals `app.onEvent(event)`, `app.mirror(state)`, `app.shown()` (called by `ChatHub` and `Overlay`), `app.say`, `app.prefill`, `app.toggleAgent`, `app.deleteAgent`, `app.openChat`, `app.deleteChat`, `app.attach`, `app.setModelName` and `app.addRecipe` (called by today.js, discover.js and models.js); window event `engine-event` |
+| `concierge/execution.py` | Engine | `DOCUMENTS`, `WEB`, `TEXT`, `QUEUED`, `STARTED`, `STEP`, `APPROVAL`, `WORDS`, `FINISHED`, `FAILED`, `STOPPED` (the events' `type`s are "Queued", "Started", "Step", "Approval", "Text", "Finished", "Failed", "Stopped"), `TOP_PASSAGES`, `NOTE_CHARS`, `MODEL_NAME`, `NO_OLLAMA`, `NO_MODEL`, `WENT_WRONG`, `HOW_TO_ANSWER`, `FROM_EXCERPTS`, `NOT_YET`, `Runtime` (`state`, `way`, `start`, `answer`, `stop`; `runs`, `tell`) |
+| `concierge/ui/workspace/__init__.py` | UI | `PAGES`, `PAGE`, `WORKSPACE_TITLE`, `WORKSPACE_APP_ID`, `PAGE_COLOUR`, `OPEN_SHARE`, `SMALLEST`, `SAMPLES`, `NO_RUNTIME`, `missing`, `open_size`, `Bridge` (a page calls its `load`, `save`, `pick`, `samples`, `runtime`, `start`, `answer`, `stop`; it calls the page's `noir.store.heard(event)`), `main`; sample documents in `samples/studies/`; command `python -m concierge.ui.workspace [--practice] [--check] [--debug]` |
+| `concierge/ui/workspace/saved.py` | UI | `FILE_NAME`, `MAX_BYTES`, `saved_path`, `SavedWorkspace` (`kept`, `read`, `write`) |
+| `concierge/ui/workspace/cast.py` | UI | `PARTS_FILE`, `SIZE`, `FIXED`, `HAIRS`, `COATS`, `STYLES`, `EYES`, `MOUTHS`, `PROPS`, `POSES`, `FRINGE`, `Grid`, `back`, `body`, `head`, `eyes`, `mouth`, `prop`, `parts`, `compose`, `inks`, `as_script`, `sheet`, `main`; command `python -m concierge.ui.workspace.cast [sheet.png]` |
+| `concierge/ui/workspace/web/` | UI | `index.html`, `noir.css`, `parts.js` (global `castParts`, written by cast.py); one JavaScript global `noir`, a part from each script: `cast.js` (`noir.cast`: `dress`, `pose`, `look`, `pick`), `store.js` (`noir.store`: the catalogs `CAPABILITIES`, `EXECUTION`, `MODELS`, `PRIORITIES`, `RESOURCE_KINDS`, `SPACE_COLOURS`, `LIFECYCLE`, `TASK_STATUS`, `AGENT_STATUS`, `SECTIONS`, `SPANS`; the questions and the changes listed at its end, among them `runtime`, `canStart`, `startTask`, `heard`, `answerRun`, `stopRun`, `approve`, `sendBack`, and for the starters `quietly`, `starter`, `setStarter`, `intro`, `setIntro`, `placeOf`; saved fields `starter` and `intro` on the workspace, `home` on a Space, `look`, `template` and `starter` on an agent, `suggested` on a task, `sample`, `shipped` and `starter` on a resource), `starter.js` (`noir.starter`: `TEMPLATES`, `ORDER`, `SPACE`, `WELCOME`, `CLOSING`, `STEPS`, `FIRST`, `provision`, `addMissing`, `missing`, `restore`, `agentOf`, `taskOf`, `home`, `step`, `status`, `next`, `skip`, `skipAll`, `close`, `restart`, `run`, `useFolder`, `suggestion`), `guide.js` (`noir.guide`: `card`), `kit.js` (`noir.kit`: `el`, `button`, `icon`, `sync`, `status`, `avatar`, `field`, `input`, `textarea`, `select`, `choices`, `toast`, `dialog`, `confirm`, `menu`, `draggable`, `droppable`), `blocks.js` (`noir.blocks`: `agent`, `task`, `resource`, `output`, `spaceCard`, `spacePlace`, `more`, `give`, `startRow`, `told`, `can`), `forms.js` (`noir.forms`: `space`, `agent`, `task`, `resource`, `addAgents`, `collaborate`), `inspector.js` (`noir.inspector`: `render`, `leave`), `pages.js` (`noir.pages`: `render`), `command.js` (`noir.command`: `open`, `close`, `isOpen`), `app.js` (`noir.app`: `go`, `select`, `open`, `render`, `route`, `selected`); saved as `workspace.json` in the data folder; played without a page by `tests/workspace_starters.js` |
