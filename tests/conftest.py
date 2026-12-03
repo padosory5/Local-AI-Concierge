@@ -1,6 +1,6 @@
 import pytest
 
-from concierge import activity, auto, cloud, usage
+from concierge import activity, auto, cloud, execution, usage
 
 
 @pytest.fixture(autouse=True, scope="session")
@@ -34,3 +34,21 @@ def usage_kept_apart(tmp_path, monkeypatch):
     monkeypatch.setattr(usage, "usage_path", lambda: tmp_path / "usage.json")
     monkeypatch.setattr(usage, "_memory", None)
     monkeypatch.setattr(auto, "_log_path", lambda: tmp_path / "auto.json")
+
+
+@pytest.fixture(autouse=True)
+def the_internet_kept_out(monkeypatch):
+    """Every test runs as on a computer with no internet. A task's web search used to be one
+    function a test handed over; once it became the engine's own search, a test that forgot
+    its stand-in searched the real web and opened real pages (3 Dec 2026), and one older
+    test turned out to fetch the shared agents' list from GitHub at every run. Being offline
+    is something the code already has to cope with, so that is what a test gets."""
+    import ddgs
+    import requests
+
+    def offline(*told, **more):
+        raise requests.ConnectionError("a test reached for the internet, and tests have none")
+
+    monkeypatch.setattr(requests.sessions.Session, "request", offline)
+    monkeypatch.setattr(ddgs, "DDGS", offline)
+    monkeypatch.setattr(execution, "SEARCH_AGAIN_SECONDS", 0.01)  # the second try of a search that gave nothing

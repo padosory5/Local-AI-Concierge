@@ -74,7 +74,7 @@ def test_a_practice_run_keeps_nothing_on_the_disk(tmp_path, monkeypatch):
 def test_the_page_asks_this_side_only_for_what_it_has(tmp_path):
     bridge = Bridge(SavedWorkspace(tmp_path / "workspace.json"))
     has = {name for name in dir(bridge) if not name.startswith("_")}
-    assert has == {"load", "save", "pick", "samples", "runtime", "start", "answer", "stop"}
+    assert has == {"load", "save", "pick", "pick_files", "describe", "fit", "samples", "open_link", "open_file", "runtime", "start", "answer", "stop"}
     asked = set()
     for script in SCRIPTS:
         asked |= set(re.findall(r"\bapi(?:\(\))?\.(\w+)\(", script.read_text(encoding="utf-8")))
@@ -134,9 +134,14 @@ def test_nothing_in_the_page_pretends_that_work_is_running():
     # "running" when the engine takes a task and the rest in heard(), on what the engine says.
     for script in SCRIPTS:
         text = script.read_text(encoding="utf-8")
-        assert "setInterval" not in text, script.name
+        # One clock only, in the kit: it rewrites how long ago a moment was and touches nothing else.
+        assert "setInterval" not in text or script.name == "kit.js", script.name
         moves = re.findall(r'status\s*=\s*"(running|review|failed)"', text)
         assert not moves or script.name == "store.js", script.name
+    kit = (workspace.PAGES / "kit.js").read_text(encoding="utf-8")
+    clocks = re.findall(r"setInterval\(\(\) => \{(.*?)\}, 1000\);", kit)
+    assert kit.count("setInterval") == 1 and len(clocks) == 1
+    assert clocks[0].strip() == 'for (const node of document.querySelectorAll("[data-since]")) node.textContent = elapsed(Number(node.dataset.since));'
     store = (workspace.PAGES / "store.js").read_text(encoding="utf-8")
     heard = store[store.index("  function heard(event) {"):store.index("  function answerRun(")]
     start = store[store.index("  async function startTask("):store.index("  function heard(event) {")]

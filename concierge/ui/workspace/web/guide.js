@@ -37,8 +37,7 @@ window.noir.guide = (() => {
   function happening(at) {
     // What the task is doing or did, in the engine's own words.
     if (at.state === "running") {
-      const last = at.run.steps[at.run.steps.length - 1];
-      return [el("span", `live ${at.run.state}`, last ? last.text : "Starting"), at.run.text ? el("div", "draft", at.run.text) : null];
+      return [window.noir.blocks.trail(at.run, "short"), at.run.text ? el("div", "draft", at.run.text) : null];
     }
     if (at.state === "asking") {
       const ask = at.run.approval;
@@ -49,7 +48,7 @@ window.noir.guide = (() => {
       const from = (at.result && at.result.sources) || [];
       const how = at.run && at.run.seconds ? `${at.agent.name} did this in ${at.run.seconds} s${at.run.way === "web" ? "" : ", on this computer"}.` : "";
       return [
-        at.result ? el("div", "draft", at.result.text) : null,
+        at.result ? el("div", "draft", window.noir.reading.lead(at.result.text)) : null,
         ...from.slice(0, 4).map((source) => el("div", "source", el("b", "", source.quote || source.path), source.quote ? el("span", "", `  ${source.path}`) : null)),
         el("p", "part-quiet", `${how} ${at.task.status === "review" ? "It is waiting for your review: open it to approve it or send it back." : "You approved it."}`.trim()),
       ];
@@ -64,7 +63,7 @@ window.noir.guide = (() => {
     const skip = button("btn", last ? "Skip this step and finish" : "Skip this step", () => starter.skip());
     if (at.state === "running") return [button("btn", "Stop", () => store.stopRun(at.run.id))];
     if (at.state === "asking") return [];
-    if (at.state === "done") return [button("btn primary", onward, () => starter.next()), button("btn", "Open the result", () => app().open({ type: "task", id: at.task.id, space: at.task.space }))];
+    if (at.state === "done") return [button("btn primary", onward, () => starter.next()), button("btn", "Open the review", () => app().review(at.task.id))];
     if (at.state === "gone") return [button("btn primary", "Put it back", () => starter.restore(key)), skip];
     const own = at.task && store.attached(at.task.id).some((file) => file.kind === "folder" && !file.shipped);
     const run = button("btn primary", [icon("play", 14), at.state === "failed" ? "Try again" : own ? "Run this task" : starter.STEPS[key].run], async () => say(await starter.run(key)), at.can.ok ? "" : at.can.why);

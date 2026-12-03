@@ -27,8 +27,8 @@ window.noir.command = (() => {
     add("Create", [
       { lead: icon("agents"), label: "Create an agent", run: () => forms.agent(null, { space: here() }) },
       { lead: icon("spaces"), label: "Create a Space", run: () => forms.space() },
-      { lead: icon("task"), label: "Create a task", run: () => forms.task(null, { space: here() }) },
-    ].filter((item) => has(item.label, "new make")));
+      { lead: icon("task"), label: "Give an agent some work", hint: "A new task", run: () => window.noir.brief.open({ space: here() }) },
+    ].filter((item) => has(item.label, "new make create task")));
     add("Find", [{ lead: icon("play"), label: "Find running tasks", hint: running.length ? count(running.length, "task", "tasks") : "None running", run: () => (running.length ? app().open({ type: "task", id: running[0].id, space: running[0].space }) : toast("No tasks are running.")) }].filter((item) => has(item.label)));
     add("Agents", store.all("agents").filter((one) => has(one.name, one.role)).slice(0, 6).map((one) => ({ lead: avatar(one, "sm"), label: one.name, hint: one.role, run: () => app().open({ type: "agent", id: one.id }) })));
     add("Spaces", store.all("spaces").filter((one) => has(one.name, one.description)).slice(0, 6).map((one) => ({ lead: icon("spaces"), label: one.name, hint: one.description, run: () => app().go(`space/${one.id}`) })));

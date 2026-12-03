@@ -15,6 +15,7 @@
 window.noir = window.noir || {};
 window.noir.store = (() => {
   const VERSION = 1;
+  const RUNS_KEPT = 300;  // of the records of finished runs
 
   // What an agent can be made able to do. `works` says whether a task can really be
   // started with it today (it matches the engine's own list, and a test keeps the two
@@ -45,8 +46,12 @@ window.noir.store = (() => {
   const SPACE_COLOURS = ["#7C8CA8", "#65B88B", "#D5A75D", "#B58BC2", "#C98A7A", "#6FAFB8"];
   // A task goes one way through these. "running" and beyond are set by a runtime, never by a page.
   const LIFECYCLE = ["created", "assigned", "running", "review", "completed"];
-  const TASK_STATUS = { created: "Created", assigned: "Assigned", running: "Running", review: "Review", completed: "Completed", failed: "Failed", cancelled: "Cancelled" };
-  const AGENT_STATUS = { idle: "Idle", working: "Working", waiting: "Waiting", review: "Review", error: "Error", paused: "Paused" };
+  // The last three are not stages of a task but what its run is waiting on, as the engine
+  // or the user said: a task waiting for a yes is never shown as running.
+  const TASK_STATUS = { created: "Created", assigned: "Assigned", running: "Running", review: "Review", completed: "Completed", failed: "Failed", cancelled: "Cancelled",
+    asking: "Needs your yes", queued: "Waiting its turn", stopping: "Stopping" };
+  // "review" on an agent is the specification's word for an agent that needs the user's approval: it is said as that.
+  const AGENT_STATUS = { idle: "Idle", working: "Working", waiting: "Waiting", review: "Needs your yes", error: "Error", paused: "Paused" };
   const SECTIONS = { agents: "Agents", tasks: "Tasks", resources: "Resources", outputs: "Outputs" };
   const SPANS = { 4: "Narrow", 6: "Half", 8: "Wide", 12: "Full" };
 
@@ -170,11 +175,12 @@ window.noir.store = (() => {
   const tasksIn = (spaceId) => ordered(spaceId, "tasks", state.tasks.filter((one) => one.space === spaceId));
   const resourcesIn = (spaceId) => ordered(spaceId, "resources", state.resources.filter((one) => one.space === spaceId));
   // Outputs, newest first. A result that was sent back and written again is kept with its task, not shown here.
-  const artifactsIn = (spaceId) => state.artifacts.filter((one) => one.space === spaceId && one.state !== "earlier").sort((a, b) => b.created - a.created);
-  const artifactsOf = (taskId) => state.artifacts.filter((one) => one.task === taskId).sort((a, b) => b.created - a.created);
+  const artifactsIn = (spaceId) => state.artifacts.filter((one) => one.space === spaceId && one.state !== "earlier").reverse();
+  // Newest first, by the order they were made in: two made in the same instant must not change places.
+  const artifactsOf = (taskId) => state.artifacts.filter((one) => one.task === taskId).reverse();
   const runOf = (taskId) => state.executions.find((run) => run.task === taskId && !run.ended) || null;
-  const runsOf = (taskId) => state.executions.filter((run) => run.task === taskId).sort((a, b) => b.started - a.started);
-  const runsBy = (agentId) => state.executions.filter((run) => run.agent === agentId).sort((a, b) => b.started - a.started);
+  const runsOf = (taskId) => state.executions.filter((run) => run.task === taskId).reverse();
+  const runsBy = (agentId) => state.executions.filter((run) => run.agent === agentId).reverse();
   const workflowsIn = (spaceId) => state.workflows.filter((one) => one.space === spaceId);
   const assignee = (taskId) => { const tie = state.assignments.find((one) => one.task === taskId); return tie ? agent(tie.agent) : null; };
   const tasksOf = (agentId) => state.assignments.filter((one) => one.agent === agentId).map((one) => task(one.task)).filter(Boolean);
@@ -185,11 +191,22 @@ window.noir.store = (() => {
   const open = (one) => one.status === "created" || one.status === "assigned";
   const active = (one) => open(one) || one.status === "running" || one.status === "review";
 
+  function taskState(one) {
+    // What to say a task is. Its stage is kept as it is; while its run waits for the
+    // user's yes, or its turn at the model, or to be told it has stopped, that is said
+    // instead, because "Running" would not be true.
+    const run = runOf(one.id);
+    if (run && run.approval) return "asking";
+    if (run && run.state === "stopping") return "stopping";
+    if (run && run.state === "queued") return "queued";
+    return one.status;
+  }
+
   function agentStatus(one) {
     // Only what is so: read from its runs, which move on what the engine says.
     if (one.paused) return "paused";
-    const runs = state.executions.filter((run) => run.agent === one.id && !run.ended);
-    if (runs.some((run) => run.state === "asking")) return "review";    // it needs a yes from the user
+    const runs = state.executions.filter((run) => run.agent === one.id && !run.ended && run.state !== "stopping");
+    if (runs.some((run) => run.approval)) return "review";               // it needs a yes from the user
     if (runs.some((run) => run.state === "queued")) return "waiting";   // it is waiting its turn for the model
     if (runs.length) return "working";
     return tasksOf(one.id).some((item) => item.status === "failed") ? "error" : "idle";
@@ -205,6 +222,7 @@ window.noir.store = (() => {
       working: state.agents.filter((one) => agentStatus(one) === "working").length,
       pending: state.tasks.filter(open).length,
       completed: state.tasks.filter((one) => one.status === "completed").length,
+      review: state.tasks.filter((one) => one.status === "review").length,  // finished, and waiting for the user to read them
     };
   }
 
@@ -212,14 +230,17 @@ window.noir.store = (() => {
     // What is waiting on the user. Today that is tasks nobody has been given; approvals,
     // errors and questions join it when work can run.
     const items = [];
+    // A question comes first: work is stopped on it. Each carries what is needed to answer it where it is listed.
     for (const run of state.executions) {
-      const what = !run.ended && run.state === "asking" && task(run.task);
-      if (what) items.push({ type: "task", id: what.id, space: what.space, title: what.title, why: "Needs your yes" });
+      const what = !run.ended && run.approval && task(run.task);
+      if (what) items.push({ kind: "asking", type: "task", id: what.id, space: what.space, title: what.title, why: run.approval.text, run: run.id, approval: run.approval, agent: run.agent });
     }
     for (const one of state.tasks) {
-      if (one.status === "review") items.push({ type: "task", id: one.id, space: one.space, title: one.title, why: "Ready for your review" });
-      else if (one.status === "failed") items.push({ type: "task", id: one.id, space: one.space, title: one.title, why: "Failed" });
-      else if (one.status === "created") items.push({ type: "task", id: one.id, space: one.space, title: one.title, why: "No agent assigned" });
+      const who = assignee(one.id);
+      const about = { type: "task", id: one.id, space: one.space, title: one.title, agent: who ? who.id : "" };
+      if (one.status === "review") items.push({ kind: "review", ...about, why: "Ready for your review" });
+      else if (one.status === "failed") items.push({ kind: "failed", ...about, why: "Failed" });
+      else if (one.status === "created") items.push({ kind: "unassigned", ...about, why: "No agent assigned" });
     }
     return items;
   }
@@ -343,8 +364,10 @@ window.noir.store = (() => {
     changed({ kind: "agent", text: `Removed ${who.name} from ${where.name}`, space: spaceId, ref: { type: "agent", id: agentId } });
   }
 
-  function createTask({ space: spaceId, title, description = "", priority = "normal", suggested = "" }) {
-    const made = insert("tasks", { id: fresh(), space: spaceId, title: title.trim() || "Untitled task", description: description.trim(), priority: PRIORITIES[priority] ? priority : "normal", status: "created", created: Date.now(), ...(suggested ? { suggested } : {}) });
+  function createTask({ space: spaceId, title, description = "", priority = "normal", suggested = "", brief = "" }) {
+    // `brief` is everything that was asked, exactly as it was written: the title is only what the task goes by.
+    const made = insert("tasks", { id: fresh(), space: spaceId, title: title.trim() || "Untitled task", description: description.trim(), priority: PRIORITIES[priority] ? priority : "normal", status: "created", created: Date.now(),
+      ...(suggested ? { suggested } : {}), ...(brief.trim() ? { brief: brief.trim() } : {}) });
     changed({ kind: "task", text: `Created the task “${made.title}”`, space: spaceId, ref: { type: "task", id: made.id } });
     return made;
   }
@@ -499,6 +522,9 @@ window.noir.store = (() => {
     const who = assignee(taskId);
     const earlier = artifactsOf(taskId)[0];
     const may = membership(what.space, who.id).resources;
+    // The record of every run is kept, the newest RUNS_KEPT of them: the oldest finished ones go first.
+    const over = state.executions.filter((one) => one.ended).length - RUNS_KEPT + 1;
+    if (over > 0) { const going = state.executions.filter((one) => one.ended).slice(0, over); state.executions = state.executions.filter((one) => !going.includes(one)); }
     const run = insert("executions", { id: fresh(), task: taskId, agent: who.id, space: what.space, state: "starting", started: Date.now(), ended: 0,
       way: "", model: "", steps: [], text: "", sources: [], approval: null, note, error: "", seconds: 0 });
     const was = what.status;
@@ -507,7 +533,8 @@ window.noir.store = (() => {
     const answer = await api.start({
       run: run.id, note, before: note && earlier ? earlier.text : "",
       agent: { name: who.name, role: who.role, instructions: who.instructions, capabilities: who.capabilities, execution: who.execution, model: who.model },
-      task: { title: what.title, description: what.description },
+      // What was asked goes to the engine whole: the words as they were written, where they were kept.
+      task: what.brief ? { title: what.brief, description: "" } : { title: what.title, description: what.description },
       resources: attached(taskId).map((one) => ({ name: one.name, kind: one.kind, where: placeOf(one), allowed: may.includes(one.id) })),
     });
     if (!answer.ok) {  // the engine wouldn't take it: nothing ran, so nothing is left behind
@@ -538,20 +565,28 @@ window.noir.store = (() => {
       if (!wordsTimer) wordsTimer = setTimeout(() => { wordsTimer = 0; listeners.forEach((listener) => listener()); }, 140);
       return;
     }
-    if (event.type === "Queued") { run.state = "queued"; run.steps.push({ when: now, text: event.text }); return changed(); }
-    if (event.type === "Started") { run.state = "running"; run.way = event.way; run.model = event.model; return changed(); }
-    if (event.type === "Step") { if (run.state !== "running") run.state = "running"; run.steps.push({ when: now, text: event.text }); return changed(); }
+    // A step is kept as the engine told it: its words, the stage it belongs to, what was
+    // read or found in it, and how far into the work it came by the engine's own clock.
+    const told = () => ({ when: now, text: event.text, ...(event.stage ? { stage: event.stage } : {}), ...(event.detail ? { detail: event.detail } : {}), ...(typeof event.at === "number" ? { at: event.at } : {}) });
+    if (event.type === "Queued") { run.state = "queued"; run.steps.push(told()); return changed(); }
+    // The stages the engine says this run will go through come with its start; none is shown as reached until a step of it arrives.
+    if (event.type === "Started") { Object.assign(run, { state: "running", way: event.way, model: event.model, began: now, stages: event.stages || [] }); return changed(); }
+    if (event.type === "Step") { if (run.state !== "running") run.state = "running"; run.steps.push(told()); return changed(); }
     if (event.type === "Approval") {
       run.state = "asking";
+      run.steps.push({ when: now, text: event.text, stage: "ask" });
       run.approval = { text: event.text, detail: event.detail, yes: event.yes, no: event.no };
       return changed({ kind: "run", text: `${name} needs a yes: ${event.text}`, ...about });
     }
     run.ended = now;
     run.approval = null;
+    if (typeof event.at === "number") run.last = event.at;  // when it ended, by the engine's clock
     if (event.type === "Finished") {
       Object.assign(run, { state: "review", text: event.text, sources: event.sources || [], seconds: event.seconds || 0, model: event.model || run.model });
       if (what) what.status = "review";
-      const made = insert("artifacts", { id: fresh(), space: run.space, task: run.task, agent: run.agent, by: name, run: run.id, name: title, text: event.text, sources: run.sources, created: now, state: "review" });
+      // A result keeps what it was made from and what was asked for, so it can be read again as it was, whatever changes later.
+      const made = insert("artifacts", { id: fresh(), space: run.space, task: run.task, agent: run.agent, by: name, run: run.id, name: title, text: event.text, sources: run.sources, created: now, state: "review",
+        material: event.material || [], note: run.note || "", way: run.way || "", seconds: run.seconds });
       return changed({ kind: "run", text: `${name} finished \u201c${title}\u201d. It is ready for review.`, space: run.space, ref: { type: "artifact", id: made.id } });
     }
     if (event.type === "Failed") {
@@ -560,6 +595,9 @@ window.noir.store = (() => {
       return changed({ kind: "run", text: `\u201c${title}\u201d failed: ${event.text}`, ...about });
     }
     run.state = "stopped";  // stopped by the user, or a no
+    // A version that was sent back and whose rewrite was stopped is still the newest there is: it is to review again.
+    const last = what && run.note ? artifactsOf(what.id)[0] : null;
+    if (last && last.state === "earlier") last.state = "review";
     if (what && what.status === "running") what.status = artifactsOf(what.id).some((one) => one.state === "review") ? "review" : assignee(what.id) ? "assigned" : "created";
     changed({ kind: "run", text: `Stopped \u201c${title}\u201d`, ...about });
   }
@@ -567,8 +605,10 @@ window.noir.store = (() => {
   function answerRun(runId, yes) {
     const run = state.executions.find((one) => one.id === runId);
     if (!run || run.ended || !run.approval) return;
+    // What the user answered is part of the run's record, in the words of the button they pressed.
+    run.steps.push({ when: Date.now(), text: `You answered: ${yes ? run.approval.yes : run.approval.no}`, stage: "ask", answer: yes });
     run.approval = null;
-    if (yes) run.state = "running";
+    run.state = yes ? "running" : "stopping";  // a no ends it: until the engine says it has stopped, it is neither asking nor working
     api.answer(runId, yes);
     changed();
   }
@@ -672,7 +712,7 @@ window.noir.store = (() => {
     CAPABILITIES, EXECUTION, MODELS, PRIORITIES, RESOURCE_KINDS, SPACE_COLOURS, LIFECYCLE, TASK_STATUS, AGENT_STATUS, SECTIONS, SPANS,
     start, on: (listener) => listeners.push(listener), isReady: () => ready, isKept: () => kept, inApp: () => Boolean(api), api: () => api,
     runtime: () => runtime, checkRuntime, canStart, startTask, heard, answerRun, stopRun, approve, sendBack, deleteArtifact,
-    quietly, starter: () => state.starter, setStarter, intro: () => state.intro, setIntro, placeOf,
+    RUNS_KEPT, quietly, starter: () => state.starter, setStarter, intro: () => state.intro, setIntro, placeOf, taskState,
     artifact, artifactsOf, runOf, runsOf, runsBy,
     all: (kind) => state[kind], prefs: () => state.prefs, events: () => state.events,
     space, agent, task, resource, workflow, find, membership, members, spacesOf, tasksIn, resourcesIn, artifactsIn, workflowsIn,

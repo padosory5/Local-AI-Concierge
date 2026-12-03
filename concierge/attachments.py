@@ -16,6 +16,7 @@ from .agents.files import SUPPORTED, read_pages
 IMAGE_TYPES = {".png", ".jpg", ".jpeg", ".webp", ".gif", ".bmp"}
 MAX_CHARS_PER_FILE = 5000  # small local models lose the thread with much more
 MAX_CHARS = 7000
+REST_LEFT_OUT = "\n[The rest of this file was too long to include.]"  # what a file that was cut ends with
 MAX_IMAGE_MB = 8
 NOTHING_SAID = "Please look at what I've attached."
 
@@ -63,7 +64,7 @@ def read_attachments(paths: list[str]) -> Attached:
                 continue
             piece = words[:min(MAX_CHARS_PER_FILE, room)]
             room -= len(piece)
-            ending = "\n[The rest of this file was too long to include.]" if len(piece) < len(words) else ""
+            ending = REST_LEFT_OUT if len(piece) < len(words) else ""
             parts.append(f"--- {path.name} ---\n{piece}{ending}")
     if parts:
         result.context = "The user attached these files. Use them to answer.\n\n" + "\n\n".join(parts)

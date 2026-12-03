@@ -98,13 +98,25 @@ window.noir.kit = (() => {
     return minutes < 60 * 24 ? `${Math.round(minutes / 60)} h ago` : `${Math.round(minutes / 1440)} d ago`;
   }
 
+  // Time that has really gone by. `since` is the one thing on a page that changes by
+  // itself: it shows how long ago a moment was, and the clock below only ever rewrites
+  // that number. It moves nothing on and reports nothing the engine did not.
+  const seconds = (n) => (n < 10 ? `${Math.round(n * 10) / 10} s` : n < 60 ? `${Math.round(n)} s` : `${Math.floor(n / 60)} min ${Math.round(n % 60)} s`);
+  const elapsed = (when) => seconds(Math.max(0, Math.round((Date.now() - when) / 1000)));
+  function since(when) {
+    const node = el("span", "since", elapsed(when));
+    node.dataset.since = String(when);
+    return node;
+  }
+  setInterval(() => { for (const node of document.querySelectorAll("[data-since]")) node.textContent = elapsed(Number(node.dataset.since)); }, 1000);
+
   // ------------------------------------------------------------ what a thing looks like
 
   function status(kind, key) {
     // One pill for every status in the app. The colour says how much it needs the user:
     // grey is fine, green is working, amber is waiting on something, red is trouble.
     const words = (kind === "agent" ? store.AGENT_STATUS : store.TASK_STATUS)[key] || key;
-    const tone = { working: "go", running: "go", completed: "done", waiting: "wait", review: "wait", error: "bad", failed: "bad", paused: "off", cancelled: "off" }[key] || "calm";
+    const tone = { working: "go", running: "go", completed: "done", waiting: "wait", review: "wait", asking: "wait", queued: "wait", error: "bad", failed: "bad", paused: "off", cancelled: "off", stopping: "off" }[key] || "calm";
     return el("span", `status ${tone}`, words);
   }
 
@@ -353,5 +365,5 @@ window.noir.kit = (() => {
     if (swallowClick) { event.stopPropagation(); event.preventDefault(); }
   }, true);
 
-  return { el, button, icon, sync, time, day, ago, count, status, avatar, wear, resourceIcon, field, input, textarea, select, choices, toast, dialog, confirm, menu, draggable, droppable };
+  return { el, button, icon, sync, time, day, ago, count, seconds, since, status, avatar, wear, resourceIcon, field, input, textarea, select, choices, toast, dialog, confirm, menu, draggable, droppable };
 })();

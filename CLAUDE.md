@@ -1182,10 +1182,10 @@ before. A run still going when the window closed is shown as stopped at the next
 Code decides in the runtime, and the built-in model only reads and writes (`think` off:
 0.4 s against 28 s for one sentence, 2 Dec 2026). Which capability does the task
 (`Runtime.way`): a folder the agent was given and the documents capability, the engine's
-own search and quoting (`files.SearchIndex`); the web capability, one lookup
-(`research.look_up`), always for an agent that can do nothing else and otherwise only
-when the task's words ask for the web (`research.wants_lookup`); else its text
-capability. Sorting or noting files, highlights and several-step research can't be
+own search and quoting (`files.SearchIndex`); the web capability, a search whose pages
+are opened and noted (A task for the web, further down), always for an agent that can do
+nothing else and otherwise only when the task's words ask for the web
+(`research.wants_lookup`, `ASKS_THE_WEB`); else its text capability. Sorting or noting files, highlights and several-step research can't be
 started from a task yet, and Start says which (`NOT_YET`). An agent set to ask first
 asks before anything; a web search is asked about unless the agent works on its own and
 the user has already said yes to lookups; tasks take the model in turn, and one waiting
@@ -1201,6 +1201,317 @@ sample's "Tighten the introduction" in 4.4 s with the model to load (31 words, o
 question kept); two made-up studies in a real folder answered with both sample sizes and
 both sources in 1.7 s; one web search asked about, then answered from 6 results in
 6.1 s; the made-up folder and the filing agent each refused with the reason.
+
+Reading a result and deciding about it has a screen of its own (`web/review.js`, the route
+`review/<task>`, stage 1 of the plan of 2 December 2026 after an honest look at the screens:
+the result sat in a 320 pixel panel with Approve below the fold). The result has the wide
+column, as paragraphs and lists made from its words and never as HTML; beside it are the
+brief, what it was made from as the engine read it (`material` on the `Finished` event),
+its sources, and the run's own steps. Approve and Send back are in a bar that stays at the
+top however far the page is scrolled. A text that was rewritten can be read against what
+went in, word by word (`reading.diff`: what went struck through, what is new underlined,
+no colour, since colour is for status), offered only where one text went in. Every version
+is kept: sending back marks the old one `earlier`, the note goes to the engine with it, and
+the old one can be read again or set against the next; a rewrite that is stopped puts the
+version that was there back to review. A source opens through the bridge: a web address in
+the user's browser (`open_link`, http and https only), a document in its own program
+(`open_file`, only a file that is there and of a kind Noir reads, never a program or a
+saved web page). What the page shows is worked out with no page in it (`web/reading.js`),
+so `tests/workspace_review.js` plays it with Node like the starters.
+
+A task waiting for the user is never said to be running (`store.taskState`): while its run
+has an unanswered question it is "Needs your yes", waiting for the model "Waiting its
+turn", after a no "Stopping" until the engine says it stopped. Its stage in the lifecycle
+is untouched, and nothing here is a state the engine did not report or the user did not
+cause. The question, in the engine's words with its two answers, is on the task's block
+and on Home's Needs attention, beside results waiting for review; Home's Completed says
+how many results wait. Through the real window (2 Dec 2026): Web Scout's block said Needs
+your yes with Cancel and Search and searched nothing while it waited, was answered from
+Home, and finished in 5.0 s; Writer's result was reviewed, compared (82 words gone, 26
+new), sent back with a note and came back as version 2 with version 1 kept, then approved;
+the documents review opened study-b.txt and the web review its first address. That run
+found what no test had: Open handed over the whole row and nothing opened.
+
+What an agent is doing while it works is told by the engine, stage by stage (stage 2, 2
+December 2026). No event was added: `Started` carries the stages this run will go through
+(`Runtime._plan`, decided in code from the way and from what was attached: `given`,
+`folder`, `find`, `search`, `pages`, `write`, with their words in `STAGES`), and each `Step` says
+its `stage`, what it read or found there (`detail`: the note or file and its words, the
+folder's file names up to `MAX_TOLD`, the passages found, the words sent to the search
+engine and the results that came back up to `MAX_RESULTS_TOLD`), and `at`, how far into
+the work it came by the engine's own clock. Waiting a turn is a stage told only if it
+happens (`queue`); loading the model is a line of `write`, and "Writing the answer" is
+said with its first word. The time a run took is the time it worked: it used to count the
+wait for a yes.
+
+The page keeps each step as told and draws a trail from the record (`reading.trail`,
+`blocks.trail` as a line, a short list or the full record): a stage is done or under way
+only once a step of it was told, the rest of the engine's plan is listed faint as still
+to come, a run that failed or was stopped shows how far it got, and a record from before
+stages were told is a plain list. Times of finished stages are the engine's; the stage
+under way shows time gone by from one clock in `kit.js` (`since`), the only thing on a
+page that changes by itself, which rewrites that number and nothing else (a test holds it
+to that). The trail is on the task's block with the words as they are written, as one
+line on the agent's block, on Home under Working now, in the task's panel with every
+earlier run folded under it, on the review page, and under Activity's Runs. Records are
+kept with the workspace, the newest `RUNS_KEPT`. It is a component that takes a run and
+nothing else, so the Stations layout chosen for the Space (concept C: a bench, agents at
+work joined to their task, one Needs you tray, results) can place it as it is. Through
+the real window (2 Dec 2026, RTX 5080): the documents task showed Read the folder's
+documents, Find the passages that matter, then Write the answer for 2.8 s; the web task
+its question and answer, the words sent, the six results by title and site, 1.5 s
+searching and 1.0 s writing; elapsed time ticked; and the same folder opened again still
+held all four runs. That run showed "Loading the model into memory" ticked done the
+instant it began, with its seconds counted as writing: it was a stage of its own then.
+
+Still coarse: a folder is read and searched in milliseconds, so those stages pass before
+they can be watched; and a documents answer comes whole, so its loading and writing are
+told together. Which pages a web task is reading is told since 3 December (the `pages`
+stage).
+
+Giving an agent work is one sheet, the Brief (`web/brief.js`, stage 3, 2 December 2026; the
+user chose it from three stills, with the ask bar borrowed from another: "delegating work,
+not filling out a form"). It reads the way one asks a person: what is needed, in a box that
+has the most room and grows with the words; what to work from; who does it. A Space has one
+line at its top, the ask bar ("What do you need done in ...?", `pages.js`): a click, or the
+first letter typed into it, opens the Brief with that text in it. Ctrl J, New › Task, the
+command list, a tasks section's +, and an agent's "Try" line open the same sheet; the old
+form (`forms.task`) is left only for changing a task that exists. Everything the Brief does
+with the words and the material is worked out with no page in it (`web/giving.js`).
+
+What was asked is kept whole on the task (`brief`), every line of it, and that is what the
+engine is handed (`store.startTask` sends it as the task's words) and what a review shows.
+A task still goes by a title, its own first sentence (`giving.titleOf`, cut at a word past
+`MAX_TITLE`), only so it fits on a block. Text pasted into the request that is long
+(`LONG_PASTE` characters or `LONG_LINES` lines) is taken as material, not as the request.
+
+Material is listed before anything starts, each with where it comes from: something
+already in this Space, a file or folder from the computer (chosen, or dropped on the
+window), or pasted text. The app's side says what a place is before it is listed
+(`Bridge.describe`: a folder, a file Noir can read, or neither with the reason; a picture
+is refused, since a task can't read one yet) and nothing in a file is read for that. A drop
+is heard on the app's side (`_take_drops`: the window library gives a dropped file's place
+only there) and handed to the page (`brief.dropped`), which opens a Brief when none is.
+Given, each becomes a resource of the Space and is attached to the task. A task belongs to
+one Space: changing the Space in the Brief takes off what was picked from the other one.
+
+Who can do it is the engine's answer, never the page's: `execution.fit(brief)` says yes,
+caution or no for one agent and one task as it would stand, with the reason, and the Brief
+asks it for every agent in the Space a moment after each change (`Bridge.fit`, which needs
+no model). The one suggested is the first that can (`giving.rank`: yes before caution, free
+before busy), and it follows what is written until the user picks someone; nobody is
+suggested when nobody can. `Runtime.start` asks the same `fit` again, so a task started
+from anywhere is refused by the same rule, and never run as something else. It is no when
+a folder goes with a task and the agent can't read one, when an agent that only reads
+folders has none, when what goes with it can't be read, and when the words ask for the web
+outright (`ASKS_THE_WEB`: "search the web", "look ... up", "online") of an agent that can't
+search. It is a caution, which starts and writes what it won't do as the run's first step
+(`said`), for an agent that only searches given work on text, and for one that can't
+search given a question about something current with nothing attached.
+`research.wants_lookup` alone stops nothing: right for a chat question, it took "rewrite
+this email about today's meeting" for a lookup. Two things the real window showed before
+the rule stood as it does: a web-only agent was suggested first for that email, and the
+rewriting agent was warned about "up-to-date information" with the email itself attached;
+with something of the user's attached, a word like "today" now decides nothing. And an
+agent with both capabilities, asked to "search the web for reviews of ...", used to answer
+from memory, the words holding nothing `wants_lookup` goes by: `_way` reads `ASKS_THE_WEB`
+too.
+
+What the chosen agent would be given is said on its card before anything is done ("It
+will be given X in this Space. It can already use Y.", `giving.grants`), and giving it is
+the same `store.grant` as anywhere, one resource at a time, to that agent only and only for
+what goes with the task; an agent that isn't in the Space, or a resource of another Space,
+is not taken (`giving.give`). Start now and Save for later are two buttons: saved, the task
+is there with its material and its agent and nothing runs; started, it goes through
+`store.startTask` like any Start button, and a start the engine refuses leaves the task
+saved with the reason. Cancel makes nothing, and asks first only when a long request or
+material would be lost. One sentence by the buttons says what happens next, or why Start
+can't be pressed (nobody chosen, the agent can't, it is busy, or it is waiting for the
+user's own yes on another task, which is not called working).
+
+Checked with no page (`tests/workspace_brief.js`, played by `tests/test_workspace_brief.py`
+with the engine's and the app side's own tests) and through the real window, engine and
+model on a temporary data folder (2 Dec 2026, RTX 5080, the page's own buttons pressed and
+its boxes filled): a letter typed in the ask bar opened the Brief holding it; a short
+rewrite with pasted text was suggested to Writer, started and finished in 2.6 s with the
+model to load; a three-paragraph request with a folder of the Space, a file and a folder
+handed over by the call a drop makes, and a picture refused, was suggested to Research
+Analyst, refused for Writer with "Give it to Research Analyst" offered, saved for later,
+found on disk, and started later from its block (five stages told, three sources); a web
+request was suggested to Web Scout, waited for its yes, and failed honestly the first time
+(the search came back empty) and finished on Try again with six sources; the same folder
+opened again held every task, its whole request, its material, who may use what, and all
+runs. Stages 1 and 2 were played again on those tasks: review, before and after, sent back
+to version 2, approved, a document and a web address opened, the trail, elapsed time, and
+Activity's Runs.
+
+Not done, and said so: a real drag from Explorer with the mouse was not tried, only the
+call it makes; text was put in the boxes by script, not by keys. The long documents task
+ran, but the built-in model wrote "(file)" where it was asked to name files, and its five
+points need the review they get: the Brief makes complicated requests easy to give, not
+easier for a 4B model to do. An agent with text and web is still sent to the web by
+`wants_lookup` for a task that only mentions something current (it asks first). A caution
+is not raised when a task with material attached also needs something current. Pictures
+and links can't be given yet, a task has one agent, and nothing here plans work across
+agents: that is the orchestrator, not this stage.
+
+## The three agents at work: what was wrong, and what holds now
+
+The user asked Web Scout to "Find the most recent news about AI." and it "didn't present the
+results correctly" (2 December 2026). They asked for the failure to be traced before anything
+was changed, for no result to be faked, no date invented, and no source called read when
+only its snippet was fetched, and for Writer and Research Analyst to be checked the same way.
+Everything here was found by playing the real engine, search and built-in model and reading
+what each step was given and wrote; each fix is code, and each has a test.
+
+### A task for the web
+
+Traced, the old run lost the task at every step: the whole sentence went to the search
+engine, which answered with index pages (a news site's AI section, Google News) whose
+snippets describe the site; only a general search was made, with no dates; two results were
+opened, one refused and the other 2,000 characters of JavaScript (`page_text` dropped a
+`<script>` only when it was closed, and the page was cut inside one; UTF-8 was read as
+ISO-8859-1); the model got titles and snippets with no dates and no addresses and was asked
+for no report; the page drew no links; and the step said "Read 6 results" of results nobody
+had read.
+
+Now (`Runtime._from_web`): the model fills one form, a short search from the task's words
+(`QUERY_NOTE`), and code checks it (`_query`: its words must be the task's, at most
+`MAX_QUERY_WORDS`), else the task's own words go. A task with `NEWS_WORDS` gets a news search
+beside the web search (`research.news`, without `DATE_WORDS`: with "December 2026" in it,
+it answered with market round-ups), and an empty answer is asked once more
+(`SEARCH_AGAIN_SECONDS`). Code picks what to open (`sources.pick`: `WEB_PICKS`, one from a
+site) and opens them at once (`research.open_page`, which says for each page whether it was
+`READ`, `BLOCKED`, `EMPTY`, `SKIPPED` or `UNREACHED`, takes the article's own words where
+the page marks them, `article_text`, and the day only from the page's own metadata,
+`published`); `WEB_SPARES` more are opened when fewer than `WEB_ENOUGH` could be read. The
+model notes one page at a time, up to `NOTE_LINES` lines, and code drops a line with a
+number the page doesn't hold (`_noted`, `_unfounded`). For a task that asks for what is
+recent (`RECENT`, `RECENT_DAYS`), a page that says it is older is kept out of the answer and
+listed as older. The answer is a form too (`FROM_NOTES`: at most `MAX_POINTS` points, each
+naming the notes it rests on), and code writes the points out with each one's sites, drops
+a point whose number its notes don't hold, and takes a point that begins "missing:" for the
+form's other field (`MISSING_LABEL`). Written freely from the same notes, the model one time
+in three copied every note out again and put one page's finding under another's subject.
+
+The report is code's, from what really happened (`_Found.entry`, `SOURCES_HEAD`): under the
+answer, each source by the page's own title, then its site, "published" or "updated" with
+the day the page itself gives, or "no date found on the page", or "no date: the page was
+not opened"; then "read from the page" with the model's notes, or "not opened (the site
+refused): only the search result's own words" with the snippet in quotation marks; then its
+address. A date is never the search engine's and never the model's. The step that used to
+say "Read 6 results" says "Read 3 of 5 pages", with how each page went (`_Found.went`). The
+weather and a price are one number from one service (`FEEDS`, `_from_feed`); a service that
+doesn't answer is said and the web is searched instead: with Open-Meteo's forecast timing
+out (3 Dec 2026) the task had ended "Something went wrong on my side (ReadTimeout)".
+
+The page draws it without HTML of the model's (`reading.blocks`, `reading.inline`,
+`review.prose`): headings, lists, and every address a button that opens the user's browser
+through the bridge. A block or a panel shows the answer and not the list under it
+(`reading.lead`), and the review's side lists each source with the same line the report has
+(`reading.of`: each source's `note` and `read`), a source that was not opened drawn faint.
+
+Measured, 3 December 2026, RTX 5080, real search and pages: eight requests (the user's own,
+recent AI research, company announcements, industry news among them) took 6 to 14 seconds
+each. Through the real window the user's request took 12.7 s: 15 results, five pages opened
+and all five read, four of them dated by the page, five points each with its site, five
+addresses that open. The weather, with its service down, 19.4 s from three pages read and
+two that refused, said so. A price, 1.0 s.
+
+Known and left: the notes are a 4B model's reading of a page, and a round-up page gives
+round-up lines; many sites refuse the page reader or send a shell of scripts, and those are
+listed as not opened, never worked around; the free search is sometimes empty twice; the
+Brave key's path was not played; a page with no date in its metadata has none, whatever its
+text says; code's lines are English whatever the task's language.
+
+### Writer and Research Analyst
+
+Played the same way (3 Dec 2026), each of these happened with nothing said:
+
+- "Rewrite this email to sound more professional." with no email came back as an email the
+  model made up. A bare request to rework a text (`REWORKS`, `REWORKS_KO`, `POINTS_AT`,
+  `_bare`) with nothing attached is not started, for Writer and for an agent that only
+  searches (`fit`, `NO_TEXT_GIVEN`: "Paste the text into the task, or attach it"); where
+  the text might be in the task's own words, the model copies it out and code looks for
+  what it copied (`_text_there`, `TEXT_THERE`: right for 69 of 72, where a yes or no form
+  was wrong 30 times of 72). The Brief then says so by its buttons instead of "Nobody is
+  chosen".
+- A note was cut at 2,000 characters where a file got 5,000, and a long paste becomes a
+  note, so a pasted report was summed up from its first fifth. A note gets what a file gets
+  (`GIVEN_CHARS`), all that goes with a task shares one room counted in tokens
+  (`GIVEN_TOKENS`, so Korean is not cut by letters), and what was cut or left unread is a
+  step and the first lines of the result (`CUT_SHORT`, `CUT_UNCOUNTED`, `NOT_READ`,
+  `_Run.cut`). Measured: 5,200 characters were summed up and given back corrected whole; at
+  6,500 the correction came back 840 characters short.
+- Asked about 2026 in December 2026, the model said the year had not come. It is told the
+  day (`_system(dated=True)`) only for a question or writing from nothing: beside a text to
+  rework, the day made the text's "tomorrow" an errand, and 2 answers of 5 were "I am unable
+  to reschedule the meeting for you".
+- A rework of the task's own text was warned about "up-to-date information" for a word like
+  "tomorrow" in it; it no longer is.
+- Research Analyst searched for the task's words, which is right for a question and wrong
+  for a task about the documents: "Compare these research papers." found one passage of one
+  paper, and "Sum up each document in one line." skipped one file of three. A folder short
+  enough is read whole (`DOCS_TOKENS`). In a longer one, a task that speaks of all of it
+  (`WHOLE`) gives every file a share of the room: its start, then the passage the search
+  found where that is another, then more from its start (`FILE_SHARE`). The result says
+  first that only a part of each was read (`PART_OF_EACH`), or how many files were not read
+  at all (`SOME_FILES`). On ten made-up reports: one summed up of ten with six search hits,
+  five "no percentage given" with one passage a file, ten right of ten, twice, with each
+  file's start.
+- The form's other field came back inside the answer ("... did not change (used:).");
+  `clean_answer` takes it out.
+
+Through the real window the same day: the Brief refused the email with no text and offered
+nobody, then suggested Writer once the email was pasted (0.6 s); 1,738 pasted words were
+read to the 1,008th and the result's first line said so; "Compare these research papers."
+read both sample studies whole and compared them (1 s); review, before and after, a second
+version, approve, Activity's Runs and Home worked on those tasks.
+
+Known and left: the model's own arithmetic is not checked in a text task (a summary gave a
+total of $21,089 that the notes do not hold; only the web's notes and points are checked
+for numbers); it adds "Subject:" and "[Your Name]" to an email, and a result sent back
+"shorter" changed "can we do Thursday" into "I can reschedule"; `POINTS_AT` is narrow on
+purpose, so "Tighten the introduction" with nothing attached still runs; the rework words
+are English and Korean only; in a long folder each file is read only in part.
+
+No test reaches the internet (`tests/conftest.py`, `the_internet_kept_out`): two older tests
+had been fetching a file from GitHub and searching for real.
+
+## Resources, connections and permissions (decided)
+
+Confirmed by the user on 2 December 2026, for every stage that follows. Where the code
+stands today is said with each, so nobody takes a rule for a feature.
+
+1. **Resource permissions are managed per Space.** What an agent may use is part of its
+   membership of a Space, never of the agent: an agent in two Spaces has two separate
+   lists, and joins a Space with access to nothing. Today: `memberships[].resources` in
+   `store.js`, changed only by `grant` and `revoke`.
+2. **Approval is required for sensitive data access and for actions that modify external
+   resources.** Reading something sensitive, and anything that changes what lies outside
+   Noir (a file, a page, an account), waits for the user's yes, asked by the engine and
+   answered by the user where the task is. Today: the engine's `Approval` before a web
+   search and for agents set to ask first; nothing started from a task changes anything
+   outside Noir yet. A new capability that writes or sends must ask through the same
+   `Approval`, never a way of its own.
+3. **When a required connection is missing, Noir explains why it is needed and guides the
+   user through connecting it.** A task that cannot start says what is missing, why the
+   task needs it and what to do, and offers the step. Today: refusals before a run starts
+   (`Runtime.state`, `execution.fit`, `_unreadable`) say what to do in words, and the Brief
+   shows them while a task is written and offers the agent that can; there are no
+   connections to external services in the workspace yet.
+4. **Connections are managed centrally by Noir; agents never own credentials or bypass
+   the permission system.** A key, a sign-in or a token belongs to Noir (as the model keys
+   do, in the system's password store through `keyring`), is used on an agent's behalf by
+   the engine, and is never written on an agent, a task, a brief or `workspace.json`.
+   Today: agents hold no credentials at all, and the page's bridge is the only way out.
+5. **Agents receive only the resources authorized for their current Space and task.** The
+   brief for a run carries only what is attached to that task, each piece marked with
+   whether this agent may use it in this Space, and the engine reads only those marked.
+   Today: `store.startTask` builds exactly that, and `execution._given` and `_unreadable`
+   enforce it; a run is refused rather than started without something it was given. The
+   Brief gives access only through `store.grant`, to the chosen agent, for what goes with
+   its task, and says so first.
 
 The look is the specification's: flat dark surfaces (`--bg` #111315 and the rest in
 `noir.css`), colour for status alone, and Geist asked for first; Geist is not shipped
@@ -1310,7 +1621,7 @@ python -m concierge.ui --check  # load every part, open nothing (what a build is
 python -m concierge.ui.workspace             # the workspace window being tried (--practice keeps nothing, --check opens nothing)
 python -m concierge.ui.workspace.cast        # draw the agents' faces again into web/parts.js (add sheet.png to look at them)
 python packaging/build.py     # the installer (Windows) or disk image (Mac) for this system
-pytest                       # all tests; none need Ollama (the workspace's starter tests play its page scripts with Node, and are skipped without it)
+pytest                       # all tests; none need Ollama (the workspace's tests of its page scripts play them with Node, and are skipped without it)
 python -m concierge.agents.eval_router   # router accuracy with the real model (47 of 47 on 22 Nov 2026, and 47 of 47 counting only whether a helper is wanted)
 python -m concierge.designer_eval        # helpers worked out by talking and then at work: 13 conversations through the real engine with the real models, on made-up homes (every check must pass; 177 of 177 with gemma4:12b on 22 Nov 2026; name a tag to try another model, --only to play some, --list to name them, --plan codex to play one through the ChatGPT plan)
 python -m concierge measure <tag>        # what a model really takes on this computer's card, since Ollama's own figure is often wrong
@@ -1361,13 +1672,13 @@ variables inside a function do not need listing.
 | `concierge/auto.py` | Engine | `HERE`, `CLOUD`, `AUTO`, `KINDS`, `SMALL`, `MEDIUM`, `LARGE`, `STAY_HERE`, `MEDIUM_FROM_B`, `LARGE_FROM_B`, `NEARLY_OUT`, `USED_UP`, `LONG_CHARS`, `FOLLOW_UP_WORDS`, `QUICK_WORDS`, `CASES_PATH`, `SMALL_TALK`, `JOKE`, `CODE`, `MATH`, `WRITING`, `WRITING_ACT`, `PLANNING`, `ANALYSIS`, `EXPLAIN`, `DEEP`, `REWRITE`, `QUICK`, `SUGGESTION`, `REFERS_BACK`, `WORDS`, `HERE_WORDS`, `CLOUD_WORDS`, `Decision`, `strength`, `bigger`, `kind_by_code`, `decide`, `say`, `model_form`, `record`, `counts`, `load_cases`; examples in `auto_cases.yaml` |
 | `concierge/auto_eval.py` | Engine | `SMALL_MODEL`, `main`; command `python -m concierge.auto_eval [model]` |
 | `concierge/usage.py` | Engine | `KEPT_DAYS`, `WINDOWS`, `NEARLY_FULL`, `usage_path`, `in_memory`, `record_tokens`, `record_limits`, `record_saved`, `saved_estimate`, `summary`, `forget`, `claude_limits`, `claude_tokens`, `codex_limits`, `codex_tokens` |
-| `concierge/attachments.py` | Engine | `IMAGE_TYPES`, `MAX_CHARS_PER_FILE`, `MAX_CHARS`, `MAX_IMAGE_MB`, `NOTHING_SAID`, `Attached`, `read_attachments` |
+| `concierge/attachments.py` | Engine | `IMAGE_TYPES`, `MAX_CHARS_PER_FILE`, `MAX_CHARS`, `MAX_IMAGE_MB`, `NOTHING_SAID`, `REST_LEFT_OUT`, `Attached`, `read_attachments` |
 | `concierge/history.py` | Engine | `CHATGPT`, `CLAUDE`, `EXPORT_PAGES`, `MAX_MESSAGE_CHARS`, `MAX_EXPORT_MB`, `CONVERSATIONS`, `HistoryError`, `PastChat`, `history_path`, `is_export`, `read_export`, `bring_in`, `brought_in`, `forget`, `read_files_path`, `find_exports` |
 | `concierge/signs.py` | Engine | `KNOWN_APPS`, `NOT_APPS`, `FILE_KINDS`, `RECENT_GROUPS`, `RECENT_DAYS`, `USER_ASSIST`, `MAX_APPS_KEPT`, `MIN_HOURS`, `ACTIVITIES`, `GAME_FOLDERS`, `PLAIN_FOLDERS`, `NOT_ACTIVITIES`, `FRIENDLY`, `CODE`, `STUDY_NAMES`, `WORK_NAMES`, `SKIP_DIRS`, `MAX_ENTRIES`, `MAX_SECONDS`, `MAX_DEPTH`, `MAX_PROJECTS_KEPT`, `REPARSE_POINT`, `THIS_COMPUTER`, `look_around`, `app_use`, `app_name`, `activity_of`, `activities`, `installed_apps`, `facts_from`, `role_words` |
 | `concierge/portrait.py` | Engine | `KINDS`, `KIND_MEANINGS`, `ABOUT`, `MAX_SORTED`, `SORT_BATCH`, `SORT_PREVIEW_CHARS`, `MAX_SNIPPETS`, `SNIPPET_CHARS`, `FACT_BATCH`, `MAX_FACTS`, `FACTS_PER_LINE`, `QUOTE_MIN_CHARS`, `FACT_MAX_CHARS`, `SELF_WORDS`, `SENSITIVE`, `SUBJECT`, `ASKING`, `PARTS_OF_DAY`, `SCRIPTS`, `ENGLISH_WORDS`, `portrait_path`, `load`, `forget`, `understand`, `add_computer`, `keep`, `about_you`, `busiest_part_of_day`, `languages_used`, `language_of`, `sort_kinds`, `find_facts`, `confirmed`, `self_snippets`, `checked`, `merge` |
 | `concierge/reservations.py` | Engine | `SORT`, `RUN`, `TURN_ON`, `TURN_OFF`, `ONCE`, `DAILY`, `WEEKLY`, `CHECK_SECONDS`, `STEPS`, `ReservationError`, `Reservation`, `Reservations` |
 | `concierge/events.py` | Both (contract) | `Thinking`, `SystemInfo`, `NoirText`, `NoirDone`, `Question`, `AgentCard`, `Progress`, `Source`, `Picture`, `Result`, `AgentList`, `Error`, `IdeaStep`, `IdeaCard`, `ChatSummary`, `ChatList`, `TranscriptItem`, `Transcript`, `Event`, `to_dict`, `Engine` |
-| `concierge/research.py` | Engine | `SETTINGS`, `WEB_QUESTION`, `YES_LOOK`, `NO_LOOK`, `WEB`, `WEATHER`, `SEARCH`, `IMAGES`, `PRICE`, `MAX_RESULTS`, `MAX_IMAGES`, `SNIPPET_CHARS`, `EXTRACT_CHARS`, `FINDINGS_CHARS`, `TIMEOUT`, `USER_AGENT`, `GEOCODE`, `FORECAST`, `WHERE_AM_I`, `WIKIPEDIA`, `MAX_PAGES`, `PAGE_CHARS`, `PAGE_BYTES`, `PAGE_TIMEOUT`, `SKIP_PAGES`, `BRAVE_SEARCH`, `SEARCH_KEY`, `SEARCH_KEY_PAGE`, `TAGS_TO_DROP`, `TAG`, `BLOCK_END`, `YAHOO_SEARCH`, `YAHOO_CHART`, `COINGECKO_SEARCH`, `COINGECKO_PRICE`, `BROWSER_AGENT`, `CHANGING`, `TIMELESS`, `WEATHER_WORDS`, `IMAGE_WORDS`, `PRICE_WORDS`, `CRYPTO_WORDS`, `PRICE_FILLER`, `QUESTION`, `PLACE_AFTER`, `PLACE_BEFORE`, `PLACE_KO`, `SKY`, `SEARCH_ENGINES`, `Findings`, `wants_lookup`, `unsure`, `model_form`, `settings_path`, `allowed`, `allow`, `lookups`, `place_in`, `weather`, `price_subject`, `price`, `search_key`, `set_search_key`, `brave`, `search`, `page_text`, `read_page`, `images`, `wikipedia`, `look_up`, `note` |
+| `concierge/research.py` | Engine | `SETTINGS`, `WEB_QUESTION`, `YES_LOOK`, `NO_LOOK`, `WEB`, `WEATHER`, `SEARCH`, `IMAGES`, `PRICE`, `MAX_RESULTS`, `MAX_IMAGES`, `SNIPPET_CHARS`, `EXTRACT_CHARS`, `FINDINGS_CHARS`, `TIMEOUT`, `USER_AGENT`, `GEOCODE`, `FORECAST`, `WHERE_AM_I`, `WIKIPEDIA`, `MAX_PAGES`, `PAGE_CHARS`, `PAGE_BYTES`, `PAGE_TIMEOUT`, `SKIP_PAGES`, `BRAVE_SEARCH`, `SEARCH_KEY`, `SEARCH_KEY_PAGE`, `TAGS_TO_DROP`, `TAG`, `BLOCK_END`, `YAHOO_SEARCH`, `YAHOO_CHART`, `COINGECKO_SEARCH`, `COINGECKO_PRICE`, `BROWSER_AGENT`, `CHANGING`, `TIMELESS`, `WEATHER_WORDS`, `IMAGE_WORDS`, `PRICE_WORDS`, `CRYPTO_WORDS`, `PRICE_FILLER`, `QUESTION`, `PLACE_AFTER`, `PLACE_BEFORE`, `PLACE_KO`, `SKY`, `SEARCH_ENGINES`, `Findings`, `wants_lookup`, `unsure`, `model_form`, `settings_path`, `allowed`, `allow`, `lookups`, `place_in`, `weather`, `price_subject`, `price`, `search_key`, `set_search_key`, `brave`, `search`, `page_text`, `read_page`, `images`, `wikipedia`, `look_up`, for a task's pages `GLUE_TITLE`, `GLUE_BODY`, `unglued`, `CUT_OFF`, `ARTICLE`, `ARTICLE_CHARS`, `META_TAG`, `META_ATTR`, `CHARSET`, `PUBLISHED_NAMES`, `UPDATED_NAMES`, `JSON_PUBLISHED`, `JSON_UPDATED`, `ISO_DAY`, `PUBLISHED`, `UPDATED`, `READ`, `BLOCKED`, `EMPTY`, `SKIPPED`, `UNREACHED`, `OPEN_CHARS`, `NEWS_RESULTS`, `WIKIPEDIA_PAGE`, `article_text`, `published`, `Opened`, `open_page`, `wikipedia_page`, `news`, `searching`, `note` |
 | `concierge/sources.py` | Engine | `TIERS_PATH`, `PRIMARY`, `REFERENCE`, `ORDINARY`, `FARM`, `TIER_WORDS`, `TIER_POINTS`, `SUBJECT_POINTS`, `MODEL_POINTS`, `FRESH_POINTS`, `MIN_SNIPPET_MATCH`, `CURRENT_WORDS`, `STOPWORDS`, `FARM_LOOKS`, `JUDGE_NOTE`, `JUDGE_SCHEMA`, `Choice`, `load_tiers`, `site_of`, `words_of`, `tier_of`, `relevance`, `pick`, `judge_with`, `said`; tiers in `sources.yaml` |
 | `concierge/researcher.py` | Engine | `RESEARCH`, `RESEARCH_WORDS`, `MAX_QUERIES`, `PAGES_PER_QUERY`, `MAX_PAGES`, `SUMMARY_LINES`, `SINGLE_ASK_WRITTEN`, `SEARCH_WAIT`, `ENOUGH_SEARCHES`, `PAGES_PER_SITE`, `SPARE_PAGES`, `MIN_PAGE_CHARS`, `PLAN_NOTE`, `PLAN_SCHEMA`, `STALE_YEAR`, `WORKER_NOTE`, `MERGE_NOTE`, `Page`, `Account`, `wants_research`, `fresh_queries`, `plan`, `gather`, `summarise`, `merge`, `plan_tokens_after`, `last_plan_answer`, `settle`, `account_lines`, `when_now`, `sources_of` |
 | `concierge/engine.py` | Engine | `WANTS_DELETE`, `HELPER_WORDS`, `SWITCH_WORDS`, `WANTS_IDEAS`, `WANTS_WHERE`, `WANTS_STATUS`, `STATUS_ALONE`, `WANTS_PASS`, `ASKS_HOW`, `PRONOUN_OBJECT`, `WANTS_WHY`, `WHERE_WORDS`, `ABOUT_CHORES`, `FOLLOWS_A_CHORE`, `FOLLOW_UP_ASKS`, `CHORE_FRESH_SECONDS`, `FILE_WORDS`, `YOU_HANDLED`, `HELPER_DOES`, `PLACE_SAID`, `ASKS_FOR_WORK`, `OWN_THINGS`, `WANTS_ANSWER`, `NO_WORDS`, `WANTS_PLACE`, `WANTS_EVERYTHING`, `WANTS_ON`, `WANTS_OFF`, `TROUBLE`, `DELETE_AGENT`, `PICK_AGENT_TO_DELETE`, `FIX_AGENT`, `FIX_IT`, `LEAVE_IT`, `SWITCH_IT_ON`, `DELETE_IT`, `KEEP_IT`, `SPOT_KINDS`, `MEASURED_JOBS`, `FOLLOW_UPS`, `FIRST_PASS`, `GO_THROUGH`, `ONLY_NEW`, `ALL_NOW`, `LEAVE_THEM`, `CARRY_ON`, `CARRY_ON_YES`, `DROP_IT`, `RULE_FROM_MOVE`, `CHANGE_THE_RULE`, `JUST_THIS_ONE`, `FILE_PARTS`, `CHANGED_HELPERS`, `CHANGED_TOLD`, `NEEDS_TALKING`, `NoirEngine` (adds `follow_up`, `follow_up_words`, `after_answer`, `pictures`, and `pending_lookup`, `found` for the web; `folderwatch`, `designer`, `builder`, `planner`, and for its own questions `going_through`, `all_asked`, `carry_asked`, `ruling`, `rule_asked`, `rule_refused`, `changed_off`, `changed_over`; outside the contract: `ask_again` for Auto, `setup_state` and `setup_begin` for the first run, `details`, `chore_agents`, `chore_done`, `chore_doing` and `undo_move` for the chores lists; `designs`: whether a helper may be worked out with a model) |
@@ -1401,8 +1712,8 @@ variables inside a function do not need listing.
 | `concierge/ui/mini.py` | UI | `MINI_SIZE`, `EDGE_GAP`, `DISC_SHARE`, `FRAMES`, `FRAME_SECONDS`, `RESTING`, `BRIGHT`, `FADE_STEP`, `FULL_SCREEN_CHECK_SECONDS`, `IDLE`, `WORKING`, `ASKING`, `BLINK_SECONDS`, `BLINK_DIM`, `LILAC`, `WHITE`, `is_click`, `premultiplied`, `draw_frames`, `Mini` (`blink`) |
 | `concierge/ui/tray.py` | UI | `ICON_SIZE`, `INK`, `DOTS`, `tray_picture`, `Tray` |
 | `concierge/ui/web/` | UI | `today.html`, `today.css`, `today.js` (full window, global `today.refresh()`, `today.show`, `today.closeMenus`, `today.redraw`, `today.spotTried`, `today.chatsArrived`, `today.ui`), `help.js` (global `helpPage`: Help me and Who are you), `about.js` (global `aboutPage`: About you and the first two minutes), `setup.js` (global `setupPage`: the first run's setup page), `chores.js` (global `choresPage`: the Chores page), `room.js` (global `roomPage`: What I see and Reservations), `discover.js` (global `discover`: the Agents page and parts it shares), `models.js` (global `modelPage`: the model menu and the Models page; `modelPage.loadUsage` and `modelPage.openUsage` for the usage meter), `spot.html`, `spot.css`, `spot.js` (the Spot, global `spot.open`), `glass.html`, `glass.css`, `glass.js` (the drawer, with its own `app.onEvent`, `app.mirror`, `app.shown`, `app.refresh`), `fonts/`, `vendor/` (KaTeX and highlight.js, for maths and code offline), `style.css`, `app.js`; JavaScript globals `app.onEvent(event)`, `app.mirror(state)`, `app.shown()` (called by `ChatHub` and `Overlay`), `app.say`, `app.prefill`, `app.toggleAgent`, `app.deleteAgent`, `app.openChat`, `app.deleteChat`, `app.attach`, `app.setModelName` and `app.addRecipe` (called by today.js, discover.js and models.js); window event `engine-event` |
-| `concierge/execution.py` | Engine | `DOCUMENTS`, `WEB`, `TEXT`, `QUEUED`, `STARTED`, `STEP`, `APPROVAL`, `WORDS`, `FINISHED`, `FAILED`, `STOPPED` (the events' `type`s are "Queued", "Started", "Step", "Approval", "Text", "Finished", "Failed", "Stopped"), `TOP_PASSAGES`, `NOTE_CHARS`, `MODEL_NAME`, `NO_OLLAMA`, `NO_MODEL`, `WENT_WRONG`, `HOW_TO_ANSWER`, `FROM_EXCERPTS`, `NOT_YET`, `Runtime` (`state`, `way`, `start`, `answer`, `stop`; `runs`, `tell`) |
-| `concierge/ui/workspace/__init__.py` | UI | `PAGES`, `PAGE`, `WORKSPACE_TITLE`, `WORKSPACE_APP_ID`, `PAGE_COLOUR`, `OPEN_SHARE`, `SMALLEST`, `SAMPLES`, `NO_RUNTIME`, `missing`, `open_size`, `Bridge` (a page calls its `load`, `save`, `pick`, `samples`, `runtime`, `start`, `answer`, `stop`; it calls the page's `noir.store.heard(event)`), `main`; sample documents in `samples/studies/`; command `python -m concierge.ui.workspace [--practice] [--check] [--debug]` |
+| `concierge/execution.py` | Engine | `DOCUMENTS`, `WEB`, `TEXT`, `QUEUED`, `STARTED`, `STEP`, `APPROVAL`, `WORDS`, `FINISHED`, `FAILED`, `STOPPED` (the events' `type`s are "Queued", "Started", "Step", "Approval", "Text", "Finished", "Failed", "Stopped"), `TOP_PASSAGES`, `NOTE_CHARS`, `MODEL_NAME`, `NO_OLLAMA`, `NO_MODEL`, `WENT_WRONG`, `HOW_TO_ANSWER`, `FROM_EXCERPTS`, `NOT_YET`, `MATERIAL_CHARS`, the stages `GIVEN`, `FOLDER`, `FIND`, `SEARCH`, `WRITE`, `QUEUE` and `STAGES`, `MAX_TOLD`, `EXCERPT_CHARS`, `MAX_RESULTS_TOLD`, for a web task `PAGES`, `FEEDS`, `QUERY_NOTE`, `QUERY_SCHEMA`, `MAX_QUERY_CHARS`, `MAX_QUERY_WORDS`, `NEWS_WORDS`, `DATE_WORDS`, `SEARCH_AGAIN_SECONDS`, `WEB_RESULTS`, `WEB_PICKS`, `WEB_SPARES`, `WEB_ENOUGH`, `NOTE_LINES`, `LINE_CHARS`, `NOTE_TOKENS`, `PLAIN_TOKENS`, `OTHER_TOKENS`, `PAGE_TOKENS`, `NOTES_TOKENS`, `ASK_CHARS`, `RECENT`, `RECENT_DAYS`, `OLDER`, `NOTHING_NEWER`, `SNIPPETS_TOLD`, `PAGE_EXCERPT`, `OPEN_WAIT`, `FROM_NOTES`, `NOTES_ARE`, `SNIPPETS_ARE`, `MAX_POINTS`, `POINT_CHARS`, `MISSING_LABEL`, `NONE_OPENED`, `NOTHING_SAID`, `SOURCES_HEAD`, `WHY_NOT_OPENED`, `A_NUMBER`, `A_LINK`, `MONTHS`, for what goes with a task `GIVEN_CHARS`, `GIVEN_TOKENS`, `LEAST_READ`, `CUT_SHORT`, `CUT_UNCOUNTED`, `NOT_READ`, `DOCS_TOKENS`, `FILE_SHARE`, `WHOLE`, `PART_OF_EACH`, `SOME_FILES`, for a text that was not given `REWORKS`, `REWORKS_KO`, `POINTS_AT`, `BARE_WORDS`, `THERE_WORDS`, `TEXT_THERE`, `TEXT_THERE_SCHEMA`, `NO_TEXT_GIVEN`, `YES`, `CAUTION`, `NO`, `ASKS_THE_WEB`, `WHY_FITS`, `fit` (whether an agent can do a task: `fit`, `way`, `why`, `line`, `needs`, `said`), `Runtime` (`state`, `way`, `start`, `answer`, `stop`; `runs`, `tell`) |
+| `concierge/ui/workspace/__init__.py` | UI | `PAGES`, `PAGE`, `WORKSPACE_TITLE`, `WORKSPACE_APP_ID`, `PAGE_COLOUR`, `OPEN_SHARE`, `SMALLEST`, `SAMPLES`, `NO_RUNTIME`, `missing`, `open_size`, `Bridge` (a page calls its `load`, `save`, `pick`, `pick_files`, `describe`, `fit`, `samples`, `open_link`, `open_file`, `runtime`, `start`, `answer`, `stop`; it calls the page's `noir.store.heard(event)` and, for files dropped on the window, `noir.brief.dropped(told)`), `main`; sample documents in `samples/studies/`; command `python -m concierge.ui.workspace [--practice] [--check] [--debug]` |
 | `concierge/ui/workspace/saved.py` | UI | `FILE_NAME`, `MAX_BYTES`, `saved_path`, `SavedWorkspace` (`kept`, `read`, `write`) |
 | `concierge/ui/workspace/cast.py` | UI | `PARTS_FILE`, `SIZE`, `FIXED`, `HAIRS`, `COATS`, `STYLES`, `EYES`, `MOUTHS`, `PROPS`, `POSES`, `FRINGE`, `Grid`, `back`, `body`, `head`, `eyes`, `mouth`, `prop`, `parts`, `compose`, `inks`, `as_script`, `sheet`, `main`; command `python -m concierge.ui.workspace.cast [sheet.png]` |
-| `concierge/ui/workspace/web/` | UI | `index.html`, `noir.css`, `parts.js` (global `castParts`, written by cast.py); one JavaScript global `noir`, a part from each script: `cast.js` (`noir.cast`: `dress`, `pose`, `look`, `pick`), `store.js` (`noir.store`: the catalogs `CAPABILITIES`, `EXECUTION`, `MODELS`, `PRIORITIES`, `RESOURCE_KINDS`, `SPACE_COLOURS`, `LIFECYCLE`, `TASK_STATUS`, `AGENT_STATUS`, `SECTIONS`, `SPANS`; the questions and the changes listed at its end, among them `runtime`, `canStart`, `startTask`, `heard`, `answerRun`, `stopRun`, `approve`, `sendBack`, and for the starters `quietly`, `starter`, `setStarter`, `intro`, `setIntro`, `placeOf`; saved fields `starter` and `intro` on the workspace, `home` on a Space, `look`, `template` and `starter` on an agent, `suggested` on a task, `sample`, `shipped` and `starter` on a resource), `starter.js` (`noir.starter`: `TEMPLATES`, `ORDER`, `SPACE`, `WELCOME`, `CLOSING`, `STEPS`, `FIRST`, `provision`, `addMissing`, `missing`, `restore`, `agentOf`, `taskOf`, `home`, `step`, `status`, `next`, `skip`, `skipAll`, `close`, `restart`, `run`, `useFolder`, `suggestion`), `guide.js` (`noir.guide`: `card`), `kit.js` (`noir.kit`: `el`, `button`, `icon`, `sync`, `status`, `avatar`, `field`, `input`, `textarea`, `select`, `choices`, `toast`, `dialog`, `confirm`, `menu`, `draggable`, `droppable`), `blocks.js` (`noir.blocks`: `agent`, `task`, `resource`, `output`, `spaceCard`, `spacePlace`, `more`, `give`, `startRow`, `told`, `can`), `forms.js` (`noir.forms`: `space`, `agent`, `task`, `resource`, `addAgents`, `collaborate`), `inspector.js` (`noir.inspector`: `render`, `leave`), `pages.js` (`noir.pages`: `render`), `command.js` (`noir.command`: `open`, `close`, `isOpen`), `app.js` (`noir.app`: `go`, `select`, `open`, `render`, `route`, `selected`); saved as `workspace.json` in the data folder; played without a page by `tests/workspace_starters.js` |
+| `concierge/ui/workspace/web/` | UI | `index.html`, `noir.css`, `parts.js` (global `castParts`, written by cast.py); one JavaScript global `noir`, a part from each script: `cast.js` (`noir.cast`: `dress`, `pose`, `look`, `pick`), `store.js` (`noir.store`: the catalogs `CAPABILITIES`, `EXECUTION`, `MODELS`, `PRIORITIES`, `RESOURCE_KINDS`, `SPACE_COLOURS`, `LIFECYCLE`, `TASK_STATUS`, `AGENT_STATUS`, `SECTIONS`, `SPANS`; the questions and the changes listed at its end, among them `runtime`, `canStart`, `startTask`, `heard`, `answerRun`, `stopRun`, `approve`, `sendBack`, and for the starters `quietly`, `starter`, `setStarter`, `intro`, `setIntro`, `placeOf`, `taskState` for what a task is said to be, and `RUNS_KEPT`; saved on a run `stages`, `began`, `last`, and on each of its steps `stage`, `detail`, `at`; saved fields `material`, `note` and `way` on a result, `starter` and `intro` on the workspace, `home` on a Space, `look`, `template` and `starter` on an agent, `suggested` and `brief` (what was asked, whole) on a task, `sample`, `shipped` and `starter` on a resource), `giving.js` (`noir.giving`: `MAX_TITLE`, `LONG_PASTE`, `LONG_LINES`, `titleOf`, `isLong`, `words`, `pasted`, `fromSpace`, `fromComputer`, `add`, `briefFor`, `busy`, `rank`, `grants`, `give`), `brief.js` (`noir.brief`: `open`, `close`, `dropped`, `isOpen`), `starter.js` (`noir.starter`: `TEMPLATES`, `ORDER`, `SPACE`, `WELCOME`, `CLOSING`, `STEPS`, `FIRST`, `provision`, `addMissing`, `missing`, `restore`, `agentOf`, `taskOf`, `home`, `step`, `status`, `next`, `skip`, `skipAll`, `close`, `restart`, `run`, `useFolder`, `suggestion`), `guide.js` (`noir.guide`: `card`), `reading.js` (`noir.reading`: `blocks`, `inline`, `diff`, `count`, `trail`, `versions`, `of`, `lead`, `MAX_DIFF_WORDS`), `review.js` (`noir.review`: `page`, `prose`, `open`), `kit.js` (`noir.kit`: `el`, `button`, `icon`, `sync`, `seconds`, `since`, `status`, `avatar`, `field`, `input`, `textarea`, `select`, `choices`, `toast`, `dialog`, `confirm`, `menu`, `draggable`, `droppable`), `blocks.js` (`noir.blocks`: `agent`, `task`, `resource`, `output`, `spaceCard`, `spacePlace`, `more`, `give`, `startRow`, `question`, `trail`, `told`, `can`), `forms.js` (`noir.forms`: `space`, `agent`, `task`, `resource`, `addAgents`, `collaborate`), `inspector.js` (`noir.inspector`: `render`, `leave`, `record`), `pages.js` (`noir.pages`: `render`), `command.js` (`noir.command`: `open`, `close`, `isOpen`), `app.js` (`noir.app`: `go`, `select`, `open`, `review`, `render`, `route`, `selected`); saved as `workspace.json` in the data folder; played without a page by `tests/workspace_starters.js`, `tests/workspace_review.js`, `tests/workspace_progress.js` and `tests/workspace_brief.js`; the engine's side of a task is tested in `tests/test_execution.py`, `tests/test_web_task.py`, `tests/test_web_pages.py` and `tests/test_task_material.py` |

@@ -19,7 +19,9 @@ window.noir.app = (() => {
   let chosen = null;
   let drawn = "";
 
-  const here = () => { const [name, id] = route.split("/"); return name === "space" ? id : ""; };
+  // The Space the screen is about: its own page, or the review of one of its tasks.
+  const reviewing = () => { const [name, id] = route.split("/"); return name === "review" ? store.task(id) : null; };
+  const here = () => { const [name, id] = route.split("/"); return name === "space" ? id : reviewing() ? reviewing().space : ""; };
 
   function remember() {
     // The address keeps the screen that is open. Where it can't be written, going there still works.
@@ -78,12 +80,14 @@ window.noir.app = (() => {
   function top() {
     const one = here() && store.space(here());
     const label = (NAV.find(([key]) => key === route.split("/")[0]) || NAV[0])[1];
-    const crumb = one ? [button("crumb", "Spaces", () => go("spaces")), el("span", "crumb-gap", "/"), el("span", "crumb now", one.name)] : [el("span", "crumb now", label)];
+    const crumb = !one ? [el("span", "crumb now", label)] : reviewing()
+      ? [button("crumb", "Spaces", () => go("spaces")), el("span", "crumb-gap", "/"), button("crumb", one.name, () => go(`space/${one.id}`)), el("span", "crumb-gap", "/"), el("span", "crumb now", "Review")]
+      : [button("crumb", "Spaces", () => go("spaces")), el("span", "crumb-gap", "/"), el("span", "crumb now", one.name)];
     const find = button("command-open", [icon("search"), el("span", "", "Search or run a command"), el("kbd", "", "Ctrl K")], () => command.open());
     const make = button("btn primary", [icon("plus", 14), "New"], () => menu(make, [
       { label: "Agent", icon: "agents", run: () => forms.agent(null, { space: here() }) },
       { label: "Space", icon: "spaces", run: () => forms.space() },
-      { label: "Task", icon: "task", run: () => forms.task(null, { space: here() }) },
+      { label: "Task", icon: "task", run: () => window.noir.brief.open({ space: here() }) },
     ]));
     $("top").replaceChildren(el("div", "crumbs", ...crumb), el("span", "spring"), find, make);
   }
@@ -114,8 +118,13 @@ window.noir.app = (() => {
     if ((event.ctrlKey || event.metaKey) && event.key.toLowerCase() === "k") {
       event.preventDefault();
       command.isOpen() ? command.close() : command.open();
+    } else if ((event.ctrlKey || event.metaKey) && event.key.toLowerCase() === "j" && $("layer").hidden) {
+      event.preventDefault();
+      window.noir.brief.open({ space: here() });  // give work from anywhere
     } else if (event.key === "Escape" && !event.defaultPrevented && $("layer").hidden && !command.isOpen() && !document.querySelector(".menu") && chosen) {
       select(null, null, true);
+    } else if (event.key === "Escape" && !event.defaultPrevented && $("layer").hidden && !command.isOpen() && !document.querySelector(".menu") && reviewing() && !event.target.matches("input, textarea")) {
+      go(`space/${reviewing().space}`);  // Esc leaves the review for the Space it belongs to
     }
   });
 
@@ -127,5 +136,8 @@ window.noir.app = (() => {
   store.on(render);
   store.start();
 
-  return { go, select, open, render, route: () => route, selected: () => chosen };
+  // Reading a task's result and deciding about it has a screen of its own.
+  const review = (taskId) => go(`review/${taskId}`);
+
+  return { go, select, open, review, render, route: () => route, selected: () => chosen };
 })();

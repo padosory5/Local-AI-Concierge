@@ -106,6 +106,89 @@ class Bridge:
     def save(self, text: str) -> bool:
         return self._saved.write(text)
 
+    def open_link(self, address: str) -> bool:
+        """A source on the web, opened in the user's own browser. Only a web address is taken."""
+        address = str(address or "").strip()
+        if not re.match(r"https?://[^\s]+$", address, re.IGNORECASE):
+            return False
+        import webbrowser
+
+        return bool(webbrowser.open(address))
+
+    def open_file(self, place: str) -> bool:
+        """A document a result came from, opened in the program the user has for it. Only a
+        file that is there and of a kind Noir reads as a document: never a program."""
+        from ...agents.files import SUPPORTED
+
+        path = Path(str(place or "").strip())
+        if not path.is_file() or path.suffix.lower() not in SUPPORTED - {".html", ".htm"}:  # a web page saved to disk can run scripts
+            return False
+        try:
+            if sys.platform == "win32":
+                import os
+
+                os.startfile(str(path))  # noqa: S606 - a document, checked above
+            else:
+                import subprocess
+
+                subprocess.Popen(["open" if sys.platform == "darwin" else "xdg-open", str(path)])
+        except OSError:
+            return False
+        return True
+
+    def fit(self, briefs: list) -> list:
+        """Whether each agent can do the task being written, and why: the engine's own
+        answer, the one start() gives. It needs no model, so a practice run has it too."""
+        from ...execution import fit
+
+        return [fit(brief) for brief in briefs or [] if isinstance(brief, dict)]
+
+    def describe(self, places: list) -> list:
+        """What each place on this computer is, before it goes with a task: a folder, a file
+        Noir can read, or neither, with the reason. Nothing in a file is kept: only whether
+        its beginning is words."""
+        from ...agents.files import SUPPORTED
+        from ...attachments import IMAGE_TYPES
+
+        told = []
+        for place in places or []:
+            path = Path(str(place or "").strip())
+            one = {"path": str(path), "name": path.name or str(path), "kind": "", "ok": False, "why": ""}
+            try:
+                if path.is_dir():
+                    one.update(kind="folder", ok=True)
+                elif not path.is_file():
+                    one["why"] = "It isn't there any more."
+                elif path.suffix.lower() in IMAGE_TYPES:
+                    one.update(kind="file", why="It is a picture, and agents can't read pictures from a task yet.")
+                elif path.suffix.lower() in SUPPORTED:
+                    one.update(kind="file", ok=True)
+                else:
+                    with path.open("rb") as file:
+                        words = b"\0" not in file.read(4096)
+                    one.update(kind="file", ok=words, why="" if words else "It is a kind of file Noir can't read words from.")
+            except OSError:
+                one["why"] = "It couldn't be opened."
+            told.append(one)
+        return told
+
+    def pick_files(self) -> list:
+        """The files the user chose, or none. Only their places are taken."""
+        if self._window is None:
+            return []
+        import webview
+
+        chosen = self._window.create_file_dialog(webview.FileDialog.OPEN, allow_multiple=True)
+        return [str(one) for one in chosen or []]
+
+    def _dropped(self, event: dict) -> None:
+        """Files or folders dropped on the window: their places are handed to the page,
+        which shows them as material for a task. Nothing is read or attached by the drop."""
+        files = ((event or {}).get("dataTransfer") or {}).get("files") or []
+        places = [one.get("pywebviewFullPath") for one in files if one.get("pywebviewFullPath")]
+        if places and self._window is not None:
+            self._window.evaluate_js(f"window.noir.brief.dropped({json.dumps(self.describe(places))})")
+
     def pick(self, folder: bool = True) -> str:
         """The folder or file the user chose, or nothing. Only its place is taken: nothing in it is opened."""
         if self._window is None:
@@ -166,6 +249,20 @@ def _dress(window, colour: str):
     return handler
 
 
+def _take_drops(window, bridge: Bridge) -> None:
+    """Let files and folders be dropped on the window. The window library gives a dropped
+    file its place only to a listener on this side, so the drop is listened for here."""
+    try:
+        from webview.dom import DOMEventHandler
+
+        ignore = DOMEventHandler(lambda event: None, True, True)
+        window.dom.document.events.dragenter += ignore
+        window.dom.document.events.dragover += ignore
+        window.dom.document.events.drop += DOMEventHandler(bridge._dropped, True, True)
+    except Exception:  # an older window library: choosing files still works
+        pass
+
+
 def main(argv: list[str] | None = None) -> int:
     parser = argparse.ArgumentParser(prog="concierge.ui.workspace", description="Noir's workspace window")
     parser.add_argument("--practice", action="store_true", help="keep nothing: what is made is gone when the window closes")
@@ -192,5 +289,6 @@ def main(argv: list[str] | None = None) -> int:
                                    min_size=SMALLEST, background_color=PAGE_COLOUR, text_select=True)
     bridge._window = window
     window.events.before_show += _dress(window, PAGE_COLOUR)
+    window.events.loaded += lambda: _take_drops(window, bridge)
     webview.start(debug=args.debug)  # nothing listens for the close: X closes it and the program ends
     return 0

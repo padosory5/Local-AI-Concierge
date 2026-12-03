@@ -30,8 +30,6 @@ window.noir.inspector = (() => {
 
   const x = (title, run) => button("icon-btn", icon("close", 14), (event) => { event.stopPropagation(); run(); }, title);
 
-  let noting = "";  // the task whose result is being sent back with a note
-
   function sources(list) {
     return list.map((source) => el("div", "source", el("b", "", source.quote || source.path), source.quote ? el("span", "", `  ${source.path}`) : null));
   }
@@ -40,29 +38,35 @@ window.noir.inspector = (() => {
     // One run, as the engine told it: each step with its time, a question if one is
     // waiting, and the answer's words as they are written.
     const going = !run.ended;
-    const steps = run.steps.map((step) => el("div", "step-line", el("time", "", time(step.when)), el("span", "", step.text)));
     const ask = run.approval && el("div", "approval", el("b", "", run.approval.text), el("p", "", run.approval.detail),
       el("div", "row-actions", button("btn small", run.approval.no, () => store.answerRun(run.id, false)), button("btn small primary", run.approval.yes, () => store.answerRun(run.id, true))));
     const end = { failed: run.error, stopped: run.error || "Stopped before it finished." }[run.state];
     const how = run.seconds ? quiet(`${run.model || "The model"} \u00b7 ${run.seconds} s \u00b7 on this computer`) : null;
-    return part(going ? "This run" : "Last run", ...steps, ask, going && run.text ? el("div", "draft", run.text) : null,
+    return part(going ? "This run" : "Last run", blocks.trail(run, "full"), ask, going && run.text ? el("div", "draft", run.text) : null,
       end ? el("p", `part-quiet${run.state === "failed" ? " bad" : ""}`, end) : null, how, run.note ? quiet(`You had said: ${run.note}`) : null);
   }
 
+  function record(run) {
+    // One run from before, folded: when it was, how it ended and how long it took; opened, its whole trail.
+    const word = { review: "Finished", done: "Approved", failed: "Failed", stopped: "Stopped" }[run.state] || "Running";
+    const node = el("details", "run-record", el("summary", "", el("span", `status ${run.state === "failed" ? "bad" : run.state === "stopped" ? "off" : "done"}`, word),
+      el("span", "block-meta", `${day(run.started)}, ${time(run.started)}${run.seconds ? ` \u00b7 ${run.seconds} s` : ""}`)),
+      blocks.trail(run, "full"), run.note ? quiet(`You had said: ${run.note}`) : null, run.error ? quiet(run.error) : null);
+    node.addEventListener("toggle", () => { if (node.open) opened.add(run.id); else opened.delete(run.id); });
+    node.open = opened.has(run.id);
+    return node;
+  }
+  const opened = new Set();  // the records the user has unfolded, so drawing the panel again doesn't fold them
+
   function outputPart(one, result) {
+    // The panel shows that there is a result and how it begins; reading it and deciding
+    // about it is the review page's, where there is room. Its buttons come first, so they are never under the text.
     const review = one.status === "review";
-    const note = input("", "What should be different?");
-    const send = async () => {
-      const answer = await store.sendBack(one.id, note.value);
-      if (answer.ok) noting = "";
-      else if (answer.why) toast(answer.why);
-    };
-    note.addEventListener("keydown", (event) => { if (event.key === "Enter") send(); });
-    const actions = !review ? null : noting === one.id
-      ? el("div", "input-row", note, button("btn primary", "Send back", send))
-      : el("div", "row-actions", button("btn small", "Send back", () => { noting = one.id; app().render(); }), button("btn small primary", "Approve", () => store.approve(one.id)));
-    if (review && noting === one.id) requestAnimationFrame(() => note.focus());
-    return part("Output", el("div", "draft", result.text), ...sources(result.sources || []), actions);
+    const versions = store.artifactsOf(one.id).length;
+    return part(review ? "Result to review" : "Result",
+      el("div", "row-actions start", button(`btn small${review ? " primary" : ""}`, review ? "Open the review" : "Read the result", () => app().review(one.id)),
+        review ? button("btn small", "Approve", () => store.approve(one.id)) : null, versions > 1 ? el("span", "block-meta", `${versions} versions`) : null),
+      el("div", "draft short", window.noir.reading.lead(result.text)));
   }
 
   async function remove(what, name, run, extra = "") {
@@ -93,8 +97,8 @@ window.noir.inspector = (() => {
       label: "Agent", title: one.name,
       head: el("div", "who", avatar(one, "lg"), el("div", "who-words", el("div", "who-name", one.name), el("div", "who-role", one.role || "No description yet"), status("agent", state))),
       body: [
-        part("Current task", ...(tasks.length ? tasks.map((task) => link("task", task.id, icon("task"), task.title, status("task", task.status))) : [quiet("No task.")]),
-          idea && spaces.length ? button("btn small", [icon("plus", 14), `Try: ${idea.title}`], () => forms.task(null, { space: home, title: idea.title, agent: one.id, bring: idea.bring }), "Make this a task for it") : null),
+        part("Current task", ...(tasks.length ? tasks.map((task) => link("task", task.id, icon("task"), task.title, status("task", store.taskState(task)))) : [quiet("No task.")]),
+          idea && spaces.length ? button("btn small", [icon("plus", 14), `Try: ${idea.title}`], () => window.noir.brief.open({ space: home, text: idea.title, agent: one.id }), "Give it this as a task") : null),
         part("Capabilities", ...(one.capabilities.length ? [el("div", "tags", ...blocks.can(one))] : [quiet("None chosen yet.")]),
           later.length ? quiet(`${later.join(" and ")} can't be used for a task yet.`) : null),
         part("Spaces and what it may use", ...places, elsewhere.length ? add : null, spaces.length ? null : quiet("Not in any Space. An agent only works inside a Space.")),
@@ -129,10 +133,13 @@ window.noir.inspector = (() => {
     const members = store.members(one.space);
     const files = store.attached(one.id);
     const free = store.resourcesIn(one.space).filter((file) => !files.includes(file));
+    // A task whose run is waiting (for a yes, or its turn) has not got to Running yet, whatever was pressed.
+    const state = store.taskState(one);
+    const stage = state === one.status ? one.status : "assigned";
     const steps = el("div", "lifecycle", ...store.LIFECYCLE.map((key) => {
-      const at = store.LIFECYCLE.indexOf(one.status);
+      const at = store.LIFECYCLE.indexOf(stage);
       const mine = store.LIFECYCLE.indexOf(key);
-      return el("span", `step${at >= 0 && mine < at ? " past" : ""}${key === one.status ? " now" : ""}`, store.TASK_STATUS[key]);
+      return el("span", `step${at >= 0 && mine < at ? " past" : ""}${key === stage ? " now" : ""}`, store.TASK_STATUS[key]);
     }));
     const give = select([["", "Unassigned"], ...members.map((member) => [member.id, member.name])], who ? who.id : "");
     give.disabled = !store.open(one);
@@ -145,8 +152,9 @@ window.noir.inspector = (() => {
     add.addEventListener("change", () => { if (add.value) store.attach(add.value, one.id); });
     const priority = select(Object.entries(store.PRIORITIES), one.priority);
     priority.addEventListener("change", () => store.updateTask(one.id, { priority: priority.value }));
-    const off = store.LIFECYCLE.includes(one.status) ? null : status("task", one.status);
+    const off = store.LIFECYCLE.includes(state) ? null : status("task", state);
     const run = store.runOf(one.id) || store.runsOf(one.id)[0];
+    const earlier = store.runsOf(one.id).filter((other) => other !== run);
     const result = store.artifactsOf(one.id)[0];
     return {
       label: "Task", title: one.title,
@@ -154,7 +162,8 @@ window.noir.inspector = (() => {
       body: [
         part("Status", steps, blocks.startRow(one, true)),
         run ? runPart(run) : null,
-        result && (one.status === "review" || one.status === "completed") ? outputPart(one, result) : null,
+        earlier.length ? part("Earlier runs", ...earlier.map(record)) : null,
+        result ? outputPart(one, result) : null,
         part("Assigned to", who ? link("agent", who.id, avatar(who, "md"), who.name, status("agent", store.agentStatus(who))) : null, give, members.length ? null : quiet("This Space has no agents yet.")),
         part("Resources", ...files.map((file) => link("resource", file.id, resourceIcon(file.kind), file.name, x("Detach", () => store.detach(file.id, one.id)))), free.length ? add : null, files.length || free.length ? null : quiet("This Space has no resources yet.")),
         part("Details", fact("Space", space ? space.name : ""), el("div", "fact", el("span", "fact-label", "Priority"), priority), fact("Created", `${day(one.created)}, ${time(one.created)}`)),
@@ -183,7 +192,7 @@ window.noir.inspector = (() => {
           one.sample ? quiet(one.shipped ? "Made-up documents that come with Noir, for trying things out. Nothing in them is real." : "Sample text that comes with Noir, for trying things out. It is not yours.") : null,
           quiet("Noir keeps where it is. Nothing in it is opened until an agent with access works on a task.")),
         part("Who may use it", ...users.map((member) => link("agent", member.id, avatar(member, "md"), member.name, x("Take this away", () => store.revoke(one.id, member.id)))), others.length ? add : null, users.length ? null : quiet(`No agent yet. Access is given per Space: this one belongs to ${space ? space.name : "its Space"}.`)),
-        part("Attached to", ...(tasks.length ? tasks.map((task) => link("task", task.id, icon("task"), task.title, status("task", task.status))) : [quiet("No task.")])),
+        part("Attached to", ...(tasks.length ? tasks.map((task) => link("task", task.id, icon("task"), task.title, status("task", store.taskState(task)))) : [quiet("No task.")])),
       ],
       foot: [el("span", "spring"), button("btn danger-quiet", "Remove", () => remove("this resource", one.name, () => { app().select(null); store.deleteResource(one.id); }, "The folder or file itself is not touched."))],
     };
@@ -236,11 +245,11 @@ window.noir.inspector = (() => {
       head: el("div", "who", el("span", "block-icon big", icon("output")), el("div", "who-words", el("div", "who-name", one.name),
         el("div", "who-role", `${one.by} \u00b7 ${day(one.created)}, ${time(one.created)}`), el("span", `status ${one.state === "approved" ? "done" : one.state === "review" ? "wait" : "off"}`, { review: "To review", approved: "Approved" }[one.state] || "Earlier"))),
       body: [
-        part("Result", el("div", "draft tall", one.text)),
+        part("Result", el("div", "draft tall drawn", window.noir.review.prose(one.text))),
         one.sources && one.sources.length ? part("Where it came from", ...sources(one.sources)) : null,
-        part("From", what ? link("task", what.id, icon("task"), what.title, status("task", what.status)) : quiet("Its task has been deleted."), who ? link("agent", who.id, avatar(who, "md"), who.name) : quiet(one.by)),
+        part("From", what ? link("task", what.id, icon("task"), what.title, status("task", store.taskState(what))) : quiet("Its task has been deleted."), who ? link("agent", who.id, avatar(who, "md"), who.name) : quiet(one.by)),
       ],
-      foot: [copy, what && what.status === "review" && one.state === "review" ? button("btn primary", "Approve", () => store.approve(what.id)) : null, el("span", "spring"),
+      foot: [copy, what ? button("btn primary", "Open the review", () => app().review(what.id)) : null, el("span", "spring"),
         button("btn danger-quiet", "Delete", () => remove("this output", `\u201c${one.name}\u201d`, () => { app().select(null); store.deleteArtifact(one.id); }))],
     };
   }
@@ -262,5 +271,5 @@ window.noir.inspector = (() => {
     body.scrollTop = scrolled;
   }
 
-  return { render, leave };
+  return { render, leave, record };
 })();

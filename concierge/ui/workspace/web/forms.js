@@ -99,33 +99,26 @@ window.noir.forms = (() => {
     });
   }
 
-  function task(existing, { space: inSpace = "", title: suggested = "", agent: forAgent = "", bring = "" } = {}) {
-    // A suggestion fills in the title and who it is for, and says what the task needs with it. Nothing is made until Create.
-    const spaces = store.all("spaces");
-    if (!spaces.length) return toast("Make a Space first: a task belongs to one.");
-    const title = input(existing ? existing.title : suggested, "What needs doing?");
-    const about = textarea(existing ? existing.description : "", bring || "Anything that makes it clear when it is done.", bring ? 5 : 3);
-    const priority = choices(Object.entries(store.PRIORITIES), existing ? existing.priority : "normal");
-    const where = select(spaces.map((one) => [one.id, one.name]), existing ? existing.space : inSpace || spaces[0].id);
-    const who = select([], "");
-    const people = () => {
-      const members = store.members(where.value);
-      who.replaceChildren(...[["", "Nobody yet"], ...members.map((one) => [one.id, one.name])].map(([value, label]) => { const option = el("option", "", label); option.value = value; return option; }));
-    };
-    where.addEventListener("change", people);
-    people();
-    if (forAgent && store.membership(where.value, forAgent)) who.value = forAgent;
+  function task(existing, given = {}) {
+    // A new task is given through the Brief. This is for changing one that exists: what
+    // was asked, in one piece when it was written as one, and how much it matters.
+    if (!existing) return window.noir.brief.open(given);
+    const whole = existing.brief ? textarea(existing.brief, "What do you need?", 7) : null;
+    const title = input(existing.title, "What needs doing?");
+    const about = textarea(existing.description, "Anything that makes it clear when it is done.", 3);
+    const priority = choices(Object.entries(store.PRIORITIES), existing.priority);
     dialog({
-      title: existing ? "Edit task" : "New task",
-      note: existing ? "" : "Assigning a task doesn't start it.",
-      body: [field("Title", title), field("Description", about, "Optional"), field("Priority", priority), existing ? null : field("Space", where), existing ? null : field("Assign to", who, "Only agents in that Space.")],
+      title: "Edit task",
+      wide: Boolean(whole),
+      body: [...(whole ? [field("What you asked", whole)] : [field("Title", title), field("Description", about, "Optional")]), field("Priority", priority)],
       actions: [{ label: "Cancel" }, {
-        label: existing ? "Save" : "Create task", kind: "primary", run() {
+        label: "Save", kind: "primary", run() {
+          if (whole) {
+            if (!whole.value.trim()) { whole.focus(); return false; }
+            return store.updateTask(existing.id, { ...window.noir.giving.titleOf(whole.value), brief: whole.value.trim(), priority: priority.value });
+          }
           if (!title.value.trim()) { title.focus(); return false; }
-          if (existing) return store.updateTask(existing.id, { title: title.value.trim(), description: about.value.trim(), priority: priority.value });
-          const made = store.createTask({ space: where.value, title: title.value, description: about.value, priority: priority.value });
-          if (who.value) store.assign(made.id, who.value);
-          app().select("task", made.id);
+          store.updateTask(existing.id, { title: title.value.trim(), description: about.value.trim(), priority: priority.value });
         },
       }],
     });

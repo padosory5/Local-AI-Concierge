@@ -357,7 +357,30 @@ def brave(question: str, key: str, get=requests.get) -> list[dict]:
             for row in reply.json().get("web", {}).get("results", [])]
 
 
-def search(question: str, key: str | None = None, brave=brave) -> list[dict]:
+GLUE_TITLE, GLUE_BODY = 12, 40  # letters of another result's title or snippet that show where it begins inside this one
+
+
+def unglued(rows: list[dict]) -> list[dict]:
+    """The rows with each title and snippet cut back to its own. The free search now and then
+    hands back a row whose title is its own followed by other rows' titles, and its snippet
+    followed by theirs: a complaint quoted from one site was listed under another's name
+    (3 Dec 2026). Where another row's title, or the start of its snippet, begins inside this
+    one, the rest was never this row's."""
+    def cut(mine: str, others: list[str], whole: bool, enough: int) -> str:
+        # Another row's whole title, or the first letters of its snippet, found past this one's start.
+        ends = [at for other in others if len(other) >= enough and (at := mine.find(other if whole else other[:enough], 1)) > 0]
+        return mine[:min(ends)].strip() if ends else mine
+
+    cleaned = [dict(row) for row in rows]
+    for _ in range(2):  # twice: a row glued onto another glued row is found once that one is cut
+        for at, row in enumerate(cleaned):
+            others = [other for number, other in enumerate(cleaned) if number != at]
+            row["title"] = cut((row.get("title") or "").strip(), [(other.get("title") or "").strip() for other in others], True, GLUE_TITLE)
+            row["body"] = cut((row.get("body") or "").strip(), [(other.get("body") or "").strip() for other in others], False, GLUE_BODY)
+    return cleaned
+
+
+def search(question: str, key: str | None = None, brave=brave, results: int = MAX_RESULTS) -> list[dict]:
     key = search_key() if key is None else key
     if key:
         try:
@@ -370,8 +393,8 @@ def search(question: str, key: str | None = None, brave=brave) -> list[dict]:
     failed = None
     for engine in SEARCH_ENGINES:
         try:
-            if rows := DDGS().text(question, max_results=MAX_RESULTS, backend=engine):
-                return rows
+            if rows := DDGS().text(question, max_results=results, backend=engine):
+                return unglued(rows)
         except Exception as exc:
             failed = exc
     if failed:
@@ -380,8 +403,28 @@ def search(question: str, key: str | None = None, brave=brave) -> list[dict]:
 
 
 TAGS_TO_DROP = re.compile(r"<(script|style|noscript|svg|nav|footer|header|aside)\b.*?</\1\s*>", re.I | re.S)
+# A script or a style sheet that never ends: a big page is cut off at PAGE_BYTES, often in the
+# middle of one, and everything after its opening tag is program text, not the page's words.
+CUT_OFF = re.compile(r"<(script|style|noscript|svg)\b", re.I)
 TAG = re.compile(r"<[^>]+>")
 BLOCK_END = re.compile(r"</(p|div|li|h[1-6]|tr|br|section|article|td|th|dd|dt|title|head)\s*>|<br\s*/?>", re.I)
+ARTICLE = re.compile(r"<(article|main)\b.*?</\1\s*>", re.I | re.S)
+ARTICLE_CHARS = 400  # an <article> with fewer words than this is a teaser, and the whole page is read
+META_TAG = re.compile(r"<meta\b[^>]*>", re.I)
+META_ATTR = re.compile(r"([\w:.-]+)\s*=\s*(\"[^\"]*\"|'[^']*')")
+CHARSET = re.compile(r"charset\s*=\s*[\"']?\s*([\w.:-]+)", re.I)
+# Where a page says, for programs to read, when it was published. Nothing else is taken for a
+# date: not a date in its words, not the first <time> tag (often a comment's or today's).
+PUBLISHED_NAMES = ("article:published_time", "og:article:published_time", "datepublished", "date", "dc.date",
+                   "dc.date.issued", "pubdate", "publishdate", "publish-date", "parsely-pub-date", "sailthru.date")
+UPDATED_NAMES = ("article:modified_time", "og:updated_time", "datemodified", "last-modified")
+JSON_PUBLISHED = re.compile(r"\"datePublished\"\s*:\s*\"([^\"]+)\"")
+JSON_UPDATED = re.compile(r"\"dateModified\"\s*:\s*\"([^\"]+)\"")
+ISO_DAY = re.compile(r"(?<!\d)((?:19|20)\d\d)-(\d\d)-(\d\d)(?!\d)")  # "2026-12-01T08:00" too: no word edge after the day
+PUBLISHED, UPDATED = "published", "updated"  # which of its own two dates a page gave
+READ, BLOCKED, EMPTY, SKIPPED, UNREACHED = "read", "blocked", "empty", "skipped", "unreached"
+OPEN_CHARS = 6000  # of a page opened for a task: about 1,500 tokens of English, well inside the built-in model's room
+NEWS_RESULTS = 8
 
 
 def page_text(html_text: str) -> str:
@@ -389,6 +432,11 @@ def page_text(html_text: str) -> str:
     import html as entities
 
     text = TAGS_TO_DROP.sub(" ", html_text)
+    # Every script that ends is gone by now, so one still there was cut off: of the Google
+    # News page only its first 1.5 MB arrive, ending inside a script, and 2,000 characters of
+    # JavaScript went to the model as "the page" (2 Dec 2026).
+    if cut := CUT_OFF.search(text):
+        text = text[:cut.start()]
     text = BLOCK_END.sub("\n", text)
     text = TAG.sub(" ", text)
     text = entities.unescape(text)
@@ -396,20 +444,166 @@ def page_text(html_text: str) -> str:
     return "\n".join(line for line in lines if len(line) > 1)
 
 
+def article_text(html_text: str) -> str:
+    """The words of the page's own article where it marks one (<article> or <main>), else
+    of the whole page: around an article are menus, other headlines and cookie notices."""
+    best = max((page_text(found.group(0)) for found in ARTICLE.finditer(html_text)), key=len, default="")
+    return best if len(best) >= ARTICLE_CHARS else page_text(html_text)
+
+
+def _day(text: str, today: datetime | None = None) -> str:
+    """A real day, written YYYY-MM-DD, that isn't in the future; or nothing."""
+    found = ISO_DAY.search(text or "")
+    if not found:
+        return ""
+    try:
+        day = datetime(int(found.group(1)), int(found.group(2)), int(found.group(3)))
+    except ValueError:
+        return ""
+    now = today or datetime.now()
+    return found.group(0) if 1995 <= day.year and (day - now).days < 2 else ""
+
+
+def published(html_text: str, today: datetime | None = None) -> tuple[str, str]:
+    """When a page says it was published, as (YYYY-MM-DD, PUBLISHED), or when it says it was
+    last changed, as (day, UPDATED), from what it states for programs to read; else ("", "").
+    Never worked out from its words and never guessed: no date is better than a wrong one."""
+    updated = ""
+    for tag in META_TAG.findall(html_text):
+        attrs = {key.lower(): value[1:-1] for key, value in META_ATTR.findall(tag)}
+        name = (attrs.get("property") or attrs.get("name") or attrs.get("itemprop") or "").lower()
+        if name in PUBLISHED_NAMES and (day := _day(attrs.get("content", ""), today)):
+            return day, PUBLISHED
+        if name in UPDATED_NAMES:
+            updated = updated or _day(attrs.get("content", ""), today)
+    if (found := JSON_PUBLISHED.search(html_text)) and (day := _day(found.group(1), today)):
+        return day, PUBLISHED
+    if not updated and (found := JSON_UPDATED.search(html_text)):
+        updated = _day(found.group(1), today)
+    return (updated, UPDATED) if updated else ("", "")
+
+
+def _decoded(body: bytes, content_type: str) -> str:
+    """The page's characters. A page that names no charset in its header is UTF-8 far more
+    often than not, and the library's own guess for those (ISO-8859-1) turned every dash and
+    quotation mark of a UTF-8 page into two wrong letters."""
+    stated = CHARSET.search(content_type or "") or CHARSET.search(body[:2048].decode("ascii", errors="replace"))
+    for encoding in ([stated.group(1)] if stated else []) + ["utf-8"]:
+        try:
+            return body.decode(encoding, errors="strict" if stated and encoding != "utf-8" else "replace")
+        except (LookupError, UnicodeDecodeError):
+            continue
+    return body.decode("utf-8", errors="replace")
+
+
+def _fetch(url: str, get=requests.get) -> tuple[str, str]:
+    """A page's HTML and how opening it went: READ, or why there is nothing (SKIPPED: not a
+    page to read; BLOCKED: the site said no; EMPTY: not a web page; UNREACHED: no answer)."""
+    if SKIP_PAGES.search(url):
+        return "", SKIPPED
+    try:
+        reply = get(url, timeout=PAGE_TIMEOUT, headers={"User-Agent": BROWSER_AGENT}, stream=True)
+        kind = reply.headers.get("content-type", "")
+        if not reply.ok:
+            return "", BLOCKED
+        if "html" not in kind.lower():
+            return "", EMPTY
+        return _decoded(reply.raw.read(PAGE_BYTES, decode_content=True), kind), READ
+    except Exception:
+        return "", UNREACHED
+
+
 def read_page(url: str, get=requests.get) -> str:
     """The start of a page's words, or nothing: a page that won't open or isn't a web
     page (a PDF, a video) must not stop the answer."""
-    if SKIP_PAGES.search(url):
-        return ""
     try:
-        reply = get(url, timeout=PAGE_TIMEOUT, headers={"User-Agent": BROWSER_AGENT}, stream=True)
-        if not reply.ok or "html" not in reply.headers.get("content-type", "").lower():
-            return ""
-        body = reply.raw.read(PAGE_BYTES, decode_content=True)
-        encoding = reply.encoding or "utf-8"
-        return page_text(body.decode(encoding, errors="replace"))[:PAGE_CHARS]
+        return page_text(_fetch(url, get)[0])[:PAGE_CHARS]
     except Exception:
         return ""
+
+
+@dataclass
+class Opened:
+    """One page as it was really opened: `state` is READ only when words came back, and
+    otherwise says why there are none, so nothing is ever called read that wasn't."""
+
+    url: str
+    state: str = UNREACHED
+    text: str = ""
+    date: str = ""   # YYYY-MM-DD as the page itself states it, or ""
+    dated: str = ""  # PUBLISHED or UPDATED: which of the two that date is
+
+    @property
+    def read(self) -> bool:
+        return self.state == READ
+
+
+WIKIPEDIA_PAGE = re.compile(r"^https?://([a-z-]+)\.(?:m\.)?wikipedia\.org/wiki/([^?#]+)", re.I)
+
+
+def wikipedia_page(url: str, get=_get, chars: int = OPEN_CHARS) -> Opened | None:
+    """A Wikipedia article through Wikipedia's own interface for programs, which is how it
+    asks to be read (its pages refuse a program that opens them as a browser would, so the
+    most used source of all came back "refused"). The day is that of its last change. None
+    for an address that is no article."""
+    from urllib.parse import unquote
+
+    found = WIKIPEDIA_PAGE.match(url)
+    if not found or ":" in found.group(2):  # Special:, File:, Talk: and the like are not articles
+        return None
+    try:
+        pages = get(WIKIPEDIA.format(language=found.group(1).lower()), action="query", format="json", formatversion=2,
+                    titles=unquote(found.group(2)).replace("_", " "), redirects=1, prop="extracts|revisions",
+                    explaintext=1, exlimit=1, rvprop="timestamp").get("query", {}).get("pages", [])
+    except Exception:
+        return Opened(url, UNREACHED)
+    page = pages[0] if pages else {}
+    text = "\n".join(line.strip() for line in (page.get("extract") or "").splitlines() if line.strip())
+    if len(text) < ARTICLE_CHARS:
+        return Opened(url, EMPTY)
+    day = _day(((page.get("revisions") or [{}])[0]).get("timestamp", ""))
+    return Opened(url, READ, text[:chars], day, UPDATED if day else "")
+
+
+def open_page(url: str, get=requests.get, chars: int = OPEN_CHARS) -> Opened:
+    """Open one page for a task: its article's words, the day it says it was published, and
+    whether it could be read at all. A page that opens and holds too few words to be an
+    article (a shell filled in by scripts, a cookie wall) is EMPTY, not read."""
+    if get is requests.get and (article := wikipedia_page(url, chars=chars)):
+        return article
+    html_text, state = _fetch(url, get)
+    if state != READ:
+        return Opened(url, state)
+    try:
+        text = article_text(html_text)
+        day, dated = published(html_text)
+    except Exception:
+        return Opened(url, EMPTY)
+    if len(text) < ARTICLE_CHARS:
+        return Opened(url, EMPTY)
+    return Opened(url, READ, text[:chars], day, dated)
+
+
+def news(question: str, results: int = NEWS_RESULTS) -> list[dict]:
+    """A news search, in the shape of the web search's rows plus `source` (the publication's
+    name). The day the search engine lists for an article is left behind on purpose: it is
+    worked out from "18 days ago", and of eight rows two were weeks off what the article's own
+    dateline said and one a day off what its page said (3 Dec 2026). A date comes from the
+    page itself (published), or there is none."""
+    from ddgs import DDGS
+
+    return [{"title": row.get("title") or "", "href": row.get("url") or row.get("href") or "", "body": row.get("body") or "",
+             "source": row.get("source") or ""}
+            for row in DDGS().news(question, max_results=results) or []]
+
+
+def searching() -> None:
+    """Write down that a search is leaving this computer, as look_up does for its own: on
+    What I see, and in the count of lookups."""
+    record_sent("Brave Search" if search_key() else "DuckDuckGo", "a web search")
+    _count()
+
+
 
 
 def images(question: str) -> list[dict]:
