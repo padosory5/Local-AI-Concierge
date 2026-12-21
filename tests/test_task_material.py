@@ -118,7 +118,11 @@ def test_a_short_folder_is_read_whole_whatever_words_the_task_uses(tmp_path):
     read = asked_of(model)
     assert "[1] From a.txt:" in read and "[2] From b.txt:" in read and "[3] From c.txt:" in read
     assert steps(heard)[1] == "Took all of a.txt, b.txt, c.txt: together they are short enough to read whole"
-    assert heard[-1]["text"] == "One found 64 minutes less, the other 38."  # nothing was left out, so nothing is said
+    # Every file was read whole. Nothing of the lease can be traced in the answer, which is so (the task never
+    # needed it), and is said as a check of words and figures, never as the file having been ignored.
+    first, answer = heard[-1]["text"].split("\n\n")
+    assert first.startswith("Nothing in the answer could be traced to 1 of the 3 sources it was shown: c.txt.") and "other words" in first
+    assert answer == "One found 64 minutes less, the other 38."
     assert [source["path"] for source in heard[-1]["sources"]] == ["Papers: a.txt", "Papers: b.txt"]
     # A plain question about one thing gets the whole of a short folder too.
     model = Model(form={"answer": "31 August 2027.", "used": [3]})

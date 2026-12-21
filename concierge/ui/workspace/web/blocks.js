@@ -7,7 +7,7 @@
 window.noir = window.noir || {};
 window.noir.blocks = (() => {
   const store = window.noir.store;
-  const { el, button, icon, status, avatar, resourceIcon, count, seconds, since, draggable, droppable, confirm, menu, toast } = window.noir.kit;
+  const { el, button, icon, status, avatar, resourceIcon, count, seconds, since, draggable, droppable, confirm, menu, toast, dialog, textarea } = window.noir.kit;
   const reading = window.noir.reading;
 
   function selectable(node, type, id) {
@@ -25,7 +25,7 @@ window.noir.blocks = (() => {
     return node;
   }
 
-  const runsOn = (agent) => `${store.MODELS[agent.model].label} · ${store.EXECUTION[agent.execution].label}`;
+  const runsOn = (agent) => `${store.runsOn(agent).label} · ${store.EXECUTION[agent.execution].label}`;
 
   function can(agent) {
     // What it can do, in a word each. One that can't be used for a task yet says so and is shown faint.
@@ -163,6 +163,10 @@ window.noir.blocks = (() => {
       return el("div", "found list", ...detail.items.map((one) => el("div", `found-row${one.read ? "" : " unread"}`, el("b", "", one.title), el("span", "", `${site(one.address)} · ${one.went}`))), more);
     }
     if (detail.kind === "sent") return el("div", "found", el("span", "", `Sent to the search engine: \u201c${detail.note}\u201d`));
+    // The pages picked to be opened, before any is: by title and site, as the search gave them.
+    if (detail.kind === "picked") return el("div", "found list", ...detail.items.map((one) => el("div", "found-row", el("b", "", one.title), el("span", "", site(one.address)))));
+    // One page as it goes: being read, or how it went.
+    if (detail.kind === "page") return detail.reading ? null : el("div", "found list", el("div", `found-row${detail.read ? "" : " unread"}`, el("b", "", detail.title), el("span", "", `${site(detail.address)} \u00b7 ${detail.went}`)));
     return null;  // which model wrote it is said once, under the trail
   }
 
@@ -213,14 +217,79 @@ window.noir.blocks = (() => {
         el("div", "block-actions", view.since ? el("span", "block-meta", "Working for ", since(view.since)) : null, el("span", "spring"), stop));
     }
     if (one.status === "completed" || one.status === "cancelled") return store.artifactsOf(one.id).length && !inside ? el("div", "block-actions", button("btn small", "Read the result", () => window.noir.app.review(one.id))) : null;
-    if (one.status === "review") return el("div", "block-actions", button("btn small primary", "Review", () => window.noir.app.review(one.id)), el("span", "block-meta", "Ready for your review"));
+    if (one.status === "review") {
+      // A send-back of this version that did not finish is said here too: the version is back, and Send back on it is the way on.
+      const back = store.rewriteOf(one.id);
+      const said = back && back.state === "incomplete" ? "Ready for your review. The rewrite you asked for ran out of room"
+        : back && back.state === "failed" ? "Ready for your review. The rewrite you asked for failed" : "Ready for your review";
+      return el("div", "block-actions", button("btn small primary", "Review", () => window.noir.app.review(one.id)), el("span", "block-meta", said));
+    }
+    if (one.status === "incomplete") return retryRow(one);
     const verdict = store.canStart(one.id);
     const start = button("btn small", [icon("play", 14), one.status === "failed" ? "Try again" : "Start"], async () => {
       const result = await store.startTask(one.id);
       if (!result.ok && result.why) toast(result.why);
     }, verdict.ok ? "Start this task" : verdict.why);
-    start.disabled = !verdict.ok;
-    return el("div", "block-actions", start, verdict.ok ? null : el("span", "block-meta", verdict.why));
+    // Its agent runs on a plan: said beside Start, since pressing it is what sends the task there. A plan that can't be
+    // used now (as the app's side last said) is said instead, with what to do: the engine would refuse the start for the same reason.
+    const who = store.assignee(one.id);
+    const on = who ? store.runsOn(who) : { plan: false };
+    const models = window.noir.models;
+    if (on.plan && models) models.ensure();
+    const cant = verdict.ok && on.plan && models ? models.whyNot(on.key) : "";
+    start.disabled = !verdict.ok || Boolean(cant);
+    if (cant) start.title = cant;
+    const here = verdict.ok ? onThisComputer(one) : null;
+    const says = !verdict.ok ? verdict.why : cant ? `${cant} Put that right under Connections, or set ${who.name} to this computer on its form.`
+      : on.plan ? `Its answer is written at ${on.company || "a company"}, through ${on.through || "a plan"}` : "";
+    return el("div", "block-actions", start, here, says ? el("span", "block-meta", says) : null);
+  }
+
+  function onThisComputer(one) {
+    // A plan that could not be used failed the task, and nothing else wrote it. This computer is offered, as the person's
+    // own choice and asked about first: it sets the agent, for every task from then on, and starts this one again.
+    const who = store.assignee(one.id);
+    const last = store.runsOf(one.id)[0];
+    if (!who || !store.runsOn(who).plan || one.status !== "failed" || !last || last.cause !== "plan") return null;
+    return button("btn small", "Run it on this computer", async () => {
+      const yes = await window.noir.kit.confirm({ title: `Set ${who.name} to this computer?`,
+        text: `${who.name} will run on this computer from now on, for every task, until you choose otherwise on its form. Its answers will be the built-in model's, which reads far less at once. Then this task starts again.`, yes: "Set it and start" });
+      if (!yes) return;
+      store.updateAgent(who.id, { model: "local" });
+      const result = await store.startTask(one.id);
+      if (!result.ok && result.why) toast(result.why);
+    });
+  }
+
+  function retryRow(one) {
+    // An answer that ran out of room: Try again as it was, or with a note to ask for less. What it wrote is a version
+    // of its own, read on the review page and never approved.
+    const verdict = store.canStart(one.id);
+    const again = button("btn small", [icon("play", 14), "Try again"], async () => {
+      const result = await store.startTask(one.id);
+      if (!result.ok && result.why) toast(result.why);
+    }, verdict.ok ? "Start it again, as it was" : verdict.why);
+    const noted = button("btn small", "Try again with a note", () => retryNote(one), verdict.ok ? "Start it again with a note" : verdict.why);
+    again.disabled = noted.disabled = !verdict.ok;
+    const cut = store.artifactsOf(one.id).find((version) => version.state === "incomplete");
+    return el("div", "block-actions", again, noted, cut ? button("btn-link", "Read it", () => window.noir.app.review(one.id, cut.id)) : null,
+      el("span", "block-meta", verdict.ok ? "Ran out of room" : verdict.why));
+  }
+
+  function retryNote(one) {
+    // Try again with a note: a fresh run of the task with its material and the note. Nothing of the unfinished version goes.
+    const who = store.assignee(one.id);
+    const note = textarea("", "What should it do differently? For example: only the total.", 3);
+    dialog({
+      title: "Try again with a note",
+      body: [note, el("p", "dialog-text", `${who ? who.name : "It"} starts again from the task and your note. What it wrote before ran out of room, and is not sent.`)],
+      actions: [{ label: "Cancel" }, { label: "Try again", kind: "primary", run: async () => {
+        if (!note.value.trim()) { toast("Say what should be different."); return false; }
+        const result = await store.startTask(one.id, note.value);
+        if (!result.ok && result.why) { toast(result.why); return false; }
+        return true;
+      } }],
+    });
   }
 
   function resource(one, { mode = "standard" } = {}) {
@@ -243,15 +312,16 @@ window.noir.blocks = (() => {
   function output(one) {
     // What an agent produced: its first lines, who wrote it, and whether the user has approved it.
     const who = store.agent(one.agent);
-    const [words, tone] = { review: ["To review", "wait"], approved: ["Approved", "done"] }[one.state] || ["Earlier", "off"];
+    // Its state in a word, read from its task: To review only while it is the version the task waits on (reading.word).
+    const { words, tone } = reading.word(one);
     const node = el("div", "block output", el("div", "block-top", el("span", "block-icon", icon("output")), el("div", "block-words", el("div", "block-name", one.name), el("div", "block-sub", window.noir.reading.lead(one.text)))),
       el("div", "block-foot", who ? el("span", "owner", avatar(who, "sm"), who.name) : el("span", "owner", one.by), el("span", "spring"), el("span", `status ${tone}`, words)));
     // A result is read on the review page, with its task; one whose task is gone opens in the panel.
     if (!store.task(one.task)) return selectable(node, "artifact", one.id);
     node.tabIndex = 0;
     node.setAttribute("role", "button");
-    node.addEventListener("click", () => window.noir.app.review(one.task));
-    node.addEventListener("keydown", (event) => { if (event.key === "Enter" || event.key === " ") { event.preventDefault(); window.noir.app.review(one.task); } });
+    node.addEventListener("click", () => window.noir.app.review(one.task, one.id));
+    node.addEventListener("keydown", (event) => { if (event.key === "Enter" || event.key === " ") { event.preventDefault(); window.noir.app.review(one.task, one.id); } });
     return node;
   }
 
@@ -288,5 +358,15 @@ window.noir.blocks = (() => {
     return node;
   }
 
-  return { agent, task, resource, output, spaceCard, spacePlace, more, give, startRow, question, trail, told: runsOn, can };
+  function askBar(one, words = "") {
+    // One line to give work from. It holds nothing itself: a click, or the first thing typed
+    // or pasted into it, opens the Brief with those words already there.
+    const line = window.noir.kit.input("", words || `What do you need done in ${one.name}?`);
+    line.addEventListener("input", () => { const text = line.value; line.value = ""; window.noir.brief.open({ space: one.id, text }); });
+    const node = el("div", "askbar", icon("plus"), line, el("kbd", "", "Ctrl J"));
+    node.addEventListener("click", () => { if (!window.noir.brief.isOpen()) window.noir.brief.open({ space: one.id }); });
+    return node;
+  }
+
+  return { agent, task, resource, output, spaceCard, spacePlace, more, give, startRow, onThisComputer, retryNote, question, trail, told, selectable, askBar, can };
 })();

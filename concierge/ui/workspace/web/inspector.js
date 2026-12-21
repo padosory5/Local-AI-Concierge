@@ -40,16 +40,18 @@ window.noir.inspector = (() => {
     const going = !run.ended;
     const ask = run.approval && el("div", "approval", el("b", "", run.approval.text), el("p", "", run.approval.detail),
       el("div", "row-actions", button("btn small", run.approval.no, () => store.answerRun(run.id, false)), button("btn small primary", run.approval.yes, () => store.answerRun(run.id, true))));
-    const end = { failed: run.error, stopped: run.error || "Stopped before it finished." }[run.state];
-    const how = run.seconds ? quiet(`${run.model || "The model"} \u00b7 ${run.seconds} s \u00b7 on this computer`) : null;
+    // How it ended, in the engine's words: an answer that ran out of room says why, with its counts.
+    const end = { failed: run.error, stopped: run.error || "Stopped before it finished.", incomplete: run.why || "It ran out of room before it was done." }[run.state];
+    // Where it was written: on this computer, or at a company through a plan, as the engine said with the run.
+    const how = run.seconds ? quiet(`${run.model || "The model"} \u00b7 ${run.seconds} s \u00b7 ${run.plan ? `through ${run.plan.plan}` : "on this computer"}`) : null;
     return part(going ? "This run" : "Last run", blocks.trail(run, "full"), ask, going && run.text ? el("div", "draft", run.text) : null,
       end ? el("p", `part-quiet${run.state === "failed" ? " bad" : ""}`, end) : null, how, run.note ? quiet(`You had said: ${run.note}`) : null);
   }
 
   function record(run) {
     // One run from before, folded: when it was, how it ended and how long it took; opened, its whole trail.
-    const word = { review: "Finished", done: "Approved", failed: "Failed", stopped: "Stopped" }[run.state] || "Running";
-    const node = el("details", "run-record", el("summary", "", el("span", `status ${run.state === "failed" ? "bad" : run.state === "stopped" ? "off" : "done"}`, word),
+    const word = RECORD[run.state] || "Running";
+    const node = el("details", "run-record", el("summary", "", el("span", `status ${TONE[run.state] || "done"}`, word),
       el("span", "block-meta", `${day(run.started)}, ${time(run.started)}${run.seconds ? ` \u00b7 ${run.seconds} s` : ""}`)),
       blocks.trail(run, "full"), run.note ? quiet(`You had said: ${run.note}`) : null, run.error ? quiet(run.error) : null);
     node.addEventListener("toggle", () => { if (node.open) opened.add(run.id); else opened.delete(run.id); });
@@ -57,15 +59,22 @@ window.noir.inspector = (() => {
     return node;
   }
   const opened = new Set();  // the records the user has unfolded, so drawing the panel again doesn't fold them
+  // How a run ended, in a word and a colour. An incomplete one is neither done nor trouble: it has a tone of its own.
+  const RECORD = { review: "Finished", done: "Approved", failed: "Failed", stopped: "Stopped", incomplete: "Incomplete" };
+  const TONE = { failed: "bad", stopped: "off", incomplete: "wait" };
 
   function outputPart(one, result) {
     // The panel shows that there is a result and how it begins; reading it and deciding
     // about it is the review page's, where there is room. Its buttons come first, so they are never under the text.
-    const review = one.status === "review";
+    // The result is the version the task waits on, with Approve on it; else the approved one; else the newest, which
+    // nothing decides on: an incomplete version is read, and tried again from the task, never approved.
+    const review = result === store.inReview(one.id);
     const versions = store.artifactsOf(one.id).length;
-    return part(review ? "Result to review" : "Result",
-      el("div", "row-actions start", button(`btn small${review ? " primary" : ""}`, review ? "Open the review" : "Read the result", () => app().review(one.id)),
-        review ? button("btn small", "Approve", () => store.approve(one.id)) : null, versions > 1 ? el("span", "block-meta", `${versions} versions`) : null),
+    const cut = result.state === "incomplete";
+    return part(review ? "Result to review" : cut ? "What it wrote before it ran out of room" : "Result",
+      el("div", "row-actions start", button(`btn small${review ? " primary" : ""}`, review ? "Open the review" : cut ? "Read it" : "Read the result", () => app().review(one.id, result.id)),
+        review ? button("btn small", "Approve", () => { const done = store.approve(one.id); if (done && !done.ok && done.why) toast(done.why); }) : null,
+        versions > 1 ? el("span", "block-meta", `${versions} versions`) : null),
       el("div", "draft short", window.noir.reading.lead(result.text)));
   }
 
@@ -102,11 +111,11 @@ window.noir.inspector = (() => {
         part("Capabilities", ...(one.capabilities.length ? [el("div", "tags", ...blocks.can(one))] : [quiet("None chosen yet.")]),
           later.length ? quiet(`${later.join(" and ")} can't be used for a task yet.`) : null),
         part("Spaces and what it may use", ...places, elsewhere.length ? add : null, spaces.length ? null : quiet("Not in any Space. An agent only works inside a Space.")),
-        part("Configuration", fact("Runs", store.MODELS[one.model].label), fact("Checks with you", store.EXECUTION[one.execution].label), one.instructions ? fact("Instructions", one.instructions) : null,
+        part("Configuration", fact("Runs on", store.runsOn(one).label), store.runsOn(one).plan ? fact("Leaves this computer", window.noir.models.leaves(one)) : null, fact("Checks with you", store.EXECUTION[one.execution].label), one.instructions ? fact("Instructions", one.instructions) : null,
           fact("Made from", template ? `The ${template.name} template${one.starter ? ", as a starter agent" : ""}` : "Scratch, by you"), fact("Created", day(one.created))),
         part("History", ...(store.runsBy(one.id).length ? store.runsBy(one.id).slice(0, 6).map((run) => {
           const what = store.task(run.task);
-          const words = { review: "Finished", done: "Approved", failed: "Failed", stopped: "Stopped" }[run.state] || "Running";
+          const words = RECORD[run.state] || "Running";
           return what ? link("task", what.id, icon("task"), what.title, el("span", "fact-label", `${words} \u00b7 ${ago(run.started)}`)) : null;
         }) : [quiet("No runs yet.")])),
       ],
@@ -155,7 +164,8 @@ window.noir.inspector = (() => {
     const off = store.LIFECYCLE.includes(state) ? null : status("task", state);
     const run = store.runOf(one.id) || store.runsOf(one.id)[0];
     const earlier = store.runsOf(one.id).filter((other) => other !== run);
-    const result = store.artifactsOf(one.id)[0];
+    const all = store.artifactsOf(one.id);
+    const result = store.inReview(one.id) || all.find((version) => version.state === "approved") || all[0];
     return {
       label: "Task", title: one.title,
       head: el("div", "who-words", el("div", "who-name", one.title), one.description ? el("div", "who-role", one.description) : null, off),
@@ -240,16 +250,18 @@ window.noir.inspector = (() => {
     const copy = button("btn", "Copy", async () => {
       try { await navigator.clipboard.writeText(one.text); toast("Copied."); } catch (error) { toast("It couldn't be copied. Select the text and copy it."); }
     });
+    // Incomplete, Cancelled or Kept where a version would otherwise read as waiting for a decision nobody can make.
+    const standing = window.noir.reading.word(one);
     return {
       label: "Output", title: one.name,
       head: el("div", "who", el("span", "block-icon big", icon("output")), el("div", "who-words", el("div", "who-name", one.name),
-        el("div", "who-role", `${one.by} \u00b7 ${day(one.created)}, ${time(one.created)}`), el("span", `status ${one.state === "approved" ? "done" : one.state === "review" ? "wait" : "off"}`, { review: "To review", approved: "Approved" }[one.state] || "Earlier"))),
+        el("div", "who-role", `${one.by} \u00b7 ${day(one.created)}, ${time(one.created)}`), el("span", `status ${standing.tone}`, standing.words))),
       body: [
         part("Result", el("div", "draft tall drawn", window.noir.review.prose(one.text))),
         one.sources && one.sources.length ? part("Where it came from", ...sources(one.sources)) : null,
         part("From", what ? link("task", what.id, icon("task"), what.title, status("task", store.taskState(what))) : quiet("Its task has been deleted."), who ? link("agent", who.id, avatar(who, "md"), who.name) : quiet(one.by)),
       ],
-      foot: [copy, what ? button("btn primary", "Open the review", () => app().review(what.id)) : null, el("span", "spring"),
+      foot: [copy, what ? button("btn primary", "Open the review", () => app().review(what.id, one.id)) : null, el("span", "spring"),
         button("btn danger-quiet", "Delete", () => remove("this output", `\u201c${one.name}\u201d`, () => { app().select(null); store.deleteArtifact(one.id); }))],
     };
   }
@@ -258,7 +270,8 @@ window.noir.inspector = (() => {
     const one = chosen && store.find(chosen.type, chosen.id);
     box.hidden = !one;
     if (!one) return box.replaceChildren();
-    const shown = { agent, task, resource, space, workflow, artifact }[chosen.type](one);
+    // A step of a run is drawn by the operations screen, which knows how a run is laid out as nodes.
+    const shown = { agent, task, resource, space, workflow, artifact, step: (run) => window.noir.ops.inspect(run, chosen.id) }[chosen.type](one);
     const pinned = store.prefs().pinned;
     const pin = button(`icon-btn${pinned ? " on" : ""}`, icon("pin"), () => store.setPref("pinned", !pinned), pinned ? "Unpin: close when nothing is selected" : "Pin: keep this panel open");
     pin.setAttribute("aria-pressed", String(pinned));

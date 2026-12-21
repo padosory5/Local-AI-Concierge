@@ -50,10 +50,13 @@ window.noir.guide = (() => {
       return [
         at.result ? el("div", "draft", window.noir.reading.lead(at.result.text)) : null,
         ...from.slice(0, 4).map((source) => el("div", "source", el("b", "", source.quote || source.path), source.quote ? el("span", "", `  ${source.path}`) : null)),
-        el("p", "part-quiet", `${how} ${at.task.status === "review" ? "It is waiting for your review: open it to approve it or send it back." : "You approved it."}`.trim()),
+        // Sending back needs somebody to write it again: with nobody assigned the card does not offer it.
+        el("p", "part-quiet", `${how} ${at.task.status !== "review" ? "You approved it." : store.assignee(at.task.id) ? "It is waiting for your review: open it to approve it or send it back."
+          : "It is waiting for your review. Nobody is assigned to it now, so it can be approved but not sent back."}`.trim()),
       ];
     }
     if (at.state === "failed") return [el("p", "part-quiet bad", (at.run && at.run.error) || "It didn't finish.")];
+    if (at.state === "incomplete") return [el("p", "part-quiet", (at.run && at.run.why) || "It ran out of room before it was done."), at.can.ok ? null : el("p", "part-quiet", at.can.why)];
     if (at.state === "gone") return [el("p", "part-quiet", at.why)];
     return at.can.ok ? [] : [el("p", "part-quiet", at.can.why)];
   }
@@ -63,11 +66,15 @@ window.noir.guide = (() => {
     const skip = button("btn", last ? "Skip this step and finish" : "Skip this step", () => starter.skip());
     if (at.state === "running") return [button("btn", "Stop", () => store.stopRun(at.run.id))];
     if (at.state === "asking") return [];
-    if (at.state === "done") return [button("btn primary", onward, () => starter.next()), button("btn", "Open the review", () => app().review(at.task.id))];
+    // Its result is the version it waits on or the one approved. With that one deleted there is no review of it to
+    // open: a version left over (an earlier one, or one that ran out of room) is not what this step shows.
+    if (at.state === "done") return [button("btn primary", onward, () => starter.next()), at.result ? button("btn", "Open the review", () => app().review(at.task.id)) : null];
     if (at.state === "gone") return [button("btn primary", "Put it back", () => starter.restore(key)), skip];
     const own = at.task && store.attached(at.task.id).some((file) => file.kind === "folder" && !file.shipped);
-    const run = button("btn primary", [icon("play", 14), at.state === "failed" ? "Try again" : own ? "Run this task" : starter.STEPS[key].run], async () => say(await starter.run(key)), at.can.ok ? "" : at.can.why);
+    const run = button("btn primary", [icon("play", 14), at.state === "failed" || at.state === "incomplete" ? "Try again" : own ? "Run this task" : starter.STEPS[key].run], async () => say(await starter.run(key)), at.can.ok ? "" : at.can.why);
     run.disabled = !at.can.ok;
+    // What an answer that ran out of room wrote is kept, and read on the review page; it is never approved.
+    if (at.state === "incomplete") return [run, at.result ? button("btn", "Read what it wrote", () => app().review(at.task.id, at.result.id)) : null, skip];
     // Its own folder in place of the samples: only where there is a folder to choose, inside the app.
     const folder = key === "analyst" && store.inApp() ? button("btn", own ? "Choose another folder…" : "Choose my own folder…", () => starter.useFolder(key)) : null;
     return [run, folder, skip];

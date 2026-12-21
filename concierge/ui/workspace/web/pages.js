@@ -72,8 +72,12 @@ window.noir.pages = (() => {
     // has its two answers, a finished result its Review.
     const who = item.agent && store.agent(item.agent);
     const lead = who ? avatar(who, "sm") : icon(item.kind === "failed" ? "warn" : "task");
+    // An answer that ran out of room is tried again from here, as it was; with a note it is asked on its task.
+    const again = async () => { const answer = await store.startTask(item.id); if (!answer.ok && answer.why) toast(answer.why); };
     const acts = item.kind === "asking" ? [button("btn small", item.approval.no, () => store.answerRun(item.run, false)), button("btn small primary", item.approval.yes, () => store.answerRun(item.run, true))]
-      : item.kind === "review" ? [button("btn small primary", "Review", () => app().review(item.id))] : [];
+      : item.kind === "review" ? [button("btn small primary", "Review", () => app().review(item.id))]
+      : item.kind === "incomplete" ? [button("btn small", "Try again", again, store.canStart(item.id).ok ? "Start it again, as it was" : store.canStart(item.id).why)] : [];
+    if (item.kind === "incomplete" && !store.canStart(item.id).ok) acts[0].disabled = true;
     const node = el("div", `row link attention ${item.kind}`, lead, el("div", "row-two", el("span", "row-words", item.title),
       el("span", "row-why", item.kind === "asking" ? `${who ? who.name : "It"} asks: ${item.why}` : who ? `${who.name} \u00b7 ${item.why}` : item.why)), ...acts);
     node.tabIndex = 0;
@@ -98,6 +102,7 @@ window.noir.pages = (() => {
       el("div", "stats", stat("Agents", s.agents, "in your workspace"), stat("Working now", s.working, "running a task"), stat("Pending tasks", s.pending, "not started"),
         stat("Completed", s.completed, s.review ? `approved \u00b7 ${count(s.review, "result waits", "results wait")} for your review` : "approved by you")),
       notRunning(),
+      window.noir.connections.duePanel(),  // what the connected places say is due
       workingNow(),
       el("h2", "section-title", "My Spaces"),
       el("div", "cards", ...spaces.map(blocks.spaceCard), newCard("New Space", () => forms.space())),
@@ -186,16 +191,6 @@ window.noir.pages = (() => {
     return node;
   }
 
-  function askBar(one) {
-    // One line in the Space to give work from. It holds nothing itself: a click, or the
-    // first thing typed or pasted into it, opens the Brief with those words already there.
-    const line = input("", `What do you need done in ${one.name}?`);
-    line.addEventListener("input", () => { const text = line.value; line.value = ""; window.noir.brief.open({ space: one.id, text }); });
-    const node = el("div", "askbar", icon("plus"), line, el("kbd", "", "Ctrl J"));
-    node.addEventListener("click", () => { if (!window.noir.brief.isOpen()) window.noir.brief.open({ space: one.id }); });
-    return node;
-  }
-
   function space(id) {
     const one = store.space(id);
     if (!one) return [head("Spaces"), empty("That Space is gone.", button("btn small", "All Spaces", () => app().go("spaces")))];
@@ -215,8 +210,10 @@ window.noir.pages = (() => {
     });
     return [
       el("header", "page-head", title, el("div", "page-actions", button("btn", [icon("plus", 14), "Add agents"], () => forms.addAgents(one.id)), button("btn", [icon("plus", 14), "Add resource"], () => forms.resource({ space: one.id })), primary("New task", () => window.noir.brief.open({ space: one.id })), more)),
-      askBar(one),
+      blocks.askBar(one),  // one line in the Space to give work from
       one.home && store.intro() ? guide.card() : null,  // the introduction follows the user into the Space it is about
+      one.course ? window.noir.connections.duePanel(one.course) : null,  // what is due in the course this Space is for
+      window.noir.asking.panel(one),  // questions answered from this Space's documents, where an agent may read them
       el("div", "space-grid", ...store.layout(one.id).sections.map((conf) => section(one, conf))),
       out,
     ];
@@ -318,14 +315,19 @@ window.noir.pages = (() => {
     const runtime = store.runtime();
     return el("div", "panel settings", el("div", "panel-head", el("h2", "", "Agent runtime"), el("span", `status ${runtime.connected ? "go" : "off"}`, runtime.connected ? "Connected" : "Not connected")),
       runtime.connected ? fact("Model", `${runtime.model}, on this computer`) : fact("Why", runtime.why),
-      el("p", "part-quiet", "A started task is done by Noir's engine with the built-in model. Today it can work on text, answer from a folder's documents, and look something up on the web (after a yes). Sorting files and working on highlights can't be started from a task yet."),
+      el("p", "part-quiet", "A started task is done by Noir's engine with the built-in model, unless its agent is set to run on a plan (Connections), which then writes the answer. Today it can work on text, answer from a folder's documents, and look something up on the web (after a yes). Sorting files and working on highlights can't be started from a task yet."),
       el("div", "settings-actions", button("btn", "Check again", async () => { const now = await store.checkRuntime(); toast(now.connected ? "Connected." : now.why); })));
   }
 
   function render(route) {
     const [name, id] = route.split("/");
-    return ({ home, agents, spaces, space: () => space(id), review: () => window.noir.review.page(id), workflows, activity, settings }[name] || home)().filter(Boolean);
+    // A review may name the version to open on: review/<task>/<version>.
+    const version = route.split("/")[2] || "";
+    return ({ operations: () => window.noir.ops.page(), home, agents, spaces, space: () => space(id), review: () => window.noir.review.page(id, version), workflows, activity, connections: () => window.noir.connections.page(), skills: () => window.noir.skills.page(), settings }[name] || home)().filter(Boolean);
   }
 
-  return { render };
+  // Every run there has been, from wherever a few of them are shown.
+  const runs = () => { shown = "run"; app().go("activity"); };
+
+  return { render, runs };
 })();

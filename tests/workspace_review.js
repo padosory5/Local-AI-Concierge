@@ -80,14 +80,15 @@ async function main() {
   b.hear("Started", { way: "text", model: "the built-in model" });
   b.hear("Step", { text: "Read the note Sample introduction" });
   b.hear("Step", { text: "Writing the answer" });
-  b.hear("Finished", { text: "Are standing desks worth the hype?", sources: [], material: [{ name: "Sample introduction", kind: "note", text: INTRO }], seconds: 5.2, model: "the built-in model" });
+  b.hear("Finished", { text: "Are standing desks worth the hype?", answer: "Are standing desks worth the hype?", sources: [], material: [{ name: "Sample introduction", kind: "note", text: INTRO }], seconds: 5.2, model: "the built-in model" });
   review.first = view();
   review.emptyNote = await b.store.sendBack(task.id, "   ");
   review.sent = await b.store.sendBack(task.id, "Keep the word wonder.");
-  review.brief = { note: b.kept.briefs[1].note, before: b.kept.briefs[1].before };
+  // Since R1 (milestone 2) a version keeps the model's own words as `answer`, and that is what goes back with the note.
+  review.brief = { note: b.kept.briefs[1].note, before: b.kept.briefs[1].before, before_why: b.kept.briefs[1].before_why };
   review.rewriting = view();
   b.hear("Started", { way: "text", model: "the built-in model" });
-  b.hear("Finished", { text: "Ever wonder if standing desks are worth the hype?", sources: [], material: [{ name: "Sample introduction", kind: "note", text: INTRO }], seconds: 1.1, model: "the built-in model" });
+  b.hear("Finished", { text: "Ever wonder if standing desks are worth the hype?", answer: "Ever wonder if standing desks are worth the hype?", sources: [], material: [{ name: "Sample introduction", kind: "note", text: INTRO }], seconds: 1.1, model: "the built-in model" });
   review.second = view();
   const first = b.store.artifactsOf(task.id)[1].id;
   const old = b.reading.of(task.id, first);

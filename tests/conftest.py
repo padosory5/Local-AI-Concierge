@@ -52,3 +52,17 @@ def the_internet_kept_out(monkeypatch):
     monkeypatch.setattr(requests.sessions.Session, "request", offline)
     monkeypatch.setattr(ddgs, "DDGS", offline)
     monkeypatch.setattr(execution, "SEARCH_AGAIN_SECONDS", 0.01)  # the second try of a search that gave nothing
+
+
+@pytest.fixture(autouse=True)
+def the_plans_apps_kept_out(monkeypatch):
+    """No test starts Codex or Claude Code. They are real programs on a developer's computer,
+    signed in to a real plan: a test that forgot its stand-in would spend it, and send its
+    made-up task to a company."""
+    from concierge import plans
+
+    def absent(*told, **more):
+        raise OSError("a test reached for a plan's app, and tests have none")
+
+    monkeypatch.setattr(plans, "_quietly", absent)
+    monkeypatch.setattr(plans, "_openly", absent)

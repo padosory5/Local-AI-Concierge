@@ -55,6 +55,11 @@ window.noir.kit = (() => {
     trash: "M3 4.5h10M6 4.5V3h4v1.5M4.5 4.5l.5 9h6l.5-9",
     edit: "M3 13l.5-2.5 7-7 2 2-7 7Z",
     collapse: "M4 10l4-4 4 4",
+    operations: "M2.5 4h3M2.5 8h3M2.5 12h3M7.5 2.5h6v3h-6ZM7.5 6.5h6v3h-6ZM7.5 10.5h6v3h-6Z",
+    connections: "M6 2v3M10 2v3M4.5 5h7v2.5a3.5 3.5 0 0 1-7 0ZM8 11v3",
+    refresh: "M13 8a5 5 0 1 1-1.6-3.7M13 2.5v2.5h-2.5",
+    due: "M3 4h10v9.5H3ZM3 7h10M5.5 2.5v3M10.5 2.5v3",
+    skills: "M4 2.5h8v11H4ZM6 5.5h4M6 8h4M6 10.5h2.5",
   };
 
   function icon(name, size = 16) {
@@ -67,6 +72,40 @@ window.noir.kit = (() => {
     const path = document.createElementNS("http://www.w3.org/2000/svg", "path");
     path.setAttribute("d", ICONS[name] || ICONS.close);
     svg.append(path);
+    return svg;
+  }
+
+  // How a step of a run stands, as one small mark: the same mark wherever a run is drawn
+  // as nodes. Its colour is the status colour and nothing else: green is under way, amber
+  // waits on the user, red failed, and everything that needs nobody is grey.
+  const RING = ["circle", { cx: 8, cy: 8, r: 6.2 }];
+  const GLYPHS = {
+    done: [RING, ["path", { d: "M5.2 8.2l1.9 1.9 3.7-4" }]],
+    running: [RING, ["circle", { cx: 8, cy: 8, r: 2.7, class: "fill" }]],
+    asking: [RING, ["path", { d: "M8 4.7v3.9" }], ["circle", { cx: 8, cy: 11.1, r: 0.7, class: "fill" }]],
+    failed: [RING, ["path", { d: "M5.8 5.8l4.4 4.4M10.2 5.8l-4.4 4.4" }]],
+    stopped: [RING, ["path", { d: "M6 6h4v4H6Z" }]],
+    incomplete: [RING, ["path", { d: "M4.6 8h4.2" }], ["circle", { cx: 11, cy: 8, r: 0.7, class: "fill" }]],  // a line that stops part-way
+    queued: [RING, ["path", { d: "M8 4.6V8l2.4 1.5" }]],
+    paused: [RING, ["path", { d: "M6.6 5.6v4.8M9.4 5.6v4.8" }]],
+    skipped: [["circle", { cx: 8, cy: 8, r: 6.2, "stroke-dasharray": "2 2" }], ["path", { d: "M5.2 8h5.6" }]],
+    upcoming: [["circle", { cx: 8, cy: 8, r: 6.2, "stroke-dasharray": "2 2.3" }]],
+    told: [["circle", { cx: 8, cy: 8, r: 2.6, class: "fill" }]],
+    free: [["circle", { cx: 8, cy: 8, r: 3.4 }]],
+  };
+
+  function glyph(state, size = 14) {
+    const svg = document.createElementNS("http://www.w3.org/2000/svg", "svg");
+    svg.setAttribute("viewBox", "0 0 16 16");
+    svg.setAttribute("width", size);
+    svg.setAttribute("height", size);
+    svg.setAttribute("class", `glyph ${state}`);
+    svg.setAttribute("aria-hidden", "true");
+    for (const [tag, attrs] of GLYPHS[state] || GLYPHS.told) {
+      const shape = document.createElementNS("http://www.w3.org/2000/svg", tag);
+      for (const [key, value] of Object.entries(attrs)) shape.setAttribute(key, value);
+      svg.append(shape);
+    }
     return svg;
   }
 
@@ -114,11 +153,15 @@ window.noir.kit = (() => {
 
   function status(kind, key) {
     // One pill for every status in the app. The colour says how much it needs the user:
-    // grey is fine, green is working, amber is waiting on something, red is trouble.
+    // grey is fine, green is working, amber is waiting on the user, red is trouble. Waiting
+    // its turn at the model needs nobody, so it is grey: amber is kept for what only the user can move on.
     const words = (kind === "agent" ? store.AGENT_STATUS : store.TASK_STATUS)[key] || key;
-    const tone = { working: "go", running: "go", completed: "done", waiting: "wait", review: "wait", asking: "wait", queued: "wait", error: "bad", failed: "bad", paused: "off", cancelled: "off", stopping: "off" }[key] || "calm";
+    // An incomplete task waits on the user (Try again, or with a note, is theirs to press), so it is amber, not trouble.
+    const tone = { working: "go", running: "go", completed: "done", review: "wait", asking: "wait", incomplete: "wait", error: "bad", failed: "bad", paused: "off", cancelled: "off", stopping: "off" }[key] || "calm";
     return el("span", `status ${tone}`, words);
   }
+
+  const BEAT = 600;  // the working face's two frames, in milliseconds: the same as at-work in noir.css
 
   function wear(agent) {
     const first = store.CAPABILITIES[agent.capabilities[0]];
@@ -126,11 +169,22 @@ window.noir.kit = (() => {
   }
 
   function avatar(agent, size = "md") {
+    // An agent's small drawn face, wherever it is shown. For a day (4 Dec 2026) it was a plain
+    // tile with its initials; the user saw both and asked for the faces back.
     const scale = { sm: 0.6, md: 1, lg: 2 }[size];
-    const face = cast.dress(el("span", size === "sm" ? "soft" : ""), agent.name, wear(agent), scale, agent.look);
+    const drawn = cast.dress(el("span", size === "sm" ? "soft" : ""), agent.name, wear(agent), scale, agent.look);
     const state = store.agentStatus(agent);
-    cast.pose(face, state === "paused" ? "sleep" : state === "working" ? "work" : state === "waiting" || state === "review" ? "ask" : "idle");
-    return el("span", `avatar ${size}`, face);
+    // It looks up and asks only when the user has something to answer. Waiting its turn at the
+    // model asks nobody anything, so it rests: it used to look the same as one that needs a yes.
+    const pose = state === "paused" ? "sleep" : state === "working" ? "work" : state === "review" ? "ask" : "idle";
+    cast.pose(drawn, pose);
+    // The page is drawn again whenever a run speaks, several times a second while an answer's
+    // words arrive, and a new picture began its two frames again each time and never reached
+    // the second: the face stood still exactly while the agent wrote. It starts where the
+    // clock is instead, so it keeps its beat however often it is drawn, and every working
+    // face moves together. No timer: only where in its own animation it begins.
+    if (pose === "work") drawn.style.animationDelay = `-${Math.round(performance.now() % BEAT)}ms`;
+    return el("span", `avatar ${size}`, drawn);
   }
 
   const resourceIcon = (kind) => icon({ folder: "folder", file: "file", link: "link", note: "note" }[kind] || "file");
@@ -365,5 +419,5 @@ window.noir.kit = (() => {
     if (swallowClick) { event.stopPropagation(); event.preventDefault(); }
   }, true);
 
-  return { el, button, icon, sync, time, day, ago, count, seconds, since, status, avatar, wear, resourceIcon, field, input, textarea, select, choices, toast, dialog, confirm, menu, draggable, droppable };
+  return { el, button, icon, glyph, sync, time, day, ago, count, seconds, since, status, avatar, wear, resourceIcon, field, input, textarea, select, choices, toast, dialog, confirm, menu, draggable, droppable };
 })();

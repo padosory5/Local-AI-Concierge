@@ -149,12 +149,22 @@ window.noir.starter = (() => {
     // Asking only while its question is still unanswered: once answered it is working, or about to be told it was stopped.
     if (run) return { state: run.approval ? "asking" : "running", agent, task, run };
     const last = store.runsOf(task.id)[0] || null;
-    if (task.status === "review" || task.status === "completed") return { state: "done", agent, task, run: last, result: store.artifactsOf(task.id)[0] || null };
+    // Its result is the version the task waits on, or the one approved: never an incomplete one or one sent back, so
+    // with the approved version deleted there is none to show. The run shown is the one that made it, or the one that
+    // was approved: after a rewrite that did not finish, the newest run is the rewrite, and its time is not this result's.
+    const versions = store.artifactsOf(task.id);
+    if (task.status === "review" || task.status === "completed") {
+      const result = store.inReview(task.id) || versions.find((one) => one.state === "approved") || null;
+      const made = store.runsOf(task.id).find((one) => (result ? one.id === result.run : one.state === "done"));
+      return { state: "done", agent, task, run: made || null, result };
+    }
     const who = store.assignee(task.id);
     if (!who || who.id !== agent.id) return gone(`Its first task is no longer assigned to ${agent.name}.`);
     const may = store.access(task.space, agent.id);
     if (FIRST[key].resource && !store.attached(task.id).some((file) => may.includes(file))) return gone(`What goes with its first task has been removed, or ${agent.name} may no longer use it.`);
     if (task.status === "failed") return { state: "failed", agent, task, run: last, can: store.canStart(task.id) };
+    // Its answer ran out of room: a state of its own, tried again from here, with what it wrote kept to read.
+    if (task.status === "incomplete") return { state: "incomplete", agent, task, run: last, result: versions.find((one) => one.state === "incomplete") || null, can: store.canStart(task.id) };
     return { state: "ready", agent, task, can: store.canStart(task.id) };
   }
 

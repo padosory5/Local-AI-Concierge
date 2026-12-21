@@ -85,7 +85,8 @@ def test_a_result_is_read_beside_what_it_was_asked_and_made_from(played):
 def test_sent_back_the_earlier_version_is_kept_and_the_note_goes_with_the_next(played):
     review = played["review"]
     assert review["emptyNote"] == {"ok": False, "why": "Say what should be different."} and review["sent"] == {"ok": True}
-    assert review["brief"] == {"note": "Keep the word wonder.", "before": "Are standing desks worth the hype?"}  # the engine gets both
+    # The engine gets both: the note, and the version's own words (its `answer`, since R1), with no reason for sending none.
+    assert review["brief"] == {"note": "Keep the word wonder.", "before": "Are standing desks worth the hype?"}
     # While it is written again, the old version stays and nothing can be approved.
     assert review["rewriting"]["going"] is True and review["rewriting"]["can"] == {"approve": False, "sendBack": False}
     assert review["rewriting"]["text"] == "Are standing desks worth the hype?"

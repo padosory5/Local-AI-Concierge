@@ -32,9 +32,9 @@ window.noir.command = (() => {
     add("Find", [{ lead: icon("play"), label: "Find running tasks", hint: running.length ? count(running.length, "task", "tasks") : "None running", run: () => (running.length ? app().open({ type: "task", id: running[0].id, space: running[0].space }) : toast("No tasks are running.")) }].filter((item) => has(item.label)));
     add("Agents", store.all("agents").filter((one) => has(one.name, one.role)).slice(0, 6).map((one) => ({ lead: avatar(one, "sm"), label: one.name, hint: one.role, run: () => app().open({ type: "agent", id: one.id }) })));
     add("Spaces", store.all("spaces").filter((one) => has(one.name, one.description)).slice(0, 6).map((one) => ({ lead: icon("spaces"), label: one.name, hint: one.description, run: () => app().go(`space/${one.id}`) })));
-    if (wanted) add("Tasks", store.all("tasks").filter((one) => has(one.title, one.description)).slice(0, 6).map((one) => ({ lead: icon("task"), label: one.title, hint: store.TASK_STATUS[one.status], run: () => app().open({ type: "task", id: one.id, space: one.space }) })));
+    if (wanted) add("Tasks", store.all("tasks").filter((one) => !one.question && has(one.title, one.description)).slice(0, 6).map((one) => ({ lead: icon("task"), label: one.title, hint: store.TASK_STATUS[one.status], run: () => app().open({ type: "task", id: one.id, space: one.space }) })));
     add("Help", [{ lead: icon("play"), label: "Show the introduction", hint: "Meet the starter agents", run: () => { window.noir.starter.restart(); app().go("home"); } }].filter((item) => has(item.label, "getting started tutorial welcome starter")));
-    add("Go to", [["home", "Home"], ["agents", "Agents"], ["spaces", "Spaces"], ["workflows", "Workflows"], ["activity", "Activity"], ["settings", "Settings"]]
+    add("Go to", [["home", "Home"], ["agents", "Agents"], ["spaces", "Spaces"], ["workflows", "Workflows"], ["activity", "Activity"], ["connections", "Connections"], ["settings", "Settings"]]
       .filter(([, label]) => has(label)).map(([route, label]) => ({ lead: icon(route), label, run: () => app().go(route) })));
     return out;
   }

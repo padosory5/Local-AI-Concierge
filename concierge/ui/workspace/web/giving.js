@@ -42,6 +42,14 @@ window.noir.giving = (() => {
     return { source: "computer", kind: told.kind, name: told.name, where: told.path };
   }
 
+  function fromPlace(told) {
+    // `told` is what the app's side fetched from a connected place when the person picked it (Bridge.fetch_material):
+    // a file it keeps in its own folder, or the words themselves where nothing is kept. Which place, and what
+    // the thing is, are that side's words: nothing here knows a place by name.
+    const more = { source: "place", name: told.name, from: told.from || "", what: told.what || "", words: told.words || 0, minutes: told.minutes || 0 };
+    return told.kind === "file" ? { ...more, kind: "file", where: told.path } : { ...more, kind: "note", where: String(told.text || "").trim() };
+  }
+
   const same = (a, b) => (a.source === "space" && b.source === "space" ? a.resource === b.resource : a.source === b.source && a.where === b.where);
   const add = (materials, more) => materials.concat(more.filter((one) => !materials.some((other) => same(one, other))).filter((one, at, all) => all.findIndex((other) => same(one, other)) === at));
 
@@ -75,7 +83,45 @@ window.noir.giving = (() => {
     return { has: has.map((one) => one.name), given: materials.filter((one) => !has.includes(one)).map((one) => one.name), added: materials.filter((one) => one.source !== "space").map((one) => one.name) };
   }
 
-  async function give({ space, text, agent = "", materials = [], start = false }) {
+  // ------------------------------------------------------------ a skill, and a result kept as a file
+
+  function fromSkill(skill, keep) {
+    // What a task keeps of the skill it was started from. Not keeping a file is the person's choice, made in the Brief.
+    return skill ? { id: skill.id, name: skill.name, reads: skill.reads || "", gather: skill.gather || [], keeps: keep ? skill.keeps || "" : "" } : null;
+  }
+
+  const stem = (name) => String(name || "").replace(/\.[A-Za-z0-9]{1,5}$/, "");
+  const lastPart = (place) => String(place || "").replace(/[\\/]+$/, "").split(/[\\/]/).pop() || String(place || "");
+
+  function keptName(task) {
+    // What a result's file goes by: the first file it was made from, then what the skill is called; with no file, the task's own title.
+    const file = store.attached(task.id).find((one) => one.kind === "file");
+    const called = task.skill ? task.skill.name : "";
+    return file && called ? `${stem(file.name)} - ${called}` : file ? `${stem(file.name)} - result` : task.title;
+  }
+
+  function beside(task) {
+    // What the result was made from, to put beside it: files are copied and pasted text is written out. A folder is left where it is.
+    return store.attached(task.id).filter((one) => (one.kind === "file" || one.kind === "note") && store.placeOf(one)).map((one) => ({ name: one.name, kind: one.kind, where: store.placeOf(one) }));
+  }
+
+  function fileText(task, artifact) {
+    // The result as it was reviewed, code's own lines about how much was read included, under a heading and over a line that says where it came from.
+    const day = new Date(artifact.created);
+    const when = `${day.getFullYear()}-${String(day.getMonth() + 1).padStart(2, "0")}-${String(day.getDate()).padStart(2, "0")}`;
+    const from = store.attached(task.id).map((one) => one.name);
+    return `# ${keptName(task)}\n\n${String(artifact.text || "").trim()}\n\n---\n\n*Written by ${artifact.by || "an agent"} in Noir on ${when}${from.length ? `, from ${from.join(", ")}` : ""}.*\n`;
+  }
+
+  function keptIn(spaceId, folder) {
+    // The folder results are kept in becomes one of the Space's resources, once, so an agent that reads folders can be
+    // given it. Nobody is given access by this: that is still one agent and one resource at a time.
+    const same = (a, b) => String(a).replace(/[\\/]+$/, "").toLowerCase() === String(b).replace(/[\\/]+$/, "").toLowerCase();
+    if (!folder || !store.space(spaceId) || store.resourcesIn(spaceId).some((one) => one.kind === "folder" && same(store.placeOf(one), folder))) return null;
+    return store.createResource({ space: spaceId, name: lastPart(folder), kind: "folder", where: folder });
+  }
+
+  async function give({ space, text, agent = "", materials = [], start = false, skill = null, folder = "" }) {
     // Make the task, with what goes with it, and give it to its agent. Starting is a
     // separate wish: without it, everything is saved and nothing runs. If the engine will
     // not start it, the task is still there, saved, with the reason handed back.
@@ -85,7 +131,9 @@ window.noir.giving = (() => {
     let task = null;
     const { title, description } = titleOf(whole);
     store.quietly(() => {
-      task = store.createTask({ space, title, description, brief: whole });
+      task = store.createTask({ space, title, description, brief: whole, skill });
+      // Where this Space keeps results as files is chosen once, and said in the Brief before this.
+      if (folder && store.space(space).keeps !== folder) store.updateSpace(space, { keeps: folder });
       const with_ = materials.map((one) => (one.source === "space" ? store.resource(one.resource) : store.createResource({ space, name: one.name, kind: one.kind, where: one.where })))
         .filter((one) => one && one.space === space);
       for (const one of with_) store.attach(one.id, task.id);
@@ -101,5 +149,5 @@ window.noir.giving = (() => {
     return { task, started: Boolean(result.ok), why: result.ok ? "" : result.why || "" };
   }
 
-  return { MAX_TITLE, LONG_PASTE, LONG_LINES, titleOf, isLong, words, pasted, fromSpace, fromComputer, add, briefFor, busy, rank, grants, give };
+  return { MAX_TITLE, LONG_PASTE, LONG_LINES, titleOf, isLong, words, pasted, fromSpace, fromComputer, fromPlace, add, briefFor, busy, rank, grants, give, fromSkill, keptName, beside, fileText, keptIn, lastPart };
 })();

@@ -448,7 +448,8 @@ def test_every_way_to_make_a_task_opens_the_brief():
     order = re.findall(r'<script src="(\w+\.js)">', (WEB_DIR / "index.html").read_text(encoding="utf-8"))
     assert order.index("store.js") < order.index("giving.js") < order.index("brief.js") < order.index("pages.js")
     pages = script("pages.js")
-    assert "askbar" in pages and "brief.open(" in pages
+    # The one line to give work from is drawn in one place, for a Space and for the operations screen.
+    assert "askbar" in script("blocks.js") and "blocks.askBar(" in pages and "blocks.askBar(" in script("ops.js") and "brief.open(" in pages
     for name in ("app.js", "command.js", "blocks.js", "inspector.js", "forms.js"):
         assert "brief.open(" in script(name), name
     # The old form is left only for changing a task that is already there.

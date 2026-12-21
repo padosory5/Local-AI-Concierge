@@ -245,8 +245,39 @@ def test_the_stages_of_a_web_task_are_search_pages_and_write():
     runtime.answer("r1", True)
     assert ended(heard)
     assert [(one["key"], one["label"]) for one in heard[1]["stages"]] == [("search", "Search the web"), ("pages", "Open the pages and note what each says"), ("write", "Write the answer")]
-    assert [event["stage"] for event in heard if event["type"] == STEP] == ["search", "search", "pages", "pages", "pages", "pages", "write"]
-    assert steps(heard)[2] == "Opening 4 pages: example1.org, example2.org, example3.org, example4.org" and steps(heard)[3:5] == ["Reading example1.org", "Reading example2.org"]
+    assert [event["stage"] for event in heard if event["type"] == STEP] == ["search", "search"] + ["pages"] * 8 + ["write"]
+    assert steps(heard)[2] == "Opening 4 pages: example1.org, example2.org, example3.org, example4.org"
+    assert [text for text in steps(heard) if text.startswith("Reading ")] == ["Reading example1.org", "Reading example2.org"]
+
+
+def test_each_page_is_told_as_it_goes_and_the_plan_comes_with_the_question():
+    # What the operations screen draws under a node (4 Dec 2026): the pages picked, by title and
+    # address and not only inside a sentence; one that would not open, with why, as soon as that
+    # is known; one being read; and what came of reading it. And a task waiting for its yes says
+    # what the yes would set going.
+    runtime, heard = started(Model(pieces=noting, form=filling(query="AI news")), web=news_web(), web_allowed=lambda: None)
+    runtime.start(brief(capabilities=["web"], execution="auto", title=NEWS, description=""))
+    assert until(lambda: [event["type"] for event in heard] == [APPROVAL])
+    assert heard[0]["way"] == "web" and [one["key"] for one in heard[0]["stages"]] == ["search", "pages", "write"]
+    runtime.answer("r1", True)
+    assert ended(heard) and heard[-1]["type"] == FINISHED
+    assert heard[1]["type"] == "Started" and heard[1]["stages"] == heard[0]["stages"]  # the plan asked about is the plan it starts with
+    told = [(event["text"], event["detail"]) for event in heard if event["type"] == STEP and event.get("stage") == "pages"]
+    opening, detail = told[0]
+    assert detail == {"kind": "picked", "items": [{"title": title, "address": f"https://example{n}.org/desks"} for n, title in
+                                                 ((1, "AI lab opens a new centre"), (2, "Chip maker ships AI parts"), (3, "AI rules proposed"), (4, "AI start-up raises money"))]}
+    about = {text: detail for text, detail in told[1:-1]}
+    assert list(about) == ["Not opened: example3.org (the page came back without its words)", "Not opened: example4.org (the site refused)",
+                           "Reading example1.org", "Noted 1 line from example1.org", "Reading example2.org", "Noted 1 line from example2.org"]
+    assert all(one["kind"] == "page" and one["address"].startswith("https://example") and one["title"] for one in about.values())
+    assert about["Reading example1.org"] == {"kind": "page", "title": "AI lab opens a new centre", "address": "https://example1.org/desks", "reading": True}
+    assert about["Noted 1 line from example1.org"]["read"] is True and about["Noted 1 line from example1.org"]["went"] == f"published {execution._day_words(day(1))} · 1 line noted"
+    assert about["Not opened: example4.org (the site refused)"] == {"kind": "page", "title": "AI start-up raises money", "address": "https://example4.org/desks",
+                                                                 "read": False, "went": "not opened: the site refused"}
+    # Nothing is said of a page before it happened: each "Noted" comes after its own "Reading", and the summary comes last.
+    order = [text for text, _ in told]
+    assert order.index("Reading example2.org") > order.index("Noted 1 line from example1.org") and order[-1] == "Read 2 of 4 pages"
+    assert told[-1][1]["kind"] == "pages" and [one["read"] for one in told[-1][1]["items"]] == [True, True, False, False]
 
 
 def test_the_weather_is_asked_of_its_service_and_no_page_is_opened():

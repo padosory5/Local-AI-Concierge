@@ -532,6 +532,7 @@ class Opened:
     text: str = ""
     date: str = ""   # YYYY-MM-DD as the page itself states it, or ""
     dated: str = ""  # PUBLISHED or UPDATED: which of the two that date is
+    whole: int = 0   # how many characters the page's own words came to before they were cut to `text`; 0 where nobody counted
 
     @property
     def read(self) -> bool:
@@ -562,7 +563,7 @@ def wikipedia_page(url: str, get=_get, chars: int = OPEN_CHARS) -> Opened | None
     if len(text) < ARTICLE_CHARS:
         return Opened(url, EMPTY)
     day = _day(((page.get("revisions") or [{}])[0]).get("timestamp", ""))
-    return Opened(url, READ, text[:chars], day, UPDATED if day else "")
+    return Opened(url, READ, text[:chars], day, UPDATED if day else "", len(text))
 
 
 def open_page(url: str, get=requests.get, chars: int = OPEN_CHARS) -> Opened:
@@ -581,7 +582,7 @@ def open_page(url: str, get=requests.get, chars: int = OPEN_CHARS) -> Opened:
         return Opened(url, EMPTY)
     if len(text) < ARTICLE_CHARS:
         return Opened(url, EMPTY)
-    return Opened(url, READ, text[:chars], day, dated)
+    return Opened(url, READ, text[:chars], day, dated, len(text))
 
 
 def news(question: str, results: int = NEWS_RESULTS) -> list[dict]:

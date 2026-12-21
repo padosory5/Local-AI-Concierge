@@ -1,12 +1,13 @@
 """Running a task for an agent of the workspace: code decides what is done, read and
 asked about, and the window hears only what really happened."""
 
+import shutil
 import threading
 import time
 from types import SimpleNamespace
 
 from concierge import execution, research
-from concierge.execution import (APPROVAL, FAILED, FINISHED, NO_MODEL, NO_OLLAMA, QUEUED, STARTED, STEP, STOPPED, WORDS,
+from concierge.execution import (APPROVAL, FAILED, FINISHED, INCOMPLETE, NO_MODEL, NO_OLLAMA, QUEUED, STARTED, STEP, STOPPED, WORDS,
                                  Runtime)
 from concierge.ollama import UNREACHABLE, OllamaError
 
@@ -120,7 +121,7 @@ def kinds(heard):
 
 
 def ended(heard):
-    return until(lambda: any(event["type"] in (FINISHED, FAILED, STOPPED) for event in heard))
+    return until(lambda: any(event["type"] in (FINISHED, INCOMPLETE, FAILED, STOPPED) for event in heard))
 
 
 def test_a_task_cant_start_without_the_model_and_says_why():
@@ -271,7 +272,8 @@ def test_nothing_goes_to_the_web_before_a_yes():
     assert sorted(web.opened) == [row(n)["href"] for n in (1, 2, 3)]
     assert [event["text"] for event in heard if event["type"] == STEP] == [
         "Searching the web", "Got 3 results", "Opening 3 pages: example1.org, example2.org, example3.org",
-        "Reading example1.org", "Reading example2.org", "Read 2 of 3 pages", "Writing the answer from the notes"]
+        "Not opened: example3.org (the site refused)", "Reading example1.org", "Noted 1 line from example1.org",
+        "Reading example2.org", "Noted 1 line from example2.org", "Read 2 of 3 pages", "Writing the answer from the notes"]
 
 
 def test_a_no_to_the_search_searches_nothing():
@@ -356,6 +358,63 @@ def test_trouble_is_told_in_plain_words_and_the_run_is_over():
         assert heard[-1]["type"] == FAILED and heard[-1]["text"].startswith(said) and runtime.runs == {}
         if "capabilities" in more:
             assert len(runtime.web.searched) == 2  # once more, since the free search now and then answers nothing
+
+
+def test_a_run_that_fails_says_which_stage_it_was_in(tmp_path):
+    # A run can give up before it has told one step of the stage it was in. It still says where:
+    # the window drew such a run with every step "not reached" and none failed (4 Dec 2026).
+    blank = tmp_path / "notes.txt"
+    blank.write_text("  \n\n ", encoding="utf-8")
+    runtime, heard = started(Model())
+    runtime.start(brief(resources=[{"name": "Notes", "kind": "file", "where": str(blank), "allowed": True}]))
+    assert ended(heard)
+    assert heard[-1]["type"] == FAILED and heard[-1]["stage"] == execution.GIVEN and not any(event["type"] == STEP for event in heard)
+    # Where a step was told, it is that step's stage: the model going away while it writes, a search that finds nothing.
+    runtime, heard = started(Model(fail=OllamaError(UNREACHABLE)))
+    runtime.start(brief())
+    assert ended(heard) and heard[-1]["type"] == FAILED and heard[-1]["stage"] == execution.WRITE
+    runtime, heard = started(Model(form=filling()), web_allowed=lambda: True)
+    runtime.start(brief(capabilities=["web"]))
+    assert ended(heard) and heard[-1]["type"] == FAILED and heard[-1]["stage"] == execution.SEARCH
+    # The model going away before the search's words were made: no step of the search was told, and it is the search that failed.
+    gone = Model()
+    gone.chat_json = lambda *a, **k: (_ for _ in ()).throw(OllamaError(UNREACHABLE))
+    runtime, heard = started(gone, web_allowed=lambda: True)
+    runtime.start(brief(capabilities=["web"]))
+    assert ended(heard) and heard[-1]["type"] == FAILED and heard[-1]["stage"] == execution.SEARCH
+
+
+def test_what_went_away_after_the_start_is_said_and_never_answered_as_nothing_found(tmp_path):
+    # A folder that was there at the start and is removed while its task waits its turn. It came
+    # back as a result, "I couldn't find anything about that in the folders I was given" (4 Dec 2026).
+    folder = tmp_path / "Studies"
+    folder.mkdir()
+    (folder / "a.txt").write_text("The study followed 120 office workers for six months.", encoding="utf-8")
+    model = Model()
+    model.hold = threading.Event()
+    runtime, heard = started(model)
+    runtime.start(brief(run="first"))
+    assert until(lambda: any(event["type"] == STEP for event in heard))
+    runtime.start(brief(run="second", capabilities=["documents"], resources=[{"name": "Studies", "kind": "folder", "where": str(folder), "allowed": True}],
+                        title="How many workers were followed?", description=""))
+    assert until(lambda: any(event["type"] == QUEUED and event["run"] == "second" for event in heard))
+    shutil.rmtree(folder)
+    model.hold.set()
+    assert until(lambda: any(event["type"] in (FINISHED, FAILED) and event["run"] == "second" for event in heard))
+    last = [event for event in heard if event["run"] == "second"][-1]
+    assert last["type"] == FAILED and last["text"].startswith("Studies is no longer where it was") and last["stage"] == execution.FOLDER
+    assert model.forms == []  # and no model was asked about a folder that isn't there
+    # A file removed while the agent waits for its yes: said as gone, not as a file with no words.
+    note = tmp_path / "note.txt"
+    note.write_text("Nine of twelve people mentioned an afternoon slump.", encoding="utf-8")
+    model = Model()
+    runtime, heard = started(model)
+    runtime.start(brief(execution="ask", resources=[{"name": "Note", "kind": "file", "where": str(note), "allowed": True}]))
+    assert until(lambda: kinds(heard) == [APPROVAL])
+    note.unlink()
+    runtime.answer("r1", True)
+    assert ended(heard)
+    assert heard[-1]["type"] == FAILED and heard[-1]["text"].startswith("Note is no longer where it was") and heard[-1]["stage"] == execution.GIVEN and model.asked == []
 
 
 def test_tasks_take_the_model_in_turn_and_the_one_waiting_says_so():
