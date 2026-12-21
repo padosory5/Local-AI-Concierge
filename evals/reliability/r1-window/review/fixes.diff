@@ -1,0 +1,238 @@
+--- as reviewed/store.js	2026-12-17 22:56:41.498935600 -0800
++++ concierge/ui/workspace/web/store.js	2026-12-17 22:54:14.519439800 -0800
+@@ -59,6 +59,11 @@
+   const WAITS_FOR_REVIEW = "Its result waits for your review. Approve it, or send it back with a note.";
+   const NOTHING_IN_REVIEW = "Nothing waits for your review.";
+   const AFTER_CANCEL = "It ended after the task was cancelled.";
++  // How a run ended once its task had been cancelled, where the engine gave no reason of its own: it was never "stopped before it finished".
++  const ENDED_AFTER_CANCEL = { finished: "It finished after the task was cancelled, so nothing was put up for review.",
++    incomplete: "It ran out of room after the task was cancelled, so what it wrote was not kept as a version." };
++  // A task in review whose agent went can be approved but not sent back, since nobody can be given it (r1-design 2.3).
++  const NOBODY_ASSIGNED = "Nobody is assigned to this task now, so it can't be sent back. It can still be approved.";
+   const CLOSED = "Noir was closed while this was running.";
+ 
+   let state = blank();
+@@ -143,16 +148,24 @@
+   }
+ 
+   function putRight() {
+-    // Three states an earlier window could save, which nothing would ever move on from: each is put
+-    // right once, on opening. Nothing else in a saved file is changed (evals/reliability/r1-design.md 2.2).
++    // States an earlier window could save, which nothing would ever move on from: each is put right once, on
++    // opening. Nothing else in a saved file is changed. The first three are the design's (r1-design.md 2.2); the
++    // review of this milestone found the other three still opening with no way on (its faults 6 and 7, as saved).
+     for (const one of state.tasks) {
+       const waiting = artifactsOf(one.id).filter((version) => version.state === "review");
+       // Two versions in review (a fresh start after a stopped send-back): the newer stays, the older is earlier.
+       for (const older of waiting.slice(1)) older.state = "earlier";
++      // Running with no run (a sample agent was cleared from under it) stands where a stopped run would leave it.
++      const adrift = one.status === "running" && !runOf(one.id);
+       // A completed task with a version still in review (the same, then Approve): that version is earlier.
+       if (one.status === "completed" && waiting.length) waiting[0].state = "earlier";
+-      // A failed, created or assigned task with a version in review: the task is in review.
+-      else if (waiting.length && ["failed", "created", "assigned"].includes(one.status)) one.status = "review";
++      // A failed, created or assigned task with a version in review, or one adrift with one: the task is in review.
++      else if (waiting.length && (adrift || ["failed", "created", "assigned"].includes(one.status))) one.status = "review";
++      // In review with nothing in review (the version was deleted), or adrift with nothing: given back, as deleting
++      // the version leaves a task today. A start is refused while a task is in review, so it had no way on.
++      else if (!waiting.length && (adrift || one.status === "review")) one.status = assignee(one.id) ? "assigned" : "created";
++      // Nobody's, in a state that can't be given to anyone (its agent went after it failed): created again, as today.
++      if (letGo(one) && !assignee(one.id)) one.status = "created";
+     }
+   }
+ 
+@@ -602,6 +615,8 @@
+     if (!note.trim()) return Promise.resolve({ ok: false, why: "Say what should be different." });
+     const back = inReview(taskId);
+     if (!back) return Promise.resolve({ ok: false, why: NOTHING_IN_REVIEW });
++    // "Assign an agent first" would be untrue here: a task in review can't be given to anyone.
++    if (!assignee(taskId)) return Promise.resolve({ ok: false, why: NOBODY_ASSIGNED });
+     const verdict = free(taskId);
+     if (!verdict.ok) return Promise.resolve(verdict);
+     return launch(taskId, note.trim(), back);
+@@ -711,6 +726,7 @@
+       // goes back to the state it had. What the run wrote stays on its record.
+       run.state = "stopped";
+       run.steps.push({ when: now, text: AFTER_CANCEL });
++      if (!run.error && ENDED_AFTER_CANCEL[how]) run.error = ENDED_AFTER_CANCEL[how];
+       if (back && back.state === "earlier") back.state = "review";
+       return { kind: "run", text: `“${title}” ended after it was cancelled`, ...about };
+     }
+@@ -842,6 +858,8 @@
+     for (const kind of ["spaces", "agents", "tasks", "resources"]) state[kind] = state[kind].filter((item) => !old(item));
+     for (const item of theirs) if (letGo(item) && !assignee(item.id)) item.status = "created";
+     for (const item of state.tasks) if (item.status === "assigned" && !assignee(item.id)) item.status = "created";
++    // A task of the user's own whose result went with a sample Space has nothing in review: it is given back.
++    for (const item of state.tasks) if (item.status === "review" && !inReview(item.id)) item.status = assignee(item.id) ? "assigned" : "created";
+     for (const id of spaces) delete state.layouts[id];
+     state.events = state.events.filter((event) => !event.sample);
+     changed();
+@@ -856,6 +874,7 @@
+ 
+   return {
+     CAPABILITIES, EXECUTION, MODELS, PRIORITIES, RESOURCE_KINDS, SPACE_COLOURS, LIFECYCLE, TASK_STATUS, AGENT_STATUS, SECTIONS, SPANS,
++    AFTER_CANCEL, NOBODY_ASSIGNED,
+     start, on: (listener) => listeners.push(listener), isReady: () => ready, isKept: () => kept, inApp: () => Boolean(api), api: () => api,
+     runtime: () => runtime, checkRuntime, canStart, startTask, heard, answerRun, stopRun, approve, sendBack, deleteArtifact, inReview, rewriteOf, sentWith,
+     RUNS_KEPT, quietly, starter: () => state.starter, setStarter, intro: () => state.intro, setIntro, placeOf, taskState,
+--- as reviewed/starter.js	2026-12-17 22:56:41.499439900 -0800
++++ concierge/ui/workspace/web/starter.js	2026-12-17 22:52:42.474436500 -0800
+@@ -149,9 +149,13 @@
+     // Asking only while its question is still unanswered: once answered it is working, or about to be told it was stopped.
+     if (run) return { state: run.approval ? "asking" : "running", agent, task, run };
+     const last = store.runsOf(task.id)[0] || null;
+-    // Its result is the version the task waits on, or the one approved: never an incomplete one.
++    // Its result is the version the task waits on, or the one approved: never an incomplete one. The run shown with it is
++    // the one that made it: after a rewrite that did not finish, the newest run is the rewrite, and its time is not this result's.
+     const versions = store.artifactsOf(task.id);
+-    if (task.status === "review" || task.status === "completed") return { state: "done", agent, task, run: last, result: store.inReview(task.id) || versions.find((one) => one.state === "approved") || versions[0] || null };
++    if (task.status === "review" || task.status === "completed") {
++      const result = store.inReview(task.id) || versions.find((one) => one.state === "approved") || versions[0] || null;
++      return { state: "done", agent, task, run: (result && store.runsOf(task.id).find((one) => one.id === result.run)) || (result ? null : last), result };
++    }
+     const who = store.assignee(task.id);
+     if (!who || who.id !== agent.id) return gone(`Its first task is no longer assigned to ${agent.name}.`);
+     const may = store.access(task.space, agent.id);
+--- as reviewed/reading.js	2026-12-17 22:56:41.499937300 -0800
++++ concierge/ui/workspace/web/reading.js	2026-12-17 22:52:42.474941100 -0800
+@@ -222,6 +222,8 @@
+       const note = version ? version.sentBack : "";
+       Object.assign(review, { status: "done", line: note ? `Sent back: ${note}` : "Sent back" });
+     }
++    // A result deleted before it was decided on was never approved: the run says so, whatever it was waiting for.
++    else if (!result && run.state !== "done") Object.assign(review, { status: "skipped", line: "Result deleted", gone: true });
+     else Object.assign(review, { status: "done", line: run.state === "done" || held === "approved" ? "Approved" : held === "kept" ? "Kept" : "" });
+     nodes.push(review);
+     return { run: run.id, nodes, state: view.state, ended: view.ended, now: view.now, since: view.since, total: view.total, words: view.words, result };
+@@ -267,7 +269,9 @@
+       const next = all[at + 1];
+       const after = next ? store.all("executions").find((one) => one.id === next.run) : null;
+       const told = runs.find((one) => one.sentBack === artifact.id) || all.slice().reverse().find((one) => one.from === artifact.id);
+-      const byNumber = typeof artifact.answer !== "string" && next && !("from" in next) ? next.note || (after ? after.note : "") || "" : "";
++      // By number only where the next version is from before then too: one made since says itself what it came from, and
++      // the note of a later Try again with a note went with a fresh run, which sent nothing of this version.
++      const byNumber = typeof artifact.answer !== "string" && next && typeof next.answer !== "string" && !("from" in next) ? next.note || (after ? after.note : "") || "" : "";
+       return { number: at + 1, artifact, run, latest: at === all.length - 1, asked: artifact.note || (run ? run.note : "") || "", sentBack: told ? told.note || "" : byNumber,
+         from: artifact.from ? all.findIndex((one) => one.id === artifact.from) + 1 || null : null };
+     });
+@@ -328,7 +332,8 @@
+       task, space: store.space(task.space), agent: store.agent(shown.artifact.agent), by: shown.artifact.by, versions: all, shown, run, going, state,
+       // What was asked, whole: a task written in the Brief keeps its words as one piece.
+       brief: task.brief ? { title: "", description: task.brief } : { title: task.title, description: task.description }, material, sources: sourcesOf(shown.artifact), compare, way,
+-      words: count(shown.artifact.text), can: { approve: decide, sendBack: decide },
++      // Sent back only while someone is assigned to write it again: a task in review can't be given to anyone.
++      words: count(shown.artifact.text), can: { approve: decide, sendBack: decide && Boolean(store.assignee(taskId)) },
+       // An incomplete task is tried again, as it was or with a note, whichever version is on screen: the decision is the task's.
+       retry: task.status === "incomplete" && !going,
+       standing: word(shown.artifact), first, inReview, approved, rewrite: rewrite ? { state: rewrite.state, note: rewrite.note || "", error: rewrite.error || "" } : null,
+--- as reviewed/ops.js	2026-12-17 22:56:41.500439300 -0800
++++ concierge/ui/workspace/web/ops.js	2026-12-17 22:52:42.475942800 -0800
+@@ -55,6 +55,7 @@
+     if (run.state === "stopped") return { key: "stopped", words: "Stopped" };
+     const line = last(view).line;
+     if (line === "Cancelled") return { key: "stopped", words: "Cancelled" };
++    if (last(view).gone) return { key: "stopped", words: "Result deleted" };
+     return { key: "done", words: line.startsWith("Sent back") ? "Sent back" : line === "Kept" ? "Kept" : "Approved" };
+   }
+ 
+@@ -174,14 +175,17 @@
+     const stuck = view.nodes.find((node) => node.status === "failed" || node.status === "stopped");
+     // A run ended by the user's own no was never working: it says what they answered, not that work was cut short.
+     const refused = stuck && stuck.you;
+-    const words = cut ? "Incomplete: ran out of room" : refused ? `${at.words} at the question` : stuck ? `${at.words} at “${stuck.label}”` : last(view).line || at.words;
+-    const text = result ? reading.lead(result.text) : run.error || (refused ? `${stuck.line || "You said no"}. Nothing was done.` : run.state === "stopped" ? "Stopped before it finished." : "");
++    // A run that ended after its task was cancelled is at no stage: the sentence that says so is the window's, and why is on the run.
++    const late = stuck && stuck.label === store.AFTER_CANCEL;
++    const words = cut ? "Incomplete: ran out of room" : late ? "Cancelled" : refused ? `${at.words} at the question` : stuck ? `${at.words} at “${stuck.label}”` : last(view).line || at.words;
++    const text = result ? reading.lead(result.text) : run.error || (refused ? `${stuck.line || "You said no"}. Nothing was done.` : run.state === "stopped" ? "Stopped before it finished."
++      : last(view).gone ? "Its result was deleted." : "");
+     // A task whose last run failed, was stopped or ran out of room can be tried again from here, by the same rule as any
+     // Start button: never while a version waits for review, so a send-back that did not finish offers none.
+     const again = (!result || (cut && what && what.status === "incomplete")) && what && store.runsOf(what.id)[0] === run && !store.runOf(what.id) && store.canStart(what.id).ok;
+     const retry = again ? button("btn small", "Try again", async () => { const answer = await store.startTask(what.id); if (!answer.ok && answer.why) toast(answer.why); }) : null;
+     // An incomplete result opens on itself: the review would otherwise open on the version in review, or the approved one.
+-    const act = result && what ? el("span", "row-actions", button("btn small", "Open", () => app().review(what.id, cut ? result.id : "")), cut ? retry : null) : retry;
++    const act = result && what ? el("div", "row-actions", button("btn small", "Open", () => app().review(what.id, cut ? result.id : "")), cut ? retry : null) : retry;
+     const pips = el("div", "pips", ...view.nodes.flatMap((node, index) => [index ? el("u", ahead(node) ? "ahead" : "") : null, glyph(node.status, 13)]).filter(Boolean));
+     const when = new Date(run.ended).toDateString() === new Date().toDateString() ? time(run.ended) : `${day(run.ended)}, ${time(run.ended)}`;
+     const card = el("div", `outc ${at.key}`,
+--- as reviewed/review.js	2026-12-17 22:56:41.501445100 -0800
++++ concierge/ui/workspace/web/review.js	2026-12-17 22:53:05.101441400 -0800
+@@ -15,7 +15,7 @@
+ 
+   // What the person is looking at, per task: which version, which way of reading it, and a note being written.
+   const looking = new Map();
+-  const at = (taskId) => { if (!looking.has(taskId)) looking.set(taskId, { pick: "", routed: "", tab: "result", against: "", noting: false, retrying: false, note: "" }); return looking.get(taskId); };
++  const at = (taskId) => { if (!looking.has(taskId)) looking.set(taskId, { pick: "", held: "", routed: "", tab: "result", against: "", noting: false, retrying: false, note: "" }); return looking.get(taskId); };
+   // Why a send-back carries only the task and the note, by the same reasons the engine says (store.sentWith, NOT_SENT).
+   const NOTHING_OF = {
+     code: "this version was written by code, not the model",
+@@ -107,25 +107,31 @@
+     const show = (entry) => { Object.assign(mine, { pick: entry.artifact.id, against: "", noting: false, retrying: false }); app().render(); };
+     const send = async () => {
+       const was = view.inReview ? view.inReview.artifact.id : "";
++      // The version sent back is held on screen while it is written again, whatever newer version there is; `page`
++      // lets go of it once that run is over, and the page opens on the version to review: the new one, or this one again.
++      Object.assign(mine, { pick: was, held: was });
+       const answer = await store.sendBack(view.task.id, mine.note);
+-      // The version sent back stays on screen while it is written again: the new one is shown once it is the one to review.
+-      if (answer.ok) Object.assign(mine, { noting: false, note: "", pick: was, tab: "result" });
++      if (answer.ok) Object.assign(mine, { noting: false, note: "", tab: "result" });
+       else if (answer.why) toast(answer.why);
+     };
+     const retry = async (note = "") => {
+-      if (mine.retrying && !note.trim()) return toast("Say what should be different.");
+       const answer = await store.startTask(view.task.id, note);
+       if (answer.ok) Object.assign(mine, { retrying: false, note: "", pick: "", tab: "result" });
+       else if (answer.why) toast(answer.why);
+     };
++    // Beside the box, Try again goes with what is written there, and needs it: with nothing written it is the plain one.
++    const noted = () => (mine.note.trim() ? retry(mine.note) : toast("Say what should be different."));
++    const again = button("btn", "Send back", () => { mine.noting = !mine.noting; if (mine.noting && !mine.note && view.rewrite) mine.note = view.rewrite.note; app().render(); });
++    // Nobody to write it again: said on the button, which then does nothing.
++    if (!view.can.sendBack) Object.assign(again, { disabled: true, title: store.NOBODY_ASSIGNED });
+     const stand = view.standing;
+     // The decision is always here, at the top, however long the result is. Decisions are the task's: Approve and Send
+     // back on its version in review, Try again on an incomplete task, and on any other version a way to the one that matters.
+     const decide = view.can.approve
+-      ? [button("btn", "Send back", () => { mine.noting = !mine.noting; if (mine.noting && !mine.note && view.rewrite) mine.note = view.rewrite.note; app().render(); }),
+-        button("btn primary", [icon("check", 14), "Approve"], () => { const done = store.approve(view.task.id); toast(done.ok ? "Approved." : done.why); })]
++      ? [again, button("btn primary", [icon("check", 14), "Approve"], () => { const done = store.approve(view.task.id); toast(done.ok ? "Approved." : done.why); })]
+       : view.going ? [button("btn", "Stop", () => store.stopRun(view.going.id))]
+-      : view.retry ? [button("btn", [icon("play", 14), "Try again"], () => retry()), button("btn", "Try again with a note", () => { mine.retrying = !mine.retrying; app().render(); })]
++      // With the note box open there is one Try again, beside the box: two that did different things stood here once.
++      : view.retry ? [mine.retrying ? null : button("btn", [icon("play", 14), "Try again"], () => retry()), button("btn", "Try again with a note", () => { mine.retrying = !mine.retrying; app().render(); })]
+       : view.inReview && view.shown !== view.inReview ? [button("btn-link", `Version ${view.inReview.number} waits for your review.`, () => show(view.inReview))]
+       : view.approved && view.shown !== view.approved ? [button("btn-link", `Version ${view.approved.number} was approved.`, () => show(view.approved))] : [];
+     // An answer that ran out of room says why at the top, in the engine's words with its counts.
+@@ -149,7 +155,7 @@
+       noting = el("div", "review-note", box(send), button("btn", "Cancel", () => { mine.noting = false; app().render(); }), button("btn primary", "Send back", send),
+         el("span", "part-quiet", `${name} ${sends}. This version is kept.`));
+     } else if (mine.retrying && view.retry) {
+-      noting = el("div", "review-note", box(() => retry(mine.note)), button("btn", "Cancel", () => { mine.retrying = false; app().render(); }), button("btn primary", "Try again", () => retry(mine.note)),
++      noting = el("div", "review-note", box(noted), button("btn", "Cancel", () => { mine.retrying = false; app().render(); }), button("btn primary", "Try again", noted),
+         el("span", "part-quiet", `${name} starts again from the task and your note. What it wrote before ran out of room, and is not sent.`));
+     }
+     return el("header", "review-bar", top, noting);
+@@ -158,7 +164,10 @@
+   function page(taskId, version = "") {
+     // `version` comes with the route when a version was asked for by its id (Open on an incomplete run's card, an output).
+     const mine = at(taskId);
+-    if (version !== mine.routed) Object.assign(mine, { routed: version, pick: version, against: "", tab: "result", noting: false, retrying: false });
++    if (version !== mine.routed) Object.assign(mine, { routed: version, pick: version, held: "", against: "", tab: "result", noting: false, retrying: false });
++    // A version held on screen while it was written again is let go once that run is over, so the page opens on the
++    // version to review. One the person picked meanwhile is theirs and stays.
++    if (mine.held && (mine.pick !== mine.held || !store.runOf(taskId))) { if (mine.pick === mine.held) mine.pick = ""; mine.held = ""; }
+     const view = reading.of(taskId, mine.pick);
+     if (!view) {
+       const task = store.task(taskId);
+@@ -183,7 +192,8 @@
+       view.shown !== view.first ? button("btn small", to, () => { Object.assign(mine, { pick: view.first.artifact.id, against: "" }); app().render(); }) : null) : null;
+     // A send-back of the version on screen that did not finish: said once, on that version, with the way on.
+     const undone = view.rewrite && view.shown === view.inReview && !view.going && REWRITE[view.rewrite.state]
+-      ? el("div", "banner", el("span", "", `${REWRITE[view.rewrite.state](view.rewrite)} Send it back again (your note is in the box), or approve it.`)) : null;
++      ? el("div", "banner", el("span", "", `${REWRITE[view.rewrite.state](view.rewrite)} ${view.can.sendBack ? "Send it back again (your note is in the box), or approve it."
++        : "Nobody is assigned to this task now, so it can be approved but not sent back."}`)) : null;
+     // A form that broke as it ran out of room: what the model sent, whole, behind a click.
+     const raw = view.raw ? el("details", "raw-reply", el("summary", "", "Show the model's whole reply"), el("pre", "", view.raw)) : null;
+     // A new version being written shows what the engine says, and nothing more.

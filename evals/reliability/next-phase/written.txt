@@ -1,0 +1,20 @@
+documents form   calls=  719 written median=141 p95=394 p99=1080 max=2818 | distinct=172 p95=327 p99=744 max=2818
+query form       calls=  554 written median=29 p95=32 p99=44 max=44 | distinct=20 p95=44 p99=44 max=44
+judge form       calls=  505 written median=15 p95=33 p99=34 max=34 | distinct=17 p95=32 p99=34 max=34
+page note        calls= 1303 written median=78 p95=141 p99=183 max=228 | distinct=996 p95=143 p99=186 max=228
+web answer form  calls=  504 written median=226 p95=284 p99=333 max=570 | distinct=488 p95=285 p99=333 max=570
+text write       calls=  994 written median=163 p95=524 p99=1123 max=3003 | distinct=939 p95=528 p99=1132 max=3003
+text-there form  calls=   11 written median=179 p95=179 p99=179 max=179 | distinct=1 p95=179 p99=179 max=179
+text write: with a self-correction marker n=18 median=1123 min=492 max=3003; without n=976 median=161 p99=671 max=2877
+   largest without a marker: [732, 747, 768, 849, 854, 926, 1108, 2877]
+documents form: with a self-correction marker n=12 median=1080 min=1080 max=1080; without n=707 median=141 p99=744 max=2818
+   largest without a marker: [744, 744, 744, 2818, 2818, 2818, 2818, 2818]
+calls that filled the room (set, run, purpose, read, written, seconds):
+   ('baseline', 'bills.scout-writer.0.json', 'text write', 1219, 2877, 15.72)
+   ('baseline', 'repair.writer.2.json', 'text write', 1093, 3003, 15.99)
+   ('baseline', 'trip.writer.0.json', 'text write', 1164, 2932, 16.13)
+   ('apart', 'repair.analyst.new.0.json', 'documents form', 1278, 2818, 15.18)
+   ('apart', 'repair.analyst.new.1.json', 'documents form', 1278, 2818, 15.15)
+   ('apart', 'repair.analyst.new.2.json', 'documents form', 1278, 2818, 15.2)
+   ('apart', 'repair.analyst.new.3.json', 'documents form', 1278, 2818, 15.29)
+   ('apart', 'repair.analyst.new.4.json', 'documents form', 1278, 2818, 15.11)

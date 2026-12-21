@@ -1,0 +1,49 @@
+{
+ "D1_lets_go_of_a_version_the_user_picked": {
+  "tail": "1 failed, 209 passed in 25.71s",
+  "failed": [
+   "tests/test_workspace_states.py::test_a_version_picked_by_the_user_during_the_rewrite_stays_picked_when_it_is_over"
+  ],
+  "code": 1,
+  "caught": true
+ },
+ "D2_clears_the_users_pick_at_once": {
+  "tail": "1 failed, 209 passed in 25.67s",
+  "failed": [
+   "tests/test_workspace_states.py::test_a_version_picked_by_the_user_during_the_rewrite_stays_picked_when_it_is_over"
+  ],
+  "code": 1,
+  "caught": true
+ },
+ "D3_held_without_the_pick": {
+  "tail": "1 failed, 209 passed in 25.67s",
+  "failed": [
+   "tests/test_workspace_states.py::test_the_version_sent_back_stays_on_the_page_while_it_is_rewritten_whatever_newer_version_there_is"
+  ],
+  "code": 1,
+  "caught": true
+ },
+ "D4_deleted_whatever_the_run_state": {
+  "tail": "2 failed, 208 passed in 25.68s",
+  "failed": [
+   "tests/test_workspace_ops.py::test_a_node_is_found_again_by_its_id_and_a_record_from_before_still_names_its_pages",
+   "tests/test_workspace_states.py::test_an_approved_result_deleted_later_still_reads_approved"
+  ],
+  "code": 1,
+  "caught": true
+ },
+ "D5_late_reason_for_any_end": {
+  "tail": "2 failed, 208 passed in 25.27s",
+  "failed": [
+   "tests/test_workspace_states.py::test_a_run_that_ended_after_cancel_says_how_it_ended_and_never_that_it_stopped_before_it_finished"
+  ],
+  "code": 1,
+  "caught": true
+ },
+ "D6_ops_late_also_for_a_refusal": {
+  "tail": "210 passed in 25.28s",
+  "failed": [],
+  "code": 0,
+  "caught": false
+ }
+}

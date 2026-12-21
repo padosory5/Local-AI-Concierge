@@ -1,0 +1,427 @@
+{
+ "home": "C:\\Users\\pados\\AppData\\Local\\Temp\\noir-school-step-4-59ts5f1o",
+ "the stand-in Canvas": "http://127.0.0.1:63348",
+ "course folder": "C:\\Users\\pados\\AppData\\Local\\Temp\\noir-school-step-4-made-j0k01fwz\\BIO 201 notes",
+ "first": {
+  "part": "first",
+  "steps": [
+   {
+    "what": "Make a Space for each course",
+    "seen": "pressed"
+   },
+   {
+    "what": "Choose a folder for BIO 201",
+    "seen": "pressed"
+   },
+   {
+    "what": "untick MATH 240",
+    "seen": "ticked"
+   },
+   {
+    "what": "Make the Spaces",
+    "seen": "pressed"
+   },
+   {
+    "what": "type the question",
+    "seen": "filled"
+   },
+   {
+    "what": "Ask",
+    "seen": "pressed"
+   },
+   {
+    "what": "Open the sentence's file",
+    "seen": "pressed"
+   },
+   {
+    "what": "Start on it, Lab report 3",
+    "seen": "pressed"
+   },
+   {
+    "what": "Start now",
+    "seen": "pressed"
+   },
+   {
+    "what": "Approve",
+    "seen": "pressed"
+   },
+   {
+    "what": "Skills in the side list",
+    "seen": "pressed"
+   },
+   {
+    "what": "New skill",
+    "seen": "pressed"
+   },
+   {
+    "what": "Save",
+    "seen": "pressed"
+   },
+   {
+    "what": "Copy What an assignment asks",
+    "seen": "pressed"
+   },
+   {
+    "what": "Save the copy",
+    "seen": "pressed"
+   },
+   {
+    "what": "Delete the copy",
+    "seen": "pressed"
+   },
+   {
+    "what": "Delete, in its question",
+    "seen": "pressed"
+   },
+   {
+    "what": "Add a skill file",
+    "seen": "pressed"
+   }
+  ],
+  "pictures": {
+   "1_home_due_with_start_on_it.png": {
+    "drawn by the window": true,
+    "share in the page's own colours": 0.95,
+    "share that is dark": 0.98,
+    "kept": true
+   },
+   "2_a_space_for_each_course.png": {
+    "drawn by the window": true,
+    "share in the page's own colours": 0.17,
+    "share that is dark": 0.98,
+    "kept": true
+   },
+   "3_course_space_due_and_ask.png": {
+    "drawn by the window": true,
+    "share in the page's own colours": 0.94,
+    "share that is dark": 0.98,
+    "kept": true
+   },
+   "4_asked_and_answered.png": {
+    "drawn by the window": true,
+    "share in the page's own colours": 0.94,
+    "share that is dark": 0.98,
+    "kept": true
+   },
+   "5_start_on_it.png": {
+    "drawn by the window": true,
+    "share in the page's own colours": 0.38,
+    "share that is dark": 0.98,
+    "kept": true
+   },
+   "6_review_what_it_asks.png": {
+    "drawn by the window": true,
+    "share in the page's own colours": 0.93,
+    "share that is dark": 0.96,
+    "kept": true
+   },
+   "7_skills_page.png": {
+    "drawn by the window": true,
+    "share in the page's own colours": 0.95,
+    "share that is dark": 0.98,
+    "kept": true
+   },
+   "8_new_skill_form.png": {
+    "drawn by the window": true,
+    "share in the page's own colours": 0.25,
+    "share that is dark": 0.99,
+    "kept": true
+   }
+  },
+  "checks": {
+   "1. Home": {
+    "rows": [
+     "Problem set 9 | Not handed in | MATH 240 · 23:59 | Start on it | Open",
+     "Lab report 3 | Not handed in | BIO 201 · Tue 23:59 | Start on it | Open",
+     "Reading response | Handed in | ENGL 110 · Wed 17:00 | Open",
+     "Quiz 6 | Not handed in | BIO 201 · Thu 14:00 | Start on it | Open",
+     "Essay draft | Not handed in | ENGL 110 · Fri 23:59 | Start on it | Open"
+    ],
+    "line": [
+     "3 courses have no Space yet. | Make a Space for each course"
+    ],
+    "spaces": [
+     "Personal Workspace"
+    ],
+    "asked": [
+     "/api/v1/courses",
+     "/api/v1/planner/items",
+     "/api/v1/courses",
+     "/api/v1/planner/items",
+     "/api/v1/courses"
+    ],
+    "holds": true
+   },
+   "2. a Space for each course": {
+    "sheet": [
+     "BIO 201 | No folder yet | Choose a folder",
+     "ENGL 110 | No folder yet | Choose a folder",
+     "MATH 240 | No folder yet | Choose a folder"
+    ],
+    "said": [
+     "These are the courses Canvas lists with something dated. Tick the ones you want a Space for.",
+     "Each Space gets Writer and Research Analyst. Research Analyst may read the course's folder there, and nowhere else.",
+     "A course's folder is optional. Results you keep as a file go there, and an agent that reads documents can answer from it."
+    ],
+    "after choosing": [
+     "BIO 201 | C:\\Users\\pados\\AppData\\Local\\Temp\\noir-school-step-4-made-j0k01fwz\\BIO 201 notes | Change | No folder",
+     "ENGL 110 | No folder yet | Choose a folder",
+     "MATH 240 | No folder yet | Choose a folder"
+    ],
+    "made": [
+     {
+      "name": "BIO 201",
+      "course": {
+       "source": "canvas",
+       "name": "BIO 201"
+      },
+      "keeps": "C:\\Users\\pados\\AppData\\Local\\Temp\\noir-school-step-4-made-j0k01fwz\\BIO 201 notes",
+      "members": [
+       "Writer",
+       "Research Analyst"
+      ],
+      "folders": [
+       {
+        "name": "BIO 201 notes",
+        "where": "C:\\Users\\pados\\AppData\\Local\\Temp\\noir-school-step-4-made-j0k01fwz\\BIO 201 notes",
+        "may": [
+         "Research Analyst"
+        ]
+       }
+      ]
+     },
+     {
+      "name": "ENGL 110",
+      "course": {
+       "source": "canvas",
+       "name": "ENGL 110"
+      },
+      "keeps": "",
+      "members": [
+       "Writer",
+       "Research Analyst"
+      ],
+      "folders": []
+     }
+    ],
+    "toast": "Made 2 Spaces.",
+    "holds": true
+   },
+   "3. the course's Space": {
+    "due": [
+     "Due in BIO 201"
+    ],
+    "rows": [
+     "Lab report 3 | Not handed in | Tue 23:59 | Start on it | Open",
+     "Quiz 6 | Not handed in | Thu 14:00 | Start on it | Open"
+    ],
+    "ask": [
+     "Ask BIO 201"
+    ],
+    "holds": true
+   },
+   "4. asked and answered": {
+    "title": "When is the midterm, and what does it cover?",
+    "status": "assigned",
+    "run": "done",
+    "error": "",
+    "agent": "Research Analyst",
+    "answer": "The midterm exam is on Thursday, February 11th, in the normal lecture slot. It covers lectures 1 through 9.",
+    "state": "answer",
+    "sources": [
+     {
+      "path": "BIO 201 notes: Lecture 9 notes.md",
+      "quote": "- The midterm exam is scheduled for Thursday, February 11th, in the normal lecture slot.",
+      "open": "C:\\Users\\pados\\AppData\\Local\\Temp\\noir-school-step-4-made-j0k01fwz\\BIO 201 notes\\Lecture 9 notes.md"
+     }
+    ],
+    "inTasks": 0,
+    "outputs": 0,
+    "seconds": 1.3,
+    "shown": [
+     "When is the midterm, and what does it cover? | Research Analyst | The midterm exam is on Thursday, February 11th, in the normal lecture slot. It covers lectures 1 through 9. | “- The midterm exam is scheduled for Thursday, February 11th, in the normal lecture slot.” | BIO 201 notes: Lecture 9 notes.md | Open"
+    ],
+    "opened": [
+     "C:\\Users\\pados\\AppData\\Local\\Temp\\noir-school-step-4-made-j0k01fwz\\BIO 201 notes\\Lecture 9 notes.md"
+    ],
+    "side list": [
+     "Research Analyst | Free | 1 task not started"
+    ],
+    "its block": [
+     "Research Analyst | Reads the documents you choose and pulls out what matters, naming the file each point came from. | Idle | Try: Extract the key numbers from these two studies. | Documents"
+    ],
+    "holds": true
+   },
+   "5. Start on it": {
+    "form": {
+     "box": "Set out what this assignment asks, from its instructions alone: what to hand in and in what form, by when, how it is marked, and what it draws on (lectures, readings, data). Then list the steps to do it, in order. Where the instructions leave something out, say it is not said. Do not do the assignment itself.\n\nLab report 3, for BIO 201. Due Tue 23:59.",
+     "in": "BIO 201",
+     "skill": [
+      "What an assignment asks"
+     ],
+     "materials": [
+      "Lab report 3 instructions | Instructions from Canvas · 63 words. Read just now and kept on this computer. It will be added to this Space."
+     ],
+     "next": [
+      "Writer starts at once. You can watch it work in BIO 201."
+     ],
+     "asked of Canvas": [
+      {
+       "path": "/api/v1/courses/1/assignments/1",
+       "token": "right",
+       "method": "GET"
+      }
+     ]
+    },
+    "work": {
+     "status": "review",
+     "skill": {
+      "id": "what-it-asks",
+      "name": "What an assignment asks",
+      "reads": "",
+      "gather": [],
+      "keeps": ""
+     },
+     "agent": "Writer",
+     "run": "review",
+     "error": "",
+     "text": "**Assignment Overview**\n*   **Task:** Write a short report on last week's titration lab.\n*   **Submission:** PDF document, maximum three pages.\n*   **Deadline:** Tuesday, December 22, 2026, at 23:59.\n*   **Marking Scheme:** Total of 20 points (Results: 8 pts, Discussion: 8 pts, Presentation: 4 pts).\n*   **Requirements:** Include sections for Aim, Method, Results (with a table of volumes), and Discussion. Cite the lab manual and one other source.\n\n**Steps to Complete**\n1.  Review last week's titration lab data and notes.\n2.  Draft the report with four specific sections: Aim, Method, Results, and Discussion.\n3.  Ensure the Results section includes a table of volumes.\n4.  Compile citations for the lab manual and one additional source.\n5.  Format the document as a PDF, ensuring it does not exceed three pages.\n6.  Submit the PDF by the deadline.\n\n**Missing Information**\nThe instructions do not specify the required font size, margins, or specific citation style (e.g., APA, MLA).",
+     "material": [
+      "Lab report 3 instructions"
+     ],
+     "resources": [
+      {
+       "name": "Lab report 3 instructions",
+       "kind": "file"
+      }
+     ]
+    },
+    "seconds": 3.5,
+    "approved": "completed",
+    "due line": "Due 2026-12-22 at 23:59 (a Tuesday)",
+    "days named": [
+     22
+    ],
+    "holds": true
+   },
+   "6. skills": {
+    "listed": [
+     "Lecture notesNoir's own",
+     "What an assignment asksNoir's own"
+    ],
+    "after": [
+     "Flash cards",
+     "Weekly reading summary",
+     "Lecture notesNoir's own",
+     "What an assignment asksNoir's own"
+    ],
+    "with the copy": [
+     "weekly-reading-summary/SKILL.md",
+     "what-an-assignment-asks-my-copy/SKILL.md"
+    ],
+    "on disk": [
+     "flash-cards/SKILL.md",
+     "weekly-reading-summary/SKILL.md"
+    ],
+    "toast": "Added Flash cards. Only its SKILL.md was added. 1 thing beside it in its folder was left where it is: Noir reads a skill's words, and runs nothing.",
+    "holds": true
+   },
+   "7. what else": {
+    "errors": [],
+    "token in a file": [],
+    "requests that would change something": [],
+    "holds": true
+   }
+  },
+  "connected before the window opened": {
+   "ok": true,
+   "found": "3 courses"
+  },
+  "errors on the page": [],
+  "ran to its end": true,
+  "every check holds": true,
+  "asked of the stand-in": [
+   {
+    "path": "/api/v1/courses",
+    "token": "right",
+    "method": "GET"
+   },
+   {
+    "path": "/api/v1/planner/items",
+    "token": "right",
+    "method": "GET"
+   },
+   {
+    "path": "/api/v1/courses",
+    "token": "right",
+    "method": "GET"
+   },
+   {
+    "path": "/api/v1/planner/items",
+    "token": "right",
+    "method": "GET"
+   },
+   {
+    "path": "/api/v1/courses",
+    "token": "right",
+    "method": "GET"
+   },
+   {
+    "path": "/api/v1/courses/1/assignments/1",
+    "token": "right",
+    "method": "GET"
+   }
+  ]
+ },
+ "again": {
+  "part": "again",
+  "steps": [],
+  "pictures": {
+   "9_opened_again_course_space.png": {
+    "drawn by the window": true,
+    "share in the page's own colours": 0.94,
+    "share that is dark": 0.97,
+    "kept": true
+   }
+  },
+  "checks": {
+   "1. opened again": {
+    "kept": {
+     "spaces": [
+      "BIO 201",
+      "ENGL 110"
+     ],
+     "questions": 1,
+     "answers": 1,
+     "approved": 1
+    },
+    "shown": [
+     "When is the midterm, and what does it cover? | Research Analyst | The midterm exam is on Thursday, February 11th, in the normal lecture slot. It covers lectures 1 through 9. | “- The midterm exam is scheduled for Thursday, February 11th, in the normal lecture slot.” | BIO 201 notes: Lecture 9 notes.md | Open"
+    ],
+    "skills": [
+     "Flash cards",
+     "Weekly reading summary",
+     "Lecture notesNoir's own",
+     "What an assignment asksNoir's own"
+    ],
+    "errors": [],
+    "holds": true
+   }
+  },
+  "errors on the page": [],
+  "ran to its end": true,
+  "every check holds": true,
+  "asked of the stand-in": [
+   {
+    "path": "/api/v1/planner/items",
+    "token": "right",
+    "method": "GET"
+   },
+   {
+    "path": "/api/v1/courses",
+    "token": "right",
+    "method": "GET"
+   }
+  ]
+ }
+}

@@ -1,0 +1,98 @@
+===== call 1 (form), system =====
+Today is Friday 2026-12-04. Turn the task into ONE short search query for a search engine: the subject's key words only, no instruction words like find, search, sum up, tell me. Anything current means 2026. Say also whether the task asks for news.
+
+===== call 1 (form), user =====
+We need 40 office chairs. We would order on 1 February and they must be here by 14 March. Go through the three vendor quotes and write me a short recommendation: what each would cost in total with every extra charge, when it would arrive, its warranty, and which one to pick. Say which quote each figure comes from.
+
+===== call 2 (form), system =====
+You are given a question and numbered search results. Reply with the numbers of the results that are about the question, in a form. Leave out results about something else.
+
+===== call 2 (form), user =====
+QUESTION: We need 40 office chairs. We would order on 1 February and they must be here by 14 March. Go through the three vendor quotes and write me a short recommendation: what each would cost in total with every extra charge, when it would arrive, its warranty, and which one to pick. Say which quote each figure comes from.
+
+RESULTS:
+0. Northwind Seating: quotation Q-2291 for 40 office chairs: Northwind Seating: quotation Q-2291 For: 40 Meridian task chairs Price: $212 for each chair, $8,480 for the 40. Delivery: included in the price. The chairs arrive 3 weeks after the order is placed, fully assembled. Warra
+1. Harbor Office Supply: quotation 77-140 for 40 office chairs: Harbor Office Supply: quotation 77-140 For: 40 Tern task chairs Price: $189 for each chair, $7,560 for the 40. Assembly: the chairs come flat-packed. Assembly on site is $15 a chair and is not in the price above. Deliver
+2. Atlas Workspace: quotation A-5518 for 40 office chairs: Atlas Workspace: quotation A-5518 For: 40 Summit task chairs Price: $236 for each chair, $9,440 for the 40. Small orders: an order of fewer than 50 chairs carries a handling charge of $350. Delivery: free. The chairs arr
+
+===== call 3 (chat), system =====
+You are given the text of one web page and a question. Write up to 6 short lines, one fact per line, with the numbers, names and dates the page gives about the question. Only what this page says, nothing from memory. If the page says nothing about the question, reply exactly: NOTHING RELEVANT.
+
+===== call 3 (chat), user =====
+QUESTION: We need 40 office chairs. We would order on 1 February and they must be here by 14 March. Go through the three vendor quotes and write me a short recommendation: what each would cost in total with every extra charge, when it would arrive, its warranty, and which one to pick. Say which quote each figure comes from.
+
+PAGE (northwind-seating.example):
+Northwind Seating: quotation Q-2291
+(Made up for an evaluation of Noir. Nothing in it is real.)
+
+For: 40 Meridian task chairs
+Price: $212 for each chair, $8,480 for the 40.
+Delivery: included in the price. The chairs arrive 3 weeks after the order is placed, fully assembled.
+Warranty: 5 years on the frame and the mechanism.
+This quotation is good for 30 days.
+
+
+===== call 4 (chat), system =====
+You are given the text of one web page and a question. Write up to 6 short lines, one fact per line, with the numbers, names and dates the page gives about the question. Only what this page says, nothing from memory. If the page says nothing about the question, reply exactly: NOTHING RELEVANT.
+
+===== call 4 (chat), user =====
+QUESTION: We need 40 office chairs. We would order on 1 February and they must be here by 14 March. Go through the three vendor quotes and write me a short recommendation: what each would cost in total with every extra charge, when it would arrive, its warranty, and which one to pick. Say which quote each figure comes from.
+
+PAGE (atlas-workspace.example):
+Atlas Workspace: quotation A-5518
+(Made up for an evaluation of Noir. Nothing in it is real.)
+
+For: 40 Summit task chairs
+Price: $236 for each chair, $9,440 for the 40.
+Small orders: an order of fewer than 50 chairs carries a handling charge of $350.
+Delivery: free. The chairs arrive 1 week after the order is placed, fully assembled.
+Warranty: 10 years.
+
+
+===== call 5 (chat), system =====
+You are given the text of one web page and a question. Write up to 6 short lines, one fact per line, with the numbers, names and dates the page gives about the question. Only what this page says, nothing from memory. If the page says nothing about the question, reply exactly: NOTHING RELEVANT.
+
+===== call 5 (chat), user =====
+QUESTION: We need 40 office chairs. We would order on 1 February and they must be here by 14 March. Go through the three vendor quotes and write me a short recommendation: what each would cost in total with every extra charge, when it would arrive, its warranty, and which one to pick. Say which quote each figure comes from.
+
+PAGE (harbor-office-supply.example):
+Harbor Office Supply: quotation 77-140
+(Made up for an evaluation of Noir. Nothing in it is real.)
+
+For: 40 Tern task chairs
+Price: $189 for each chair, $7,560 for the 40.
+Assembly: the chairs come flat-packed. Assembly on site is $15 a chair and is not in the price above.
+Delivery: free. The chairs arrive 8 weeks after the order is placed, because this model is made to order.
+Warranty: 2 years.
+
+
+===== call 6 (form), system =====
+You are Web Scout.
+Searches the web and gathers what several sources say, with links. It asks before it searches.
+
+Do the task using only the numbered notes below. They were taken just now from web pages that were opened.
+- Fill the form: at most five points, the ones that matter most for the task, each one short sentence in plain words.
+- With each point give the numbers of the notes it comes from.
+- Say only what the notes say. Never add a fact, a number, a name or a date from memory.
+- In "missing", say in one sentence what the task asks for that the notes do not hold, or leave it empty.
+- Write in the language the task is written in.
+
+===== call 6 (form), user =====
+Today is Friday 2026-12-04.
+
+[1] Northwind Seating: quotation Q-2291 for 40 office chairs (northwind-seating.example, no date found on the page)
+- Northwind Seating quote Q-2291 costs $8,480 total for 40 chairs.
+- Delivery arrives 3 weeks after ordering, fully assembled.
+- The warranty covers 5 years on the frame and mechanism.
+- This quotation is valid for 30 days only.
+- No other vendor quotes were provided in the text.
+
+[2] Atlas Workspace: quotation A-5518 for 40 office chairs (atlas-workspace.example, no date found on the page)
+- The warranty is 10 years.
+- This quote is from Atlas Workspace quotation A-5518.
+
+[3] Harbor Office Supply: quotation 77-140 for 40 office chairs (harbor-office-supply.example, no date found on the page)
+- The warranty is 2 years for Tern task chairs ordered under Quote 77-140.
+- This quote is the only one provided in the text, so it is the only option to pick.
+
+TASK: We need 40 office chairs. We would order on 1 February and they must be here by 14 March. Go through the three vendor quotes and write me a short recommendation: what each would cost in total with every extra charge, when it would arrive, its warranty, and which one to pick. Say which quote each figure comes from.

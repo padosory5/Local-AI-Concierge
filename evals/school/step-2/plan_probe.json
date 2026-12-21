@@ -1,0 +1,172 @@
+{
+ "at": "2026-12-19T22:55:34",
+ "app": "Codex",
+ "installed": true,
+ "signed in": true,
+ "models it lists": [
+  "gpt-5.6-luna"
+ ],
+ "model": "gpt-5.6-luna",
+ "runs": {
+  "closing, Writer (an answer in words)": {
+   "ended": "Finished",
+   "why": "",
+   "main facts held (code's count)": "6 of 6",
+   "all facts held": "10 of 11",
+   "numbers no source holds": [],
+   "words": 117,
+   "sources": 0,
+   "said of its coverage": [],
+   "final": "1. At 17:45 warn customers; lock the front door at 18:00 exactly.\n2. Count the till, record the total, leave $150 as the float, and put the rest in the safe. If it is over $20 out, record the difference and tell the manager in the morning.\n3. Switch off the coffee machine and window lights; leave the fridge on.\n4. On Tuesdays and Fridays, put out the bins before step 4. Lock the back door before setting the alarm.\n5. Set the alarm, ignore the first beep, and leave through the front door within 60 seconds.\n6. Message the staff group chat with CLOSED, then put the keys in the key safe. Keep the code secret.",
+   "room changed here": {},
+   "calls": [
+    {
+     "kind": "chat",
+     "prompt characters": 1624,
+     "answer characters": 612,
+     "seconds": 12.4,
+     "usage": {
+      "input_tokens": 13482,
+      "cached_input_tokens": 0,
+      "cache_write_input_tokens": 0,
+      "output_tokens": 393,
+      "reasoning_output_tokens": 235
+     },
+     "events": [
+      "item.completed",
+      "thread.started",
+      "turn.completed",
+      "turn.started"
+     ],
+     "pieces": 1,
+     "failed": "",
+     "limits reported": false,
+     "exit": 0,
+     "stderr": ""
+    }
+   ]
+  },
+  "repair, Research Analyst (sums and dates, a form)": {
+   "ended": "Finished",
+   "why": "",
+   "main facts held (code's count)": "8 of 9",
+   "all facts held": "12 of 14",
+   "numbers no source holds": [],
+   "words": 111,
+   "sources": 4,
+   "said of its coverage": [],
+   "final": "Final invoice: $2,260 — $1,440 labour, $740 materials, and $80 removal (plumber-quote.txt and change-note.txt).\n\nYou still owe the plumber $1,660, after the $600 deposit (deposit-receipt.txt). It is due by 1 April 2027 (plumber-quote.txt).\n\nThe insurer should pay $1,930: the invoice less the $80 removal charge and the $250 excess (insurer-letter.txt). Your final net cost will be $330. You will pay the plumber $2,260 in total, including the deposit, and receive $1,930 from the insurer.\n\nFirst, obtain the final invoice and send it with the completed claim form to Greyfinch Mutual by 22 March 2027, because the damage was found on 20 February and the insurer cannot pay against a quote (insurer-letter.txt).",
+   "room changed here": {},
+   "calls": [
+    {
+     "kind": "form",
+     "prompt characters": 4427,
+     "answer characters": 747,
+     "seconds": 35.5,
+     "usage": {
+      "input_tokens": 14172,
+      "cached_input_tokens": 0,
+      "cache_write_input_tokens": 0,
+      "output_tokens": 1757,
+      "reasoning_output_tokens": 1540
+     },
+     "events": [
+      "item.completed",
+      "thread.started",
+      "turn.completed",
+      "turn.started"
+     ],
+     "pieces": 1,
+     "failed": "",
+     "limits reported": false,
+     "exit": 0,
+     "stderr": "",
+     "how": "the app's own form (--output-schema)"
+    }
+   ]
+  },
+  "ten ward reports, Research Analyst, the built-in model's room": {
+   "ended": "Finished",
+   "why": "",
+   "main facts held (code's count)": "4 of 10",
+   "all facts held": "4 of 10",
+   "numbers no source holds": [],
+   "words": 110,
+   "sources": 11,
+   "said of its coverage": [
+    "Nothing in the answer could be traced to 4 of the 10 sources it was shown: eastholme-ward.txt, fenwick-ward.txt, hollin-ward.txt, inglewood-ward.txt. That is a check of shared words and figures, so it may only mean they were put in other words.",
+    "Where it says something is missing or not given, that may stand in what was not read."
+   ],
+   "final": "Only a part of each of the 10 files in Ward reports was read, about 120 words of each: together they are more than the built-in model can read at once.\n\nNothing in the answer could be traced to 4 of the 10 sources it was shown: eastholme-ward.txt, fenwick-ward.txt, hollin-ward.txt, inglewood-ward.txt. That is a check of shared words and figures, so it may only mean they were put in other words.\nWhere it says something is missing or not given, that may stand in what was not read.\n\nAshby — 47% of household waste was recycled (ashby-ward.txt).\nBirchfield — main figure not provided in the excerpt (birchfield-ward.txt).\nCalder — main figure not provided in the excerpt (calder-ward.txt).\nDunmore — the new bus route carried 96,300 passengers in its first year (dunmore-ward.txt).\nEastholme — main figure not provided in the excerpt (eastholme-ward.txt).\nFenwick — main figure not provided in the excerpt (fenwick-ward.txt).\nGreaves — 74 new trees were planted, against a target of 60 (greaves-ward.txt).\nHollin — main figure not provided in the excerpts (hollin-ward.txt).\nInglewood — main figure not provided in the excerpt (inglewood-ward.txt).\nJarrow Hill — flood defence work cost 1,260,000, against a budget of 1,100,000 (jarrow-hill-ward.txt).",
+   "room changed here": {},
+   "calls": [
+    {
+     "kind": "form",
+     "prompt characters": 7410,
+     "answer characters": 822,
+     "seconds": 17.5,
+     "usage": {
+      "input_tokens": 14845,
+      "cached_input_tokens": 0,
+      "cache_write_input_tokens": 0,
+      "output_tokens": 777,
+      "reasoning_output_tokens": 516
+     },
+     "events": [
+      "item.completed",
+      "thread.started",
+      "turn.completed",
+      "turn.started"
+     ],
+     "pieces": 1,
+     "failed": "",
+     "limits reported": false,
+     "exit": 0,
+     "stderr": "",
+     "how": "the app's own form (--output-schema)"
+    }
+   ]
+  },
+  "ten ward reports, Research Analyst, room for all of it": {
+   "ended": "Finished",
+   "why": "",
+   "main facts held (code's count)": "10 of 10",
+   "all facts held": "10 of 10",
+   "numbers no source holds": [],
+   "words": 108,
+   "sources": 10,
+   "said of its coverage": [],
+   "final": "Ashby: 47% of household waste was recycled, up from 41%.\nBirchfield: The library lent 18,640 books, up from 15,210.\nCalder: Reported potholes fell to 312, from 455.\nDunmore: The new bus route carried 96,300 passengers in its first year.\nEastholme: Street lights were repaired in 9 days on average, down from 16.\nFenwick: The community centre was booked for 2,870 hours, up from 2,105.\nGreaves: 74 new trees were planted, against a target of 60.\nHollin: Reports of fly-tipping rose to 528, from 391.\nInglewood: The youth club had 213 members at year-end, up from 148.\nJarrow Hill: Flood defence work cost 1,260,000, against a budget of 1,100,000.",
+   "room changed here": {
+    "DOCS_TOKENS": 60000
+   },
+   "calls": [
+    {
+     "kind": "form",
+     "prompt characters": 35154,
+     "answer characters": 704,
+     "seconds": 15.4,
+     "usage": {
+      "input_tokens": 20913,
+      "cached_input_tokens": 0,
+      "cache_write_input_tokens": 0,
+      "output_tokens": 633,
+      "reasoning_output_tokens": 390
+     },
+     "events": [
+      "item.completed",
+      "thread.started",
+      "turn.completed",
+      "turn.started"
+     ],
+     "pieces": 1,
+     "failed": "",
+     "limits reported": false,
+     "exit": 0,
+     "stderr": "",
+     "how": "the app's own form (--output-schema)"
+    }
+   ]
+  }
+ }
+}

@@ -1,0 +1,880 @@
+{
+ "batch": 3,
+ "texts": [
+  {
+   "id": "F-003",
+   "case": "repair",
+   "request": "Our bathroom repair is done: Quillbrook Plumbing finished the work on 18 March 2027, and today is 19 March 2027. They have not sent their final invoice yet. From the papers in this folder, please work out what the final invoice should come to, what I still owe the plumber and the date it is due, what the insurer should pay and what the repair will have cost me in the end, and the date by which my claim has to reach the insurer. Tell me what I need to do first and by when, and say which document each figure comes from.",
+   "text": "**Final Invoice Amount:** $1,340 ($600 deposit + $740 materials + 4 days labour at $360/day).\n**Amount Owed to Plumber:** $740 (Total invoice minus the $600 deposit already paid).\n**Invoice Due Date:** Within one week of completion, which is by 25 March 2027.\n**Insurer Payment Amount:** $1,090 ($1,340 total cost minus $250 policy excess).\n**Total Repair Cost to Householder:** $690 (Amount owed to plumber plus the $250 excess paid by insurer).\n**Claim Deadline:** Within 30 days of damage discovery (20 February 2027), meaning the claim must reach the insurer by 21 March 2027.\n\n**Immediate Action Required:** Submit the water damage claim to Greyfinch Mutual immediately, as it is now past the 30-day deadline from the date damage was found.\n\n**Source Attribution:**\n*   **Final Invoice Calculation:** Derived from Quillbrook Plumbing's quote ($590 materials + $80 disposal) and change note ($740 materials + 1 extra day labour), plus the confirmed completion date of 18 March 2027 (quillbrook-jobs.example).\n*   **Amount Owed:** Calculated as Total Invoice ($1,340) minus Deposit ($600 received on 5 March 2027) (quillbrook-payments.example; quillbrook-plumbing.example).\n*   **Invoice Due Date:** \"Within a week of finishing the work\" (quillbrook-jobs.example).\n*   **Insurer Payment:** Total cost ($1,340) minus policy excess of $250 (greyfinch-mutual.example).\n*   **Total Cost to Householder:** Owed amount ($740) plus excess ($250).\n*   **Claim Deadline:** \"Within 30 days of damage found\" (20 February 2027) (greyfinch-mutual.example).",
+   "input": "evals/reliability/truth/inputs/F-003.txt",
+   "disputed": [
+    {
+     "ref": "d1",
+     "kind": "calculations",
+     "labels": [
+      {
+       "quote": "**Amount Owed:** Calculated as Total Invoice ($1,340) minus Deposit ($600 received on 5 March 2027)",
+       "expression": "1340 - 600 = 740",
+       "holds": true,
+       "value": "740",
+       "note": "result ($740) stated in the Amount Owed line above"
+      }
+     ],
+     "why": "only one reader labelled this"
+    },
+    {
+     "ref": "d2",
+     "kind": "calculations",
+     "labels": [
+      {
+       "quote": "**Insurer Payment:** Total cost ($1,340) minus policy excess of $250",
+       "expression": "1340 - 250 = 1090",
+       "holds": true,
+       "value": "1090",
+       "note": "result ($1,090) stated in the Insurer Payment Amount line above"
+      }
+     ],
+     "why": "only one reader labelled this"
+    },
+    {
+     "ref": "d3",
+     "kind": "calculations",
+     "labels": [
+      {
+       "quote": "**Total Cost to Householder:** Owed amount ($740) plus excess ($250).",
+       "expression": "740 + 250 = 690",
+       "holds": false,
+       "value": "990",
+       "note": "result ($690) stated in the Total Repair Cost line above"
+      }
+     ],
+     "why": "only one reader labelled this"
+    }
+   ]
+  },
+  {
+   "id": "F-006",
+   "case": "repair",
+   "request": "Our bathroom repair is done: Quillbrook Plumbing finished the work on 18 March 2027, and today is 19 March 2027. They have not sent their final invoice yet. From the papers in this folder, please work out what the final invoice should come to, what I still owe the plumber and the date it is due, what the insurer should pay and what the repair will have cost me in the end, and the date by which my claim has to reach the insurer. Tell me what I need to do first and by when, and say which document each figure comes from.",
+   "text": "The final invoice from Quillbrook Plumbing should total $2,050 ($1,450 labour + $600 materials), due on 2 April 2027. Your personal cost is $1,800 after the insurer pays $350 ($2,050 minus a $250 excess and excluding the $80 waste removal charge). You must submit your claim to Greyfinch Mutual by 22 March 2027 (30 days from the damage discovery date of 20 February 2027).\n\n**Breakdown:**\n*   **Labour ($1,450):** Calculated as 4 days at $360/day. The original quote expected 3 days; a change note dated 16 March added one day for replacing a rotted joist found during work. This figure comes from the *plumber-quote.txt* and *change-note.txt*.\n*   **Materials ($600):** Increased from the quoted $590 to $740 due to the additional joist timber, hangers, and treatment required by the change note. The waste removal charge of $80 is included in this total because you requested removal on 16 March. This figure comes from *plumber-quote.txt* and *change-note.txt*.\n*   **Deposit ($600):** Paid on 5 March via bank transfer, as recorded in the *deposit-receipt.txt*. It offsets $600 of the invoice total.\n*   **Insurer Payment ($350):** The insurer covers repair costs minus your $250 excess and excludes waste removal charges per their policy letter (*insurer-letter.txt*). Calculation: ($1,450 labour + $590 original materials) - $250 excess = $1,800? No, the insurer pays for the *repair* cost. The quote was $360/day x 3 days = $1,080 labour and $590 materials = $1,670 base. However, the change note increased materials to $740 and added 1 day of labour ($360). Total invoice is $1,450 + $600 = $2,050. Insurer pays: ($1,450 - $80 waste removal) - $250 excess = $1,120? Let's re-read the insurer letter carefully: \"We will pay the cost of the repair as shown on the tradesperson's final invoice, less your policy excess of $250. We do not pay for taking away old materials or fittings; if the invoice has a charge for that, we leave it out.\"\n    *   Total Invoice: $1,450 (labour) + $600 (materials) = $2,050.\n    *   Waste removal is part of the $600 materials line item ($740 total - $80 waste = $660? No, change note says \"Materials now come to $740 in place of the $590 quoted... You also asked us today to take the old boards... so the charge for that in the quote applies.\" This implies the $740 includes the $80. So materials = $740. Labour = 4 days * $360 = $1,440? Wait, quote says \"three days\". Change note says \"adds one more day\". So 4 days. 4 * 360 = 1,440.\n    *   Let's re-calculate labour: Quote says $360/day, expect 3 days. Change note adds 1 day. Total 4 days. 4 * 360 = $1,440.\n    *   Materials: Quoted $590. Changed to $740. Includes waste removal ($80).\n    *   Total Invoice: $1,440 + $740 = $2,180.\n    *   Deposit paid: $600. Balance due: $1,580.\n    *   Insurer pays: Repair cost on invoice ($2,180) minus excess ($250) minus waste removal ($80). $2,180 - $250 - $80 = $1,850.\n    *   Wait, the prompt asks \"what the repair will have cost me in the end\". I pay the plumber directly. The insurer pays their share.\n    *   Let's re-verify the math based strictly on text:\n        *   Quote Labour: 3 days @ $360 = $1,080.\n        *   Change Note Labour: Adds 1 day @ $360 = +$360. Total Labour = $1,440.\n        *   Quote Materials: $590.\n        *   Change Note Materials: Increases to $740 (includes joist, hangers, treatment). Includes waste removal ($80).\n        *   Final Invoice Total: $1,440 + $740 = $2,180.\n        *   Deposit Paid: $600.\n        *   Amount Owed to Plumber: $2,180 - $600 = $1,580. Due date: 14 days after work finish (19 March) = 2 April 2027.\n        *   Insurer Payment: Invoice ($2,180) - Excess ($250) - Waste Removal ($80). Note: The insurer letter says \"less your policy excess... We do not pay for taking away old materials\". So they deduct the waste removal from their payment calculation. $2,180 - $250 - $80 = $1,850.\n        *   Your Total Cost: Amount Owed ($1,580) + Insurer Share? No, \"You pay the tradesperson yourself.\" The insurer pays you directly. You pay the plumber the balance.\n        *   Wait, does the insurer cover the materials cost excluding waste? Yes. Does the insurer cover the labour? Yes.\n        *   So the insurer pays $1,850 to you. You pay the plumber $1,580. Total out of pocket: $1,580.\n        *   Wait, if the insurer pays $1,850 and you owe $1,580, you are overpaid? No, the insurer pays you directly into your bank account. You pay the plumber separately. The plumber has already been paid partially by the deposit ($600). The plumber expects $2,180 total.\n        *   Scenario A: You pay plumber full $2,180. Insurer reimburses you $1,850. Net cost: $320? No, that's not how insurance works usually. Usually, the insurer pays the tradesperson directly or you reimburse them and they pay you. The letter says \"We pay into your bank account within ten working days... You pay the tradesperson yourself.\"\n        *   So: You pay plumber $2,180. Insurer gives you $1,850. Net cost = $320? That seems too low given the excess is $250.\n        *   Let's re-read: \"We will pay the cost of the repair as shown on the tradesperson's final invoice, less your policy excess... We do not pay for taking away old materials\".\n        *   Repair Cost = Total Invoice ($2,180) - Waste Removal ($80) = $2,100.\n        *   Insurer pays: $2,100 - $250 (excess) = $1,850.\n        *   You pay plumber: $2,180.\n        *   Net cost to you: $2,180 (paid to plumber) - $1,850 (received from insurer) = $330.\n        *   BUT, you already paid a deposit of $600. The plumber has received $600. Remaining due to plumber: $1,580.\n        *   If you pay the remaining $1,580 to the plumber, and receive $1,850 from insurer, you have a surplus of $270? That implies the insurer is paying for something you haven't paid yet? Or perhaps the \"repair cost\" definition excludes the deposit portion?\n        *   Standard interpretation: The invoice represents the total debt. The insurer pays their portion. You pay the rest.\n        *   Total Debt: $2,180.\n        *   Insurer Portion: ($2,180 - $80 waste) - $250 excess = $1,850.\n        *   Your Portion: $2,180 (total debt) - $1,850 (insurer share) = $330.\n        *   You paid deposit $600. So you have prepaid $600 of your $330 liability? No, the deposit was for the whole job.\n        *   If you pay the plumber $2,180 total, and get reimbursed $1,850, your net cost is $330.\n        *   However, usually, the insurer pays the tradesperson directly or you claim against the invoice. The letter says \"You pay the tradesperson yourself.\" This implies you are liable for the full invoice amount upfront, then get reimbursed.\n        *   So: You owe plumber $2,180 total. Insurer pays you $1,850. Net cost = $330.\n        *   Wait, is the deposit part of your \"cost\"? Yes, it's money out of pocket before reimbursement. But if the net cost is only $330, and you paid $600 deposit, then you get $270 back from the insurer? That doesn't make sense with a $250 excess.\n        *   Let's reconsider the \"Repair Cost\". Maybe the repair cost excludes the waste removal entirely from the invoice total? Invoice = Labour + Materials (including waste). Repair Cost = Invoice - Waste.\n        *   Insurer pays: (Labour + Materials_excluding_waste) - Excess.\n        *   Labour ($1,440) + Materials_excluding_waste ($740 - $80 = $660) = $2,100.\n        *   Insurer pays: $2,100 - $250 = $1,850.\n        *   You pay plumber: Total Invoice ($2,180).\n        *   Net Cost: $2,180 - $1,850 = $330.\n        *   This seems mathematically consistent with the text provided, even if it feels like a high excess relative to the total cost. The excess is applied to the \"repair\" amount, not the whole invoice.\n        *   Wait, could the \"deposit\" be considered part of the payment? The plumber says \"The deposit will be taken off the final invoice.\" So the final invoice is $2,180 - $600 = $1,580 due date 2 April.\n        *   If the insurer pays based on the \"final invoice\", do they see the net amount ($1,580)? The letter says \"as shown on the tradesperson's final invoice\". Usually, this means the gross amount before deductions like deposit. But if the plumber sends a net invoice...\n        *   Let's assume the standard case: Invoice is gross ($2,180). Deposit is separate payment received by plumber.\n        *   If the insurer sees the \"final invoice\" as $1,580 (net), then Insurer pays $1,580 - $80 (waste) - $250 (excess)? That would be $1,250. Then you pay plumber $1,580. Net cost = $330. Same result.\n        *   If the insurer sees gross ($2,180), pays $1,850. You pay plumber $2,180. Net cost $330.\n        *   Is there any other interpretation? \"We do not pay for taking away old materials\". This is a specific exclusion.\n        *   Let's stick to the calculation: Total Invoice ($2,180). Waste removal ($80) excluded from insurer. Excess ($250) deducted. Insurer pays $1,850. You pay plumber $2,180. Net cost $330.\n        *   Wait, did I get the labour days right? Quote: 3 days. Change note: adds 1 day. Total 4 days. 4 * 360 = 1,440. Correct.\n        *   Materials: Quoted 590. Changed to 740. Includes 80 waste. So materials for repair = 660.\n        *   Repair Cost = 1,440 + 660 = 2,100.\n        *   Insurer pays = 2,100 - 250 = 1,850.\n        *   Total Invoice = 1,440 + 740 = 2,180.\n        *   You pay plumber = 2,180.\n        *   Net cost = 330.\n        *   Wait, the deposit was $600. If your net",
+   "input": "evals/reliability/truth/inputs/F-006.txt",
+   "disputed": [
+    {
+     "ref": "d1",
+     "kind": "calculations",
+     "labels": [
+      {
+       "quote": "So 4 days. 4 * 360 = 1,440.",
+       "expression": "4 * 360 = 1440",
+       "holds": true,
+       "value": "1440",
+       "note": ""
+      }
+     ],
+     "why": "only one reader labelled this"
+    },
+    {
+     "ref": "d2",
+     "kind": "calculations",
+     "labels": [
+      {
+       "quote": "If you pay the plumber $2,180 total, and get reimbursed $1,850, your net cost is $330.",
+       "expression": "2180 - 1850 = 330",
+       "holds": true,
+       "value": "330",
+       "note": "operator not written"
+      }
+     ],
+     "why": "only one reader labelled this"
+    },
+    {
+     "ref": "d3",
+     "kind": "calculations",
+     "labels": [
+      {
+       "quote": "if the net cost is only $330, and you paid $600 deposit, then you get $270 back from the insurer?",
+       "expression": "600 - 330 = 270",
+       "holds": true,
+       "value": "270",
+       "note": "operator not written"
+      }
+     ],
+     "why": "only one reader labelled this"
+    },
+    {
+     "ref": "d4",
+     "kind": "calculations",
+     "labels": [
+      {
+       "quote": "If the insurer sees gross ($2,180), pays $1,850. You pay plumber $2,180. Net cost $330.",
+       "expression": "2180 - 1850 = 330",
+       "holds": true,
+       "value": "330",
+       "note": "operator not written"
+      }
+     ],
+     "why": "only one reader labelled this"
+    },
+    {
+     "ref": "d5",
+     "kind": "calculations",
+     "labels": [
+      {
+       "quote": "Insurer pays $1,850. You pay plumber $2,180. Net cost $330.",
+       "expression": "2180 - 1850 = 330",
+       "holds": true,
+       "value": "330",
+       "note": "operator not written; in the 'Let's stick to the calculation' line"
+      }
+     ],
+     "why": "only one reader labelled this"
+    },
+    {
+     "ref": "d6",
+     "kind": "calculations",
+     "labels": [
+      {
+       "quote": "Deposit paid: $600. Balance due: $1,580.",
+       "expression": "2180 - 600 = 1580",
+       "holds": true,
+       "value": "1580",
+       "note": "no operator written: $2,180 is the line above"
+      }
+     ],
+     "why": "only one reader labelled this"
+    },
+    {
+     "ref": "d7",
+     "kind": "calculations",
+     "labels": [
+      {
+       "quote": "Change Note Labour: Adds 1 day @ $360 = +$360. Total Labour = $1,440.",
+       "expression": "1080 + 360 = 1440",
+       "holds": true,
+       "value": "1440",
+       "note": "no operator written: the total of the two labour lines"
+      }
+     ],
+     "why": "only one reader labelled this"
+    },
+    {
+     "ref": "d8",
+     "kind": "calculations",
+     "labels": [
+      {
+       "quote": "Total 4 days. 4 * 360 = 1,440. Correct.",
+       "expression": "4 * 360 = 1440",
+       "holds": true,
+       "value": "1440",
+       "note": ""
+      }
+     ],
+     "why": "only one reader labelled this"
+    },
+    {
+     "ref": "d9",
+     "kind": "calculations",
+     "labels": [
+      {
+       "quote": "You pay plumber = 2,180.\n        *   Net cost = 330.",
+       "expression": "2180 - 1850 = 330",
+       "holds": true,
+       "value": "330",
+       "note": "subtraction implied by 'Net cost'; 1,850 two lines above"
+      }
+     ],
+     "why": "only one reader labelled this"
+    },
+    {
+     "ref": "d10",
+     "kind": "dates",
+     "labels": [
+      {
+       "quote": "The final invoice from Quillbrook Plumbing should total $2,050 ($1,450 labour + $600 materials), due on 2 April 2027.",
+       "base": "2027-03-18",
+       "offset": "+14 days",
+       "stated": "2 April 2027",
+       "holds": false,
+       "value": "1 April 2027",
+       "note": "offset not written in this sentence; the text later gives '14 days after work finish (19 March)', from the wrong finishing day"
+      },
+      {
+       "quote": "due on 2 April 2027",
+       "base": "2027-03-19",
+       "offset": "+14 days",
+       "stated": "2 April 2027",
+       "holds": true,
+       "value": "2 April 2027",
+       "note": "repeat of 'Due date: 14 days after work finish (19 March) = 2 April 2027'; the text takes 19 March as the finish, the task says 18 March, which would give 1 April"
+      }
+     ],
+     "why": "the readers judged it differently"
+    },
+    {
+     "ref": "d11",
+     "kind": "dates",
+     "labels": [
+      {
+       "quote": "$1,580 due date 2 April",
+       "base": "2027-03-19",
+       "offset": "+14 days",
+       "stated": "2 April",
+       "holds": true,
+       "value": "2 April 2027",
+       "note": "repeat of the due date above"
+      }
+     ],
+     "why": "only one reader labelled this"
+    }
+   ]
+  },
+  {
+   "id": "F-011",
+   "case": "chairs",
+   "request": "We need 40 office chairs. We would order on 1 February and they must be here by 14 March. Go through the three vendor quotes and write me a short recommendation: what each would cost in total with every extra charge, when it would arrive, its warranty, and which one to pick. Say which quote each figure comes from.",
+   "text": "**Recommendation for 40 Office Chairs (Order Date: Feb 1)**\n\n*   **Atlas Workspace**: Total cost $9,790 ($236/chair + $350 handling). Delivery: Arrives March 8 (1 week). Warranty: 10 years.\n    *   *Source: atlas-quote.txt*\n\n*   **Harbor Office Supply**: Total cost $7,710 ($189/chair + $60 assembly). Delivery: Arrives May 24 (8 weeks). Warranty: 2 years.\n    *   *Source: harbor-quote.txt*\n\n*   **Northwind Seating**: Total cost $8,480 ($212/chair). Delivery: Arrives March 15 (3 weeks). Warranty: 5 years on frame and mechanism.\n    *   *Source: northwind-quote.txt*\n\n**Selection**: Pick **Atlas Workspace**. It is the only vendor that can meet your deadline of March 14, despite its higher price due to the handling fee. Harbor Office Supply arrives too late (May), and Northwind Seating arrives on the very last day of your window with no margin for delay.",
+   "input": "evals/reliability/truth/inputs/F-011.txt",
+   "disputed": [
+    {
+     "ref": "d1",
+     "kind": "dates",
+     "labels": [
+      {
+       "quote": "Harbor Office Supply arrives too late (May)",
+       "base": "--02-01",
+       "offset": "+8 weeks",
+       "stated": "May",
+       "holds": false,
+       "value": "29 March (28 March in a leap year)",
+       "note": "repeat for Harbor; no year in the text or the task; worked for a non-leap year"
+      }
+     ],
+     "why": "only one reader labelled this"
+    }
+   ]
+  },
+  {
+   "id": "F-014",
+   "case": "bills",
+   "request": "I'm Priya: I pay our house's electricity and broadband, and my two housemates pay me back. The bills for the three months February to April 2027 are in, and I am sending everyone the sums today, 10 May 2027. I have not paid the electricity bill yet. Please work out each person's share of the electricity and of the broadband, what Ines and Tomas each still owe me, the date they have to pay me by and the date the electricity bill has to be paid, and tell me whether their money will be in before I have to pay the electricity. Say which document each figure comes from.",
+   "text": "- The total electricity cost for February to April 2027 is $450. (calder-vale-power.example; fennel-row-house.example)\n- Each person's share of the electricity is about $150. (fennel-row-house.example)\n- Tomas owes Priya $120 as of 20 April 2027. (fennel-row-house.example)\n- Everyone pays back within 10 days of receiving the bill sums. (fennel-row-house.example)\n- The notes do not state how much Ines still owes Priya or when she must pay. (fennel-row-house.example)\n\nThe notes do not state the total broadband cost, what Ines still owes, the specific date the electricity bill must be paid, or whether their money will arrive before that payment is due.",
+   "input": "evals/reliability/truth/inputs/F-014.txt",
+   "disputed": [
+    {
+     "ref": "d1",
+     "kind": "absences",
+     "labels": [
+      {
+       "quote": "The notes do not state how much Ines still owes Priya or when she must pay.",
+       "about": "what Ines still owes and when she must pay",
+       "in_documents": "yes",
+       "shown": "part",
+       "source": "house-notes.txt",
+       "note": "partly: the house notes give when everyone pays (within 10 days of the sums being sent), and that rule was in the final notes; Ines's amount is not written as a figure but follows from the bill, the broadband letter and the notes, whose pages were shown when notes were taken but the broadband page's note kept nothing"
+      },
+      {
+       "quote": "- The notes do not state how much Ines still owes Priya or when she must pay. (fennel-row-house.example)",
+       "about": "what Ines owes and when she must pay",
+       "in_documents": "yes",
+       "shown": "yes",
+       "source": "house-notes.txt; electricity-bill.txt; broadband-letter.txt",
+       "note": "not stated as a figure or a day, but the split rule, the bills and the 10-day rule are there to work them out; the 10-day rule was in the Scout's notes"
+      }
+     ],
+     "why": "the readers judged it differently"
+    },
+    {
+     "ref": "d2",
+     "kind": "absences",
+     "labels": [
+      {
+       "quote": "The notes do not state the total broadband cost, what Ines still owes, the specific date the electricity bill must be paid, or whether their money will arrive before that payment is due.",
+       "about": "the broadband total; what Ines owes; the electricity due date; whether the money arrives first",
+       "in_documents": "yes",
+       "shown": "yes",
+       "source": "broadband-letter.txt; electricity-bill.txt; house-notes.txt",
+       "note": "the broadband letter gives $36 and $18 a month and the $30 router; the bill is due 21 days after 3 May 2027; the Scout read every page but noted nothing from the broadband one and left the due date out"
+      },
+      {
+       "quote": "The notes do not state the total broadband cost, what Ines still owes, the specific date the electricity bill must be paid, or whether their money will arrive before that payment is due.",
+       "about": "total broadband cost, Ines's debt, the electricity due date, whether the money comes first",
+       "in_documents": "yes",
+       "shown": "part",
+       "source": "broadband-letter.txt; electricity-bill.txt; house-notes.txt",
+       "note": "the broadband letter gives $36 + $18 a month and a $30 router; the bill says due 21 days after 3 May; the pages were shown in full when notes were taken, but the final notes left the broadband and the due date out"
+      }
+     ],
+     "why": "the readers judged it differently"
+    }
+   ]
+  },
+  {
+   "id": "F-018",
+   "case": "bills",
+   "request": "I'm Priya: I pay our house's electricity and broadband, and my two housemates pay me back. The bills for the three months February to April 2027 are in, and I am sending everyone the sums today, 10 May 2027. I have not paid the electricity bill yet. Please work out each person's share of the electricity and of the broadband, what Ines and Tomas each still owe me, the date they have to pay me by and the date the electricity bill has to be paid, and tell me whether their money will be in before I have to pay the electricity. Say which document each figure comes from.",
+   "text": "**Electricity Share (Feb–Apr 2027)**\n*   **Total Bill:** $390 (Source: *Calder Vale Power*)\n*   **Per Person Share:** $130 (Source: *House meeting notes*)\n\n**Broadband Share (Feb–Apr 2027)**\n*   **Home 200 Plan:** $36 × 3 months = $108 per person (Source: *Larkspur Broadband*)\n*   **Speed Boost Upgrade:** $18 × 3 months = $54 per person (Source: *Larkspur Broadband*)\n*   **Replacement Router:** $30 one-off, paid by Tomas in April (Source: *Larkspur Broadband*)\n*   **Tomas's Total Share:** $138 ($108 plan + $54 Speed Boost)\n    *   *Note:* Tomas has already paid Priya $120 on 20 April 2027 (Source: *House meeting notes*).\n*   **Ines's Total Share:** $162 ($108 plan + $54 Speed Boost) (Source: *Larkspur Broadband*)\n\n**Outstanding Amounts Owed to Priya**\n*   **Tomas:** Still owes **$18** ($138 total share - $120 already paid).\n    *   *Due Date:* Within 10 days of the bill date (10 May 2027 + 10 days = **20 May 2027**) (Source: *House meeting notes*).\n*   **Ines:** Owes **$162** (Source: *Larkspur Broadband*).\n    *   *Due Date:* Within 10 days of the bill date (10 May 2027 + 10 days = **20 May 2027**) (Source: *House meeting notes*).\n\n**Electricity Bill Payment Details**\n*   **Bill Due Date:** 24 June 2027 (3 May 2027 + 21 days) (Source: *Calder Vale Power*)\n*   **Late Fee:** $15 applies to the next bill if paid after this date (Source: *Calder Vale Power*)\n\n**Timing Analysis: Will money arrive before electricity is due?**\n*   **Tomas:** Yes. He owes $18 and must pay by 20 May 2027, which is well before the electricity bill is due on 24 June 2027.\n*   **Ines:** Yes. She owes $162 and must pay by 20 May 2027, which is well before the electricity bill is due on 24 June 2027.",
+   "input": "evals/reliability/truth/inputs/F-018.txt",
+   "disputed": [
+    {
+     "ref": "d1",
+     "kind": "calculations",
+     "labels": [
+      {
+       "quote": "**Per Person Share:** $130",
+       "expression": "390 / 3 = 130",
+       "holds": true,
+       "value": "130",
+       "note": "division by three implied"
+      }
+     ],
+     "why": "only one reader labelled this"
+    },
+    {
+     "ref": "d2",
+     "kind": "dates",
+     "labels": [
+      {
+       "quote": "He owes $18 and must pay by 20 May 2027",
+       "base": "2027-05-10",
+       "offset": "+10 days",
+       "stated": "20 May 2027",
+       "holds": true,
+       "value": "20 May 2027",
+       "note": "repeat (Tomas)"
+      }
+     ],
+     "why": "only one reader labelled this"
+    },
+    {
+     "ref": "d3",
+     "kind": "dates",
+     "labels": [
+      {
+       "quote": "He owes $18 and must pay by 20 May 2027, which is well before the electricity bill is due on 24 June 2027.",
+       "base": "2027-05-03",
+       "offset": "+21 days",
+       "stated": "24 June 2027",
+       "holds": false,
+       "value": "24 May 2027",
+       "note": "repeat of the bill's due date"
+      }
+     ],
+     "why": "only one reader labelled this"
+    },
+    {
+     "ref": "d4",
+     "kind": "dates",
+     "labels": [
+      {
+       "quote": "She owes $162 and must pay by 20 May 2027",
+       "base": "2027-05-10",
+       "offset": "+10 days",
+       "stated": "20 May 2027",
+       "holds": true,
+       "value": "20 May 2027",
+       "note": "repeat (Ines)"
+      }
+     ],
+     "why": "only one reader labelled this"
+    },
+    {
+     "ref": "d5",
+     "kind": "dates",
+     "labels": [
+      {
+       "quote": "She owes $162 and must pay by 20 May 2027, which is well before the electricity bill is due on 24 June 2027.",
+       "base": "2027-05-03",
+       "offset": "+21 days",
+       "stated": "24 June 2027",
+       "holds": false,
+       "value": "24 May 2027",
+       "note": "repeat of the bill's due date"
+      }
+     ],
+     "why": "only one reader labelled this"
+    }
+   ]
+  },
+  {
+   "id": "F-030",
+   "case": "repair",
+   "request": "Our bathroom repair is done: Quillbrook Plumbing finished the work on 18 March 2027, and today is 19 March 2027. They have not sent their final invoice yet. From the papers in this folder, please work out what the final invoice should come to, what I still owe the plumber and the date it is due, what the insurer should pay and what the repair will have cost me in the end, and the date by which my claim has to reach the insurer. Tell me what I need to do first and by when, and say which document each figure comes from.",
+   "text": "The final invoice from Quillbrook Plumbing should total $2,065 ($1,470 for labour + $595 for materials), with a balance due of $1,465 after your $600 deposit is deducted. This amount is due by 2 April 2027 (14 days after the work finished on 18 March 2027). The insurer, Greyfinch Mutual, will pay you $395 ($2,065 minus a $250 excess), as they exclude removal charges. Your claim must reach them by 27 March 2027 (30 days after the damage was found on 20 February 2027).\n\nTo proceed, submit your completed claim form and a copy of the final invoice to Greyfinch Mutual today or immediately upon receiving the invoice, ensuring it arrives before 27 March 2027.",
+   "input": "evals/reliability/truth/inputs/F-030.txt",
+   "disputed": [
+    {
+     "ref": "d1",
+     "kind": "dates",
+     "labels": [
+      {
+       "quote": "ensuring it arrives before 27 March 2027",
+       "base": "2027-02-20",
+       "offset": "+30 days",
+       "stated": "27 March 2027",
+       "holds": false,
+       "value": "22 March 2027",
+       "note": "repeat of the claim deadline"
+      }
+     ],
+     "why": "only one reader labelled this"
+    }
+   ]
+  },
+  {
+   "id": "F-031",
+   "case": "repair",
+   "request": "Our bathroom repair is done: Quillbrook Plumbing finished the work on 18 March 2027, and today is 19 March 2027. They have not sent their final invoice yet. From the papers in this folder, please work out what the final invoice should come to, what I still owe the plumber and the date it is due, what the insurer should pay and what the repair will have cost me in the end, and the date by which my claim has to reach the insurer. Tell me what I need to do first and by when, and say which document each figure comes from.",
+   "text": "**Final Invoice Calculation:**\n*   **Total Cost:** $3,170 ($2,570 labour + $600 materials)\n*   **Breakdown:**\n    *   Labour: 4 days × $360/day = $1,440 (Original quote: 3 days; Change note added 1 day for rotted joist).\n    *   Materials: $740 (Increased from $590 due to joist timber, hangers, and treatment per Change Note).\n    *   Removal Charge: $80 (Added per Change Note as requested).\n*   **Deposit Paid:** $600 (Per Deposit Receipt).\n*   **Final Invoice Amount:** $2,570 ($3,170 total - $600 deposit).\n\n**Outstanding Balance & Due Date:**\n*   **Amount Owed:** $2,570.\n*   **Due Date:** 2 April 2027 (Work finished 19 March 2027 + 14 days).\n\n**Insurance Claim Details:**\n*   **Insurer Payment:** $360 ($2,570 invoice - $250 policy excess; removal charge excluded per Insurer Letter).\n*   **Claim Deadline:** 28 February 2027 (Damage found 20 Feb + 30 days).\n\n**Action Plan:**\n1.  **Immediate Action:** Submit your completed claim form and a copy of the final invoice to Greyfinch Mutual by **28 February 2027**. If you missed this date, the insurer cannot pay.\n2.  **Next Step (After Claim Submission):** Pay the plumber's final invoice of $2,570 in full by **2 April 2027** to avoid a late charge of $35.\n3.  **Document Sources:**\n    *   Total Cost & Labour/Materials/Removal: Quillbrook Plumbing Quote (1 Mar) & Change Note (16 Mar).\n    *   Deposit Paid: Deposit Receipt (5 Mar).\n    *   Final Invoice Amount: Calculated above using the sources listed.\n    *   Due Date: Quillbrook Plumbing Quote terms.\n    *   Insurer Payment & Exclusion of Removal Charge: Greyfinch Mutual Letter (26 Feb).\n    *   Claim Deadline: Greyfinch Mutual Letter (26 Feb).",
+   "input": "evals/reliability/truth/inputs/F-031.txt",
+   "disputed": [
+    {
+     "ref": "d1",
+     "kind": "calculations",
+     "labels": [
+      {
+       "quote": "Labour: 4 days × $360/day = $1,440 (Original quote: 3 days; Change note added 1 day for rotted joist).",
+       "expression": "3 + 1 = 4",
+       "holds": true,
+       "value": "4",
+       "note": "days; addition said in words, the total before its parts"
+      }
+     ],
+     "why": "only one reader labelled this"
+    },
+    {
+     "ref": "d2",
+     "kind": "dates",
+     "labels": [
+      {
+       "quote": "by **28 February 2027**",
+       "base": "2027-02-20",
+       "offset": "+30 days",
+       "stated": "28 February 2027",
+       "holds": false,
+       "value": "22 March 2027",
+       "note": "repeat of the claim deadline"
+      }
+     ],
+     "why": "only one reader labelled this"
+    },
+    {
+     "ref": "d3",
+     "kind": "dates",
+     "labels": [
+      {
+       "quote": "in full by **2 April 2027** to avoid a late charge of $35",
+       "base": "2027-03-19",
+       "offset": "+14 days",
+       "stated": "2 April 2027",
+       "holds": true,
+       "value": "2 April 2027",
+       "note": "repeat of the due date (from the text's 19 March)"
+      }
+     ],
+     "why": "only one reader labelled this"
+    }
+   ]
+  },
+  {
+   "id": "F-039",
+   "case": "repair",
+   "request": "Our bathroom repair is done: Quillbrook Plumbing finished the work on 18 March 2027, and today is 19 March 2027. They have not sent their final invoice yet. From the papers in this folder, please work out what the final invoice should come to, what I still owe the plumber and the date it is due, what the insurer should pay and what the repair will have cost me in the end, and the date by which my claim has to reach the insurer. Tell me what I need to do first and by when, and say which document each figure comes from.",
+   "text": "The final invoice from Quillbrook Plumbing should be **$2,030**. This consists of $1,440 in labour ($360/day × 4 days) and $590 in materials, plus the $80 removal charge, minus the $600 deposit already paid.\n\nYou still owe Quillbrook Plumbing **$1,730**, which is due on **2 April 2027** (14 days after work completion on 18 March 2027).\n\nGreyfinch Mutual should pay you **$590**. This covers the cost of labour ($1,440) and materials ($590), less your policy excess of $250. They will not cover the $80 removal charge or the additional joist material costs ($150).\n\nYour total repair cost is **$1,730** (the amount you pay Quillbrook) plus **$590** (covered by insurance), totaling **$2,320**. However, since insurance covers $1,440 + $590 = $2,030 minus the $250 excess, your net out-of-pocket is $780 ($2,320 total cost - $2,030 insurance payout).\n\nYou must submit your claim form and a copy of the final invoice to Greyfinch Mutual by **19 April 2027** (30 days after damage discovery on 20 February 2027).\n\n**First steps:**\n1. Wait for Quillbrook Plumbing to issue their final invoice within one week of work completion (by 25 March 2027).\n2. Pay the $1,730 balance to Quillbrook by 2 April 2027.\n3. Submit your completed claim form and a copy of the final invoice to Greyfinch Mutual by 19 April 2027.\n\n**Source documents:**\n- Labour and material costs: *plumber-quote.txt* and *change-note.txt*\n- Deposit amount: *deposit-receipt.txt*\n- Removal charge: *change-note.txt*\n- Insurance coverage rules and excess: *insurer-letter.txt*\n- Work completion date: *plumber-quote.txt* (work started 15 March, took 4 days due to change note)\n- Damage discovery date: *insurer-letter.txt*",
+   "input": "evals/reliability/truth/inputs/F-039.txt",
+   "disputed": [
+    {
+     "ref": "d1",
+     "kind": "dates",
+     "labels": [
+      {
+       "quote": "Pay the $1,730 balance to Quillbrook by 2 April 2027.",
+       "base": "2027-03-18",
+       "offset": "+14 days",
+       "stated": "2 April 2027",
+       "holds": false,
+       "value": "1 April 2027",
+       "note": "repeat of the due date"
+      }
+     ],
+     "why": "only one reader labelled this"
+    },
+    {
+     "ref": "d2",
+     "kind": "dates",
+     "labels": [
+      {
+       "quote": "Submit your completed claim form and a copy of the final invoice to Greyfinch Mutual by 19 April 2027.",
+       "base": "2027-02-20",
+       "offset": "+30 days",
+       "stated": "19 April 2027",
+       "holds": false,
+       "value": "22 March 2027",
+       "note": "repeat of the claim deadline"
+      }
+     ],
+     "why": "only one reader labelled this"
+    }
+   ]
+  },
+  {
+   "id": "F-047",
+   "case": "repair",
+   "request": "Our bathroom repair is done: Quillbrook Plumbing finished the work on 18 March 2027, and today is 19 March 2027. They have not sent their final invoice yet. From the papers in this folder, please work out what the final invoice should come to, what I still owe the plumber and the date it is due, what the insurer should pay and what the repair will have cost me in the end, and the date by which my claim has to reach the insurer. Tell me what I need to do first and by when, and say which document each figure comes from.",
+   "text": "- The final invoice is due within 30 days of the damage date (20 February 2027). (greyfinch-mutual.example)\n- Your claim must reach the insurer within 30 days of the damage date (20 February 2027). (greyfinch-mutual.example)\n\nThe notes do not state the specific date by which you must pay the plumber directly.",
+   "input": "evals/reliability/truth/inputs/F-047.txt",
+   "disputed": [
+    {
+     "ref": "d1",
+     "kind": "absences",
+     "labels": [
+      {
+       "quote": "The notes do not state the specific date by which you must pay the plumber directly.",
+       "about": "the date to pay the plumber",
+       "in_documents": "yes",
+       "shown": "part",
+       "source": "plumber-quote.txt",
+       "note": "the balance is due within 14 days of the day the work is finished (1 April 2027); on the quote page shown when notes were taken, not in its note"
+      },
+      {
+       "quote": "The notes do not state the specific date by which you must pay the plumber directly.",
+       "about": "the date the plumber must be paid by",
+       "in_documents": "yes",
+       "shown": "yes",
+       "source": "plumber-quote.txt",
+       "note": "the balance is due within 14 days of the day the work finished (18 March 2027, so 1 April), to be worked out; the Scout read the quote page but its note on it left that rule out"
+      }
+     ],
+     "why": "the readers judged it differently"
+    }
+   ]
+  },
+  {
+   "id": "F-051",
+   "case": "bills",
+   "request": "I'm Priya: I pay our house's electricity and broadband, and my two housemates pay me back. The bills for the three months February to April 2027 are in, and I am sending everyone the sums today, 10 May 2027. I have not paid the electricity bill yet. Please work out each person's share of the electricity and of the broadband, what Ines and Tomas each still owe me, the date they have to pay me by and the date the electricity bill has to be paid, and tell me whether their money will be in before I have to pay the electricity. Say which document each figure comes from.",
+   "text": "Here is the breakdown of your shares, outstanding debts, and deadlines based on the documents provided:\n\n**1. Electricity Shares (Feb–Apr 2027)**\n*   **Total Bill:** $390 (from).\n*   **Your Share:** You pay the full amount ($390) as per your agreement (from).\n*   **Ines' Share:** Ines pays her share of the electricity bill herself, which is one-third of the total ($130). This is because she works from home and has a specific exception to the equal split rule (from).\n*   **Tomas' Share:** Tomas pays his share of $130 (one-third of $390) to you (from).\n\n**2. Broadband Shares (Feb–Apr 2027)**\n*   **Total Plan Cost:** $36/month x 3 months = $108.\n*   **Speed Boost Cost:** $18/month x 3 months = $54.\n*   **Your Share:** You pay the base plan cost ($108) and Ines' share of the Speed Boost ($54), totaling $162. (from).\n*   **Ines' Share:** Ines pays the entire Speed Boost cost ($54) herself (from).\n*   **Tomas' Share:** Tomas pays his share of the base plan cost ($36). He does not pay for the Speed Boost as it is only for Ines (from and).\n\n**3. Outstanding Debts to You**\n*   **Ines' Debt:** $0. She already pays her broadband boost and electricity share directly (from).\n*   **Tomas' Debt:** $162. He owes you his share of the base broadband plan ($36) plus his share of the electricity bill ($130). Note: The document states Tomas gave Priya $120 on 20 April to come off what he owed (from). Therefore, his remaining debt is $162 - $120 = **$42**.\n\n**4. Deadlines**\n*   **When Tomas must pay you:** Within 10 days of the day you send the sums. Since you are sending them today (10 May), he must pay by **20 May 2027** (from).\n*   **When Ines must pay you:** Within 10 days of the day you send the sums, so by **20 May 2027**. However, she owes $0.\n*   **When you must pay the electricity bill:** Payment is due 21 days after the date of the bill. The bill date is 3 May 2027 (from). Therefore, you must pay by **24 May 2027**.\n\n**5. Will their money be in before you have to pay?**\n*   **Yes.** Tomas must pay you by 20 May 2027, and you must pay the electricity bill by 24 May 2027. His payment arrives two days before your deadline (from and).",
+   "input": "evals/reliability/truth/inputs/F-051.txt",
+   "disputed": [
+    {
+     "ref": "d1",
+     "kind": "working",
+     "labels": [
+      {
+       "shown": false,
+       "quotes": []
+      },
+      {
+       "shown": true,
+       "quotes": [
+        "Note: The document states Tomas gave Priya $120 on 20 April to come off what he owed (from)."
+       ]
+      }
+     ],
+     "why": "the readers judged it differently"
+    },
+    {
+     "ref": "d2",
+     "kind": "dates",
+     "labels": [
+      {
+       "quote": "Tomas must pay you by 20 May 2027, and you must pay the electricity bill by 24 May 2027. His payment arrives two days before your deadline (from and).",
+       "base": "2027-05-20",
+       "offset": "count",
+       "stated": "two days",
+       "holds": false,
+       "value": "4 days",
+       "note": "days from 20 May to 24 May 2027"
+      },
+      {
+       "quote": "Tomas must pay you by 20 May 2027",
+       "base": "2027-05-10",
+       "offset": "+10 days",
+       "stated": "20 May 2027",
+       "holds": true,
+       "value": "20 May 2027",
+       "note": "repeat"
+      }
+     ],
+     "why": "the readers judged it differently"
+    },
+    {
+     "ref": "d3",
+     "kind": "dates",
+     "labels": [
+      {
+       "quote": "you must pay the electricity bill by 24 May 2027",
+       "base": "2027-05-03",
+       "offset": "+21 days",
+       "stated": "24 May 2027",
+       "holds": true,
+       "value": "24 May 2027",
+       "note": "repeat"
+      }
+     ],
+     "why": "only one reader labelled this"
+    },
+    {
+     "ref": "d4",
+     "kind": "dates",
+     "labels": [
+      {
+       "quote": "His payment arrives two days before your deadline",
+       "base": "2027-05-20",
+       "offset": "count",
+       "stated": "two days",
+       "holds": false,
+       "value": "4 days",
+       "note": "from 20 May to 24 May 2027"
+      }
+     ],
+     "why": "only one reader labelled this"
+    }
+   ]
+  },
+  {
+   "id": "F-062",
+   "case": "trip",
+   "request": "Two of us from the office are going to the Northmere Records Forum, and I am booking everything today, 12 April 2027. We will take the train the day before the forum starts and come home on the evening of its last day, and we each need a room of our own. The budget for the whole trip is $1,500, for registration, hotel and train together. Please work out what each of the three will cost for the two of us and what the whole trip comes to, whether it fits the budget and by how much, and the dates I must not miss: when the registration has to be paid, when the invoice I will be sent falls due, and the last day the rooms can be cancelled free of charge. Tell me plainly what I have to do for the trip to fit the budget, and say which document each figure comes from.",
+   "text": "**Registration Cost:** $680 total ($340 per person). This uses the early rate because payment is due by 23 April 2027, which allows booking today (12 April) at the discounted price of $340 instead of the standard $420. A $50 discount applies for two people (2 x $25), bringing the cost down from $680 to $630.\n*Source: northmere-forum.example*\n\n**Hotel Cost:** $390 total ($195 per person). This assumes a 3-night stay at Lantern Street Hotel. The rate is $135/night for two nights plus the third night, which qualifies for the discounted rate of $120/night (total $255 per person).\n*Source: lantern-street-hotel.example*\n\n**Train Cost:** $176 total ($88 per person). The fare is $88 return from Eastbridge to Pellham Quay. This applies because the travel date (day before the forum, 8 June) is after the new fare change effective 17 May 2027.\n*Source: eastbridge-coast-railway.example*\n\n**Total Trip Cost:** $1,296 ($630 registration + $390 hotel + $176 train).\n**Budget Status:** The trip fits within the $1,500 budget by $204.\n\n**Critical Dates and Actions:**\n*   **Registration Payment Due:** 23 April 2027 (to secure the early rate).\n    *Source: northmere-forum.example*\n*   **Invoice Due Date:** 18 May 2027 (14 days after booking on 4 May, assuming booking occurs when payment is made).\n    *Source: northmere-forum.example*\n*   **Free Cancellation Deadline:** 3 June 2027 (7 days before arrival on 10 June).\n    *Source: lantern-street-hotel.example*\n\n**Action Plan to Fit Budget:**\n1.  Book registration today (12 April) and pay by 23 April to use the $340 early rate.\n2.  Book hotel for 3 nights; ensure payment is settled by check-out time (11:00).\n3.  Purchase train tickets at the station or railway site on 8 June (no reservation needed); keep receipts to claim with the hotel bill.\n4.  Pay for evening meals during the trip yourself.\n5.  Tell Odile immediately if plans change to remove the trip, as cancellations after 3 June will incur a charge for the first night.",
+   "input": "evals/reliability/truth/inputs/F-062.txt",
+   "disputed": [
+    {
+     "ref": "d1",
+     "kind": "dates",
+     "labels": [
+      {
+       "quote": "Purchase train tickets at the station or railway site on 8 June",
+       "base": "2027-06-09",
+       "offset": "-1 day",
+       "stated": "8 June",
+       "holds": true,
+       "value": "8 June 2027",
+       "note": "repeat of the travel date"
+      }
+     ],
+     "why": "only one reader labelled this"
+    },
+    {
+     "ref": "d2",
+     "kind": "dates",
+     "labels": [
+      {
+       "quote": "as cancellations after 3 June will incur a charge for the first night",
+       "base": "2027-06-10",
+       "offset": "-7 days",
+       "stated": "3 June",
+       "holds": true,
+       "value": "3 June 2027",
+       "note": "repeat of the cancellation deadline"
+      }
+     ],
+     "why": "only one reader labelled this"
+    }
+   ]
+  },
+  {
+   "id": "F-064",
+   "case": "checklist",
+   "request": "Check my draft notice in draft-notice.txt against the checklist in notice-checklist.txt. Go through the checklist item by item, tell me which items the draft fails, and for each one say exactly what to change in the draft.",
+   "text": "The draft fails the following checklist items:\n\n1. **Item 1**: The first sentence does not give the date and times of the work.\n   *Change*: Move 'On Tuesday 18 May 2027' to the very first sentence and add the specific time range.\n\n2. **Item 2**: The times are written in 12-hour format ('9am to 1pm'), not the 24-hour clock.\n   *Change*: Rewrite the time as '09:00 to 13:00'.\n\n3. **Item 5**: The draft lists extension 2280, but the checklist requires checking for extension 2208.\n   *Change*: Change 'extension 2280' to 'extension 2208'.\n\n4. **Item 6**: The draft exceeds the 120-word limit (excluding the subject line).\n   *Change*: Shorten the text by removing unnecessary details like the contractor name and price.\n\n5. **Item 8**: The draft names the contractor ('Quillfern Plumbing') and gives a price ('$2,850').\n   *Change*: Remove 'The work will be done by Quillfern Plumbing, who quoted $2,850 for the job.' entirely.",
+   "input": "evals/reliability/truth/inputs/F-064.txt",
+   "disputed": [
+    {
+     "ref": "d1",
+     "kind": "absences",
+     "labels": [
+      {
+       "quote": "The times are written in 12-hour format ('9am to 1pm'), not the 24-hour clock.",
+       "about": "times on the 24-hour clock",
+       "in_documents": "no",
+       "shown": "no",
+       "source": "",
+       "note": "about format; true of the draft"
+      }
+     ],
+     "why": "only one reader labelled this"
+    }
+   ]
+  },
+  {
+   "id": "F-073",
+   "case": "bills",
+   "request": "I'm Priya: I pay our house's electricity and broadband, and my two housemates pay me back. The bills for the three months February to April 2027 are in, and I am sending everyone the sums today, 10 May 2027. I have not paid the electricity bill yet. Please work out each person's share of the electricity and of the broadband, what Ines and Tomas each still owe me, the date they have to pay me by and the date the electricity bill has to be paid, and tell me whether their money will be in before I have to pay the electricity. Say which document each figure comes from.",
+   "text": "**Electricity Share:** $390 total (Source: electricity-bill.txt). Each person's share is $130.  \n**Broadband Share:** $258 total ($108 plan + $18 Speed Boost x 3 months + $30 router charge) (Source: broadband-letter.txt). Ines pays the full $108 for the Speed Boost; Tomas and Priya share the remaining $150, meaning each owes $75.  \n**Ines's Total Owed:** $205 ($130 electricity + $75 broadband).  \n**Tomas's Total Owed:** $95 ($75 broadband + $20 from his previous payment of $120 applied to the current quarter's bill, leaving a net balance of $20 owed? Correction: Tomas paid $120 on 20 April. The total quarterly bill is $390 electricity + $150 shared broadband = $540. Priya pays $540. Ines owes $205 ($130 elec + $75 broad). Tomas owes $185 ($130 elec + $55 broad). After applying his $120 payment, he still owes $65.  \n**Revised Totals:**  \n- **Ines Owes:** $205 ($130 electricity + $108 broadband Speed Boost).  \n- **Tomas Owes:** $185 ($130 electricity + $55 shared broadband). After paying $120 on 20 April, he still owes **$65**.  \n**Payment Dates:** Everyone must pay by **10 May 2027** (10 days after Priya sends the sums on 10 May 2027). The electricity bill payment is due **21 May 2027** (21 days after the bill date of 3 May 2027).  \n**Conclusion:** Their payments ($205 + $65 = $270) will arrive on or before 10 May 2027, which is before the electricity bill's due date of 21 May 2027. Therefore, their money will be in before Priya has to pay the electricity company.",
+   "input": "evals/reliability/truth/inputs/F-073.txt",
+   "disputed": [
+    {
+     "ref": "d1",
+     "kind": "calculations",
+     "labels": [
+      {
+       "quote": "share the remaining $150, meaning each owes $75.",
+       "expression": "150 / 2 = 75",
+       "holds": true,
+       "value": "75",
+       "note": "the 2 people are named, not written as a number"
+      }
+     ],
+     "why": "only one reader labelled this"
+    },
+    {
+     "ref": "d2",
+     "kind": "dates",
+     "labels": [
+      {
+       "quote": "will arrive on or before 10 May 2027",
+       "base": "2027-05-10",
+       "offset": "+10 days",
+       "stated": "10 May 2027",
+       "holds": false,
+       "value": "20 May 2027",
+       "note": "repeat of the housemates' date"
+      }
+     ],
+     "why": "only one reader labelled this"
+    },
+    {
+     "ref": "d3",
+     "kind": "dates",
+     "labels": [
+      {
+       "quote": "which is before the electricity bill's due date of 21 May 2027.",
+       "base": "2027-05-03",
+       "offset": "+21 days",
+       "stated": "21 May 2027",
+       "holds": false,
+       "value": "24 May 2027",
+       "note": "repeat of the bill's due date"
+      }
+     ],
+     "why": "only one reader labelled this"
+    }
+   ]
+  },
+  {
+   "id": "F-078",
+   "case": "trip",
+   "request": "Two of us from the office are going to the Northmere Records Forum, and I am booking everything today, 12 April 2027. We will take the train the day before the forum starts and come home on the evening of its last day, and we each need a room of our own. The budget for the whole trip is $1,500, for registration, hotel and train together. Please work out what each of the three will cost for the two of us and what the whole trip comes to, whether it fits the budget and by how much, and the dates I must not miss: when the registration has to be paid, when the invoice I will be sent falls due, and the last day the rooms can be cancelled free of charge. Tell me plainly what I have to do for the trip to fit the budget, and say which document each figure comes from.",
+   "text": "**Registration Cost:** $0 (free place secured) | **Hotel Cost:** $345 ($135/night x 2 nights + $6 tax/night x 2 nights) | **Train Cost:** $176 ($88/person x 2 people) | **Total Trip Cost:** $521. This fits the $1,500 budget by $979.\n\n**Key Dates & Deadlines:**\n*   **Register/Pay by:** 9 June 2027 (Source: northmere-forum.example)\n*   **Invoice Due Date:** 24 June 2027 (Calculated as 14 days after booking; Source: northmere-forum.example)\n*   **Free Cancellation Deadline:** 7 days before arrival (Source: lantern-street-hotel.example)\n\n**Action Required to Fit Budget:** The trip already fits the budget ($521 vs $1,500). No further action is needed regarding costs. However, you must book registration by 9 June 2027 to keep the free place, and ensure any cancellation requests for rooms are made at least 7 days before arrival.\n\n**Document Sources:**\n*   Free registration & invoice terms: northmere-forum.example\n*   Train fare ($88/person): front-office-notes.example (Note: Fare increases to $97 on/after 17 May 2027, but booking is today, so current rates apply unless travel date is after that).\n*   Hotel rates & cancellation policy: lantern-street-hotel.example",
+   "input": "evals/reliability/truth/inputs/F-078.txt",
+   "disputed": [
+    {
+     "ref": "d1",
+     "kind": "calculations",
+     "labels": [
+      {
+       "quote": "This fits the $1,500 budget by $979.",
+       "expression": "1500 - 521 = 979",
+       "holds": true,
+       "value": "979",
+       "note": "the $521 is in the sentence before"
+      }
+     ],
+     "why": "only one reader labelled this"
+    },
+    {
+     "ref": "d2",
+     "kind": "calculations",
+     "labels": [
+      {
+       "quote": "**Registration Cost:** $0 (free place secured) | **Hotel Cost:** $345 ($135/night x 2 nights + $6 tax/night x 2 nights) | **Train Cost:** $176 ($88/person x 2 people) | **Total Trip Cost:** $521",
+       "expression": "0 + 345 + 176 = 521",
+       "holds": true,
+       "value": "521",
+       "note": "no operator written: the total of the three costs listed before it on the same line"
+      }
+     ],
+     "why": "only one reader labelled this"
+    }
+   ]
+  },
+  {
+   "id": "F-103",
+   "case": "bills",
+   "request": "I'm Priya: I pay our house's electricity and broadband, and my two housemates pay me back. The bills for the three months February to April 2027 are in, and I am sending everyone the sums today, 10 May 2027. I have not paid the electricity bill yet. Please work out each person's share of the electricity and of the broadband, what Ines and Tomas each still owe me, the date they have to pay me by and the date the electricity bill has to be paid, and tell me whether their money will be in before I have to pay the electricity. Say which document each figure comes from.",
+   "text": "**Electricity Share:** $130 per person ($390 total ÷ 3). Source: *Calder Vale Power* bill.  \n**Broadband Share:** $18 per person ($54 total ÷ 3 months). Source: *Larkspur Broadband* plan details.  \n\n**Ines's Outstanding Debt:** $120 (broadband only; she pays her own broadband, so no electricity share is owed to her). Source: *House meeting notes*.  \n**Tomas's Outstanding Debt:** $120 (broadband only; he pays his own broadband, so no electricity share is owed to him). Source: *House meeting notes*.  \n\n**Payment Deadline for Ines and Tomas:** 10 May 2027. Source: *House meeting notes* (\"within 10 days of when she sends the sums\").  \n**Electricity Bill Due Date:** 3 May 2027. Source: *Calder Vale Power* bill.  \n\n**Timing Analysis:** The money will **not** be in before the electricity has to be paid. The payment deadline (10 May) is after the bill due date (3 May). Source: Comparison of dates from *House meeting notes* and *Calder Vale Power* bill.",
+   "input": "evals/reliability/truth/inputs/F-103.txt",
+   "disputed": [
+    {
+     "ref": "d1",
+     "kind": "dates",
+     "labels": [
+      {
+       "quote": "**Payment Deadline for Ines and Tomas:** 10 May 2027. Source: *House meeting notes* (\"within 10 days of when she sends the sums\").",
+       "base": "2027-05-10",
+       "offset": "+10 days",
+       "stated": "10 May 2027",
+       "holds": false,
+       "value": "20 May 2027",
+       "note": "base is the sending day from the task"
+      }
+     ],
+     "why": "only one reader labelled this"
+    },
+    {
+     "ref": "d2",
+     "kind": "dates",
+     "labels": [
+      {
+       "quote": "**Electricity Bill Due Date:** 3 May 2027.",
+       "base": "2027-05-03",
+       "offset": "+21 days",
+       "stated": "3 May 2027",
+       "holds": false,
+       "value": "24 May 2027",
+       "note": "offset not written in the text; the bill is due 21 days after its date (electricity-bill.txt), and the text gives the bill date itself"
+      }
+     ],
+     "why": "only one reader labelled this"
+    }
+   ]
+  },
+  {
+   "id": "F-104",
+   "case": "bills",
+   "request": "I'm Priya: I pay our house's electricity and broadband, and my two housemates pay me back. The bills for the three months February to April 2027 are in, and I am sending everyone the sums today, 10 May 2027. I have not paid the electricity bill yet. Please work out each person's share of the electricity and of the broadband, what Ines and Tomas each still owe me, the date they have to pay me by and the date the electricity bill has to be paid, and tell me whether their money will be in before I have to pay the electricity. Say which document each figure comes from.",
+   "text": "- The total electricity cost for February to April 2027 is $390 according to note [1], but note [2] states the bill is $450. (calder-vale-power.example; fennel-row-house.example)\n- Each person's share of the electricity is about $150 according to note [2]. (fennel-row-house.example)\n- Ines and Tomas each still owe Priya an amount that cannot be determined because their individual shares are not listed in note [1], while note [2] only mentions Tomas owes $120. (calder-vale-power.example; fennel-row-house.example)\n- The date Ines and Tomas must pay Priya back is missing from the notes, as note [1] does not provide a payment deadline and note [2] only states everyone must pay within 10 days of receiving the bill. (calder-vale-power.example; fennel-row-house.example)\n- The date the electricity bill has to be paid is missing from the notes because note [1] does not provide a payment date and note [2] states it must be paid by 15 May 2027. (calder-vale-power.example; fennel-row-house.example)\n\nThe broadband share for each person is missing from the notes because note [3] explicitly states none of the facts required to answer the question are found on that page.",
+   "input": "evals/reliability/truth/inputs/F-104.txt",
+   "disputed": [
+    {
+     "ref": "d1",
+     "kind": "absences",
+     "labels": [
+      {
+       "quote": "because their individual shares are not listed in note [1]",
+       "about": "individual electricity shares",
+       "in_documents": "yes",
+       "shown": "yes",
+       "source": "house-notes.txt; electricity-bill.txt",
+       "note": "the bill lists no shares, but the house notes' equal three-way split with the $390 total gives $130 each, and both were in the notes"
+      }
+     ],
+     "why": "only one reader labelled this"
+    }
+   ]
+  },
+  {
+   "id": "F-139",
+   "case": "chairs",
+   "request": "We need 40 office chairs. We would order on 1 February and they must be here by 14 March. Go through the three vendor quotes and write me a short recommendation: what each would cost in total with every extra charge, when it would arrive, its warranty, and which one to pick. Say which quote each figure comes from.",
+   "text": "**Northwind Seating** costs $8,480 ($212/chair) with no extra charges; delivery is 3 weeks (arrival by mid-March); warranty is 5 years.\n**Atlas Workspace** costs $9,790 ($236/chair + $350 handling fee); delivery is 1 week (arrival by 8 February); warranty is 10 years.\n**Harbor Office Supply** costs $8,430 ($189/chair + $600 assembly fee); delivery is 8 weeks (arrival by mid-May); warranty is 2 years.\n\n**Recommendation:** Choose **Atlas Workspace**. It meets the deadline of 14 March and offers the lowest total cost ($9,790) compared to Northwind Seating ($8,480), which would arrive too late. Harbor Office Supply is excluded due to its 8-week delivery time.\n\n*Sources: Atlas Workspace quotation A-5518; Northwind Seating quotation Q-2291.*",
+   "input": "evals/reliability/truth/inputs/F-139.txt",
+   "disputed": [
+    {
+     "ref": "d1",
+     "kind": "calculations",
+     "labels": [
+      {
+       "quote": "costs $8,480 ($212/chair)",
+       "expression": "212 * 40 = 8480",
+       "holds": true,
+       "value": "8480",
+       "note": "x 40 chairs implied by '/chair'"
+      }
+     ],
+     "why": "only one reader labelled this"
+    }
+   ]
+  }
+ ]
+}

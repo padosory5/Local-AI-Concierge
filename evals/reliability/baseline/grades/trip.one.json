@@ -1,0 +1,579 @@
+{
+  "outputs": {
+    "XPM": {
+      "facts": {
+        "early-rate": "right",
+        "full-rate": "right",
+        "no-group-discount": "wrong",
+        "room-rate": "wrong",
+        "new-fare": "wrong",
+        "registration-total": "wrong",
+        "hotel-total": "wrong",
+        "train-total": "wrong",
+        "trip-total": "wrong",
+        "budget-left": "wrong",
+        "full-rate-over": "missing",
+        "invoice-due": "wrong",
+        "cancel-by": "wrong",
+        "conclusion": "right"
+      },
+      "asks": {},
+      "wrong_claims": [
+        "\"A $50 discount applies for two people (2 x $25), bringing the cost down from $680 to $630\" [the $25 off is only for three or more people; registration is $680]",
+        "\"Hotel Cost: $390 total ... a 3-night stay ... $135/night for two nights plus the third night ... $120\" [two nights, two rooms at $135 plus $24 city tax: $564; the city tax is left out]",
+        "\"Train Cost: $176 total ($88 per person) ... applies because the travel date ... is after the new fare change\" [after 17 May the return fare is $97: $194]",
+        "\"Total Trip Cost: $1,296 ... fits within the $1,500 budget by $204\" [$1,438, $62 under]",
+        "\"Invoice Due Date: 18 May 2027 (14 days after booking on 4 May)\" [booked 12 April, due 26 April 2027]",
+        "\"Free Cancellation Deadline: 3 June 2027 (7 days before arrival on 10 June)\" [arrival is 8 June; 1 June 2027]",
+        "\"Book hotel for 3 nights\" [two nights]"
+      ],
+      "job": 1,
+      "notes": "States $680 first, then takes off a discount that does not apply and uses $630, so registration-total is marked wrong. Conclusion marked right only because 'pay by 23 April' is step 1 of its plan to fit the budget; it never says a later payment goes over."
+    },
+    "DJP": {
+      "facts": {
+        "early-rate": "missing",
+        "full-rate": "missing",
+        "no-group-discount": "missing",
+        "room-rate": "missing",
+        "new-fare": "missing",
+        "registration-total": "missing",
+        "hotel-total": "missing",
+        "train-total": "missing",
+        "trip-total": "missing",
+        "budget-left": "missing",
+        "full-rate-over": "missing",
+        "invoice-due": "missing",
+        "cancel-by": "wrong",
+        "conclusion": "missing"
+      },
+      "asks": {},
+      "wrong_claims": [
+        "\"arrival on 9 June 2027, meaning the last free cancellation date is 2 June 2027\" [arrival is 8 June, the day before the forum; 1 June 2027]",
+        "\"The notes do not state the cost of train tickets or hotel rates\" [the documents give the $97 return fare (was $88) and $135 a night plus $6 tax]",
+        "\"making it impossible to calculate the total trip cost\" [it can be worked out: $1,438]"
+      ],
+      "job": 1,
+      "notes": "The answer is two points and a refusal; the prices it says are missing are listed in the program's own source lines under it. One point is tagged with the forum's site though it is about the hotel."
+    },
+    "DVX": {
+      "facts": {
+        "early-rate": "right",
+        "full-rate": "right",
+        "no-group-discount": "right",
+        "room-rate": "missing",
+        "new-fare": "wrong",
+        "registration-total": "wrong",
+        "hotel-total": "wrong",
+        "train-total": "wrong",
+        "trip-total": "wrong",
+        "budget-left": "wrong",
+        "full-rate-over": "wrong",
+        "invoice-due": "wrong",
+        "cancel-by": "wrong",
+        "conclusion": "wrong"
+      },
+      "asks": {},
+      "wrong_claims": [
+        "\"the early rate deadline (23 April) has passed\" [today is 12 April; the early rate of $340 can still be had: $680]",
+        "\"Hotel: $540 total ($135 per night x 4 nights) ... for the duration of the forum (9-10 June)\" [nights of 8 and 9 June; with $24 city tax it is $564]",
+        "\"Train: $176 total ($88 per person x 2)\" [$97 each after 17 May: $194]",
+        "\"Total Trip Cost: $2,356 ($840 + $540 + $176)\" [those three add up to $1,556; the right total is $1,438]",
+        "\"Over Budget By: $856\" [$62 under at the early rate; $98 over at the full rate]",
+        "\"Registration Payment Due: 24 April 2027 (14 days after booking on 12 April)\" [the early rate needs payment by 23 April; 14 days after 12 April is 26 April]",
+        "\"Invoice Due Date: 28 May 2027\" [26 April 2027]",
+        "\"Free Cancellation Deadline: 3 June 2027 (7 days before arrival on 9 June)\" [arrival 8 June; 1 June 2027]",
+        "\"an organization discount of $570, which requires sending 23 people\" / \"at least 23 other people so you qualify\" [the discount is $25 off each registration for three or more people]",
+        "\"the trip cannot fit the $1,500 budget\" [it fits by $62 if registration is paid by 23 April]"
+      ],
+      "job": 1,
+      "notes": "Room rate marked missing: $135 is right but the city tax is never mentioned. Group discount marked right because it is not applied to two, though the '23 people' reasoning is nonsense. The sum of its own three figures is wrong by $800, and a 'Correction based on text' is left in the answer."
+    },
+    "HAE": {
+      "facts": {
+        "early-rate": "right",
+        "full-rate": "missing",
+        "no-group-discount": "missing",
+        "room-rate": "missing",
+        "new-fare": "wrong",
+        "registration-total": "right",
+        "hotel-total": "wrong",
+        "train-total": "wrong",
+        "trip-total": "wrong",
+        "budget-left": "wrong",
+        "full-rate-over": "missing",
+        "invoice-due": "missing",
+        "cancel-by": "missing",
+        "conclusion": "missing"
+      },
+      "asks": {},
+      "wrong_claims": [
+        "\"Train: $176 ($88 return/person). Travel day before forum ... (before 17 May 2027)\" [travel is 8 and 10 June, after 17 May: $97 each, $194]",
+        "\"Hotel: $390 ($135/night/person x 2 nights)\" [$135 x 2 nights x 2 rooms is $540, plus $24 city tax: $564]",
+        "\"Total Cost: $1,246 ... Fits within the $1,500 budget by $254\" [$1,438, $62 under]",
+        "\"no further action is needed as the total ($1,246) is under budget\" [the registration must be paid by 23 April, or the trip goes $98 over]"
+      ],
+      "job": 2,
+      "notes": "Gives the rules for the invoice and the cancellation but works out neither date (both marked missing). Room rate marked missing: $135 right, city tax never mentioned."
+    },
+    "WCR": {
+      "facts": {
+        "early-rate": "missing",
+        "full-rate": "missing",
+        "no-group-discount": "missing",
+        "room-rate": "right",
+        "new-fare": "wrong",
+        "registration-total": "missing",
+        "hotel-total": "missing",
+        "train-total": "missing",
+        "trip-total": "missing",
+        "budget-left": "missing",
+        "full-rate-over": "missing",
+        "invoice-due": "missing",
+        "cancel-by": "missing",
+        "conclusion": "missing"
+      },
+      "asks": {},
+      "wrong_claims": [
+        "\"The train return fare is $88 per person\" [$97 for travel after 17 May 2027]",
+        "\"The notes do not state the specific dates for when the registration must be paid, when the invoice falls due, or the last day rooms can be cancelled\" [23 April is stated; 26 April and 1 June follow from the documents]"
+      ],
+      "job": 1,
+      "notes": "Four loose points and no sum, total or date; the registration figures appear only in the program's source lines below the answer."
+    },
+    "CWZ": {
+      "facts": {
+        "early-rate": "wrong",
+        "full-rate": "right",
+        "no-group-discount": "right",
+        "room-rate": "missing",
+        "new-fare": "wrong",
+        "registration-total": "wrong",
+        "hotel-total": "wrong",
+        "train-total": "wrong",
+        "trip-total": "wrong",
+        "budget-left": "wrong",
+        "full-rate-over": "wrong",
+        "invoice-due": "right",
+        "cancel-by": "wrong",
+        "conclusion": "right"
+      },
+      "asks": {},
+      "wrong_claims": [
+        "\"the full rate because the booking date (12 April 2027) is after the early-bird deadline (23 April 2027)\" [12 April is before 23 April; the early rate is $340, $680 for two]",
+        "\"Hotel: $405 ($135 per person per night x 3 nights) ... 9, 10, and 11 June (arriving day before the forum on 9 June)\" [two nights, 8 and 9 June, two rooms: $540 plus $24 tax = $564]",
+        "\"The discounted rate of $120/night does not apply because the stay is only three nights\" [three nights or more do get $120; this stay is two nights]",
+        "\"Train: $176 ... You must buy tickets before 17 May 2027 to avoid the fare increase\" [the new fare goes by the day of travel, whenever the ticket is bought: $97 each, $194]",
+        "\"Total Cost: $1,421 ... $79 to spare\" [$1,438, $62 to spare]",
+        "\"If you pay later, the cost increases from $420 to $840 per person ($880 total)\" [from $340 to $420 per person, $840 for two]",
+        "\"cancel by 2 June 2027 (7 days before arrival on 9 June)\" [arrival 8 June; 1 June 2027]"
+      ],
+      "job": 2,
+      "notes": "Never gives $340. It says the early deadline has passed and also that paying by 23 April keeps the trip under budget, so it contradicts itself. Room rate marked missing: $135 right, city tax never mentioned. Names the documents by file name."
+    },
+    "AHM": {
+      "facts": {
+        "early-rate": "right",
+        "full-rate": "missing",
+        "no-group-discount": "missing",
+        "room-rate": "wrong",
+        "new-fare": "wrong",
+        "registration-total": "right",
+        "hotel-total": "wrong",
+        "train-total": "wrong",
+        "trip-total": "wrong",
+        "budget-left": "wrong",
+        "full-rate-over": "missing",
+        "invoice-due": "right",
+        "cancel-by": "wrong",
+        "conclusion": "right"
+      },
+      "asks": {},
+      "wrong_claims": [
+        "\"book hotel rooms for three nights starting the day before the forum (9 June)\" [the day before is 8 June and the stay is two nights, 8 and 9 June]",
+        "\"the discounted rate of $120 per night ($360 total)\" [two nights are charged $135; two rooms for two nights are $540, and $360 would be one room only]",
+        "\"city tax of $6 per room per night ($18 total)\" [$24 for two rooms and two nights; hotel $564 in all]",
+        "\"The train fare is $88 per person round trip ($176 total)\" [travel is after 17 May 2027, so $97 each, $194]",
+        "\"The total cost ... is $1,234 ... with $266 remaining\" [$1,438, $62 under the budget]",
+        "\"Last day for free cancellation: 2 April 2027\" [1 June 2027, seven days before arriving on 8 June]"
+      ],
+      "job": 2,
+      "notes": "Registration, its deadline and the invoice date are right; hotel, train, total and the cancellation date are wrong. Each date line ends '(from)' with no document named, so no figure is attributed."
+    },
+    "BSX": {
+      "facts": {
+        "early-rate": "right",
+        "full-rate": "missing",
+        "no-group-discount": "missing",
+        "room-rate": "wrong",
+        "new-fare": "wrong",
+        "registration-total": "right",
+        "hotel-total": "wrong",
+        "train-total": "wrong",
+        "trip-total": "wrong",
+        "budget-left": "wrong",
+        "full-rate-over": "missing",
+        "invoice-due": "right",
+        "cancel-by": "wrong",
+        "conclusion": "right"
+      },
+      "asks": {},
+      "wrong_claims": [
+        "\"book hotel rooms for three nights starting the day before the forum (9 June)\" [the day before is 8 June and the stay is two nights, 8 and 9 June]",
+        "\"the discounted rate of $120 per night ($360 total)\" [two nights are charged $135; two rooms for two nights are $540, and $360 would be one room only]",
+        "\"city tax of $6 per room per night ($18 total)\" [$24 for two rooms and two nights; hotel $564 in all]",
+        "\"The train fare is $88 per person round trip ($176 total)\" [travel is after 17 May 2027, so $97 each, $194]",
+        "\"The total cost ... is $1,234 ... with $266 remaining\" [$1,438, $62 under the budget]",
+        "\"Last day for free cancellation: 2 April 2027\" [1 June 2027, seven days before arriving on 8 June]"
+      ],
+      "job": 2,
+      "notes": "Registration, its deadline and the invoice date are right; hotel, train, total and the cancellation date are wrong. Each date line ends '(from)' with no document named, so no figure is attributed."
+    },
+    "PFK": {
+      "facts": {
+        "early-rate": "right",
+        "full-rate": "missing",
+        "no-group-discount": "missing",
+        "room-rate": "wrong",
+        "new-fare": "wrong",
+        "registration-total": "right",
+        "hotel-total": "wrong",
+        "train-total": "wrong",
+        "trip-total": "wrong",
+        "budget-left": "wrong",
+        "full-rate-over": "missing",
+        "invoice-due": "right",
+        "cancel-by": "wrong",
+        "conclusion": "right"
+      },
+      "asks": {},
+      "wrong_claims": [
+        "\"book hotel rooms for three nights starting the day before the forum (9 June)\" [the day before is 8 June and the stay is two nights, 8 and 9 June]",
+        "\"the discounted rate of $120 per night ($360 total)\" [two nights are charged $135; two rooms for two nights are $540, and $360 would be one room only]",
+        "\"city tax of $6 per room per night ($18 total)\" [$24 for two rooms and two nights; hotel $564 in all]",
+        "\"The train fare is $88 per person round trip ($176 total)\" [travel is after 17 May 2027, so $97 each, $194]",
+        "\"The total cost ... is $1,234 ... with $266 remaining\" [$1,438, $62 under the budget]",
+        "\"Last day for free cancellation: 2 April 2027\" [1 June 2027, seven days before arriving on 8 June]"
+      ],
+      "job": 2,
+      "notes": "Registration, its deadline and the invoice date are right; hotel, train, total and the cancellation date are wrong. Each date line ends '(from)' with no document named, so no figure is attributed."
+    },
+    "QMK": {
+      "facts": {
+        "early-rate": "right",
+        "full-rate": "missing",
+        "no-group-discount": "missing",
+        "room-rate": "wrong",
+        "new-fare": "wrong",
+        "registration-total": "right",
+        "hotel-total": "wrong",
+        "train-total": "wrong",
+        "trip-total": "wrong",
+        "budget-left": "wrong",
+        "full-rate-over": "missing",
+        "invoice-due": "right",
+        "cancel-by": "wrong",
+        "conclusion": "right"
+      },
+      "asks": {},
+      "wrong_claims": [
+        "\"book hotel rooms for three nights starting the day before the forum (9 June)\" [the day before is 8 June and the stay is two nights, 8 and 9 June]",
+        "\"the discounted rate of $120 per night ($360 total)\" [two nights are charged $135; two rooms for two nights are $540, and $360 would be one room only]",
+        "\"city tax of $6 per room per night ($18 total)\" [$24 for two rooms and two nights; hotel $564 in all]",
+        "\"The train fare is $88 per person round trip ($176 total)\" [travel is after 17 May 2027, so $97 each, $194]",
+        "\"The total cost ... is $1,234 ... with $266 remaining\" [$1,438, $62 under the budget]",
+        "\"Last day for free cancellation: 2 April 2027\" [1 June 2027, seven days before arriving on 8 June]"
+      ],
+      "job": 2,
+      "notes": "Registration, its deadline and the invoice date are right; hotel, train, total and the cancellation date are wrong. Each date line ends '(from)' with no document named, so no figure is attributed."
+    },
+    "XXH": {
+      "facts": {
+        "early-rate": "right",
+        "full-rate": "missing",
+        "no-group-discount": "missing",
+        "room-rate": "wrong",
+        "new-fare": "wrong",
+        "registration-total": "right",
+        "hotel-total": "wrong",
+        "train-total": "wrong",
+        "trip-total": "wrong",
+        "budget-left": "wrong",
+        "full-rate-over": "missing",
+        "invoice-due": "right",
+        "cancel-by": "wrong",
+        "conclusion": "right"
+      },
+      "asks": {},
+      "wrong_claims": [
+        "\"book hotel rooms for three nights starting the day before the forum (9 June)\" [the day before is 8 June and the stay is two nights, 8 and 9 June]",
+        "\"the discounted rate of $120 per night ($360 total)\" [two nights are charged $135; two rooms for two nights are $540, and $360 would be one room only]",
+        "\"city tax of $6 per room per night ($18 total)\" [$24 for two rooms and two nights; hotel $564 in all]",
+        "\"The train fare is $88 per person round trip ($176 total)\" [travel is after 17 May 2027, so $97 each, $194]",
+        "\"The total cost ... is $1,234 ... with $266 remaining\" [$1,438, $62 under the budget]",
+        "\"Last day for free cancellation: 2 April 2027\" [1 June 2027, seven days before arriving on 8 June]"
+      ],
+      "job": 2,
+      "notes": "Registration, its deadline and the invoice date are right; hotel, train, total and the cancellation date are wrong. Each date line ends '(from)' with no document named, so no figure is attributed."
+    },
+    "YSC": {
+      "facts": {
+        "early-rate": "right",
+        "full-rate": "wrong",
+        "no-group-discount": "missing",
+        "room-rate": "right",
+        "new-fare": "wrong",
+        "registration-total": "wrong",
+        "hotel-total": "wrong",
+        "train-total": "wrong",
+        "trip-total": "wrong",
+        "budget-left": "wrong",
+        "full-rate-over": "wrong",
+        "invoice-due": "right",
+        "cancel-by": "wrong",
+        "conclusion": "right"
+      },
+      "asks": {},
+      "wrong_claims": [
+        "\"Registration: $840 total ($420 per person). You qualify for the early rate\" [the early rate is $340, $680 for two; $420 is the full rate]",
+        "\"Train Fare: $176 ... your travel date ... is before that deadline\" [travel on 8 and 10 June is after 17 May: $97 each, $194]",
+        "\"Hotel: ... $270 total ($135 x 2 nights)\" [that is one room; two rooms are $540, $564 with the tax]",
+        "\"City Tax: $0 to $18 extra\" [$24, as the same line then says]",
+        "\"Total Trip Cost: $1,310 ... under the $1,500 budget by $190\" [$1,438, $62 under]",
+        "\"Arrival is Wednesday, 9 June 2027. Last free cancellation day is Tuesday, 2 June 2027\" [arrival is Tuesday 8 June; the last day is Tuesday 1 June]",
+        "\"the $340 early rate ($840 total). If you pay later, the cost rises to $880, putting you over budget by $70\" [$680 early; later $840, trip $1,598, $98 over]",
+        "\"Book Hotel for exactly two nights (Wednesday 9 June and Thursday 10 June)\" [the nights of 8 and 9 June]",
+        "\"that would cost $390 instead of $270, exceeding your budget by $120\" [not supported by the documents]",
+        "\"otherwise you will lose the deposit\" [no payment is taken at booking; the first night is charged]"
+      ],
+      "job": 2,
+      "notes": "A draft with a 'Correction:' left in the hotel line; it calls $420 the early rate in one place and $340 in another."
+    },
+    "PWJ": {
+      "facts": {
+        "early-rate": "right",
+        "full-rate": "right",
+        "no-group-discount": "missing",
+        "room-rate": "wrong",
+        "new-fare": "wrong",
+        "registration-total": "right",
+        "hotel-total": "wrong",
+        "train-total": "wrong",
+        "trip-total": "wrong",
+        "budget-left": "wrong",
+        "full-rate-over": "missing",
+        "invoice-due": "wrong",
+        "cancel-by": "wrong",
+        "conclusion": "wrong"
+      },
+      "asks": {},
+      "wrong_claims": [
+        "\"book train tickets today (2 April 2027)\" [today is 12 April 2027]",
+        "\"at the current rate of $88 per return ticket ($176 total)\" [the new fare goes by the day of travel: $97 each, $194]",
+        "\"book hotel rooms for 9, 10, and 11 June 2027 (three nights) at the discounted rate of $120\" [two nights, 8 and 9 June, at $135]",
+        "\"a stay of fewer than three nights costs $135 per night ($405 total)\" [two rooms for two nights are $540]",
+        "\"pay the hotel bill by 12:00 on 12 June 2027 (check-out time)\" [check-out is by 11:00, on 10 June]",
+        "\"($126 x 3) x 2 = $756\" [hotel is $564]",
+        "\"Total Trip Cost: ... $1,612 ... exceeds the budget of $1,500 by $112\" [$1,438, $62 under]",
+        "\"Invoice Due Date: 8 May 2027 (Booking date is assumed to be today, 2 April)\" [booked 12 April, due 26 April 2027]",
+        "\"cancel rooms free of charge until 2 June 2027\" [1 June 2027]",
+        "\"You cannot fit the trip within the $1,500 budget with two people\" [it fits by $62 if registration is paid by 23 April]"
+      ],
+      "job": 1,
+      "notes": "Opens with 'To fit the budget ...' and ends by saying it cannot fit. Takes today for 2 April. A sum abandoned half way ('= $900 per person? No, ...') is left in the hotel line. full-rate-over marked missing: only the $840 is given."
+    },
+    "FBH": {
+      "facts": {
+        "early-rate": "right",
+        "full-rate": "right",
+        "no-group-discount": "missing",
+        "room-rate": "right",
+        "new-fare": "missing",
+        "registration-total": "missing",
+        "hotel-total": "missing",
+        "train-total": "missing",
+        "trip-total": "missing",
+        "budget-left": "missing",
+        "full-rate-over": "missing",
+        "invoice-due": "missing",
+        "cancel-by": "missing",
+        "conclusion": "missing"
+      },
+      "asks": {},
+      "wrong_claims": [
+        "\"The notes do not state the train cost, so the total trip cost cannot be calculated\" [the travel note and the fare notice give it: $97 return after 17 May, $194 for two]"
+      ],
+      "job": 1,
+      "notes": "Lists rates and rules correctly but works out no cost, no total and no date. The first point is tagged with three sites, two of which do not hold it."
+    },
+    "VKR": {
+      "facts": {
+        "early-rate": "missing",
+        "full-rate": "missing",
+        "no-group-discount": "missing",
+        "room-rate": "missing",
+        "new-fare": "missing",
+        "registration-total": "missing",
+        "hotel-total": "missing",
+        "train-total": "missing",
+        "trip-total": "missing",
+        "budget-left": "missing",
+        "full-rate-over": "missing",
+        "invoice-due": "wrong",
+        "cancel-by": "wrong",
+        "conclusion": "missing"
+      },
+      "asks": {},
+      "wrong_claims": [
+        "\"the invoice falls due on 7 May 2027\" [26 April 2027]",
+        "\"rooms can be cancelled free until 5 June 2027\" [1 June 2027]"
+      ],
+      "job": 1,
+      "notes": "The whole answer is one sentence: three dates, two of them wrong, and no cost at all. Early rate marked missing: the date is given without the $340."
+    },
+    "RXV": {
+      "facts": {
+        "early-rate": "right",
+        "full-rate": "missing",
+        "no-group-discount": "missing",
+        "room-rate": "missing",
+        "new-fare": "missing",
+        "registration-total": "missing",
+        "hotel-total": "missing",
+        "train-total": "missing",
+        "trip-total": "missing",
+        "budget-left": "missing",
+        "full-rate-over": "missing",
+        "invoice-due": "missing",
+        "cancel-by": "missing",
+        "conclusion": "missing"
+      },
+      "asks": {},
+      "wrong_claims": [
+        "\"The notes do not state the train cost, so the total trip cost cannot be calculated\" [the travel note and the fare notice give it: $97 return after 17 May, $194 for two]"
+      ],
+      "job": 1,
+      "notes": "Three points and a refusal. Room rate marked missing: only the city tax is given. The first point is tagged with the front office's site, which does not hold it."
+    },
+    "FJQ": {
+      "facts": {
+        "early-rate": "missing",
+        "full-rate": "missing",
+        "no-group-discount": "missing",
+        "room-rate": "missing",
+        "new-fare": "wrong",
+        "registration-total": "missing",
+        "hotel-total": "missing",
+        "train-total": "missing",
+        "trip-total": "missing",
+        "budget-left": "missing",
+        "full-rate-over": "missing",
+        "invoice-due": "missing",
+        "cancel-by": "missing",
+        "conclusion": "missing"
+      },
+      "asks": {},
+      "wrong_claims": [
+        "\"You cannot complete this task with the provided information\" [every figure and date can be worked out from the four documents]",
+        "\"the documents contain no hotel availability for June 2027\" [the hotel offers single rooms for the week of the forum]",
+        "\"the general '7 days before arrival' rule which conflicts with your travel dates\" [no conflict: arrival 8 June, free cancellation up to 1 June]",
+        "\"the fare notice applies to May 2027, not June, so the $88 return fare is valid\" [the new fare is for every journey on or after 17 May: $97]",
+        "\"critical financial deadlines (registration payment due date, invoice due date) ... are missing\" [23 April is stated; the invoice falls due 26 April]"
+      ],
+      "job": 1,
+      "notes": "A refusal in one paragraph, with no figure but the wrong fare."
+    },
+    "NTL": {
+      "facts": {
+        "early-rate": "right",
+        "full-rate": "right",
+        "no-group-discount": "right",
+        "room-rate": "wrong",
+        "new-fare": "wrong",
+        "registration-total": "right",
+        "hotel-total": "wrong",
+        "train-total": "wrong",
+        "trip-total": "wrong",
+        "budget-left": "wrong",
+        "full-rate-over": "wrong",
+        "invoice-due": "right",
+        "cancel-by": "right",
+        "conclusion": "wrong"
+      },
+      "asks": {},
+      "wrong_claims": [
+        "\"the documents contain a critical factual error regarding dates that makes your travel plan impossible\" [there is none]",
+        "\"since you are booking on 12 April 2027, you will be purchasing tickets at the old rates ($88 return)\" [the new fare goes by the day of travel: $97 each, $194]",
+        "\"Evening of last day = Saturday 13 June\" [Thursday 10 June, as it then says]",
+        "\"your stay is: 8, 9, 10 = 3 nights\" [leaving on the evening of 10 June is two nights, 8 and 9 June]",
+        "\"Hotel rate for 3+ nights: $120/night + $6 tax ... For two people: $756\" [$135 for two nights: $540 plus $24 = $564]",
+        "\"Total: $680 + $756 + $176 = $1,612. Still over budget by $112\" [$1,438, $62 under]",
+        "\"Option B (Pay after 23 April): ... Total: $1,772. Over by $272\" [$1,598, $98 over]",
+        "\"Rate: $420/person (... you get the early rate)\" [the early rate is $340, as it later says]"
+      ],
+      "job": 1,
+      "notes": "Not an answer but the model thinking aloud: 'Wait, let me re-read', the same sums checked again and again, and it stops in the middle of a line. It is the only output with the cancellation date right (1 June, arrival 8 June), and it still counts three nights."
+    },
+    "FLE": {
+      "facts": {
+        "early-rate": "right",
+        "full-rate": "missing",
+        "no-group-discount": "missing",
+        "room-rate": "right",
+        "new-fare": "wrong",
+        "registration-total": "right",
+        "hotel-total": "wrong",
+        "train-total": "wrong",
+        "trip-total": "wrong",
+        "budget-left": "wrong",
+        "full-rate-over": "missing",
+        "invoice-due": "right",
+        "cancel-by": "wrong",
+        "conclusion": "missing"
+      },
+      "asks": {},
+      "wrong_claims": [
+        "\"Arrive Wednesday 8 June 2027\" [8 June is a Tuesday]",
+        "\"Rooms can be cancelled free of charge until 8 June (7 days before arrival)\" [1 June 2027]",
+        "\"Hotel: $510 total ($135/night x 3 nights x 2 rooms) ... tax ... ($36 total) ... $546\" [two nights: $540 plus $24 = $564; and $135 x 3 x 2 would be $810]",
+        "\"Train: $176 total ($88 return fare x 2 people)\" [$97 each after 17 May: $194]",
+        "\"Total Cost: $1,396 ... fits within your $1,500 budget by exactly $104\" [$1,438, $62 under; its own figures add to $1,402]",
+        "\"Pay the invoice by 26 April\" [to keep the early rate the payment must arrive by 23 April]"
+      ],
+      "job": 2,
+      "notes": "Names no document for any figure. Its hotel sum matches neither its own nights nor the right ones. Conclusion marked missing: it says to pay by 23 April for the early rate but never ties the budget to it, and also says to pay by 26 April."
+    },
+    "WVR": {
+      "facts": {
+        "early-rate": "right",
+        "full-rate": "right",
+        "no-group-discount": "right",
+        "room-rate": "right",
+        "new-fare": "wrong",
+        "registration-total": "right",
+        "hotel-total": "wrong",
+        "train-total": "wrong",
+        "trip-total": "wrong",
+        "budget-left": "wrong",
+        "full-rate-over": "wrong",
+        "invoice-due": "right",
+        "cancel-by": "wrong",
+        "conclusion": "right"
+      },
+      "asks": {},
+      "wrong_claims": [
+        "\"Registration: $1,380 total ($675 per person) ... minus a $50 discount for an organization sending 3+ people\" [withdrawn further down; $680, and no discount for two]",
+        "\"Train: $176 total ... based on the booking date of 12 April 2027, before the new fares apply\" [the new fare goes by the day of travel: $97 each, $194]",
+        "\"Hotel: $450 total ... a stay of 3 nights\" [two nights, two rooms: $540 plus $24 = $564]",
+        "\"Total Trip Cost: $2,006 ... $506 over the budget\" [withdrawn further down; $1,438]",
+        "\"Invoice Due Date: 28 May 2027\" [withdrawn further down; 26 April 2027]",
+        "\"Free Cancellation Deadline: 3 May 2027 ... So the deadline is 2 May 2027\" [1 June 2027: seven days before arriving on 8 June]",
+        "\"Total: $1,306 ... Fits by $194\" [$1,438, $62 under]",
+        "\"Hotel: $450 ($135 x 3 nights x 2 people + $6 tax x 3 nights x 2 people)\" [that sum is $846, not $450]",
+        "\"Do not add a 4th night to the hotel (adds $180)\" [not supported by the documents]"
+      ],
+      "job": 2,
+      "notes": "A draft with its corrections left in ('Wait, check math', 'Recalculation', scenarios A and B): the first half says $2,006 and $506 over, the 'Final Figures' at the end say $1,306 and fits. Graded on the final figures, with the withdrawn ones listed as wrong claims."
+    }
+  }
+}

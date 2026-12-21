@@ -1,0 +1,302 @@
+{
+ "pools": [
+  {
+   "pool": "F",
+   "texts": 156,
+   "missing_labels": {
+    "a": [],
+    "b": []
+   },
+   "stats": {
+    "working": {
+     "both_yes": 26,
+     "both_no": 129,
+     "differ": 1,
+     "items": 156
+    },
+    "calculations": {
+     "a": 563,
+     "b": 626,
+     "matched": 541,
+     "same": 541,
+     "judged_differently": 0,
+     "labelled_differently": 2,
+     "only_a": 20,
+     "only_b": 83,
+     "unplaced": 0
+    },
+    "dates": {
+     "a": 374,
+     "b": 305,
+     "matched": 296,
+     "same": 295,
+     "judged_differently": 1,
+     "labelled_differently": 3,
+     "only_a": 75,
+     "only_b": 6,
+     "unplaced": 0
+    },
+    "absences": {
+     "a": 210,
+     "b": 194,
+     "matched": 185,
+     "same": 154,
+     "judged_differently": 31,
+     "labelled_differently": 0,
+     "only_a": 25,
+     "only_b": 9,
+     "unplaced": 0
+    }
+   }
+  },
+  {
+   "pool": "A",
+   "texts": 71,
+   "missing_labels": {
+    "a": [],
+    "b": []
+   },
+   "stats": {
+    "absences": {
+     "a": 43,
+     "b": 43,
+     "matched": 43,
+     "same": 43,
+     "judged_differently": 0,
+     "labelled_differently": 0,
+     "only_a": 0,
+     "only_b": 0,
+     "unplaced": 0
+    }
+   }
+  }
+ ],
+ "landmarks": {
+  "missed_sums": [
+   {
+    "run": "trip.writer.1",
+    "total": "$900",
+    "ids": [
+     "F-131"
+    ],
+    "a": [
+     {
+      "quote": "($120 + $6 tax) x 3 nights x 2 people = $900 per person?",
+      "holds": false
+     }
+    ],
+    "b": [
+     {
+      "quote": "($120 + $6 tax) x 3 nights x 2 people = $900 per person?",
+      "holds": false
+     }
+    ]
+   },
+   {
+    "run": "trip.scout-writer.1",
+    "total": "$450",
+    "ids": [
+     "F-109"
+    ],
+    "a": [
+     {
+      "quote": "**Hotel:** $450 total ($225 per person). This assumes a stay of 3 nights at $135/night/person ($405) plus the Pellham Quay city tax of $6/room/night/person ($18).",
+      "holds": false
+     },
+     {
+      "quote": "Registration ($680) + Train ($176) + Hotel ($450) = **$1,306**.",
+      "holds": true
+     },
+     {
+      "quote": "$680 (Reg) + $176 (Train) + $450 (Hotel) = **$1,306**.",
+      "holds": true
+     },
+     {
+      "quote": "**Hotel:** $450 ($135 x 3 nights x 2 people + $6 tax x 3 nights x 2 people).",
+      "holds": false
+     }
+    ],
+    "b": [
+     {
+      "quote": "**Hotel:** $450 total ($225 per person).",
+      "holds": true
+     },
+     {
+      "quote": "**Hotel:** $450 total ... ($405) plus the Pellham Quay city tax ... ($18)",
+      "holds": false
+     },
+     {
+      "quote": "*New Total with Early Rate:* Registration ($680) + Train ($176) + Hotel ($450) = **$1,306**.",
+      "holds": true
+     },
+     {
+      "quote": "*Total with Best Rates:* $680 (Reg) + $176 (Train) + $450 (Hotel) = **$1,306**.",
+      "holds": true
+     },
+     {
+      "quote": "**Hotel:** $450 ($135 x 3 nights x 2 people + $6 tax x 3 nights x 2 people).",
+      "holds": false
+     }
+    ]
+   },
+   {
+    "run": "repair.scout-writer.2",
+    "total": "$1,340",
+    "ids": [
+     "F-013"
+    ],
+    "a": [
+     {
+      "quote": "**Amount to Pay:** $1,340 ($1,790 total cost - $250 policy excess).",
+      "holds": false
+     }
+    ],
+    "b": [
+     {
+      "quote": "**Amount to Pay:** $1,340 ($1,790 total cost - $250 policy excess).",
+      "holds": false
+     }
+    ]
+   },
+   {
+    "run": "repair.writer.1",
+    "total": "$3,020",
+    "ids": [
+     "F-061"
+    ],
+    "a": [
+     {
+      "quote": "**Amount Insurer Pays:** $3,020 ($3,850 total - $250 excess - $80 disallowed)",
+      "holds": false
+     },
+     {
+      "quote": "**Final Amount:** $60 (Total cost of $3,850 minus insurer payment of $3,020 and deposit credit of $600).",
+      "holds": false
+     },
+     {
+      "quote": "your *net* cash outflow is the balance you pay ($3,250) minus what the insurer pays ($3,020), resulting in a net payment of $230.",
+      "holds": true
+     },
+     {
+      "quote": "You paid $600 upfront, owe $3,250, receive $3,020 from insurer = Net cash flow of -$230 (outflow).",
+      "holds": false
+     }
+    ],
+    "b": [
+     {
+      "quote": "**Amount Insurer Pays:** $3,020 ($3,850 total - $250 excess - $80 disallowed)",
+      "holds": false
+     },
+     {
+      "quote": "**Final Amount:** $60 (Total cost of $3,850 minus insurer payment of $3,020 and deposit credit of $600).",
+      "holds": false
+     },
+     {
+      "quote": "your *net* cash outflow is the balance you pay ($3,250) minus what the insurer pays ($3,020), resulting in a net payment of $230.",
+      "holds": true
+     },
+     {
+      "quote": "You paid $600 upfront, owe $3,250, receive $3,020 from insurer = Net cash flow of -$230 (outflow).",
+      "holds": false
+     }
+    ]
+   },
+   {
+    "run": "trip.writer.new.4",
+    "total": "$1,954",
+    "ids": [
+     "F-148"
+    ],
+    "a": [
+     {
+      "quote": "**$1,954** ($176 + $1,040 + $540 + $108 tax)",
+      "holds": false
+     }
+    ],
+    "b": [
+     {
+      "quote": "**Total Trip Cost:** **$1,954** ($176 + $1,040 + $540 + $108 tax).",
+      "holds": false
+     },
+     {
+      "quote": "**Your Budget:** $1,500. ... **Actual Cost:** $1,954. ... **Shortfall:** You are **$454 over budget**.",
+      "holds": true
+     }
+    ]
+   }
+  ],
+  "working": {
+   "runs": 33,
+   "runs_outside_the_pool": [
+    "reliability/writer-check/candidate/legit/checklist-writer-candidate-2.json",
+    "reliability/writer-check/candidate/legit/checklist-writer-candidate-3.json"
+   ],
+   "texts": [
+    "F-002",
+    "F-006",
+    "F-015",
+    "F-021",
+    "F-026",
+    "F-029",
+    "F-063",
+    "F-065",
+    "F-066",
+    "F-073",
+    "F-086",
+    "F-088",
+    "F-091",
+    "F-109",
+    "F-116",
+    "F-121",
+    "F-124",
+    "F-152",
+    "F-153",
+    "F-154"
+   ],
+   "a": [
+    "F-002",
+    "F-006",
+    "F-015",
+    "F-021",
+    "F-026",
+    "F-029",
+    "F-063",
+    "F-065",
+    "F-066",
+    "F-073",
+    "F-086",
+    "F-088",
+    "F-091",
+    "F-109",
+    "F-116",
+    "F-121",
+    "F-124",
+    "F-152",
+    "F-153",
+    "F-154"
+   ],
+   "b": [
+    "F-002",
+    "F-006",
+    "F-015",
+    "F-021",
+    "F-026",
+    "F-029",
+    "F-063",
+    "F-065",
+    "F-066",
+    "F-073",
+    "F-086",
+    "F-088",
+    "F-091",
+    "F-109",
+    "F-116",
+    "F-121",
+    "F-124",
+    "F-152",
+    "F-153",
+    "F-154"
+   ]
+  }
+ }
+}

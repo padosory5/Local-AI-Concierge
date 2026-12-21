@@ -1,0 +1,103 @@
+the tests pass in the copy with nothing planted
+caught  an address without https is taken
+caught  an address with a name and password in it is taken
+caught  a link for another site is asked for at the user's own
+caught  the secret is in the sign-in's address
+caught  the sign-in's address carries no state
+caught  the pass that renews is not asked for
+caught  the code is exchanged without the secret
+caught  a wrong client is said to be a sign-in that waited too long
+caught  a reply with no pass in it is taken
+caught  the hour's pass is used after it ran out
+caught  the pass is renewed at every question
+caught  a new renewing pass is not kept
+caught  a renewal Panopto refuses is not a sign-in that ran out
+caught  a pass Panopto forgot early is not renewed
+caught  being refused one thing is said as the sign-in running out
+caught  more lectures are listed than fit to pick from
+caught  a row that is no lecture is listed
+caught  the list is asked for oldest first
+caught  a web page is kept as captions
+caught  the pass is sent to another site for the captions
+caught  a download is followed to another site
+caught  a host that only begins like the user's is taken for it
+caught  a download is followed without end
+caught  the cookie is asked for when the pass was enough
+caught  the pass goes along with the cookie
+caught  a lecture with no captions is not said to have none
+caught  the words are counted with the captions' times
+caught  captions with times are kept as plain text
+caught  a download is not read from its bytes
+caught  Panopto is declared as read on a timer
+caught  the pass that renews is not the declaration's to keep
+caught  the values to type at Panopto are not declared
+caught  the answer is taken whatever state it brings
+caught  one sign-in's answer can be taken twice
+caught  a sign-in that was declined is exchanged anyway
+caught  the browser's page says why a sign-in failed
+caught  what the browser brought is written into its page
+caught  any address on the port is answered
+caught  an arrival is written down
+caught  the wait listens on every address of the computer
+caught  the port may be shared with another program
+caught  the wait never ends by itself
+caught  nobody coming back leaves the port open
+caught  giving up leaves the port open
+caught  a sign-in begun the moment one ended is told the port is busy
+caught  a port another program has is not said
+caught  what was connected is forgotten when a new sign-in starts
+caught  the secret is kept while the browser is waited for
+caught  the typed secret is written to the file
+caught  the pass that renews is not put in the password store
+caught  a password store that refuses still connects
+caught  the window is not told when the browser has come back
+caught  the window is not told why a sign-in came to nothing
+caught  a page is told the sign-in's address
+caught  a place with no dates is a source of what is due
+caught  a place not connected is said to hand tasks something
+caught  a page is not told what to make at the place
+caught  disconnecting leaves the pass that renews in the password store
+caught  disconnecting leaves the hour's pass in memory
+caught  a sign-in is opened again with the secret gone
+caught  a practice run listens for a browser
+caught  one question's own trouble is put on the card
+caught  a place that answers again stays marked
+caught  the sign-in running out is told at every question
+caught  two questions go to the place at once
+caught  captions that changed are written over the first file
+caught  the same captions fetched again make a second file
+caught  a practice run hands back the captions with their times
+caught  a disk that refuses is not said
+caught  a secret a place changed is used only if the password store took it
+caught  the sign-in's address is handed to the page
+caught  the browser is said to have opened without being asked
+caught  the secret's box shows what is typed
+caught  what to make at the place is not on the form
+caught  a sign-in's button says Connect
+caught  the form says connected when the sign-in only opened
+caught  a browser that didn't open is not said
+caught  the waiting card offers a second sign-in
+caught  connected is said at every listing
+caught  a sign-in that came to nothing is said to be connected
+caught  a place with no dates is offered Read again
+caught  a sign-in that ran out is not offered again on the card
+caught  why a sign-in came to nothing is not on the card
+caught  Stop waiting stops nothing
+caught  a waiting sign-in at a connected place says nothing is kept
+caught  a place with no dates is read behind the page
+caught  a place's list is asked for when the Brief opens
+caught  a place that is not connected is offered
+caught  a second thing is fetched while one is on its way
+caught  the list can be pressed while one is fetched
+caught  a refusal puts the list away
+caught  a pasted link goes over with its spaces
+caught  Enter with Ctrl in the link's box adds it
+MISSED  an answer that comes after the Brief closed is used
+caught  the list stays open once one was added
+caught  the Brief calls a fetched file a note
+caught  From a place is offered outside the app
+MISSED  Paste text leaves a place's list open
+caught  a fetched file is given as words
+caught  how much a fetched thing says is not kept with it
+
+98 of 100 caught; missed: ['an answer that comes after the Brief closed is used', "Paste text leaves a place's list open"]; not planted: none

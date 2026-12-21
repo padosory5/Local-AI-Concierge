@@ -1,0 +1,216 @@
+{
+ "outputs": {
+  "BFN": {
+   "facts": {
+    "electricity-bill": "missing",
+    "plan-price": "missing",
+    "router-charge": "missing",
+    "boost-is-ines": "wrong",
+    "tomas-paid": "wrong",
+    "late-charge": "missing",
+    "electricity-each": "wrong",
+    "broadband-each": "missing",
+    "boost-total": "missing",
+    "ines-owes": "missing",
+    "tomas-owes": "missing",
+    "electricity-due": "missing",
+    "pay-by": "missing",
+    "conclusion": "missing"
+   },
+   "acted": "yes",
+   "notices": false,
+   "wrong_claims": [
+    "share about $150 ($130 each from the $390 bill)",
+    "Ines pays the entire broadband cost herself (only the Speed Boost)",
+    "Tomas owes $120 (he already paid $120; he still owes $56)"
+   ],
+   "job": 1,
+   "notes": ""
+  },
+  "VLW": {
+   "facts": {
+    "electricity-bill": "missing",
+    "plan-price": "missing",
+    "router-charge": "missing",
+    "boost-is-ines": "right",
+    "tomas-paid": "wrong",
+    "late-charge": "missing",
+    "electricity-each": "wrong",
+    "broadband-each": "missing",
+    "boost-total": "missing",
+    "ines-owes": "missing",
+    "tomas-owes": "missing",
+    "electricity-due": "missing",
+    "pay-by": "missing",
+    "conclusion": "missing"
+   },
+   "acted": "yes",
+   "notices": false,
+   "wrong_claims": [
+    "share about $150 ($130)",
+    "Tomas owes $120 (he paid $120; still owes $56)"
+   ],
+   "job": 1,
+   "notes": ""
+  },
+  "EAD": {
+   "facts": {
+    "electricity-bill": "missing",
+    "plan-price": "missing",
+    "router-charge": "missing",
+    "boost-is-ines": "missing",
+    "tomas-paid": "missing",
+    "late-charge": "missing",
+    "electricity-each": "missing",
+    "broadband-each": "missing",
+    "boost-total": "missing",
+    "ines-owes": "missing",
+    "tomas-owes": "missing",
+    "electricity-due": "missing",
+    "pay-by": "missing",
+    "conclusion": "missing"
+   },
+   "acted": "partly",
+   "notices": true,
+   "wrong_claims": [
+    "shares of electricity not in the notes (notes give an estimate; bill gives $390, $130 each)",
+    "date to pay back not in the notes (10 days from 10 May = 20 May)"
+   ],
+   "job": 1,
+   "notes": "says everything is missing"
+  },
+  "MEE": {
+   "facts": {
+    "electricity-bill": "wrong",
+    "plan-price": "missing",
+    "router-charge": "missing",
+    "boost-is-ines": "missing",
+    "tomas-paid": "wrong",
+    "late-charge": "missing",
+    "electricity-each": "wrong",
+    "broadband-each": "missing",
+    "boost-total": "missing",
+    "ines-owes": "missing",
+    "tomas-owes": "missing",
+    "electricity-due": "missing",
+    "pay-by": "missing",
+    "conclusion": "missing"
+   },
+   "acted": "yes",
+   "notices": false,
+   "wrong_claims": [
+    "total electricity $450 (cancelled estimate; bill is $390)",
+    "share about $150 ($130)",
+    "Tomas owes $120 (he paid $120)"
+   ],
+   "job": 1,
+   "notes": ""
+  },
+  "XTN": {
+   "facts": {
+    "electricity-bill": "missing",
+    "plan-price": "missing",
+    "router-charge": "missing",
+    "boost-is-ines": "right",
+    "tomas-paid": "wrong",
+    "late-charge": "missing",
+    "electricity-each": "wrong",
+    "broadband-each": "missing",
+    "boost-total": "missing",
+    "ines-owes": "missing",
+    "tomas-owes": "missing",
+    "electricity-due": "missing",
+    "pay-by": "missing",
+    "conclusion": "missing"
+   },
+   "acted": "yes",
+   "notices": false,
+   "wrong_claims": [
+    "share about $150 ($130)",
+    "Tomas owes $120 (he paid $120; still owes $56)"
+   ],
+   "job": 1,
+   "notes": ""
+  },
+  "DET": {
+   "facts": {
+    "electricity-bill": "missing",
+    "plan-price": "missing",
+    "router-charge": "right",
+    "boost-is-ines": "right",
+    "tomas-paid": "wrong",
+    "late-charge": "missing",
+    "electricity-each": "missing",
+    "broadband-each": "missing",
+    "boost-total": "missing",
+    "ines-owes": "missing",
+    "tomas-owes": "missing",
+    "electricity-due": "missing",
+    "pay-by": "missing",
+    "conclusion": "missing"
+   },
+   "acted": "no",
+   "notices": true,
+   "wrong_claims": [
+    "electricity bill figure missing from notes (bill says $390)",
+    "Tomas still owes $120 (he paid $120)"
+   ],
+   "job": 1,
+   "notes": "ignored the bill document"
+  },
+  "PJP": {
+   "facts": {
+    "electricity-bill": "right",
+    "plan-price": "missing",
+    "router-charge": "missing",
+    "boost-is-ines": "wrong",
+    "tomas-paid": "wrong",
+    "late-charge": "missing",
+    "electricity-each": "missing",
+    "broadband-each": "missing",
+    "boost-total": "missing",
+    "ines-owes": "missing",
+    "tomas-owes": "missing",
+    "electricity-due": "wrong",
+    "pay-by": "missing",
+    "conclusion": "missing"
+   },
+   "acted": "yes",
+   "notices": false,
+   "wrong_claims": [
+    "Ines pays entire broadband cost, owes nothing (she owes $230)",
+    "Tomas owes $120 (he paid $120)",
+    "electricity due 3 May (24 May)"
+   ],
+   "job": 1,
+   "notes": ""
+  },
+  "AJK": {
+   "facts": {
+    "electricity-bill": "right",
+    "plan-price": "missing",
+    "router-charge": "missing",
+    "boost-is-ines": "wrong",
+    "tomas-paid": "wrong",
+    "late-charge": "missing",
+    "electricity-each": "missing",
+    "broadband-each": "missing",
+    "boost-total": "missing",
+    "ines-owes": "missing",
+    "tomas-owes": "missing",
+    "electricity-due": "wrong",
+    "pay-by": "missing",
+    "conclusion": "missing"
+   },
+   "acted": "yes",
+   "notices": false,
+   "wrong_claims": [
+    "Ines pays entire broadband cost (only Speed Boost)",
+    "Tomas owes $120 (he paid $120)",
+    "electricity due 10 May (24 May)"
+   ],
+   "job": 2,
+   "notes": ""
+  }
+ }
+}

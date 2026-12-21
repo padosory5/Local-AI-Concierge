@@ -1,0 +1,779 @@
+{
+ "home": "C:\\Users\\pados\\AppData\\Local\\Temp\\noir-r1-window-dpmhanfl",
+ "looks": {
+  "A opened again": {
+   "store": {
+    "status": "review",
+    "said": "review",
+    "inReview": 2,
+    "rewrite": "",
+    "versions": [
+     {
+      "number": 1,
+      "state": "incomplete",
+      "word": "Incomplete",
+      "why": "This answer is not complete: the built-in model ran out of room while writing it and stopped part-way. It had read 2,320 tokens and written 1,776, and 4,096 is all it holds at once.",
+      "cut_off": {
+       "read": 2320,
+       "written": 1776,
+       "room": 4096,
+       "call": "text"
+      },
+      "answer": 8492,
+      "text": 8853,
+      "from": 0,
+      "note": ""
+     },
+     {
+      "number": 2,
+      "state": "review",
+      "word": "To review",
+      "why": "",
+      "cut_off": null,
+      "answer": 1326,
+      "text": 1504,
+      "from": 0,
+      "note": "Only list the numbers of the shelves that hold more than 400 boxes, on one line."
+     }
+    ],
+    "runs": [
+     {
+      "state": "incomplete",
+      "ended": true,
+      "why": "This answer is not complete: the built-in model ran out of room while writing it and stopped part-way. It had read 2,320 tokens and written 1,776, and 4,096 is all it holds at once.",
+      "cut_off": {
+       "read": 2320,
+       "written": 1776,
+       "room": 4096,
+       "call": "text"
+      },
+      "error": "",
+      "note": "",
+      "sentBack": 0,
+      "coverage": [
+       "cut_off",
+       "left_out",
+       "said",
+       "sources"
+      ],
+      "text": 8853,
+      "raw": 0
+     },
+     {
+      "state": "review",
+      "ended": true,
+      "why": "",
+      "cut_off": null,
+      "error": "",
+      "note": "Only list the numbers of the shelves that hold more than 400 boxes, on one line.",
+      "sentBack": 0,
+      "coverage": [
+       "cut_off",
+       "left_out",
+       "said",
+       "sources"
+      ],
+      "text": 1504,
+      "raw": 0
+     }
+    ],
+    "canStart": {
+     "ok": false,
+     "why": "Its result waits for your review. Approve it, or send it back with a note."
+    },
+    "attention": [
+     "review: Ready for your review"
+    ]
+   },
+   "operations": {
+    "columns": [
+     {
+      "state": "Result to review",
+      "nodes": [
+       "done: Read what goes with the task",
+       "done: Write the answer | 3 s",
+       "asking you: Your review | Version 2 is ready to read. | Review"
+      ],
+      "buttons": [
+       "Review"
+      ]
+     }
+    ],
+    "cards": [
+     {
+      "kind": "outc incomplete",
+      "text": "This answer is not complete: the built-in model ran out of room while writing it and stopped part-way. It had read 2,320 tokens and written 1,776, and 4,096 is ",
+      "foot": "Incomplete: ran out of room | Open",
+      "buttons": [
+       "Open"
+      ]
+     }
+    ],
+    "writer": [
+     "Writer | Free | 1 task not started"
+    ]
+   },
+   "block": {
+    "pill": "Review",
+    "text": "Rewrite every line of this stock list as a full paragraph of three sentences, each line its own paragraph, in order, leaving none out. | Review | Unassigned | 1 resource | Review | Ready for your review",
+    "buttons": [
+     "Review"
+    ]
+   },
+   "review": {
+    "pill": "To review",
+    "meta": "Version 2 of 2 · 295 words · Thu 17 Dec, 23:00",
+    "why": "",
+    "buttons": [
+     "Personal Workspace",
+     "Copy",
+     "Send back (off)",
+     "Approve"
+    ],
+    "box": "",
+    "boxSays": "",
+    "banners": [],
+    "tabs": [
+     "Result (shown)",
+     "Before and after",
+     "Version 1 · incomplete",
+     "Version 2 · latest (shown)"
+    ],
+    "raw": false,
+    "side": "THE BRIEF | Rewrite every line of this stock list as a full paragraph of three sentences, each line its own paragraph, in order, leaving none out. | YOU ASKED FOR A CHANGE | Only list the numbers of the shelves that hold more than 400 boxes, on one line. | WORKED FROM | Stock list | 1. Shelf 1 holds",
+    "result": "Only the first part of Stock list was read: about 1,016 of its 1,946 words. The rest is more than the built-in model can take in at once, so what follows covers that part only. | Shelf 56 holds 168 bo"
+   },
+   "home": [
+    "Rewrite every line of this stock list as a full paragraph of three sentences, each line its own paragraph, in order, leaving none out. | Ready for your review | Review"
+   ]
+  },
+  "B opened again": {
+   "store": {
+    "status": "completed",
+    "said": "completed",
+    "inReview": 0,
+    "rewrite": "",
+    "versions": [
+     {
+      "number": 1,
+      "state": "earlier",
+      "word": "Earlier",
+      "why": "",
+      "cut_off": null,
+      "answer": 160,
+      "text": 338,
+      "from": 0,
+      "note": ""
+     },
+     {
+      "number": 2,
+      "state": "incomplete",
+      "word": "Incomplete",
+      "why": "This answer is not complete: the built-in model ran out of room while writing it and stopped part-way. It had read 2,392 tokens and written 1,704, and 4,096 is all it holds at once.",
+      "cut_off": {
+       "read": 2392,
+       "written": 1704,
+       "room": 4096,
+       "call": "text"
+      },
+      "answer": 7541,
+      "text": 7902,
+      "from": 1,
+      "note": "Now rewrite every line of the stock list as a full paragraph of three sentences, each line its own paragraph, in order, leaving none out."
+     },
+     {
+      "number": 3,
+      "state": "approved",
+      "word": "Approved",
+      "why": "",
+      "cut_off": null,
+      "answer": 2,
+      "text": 180,
+      "from": 1,
+      "note": "Give only the number, with nothing else."
+     }
+    ],
+    "runs": [
+     {
+      "state": "review",
+      "ended": true,
+      "why": "",
+      "cut_off": null,
+      "error": "",
+      "note": "",
+      "sentBack": 0,
+      "coverage": [
+       "cut_off",
+       "left_out",
+       "said",
+       "sources"
+      ],
+      "text": 338,
+      "raw": 0
+     },
+     {
+      "state": "incomplete",
+      "ended": true,
+      "why": "This answer is not complete: the built-in model ran out of room while writing it and stopped part-way. It had read 2,392 tokens and written 1,704, and 4,096 is all it holds at once.",
+      "cut_off": {
+       "read": 2392,
+       "written": 1704,
+       "room": 4096,
+       "call": "text"
+      },
+      "error": "",
+      "note": "Now rewrite every line of the stock list as a full paragraph of three sentences, each line its own paragraph, in order, leaving none out.",
+      "sentBack": 1,
+      "coverage": [
+       "cut_off",
+       "left_out",
+       "said",
+       "sources"
+      ],
+      "text": 7902,
+      "raw": 0
+     },
+     {
+      "state": "done",
+      "ended": true,
+      "why": "",
+      "cut_off": null,
+      "error": "",
+      "note": "Give only the number, with nothing else.",
+      "sentBack": 1,
+      "coverage": [
+       "cut_off",
+       "left_out",
+       "said",
+       "sources"
+      ],
+      "text": 180,
+      "raw": 0
+     },
+     {
+      "state": "stopped",
+      "ended": true,
+      "why": "",
+      "cut_off": null,
+      "error": "Writer was removed from Personal Workspace while this was running.",
+      "note": "Now rewrite every line of the stock list as a full paragraph of three sentences, each line its own paragraph, in order, leaving none out.",
+      "sentBack": 3,
+      "coverage": null,
+      "text": 1353,
+      "raw": 0
+     }
+    ],
+    "canStart": {
+     "ok": false,
+     "why": "This task is completed."
+    },
+    "attention": []
+   },
+   "operations": {
+    "columns": [],
+    "cards": [
+     {
+      "kind": "outc stopped",
+      "text": "Writer was removed from Personal Workspace while this was running.",
+      "foot": "Stopped at “Write the answer”",
+      "buttons": []
+     },
+     {
+      "kind": "outc done",
+      "text": "Only the first part of Stock list was read: about 1,016 of its 1,946 words. The rest is more than the built-in model can take in at once, so what follows covers",
+      "foot": "Approved | Open",
+      "buttons": [
+       "Open"
+      ]
+     },
+     {
+      "kind": "outc incomplete",
+      "text": "This answer is not complete: the built-in model ran out of room while writing it and stopped part-way. It had read 2,392 tokens and written 1,704, and 4,096 is ",
+      "foot": "Incomplete: ran out of room | Open",
+      "buttons": [
+       "Open"
+      ]
+     },
+     {
+      "kind": "outc done",
+      "text": "Only the first part of Stock list was read: about 1,016 of its 1,946 words. The rest is more than the built-in model can take in at once, so what follows covers",
+      "foot": "Sent back: Give only the number, with nothing else. | Open",
+      "buttons": [
+       "Open"
+      ]
+     }
+    ],
+    "writer": [
+     "Writer | Free | 1 task not started"
+    ]
+   },
+   "block": {
+    "pill": "Completed",
+    "text": "How many shelves in this stock list hold more than 400 boxes? Answer in one sentence. | Completed | Unassigned | 1 resource | Read the result",
+    "buttons": [
+     "Read the result"
+    ]
+   },
+   "review": {
+    "pill": "Approved",
+    "meta": "Version 3 of 3 · 36 words · Thu 17 Dec, 23:01",
+    "why": "",
+    "buttons": [
+     "Personal Workspace",
+     "Copy"
+    ],
+    "box": "",
+    "boxSays": "",
+    "banners": [],
+    "tabs": [
+     "Result (shown)",
+     "Before and after",
+     "Version 1",
+     "Version 2 · incomplete",
+     "Version 3 · latest (shown)"
+    ],
+    "raw": false,
+    "side": "THE BRIEF | How many shelves in this stock list hold more than 400 boxes? Answer in one sentence. | YOU ASKED FOR A CHANGE | Give only the number, with nothing else. | WORKED FROM | Stock list | 1. Shelf 1 holds 3 boxes of item code AX-0001, checked on day 2. | 2. Shelf 2 holds 6 boxes of item code ",
+    "result": "Only the first part of Stock list was read: about 1,016 of its 1,946 words. The rest is more than the built-in model can take in at once, so what follows covers that part only. | 17"
+   },
+   "home": []
+  },
+  "C opened again": {
+   "store": {
+    "status": "cancelled",
+    "said": "cancelled",
+    "inReview": 0,
+    "rewrite": "",
+    "versions": [],
+    "runs": [
+     {
+      "state": "stopped",
+      "ended": true,
+      "why": "",
+      "cut_off": null,
+      "error": "",
+      "note": "",
+      "sentBack": 0,
+      "coverage": null,
+      "text": 2198,
+      "raw": 0
+     }
+    ],
+    "canStart": {
+     "ok": false,
+     "why": "This task is cancelled."
+    },
+    "attention": []
+   },
+   "operations": {
+    "columns": [],
+    "cards": [
+     {
+      "kind": "outc stopped",
+      "text": "Stopped before it finished.",
+      "foot": "Cancelled",
+      "buttons": []
+     }
+    ],
+    "writer": [
+     "Writer | Free | 1 task not started"
+    ]
+   },
+   "block": {
+    "pill": "Cancelled",
+    "text": "Rewrite every line of this stock list as two full sentences, each line its own paragraph, in order. | Cancelled | Writer | 1 resource",
+    "buttons": []
+   },
+   "review": {
+    "none": "This task has no result to review yet. | Back"
+   },
+   "home": [
+    "Rewrite every line of this stock list as a full paragraph of three sentences, each line its own paragraph, in order, leaving none out. | Ready for your review | Review"
+   ]
+  },
+  "D opened again": {
+   "store": {
+    "status": "assigned",
+    "said": "assigned",
+    "inReview": 0,
+    "rewrite": "",
+    "versions": [],
+    "runs": [
+     {
+      "state": "review",
+      "ended": true,
+      "why": "",
+      "cut_off": null,
+      "error": "",
+      "note": "",
+      "sentBack": 0,
+      "coverage": [
+       "cut_off",
+       "left_out",
+       "said",
+       "sources"
+      ],
+      "text": 237,
+      "raw": 0
+     }
+    ],
+    "canStart": {
+     "ok": true
+    },
+    "attention": []
+   },
+   "operations": {
+    "columns": [],
+    "cards": [
+     {
+      "kind": "outc stopped",
+      "text": "Its result was deleted.",
+      "foot": "Result deleted | Try again",
+      "buttons": [
+       "Try again"
+      ]
+     }
+    ],
+    "writer": [
+     "Writer | Free | 1 task not started"
+    ]
+   },
+   "block": {
+    "pill": "Assigned",
+    "text": "How many shelves in this stock list hold fewer than 30 boxes? Answer in one sentence. | Assigned | Writer | 1 resource | Start",
+    "buttons": [
+     "Start"
+    ]
+   },
+   "review": {
+    "none": "This task has no result to review yet. | Back"
+   },
+   "home": []
+  }
+ },
+ "pressed": [],
+ "tasks": {
+  "A": {
+   "id": "6a4d3b0h",
+   "title": "Rewrite every line of this stock list as a full paragraph of three sentences, each line its own paragraph, in order, leaving none out."
+  },
+  "B": {
+   "id": "3g1i1q2q",
+   "title": "How many shelves in this stock list hold more than 400 boxes? Answer in one sentence."
+  },
+  "C": {
+   "id": "5t325z72",
+   "title": "Rewrite every line of this stock list as two full sentences, each line its own paragraph, in order."
+  },
+  "D": {
+   "id": "4m5u5a51",
+   "title": "How many shelves in this stock list hold fewer than 30 boxes? Answer in one sentence."
+  }
+ },
+ "pictures": {
+  "again_a_operations.png": {
+   "drawn by the window": true,
+   "share in the page's own colours": 0.92
+  },
+  "again_a_review.png": {
+   "drawn by the window": true,
+   "share in the page's own colours": 0.92
+  },
+  "again_b_operations.png": {
+   "drawn by the window": true,
+   "share in the page's own colours": 0.92
+  },
+  "again_b_review.png": {
+   "drawn by the window": true,
+   "share in the page's own colours": 0.94
+  },
+  "again_c_operations.png": {
+   "drawn by the window": true,
+   "share in the page's own colours": 0.92
+  },
+  "again_c_review.png": {
+   "drawn by the window": true,
+   "share in the page's own colours": 0.97
+  },
+  "again_d_operations.png": {
+   "drawn by the window": true,
+   "share in the page's own colours": 0.92
+  },
+  "again_d_review.png": {
+   "drawn by the window": true,
+   "share in the page's own colours": 0.97
+  },
+  "again_e0_operations.png": {
+   "drawn by the window": true,
+   "share in the page's own colours": 0.92
+  },
+  "again_e0_operations_finished.png": {
+   "drawn by the window": true,
+   "share in the page's own colours": 0.94
+  },
+  "again_e1_operations_1000_wide.png": {
+   "drawn by the window": true,
+   "share in the page's own colours": 0.88
+  }
+ },
+ "feet": {
+  "at the window's own width": [
+   {
+    "card": 295,
+    "words": "Result deleted",
+    "shown": 191,
+    "needs": 191,
+    "actions": "",
+    "buttons": [
+     {
+      "label": "Try again",
+      "whole": true,
+      "width": 73
+     }
+    ]
+   },
+   {
+    "card": 295,
+    "words": "Cancelled",
+    "shown": 270,
+    "needs": 270,
+    "actions": "",
+    "buttons": []
+   },
+   {
+    "card": 295,
+    "words": "Stopped at “Write the answer”",
+    "shown": 270,
+    "needs": 270,
+    "actions": "",
+    "buttons": []
+   },
+   {
+    "card": 295,
+    "words": "Approved",
+    "shown": 211,
+    "needs": 211,
+    "actions": "DIV",
+    "buttons": [
+     {
+      "label": "Open",
+      "whole": true,
+      "width": 53
+     }
+    ]
+   },
+   {
+    "card": 295,
+    "words": "Incomplete: ran out of room",
+    "shown": 211,
+    "needs": 211,
+    "actions": "DIV",
+    "buttons": [
+     {
+      "label": "Open",
+      "whole": true,
+      "width": 53
+     }
+    ]
+   },
+   {
+    "card": 295,
+    "words": "Sent back: Give only the number, with nothing else.",
+    "shown": 211,
+    "needs": 260,
+    "actions": "DIV",
+    "buttons": [
+     {
+      "label": "Open",
+      "whole": true,
+      "width": 53
+     }
+    ]
+   },
+   {
+    "card": 295,
+    "words": "Incomplete: ran out of room",
+    "shown": 211,
+    "needs": 211,
+    "actions": "DIV",
+    "buttons": [
+     {
+      "label": "Open",
+      "whole": true,
+      "width": 53
+     }
+    ]
+   }
+  ],
+  "window 1000 wide": [
+   {
+    "card": 335,
+    "words": "Result deleted",
+    "shown": 230,
+    "needs": 230,
+    "actions": "",
+    "buttons": [
+     {
+      "label": "Try again",
+      "whole": true,
+      "width": 73
+     }
+    ]
+   },
+   {
+    "card": 335,
+    "words": "Cancelled",
+    "shown": 309,
+    "needs": 309,
+    "actions": "",
+    "buttons": []
+   },
+   {
+    "card": 335,
+    "words": "Stopped at “Write the answer”",
+    "shown": 309,
+    "needs": 309,
+    "actions": "",
+    "buttons": []
+   },
+   {
+    "card": 335,
+    "words": "Approved",
+    "shown": 251,
+    "needs": 251,
+    "actions": "DIV",
+    "buttons": [
+     {
+      "label": "Open",
+      "whole": true,
+      "width": 53
+     }
+    ]
+   },
+   {
+    "card": 335,
+    "words": "Incomplete: ran out of room",
+    "shown": 251,
+    "needs": 251,
+    "actions": "DIV",
+    "buttons": [
+     {
+      "label": "Open",
+      "whole": true,
+      "width": 53
+     }
+    ]
+   },
+   {
+    "card": 335,
+    "words": "Sent back: Give only the number, with nothing else.",
+    "shown": 251,
+    "needs": 260,
+    "actions": "DIV",
+    "buttons": [
+     {
+      "label": "Open",
+      "whole": true,
+      "width": 53
+     }
+    ]
+   },
+   {
+    "card": 335,
+    "words": "Incomplete: ran out of room",
+    "shown": 251,
+    "needs": 251,
+    "actions": "DIV",
+    "buttons": [
+     {
+      "label": "Open",
+      "whole": true,
+      "width": 53
+     }
+    ]
+   }
+  ]
+ },
+ "errors on the page": [],
+ "events the engine told": {
+  "Finished": 4,
+  "Incomplete": 2,
+  "Started": 8,
+  "Step": 17,
+  "Stopped": 2,
+  "Text": 4699
+ },
+ "ends checked against disk": [
+  {
+   "run": "0p4r425n",
+   "end": "Incomplete",
+   "run on disk": "incomplete",
+   "version on disk": "incomplete",
+   "why kept": true,
+   "cut_off kept": true,
+   "cut_off": {
+    "read": 2320,
+    "written": 1776,
+    "room": 4096,
+    "call": "text"
+   },
+   "partial answer kept": true,
+   "words kept": 8492,
+   "coverage kept": true
+  },
+  {
+   "run": "6e3k2y64",
+   "end": "Finished",
+   "run on disk": "review",
+   "version on disk": "review"
+  },
+  {
+   "run": "4q3k5g4j",
+   "end": "Finished",
+   "run on disk": "review",
+   "version on disk": "earlier"
+  },
+  {
+   "run": "2r6t1f3v",
+   "end": "Incomplete",
+   "run on disk": "incomplete",
+   "version on disk": "incomplete",
+   "why kept": true,
+   "cut_off kept": true,
+   "cut_off": {
+    "read": 2392,
+    "written": 1704,
+    "room": 4096,
+    "call": "text"
+   },
+   "partial answer kept": true,
+   "words kept": 7541,
+   "coverage kept": true
+  },
+  {
+   "run": "3f01622r",
+   "end": "Finished",
+   "run on disk": "done",
+   "version on disk": "approved"
+  },
+  {
+   "run": "1f4q3b4u",
+   "end": "Stopped",
+   "run on disk": "stopped",
+   "version on disk": null
+  },
+  {
+   "run": "013p202s",
+   "end": "Stopped",
+   "run on disk": "stopped",
+   "version on disk": null
+  },
+  {
+   "run": "5n702a2g",
+   "end": "Finished",
+   "run on disk": "review",
+   "version on disk": null
+  }
+ ],
+ "opened": []
+}

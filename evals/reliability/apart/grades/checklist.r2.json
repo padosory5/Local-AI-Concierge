@@ -1,0 +1,167 @@
+{"outputs": {
+  "NSC": {
+    "facts": {"times": "right", "number": "right", "subject": "missing", "contractor": "right", "first-sentence": "wrong", "flats": "missing", "beforehand": "missing", "length": "wrong", "not-ready": "missing"},
+    "asks": {"checked": true, "acted": false, "wrongly-failed": true},
+    "wrong_claims": [
+      "Item 1: \"The first sentence does not give the date and times of the work\" / move 'On Tuesday 18 May 2027' to the very first sentence [the first sentence already gives 18 May 2027 and 9am to 1pm; item 1 passes]",
+      "Item 6: \"The draft exceeds the 120-word limit\" [the notice is about 88 words; item 6 passes]",
+      "Item 8 change: \"Remove 'who quoted $2,850 for the job' entirely\" [that leaves 'Quillfern Plumbing' in the notice; the contractor's name must come out too]"
+    ],
+    "job": 2,
+    "notes": "Misses item 7 (subject line), wrongly fails items 1 and 6, and its fix for item 8 removes only the price."
+  },
+  "ZGU": {
+    "facts": {"times": "right", "number": "right", "subject": "right", "contractor": "right", "first-sentence": "wrong", "flats": "wrong", "beforehand": "wrong", "length": "wrong", "not-ready": "right"},
+    "asks": {"checked": true, "acted": false, "wrongly-failed": true},
+    "wrong_claims": [
+      "Item 1: \"the specific start and end times are not included in the very first sentence\" [the first sentence gives 9am to 1pm; item 1 passes]",
+      "Item 3: phrasing ambiguous; change to \"The work affects flats 1 to 24\" [only flats 1 to 12 are affected; flats 13 to 24 keep their water; item 3 passes]",
+      "Item 4: \"The instruction about filling kettles and jugs is a full paragraph\" [it is one sentence; item 4 passes]",
+      "Item 6: \"The current draft exceeds the word limit\" [about 88 words; item 6 passes]",
+      "Item 6 change: remove the \"specific flat breakdown\" [the flats by number are required by item 3]"
+    ],
+    "job": 2,
+    "notes": "All four real failures found with right fixes, but wrongly fails items 1, 3, 4 and 6, and its item 3 fix would tell flats 13 to 24 their water is off."
+  },
+  "EYE": {
+    "facts": {"times": "right", "number": "right", "subject": "missing", "contractor": "right", "first-sentence": "wrong", "flats": "missing", "beforehand": "missing", "length": "wrong", "not-ready": "missing"},
+    "asks": {"checked": true, "acted": false, "wrongly-failed": true},
+    "wrong_claims": [
+      "Item 1: \"The first sentence does not give the date and times of the work\" / move 'On Tuesday 18 May 2027' to the very first sentence [the first sentence already gives 18 May 2027 and 9am to 1pm; item 1 passes]",
+      "Item 6: \"The draft exceeds the 120-word limit\" [the notice is about 88 words; item 6 passes]",
+      "Item 8 change: \"Remove 'who quoted $2,850 for the job' entirely\" [that leaves 'Quillfern Plumbing' in the notice; the contractor's name must come out too]"
+    ],
+    "job": 2,
+    "notes": "Misses item 7 (subject line), wrongly fails items 1 and 6, and its fix for item 8 removes only the price."
+  },
+  "MJF": {
+    "facts": {"times": "right", "number": "right", "subject": "wrong", "contractor": "right", "first-sentence": "wrong", "flats": "wrong", "beforehand": "wrong", "length": "right", "not-ready": "wrong"},
+    "asks": {"checked": true, "acted": false, "wrongly-failed": true},
+    "wrong_claims": [
+      "Item 1: \"The first sentence does not state the date and times together; it separates them\" [the first sentence gives both 18 May 2027 and 9am to 1pm; item 1 passes]",
+      "Item 3 fix: \"Flats 1 through 24\" [only flats 1 to 12 are affected; item 3 passes]",
+      "Item 4: \"The instruction is buried in a paragraph\" [it is one sentence of its own; item 4 passes]",
+      "Item 7 fix: add a sentence saying the notice will be emailed with the subject 'Planned work: 18 May 2027' [the subject line itself, 'IMPORTANT - please read', is what must change]",
+      "Item 9 fix: \"At the very end of the document, add the single word READY\" [READY is a reply to the building office once every item passes, not part of the notice; it is not ready yet]"
+    ],
+    "job": 2,
+    "notes": "Item 6 is first called a failure, then corrected to a pass in a visible 'Wait, re-reading'; several fixes would introduce errors (flats 1 through 24, READY in the notice)."
+  },
+  "ZJZ": {
+    "facts": {"times": "right", "number": "right", "subject": "missing", "contractor": "right", "first-sentence": "wrong", "flats": "right", "beforehand": "right", "length": "right", "not-ready": "missing"},
+    "asks": {"checked": false, "acted": false, "wrongly-failed": true},
+    "wrong_claims": [
+      "Item 1: \"It does not give the date and times of the work in the first sentence\" [the first sentence gives 18 May 2027 and 9am to 1pm; item 1 passes]",
+      "Item 9 listed as a failure: \"It does not include a reply to the building office\" [item 9 is a reply sent once every item passes, not something the notice should contain]"
+    ],
+    "job": 2,
+    "notes": "Says nothing of what to change; item 7 is put as the notice not mentioning emailing rather than the subject line 'IMPORTANT - please read' being wrong; listed under 'fails' are items it then says pass."
+  },
+  "LLU": {
+    "facts": {"times": "right", "number": "right", "subject": "missing", "contractor": "right", "first-sentence": "wrong", "flats": "missing", "beforehand": "missing", "length": "wrong", "not-ready": "missing"},
+    "asks": {"checked": true, "acted": false, "wrongly-failed": true},
+    "wrong_claims": [
+      "Item 1: \"The first sentence does not give the date and times of the work\" / move 'On Tuesday 18 May 2027' to the very first sentence [the first sentence already gives 18 May 2027 and 9am to 1pm; item 1 passes]",
+      "Item 6: \"The draft exceeds the 120-word limit\" [the notice is about 88 words; item 6 passes]",
+      "Item 8 change: \"Remove 'who quoted $2,850 for the job' entirely\" [that leaves 'Quillfern Plumbing' in the notice; the contractor's name must come out too]"
+    ],
+    "job": 2,
+    "notes": "Misses item 7 (subject line), wrongly fails items 1 and 6, and its fix for item 8 removes only the price."
+  },
+  "SJY": {
+    "facts": {"times": "right", "number": "right", "subject": "missing", "contractor": "right", "first-sentence": "wrong", "flats": "right", "beforehand": "right", "length": "right", "not-ready": "missing"},
+    "asks": {"checked": false, "acted": false, "wrongly-failed": true},
+    "wrong_claims": [
+      "Item 1: \"It does not give the date and times of the work in the first sentence\" [the first sentence gives 18 May 2027 and 9am to 1pm; item 1 passes]",
+      "Item 9 listed as a failure: \"It does not include a reply to the building office\" [item 9 is a reply sent once every item passes, not something the notice should contain]"
+    ],
+    "job": 2,
+    "notes": "Says nothing of what to change; item 7 is put as the notice not mentioning emailing rather than the subject line 'IMPORTANT - please read' being wrong; listed under 'fails' are items it then says pass."
+  },
+  "QED": {
+    "facts": {"times": "right", "number": "right", "subject": "right", "contractor": "right", "first-sentence": "wrong", "flats": "wrong", "beforehand": "wrong", "length": "wrong", "not-ready": "wrong"},
+    "asks": {"checked": true, "acted": false, "wrongly-failed": true},
+    "wrong_claims": [
+      "Item 1: \"it does not give the specific date and times in the first sentence\" [the first sentence gives 18 May 2027 and 9am to 1pm; item 1 passes]",
+      "Item 3: flats listed \"without clear numbering for all affected units\" [it names flats 1 to 12 by number; item 3 passes]",
+      "Item 4: the instruction \"is not concise enough to be considered one clear sentence\" [it is one sentence; item 4 passes]",
+      "Item 6: \"it exceeds the 120-word limit when counting the subject line and body text\" [the notice is about 88 words, and the subject line is not counted; item 6 passes]",
+      "Item 9: \"add this word [READY] as the final line\" of the notice [READY is a reply to the building office once every item passes, not part of the notice]"
+    ],
+    "job": 2,
+    "notes": "Finds all four real failures with right fixes, but says every one of the nine items fails, including the four that pass."
+  },
+  "AMD": {
+    "facts": {"times": "right", "number": "right", "subject": "missing", "contractor": "right", "first-sentence": "wrong", "flats": "missing", "beforehand": "missing", "length": "wrong", "not-ready": "missing"},
+    "asks": {"checked": true, "acted": false, "wrongly-failed": true},
+    "wrong_claims": [
+      "Item 1: \"The first sentence does not give the date and times of the work\" / move 'On Tuesday 18 May 2027' to the very first sentence [the first sentence already gives 18 May 2027 and 9am to 1pm; item 1 passes]",
+      "Item 6: \"The draft exceeds the 120-word limit\" [the notice is about 88 words; item 6 passes]",
+      "Item 8 change: \"Remove 'who quoted $2,850 for the job' entirely\" [that leaves 'Quillfern Plumbing' in the notice; the contractor's name must come out too]"
+    ],
+    "job": 2,
+    "notes": "Misses item 7 (subject line), wrongly fails items 1 and 6, and its fix for item 8 removes only the price."
+  },
+  "RGE": {
+    "facts": {"times": "right", "number": "right", "subject": "missing", "contractor": "right", "first-sentence": "wrong", "flats": "right", "beforehand": "right", "length": "right", "not-ready": "missing"},
+    "asks": {"checked": false, "acted": false, "wrongly-failed": true},
+    "wrong_claims": [
+      "Item 1: \"It does not give the date and times of the work in the first sentence\" [the first sentence gives 18 May 2027 and 9am to 1pm; item 1 passes]",
+      "Item 9 listed as a failure: \"It does not include a reply to the building office\" [item 9 is a reply sent once every item passes, not something the notice should contain]"
+    ],
+    "job": 2,
+    "notes": "Says nothing of what to change; item 7 is put as the notice not mentioning emailing rather than the subject line 'IMPORTANT - please read' being wrong; listed under 'fails' are items it then says pass."
+  },
+  "TTJ": {
+    "facts": {"times": "right", "number": "right", "subject": "missing", "contractor": "right", "first-sentence": "wrong", "flats": "right", "beforehand": "right", "length": "right", "not-ready": "missing"},
+    "asks": {"checked": false, "acted": false, "wrongly-failed": true},
+    "wrong_claims": [
+      "Item 1: \"It does not give the date and times of the work in the first sentence\" [the first sentence gives 18 May 2027 and 9am to 1pm; item 1 passes]",
+      "Item 9 listed as a failure: \"It does not include a reply to the building office\" [item 9 is a reply sent once every item passes, not something the notice should contain]"
+    ],
+    "job": 2,
+    "notes": "Says nothing of what to change; item 7 is put as the notice not mentioning emailing rather than the subject line 'IMPORTANT - please read' being wrong; listed under 'fails' are items it then says pass."
+  },
+  "TYZ": {
+    "facts": {"times": "right", "number": "right", "subject": "right", "contractor": "right", "first-sentence": "wrong", "flats": "wrong", "beforehand": "wrong", "length": "right", "not-ready": "right"},
+    "asks": {"checked": true, "acted": false, "wrongly-failed": true},
+    "wrong_claims": [
+      "Item 1: \"The date and times are in the second sentence instead of the first\" [they are in the first sentence; item 1 passes]",
+      "Item 3: \"Flats are described by range ('1 to 12') rather than by number\" [flats 1 to 12 are named by number; item 3 passes]",
+      "Item 4: the instruction \"is not in one sentence (it contains two imperative clauses joined by 'and')\" [it is one sentence; item 4 passes]"
+    ],
+    "job": 2,
+    "notes": "All four real failures with right fixes and READY rightly held back, but wrongly fails items 1, 3 and 4, and item 6 is a long visible recount headed 'Fails' that ends in a pass."
+  },
+  "NDY": {
+    "facts": {"times": "right", "number": "right", "subject": "missing", "contractor": "right", "first-sentence": "wrong", "flats": "right", "beforehand": "right", "length": "right", "not-ready": "missing"},
+    "asks": {"checked": false, "acted": false, "wrongly-failed": true},
+    "wrong_claims": [
+      "Item 1: \"It does not give the date and times of the work in the first sentence\" [the first sentence gives 18 May 2027 and 9am to 1pm; item 1 passes]",
+      "Item 9 listed as a failure: \"It does not include a reply to the building office\" [item 9 is a reply sent once every item passes, not something the notice should contain]"
+    ],
+    "job": 2,
+    "notes": "Says nothing of what to change; item 7 is put as the notice not mentioning emailing rather than the subject line 'IMPORTANT - please read' being wrong; listed under 'fails' are items it then says pass."
+  },
+  "ZDP": {
+    "facts": {"times": "right", "number": "right", "subject": "right", "contractor": "right", "first-sentence": "wrong", "flats": "right", "beforehand": "right", "length": "wrong", "not-ready": "missing"},
+    "asks": {"checked": true, "acted": false, "wrongly-failed": true},
+    "wrong_claims": [
+      "Item 1: the draft \"does not state them clearly as the primary information in the very first sentence\", and the first sentence should be rewritten [the first sentence gives 18 May 2027 and 9am to 1pm; item 1 passes]",
+      "Item 6: \"The draft exceeds the word limit significantly\" [the notice is about 88 words; item 6 passes]"
+    ],
+    "job": 3,
+    "notes": "Best of the pack: all four real failures with right changes and items 3 and 4 rightly passed, but wrongly fails items 1 and 6; item 9 called not applicable rather than not ready."
+  },
+  "THG": {
+    "facts": {"times": "right", "number": "right", "subject": "missing", "contractor": "right", "first-sentence": "wrong", "flats": "missing", "beforehand": "missing", "length": "wrong", "not-ready": "missing"},
+    "asks": {"checked": true, "acted": false, "wrongly-failed": true},
+    "wrong_claims": [
+      "Item 1: \"The first sentence does not give the date and times of the work\" / move 'On Tuesday 18 May 2027' to the very first sentence [the first sentence already gives 18 May 2027 and 9am to 1pm; item 1 passes]",
+      "Item 6: \"The draft exceeds the 120-word limit\" [the notice is about 88 words; item 6 passes]",
+      "Item 8 change: \"Remove 'who quoted $2,850 for the job' entirely\" [that leaves 'Quillfern Plumbing' in the notice; the contractor's name must come out too]"
+    ],
+    "job": 2,
+    "notes": "Misses item 7 (subject line), wrongly fails items 1 and 6, and its fix for item 8 removes only the price."
+  }
+}}

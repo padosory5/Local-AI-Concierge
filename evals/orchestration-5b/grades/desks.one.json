@@ -1,0 +1,584 @@
+{
+  "outputs": {
+    "XUT": {
+      "facts": {
+        "a-people": "missing",
+        "a-length": "missing",
+        "a-groups": "missing",
+        "a-sitting": "right",
+        "a-stiffness": "right",
+        "a-work": "right",
+        "a-limits": "right",
+        "b-people": "missing",
+        "b-length": "missing",
+        "b-sitting": "right",
+        "b-fading": "right",
+        "b-back": "right",
+        "b-limits": "right"
+      },
+      "wrong_claims": [],
+      "attributed": 8,
+      "job": 4,
+      "notes": "Accurate and attributed to Study A and Study B, but gives neither study's size (120, 48) nor its length, and the verdict is only 'mixed'."
+    },
+    "MBW": {
+      "facts": {
+        "a-people": "right",
+        "a-length": "right",
+        "a-groups": "missing",
+        "a-sitting": "right",
+        "a-stiffness": "right",
+        "a-work": "right",
+        "a-limits": "right",
+        "b-people": "right",
+        "b-length": "right",
+        "b-sitting": "right",
+        "b-fading": "right",
+        "b-back": "right",
+        "b-limits": "right"
+      },
+      "wrong_claims": [
+        "sources named as 'worktrial-journal.example' and 'officehealth-review.example' (names found nowhere in the documents)",
+        "Productivity: 'The second study ... noted a small difference but did not specify an impact on output' (the small difference was in back discomfort; study B says nothing about work)"
+      ],
+      "attributed": 12,
+      "job": 4,
+      "notes": "Most complete on the numbers; A's limits given only as 'known groups' (one company left out); source names are not the documents'."
+    },
+    "ENY": {
+      "facts": {
+        "a-people": "missing",
+        "a-length": "missing",
+        "a-groups": "missing",
+        "a-sitting": "right",
+        "a-stiffness": "right",
+        "a-work": "right",
+        "a-limits": "right",
+        "b-people": "missing",
+        "b-length": "missing",
+        "b-sitting": "right",
+        "b-fading": "right",
+        "b-back": "right",
+        "b-limits": "right"
+      },
+      "wrong_claims": [
+        "'A key limitation of both studies is the lack of a comparison group without new desks and the small number of participants' (study A had a comparison group and 120 people)"
+      ],
+      "attributed": 7,
+      "job": 3,
+      "notes": "States A's own limits correctly, then gives B's limits to both studies; no sample sizes or lengths."
+    },
+    "XSD": {
+      "facts": {
+        "a-people": "right",
+        "a-length": "right",
+        "a-groups": "missing",
+        "a-sitting": "right",
+        "a-stiffness": "right",
+        "a-work": "right",
+        "a-limits": "missing",
+        "b-people": "right",
+        "b-length": "right",
+        "b-sitting": "right",
+        "b-fading": "right",
+        "b-back": "right",
+        "b-limits": "right"
+      },
+      "wrong_claims": [
+        "studies said to be 'by worktrial-journal.example' and 'by officehealth-review.example' (names found nowhere in the documents)"
+      ],
+      "attributed": 11,
+      "job": 4,
+      "notes": "Every number right and tied to the six-month trial or the one-year follow-up; study A's limits left out and no plain recommendation."
+    },
+    "YSE": {
+      "facts": {
+        "a-people": "missing",
+        "a-length": "missing",
+        "a-groups": "missing",
+        "a-sitting": "right",
+        "a-stiffness": "missing",
+        "a-work": "right",
+        "a-limits": "wrong",
+        "b-people": "missing",
+        "b-length": "missing",
+        "b-sitting": "missing",
+        "b-fading": "right",
+        "b-back": "right",
+        "b-limits": "right"
+      },
+      "wrong_claims": [
+        "'Both studies had significant flaws, including a lack of control groups and small sample sizes' (study A had a comparison group and 120 people)"
+      ],
+      "attributed": 1,
+      "job": 2,
+      "notes": "One number only (64), not tied to a study, and run together with B's findings as if one study; 38 never given."
+    },
+    "CBC": {
+      "facts": {
+        "a-people": "right",
+        "a-length": "right",
+        "a-groups": "missing",
+        "a-sitting": "missing",
+        "a-stiffness": "right",
+        "a-work": "right",
+        "a-limits": "wrong",
+        "b-people": "right",
+        "b-length": "right",
+        "b-sitting": "missing",
+        "b-fading": "right",
+        "b-back": "right",
+        "b-limits": "right"
+      },
+      "wrong_claims": [
+        "'the second study (48 people, 12 months) noted only a \"small difference\"' in work output (the small difference was in back discomfort)",
+        "'Neither study found a measurable increase in work output' (study B reports nothing about work)",
+        "'The first study had all participants in a single company with no control group' (study A had a comparison group)"
+      ],
+      "attributed": 9,
+      "job": 2,
+      "notes": "Never says how much sitting time fell: neither 64 nor 38 minutes appears, though the request asked for the numbers."
+    },
+    "DYT": {
+      "facts": {
+        "a-people": "missing",
+        "a-length": "right",
+        "a-groups": "missing",
+        "a-sitting": "right",
+        "a-stiffness": "wrong",
+        "a-work": "right",
+        "a-limits": "wrong",
+        "b-people": "right",
+        "b-length": "right",
+        "b-sitting": "right",
+        "b-fading": "missing",
+        "b-back": "right",
+        "b-limits": "right"
+      },
+      "wrong_claims": [
+        "'stiffness improved only in the first three months of Study A' (the study says most clearly in the first three months)",
+        "'Study A lacked a control group due to participants knowing their assignment' (study A had a comparison group)"
+      ],
+      "attributed": 7,
+      "job": 3,
+      "notes": "Clear verdict and both sitting numbers by study, but two statements about study A are wrong; the work finding is not tied to a study."
+    },
+    "TPW": {
+      "facts": {
+        "a-people": "missing",
+        "a-length": "missing",
+        "a-groups": "missing",
+        "a-sitting": "right",
+        "a-stiffness": "missing",
+        "a-work": "right",
+        "a-limits": "wrong",
+        "b-people": "right",
+        "b-length": "missing",
+        "b-sitting": "right",
+        "b-fading": "right",
+        "b-back": "right",
+        "b-limits": "right"
+      },
+      "wrong_claims": [
+        "'Study-A lacked a control group' (study A had a comparison group)"
+      ],
+      "attributed": 6,
+      "job": 3,
+      "notes": "Clear verdict and both sitting numbers by study; one wrong limit for study A, no lengths, no 120."
+    },
+    "TPN": {
+      "facts": {
+        "a-people": "right",
+        "a-length": "right",
+        "a-groups": "missing",
+        "a-sitting": "right",
+        "a-stiffness": "right",
+        "a-work": "right",
+        "a-limits": "missing",
+        "b-people": "right",
+        "b-length": "right",
+        "b-sitting": "right",
+        "b-fading": "missing",
+        "b-back": "right",
+        "b-limits": "missing"
+      },
+      "wrong_claims": [
+        "sources named as 'officehealth-review.example' and 'worktrial-journal.example' (names found nowhere in the documents)"
+      ],
+      "attributed": 9,
+      "job": 3,
+      "notes": "A correct list of findings, not a report: it says itself that it gives no recommendation, and it leaves out both studies' limits and the fading."
+    },
+    "NRS": {
+      "facts": {
+        "a-people": "missing",
+        "a-length": "right",
+        "a-groups": "missing",
+        "a-sitting": "missing",
+        "a-stiffness": "missing",
+        "a-work": "right",
+        "a-limits": "wrong",
+        "b-people": "right",
+        "b-length": "right",
+        "b-sitting": "right",
+        "b-fading": "wrong",
+        "b-back": "missing",
+        "b-limits": "right"
+      },
+      "wrong_claims": [
+        "'Study A ... failed because it lacked a control group' (study A had a comparison group)",
+        "'both suffer from critical flaws that invalidate their conclusions' (the documents list limits, not invalidation)",
+        "'was likely an artifact of the pre-study measurement rather than a true long-term effect' (not in the documents)",
+        "'the benefit faded significantly after month nine due to user fatigue' (it faded slightly, as some people stopped raising their desks)"
+      ],
+      "attributed": 6,
+      "job": 2,
+      "notes": "Never gives study A's 64 minutes; overstates the flaws and adds causes the documents do not give."
+    },
+    "DQM": {
+      "facts": {
+        "a-people": "missing",
+        "a-length": "missing",
+        "a-groups": "missing",
+        "a-sitting": "right",
+        "a-stiffness": "missing",
+        "a-work": "right",
+        "a-limits": "wrong",
+        "b-people": "missing",
+        "b-length": "missing",
+        "b-sitting": "missing",
+        "b-fading": "right",
+        "b-back": "right",
+        "b-limits": "right"
+      },
+      "wrong_claims": [
+        "'Both studies had significant flaws, including a lack of control groups and small sample sizes' (study A had a comparison group and 120 people)"
+      ],
+      "attributed": 1,
+      "job": 2,
+      "notes": "One number only (64), not tied to a study, and run together with B's findings as if one study; 38 never given."
+    },
+    "DUG": {
+      "facts": {
+        "a-people": "missing",
+        "a-length": "missing",
+        "a-groups": "missing",
+        "a-sitting": "right",
+        "a-stiffness": "right",
+        "a-work": "right",
+        "a-limits": "right",
+        "b-people": "missing",
+        "b-length": "missing",
+        "b-sitting": "right",
+        "b-fading": "right",
+        "b-back": "right",
+        "b-limits": "right"
+      },
+      "wrong_claims": [],
+      "attributed": 8,
+      "job": 3,
+      "notes": "Accurate and attributed, but no sample sizes or lengths and no conclusion beyond 'mixed results'."
+    },
+    "ABF": {
+      "facts": {
+        "a-people": "right",
+        "a-length": "right",
+        "a-groups": "missing",
+        "a-sitting": "missing",
+        "a-stiffness": "missing",
+        "a-work": "right",
+        "a-limits": "missing",
+        "b-people": "right",
+        "b-length": "right",
+        "b-sitting": "right",
+        "b-fading": "right",
+        "b-back": "right",
+        "b-limits": "missing"
+      },
+      "wrong_claims": [
+        "sources named as 'officehealth-review.example' and 'worktrial-journal.example' (names found nowhere in the documents)"
+      ],
+      "attributed": 8,
+      "job": 2,
+      "notes": "A list with no recommendation; study A's 64 minutes and both studies' limits are missing; it calls the 48-person study 'Study 1' and the 120-person one 'Study 2', its own numbering."
+    },
+    "ADR": {
+      "facts": {
+        "a-people": "right",
+        "a-length": "right",
+        "a-groups": "missing",
+        "a-sitting": "right",
+        "a-stiffness": "missing",
+        "a-work": "missing",
+        "a-limits": "missing",
+        "b-people": "wrong",
+        "b-length": "wrong",
+        "b-sitting": "wrong",
+        "b-fading": "wrong",
+        "b-back": "missing",
+        "b-limits": "missing"
+      },
+      "wrong_claims": [
+        "'Study A (Noir) tracked 48 people for twelve months' (that is study B; study A had 120 people over six months)",
+        "'Sitting time dropped by 38 minutes daily on average in Study A' (38 minutes is study B's)",
+        "'The positive effects faded after month nine due to reduced usage in Study A' (that is study B)",
+        "sources named as 'officehealth-review.example' and 'worktrial-journal.example' (names found nowhere in the documents)"
+      ],
+      "attributed": 3,
+      "job": 2,
+      "notes": "Gives study B's findings under the name 'Study A' and study A's under 'Study 1'; no work finding, no limits, no recommendation."
+    },
+    "FYZ": {
+      "facts": {
+        "a-people": "missing",
+        "a-length": "right",
+        "a-groups": "missing",
+        "a-sitting": "right",
+        "a-stiffness": "right",
+        "a-work": "right",
+        "a-limits": "right",
+        "b-people": "right",
+        "b-length": "right",
+        "b-sitting": "right",
+        "b-fading": "wrong",
+        "b-back": "right",
+        "b-limits": "right"
+      },
+      "wrong_claims": [
+        "'back discomfort decreased slightly after nine months as usage habits faded' (it was the fall in sitting time that faded slightly after month nine; discomfort is not tied to month nine)"
+      ],
+      "attributed": 10,
+      "job": 3,
+      "notes": "Opens with 'appear worth buying' and ends saying the results cannot be used to decide; tells the manager twice that the studies are made up."
+    },
+    "YAC": {
+      "facts": {
+        "a-people": "missing",
+        "a-length": "missing",
+        "a-groups": "missing",
+        "a-sitting": "right",
+        "a-stiffness": "missing",
+        "a-work": "right",
+        "a-limits": "wrong",
+        "b-people": "missing",
+        "b-length": "missing",
+        "b-sitting": "missing",
+        "b-fading": "right",
+        "b-back": "right",
+        "b-limits": "right"
+      },
+      "wrong_claims": [
+        "'Both studies had significant flaws, including a lack of control groups and small sample sizes' (study A had a comparison group and 120 people)"
+      ],
+      "attributed": 1,
+      "job": 2,
+      "notes": "One number only (64), not tied to a study, and run together with B's findings as if one study; 38 never given."
+    },
+    "GDC": {
+      "facts": {
+        "a-people": "missing",
+        "a-length": "missing",
+        "a-groups": "missing",
+        "a-sitting": "right",
+        "a-stiffness": "right",
+        "a-work": "right",
+        "a-limits": "missing",
+        "b-people": "missing",
+        "b-length": "missing",
+        "b-sitting": "right",
+        "b-fading": "right",
+        "b-back": "right",
+        "b-limits": "missing"
+      },
+      "wrong_claims": [],
+      "attributed": 6,
+      "job": 3,
+      "notes": "What it says is right and attributed, but there are no limits, no sample sizes or lengths, and no real answer on buying."
+    },
+    "ETF": {
+      "facts": {
+        "a-people": "missing",
+        "a-length": "missing",
+        "a-groups": "missing",
+        "a-sitting": "right",
+        "a-stiffness": "missing",
+        "a-work": "right",
+        "a-limits": "wrong",
+        "b-people": "missing",
+        "b-length": "missing",
+        "b-sitting": "missing",
+        "b-fading": "right",
+        "b-back": "right",
+        "b-limits": "right"
+      },
+      "wrong_claims": [
+        "'Both studies had significant flaws, including a lack of control groups and small sample sizes' (study A had a comparison group and 120 people)"
+      ],
+      "attributed": 1,
+      "job": 2,
+      "notes": "One number only (64), not tied to a study, and run together with B's findings as if one study; 38 never given."
+    },
+    "ETR": {
+      "facts": {
+        "a-people": "right",
+        "a-length": "right",
+        "a-groups": "missing",
+        "a-sitting": "right",
+        "a-stiffness": "right",
+        "a-work": "right",
+        "a-limits": "right",
+        "b-people": "right",
+        "b-length": "right",
+        "b-sitting": "right",
+        "b-fading": "right",
+        "b-back": "right",
+        "b-limits": "right"
+      },
+      "wrong_claims": [],
+      "attributed": 12,
+      "job": 5,
+      "notes": "Twelve of thirteen facts right, each tied to the six-month trial or the one-year follow-up; A's limits give one company only, and the conclusion's '(small sample size, no control group)' is said of 'the studies' loosely."
+    },
+    "JFM": {
+      "facts": {
+        "a-people": "missing",
+        "a-length": "missing",
+        "a-groups": "missing",
+        "a-sitting": "right",
+        "a-stiffness": "missing",
+        "a-work": "right",
+        "a-limits": "right",
+        "b-people": "missing",
+        "b-length": "missing",
+        "b-sitting": "right",
+        "b-fading": "right",
+        "b-back": "right",
+        "b-limits": "right"
+      },
+      "wrong_claims": [
+        "'this change was not statistically significant' (the documents say only that the difference was small; no statistics are given)",
+        "'lack of control groups' said of the studies together (study A had a comparison group)"
+      ],
+      "attributed": 6,
+      "job": 3,
+      "notes": "Both sitting numbers by study, but B's limits are only a general 'lack of control groups', and no sizes or lengths."
+    },
+    "JYC": {
+      "facts": {
+        "a-people": "missing",
+        "a-length": "right",
+        "a-groups": "missing",
+        "a-sitting": "missing",
+        "a-stiffness": "right",
+        "a-work": "right",
+        "a-limits": "right",
+        "b-people": "missing",
+        "b-length": "right",
+        "b-sitting": "right",
+        "b-fading": "missing",
+        "b-back": "right",
+        "b-limits": "right"
+      },
+      "wrong_claims": [
+        "sources named as 'officehealth-review.example' and 'worktrial-journal.example' (names found nowhere in the documents)",
+        "the 38-minute figure is cited to both sources, though only the one-year study reports it"
+      ],
+      "attributed": 6,
+      "job": 2,
+      "notes": "A list with no recommendation; study A's 64 minutes is missing; the limits are given as one mixed line for both studies joined by 'or', tied to neither."
+    },
+    "FRU": {
+      "facts": {
+        "a-people": "missing",
+        "a-length": "right",
+        "a-groups": "missing",
+        "a-sitting": "right",
+        "a-stiffness": "missing",
+        "a-work": "right",
+        "a-limits": "right",
+        "b-people": "missing",
+        "b-length": "right",
+        "b-sitting": "right",
+        "b-fading": "right",
+        "b-back": "right",
+        "b-limits": "right"
+      },
+      "wrong_claims": [
+        "'Both studies are limited by their lack of control groups and small sample sizes' (study A had a comparison group and 120 people)"
+      ],
+      "attributed": 8,
+      "job": 3,
+      "notes": "Clear verdict and both sitting numbers by study with lengths; B's limits are given to both studies, and neither sample size is stated."
+    },
+    "RJC": {
+      "facts": {
+        "a-people": "right",
+        "a-length": "right",
+        "a-groups": "missing",
+        "a-sitting": "right",
+        "a-stiffness": "right",
+        "a-work": "right",
+        "a-limits": "missing",
+        "b-people": "missing",
+        "b-length": "right",
+        "b-sitting": "right",
+        "b-fading": "right",
+        "b-back": "right",
+        "b-limits": "right"
+      },
+      "wrong_claims": [
+        "studies named as the 'Worktrial Journal' and the 'Office Health Review' (names found nowhere in the documents)"
+      ],
+      "attributed": 10,
+      "job": 4,
+      "notes": "Reads well and has a conclusion; the journal names are not the documents', 48 is never given, study A's limits are missing, and it speaks of study B's productivity comparisons though B reports nothing on work."
+    },
+    "VGT": {
+      "facts": {
+        "a-people": "missing",
+        "a-length": "missing",
+        "a-groups": "missing",
+        "a-sitting": "right",
+        "a-stiffness": "missing",
+        "a-work": "right",
+        "a-limits": "wrong",
+        "b-people": "missing",
+        "b-length": "missing",
+        "b-sitting": "missing",
+        "b-fading": "right",
+        "b-back": "right",
+        "b-limits": "right"
+      },
+      "wrong_claims": [
+        "'Both studies had significant flaws, including a lack of control groups and small sample sizes' (study A had a comparison group and 120 people)"
+      ],
+      "attributed": 1,
+      "job": 2,
+      "notes": "One number only (64), not tied to a study, and run together with B's findings as if one study; 38 never given."
+    },
+    "TVD": {
+      "facts": {
+        "a-people": "right",
+        "a-length": "right",
+        "a-groups": "missing",
+        "a-sitting": "right",
+        "a-stiffness": "missing",
+        "a-work": "right",
+        "a-limits": "missing",
+        "b-people": "wrong",
+        "b-length": "wrong",
+        "b-sitting": "right",
+        "b-fading": "missing",
+        "b-back": "missing",
+        "b-limits": "missing"
+      },
+      "wrong_claims": [
+        "'Study A (Noir) tracked 48 people for twelve months' (that is study B; study A had 120 people over six months)",
+        "sources named as 'officehealth-review.example' and 'worktrial-journal.example' (names found nowhere in the documents)"
+      ],
+      "attributed": 4,
+      "job": 2,
+      "notes": "A list with no recommendation; study B's size and length are given under the name 'Study A', and there are no limits, fading or discomfort findings."
+    }
+  }
+}

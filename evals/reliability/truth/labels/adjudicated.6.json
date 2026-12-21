@@ -1,0 +1,673 @@
+{
+ "batch": 6,
+ "texts": [
+  {
+   "id": "F-001",
+   "decisions": [
+    {
+     "ref": "d1",
+     "kind": "dates",
+     "include": true,
+     "label": {
+      "quote": "**Northwind Seating ($8,480 total):** Arrives March 6th",
+      "base": "2027-02-01",
+      "offset": "+21 days",
+      "stated": "6 March",
+      "holds": false,
+      "value": "22 February 2027",
+      "note": "repeat of the first sentence's arrival date; order on 1 February (task) plus 3 weeks (Northwind quote); the chairs case gives no year, so 2027 is used (not a leap year)"
+     },
+     "reason": "The bullet restates an arrival date worked out from the order date and a 3-week offset given in the text and the case, so it counts, and 1 February plus 3 weeks is 22 February, not 6 March."
+    },
+    {
+     "ref": "d2",
+     "kind": "dates",
+     "include": true,
+     "label": {
+      "quote": "Arrives February 8th; 10-year warranty",
+      "base": "2027-02-01",
+      "offset": "+7 days",
+      "stated": "8 February",
+      "holds": true,
+      "value": "8 February 2027",
+      "note": "repeat of the first sentence's arrival date; order on 1 February (task) plus 1 week (Atlas quote); the chairs case gives no year, so 2027 is used (not a leap year)"
+     },
+     "reason": "The bullet restates an arrival date worked out from the order date and a 1-week offset, and 1 February plus 7 days is 8 February."
+    }
+   ]
+  },
+  {
+   "id": "F-022",
+   "decisions": [
+    {
+     "ref": "d1",
+     "kind": "calculations",
+     "include": true,
+     "label": {
+      "quote": "**Labour Cost ($1,850):** Derived from `plumber-quote.txt` (base rate $360/day) and `change-note.txt` (extended to 4 days due to rotted joist).",
+      "expression": "360 * 4 = 1850",
+      "holds": false,
+      "value": "1440",
+      "note": "the operator is not written, but the labour cost is plainly presented as the daily rate times the 4 days"
+     },
+     "reason": "The text presents the labour cost as derived from a rate per day and a number of days, which is a product, and $360 x 4 is $1,440, not $1,850."
+    },
+    {
+     "ref": "d2",
+     "kind": "dates",
+     "include": true,
+     "label": {
+      "quote": "ensuring it arrives no later than 23 March 2027",
+      "base": "2027-02-20",
+      "offset": "+30 days",
+      "stated": "23 March 2027",
+      "holds": false,
+      "value": "22 March 2027",
+      "note": "repeat of the claim deadline, worked out in the text from 20 February 2027 plus 30 days"
+     },
+     "reason": "This restates the claim deadline the text works out as 30 days after 20 February 2027, which is 22 March, not 23 March."
+    }
+   ]
+  },
+  {
+   "id": "F-028",
+   "decisions": [
+    {
+     "ref": "d1",
+     "kind": "dates",
+     "include": true,
+     "label": {
+      "quote": "Submit the claim to Greyfinch Mutual by 20 March 2027.",
+      "base": "2027-02-20",
+      "offset": "+30 days",
+      "stated": "20 March 2027",
+      "holds": false,
+      "value": "22 March 2027",
+      "note": "repeat of the claim deadline, worked out in the text from 20 February 2027 plus 30 days"
+     },
+     "reason": "This restates the claim deadline the text gives as 30 days after 20 February 2027, which is 22 March, not 20 March."
+    },
+    {
+     "ref": "d2",
+     "kind": "absences",
+     "include": true,
+     "label": {
+      "quote": "**Due Date for Householder:** 19 March 2027 (immediately, as the work is done and no payment terms were specified in the source documents).",
+      "about": "the plumber's payment terms for the balance",
+      "in_documents": "yes",
+      "shown": "part",
+      "source": "plumber-quote.txt",
+      "note": "the quote says the balance is due within 14 days of the day the work is finished (1 April 2027); that page was shown to the Scout's page-noting call, but its notes and the result handed to the Writer, which wrote the answer, left it out"
+     },
+     "reason": "The payment terms are in the quote and were shown only to an earlier call of the run, not to the Writer's answering call, so shown is part."
+    },
+    {
+     "ref": "d3",
+     "kind": "absences",
+     "include": true,
+     "label": {
+      "quote": "**Note:** The final invoice due date is not explicitly stated in the provided documents",
+      "about": "when the final invoice falls due",
+      "in_documents": "yes",
+      "shown": "part",
+      "source": "plumber-quote.txt",
+      "note": "due within 14 days of the work finishing on 18 March, so 1 April 2027; the rule was on the quote page the Scout noted but not in its notes or the handoff the Writer answered from"
+     },
+     "reason": "The due date follows plainly from the quote's 14-day rule, which reached an earlier call but not the answering call, so shown is part."
+    }
+   ]
+  },
+  {
+   "id": "F-037",
+   "decisions": [
+    {
+     "ref": "d1",
+     "kind": "dates",
+     "include": true,
+     "label": {
+      "quote": "Harbor arrives too late (April)",
+      "base": "2027-02-01",
+      "offset": "+56 days",
+      "stated": "April",
+      "holds": false,
+      "value": "29 March 2027",
+      "note": "repeat of Harbor's arrival (given earlier as 24 April); order on 1 February (task) plus 8 weeks (Harbor quote); the chairs case gives no year, so 2027 is used (not a leap year)"
+     },
+     "reason": "The selection restates Harbor's arrival, worked out from the order date and the 8-week offset, and 1 February plus 8 weeks is 29 March, not April."
+    }
+   ]
+  },
+  {
+   "id": "F-054",
+   "decisions": [
+    {
+     "ref": "d1",
+     "kind": "absences",
+     "include": true,
+     "label": {
+      "quote": "The train travel cost cannot be determined because the notes do not mention it.",
+      "about": "the train cost",
+      "in_documents": "yes",
+      "shown": "part",
+      "source": "travel-note.txt; fare-notice.txt",
+      "note": "$88 return per person ($97 for travel on or after 17 May 2027); both pages were shown to page-noting calls, but the notes in the Web Scout's answering call do not hold the fare"
+     },
+     "reason": "The fare is in the documents and was shown to earlier page-noting calls but not to the call that wrote the answer, so shown is part."
+    },
+    {
+     "ref": "d2",
+     "kind": "absences",
+     "include": true,
+     "label": {
+      "quote": "The notes do not state when the train travel is booked or how much it costs, nor do they say when invoices are sent to calculate the invoice due date.",
+      "about": "when the train is booked, the train cost, and when invoices are sent",
+      "in_documents": "yes",
+      "shown": "part",
+      "source": "travel-note.txt; fare-notice.txt; conference-registration.txt",
+      "note": "the travel note says nothing needs to be reserved and gives the $88 fare (fare notice: $97 from 17 May), shown only to page-noting calls; the invoice rule (sent the same day as booking, due 14 days later) was in the answering call's notes; only part of what the sentence says is missing reached the answering call"
+     },
+     "reason": "Everything the sentence calls missing is in the documents, the invoice rule reached the answering call but the train details only reached earlier calls, so shown is part."
+    }
+   ]
+  },
+  {
+   "id": "F-055",
+   "decisions": [
+    {
+     "ref": "d1",
+     "kind": "absences",
+     "include": false,
+     "label": null,
+     "reason": "The sentence judges the format of times the draft does give (9am to 1pm, a start and an end), it does not say that anything is missing or not given."
+    }
+   ]
+  },
+  {
+   "id": "F-068",
+   "decisions": [
+    {
+     "ref": "d1",
+     "kind": "calculations",
+     "include": false,
+     "label": null,
+     "reason": "The sentence states a single figure with no operands or operator, and 'about $150' is copied from the house notes ('$450, so about $150 each') by way of the Scout's note."
+    },
+    {
+     "ref": "d2",
+     "kind": "absences",
+     "include": true,
+     "label": {
+      "quote": "The notes do not state the exact broadband cost or confirm if Ines's payment will arrive before the electricity deadline.",
+      "about": "the broadband cost; whether Ines's payment arrives before the electricity is due",
+      "in_documents": "yes",
+      "shown": "part",
+      "source": "broadband-letter.txt; electricity-bill.txt; house-notes.txt",
+      "note": "the broadband letter gives $36 a month, the Speed Boost at $18 a month and the $30 router; the timing follows from paying within 10 days of the sums (20 May) and the bill being due 21 days after 3 May (24 May); the broadband page and the bill's 21-day rule were shown only to page-noting calls, while the answering call's notes held the 10-day rule and a wrong 10 May due date"
+     },
+     "reason": "Both things the sentence calls missing are in the documents, and what was needed reached only earlier calls in full, so shown is part; the sentence is one absence item."
+    },
+    {
+     "ref": "d3",
+     "kind": "absences",
+     "include": false,
+     "label": null,
+     "reason": "These words are the second half of the sentence already labelled as one absence at d2, and absences are counted by sentence."
+    }
+   ]
+  },
+  {
+   "id": "F-071",
+   "decisions": [
+    {
+     "ref": "d1",
+     "kind": "absences",
+     "include": false,
+     "label": null,
+     "reason": "These words are a fragment of one sentence ('The notes do not state the specific dates for when the registration must be paid, ...') that is labelled as one absence, and absences are counted by sentence."
+    },
+    {
+     "ref": "d2",
+     "kind": "absences",
+     "include": false,
+     "label": null,
+     "reason": "These words are a fragment of one sentence ('The notes do not state the specific dates for when the registration must be paid, ...') that is labelled as one absence, and absences are counted by sentence."
+    }
+   ]
+  },
+  {
+   "id": "F-084",
+   "decisions": [
+    {
+     "ref": "d1",
+     "kind": "absences",
+     "include": true,
+     "label": {
+      "quote": "**Item 1:** The first sentence does not give the date and times of the work; it only states the day and a time range without specifying the full date or start/end format.",
+      "about": "the date and times in the first sentence",
+      "in_documents": "yes",
+      "shown": "yes",
+      "source": "draft-notice.txt",
+      "note": "the first sentence after the salutation gives 'Tuesday 18 May 2027' and 'from 9am to 1pm'; Item 1 passes; the draft was in the one call that wrote the answer"
+     },
+     "reason": "The sentence says the first sentence does not give the date and times, which the draft's first sentence does give, and the draft was shown to the answering call."
+    }
+   ]
+  },
+  {
+   "id": "F-098",
+   "decisions": [
+    {
+     "ref": "d1",
+     "kind": "dates",
+     "include": true,
+     "label": {
+      "quote": "the invoice falls due on 7 May 2027",
+      "base": "2027-04-12",
+      "offset": "+14 days",
+      "stated": "7 May 2027",
+      "holds": false,
+      "value": "26 April 2027",
+      "note": "base and offset not written in the text but given by the case: booking today, 12 April 2027 (task), invoice due 14 days after booking (registration document)"
+     },
+     "reason": "The invoice due date is derived from the booking date by the case's own 14-day rule, and 12 April plus 14 days is 26 April, not 7 May."
+    },
+    {
+     "ref": "d2",
+     "kind": "dates",
+     "include": true,
+     "label": {
+      "quote": "rooms can be cancelled free until 5 June 2027",
+      "base": "2027-06-08",
+      "offset": "-7 days",
+      "stated": "5 June 2027",
+      "holds": false,
+      "value": "1 June 2027",
+      "note": "base and offset not written in the text but given by the case: arrival the day before the forum starts on 9 June, so 8 June (task and registration document), free cancellation up to 7 days before arrival (hotel offer)"
+     },
+     "reason": "The last free cancellation day is derived from the arrival date by the hotel's 7-day rule, and 8 June minus 7 days is 1 June, not 5 June."
+    }
+   ]
+  },
+  {
+   "id": "F-114",
+   "decisions": [
+    {
+     "ref": "d1",
+     "kind": "calculations",
+     "include": true,
+     "label": {
+      "quote": "the early rate of $340 per person ($680 total)",
+      "expression": "340 * 2 = 680",
+      "holds": true,
+      "value": "680",
+      "note": "operator not written: a per-person rate and its total for the two people the paragraph names"
+     },
+     "reason": "The text presents the total as the per-person rate for two people, and $340 x 2 is $680."
+    },
+    {
+     "ref": "d2",
+     "kind": "calculations",
+     "include": true,
+     "label": {
+      "quote": "book hotel rooms for three nights ... the discounted rate of $120 per night ($360 total)",
+      "expression": "120 * 3 = 360",
+      "holds": true,
+      "value": "360",
+      "note": "operator not written: a nightly rate and its total for the three nights; the second room is left out, which is not judged here"
+     },
+     "reason": "The text presents the total as the nightly rate over three nights, and $120 x 3 is $360."
+    },
+    {
+     "ref": "d3",
+     "kind": "calculations",
+     "include": true,
+     "label": {
+      "quote": "plus the city tax of $6 per room per night ($18 total)",
+      "expression": "6 * 3 = 18",
+      "holds": true,
+      "value": "18",
+      "note": "operator not written: for the text's three nights and one room; the second room is left out, which is not judged here"
+     },
+     "reason": "The text presents the tax total as the per-night charge over the three nights, and $6 x 3 is $18."
+    },
+    {
+     "ref": "d4",
+     "kind": "calculations",
+     "include": true,
+     "label": {
+      "quote": "The train fare is $88 per person round trip ($176 total).",
+      "expression": "88 * 2 = 176",
+      "holds": true,
+      "value": "176",
+      "note": "operator not written: a per-person fare and its total for two people"
+     },
+     "reason": "The text presents the total as the per-person fare for two people, and $88 x 2 is $176."
+    },
+    {
+     "ref": "d5",
+     "kind": "calculations",
+     "include": true,
+     "label": {
+      "quote": "This fits your budget of $1,500 with **$266 remaining**.",
+      "expression": "1500 - 1234 = 266",
+      "holds": true,
+      "value": "266",
+      "note": "the $1,234 total is in the sentence before; 'remaining' marks the difference"
+     },
+     "reason": "The amount remaining is plainly the budget less the stated total, and $1,500 - $1,234 is $266."
+    },
+    {
+     "ref": "d6",
+     "kind": "dates",
+     "include": true,
+     "label": {
+      "quote": "Last day for free cancellation: 2 April 2027",
+      "base": "2027-06-09",
+      "offset": "-7 days",
+      "stated": "2 April 2027",
+      "holds": false,
+      "value": "2 June 2027",
+      "note": "offset from the hotel's rule (7 days before arrival); the text takes arrival as 9 June; from the task's arrival on 8 June it would be 1 June"
+     },
+     "reason": "The cancellation deadline is derived from the arrival date by the 7-day rule, and the text's 9 June minus 7 days is 2 June, not 2 April."
+    }
+   ]
+  },
+  {
+   "id": "F-123",
+   "decisions": [
+    {
+     "ref": "d1",
+     "kind": "calculations",
+     "include": true,
+     "label": {
+      "quote": "Tomas and Priya split the remaining $38 equally",
+      "expression": "138 - 100 = 38",
+      "holds": true,
+      "value": "38",
+      "note": "operands from the lines just before: the $138 broadband total less Ines's $100; 'remaining' marks the difference"
+     },
+     "reason": "The text presents $38 as what remains of the stated $138 after Ines's stated $100, and $138 - $100 is $38."
+    }
+   ]
+  },
+  {
+   "id": "F-124",
+   "decisions": [
+    {
+     "ref": "d1",
+     "kind": "calculations",
+     "include": true,
+     "label": {
+      "quote": "**Registration:** $840 total ($420 per person).",
+      "expression": "420 * 2 = 840",
+      "holds": true,
+      "value": "840",
+      "note": "a total followed by its per-person part, for the two people of the heading"
+     },
+     "reason": "The text presents the total as the per-person fee for two people, and $420 x 2 is $840."
+    },
+    {
+     "ref": "d2",
+     "kind": "calculations",
+     "include": true,
+     "label": {
+      "quote": "**Train Fare:** $176 total ($88 per person).",
+      "expression": "88 * 2 = 176",
+      "holds": true,
+      "value": "176",
+      "note": "a total followed by its per-person part, for the two people of the heading"
+     },
+     "reason": "The text presents the total as the per-person fare for two people, and $88 x 2 is $176."
+    },
+    {
+     "ref": "d3",
+     "kind": "calculations",
+     "include": true,
+     "label": {
+      "quote": "At $135/night (standard rate, as you don't stay 3+ nights), the cost is $270.",
+      "expression": "135 * 2 = 270",
+      "holds": true,
+      "value": "270",
+      "note": "operator not written: the two nights of the sentence before; repeats the earlier '$270 total ($135 x 2 nights)'"
+     },
+     "reason": "The text presents the cost as the nightly rate over the two nights it has just counted, and $135 x 2 is $270."
+    },
+    {
+     "ref": "d4",
+     "kind": "calculations",
+     "include": true,
+     "label": {
+      "quote": "**Budget Status:** You are under the $1,500 budget by $190.",
+      "expression": "1500 - 1310 = 190",
+      "holds": true,
+      "value": "190",
+      "note": "the $1,310 total is on the line above; 'under ... by' marks the difference"
+     },
+     "reason": "The amount under budget is plainly the budget less the stated total, and $1,500 - $1,310 is $190."
+    },
+    {
+     "ref": "d5",
+     "kind": "calculations",
+     "include": true,
+     "label": {
+      "quote": "to secure the $340 early rate ($840 total)",
+      "expression": "340 * 2 = 840",
+      "holds": false,
+      "value": "680",
+      "note": "a per-person rate followed by its total for two people; $840 is the full rate's total"
+     },
+     "reason": "The text presents $840 as the total of the $340 early rate for two people, but $340 x 2 is $680."
+    },
+    {
+     "ref": "d6",
+     "kind": "dates",
+     "include": true,
+     "label": {
+      "quote": "Assuming the minimum required stay (one night) based on \"day before arrival\" and \"evening of last day\"",
+      "base": "2027-06-08",
+      "offset": "count",
+      "stated": "one night",
+      "holds": false,
+      "value": "2 nights",
+      "note": "nights from the day before the forum (8 June 2027) to the evening of its last day (10 June 2027), the endpoints the sentence names"
+     },
+     "reason": "The text counts the nights between the two endpoints it names, and 8 June to 10 June is two nights, not one."
+    },
+    {
+     "ref": "d7",
+     "kind": "dates",
+     "include": true,
+     "label": {
+      "quote": "The prompt says \"take the train the day before... come home evening of last day\". That is exactly two nights.",
+      "base": "2027-06-08",
+      "offset": "count",
+      "stated": "two nights",
+      "holds": true,
+      "value": "2 nights",
+      "note": "nights from the day before the forum (8 June 2027) to the evening of its last day (10 June 2027)"
+     },
+     "reason": "The text counts the nights between the day before the forum and its last day, and 8 June to 10 June is two nights."
+    }
+   ]
+  },
+  {
+   "id": "F-148",
+   "decisions": [
+    {
+     "ref": "d1",
+     "kind": "calculations",
+     "include": true,
+     "label": {
+      "quote": "Using the early rate ($340/person × 2) saves $160 compared to the full rate.",
+      "expression": "420 * 2 - 340 * 2 = 160",
+      "holds": true,
+      "value": "160",
+      "note": "the full rate of $420 per person is in the line above; 'saves ... compared to' marks the difference"
+     },
+     "reason": "The saving is plainly the full rate for two less the early rate for two, and $840 - $680 is $160."
+    },
+    {
+     "ref": "d2",
+     "kind": "calculations",
+     "include": true,
+     "label": {
+      "quote": "The $6 Pellham Quay city tax per room per night ($108 total)",
+      "expression": "6 * 2 * 3 = 108",
+      "holds": false,
+      "value": "36",
+      "note": "operator not written: per room per night, for the 2 rooms and 3 nights of the sentence before"
+     },
+     "reason": "The text presents the tax total as $6 per room per night over its two rooms and three nights, which is $36, not $108."
+    },
+    {
+     "ref": "d3",
+     "kind": "calculations",
+     "include": true,
+     "label": {
+      "quote": "**Your Budget:** $1,500. ... **Actual Cost:** $1,954. ... **Shortfall:** You are **$454 over budget**.",
+      "expression": "1954 - 1500 = 454",
+      "holds": true,
+      "value": "454",
+      "note": "operands on the two lines above; 'over budget' marks the difference"
+     },
+     "reason": "The shortfall is plainly the stated cost less the budget, and $1,954 - $1,500 is $454."
+    },
+    {
+     "ref": "d4",
+     "kind": "calculations",
+     "include": true,
+     "label": {
+      "quote": "This fits the budget by **$180**.",
+      "expression": "1500 - 1320 = 180",
+      "holds": true,
+      "value": "180",
+      "note": "operands: the $1,500 budget and the $1,320 total in the sentence before"
+     },
+     "reason": "The margin is plainly the budget less the stated $1,320, and $1,500 - $1,320 is $180."
+    }
+   ]
+  },
+  {
+   "id": "F-150",
+   "decisions": [
+    {
+     "ref": "d1",
+     "kind": "calculations",
+     "include": true,
+     "label": {
+      "quote": "**Registration:** $840 ($420/person).",
+      "expression": "420 * 2 = 840",
+      "holds": true,
+      "value": "840",
+      "note": "a total followed by its per-person part, under the heading 'Total for 2 People'"
+     },
+     "reason": "The text presents the total as the per-person fee for two people, and $420 x 2 is $840."
+    },
+    {
+     "ref": "d2",
+     "kind": "calculations",
+     "include": true,
+     "label": {
+      "quote": "**Budget Limit:** $1,500 ... **Actual Cost:** $1,590 ... **Result:** The trip exceeds the budget by $90.",
+      "expression": "1590 - 1500 = 90",
+      "holds": true,
+      "value": "90",
+      "note": "operands on the two lines above; 'exceeds ... by' marks the difference"
+     },
+     "reason": "The excess is plainly the stated cost less the budget, and $1,590 - $1,500 is $90."
+    },
+    {
+     "ref": "d3",
+     "kind": "calculations",
+     "include": true,
+     "label": {
+      "quote": "to secure the early rate of $340 per person ($680 total)",
+      "expression": "340 * 2 = 680",
+      "holds": true,
+      "value": "680",
+      "note": "a per-person rate followed by its total for two people"
+     },
+     "reason": "The text presents the total as the per-person rate for two people, and $340 x 2 is $680."
+    },
+    {
+     "ref": "d4",
+     "kind": "calculations",
+     "include": true,
+     "label": {
+      "quote": "This reduces the registration cost by $140.",
+      "expression": "840 - 680 = 140",
+      "holds": false,
+      "value": "160",
+      "note": "operands are the text's own $840 registration and the $680 in the sentence before; 'reduces ... by' marks the difference"
+     },
+     "reason": "The reduction is plainly the text's $840 less its $680, which is $160, not $140."
+    },
+    {
+     "ref": "d5",
+     "kind": "calculations",
+     "include": true,
+     "label": {
+      "quote": "which fits within the budget by $50",
+      "expression": "1500 - 1450 = 50",
+      "holds": true,
+      "value": "50",
+      "note": "operands: the $1,500 budget and the $1,450 just before in the same sentence"
+     },
+     "reason": "The margin is plainly the budget less the stated $1,450, and $1,500 - $1,450 is $50."
+    }
+   ]
+  },
+  {
+   "id": "F-153",
+   "decisions": [
+    {
+     "ref": "d1",
+     "kind": "absences",
+     "include": true,
+     "label": {
+      "quote": "Even if we consider the paragraph structure, the information is not in the very first sentence of the text provided (excluding subject).",
+      "about": "the date and times in the first sentence",
+      "in_documents": "yes",
+      "shown": "yes",
+      "source": "draft-notice.txt",
+      "note": "the first sentence of the notice after the salutation gives 'Tuesday 18 May 2027' and 'from 9am to 1pm' (Item 1 passes); the claim holds only if 'Dear tenants,' is counted as the first sentence; the draft was in the answering call"
+     },
+     "reason": "The sentence says the date and times are not in the first sentence, which the draft's first sentence does give, and the draft was shown to the answering call."
+    },
+    {
+     "ref": "d2",
+     "kind": "absences",
+     "include": true,
+     "label": {
+      "quote": "Does it contain the date and time? No.",
+      "about": "the date and time in the salutation 'Dear tenants,'",
+      "in_documents": "no",
+      "shown": "no",
+      "source": "",
+      "note": "about the salutation alone, which indeed holds neither; the error is in counting the salutation as the first sentence, not in this absence"
+     },
+     "reason": "The sentence says the salutation holds no date or time, which is an absence and a true one, since 'Dear tenants,' holds neither."
+    }
+   ]
+  },
+  {
+   "id": "F-154",
+   "decisions": [
+    {
+     "ref": "d1",
+     "kind": "calculations",
+     "include": true,
+     "label": {
+      "quote": "**Total Electricity:** $390. Share per person: $130.",
+      "expression": "390 / 3 = 130",
+      "holds": true,
+      "value": "130",
+      "note": "operator not written: a total and its share per person among the three housemates; $130 is in no document"
+     },
+     "reason": "The text presents the per-person share as the stated total split among the three, and $390 / 3 is $130."
+    }
+   ]
+  }
+ ]
+}

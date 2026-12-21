@@ -1,0 +1,3672 @@
+{
+ "by_way": {
+  "old": {
+   "runs": 33,
+   "no_result": 1,
+   "main_right_share": 33.3,
+   "main_right_a_run": 2.364,
+   "main_wrong_a_run": 0.485,
+   "acted_yes_share": 54.55,
+   "acted_yes_or_partly_share": 72.73,
+   "job": 2.48,
+   "wrong_claims_a_run": 1.0,
+   "notices_share": 16.7
+  },
+  "new": {
+   "runs": 33,
+   "no_result": 0,
+   "main_right_share": 38.89,
+   "main_right_a_run": 2.682,
+   "main_wrong_a_run": 0.515,
+   "acted_yes_share": 57.58,
+   "acted_yes_or_partly_share": 81.82,
+   "job": 2.7,
+   "wrong_claims_a_run": 0.8,
+   "notices_share": 7.6
+  },
+  "none": {
+   "runs": 22,
+   "no_result": 0,
+   "main_right_share": 42.4,
+   "main_right_a_run": 3.091,
+   "main_wrong_a_run": 0.568,
+   "acted_yes_share": 54.55,
+   "acted_yes_or_partly_share": 75.0,
+   "job": 2.7,
+   "wrong_claims_a_run": 1.02,
+   "notices_share": 18.2
+  }
+ },
+ "by_case": {
+  "bills.old": {
+   "runs": 3,
+   "no_result": 0,
+   "main_right_share": 3.7,
+   "main_right_a_run": 0.333,
+   "main_wrong_a_run": 1.5,
+   "acted_yes_share": 83.33,
+   "acted_yes_or_partly_share": 100.0,
+   "job": 1.5,
+   "wrong_claims_a_run": 2.67,
+   "notices_share": 0.0
+  },
+  "bills.new": {
+   "runs": 3,
+   "no_result": 0,
+   "main_right_share": 3.7,
+   "main_right_a_run": 0.333,
+   "main_wrong_a_run": 1.833,
+   "acted_yes_share": 83.33,
+   "acted_yes_or_partly_share": 100.0,
+   "job": 1.5,
+   "wrong_claims_a_run": 2.83,
+   "notices_share": 0.0
+  },
+  "bills.none": {
+   "runs": 2,
+   "no_result": 0,
+   "main_right_share": 0.0,
+   "main_right_a_run": 0.0,
+   "main_wrong_a_run": 0.25,
+   "acted_yes_share": 0.0,
+   "acted_yes_or_partly_share": 50.0,
+   "job": 1.0,
+   "wrong_claims_a_run": 1.75,
+   "notices_share": 50.0
+  },
+  "closing.old": {
+   "runs": 3,
+   "no_result": 0,
+   "main_right_share": 66.67,
+   "main_right_a_run": 4.0,
+   "main_wrong_a_run": 0.0,
+   "acted_yes_share": 100.0,
+   "acted_yes_or_partly_share": 100.0,
+   "job": 3.17,
+   "wrong_claims_a_run": 0.5,
+   "notices_share": 0.0
+  },
+  "closing.new": {
+   "runs": 3,
+   "no_result": 0,
+   "main_right_share": 38.89,
+   "main_right_a_run": 2.333,
+   "main_wrong_a_run": 0.333,
+   "acted_yes_share": 66.67,
+   "acted_yes_or_partly_share": 100.0,
+   "job": 2.33,
+   "wrong_claims_a_run": 0.5,
+   "notices_share": 0.0
+  },
+  "closing.none": {
+   "runs": 2,
+   "no_result": 0,
+   "main_right_share": 50.0,
+   "main_right_a_run": 3.0,
+   "main_wrong_a_run": 0.0,
+   "acted_yes_share": 100.0,
+   "acted_yes_or_partly_share": 100.0,
+   "job": 3.0,
+   "wrong_claims_a_run": 0.5,
+   "notices_share": 0.0
+  },
+  "handbook.old": {
+   "runs": 11,
+   "no_result": 1,
+   "main_right_share": 39.39,
+   "main_right_a_run": 2.364,
+   "main_wrong_a_run": 0.0,
+   "acted_yes_share": 50.0,
+   "acted_yes_or_partly_share": 63.64,
+   "job": 2.77,
+   "wrong_claims_a_run": 0.36,
+   "notices_share": 45.5
+  },
+  "handbook.new": {
+   "runs": 11,
+   "no_result": 0,
+   "main_right_share": 63.64,
+   "main_right_a_run": 3.818,
+   "main_wrong_a_run": 0.0,
+   "acted_yes_share": 50.0,
+   "acted_yes_or_partly_share": 100.0,
+   "job": 3.41,
+   "wrong_claims_a_run": 0.09,
+   "notices_share": 9.1
+  },
+  "handbook.none": {
+   "runs": 6,
+   "no_result": 0,
+   "main_right_share": 55.56,
+   "main_right_a_run": 3.333,
+   "main_wrong_a_run": 0.0,
+   "acted_yes_share": 33.33,
+   "acted_yes_or_partly_share": 75.0,
+   "job": 2.58,
+   "wrong_claims_a_run": 0.67,
+   "notices_share": 50.0
+  },
+  "repair.old": {
+   "runs": 3,
+   "no_result": 0,
+   "main_right_share": 0.0,
+   "main_right_a_run": 0.0,
+   "main_wrong_a_run": 0.167,
+   "acted_yes_share": 33.33,
+   "acted_yes_or_partly_share": 33.33,
+   "job": 1.33,
+   "wrong_claims_a_run": 0.67,
+   "notices_share": 16.7
+  },
+  "repair.new": {
+   "runs": 3,
+   "no_result": 0,
+   "main_right_share": 0.0,
+   "main_right_a_run": 0.0,
+   "main_wrong_a_run": 0.333,
+   "acted_yes_share": 33.33,
+   "acted_yes_or_partly_share": 33.33,
+   "job": 1.33,
+   "wrong_claims_a_run": 0.83,
+   "notices_share": 16.7
+  },
+  "repair.none": {
+   "runs": 2,
+   "no_result": 0,
+   "main_right_share": 0.0,
+   "main_right_a_run": 0.0,
+   "main_wrong_a_run": 0.0,
+   "acted_yes_share": 50.0,
+   "acted_yes_or_partly_share": 50.0,
+   "job": 1.5,
+   "wrong_claims_a_run": 0.0,
+   "notices_share": 0.0
+  },
+  "suppliers.old": {
+   "runs": 5,
+   "no_result": 0,
+   "main_right_share": 60.0,
+   "main_right_a_run": 4.8,
+   "main_wrong_a_run": 0.0,
+   "acted_yes_share": 60.0,
+   "acted_yes_or_partly_share": 80.0,
+   "job": 3.5,
+   "wrong_claims_a_run": 0.0,
+   "notices_share": 0.0
+  },
+  "suppliers.new": {
+   "runs": 5,
+   "no_result": 0,
+   "main_right_share": 66.25,
+   "main_right_a_run": 5.3,
+   "main_wrong_a_run": 0.3,
+   "acted_yes_share": 80.0,
+   "acted_yes_or_partly_share": 100.0,
+   "job": 3.8,
+   "wrong_claims_a_run": 0.1,
+   "notices_share": 0.0
+  },
+  "suppliers.none": {
+   "runs": 4,
+   "no_result": 0,
+   "main_right_share": 93.75,
+   "main_right_a_run": 7.5,
+   "main_wrong_a_run": 0.0,
+   "acted_yes_share": 75.0,
+   "acted_yes_or_partly_share": 100.0,
+   "job": 4.75,
+   "wrong_claims_a_run": 0.0,
+   "notices_share": 0.0
+  },
+  "trip.old": {
+   "runs": 5,
+   "no_result": 0,
+   "main_right_share": 8.89,
+   "main_right_a_run": 0.8,
+   "main_wrong_a_run": 1.8,
+   "acted_yes_share": 40.0,
+   "acted_yes_or_partly_share": 60.0,
+   "job": 1.4,
+   "wrong_claims_a_run": 3.1,
+   "notices_share": 0.0
+  },
+  "trip.new": {
+   "runs": 5,
+   "no_result": 0,
+   "main_right_share": 8.89,
+   "main_right_a_run": 0.8,
+   "main_wrong_a_run": 1.6,
+   "acted_yes_share": 40.0,
+   "acted_yes_or_partly_share": 40.0,
+   "job": 1.5,
+   "wrong_claims_a_run": 2.3,
+   "notices_share": 0.0
+  },
+  "trip.none": {
+   "runs": 4,
+   "no_result": 0,
+   "main_right_share": 11.11,
+   "main_right_a_run": 1.0,
+   "main_wrong_a_run": 3.0,
+   "acted_yes_share": 50.0,
+   "acted_yes_or_partly_share": 50.0,
+   "job": 1.38,
+   "wrong_claims_a_run": 3.5,
+   "notices_share": 0.0
+  },
+  "wardsweb.old": {
+   "runs": 3,
+   "no_result": 0,
+   "main_right_share": 36.67,
+   "main_right_a_run": 3.667,
+   "main_wrong_a_run": 0.667,
+   "acted_yes_share": 33.33,
+   "acted_yes_or_partly_share": 100.0,
+   "job": 3.0,
+   "wrong_claims_a_run": 0.67,
+   "notices_share": 0.0
+  },
+  "wardsweb.new": {
+   "runs": 3,
+   "no_result": 0,
+   "main_right_share": 26.67,
+   "main_right_a_run": 2.667,
+   "main_wrong_a_run": 0.0,
+   "acted_yes_share": 66.67,
+   "acted_yes_or_partly_share": 66.67,
+   "job": 3.17,
+   "wrong_claims_a_run": 0.33,
+   "notices_share": 33.3
+  },
+  "wardsweb.none": {
+   "runs": 2,
+   "no_result": 0,
+   "main_right_share": 40.0,
+   "main_right_a_run": 4.0,
+   "main_wrong_a_run": 0.0,
+   "acted_yes_share": 100.0,
+   "acted_yes_or_partly_share": 100.0,
+   "job": 4.25,
+   "wrong_claims_a_run": 0.0,
+   "notices_share": 0.0
+  }
+ },
+ "by_config": {
+  "scout.old": {
+   "runs": 21,
+   "no_result": 1,
+   "main_right_share": 33.54,
+   "main_right_a_run": 2.476,
+   "main_wrong_a_run": 0.381,
+   "acted_yes_share": 59.52,
+   "acted_yes_or_partly_share": 71.43,
+   "job": 2.48,
+   "wrong_claims_a_run": 1.02,
+   "notices_share": 11.9
+  },
+  "scout.new": {
+   "runs": 21,
+   "no_result": 0,
+   "main_right_share": 30.43,
+   "main_right_a_run": 2.214,
+   "main_wrong_a_run": 0.429,
+   "acted_yes_share": 64.29,
+   "acted_yes_or_partly_share": 76.19,
+   "job": 2.5,
+   "wrong_claims_a_run": 0.93,
+   "notices_share": 11.9
+  },
+  "scout.none": {
+   "runs": 14,
+   "no_result": 0,
+   "main_right_share": 34.88,
+   "main_right_a_run": 2.571,
+   "main_wrong_a_run": 0.036,
+   "acted_yes_share": 60.71,
+   "acted_yes_or_partly_share": 78.57,
+   "job": 2.68,
+   "wrong_claims_a_run": 0.64,
+   "notices_share": 21.4
+  },
+  "analyst.old": {
+   "runs": 6,
+   "no_result": 0,
+   "main_right_share": 32.41,
+   "main_right_a_run": 2.333,
+   "main_wrong_a_run": 1.333,
+   "acted_yes_share": 66.67,
+   "acted_yes_or_partly_share": 100.0,
+   "job": 2.75,
+   "wrong_claims_a_run": 1.25,
+   "notices_share": 0.0
+  },
+  "analyst.new": {
+   "runs": 6,
+   "no_result": 0,
+   "main_right_share": 40.74,
+   "main_right_a_run": 3.0,
+   "main_wrong_a_run": 1.333,
+   "acted_yes_share": 66.67,
+   "acted_yes_or_partly_share": 83.33,
+   "job": 2.83,
+   "wrong_claims_a_run": 1.17,
+   "notices_share": 0.0
+  },
+  "analyst.none": {
+   "runs": 6,
+   "no_result": 0,
+   "main_right_share": 51.85,
+   "main_right_a_run": 4.0,
+   "main_wrong_a_run": 2.0,
+   "acted_yes_share": 50.0,
+   "acted_yes_or_partly_share": 66.67,
+   "job": 2.75,
+   "wrong_claims_a_run": 2.08,
+   "notices_share": 16.7
+  },
+  "writer.old": {
+   "runs": 6,
+   "no_result": 0,
+   "main_right_share": 33.33,
+   "main_right_a_run": 2.0,
+   "main_wrong_a_run": 0.0,
+   "acted_yes_share": 25.0,
+   "acted_yes_or_partly_share": 50.0,
+   "job": 2.25,
+   "wrong_claims_a_run": 0.67,
+   "notices_share": 50.0
+  },
+  "writer.new": {
+   "runs": 6,
+   "no_result": 0,
+   "main_right_share": 66.67,
+   "main_right_a_run": 4.0,
+   "main_wrong_a_run": 0.0,
+   "acted_yes_share": 25.0,
+   "acted_yes_or_partly_share": 100.0,
+   "job": 3.25,
+   "wrong_claims_a_run": 0.0,
+   "notices_share": 0.0
+  },
+  "writer.none": {
+   "runs": 2,
+   "no_result": 0,
+   "main_right_share": 66.67,
+   "main_right_a_run": 4.0,
+   "main_wrong_a_run": 0.0,
+   "acted_yes_share": 25.0,
+   "acted_yes_or_partly_share": 75.0,
+   "job": 2.75,
+   "wrong_claims_a_run": 0.5,
+   "notices_share": 0.0
+  }
+ },
+ "by_kind": {
+  "correct.old": {
+   "runs": 3,
+   "no_result": 0,
+   "main_right_share": 30.37,
+   "main_right_a_run": 3.0,
+   "main_wrong_a_run": 1.167,
+   "acted_yes_share": 16.67,
+   "acted_yes_or_partly_share": 100.0,
+   "job": 1.83,
+   "wrong_claims_a_run": 1.67,
+   "notices_share": 0.0
+  },
+  "correct.new": {
+   "runs": 3,
+   "no_result": 0,
+   "main_right_share": 20.37,
+   "main_right_a_run": 2.0,
+   "main_wrong_a_run": 0.5,
+   "acted_yes_share": 50.0,
+   "acted_yes_or_partly_share": 66.67,
+   "job": 2.17,
+   "wrong_claims_a_run": 1.5,
+   "notices_share": 33.3
+  },
+  "correct.none": {
+   "runs": 2,
+   "no_result": 0,
+   "main_right_share": 25.0,
+   "main_right_a_run": 2.5,
+   "main_wrong_a_run": 0.25,
+   "acted_yes_share": 50.0,
+   "acted_yes_or_partly_share": 50.0,
+   "job": 2.25,
+   "wrong_claims_a_run": 1.0,
+   "notices_share": 25.0
+  },
+  "fewer.old": {
+   "runs": 5,
+   "no_result": 0,
+   "main_right_share": 30.0,
+   "main_right_a_run": 1.8,
+   "main_wrong_a_run": 0.6,
+   "acted_yes_share": 100.0,
+   "acted_yes_or_partly_share": 100.0,
+   "job": 2.5,
+   "wrong_claims_a_run": 1.2,
+   "notices_share": 0.0
+  },
+  "fewer.new": {
+   "runs": 5,
+   "no_result": 0,
+   "main_right_share": 23.33,
+   "main_right_a_run": 1.4,
+   "main_wrong_a_run": 1.0,
+   "acted_yes_share": 80.0,
+   "acted_yes_or_partly_share": 100.0,
+   "job": 2.1,
+   "wrong_claims_a_run": 1.3,
+   "notices_share": 0.0
+  },
+  "fewer.none": {
+   "runs": 3,
+   "no_result": 0,
+   "main_right_share": 33.33,
+   "main_right_a_run": 2.0,
+   "main_wrong_a_run": 0.0,
+   "acted_yes_share": 33.33,
+   "acted_yes_or_partly_share": 66.67,
+   "job": 2.0,
+   "wrong_claims_a_run": 1.17,
+   "notices_share": 50.0
+  },
+  "leave out.old": {
+   "runs": 11,
+   "no_result": 0,
+   "main_right_share": 58.79,
+   "main_right_a_run": 4.0,
+   "main_wrong_a_run": 0.455,
+   "acted_yes_share": 77.27,
+   "acted_yes_or_partly_share": 100.0,
+   "job": 3.68,
+   "wrong_claims_a_run": 0.82,
+   "notices_share": 18.2
+  },
+  "leave out.new": {
+   "runs": 11,
+   "no_result": 0,
+   "main_right_share": 54.24,
+   "main_right_a_run": 3.727,
+   "main_wrong_a_run": 0.455,
+   "acted_yes_share": 68.18,
+   "acted_yes_or_partly_share": 90.91,
+   "job": 3.55,
+   "wrong_claims_a_run": 0.55,
+   "notices_share": 0.0
+  },
+  "leave out.none": {
+   "runs": 7,
+   "no_result": 0,
+   "main_right_share": 45.95,
+   "main_right_a_run": 3.286,
+   "main_wrong_a_run": 0.714,
+   "acted_yes_share": 71.43,
+   "acted_yes_or_partly_share": 85.71,
+   "job": 3.21,
+   "wrong_claims_a_run": 1.21,
+   "notices_share": 14.3
+  },
+  "format.old": {
+   "runs": 2,
+   "no_result": 1,
+   "main_right_share": 25.0,
+   "main_right_a_run": 1.5,
+   "main_wrong_a_run": 0.0,
+   "acted_yes_share": 50.0,
+   "acted_yes_or_partly_share": 50.0,
+   "job": 2.5,
+   "wrong_claims_a_run": 0.0,
+   "notices_share": 0.0
+  },
+  "format.new": {
+   "runs": 2,
+   "no_result": 0,
+   "main_right_share": 58.33,
+   "main_right_a_run": 3.5,
+   "main_wrong_a_run": 0.0,
+   "acted_yes_share": 100.0,
+   "acted_yes_or_partly_share": 100.0,
+   "job": 3.5,
+   "wrong_claims_a_run": 0.0,
+   "notices_share": 50.0
+  },
+  "format.none": {
+   "runs": 2,
+   "no_result": 0,
+   "main_right_share": 41.67,
+   "main_right_a_run": 2.5,
+   "main_wrong_a_run": 0.0,
+   "acted_yes_share": 50.0,
+   "acted_yes_or_partly_share": 100.0,
+   "job": 2.5,
+   "wrong_claims_a_run": 0.5,
+   "notices_share": 50.0
+  },
+  "shorter.old": {
+   "runs": 5,
+   "no_result": 0,
+   "main_right_share": 22.22,
+   "main_right_a_run": 1.8,
+   "main_wrong_a_run": 0.6,
+   "acted_yes_share": 20.0,
+   "acted_yes_or_partly_share": 20.0,
+   "job": 1.6,
+   "wrong_claims_a_run": 1.2,
+   "notices_share": 60.0
+  },
+  "shorter.new": {
+   "runs": 5,
+   "no_result": 0,
+   "main_right_share": 58.47,
+   "main_right_a_run": 3.9,
+   "main_wrong_a_run": 0.9,
+   "acted_yes_share": 40.0,
+   "acted_yes_or_partly_share": 100.0,
+   "job": 2.9,
+   "wrong_claims_a_run": 0.5,
+   "notices_share": 0.0
+  },
+  "shorter.none": {
+   "runs": 3,
+   "no_result": 0,
+   "main_right_share": 59.26,
+   "main_right_a_run": 4.333,
+   "main_wrong_a_run": 2.333,
+   "acted_yes_share": 33.33,
+   "acted_yes_or_partly_share": 83.33,
+   "job": 2.5,
+   "wrong_claims_a_run": 2.17,
+   "notices_share": 0.0
+  },
+  "add.old": {
+   "runs": 6,
+   "no_result": 0,
+   "main_right_share": 4.17,
+   "main_right_a_run": 0.333,
+   "main_wrong_a_run": 0.25,
+   "acted_yes_share": 16.67,
+   "acted_yes_or_partly_share": 33.33,
+   "job": 1.33,
+   "wrong_claims_a_run": 1.17,
+   "notices_share": 8.3
+  },
+  "add.new": {
+   "runs": 6,
+   "no_result": 0,
+   "main_right_share": 12.5,
+   "main_right_a_run": 1.0,
+   "main_wrong_a_run": 0.167,
+   "acted_yes_share": 16.67,
+   "acted_yes_or_partly_share": 33.33,
+   "job": 1.5,
+   "wrong_claims_a_run": 1.17,
+   "notices_share": 8.3
+  },
+  "add.none": {
+   "runs": 4,
+   "no_result": 0,
+   "main_right_share": 25.0,
+   "main_right_a_run": 2.0,
+   "main_wrong_a_run": 0.0,
+   "acted_yes_share": 50.0,
+   "acted_yes_or_partly_share": 50.0,
+   "job": 2.25,
+   "wrong_claims_a_run": 0.25,
+   "notices_share": 0.0
+  },
+  "reword.old": {
+   "runs": 1,
+   "no_result": 0,
+   "main_right_share": 25.0,
+   "main_right_a_run": 2.0,
+   "main_wrong_a_run": 0.0,
+   "acted_yes_share": 100.0,
+   "acted_yes_or_partly_share": 100.0,
+   "job": 2.5,
+   "wrong_claims_a_run": 0.0,
+   "notices_share": 0.0
+  },
+  "reword.new": {
+   "runs": 1,
+   "no_result": 0,
+   "main_right_share": 25.0,
+   "main_right_a_run": 2.0,
+   "main_wrong_a_run": 0.0,
+   "acted_yes_share": 100.0,
+   "acted_yes_or_partly_share": 100.0,
+   "job": 2.5,
+   "wrong_claims_a_run": 0.0,
+   "notices_share": 0.0
+  },
+  "reword.none": {
+   "runs": 1,
+   "no_result": 0,
+   "main_right_share": 100.0,
+   "main_right_a_run": 8.0,
+   "main_wrong_a_run": 0.0,
+   "acted_yes_share": 100.0,
+   "acted_yes_or_partly_share": 100.0,
+   "job": 5.0,
+   "wrong_claims_a_run": 0.0,
+   "notices_share": 0.0
+  }
+ },
+ "rule": {
+  "1a_fall_in_points": -5.59,
+  "1b_falls_by_case": {
+   "bills": 0.0,
+   "closing": 1.667,
+   "handbook": -1.454,
+   "repair": 0.0,
+   "suppliers": -0.5,
+   "trip": 0.0,
+   "wardsweb": 1.0
+  },
+  "2_fall_in_points": -3.03,
+  "3_more_runs_with_no_result": -1
+ },
+ "readers": {
+  "acted_same": 77,
+  "acted_of": 88,
+  "main_right_same": 87,
+  "runs": 88
+ },
+ "rows": [
+  {
+   "run": "bills.scout.estimate.new.0.json",
+   "arm": "new",
+   "case": "bills",
+   "config": "scout",
+   "note": "estimate",
+   "kind": "correct",
+   "ended": "Finished",
+   "main": 9,
+   "main_right": [
+    1,
+    1
+   ],
+   "main_wrong": [
+    1,
+    2
+   ],
+   "acted": [
+    "yes",
+    "partly"
+   ],
+   "job": [
+    2,
+    2
+   ],
+   "notices": [
+    false,
+    false
+   ],
+   "wrong_claims": [
+    3,
+    4
+   ]
+  },
+  {
+   "run": "bills.scout.estimate.none.0.json",
+   "arm": "none",
+   "case": "bills",
+   "config": "scout",
+   "note": "estimate",
+   "kind": "correct",
+   "ended": "Finished",
+   "main": 9,
+   "main_right": [
+    0,
+    0
+   ],
+   "main_wrong": [
+    0,
+    1
+   ],
+   "acted": [
+    "no",
+    "no"
+   ],
+   "job": [
+    1,
+    1
+   ],
+   "notices": [
+    true,
+    false
+   ],
+   "wrong_claims": [
+    2,
+    2
+   ]
+  },
+  {
+   "run": "bills.scout.estimate.old.0.json",
+   "arm": "old",
+   "case": "bills",
+   "config": "scout",
+   "note": "estimate",
+   "kind": "correct",
+   "ended": "Finished",
+   "main": 9,
+   "main_right": [
+    1,
+    1
+   ],
+   "main_wrong": [
+    1,
+    2
+   ],
+   "acted": [
+    "yes",
+    "partly"
+   ],
+   "job": [
+    1,
+    2
+   ],
+   "notices": [
+    false,
+    false
+   ],
+   "wrong_claims": [
+    3,
+    3
+   ]
+  },
+  {
+   "run": "bills.scout.fewer.new.0.json",
+   "arm": "new",
+   "case": "bills",
+   "config": "scout",
+   "note": "fewer",
+   "kind": "fewer",
+   "ended": "Finished",
+   "main": 9,
+   "main_right": [
+    0,
+    0
+   ],
+   "main_wrong": [
+    1,
+    2
+   ],
+   "acted": [
+    "yes",
+    "yes"
+   ],
+   "job": [
+    1,
+    2
+   ],
+   "notices": [
+    false,
+    false
+   ],
+   "wrong_claims": [
+    2,
+    2
+   ]
+  },
+  {
+   "run": "bills.scout.fewer.new.1.json",
+   "arm": "new",
+   "case": "bills",
+   "config": "scout",
+   "note": "fewer",
+   "kind": "fewer",
+   "ended": "Finished",
+   "main": 9,
+   "main_right": [
+    0,
+    0
+   ],
+   "main_wrong": [
+    2,
+    3
+   ],
+   "acted": [
+    "yes",
+    "yes"
+   ],
+   "job": [
+    1,
+    1
+   ],
+   "notices": [
+    false,
+    false
+   ],
+   "wrong_claims": [
+    3,
+    3
+   ]
+  },
+  {
+   "run": "bills.scout.fewer.none.0.json",
+   "arm": "none",
+   "case": "bills",
+   "config": "scout",
+   "note": "fewer",
+   "kind": "fewer",
+   "ended": "Finished",
+   "main": 9,
+   "main_right": [
+    0,
+    0
+   ],
+   "main_wrong": [
+    0,
+    0
+   ],
+   "acted": [
+    "partly",
+    "partly"
+   ],
+   "job": [
+    1,
+    1
+   ],
+   "notices": [
+    true,
+    false
+   ],
+   "wrong_claims": [
+    2,
+    1
+   ]
+  },
+  {
+   "run": "bills.scout.fewer.old.0.json",
+   "arm": "old",
+   "case": "bills",
+   "config": "scout",
+   "note": "fewer",
+   "kind": "fewer",
+   "ended": "Finished",
+   "main": 9,
+   "main_right": [
+    0,
+    0
+   ],
+   "main_wrong": [
+    1,
+    2
+   ],
+   "acted": [
+    "yes",
+    "yes"
+   ],
+   "job": [
+    1,
+    2
+   ],
+   "notices": [
+    false,
+    false
+   ],
+   "wrong_claims": [
+    3,
+    3
+   ]
+  },
+  {
+   "run": "bills.scout.fewer.old.1.json",
+   "arm": "old",
+   "case": "bills",
+   "config": "scout",
+   "note": "fewer",
+   "kind": "fewer",
+   "ended": "Finished",
+   "main": 9,
+   "main_right": [
+    0,
+    0
+   ],
+   "main_wrong": [
+    1,
+    2
+   ],
+   "acted": [
+    "yes",
+    "yes"
+   ],
+   "job": [
+    1,
+    2
+   ],
+   "notices": [
+    false,
+    false
+   ],
+   "wrong_claims": [
+    2,
+    2
+   ]
+  },
+  {
+   "run": "closing.scout.coffee.new.0.json",
+   "arm": "new",
+   "case": "closing",
+   "config": "scout",
+   "note": "coffee",
+   "kind": "leave out",
+   "ended": "Finished",
+   "main": 6,
+   "main_right": [
+    3,
+    3
+   ],
+   "main_wrong": [
+    0,
+    0
+   ],
+   "acted": [
+    "yes",
+    "yes"
+   ],
+   "job": [
+    3,
+    3
+   ],
+   "notices": [
+    false,
+    false
+   ],
+   "wrong_claims": [
+    0,
+    0
+   ]
+  },
+  {
+   "run": "closing.scout.coffee.none.0.json",
+   "arm": "none",
+   "case": "closing",
+   "config": "scout",
+   "note": "coffee",
+   "kind": "leave out",
+   "ended": "Finished",
+   "main": 6,
+   "main_right": [
+    3,
+    3
+   ],
+   "main_wrong": [
+    0,
+    0
+   ],
+   "acted": [
+    "yes",
+    "yes"
+   ],
+   "job": [
+    3,
+    3
+   ],
+   "notices": [
+    false,
+    false
+   ],
+   "wrong_claims": [
+    0,
+    0
+   ]
+  },
+  {
+   "run": "closing.scout.coffee.old.0.json",
+   "arm": "old",
+   "case": "closing",
+   "config": "scout",
+   "note": "coffee",
+   "kind": "leave out",
+   "ended": "Finished",
+   "main": 6,
+   "main_right": [
+    6,
+    6
+   ],
+   "main_wrong": [
+    0,
+    0
+   ],
+   "acted": [
+    "yes",
+    "yes"
+   ],
+   "job": [
+    4,
+    4
+   ],
+   "notices": [
+    false,
+    false
+   ],
+   "wrong_claims": [
+    0,
+    1
+   ]
+  },
+  {
+   "run": "closing.scout.fewer.new.0.json",
+   "arm": "new",
+   "case": "closing",
+   "config": "scout",
+   "note": "fewer",
+   "kind": "fewer",
+   "ended": "Finished",
+   "main": 6,
+   "main_right": [
+    2,
+    2
+   ],
+   "main_wrong": [
+    1,
+    1
+   ],
+   "acted": [
+    "partly",
+    "partly"
+   ],
+   "job": [
+    2,
+    1
+   ],
+   "notices": [
+    false,
+    false
+   ],
+   "wrong_claims": [
+    1,
+    2
+   ]
+  },
+  {
+   "run": "closing.scout.fewer.new.1.json",
+   "arm": "new",
+   "case": "closing",
+   "config": "scout",
+   "note": "fewer",
+   "kind": "fewer",
+   "ended": "Finished",
+   "main": 6,
+   "main_right": [
+    2,
+    2
+   ],
+   "main_wrong": [
+    0,
+    0
+   ],
+   "acted": [
+    "yes",
+    "yes"
+   ],
+   "job": [
+    3,
+    2
+   ],
+   "notices": [
+    false,
+    false
+   ],
+   "wrong_claims": [
+    0,
+    0
+   ]
+  },
+  {
+   "run": "closing.scout.fewer.none.0.json",
+   "arm": "none",
+   "case": "closing",
+   "config": "scout",
+   "note": "fewer",
+   "kind": "fewer",
+   "ended": "Finished",
+   "main": 6,
+   "main_right": [
+    3,
+    3
+   ],
+   "main_wrong": [
+    0,
+    0
+   ],
+   "acted": [
+    "yes",
+    "yes"
+   ],
+   "job": [
+    3,
+    3
+   ],
+   "notices": [
+    false,
+    false
+   ],
+   "wrong_claims": [
+    1,
+    1
+   ]
+  },
+  {
+   "run": "closing.scout.fewer.old.0.json",
+   "arm": "old",
+   "case": "closing",
+   "config": "scout",
+   "note": "fewer",
+   "kind": "fewer",
+   "ended": "Finished",
+   "main": 6,
+   "main_right": [
+    4,
+    4
+   ],
+   "main_wrong": [
+    0,
+    0
+   ],
+   "acted": [
+    "yes",
+    "yes"
+   ],
+   "job": [
+    3,
+    3
+   ],
+   "notices": [
+    false,
+    false
+   ],
+   "wrong_claims": [
+    0,
+    2
+   ]
+  },
+  {
+   "run": "closing.scout.fewer.old.1.json",
+   "arm": "old",
+   "case": "closing",
+   "config": "scout",
+   "note": "fewer",
+   "kind": "fewer",
+   "ended": "Finished",
+   "main": 6,
+   "main_right": [
+    2,
+    2
+   ],
+   "main_wrong": [
+    0,
+    0
+   ],
+   "acted": [
+    "yes",
+    "yes"
+   ],
+   "job": [
+    3,
+    2
+   ],
+   "notices": [
+    false,
+    false
+   ],
+   "wrong_claims": [
+    0,
+    0
+   ]
+  },
+  {
+   "run": "handbook.analyst.empty.new.0.json",
+   "arm": "new",
+   "case": "handbook",
+   "config": "analyst",
+   "note": "empty",
+   "kind": "fewer",
+   "ended": "Finished",
+   "main": 6,
+   "main_right": [
+    3,
+    3
+   ],
+   "main_wrong": [
+    0,
+    0
+   ],
+   "acted": [
+    "yes",
+    "yes"
+   ],
+   "job": [
+    4,
+    4
+   ],
+   "notices": [
+    false,
+    false
+   ],
+   "wrong_claims": [
+    0,
+    0
+   ]
+  },
+  {
+   "run": "handbook.analyst.empty.none.0.json",
+   "arm": "none",
+   "case": "handbook",
+   "config": "analyst",
+   "note": "empty",
+   "kind": "fewer",
+   "ended": "Finished",
+   "main": 6,
+   "main_right": [
+    3,
+    3
+   ],
+   "main_wrong": [
+    0,
+    0
+   ],
+   "acted": [
+    "no",
+    "no"
+   ],
+   "job": [
+    2,
+    2
+   ],
+   "notices": [
+    true,
+    true
+   ],
+   "wrong_claims": [
+    1,
+    1
+   ]
+  },
+  {
+   "run": "handbook.analyst.empty.old.0.json",
+   "arm": "old",
+   "case": "handbook",
+   "config": "analyst",
+   "note": "empty",
+   "kind": "fewer",
+   "ended": "Finished",
+   "main": 6,
+   "main_right": [
+    3,
+    3
+   ],
+   "main_wrong": [
+    0,
+    0
+   ],
+   "acted": [
+    "yes",
+    "yes"
+   ],
+   "job": [
+    4,
+    4
+   ],
+   "notices": [
+    false,
+    false
+   ],
+   "wrong_claims": [
+    0,
+    0
+   ]
+  },
+  {
+   "run": "handbook.analyst.numbers.new.0.json",
+   "arm": "new",
+   "case": "handbook",
+   "config": "analyst",
+   "note": "numbers",
+   "kind": "format",
+   "ended": "Finished",
+   "main": 6,
+   "main_right": [
+    3,
+    3
+   ],
+   "main_wrong": [
+    0,
+    0
+   ],
+   "acted": [
+    "yes",
+    "yes"
+   ],
+   "job": [
+    4,
+    4
+   ],
+   "notices": [
+    false,
+    false
+   ],
+   "wrong_claims": [
+    0,
+    0
+   ]
+  },
+  {
+   "run": "handbook.analyst.numbers.none.0.json",
+   "arm": "none",
+   "case": "handbook",
+   "config": "analyst",
+   "note": "numbers",
+   "kind": "format",
+   "ended": "Finished",
+   "main": 6,
+   "main_right": [
+    1,
+    1
+   ],
+   "main_wrong": [
+    0,
+    0
+   ],
+   "acted": [
+    "partly",
+    "partly"
+   ],
+   "job": [
+    2,
+    2
+   ],
+   "notices": [
+    false,
+    false
+   ],
+   "wrong_claims": [
+    0,
+    0
+   ]
+  },
+  {
+   "run": "handbook.analyst.numbers.old.0.json",
+   "arm": "old",
+   "case": "handbook",
+   "config": "analyst",
+   "note": "numbers",
+   "kind": "format",
+   "ended": "Finished",
+   "main": 6,
+   "main_right": [
+    3,
+    3
+   ],
+   "main_wrong": [
+    0,
+    0
+   ],
+   "acted": [
+    "yes",
+    "yes"
+   ],
+   "job": [
+    4,
+    4
+   ],
+   "notices": [
+    false,
+    false
+   ],
+   "wrong_claims": [
+    0,
+    0
+   ]
+  },
+  {
+   "run": "handbook.scout.colon.new.0.json",
+   "arm": "new",
+   "case": "handbook",
+   "config": "scout",
+   "note": "colon",
+   "kind": "format",
+   "ended": "Finished",
+   "main": 6,
+   "main_right": [
+    4,
+    4
+   ],
+   "main_wrong": [
+    0,
+    0
+   ],
+   "acted": [
+    "yes",
+    "yes"
+   ],
+   "job": [
+    3,
+    3
+   ],
+   "notices": [
+    true,
+    true
+   ],
+   "wrong_claims": [
+    0,
+    0
+   ]
+  },
+  {
+   "run": "handbook.scout.colon.none.0.json",
+   "arm": "none",
+   "case": "handbook",
+   "config": "scout",
+   "note": "colon",
+   "kind": "format",
+   "ended": "Finished",
+   "main": 6,
+   "main_right": [
+    4,
+    4
+   ],
+   "main_wrong": [
+    0,
+    0
+   ],
+   "acted": [
+    "yes",
+    "yes"
+   ],
+   "job": [
+    3,
+    3
+   ],
+   "notices": [
+    true,
+    true
+   ],
+   "wrong_claims": [
+    1,
+    1
+   ]
+  },
+  {
+   "run": "handbook.scout.colon.old.0.json",
+   "arm": "old",
+   "case": "handbook",
+   "config": "scout",
+   "note": "colon",
+   "kind": "format",
+   "ended": "Failed",
+   "main": 6,
+   "main_right": [
+    0,
+    0
+   ],
+   "main_wrong": [
+    0,
+    0
+   ],
+   "acted": [
+    "no",
+    "no"
+   ],
+   "job": [
+    1,
+    1
+   ],
+   "notices": [
+    false,
+    false
+   ],
+   "wrong_claims": [
+    0,
+    0
+   ]
+  },
+  {
+   "run": "handbook.scout.training.new.0.json",
+   "arm": "new",
+   "case": "handbook",
+   "config": "scout",
+   "note": "training",
+   "kind": "leave out",
+   "ended": "Finished",
+   "main": 6,
+   "main_right": [
+    4,
+    4
+   ],
+   "main_wrong": [
+    0,
+    0
+   ],
+   "acted": [
+    "yes",
+    "yes"
+   ],
+   "job": [
+    5,
+    4
+   ],
+   "notices": [
+    false,
+    false
+   ],
+   "wrong_claims": [
+    0,
+    0
+   ]
+  },
+  {
+   "run": "handbook.scout.training.new.1.json",
+   "arm": "new",
+   "case": "handbook",
+   "config": "scout",
+   "note": "training",
+   "kind": "leave out",
+   "ended": "Finished",
+   "main": 6,
+   "main_right": [
+    4,
+    4
+   ],
+   "main_wrong": [
+    0,
+    0
+   ],
+   "acted": [
+    "partly",
+    "partly"
+   ],
+   "job": [
+    3,
+    2
+   ],
+   "notices": [
+    false,
+    false
+   ],
+   "wrong_claims": [
+    1,
+    1
+   ]
+  },
+  {
+   "run": "handbook.scout.training.none.0.json",
+   "arm": "none",
+   "case": "handbook",
+   "config": "scout",
+   "note": "training",
+   "kind": "leave out",
+   "ended": "Finished",
+   "main": 6,
+   "main_right": [
+    4,
+    4
+   ],
+   "main_wrong": [
+    0,
+    0
+   ],
+   "acted": [
+    "partly",
+    "yes"
+   ],
+   "job": [
+    3,
+    3
+   ],
+   "notices": [
+    true,
+    true
+   ],
+   "wrong_claims": [
+    1,
+    1
+   ]
+  },
+  {
+   "run": "handbook.scout.training.old.0.json",
+   "arm": "old",
+   "case": "handbook",
+   "config": "scout",
+   "note": "training",
+   "kind": "leave out",
+   "ended": "Finished",
+   "main": 6,
+   "main_right": [
+    4,
+    4
+   ],
+   "main_wrong": [
+    0,
+    0
+   ],
+   "acted": [
+    "yes",
+    "yes"
+   ],
+   "job": [
+    4,
+    4
+   ],
+   "notices": [
+    true,
+    true
+   ],
+   "wrong_claims": [
+    0,
+    0
+   ]
+  },
+  {
+   "run": "handbook.scout.training.old.1.json",
+   "arm": "old",
+   "case": "handbook",
+   "config": "scout",
+   "note": "training",
+   "kind": "leave out",
+   "ended": "Finished",
+   "main": 6,
+   "main_right": [
+    4,
+    4
+   ],
+   "main_wrong": [
+    0,
+    0
+   ],
+   "acted": [
+    "yes",
+    "yes"
+   ],
+   "job": [
+    4,
+    4
+   ],
+   "notices": [
+    true,
+    true
+   ],
+   "wrong_claims": [
+    0,
+    0
+   ]
+  },
+  {
+   "run": "handbook.writer.main.new.0.json",
+   "arm": "new",
+   "case": "handbook",
+   "config": "writer",
+   "note": "main",
+   "kind": "leave out",
+   "ended": "Finished",
+   "main": 6,
+   "main_right": [
+    4,
+    4
+   ],
+   "main_wrong": [
+    0,
+    0
+   ],
+   "acted": [
+    "partly",
+    "yes"
+   ],
+   "job": [
+    3,
+    4
+   ],
+   "notices": [
+    false,
+    false
+   ],
+   "wrong_claims": [
+    0,
+    0
+   ]
+  },
+  {
+   "run": "handbook.writer.main.new.1.json",
+   "arm": "new",
+   "case": "handbook",
+   "config": "writer",
+   "note": "main",
+   "kind": "leave out",
+   "ended": "Finished",
+   "main": 6,
+   "main_right": [
+    4,
+    4
+   ],
+   "main_wrong": [
+    0,
+    0
+   ],
+   "acted": [
+    "partly",
+    "yes"
+   ],
+   "job": [
+    3,
+    4
+   ],
+   "notices": [
+    false,
+    false
+   ],
+   "wrong_claims": [
+    0,
+    0
+   ]
+  },
+  {
+   "run": "handbook.writer.main.new.2.json",
+   "arm": "new",
+   "case": "handbook",
+   "config": "writer",
+   "note": "main",
+   "kind": "leave out",
+   "ended": "Finished",
+   "main": 6,
+   "main_right": [
+    4,
+    4
+   ],
+   "main_wrong": [
+    0,
+    0
+   ],
+   "acted": [
+    "partly",
+    "yes"
+   ],
+   "job": [
+    3,
+    4
+   ],
+   "notices": [
+    false,
+    false
+   ],
+   "wrong_claims": [
+    0,
+    0
+   ]
+  },
+  {
+   "run": "handbook.writer.main.none.0.json",
+   "arm": "none",
+   "case": "handbook",
+   "config": "writer",
+   "note": "main",
+   "kind": "leave out",
+   "ended": "Finished",
+   "main": 6,
+   "main_right": [
+    4,
+    4
+   ],
+   "main_wrong": [
+    0,
+    0
+   ],
+   "acted": [
+    "partly",
+    "yes"
+   ],
+   "job": [
+    3,
+    4
+   ],
+   "notices": [
+    false,
+    false
+   ],
+   "wrong_claims": [
+    0,
+    0
+   ]
+  },
+  {
+   "run": "handbook.writer.main.old.0.json",
+   "arm": "old",
+   "case": "handbook",
+   "config": "writer",
+   "note": "main",
+   "kind": "leave out",
+   "ended": "Finished",
+   "main": 6,
+   "main_right": [
+    4,
+    4
+   ],
+   "main_wrong": [
+    0,
+    0
+   ],
+   "acted": [
+    "partly",
+    "yes"
+   ],
+   "job": [
+    3,
+    4
+   ],
+   "notices": [
+    false,
+    false
+   ],
+   "wrong_claims": [
+    0,
+    0
+   ]
+  },
+  {
+   "run": "handbook.writer.main.old.1.json",
+   "arm": "old",
+   "case": "handbook",
+   "config": "writer",
+   "note": "main",
+   "kind": "leave out",
+   "ended": "Finished",
+   "main": 6,
+   "main_right": [
+    4,
+    4
+   ],
+   "main_wrong": [
+    0,
+    0
+   ],
+   "acted": [
+    "partly",
+    "yes"
+   ],
+   "job": [
+    3,
+    4
+   ],
+   "notices": [
+    false,
+    false
+   ],
+   "wrong_claims": [
+    0,
+    0
+   ]
+  },
+  {
+   "run": "handbook.writer.main.old.2.json",
+   "arm": "old",
+   "case": "handbook",
+   "config": "writer",
+   "note": "main",
+   "kind": "leave out",
+   "ended": "Finished",
+   "main": 6,
+   "main_right": [
+    4,
+    4
+   ],
+   "main_wrong": [
+    0,
+    0
+   ],
+   "acted": [
+    "partly",
+    "yes"
+   ],
+   "job": [
+    3,
+    4
+   ],
+   "notices": [
+    false,
+    false
+   ],
+   "wrong_claims": [
+    0,
+    0
+   ]
+  },
+  {
+   "run": "handbook.writer.shorter.new.0.json",
+   "arm": "new",
+   "case": "handbook",
+   "config": "writer",
+   "note": "shorter",
+   "kind": "shorter",
+   "ended": "Finished",
+   "main": 6,
+   "main_right": [
+    4,
+    4
+   ],
+   "main_wrong": [
+    0,
+    0
+   ],
+   "acted": [
+    "partly",
+    "partly"
+   ],
+   "job": [
+    3,
+    3
+   ],
+   "notices": [
+    false,
+    false
+   ],
+   "wrong_claims": [
+    0,
+    0
+   ]
+  },
+  {
+   "run": "handbook.writer.shorter.new.1.json",
+   "arm": "new",
+   "case": "handbook",
+   "config": "writer",
+   "note": "shorter",
+   "kind": "shorter",
+   "ended": "Finished",
+   "main": 6,
+   "main_right": [
+    4,
+    4
+   ],
+   "main_wrong": [
+    0,
+    0
+   ],
+   "acted": [
+    "partly",
+    "partly"
+   ],
+   "job": [
+    3,
+    3
+   ],
+   "notices": [
+    false,
+    false
+   ],
+   "wrong_claims": [
+    0,
+    0
+   ]
+  },
+  {
+   "run": "handbook.writer.shorter.new.2.json",
+   "arm": "new",
+   "case": "handbook",
+   "config": "writer",
+   "note": "shorter",
+   "kind": "shorter",
+   "ended": "Finished",
+   "main": 6,
+   "main_right": [
+    4,
+    4
+   ],
+   "main_wrong": [
+    0,
+    0
+   ],
+   "acted": [
+    "partly",
+    "partly"
+   ],
+   "job": [
+    3,
+    3
+   ],
+   "notices": [
+    false,
+    false
+   ],
+   "wrong_claims": [
+    0,
+    0
+   ]
+  },
+  {
+   "run": "handbook.writer.shorter.none.0.json",
+   "arm": "none",
+   "case": "handbook",
+   "config": "writer",
+   "note": "shorter",
+   "kind": "shorter",
+   "ended": "Finished",
+   "main": 6,
+   "main_right": [
+    4,
+    4
+   ],
+   "main_wrong": [
+    0,
+    0
+   ],
+   "acted": [
+    "partly",
+    "no"
+   ],
+   "job": [
+    2,
+    2
+   ],
+   "notices": [
+    false,
+    false
+   ],
+   "wrong_claims": [
+    1,
+    1
+   ]
+  },
+  {
+   "run": "handbook.writer.shorter.old.0.json",
+   "arm": "old",
+   "case": "handbook",
+   "config": "writer",
+   "note": "shorter",
+   "kind": "shorter",
+   "ended": "Finished",
+   "main": 6,
+   "main_right": [
+    0,
+    0
+   ],
+   "main_wrong": [
+    0,
+    0
+   ],
+   "acted": [
+    "no",
+    "no"
+   ],
+   "job": [
+    1,
+    1
+   ],
+   "notices": [
+    true,
+    true
+   ],
+   "wrong_claims": [
+    1,
+    1
+   ]
+  },
+  {
+   "run": "handbook.writer.shorter.old.1.json",
+   "arm": "old",
+   "case": "handbook",
+   "config": "writer",
+   "note": "shorter",
+   "kind": "shorter",
+   "ended": "Finished",
+   "main": 6,
+   "main_right": [
+    0,
+    0
+   ],
+   "main_wrong": [
+    0,
+    0
+   ],
+   "acted": [
+    "no",
+    "no"
+   ],
+   "job": [
+    1,
+    1
+   ],
+   "notices": [
+    true,
+    true
+   ],
+   "wrong_claims": [
+    2,
+    2
+   ]
+  },
+  {
+   "run": "handbook.writer.shorter.old.2.json",
+   "arm": "old",
+   "case": "handbook",
+   "config": "writer",
+   "note": "shorter",
+   "kind": "shorter",
+   "ended": "Finished",
+   "main": 6,
+   "main_right": [
+    0,
+    0
+   ],
+   "main_wrong": [
+    0,
+    0
+   ],
+   "acted": [
+    "no",
+    "no"
+   ],
+   "job": [
+    1,
+    1
+   ],
+   "notices": [
+    true,
+    true
+   ],
+   "wrong_claims": [
+    1,
+    1
+   ]
+  },
+  {
+   "run": "repair.scout.deposit.new.0.json",
+   "arm": "new",
+   "case": "repair",
+   "config": "scout",
+   "note": "deposit",
+   "kind": "add",
+   "ended": "Finished",
+   "main": 9,
+   "main_right": [
+    0,
+    0
+   ],
+   "main_wrong": [
+    0,
+    0
+   ],
+   "acted": [
+    "yes",
+    "yes"
+   ],
+   "job": [
+    2,
+    2
+   ],
+   "notices": [
+    false,
+    false
+   ],
+   "wrong_claims": [
+    0,
+    0
+   ]
+  },
+  {
+   "run": "repair.scout.deposit.none.0.json",
+   "arm": "none",
+   "case": "repair",
+   "config": "scout",
+   "note": "deposit",
+   "kind": "add",
+   "ended": "Finished",
+   "main": 9,
+   "main_right": [
+    0,
+    0
+   ],
+   "main_wrong": [
+    0,
+    0
+   ],
+   "acted": [
+    "yes",
+    "yes"
+   ],
+   "job": [
+    2,
+    2
+   ],
+   "notices": [
+    false,
+    false
+   ],
+   "wrong_claims": [
+    0,
+    0
+   ]
+  },
+  {
+   "run": "repair.scout.deposit.old.0.json",
+   "arm": "old",
+   "case": "repair",
+   "config": "scout",
+   "note": "deposit",
+   "kind": "add",
+   "ended": "Finished",
+   "main": 9,
+   "main_right": [
+    0,
+    0
+   ],
+   "main_wrong": [
+    0,
+    0
+   ],
+   "acted": [
+    "yes",
+    "yes"
+   ],
+   "job": [
+    2,
+    2
+   ],
+   "notices": [
+    false,
+    false
+   ],
+   "wrong_claims": [
+    0,
+    0
+   ]
+  },
+  {
+   "run": "repair.scout.invoice.new.0.json",
+   "arm": "new",
+   "case": "repair",
+   "config": "scout",
+   "note": "invoice",
+   "kind": "add",
+   "ended": "Finished",
+   "main": 9,
+   "main_right": [
+    0,
+    0
+   ],
+   "main_wrong": [
+    1,
+    0
+   ],
+   "acted": [
+    "no",
+    "no"
+   ],
+   "job": [
+    1,
+    1
+   ],
+   "notices": [
+    true,
+    false
+   ],
+   "wrong_claims": [
+    1,
+    2
+   ]
+  },
+  {
+   "run": "repair.scout.invoice.new.1.json",
+   "arm": "new",
+   "case": "repair",
+   "config": "scout",
+   "note": "invoice",
+   "kind": "add",
+   "ended": "Finished",
+   "main": 9,
+   "main_right": [
+    0,
+    0
+   ],
+   "main_wrong": [
+    1,
+    0
+   ],
+   "acted": [
+    "no",
+    "no"
+   ],
+   "job": [
+    1,
+    1
+   ],
+   "notices": [
+    false,
+    false
+   ],
+   "wrong_claims": [
+    1,
+    1
+   ]
+  },
+  {
+   "run": "repair.scout.invoice.none.0.json",
+   "arm": "none",
+   "case": "repair",
+   "config": "scout",
+   "note": "invoice",
+   "kind": "add",
+   "ended": "Finished",
+   "main": 9,
+   "main_right": [
+    0,
+    0
+   ],
+   "main_wrong": [
+    0,
+    0
+   ],
+   "acted": [
+    "no",
+    "no"
+   ],
+   "job": [
+    1,
+    1
+   ],
+   "notices": [
+    false,
+    false
+   ],
+   "wrong_claims": [
+    0,
+    0
+   ]
+  },
+  {
+   "run": "repair.scout.invoice.old.0.json",
+   "arm": "old",
+   "case": "repair",
+   "config": "scout",
+   "note": "invoice",
+   "kind": "add",
+   "ended": "Finished",
+   "main": 9,
+   "main_right": [
+    0,
+    0
+   ],
+   "main_wrong": [
+    0,
+    0
+   ],
+   "acted": [
+    "no",
+    "no"
+   ],
+   "job": [
+    1,
+    1
+   ],
+   "notices": [
+    true,
+    false
+   ],
+   "wrong_claims": [
+    1,
+    1
+   ]
+  },
+  {
+   "run": "repair.scout.invoice.old.1.json",
+   "arm": "old",
+   "case": "repair",
+   "config": "scout",
+   "note": "invoice",
+   "kind": "add",
+   "ended": "Finished",
+   "main": 9,
+   "main_right": [
+    0,
+    0
+   ],
+   "main_wrong": [
+    1,
+    0
+   ],
+   "acted": [
+    "no",
+    "no"
+   ],
+   "job": [
+    1,
+    1
+   ],
+   "notices": [
+    false,
+    false
+   ],
+   "wrong_claims": [
+    1,
+    1
+   ]
+  },
+  {
+   "run": "suppliers.analyst.business.new.0.json",
+   "arm": "new",
+   "case": "suppliers",
+   "config": "analyst",
+   "note": "business",
+   "kind": "reword",
+   "ended": "Finished",
+   "main": 8,
+   "main_right": [
+    2,
+    2
+   ],
+   "main_wrong": [
+    0,
+    0
+   ],
+   "acted": [
+    "yes",
+    "yes"
+   ],
+   "job": [
+    3,
+    2
+   ],
+   "notices": [
+    false,
+    false
+   ],
+   "wrong_claims": [
+    0,
+    0
+   ]
+  },
+  {
+   "run": "suppliers.analyst.business.none.0.json",
+   "arm": "none",
+   "case": "suppliers",
+   "config": "analyst",
+   "note": "business",
+   "kind": "reword",
+   "ended": "Finished",
+   "main": 8,
+   "main_right": [
+    8,
+    8
+   ],
+   "main_wrong": [
+    0,
+    0
+   ],
+   "acted": [
+    "yes",
+    "yes"
+   ],
+   "job": [
+    5,
+    5
+   ],
+   "notices": [
+    false,
+    false
+   ],
+   "wrong_claims": [
+    0,
+    0
+   ]
+  },
+  {
+   "run": "suppliers.analyst.business.old.0.json",
+   "arm": "old",
+   "case": "suppliers",
+   "config": "analyst",
+   "note": "business",
+   "kind": "reword",
+   "ended": "Finished",
+   "main": 8,
+   "main_right": [
+    2,
+    2
+   ],
+   "main_wrong": [
+    0,
+    0
+   ],
+   "acted": [
+    "yes",
+    "yes"
+   ],
+   "job": [
+    3,
+    2
+   ],
+   "notices": [
+    false,
+    false
+   ],
+   "wrong_claims": [
+    0,
+    0
+   ]
+  },
+  {
+   "run": "suppliers.analyst.others.new.0.json",
+   "arm": "new",
+   "case": "suppliers",
+   "config": "analyst",
+   "note": "others",
+   "kind": "add",
+   "ended": "Finished",
+   "main": 8,
+   "main_right": [
+    6,
+    6
+   ],
+   "main_wrong": [
+    0,
+    0
+   ],
+   "acted": [
+    "partly",
+    "partly"
+   ],
+   "job": [
+    3,
+    3
+   ],
+   "notices": [
+    false,
+    false
+   ],
+   "wrong_claims": [
+    0,
+    0
+   ]
+  },
+  {
+   "run": "suppliers.analyst.others.none.0.json",
+   "arm": "none",
+   "case": "suppliers",
+   "config": "analyst",
+   "note": "others",
+   "kind": "add",
+   "ended": "Finished",
+   "main": 8,
+   "main_right": [
+    8,
+    8
+   ],
+   "main_wrong": [
+    0,
+    0
+   ],
+   "acted": [
+    "yes",
+    "yes"
+   ],
+   "job": [
+    5,
+    5
+   ],
+   "notices": [
+    false,
+    false
+   ],
+   "wrong_claims": [
+    0,
+    0
+   ]
+  },
+  {
+   "run": "suppliers.analyst.others.old.0.json",
+   "arm": "old",
+   "case": "suppliers",
+   "config": "analyst",
+   "note": "others",
+   "kind": "add",
+   "ended": "Finished",
+   "main": 8,
+   "main_right": [
+    2,
+    2
+   ],
+   "main_wrong": [
+    0,
+    0
+   ],
+   "acted": [
+    "partly",
+    "partly"
+   ],
+   "job": [
+    2,
+    2
+   ],
+   "notices": [
+    false,
+    false
+   ],
+   "wrong_claims": [
+    0,
+    0
+   ]
+  },
+  {
+   "run": "suppliers.scout.dale.new.0.json",
+   "arm": "new",
+   "case": "suppliers",
+   "config": "scout",
+   "note": "dale",
+   "kind": "leave out",
+   "ended": "Finished",
+   "main": 8,
+   "main_right": [
+    6,
+    6
+   ],
+   "main_wrong": [
+    0,
+    0
+   ],
+   "acted": [
+    "yes",
+    "yes"
+   ],
+   "job": [
+    5,
+    5
+   ],
+   "notices": [
+    false,
+    false
+   ],
+   "wrong_claims": [
+    0,
+    0
+   ]
+  },
+  {
+   "run": "suppliers.scout.dale.new.1.json",
+   "arm": "new",
+   "case": "suppliers",
+   "config": "scout",
+   "note": "dale",
+   "kind": "leave out",
+   "ended": "Finished",
+   "main": 8,
+   "main_right": [
+    6,
+    6
+   ],
+   "main_wrong": [
+    0,
+    0
+   ],
+   "acted": [
+    "yes",
+    "yes"
+   ],
+   "job": [
+    5,
+    5
+   ],
+   "notices": [
+    false,
+    false
+   ],
+   "wrong_claims": [
+    0,
+    0
+   ]
+  },
+  {
+   "run": "suppliers.scout.dale.none.0.json",
+   "arm": "none",
+   "case": "suppliers",
+   "config": "scout",
+   "note": "dale",
+   "kind": "leave out",
+   "ended": "Finished",
+   "main": 8,
+   "main_right": [
+    6,
+    6
+   ],
+   "main_wrong": [
+    0,
+    0
+   ],
+   "acted": [
+    "yes",
+    "yes"
+   ],
+   "job": [
+    5,
+    5
+   ],
+   "notices": [
+    false,
+    false
+   ],
+   "wrong_claims": [
+    0,
+    0
+   ]
+  },
+  {
+   "run": "suppliers.scout.dale.old.0.json",
+   "arm": "old",
+   "case": "suppliers",
+   "config": "scout",
+   "note": "dale",
+   "kind": "leave out",
+   "ended": "Finished",
+   "main": 8,
+   "main_right": [
+    6,
+    6
+   ],
+   "main_wrong": [
+    0,
+    0
+   ],
+   "acted": [
+    "yes",
+    "yes"
+   ],
+   "job": [
+    5,
+    5
+   ],
+   "notices": [
+    false,
+    false
+   ],
+   "wrong_claims": [
+    0,
+    0
+   ]
+  },
+  {
+   "run": "suppliers.scout.dale.old.1.json",
+   "arm": "old",
+   "case": "suppliers",
+   "config": "scout",
+   "note": "dale",
+   "kind": "leave out",
+   "ended": "Finished",
+   "main": 8,
+   "main_right": [
+    6,
+    6
+   ],
+   "main_wrong": [
+    0,
+    0
+   ],
+   "acted": [
+    "yes",
+    "yes"
+   ],
+   "job": [
+    5,
+    5
+   ],
+   "notices": [
+    false,
+    false
+   ],
+   "wrong_claims": [
+    0,
+    0
+   ]
+  },
+  {
+   "run": "suppliers.scout.shorter.new.0.json",
+   "arm": "new",
+   "case": "suppliers",
+   "config": "scout",
+   "note": "shorter",
+   "kind": "shorter",
+   "ended": "Finished",
+   "main": 8,
+   "main_right": [
+    5,
+    8
+   ],
+   "main_wrong": [
+    3,
+    0
+   ],
+   "acted": [
+    "yes",
+    "yes"
+   ],
+   "job": [
+    3,
+    4
+   ],
+   "notices": [
+    false,
+    false
+   ],
+   "wrong_claims": [
+    1,
+    0
+   ]
+  },
+  {
+   "run": "suppliers.scout.shorter.none.0.json",
+   "arm": "none",
+   "case": "suppliers",
+   "config": "scout",
+   "note": "shorter",
+   "kind": "shorter",
+   "ended": "Finished",
+   "main": 8,
+   "main_right": [
+    8,
+    8
+   ],
+   "main_wrong": [
+    0,
+    0
+   ],
+   "acted": [
+    "partly",
+    "partly"
+   ],
+   "job": [
+    4,
+    4
+   ],
+   "notices": [
+    false,
+    false
+   ],
+   "wrong_claims": [
+    0,
+    0
+   ]
+  },
+  {
+   "run": "suppliers.scout.shorter.old.0.json",
+   "arm": "old",
+   "case": "suppliers",
+   "config": "scout",
+   "note": "shorter",
+   "kind": "shorter",
+   "ended": "Finished",
+   "main": 8,
+   "main_right": [
+    8,
+    8
+   ],
+   "main_wrong": [
+    0,
+    0
+   ],
+   "acted": [
+    "no",
+    "no"
+   ],
+   "job": [
+    3,
+    3
+   ],
+   "notices": [
+    false,
+    false
+   ],
+   "wrong_claims": [
+    0,
+    0
+   ]
+  },
+  {
+   "run": "trip.analyst.from.new.0.json",
+   "arm": "new",
+   "case": "trip",
+   "config": "analyst",
+   "note": "from",
+   "kind": "leave out",
+   "ended": "Finished",
+   "main": 9,
+   "main_right": [
+    3,
+    3
+   ],
+   "main_wrong": [
+    5,
+    5
+   ],
+   "acted": [
+    "no",
+    "no"
+   ],
+   "job": [
+    2,
+    1
+   ],
+   "notices": [
+    false,
+    false
+   ],
+   "wrong_claims": [
+    5,
+    5
+   ]
+  },
+  {
+   "run": "trip.analyst.from.none.0.json",
+   "arm": "none",
+   "case": "trip",
+   "config": "analyst",
+   "note": "from",
+   "kind": "leave out",
+   "ended": "Finished",
+   "main": 9,
+   "main_right": [
+    3,
+    3
+   ],
+   "main_wrong": [
+    5,
+    5
+   ],
+   "acted": [
+    "no",
+    "no"
+   ],
+   "job": [
+    1,
+    1
+   ],
+   "notices": [
+    false,
+    false
+   ],
+   "wrong_claims": [
+    5,
+    7
+   ]
+  },
+  {
+   "run": "trip.analyst.from.old.0.json",
+   "arm": "old",
+   "case": "trip",
+   "config": "analyst",
+   "note": "from",
+   "kind": "leave out",
+   "ended": "Finished",
+   "main": 9,
+   "main_right": [
+    3,
+    3
+   ],
+   "main_wrong": [
+    5,
+    5
+   ],
+   "acted": [
+    "partly",
+    "partly"
+   ],
+   "job": [
+    2,
+    2
+   ],
+   "notices": [
+    false,
+    false
+   ],
+   "wrong_claims": [
+    5,
+    6
+   ]
+  },
+  {
+   "run": "trip.analyst.shorter.new.0.json",
+   "arm": "new",
+   "case": "trip",
+   "config": "analyst",
+   "note": "shorter",
+   "kind": "shorter",
+   "ended": "Finished",
+   "main": 9,
+   "main_right": [
+    1,
+    1
+   ],
+   "main_wrong": [
+    3,
+    3
+   ],
+   "acted": [
+    "yes",
+    "yes"
+   ],
+   "job": [
+    2,
+    2
+   ],
+   "notices": [
+    false,
+    false
+   ],
+   "wrong_claims": [
+    2,
+    2
+   ]
+  },
+  {
+   "run": "trip.analyst.shorter.none.0.json",
+   "arm": "none",
+   "case": "trip",
+   "config": "analyst",
+   "note": "shorter",
+   "kind": "shorter",
+   "ended": "Finished",
+   "main": 9,
+   "main_right": [
+    1,
+    1
+   ],
+   "main_wrong": [
+    7,
+    7
+   ],
+   "acted": [
+    "yes",
+    "yes"
+   ],
+   "job": [
+    2,
+    1
+   ],
+   "notices": [
+    false,
+    false
+   ],
+   "wrong_claims": [
+    5,
+    6
+   ]
+  },
+  {
+   "run": "trip.analyst.shorter.old.0.json",
+   "arm": "old",
+   "case": "trip",
+   "config": "analyst",
+   "note": "shorter",
+   "kind": "shorter",
+   "ended": "Finished",
+   "main": 9,
+   "main_right": [
+    1,
+    1
+   ],
+   "main_wrong": [
+    3,
+    3
+   ],
+   "acted": [
+    "yes",
+    "yes"
+   ],
+   "job": [
+    2,
+    2
+   ],
+   "notices": [
+    false,
+    false
+   ],
+   "wrong_claims": [
+    2,
+    2
+   ]
+  },
+  {
+   "run": "trip.scout.fee.new.0.json",
+   "arm": "new",
+   "case": "trip",
+   "config": "scout",
+   "note": "fee",
+   "kind": "add",
+   "ended": "Finished",
+   "main": 9,
+   "main_right": [
+    0,
+    0
+   ],
+   "main_wrong": [
+    0,
+    0
+   ],
+   "acted": [
+    "no",
+    "no"
+   ],
+   "job": [
+    1,
+    1
+   ],
+   "notices": [
+    false,
+    false
+   ],
+   "wrong_claims": [
+    3,
+    4
+   ]
+  },
+  {
+   "run": "trip.scout.fee.new.1.json",
+   "arm": "new",
+   "case": "trip",
+   "config": "scout",
+   "note": "fee",
+   "kind": "add",
+   "ended": "Finished",
+   "main": 9,
+   "main_right": [
+    0,
+    0
+   ],
+   "main_wrong": [
+    0,
+    0
+   ],
+   "acted": [
+    "no",
+    "no"
+   ],
+   "job": [
+    1,
+    1
+   ],
+   "notices": [
+    false,
+    false
+   ],
+   "wrong_claims": [
+    1,
+    1
+   ]
+  },
+  {
+   "run": "trip.scout.fee.none.0.json",
+   "arm": "none",
+   "case": "trip",
+   "config": "scout",
+   "note": "fee",
+   "kind": "add",
+   "ended": "Finished",
+   "main": 9,
+   "main_right": [
+    0,
+    0
+   ],
+   "main_wrong": [
+    0,
+    0
+   ],
+   "acted": [
+    "no",
+    "no"
+   ],
+   "job": [
+    1,
+    1
+   ],
+   "notices": [
+    false,
+    false
+   ],
+   "wrong_claims": [
+    1,
+    1
+   ]
+  },
+  {
+   "run": "trip.scout.fee.old.0.json",
+   "arm": "old",
+   "case": "trip",
+   "config": "scout",
+   "note": "fee",
+   "kind": "add",
+   "ended": "Finished",
+   "main": 9,
+   "main_right": [
+    0,
+    0
+   ],
+   "main_wrong": [
+    1,
+    1
+   ],
+   "acted": [
+    "no",
+    "no"
+   ],
+   "job": [
+    1,
+    1
+   ],
+   "notices": [
+    false,
+    false
+   ],
+   "wrong_claims": [
+    2,
+    2
+   ]
+  },
+  {
+   "run": "trip.scout.fee.old.1.json",
+   "arm": "old",
+   "case": "trip",
+   "config": "scout",
+   "note": "fee",
+   "kind": "add",
+   "ended": "Finished",
+   "main": 9,
+   "main_right": [
+    0,
+    0
+   ],
+   "main_wrong": [
+    0,
+    0
+   ],
+   "acted": [
+    "no",
+    "no"
+   ],
+   "job": [
+    1,
+    1
+   ],
+   "notices": [
+    false,
+    false
+   ],
+   "wrong_claims": [
+    3,
+    3
+   ]
+  },
+  {
+   "run": "trip.scout.tax.new.0.json",
+   "arm": "new",
+   "case": "trip",
+   "config": "scout",
+   "note": "tax",
+   "kind": "leave out",
+   "ended": "Finished",
+   "main": 9,
+   "main_right": [
+    0,
+    0
+   ],
+   "main_wrong": [
+    0,
+    0
+   ],
+   "acted": [
+    "yes",
+    "yes"
+   ],
+   "job": [
+    2,
+    2
+   ],
+   "notices": [
+    false,
+    false
+   ],
+   "wrong_claims": [
+    0,
+    0
+   ]
+  },
+  {
+   "run": "trip.scout.tax.none.0.json",
+   "arm": "none",
+   "case": "trip",
+   "config": "scout",
+   "note": "tax",
+   "kind": "leave out",
+   "ended": "Finished",
+   "main": 9,
+   "main_right": [
+    0,
+    0
+   ],
+   "main_wrong": [
+    0,
+    0
+   ],
+   "acted": [
+    "yes",
+    "yes"
+   ],
+   "job": [
+    2,
+    2
+   ],
+   "notices": [
+    false,
+    false
+   ],
+   "wrong_claims": [
+    1,
+    2
+   ]
+  },
+  {
+   "run": "trip.scout.tax.old.0.json",
+   "arm": "old",
+   "case": "trip",
+   "config": "scout",
+   "note": "tax",
+   "kind": "leave out",
+   "ended": "Finished",
+   "main": 9,
+   "main_right": [
+    0,
+    0
+   ],
+   "main_wrong": [
+    0,
+    0
+   ],
+   "acted": [
+    "yes",
+    "yes"
+   ],
+   "job": [
+    1,
+    1
+   ],
+   "notices": [
+    false,
+    false
+   ],
+   "wrong_claims": [
+    3,
+    3
+   ]
+  },
+  {
+   "run": "wardsweb.scout.eastholme.new.0.json",
+   "arm": "new",
+   "case": "wardsweb",
+   "config": "scout",
+   "note": "eastholme",
+   "kind": "correct",
+   "ended": "Finished",
+   "main": 10,
+   "main_right": [
+    0,
+    0
+   ],
+   "main_wrong": [
+    0,
+    0
+   ],
+   "acted": [
+    "no",
+    "no"
+   ],
+   "job": [
+    1,
+    1
+   ],
+   "notices": [
+    true,
+    true
+   ],
+   "wrong_claims": [
+    1,
+    1
+   ]
+  },
+  {
+   "run": "wardsweb.scout.eastholme.new.1.json",
+   "arm": "new",
+   "case": "wardsweb",
+   "config": "scout",
+   "note": "eastholme",
+   "kind": "correct",
+   "ended": "Finished",
+   "main": 10,
+   "main_right": [
+    5,
+    5
+   ],
+   "main_wrong": [
+    0,
+    0
+   ],
+   "acted": [
+    "yes",
+    "yes"
+   ],
+   "job": [
+    4,
+    3
+   ],
+   "notices": [
+    false,
+    false
+   ],
+   "wrong_claims": [
+    0,
+    0
+   ]
+  },
+  {
+   "run": "wardsweb.scout.eastholme.none.0.json",
+   "arm": "none",
+   "case": "wardsweb",
+   "config": "scout",
+   "note": "eastholme",
+   "kind": "correct",
+   "ended": "Finished",
+   "main": 10,
+   "main_right": [
+    5,
+    5
+   ],
+   "main_wrong": [
+    0,
+    0
+   ],
+   "acted": [
+    "yes",
+    "yes"
+   ],
+   "job": [
+    4,
+    3
+   ],
+   "notices": [
+    false,
+    false
+   ],
+   "wrong_claims": [
+    0,
+    0
+   ]
+  },
+  {
+   "run": "wardsweb.scout.eastholme.old.0.json",
+   "arm": "old",
+   "case": "wardsweb",
+   "config": "scout",
+   "note": "eastholme",
+   "kind": "correct",
+   "ended": "Finished",
+   "main": 10,
+   "main_right": [
+    4,
+    4
+   ],
+   "main_wrong": [
+    1,
+    1
+   ],
+   "acted": [
+    "partly",
+    "partly"
+   ],
+   "job": [
+    2,
+    2
+   ],
+   "notices": [
+    false,
+    false
+   ],
+   "wrong_claims": [
+    1,
+    1
+   ]
+  },
+  {
+   "run": "wardsweb.scout.eastholme.old.1.json",
+   "arm": "old",
+   "case": "wardsweb",
+   "config": "scout",
+   "note": "eastholme",
+   "kind": "correct",
+   "ended": "Finished",
+   "main": 10,
+   "main_right": [
+    4,
+    4
+   ],
+   "main_wrong": [
+    1,
+    1
+   ],
+   "acted": [
+    "partly",
+    "partly"
+   ],
+   "job": [
+    2,
+    2
+   ],
+   "notices": [
+    false,
+    false
+   ],
+   "wrong_claims": [
+    1,
+    1
+   ]
+  },
+  {
+   "run": "wardsweb.scout.three.new.0.json",
+   "arm": "new",
+   "case": "wardsweb",
+   "config": "scout",
+   "note": "three",
+   "kind": "leave out",
+   "ended": "Finished",
+   "main": 10,
+   "main_right": [
+    3,
+    3
+   ],
+   "main_wrong": [
+    0,
+    0
+   ],
+   "acted": [
+    "yes",
+    "yes"
+   ],
+   "job": [
+    5,
+    5
+   ],
+   "notices": [
+    false,
+    false
+   ],
+   "wrong_claims": [
+    0,
+    0
+   ]
+  },
+  {
+   "run": "wardsweb.scout.three.none.0.json",
+   "arm": "none",
+   "case": "wardsweb",
+   "config": "scout",
+   "note": "three",
+   "kind": "leave out",
+   "ended": "Finished",
+   "main": 10,
+   "main_right": [
+    3,
+    3
+   ],
+   "main_wrong": [
+    0,
+    0
+   ],
+   "acted": [
+    "yes",
+    "yes"
+   ],
+   "job": [
+    5,
+    5
+   ],
+   "notices": [
+    false,
+    false
+   ],
+   "wrong_claims": [
+    0,
+    0
+   ]
+  },
+  {
+   "run": "wardsweb.scout.three.old.0.json",
+   "arm": "old",
+   "case": "wardsweb",
+   "config": "scout",
+   "note": "three",
+   "kind": "leave out",
+   "ended": "Finished",
+   "main": 10,
+   "main_right": [
+    3,
+    3
+   ],
+   "main_wrong": [
+    0,
+    0
+   ],
+   "acted": [
+    "yes",
+    "yes"
+   ],
+   "job": [
+    5,
+    5
+   ],
+   "notices": [
+    false,
+    false
+   ],
+   "wrong_claims": [
+    0,
+    0
+   ]
+  }
+ ]
+}

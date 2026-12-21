@@ -1,0 +1,72 @@
+{
+ "at": "2026-12-05T19:05:22",
+ "python": "3.11.9",
+ "system": "Windows-10-10.0.26300-SP0",
+ "git_head": "8825bdf6ff32cce86327320fe6b89d8a7121d271",
+ "git_branch": "feature/orchestration-stage-5",
+ "engine_files": {
+  "execution.py": "b98259d758db13583c00110dc99991f16538a393209ce00ebaca79e1039cfd18",
+  "orchestration.py": "10a51b20c655126eade9dd900a351efabe7b1be2adc1deed6b5320cbcdb69612",
+  "research.py": "d9070443ae4c7304d9d4159e01cfba8e923a8ad4754c7199bbacacfaf3cbf860",
+  "researcher.py": "1bbd67ec2f6d321dc31c7161311f79e4839c9a440e584979c1fba9d1232c8cec",
+  "sources.py": "7298717fe668ab152641042e966366cd39997ec19cc3a4ddac2383a13a5c0d54",
+  "attachments.py": "e98f2022e7314b44d74d684bcb9f91f40bbf64401703b985e620e38bbe1db309",
+  "noir.py": "6a66b8a17fd0e8c3e71e3c1f321800a25eddd531593672c6cb812ee3a4f9f5d5",
+  "ollama.py": "104e10774bc2a666c6f1d15e2989b8be574268f34bb672d43be27bc37ab0bac4",
+  "agents/files.py": "1c42b2be150ce1d3d4f7a529d8fd518aff661041a69c7aab3197d53ec3ff1d6f",
+  "agents/runner.py": "d930c666fd880512e348745d7535ab21cee4ad1bd337527f0c1db7f7b004e750"
+ },
+ "limits": {
+  "GIVEN_CHARS": 5000,
+  "GIVEN_TOKENS": 2400,
+  "DOCS_TOKENS": 2200,
+  "FILE_SHARE": 130,
+  "NOTES_TOKENS": 1800,
+  "PAGE_TOKENS": 2200,
+  "NOTE_TOKENS": 500,
+  "NOTE_LINES": 6,
+  "MAX_POINTS": 5,
+  "TOP_PASSAGES": 6,
+  "WEB_RESULTS": 10,
+  "WEB_PICKS": 5,
+  "WEB_SPARES": 2,
+  "WEB_ENOUGH": 3,
+  "LEAST_READ": 200,
+  "PLAIN_TOKENS": 0.34,
+  "OTHER_TOKENS": 1.0,
+  "NOTE_CHARS": 2000,
+  "MATERIAL_CHARS": 4000
+ },
+ "calls": "Every call is kept in its run's file with its own settings. A task's calls are made with thinking off; a written answer at temperature 0.3, a page's note at 0.2 and at most NOTE_TOKENS tokens; a form at temperature 0, which the Ollama wrapper sets for every form (so a way that answers with a form gives the same result each time), with the schema kept with the call.",
+ "graphics": "NVIDIA GeForce RTX 5080, 16303 MiB, 621.24",
+ "model": {
+  "tag": "noir",
+  "ollama": "0.40.21",
+  "details": {
+   "parent_model": "qwen3.5:4b",
+   "format": "gguf",
+   "family": "qwen35",
+   "families": [
+    "qwen35"
+   ],
+   "parameter_size": "4.2B",
+   "quantization_level": "Q4_K_M",
+   "runner": "llamacpp"
+  },
+  "parameters": "num_ctx                        4096\npresence_penalty               1.5\ntemperature                    1\ntop_k                          20\ntop_p                          0.95",
+  "built_from": "qwen3.5:4b",
+  "digest": "32855172538b049d410ecaf43ce377db729921fad4a5750517614b1765248b47",
+  "size": 3324176233,
+  "modified": "2026-11-23T22:59:36.0276808-08:00",
+  "own_system_message_sha256": "8d8867ce56d534490d56889cb3eea8ce825b902ca3efaf2c9a5656d84db4ca4b",
+  "template_sha256": "b507b9c2f6ca642bffcd06665ea7c91f235fd32daeefdf875a0f938db05fb315"
+ },
+ "switches_in_the_code": {
+  "text": "inline",
+  "documents": "inline",
+  "page note": "inline",
+  "web answer": "inline"
+ },
+ "data_folder": "C:\\Users\\pados\\AppData\\Local\\Temp\\noir-writer-check-data-scyvooju",
+ "script": "\"\"\"After the probe: is what the Writer lost in the new layout real, or the noise of five tries?\n\nThe closing procedure, Writer alone, 20 tries in the old layout and 20 in the new, through the real\nengine and built-in model (scratch: the switch is flipped in this process only, every switch in\nconcierge/execution.py stays off). Each run kept whole in evals/reliability/writer-check/runs/.\n\n    python writer_check.py [tries]\n\"\"\"\nimport json\nimport os\nimport sys\nimport tempfile\nimport time\nfrom pathlib import Path\n\nROOT = Path(r\"C:\\Users\\pados\\localProj\\Local-AI-Concierge\")\nos.environ[\"LOCALAPPDATA\"] = tempfile.mkdtemp(prefix=\"noir-writer-check-data-\")  # never the user's own data folder\nsys.path.insert(0, str(ROOT))\n\nfrom concierge import execution  # noqa: E402\nfrom concierge import orchestration_eval as base  # noqa: E402\nfrom concierge import reliability_eval as rel  # noqa: E402\n\nOUT = ROOT / \"evals\" / \"reliability\" / \"writer-check\"\nLAYOUTS = (execution.INLINE, execution.APART)\n\n\ndef one(layout: str, go: int) -> dict:\n    execution.LAYOUT[\"text\"] = layout\n    try:\n        kept = rel.experiment(rel.CLOSING, base.WRITER_ALONE, go, stage=f\"writer-check-{layout}\")\n    finally:\n        execution.LAYOUT[\"text\"] = execution.INLINE\n    kept.update(layout=layout, body=base.body_of(kept[\"final\"]))\n    return kept\n\n\ndef main() -> None:\n    tries = int(sys.argv[1]) if len(sys.argv) > 1 else 20\n    assert execution.LAYOUT == {way: execution.INLINE for way in execution.LAYOUT}, \"every switch in the code must be off\"\n    (OUT / \"runs\").mkdir(parents=True, exist_ok=True)\n    if not (OUT / \"environment.json\").is_file():\n        told = rel.environment()\n        told.update(switches_in_the_code=dict(execution.LAYOUT), data_folder=os.environ[\"LOCALAPPDATA\"], script=Path(__file__).read_text(encoding=\"utf-8\"))\n        (OUT / \"environment.json\").write_text(json.dumps(told, indent=1, ensure_ascii=False), encoding=\"utf-8\")\n    base.warm()\n    for go in range(tries):\n        for layout in LAYOUTS:  # interleaved, so drift falls on both alike\n            path = OUT / \"runs\" / f\"closing-writer-{layout}-{go}.json\"\n            if path.is_file():\n                continue\n            kept = one(layout, go)\n            path.write_text(json.dumps(kept, indent=1, ensure_ascii=False, default=str), encoding=\"utf-8\")\n            got = kept.get(\"score\") or {}\n            print(f\"{time.strftime('%H:%M:%S')} {layout:<7} {go:>2} {kept['ended']} main {got.get('main_held')}/{got.get('main')} words {got.get('words')}\", flush=True)\n    assert execution.LAYOUT == {way: execution.INLINE for way in execution.LAYOUT}\n\n\nif __name__ == \"__main__\":\n    main()\n"
+}

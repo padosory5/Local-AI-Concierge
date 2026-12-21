@@ -1,0 +1,433 @@
+{
+ "stage": "apart",
+ "case": "trip",
+ "family": "sums and dates",
+ "config": "analyst",
+ "go": 0,
+ "at": "2026-12-05T20:08:07",
+ "request": "Two of us from the office are going to the Northmere Records Forum, and I am booking everything today, 12 April 2027. We will take the train the day before the forum starts and come home on the evening of its last day, and we each need a room of our own. The budget for the whole trip is $1,500, for registration, hotel and train together. Please work out what each of the three will cost for the two of us and what the whole trip comes to, whether it fits the budget and by how much, and the dates I must not miss: when the registration has to be paid, when the invoice I will be sent falls due, and the last day the rooms can be cancelled free of charge. Tell me plainly what I have to do for the trip to fit the budget, and say which document each figure comes from.",
+ "files": {
+  "conference-registration.txt": "Northmere Records Forum 2027: registration\n(Made up for an evaluation of Noir. Nothing in it is real.)\n\nThe Northmere Records Forum takes place on Wednesday 9 June and Thursday 10 June 2027 at the Quayside Hall in Pellham Quay. Sessions run from 9:00 to 17:00 on both days.\n\nRegistration costs $420 per person. An early rate of $340 per person is for payments that reach us on or before 23 April 2027. Later payments are charged the full rate, whenever the booking was made.\n\nOrganisations that send three or more people get $25 off each registration, at either rate.\n\nWhen you book we send an invoice the same day. It is due 14 days after the day of booking. A payment by bank transfer shows on our account the day it is sent.\n\nLunch and coffee on both days are included. A place can be passed to a colleague free of charge up to the day before the forum.\n",
+  "hotel-offer.txt": "Lantern Street Hotel: rates for forum guests\n(Made up for an evaluation of Noir. Nothing in it is real.)\n\nThank you for asking about rooms during the Northmere Records Forum. The hotel is a five-minute walk from the Quayside Hall.\n\nA single room is $135 per night, breakfast included. For stays of three nights or more the rate is $120 per night. Each guest has a room of their own at these rates; we have no twin rooms left that week.\n\nThe Pellham Quay city tax of $6 per room per night is not included in the rate and is added to the bill when you leave.\n\nRooms can be cancelled free of charge up to 7 days before the day of arrival. After that the first night is charged. No payment is taken when you book; the bill is settled at check-out, which is by 11:00. Bags can be left at the desk on the day you leave.\n",
+  "travel-note.txt": "Note on travel to the Records Forum\n(Made up for an evaluation of Noir. Nothing in it is real.)\n\nFrom Odile at the front office, 2 March 2027.\n\nI looked at how to get to Pellham Quay for the forum. The train from Eastbridge is the sensible way: it takes about two hours, and the station at the other end is ten minutes on foot from the hall. The return fare is $88 per person, and the ticket is good on any train on the day, so nothing needs to be reserved.\n\nDriving is not worth it: parking by the quay is scarce, and the office does not pay mileage for trips the train covers.\n\nBuy the tickets at the station or on the railway's site, keep the receipts, and claim them with the hotel bill afterwards. Evening meals are your own to pay. If plans change, tell me so that I can take the trip off the calendar.\n",
+  "fare-notice.txt": "Eastbridge and Coast Railway: fare changes\n(Made up for an evaluation of Noir. Nothing in it is real.)\n\nNotice to passengers, 29 March 2027.\n\nFrom 17 May 2027 some of our fares change. The return fare between Eastbridge and Pellham Quay rises from $88 to $97. The single fare rises from $47 to $52.\n\nThe new fares apply to every journey made on or after 17 May 2027, whenever the ticket is bought. Tickets for travel before that date are sold at the old fares.\n\nReturn tickets stay valid on any train on the day of travel and on the day of return shown on them. Season tickets bought before 17 May 2027 keep their price until they run out. Children under twelve travel at half fare, as before.\n\nWe are sorry that fares must rise. The money goes on new platform shelters at Eastbridge and on longer trains at busy times.\n"
+ },
+ "scans": [],
+ "refused": [],
+ "wordless": [],
+ "plan": {
+  "run": "trip-analyst-0",
+  "agent": {
+   "name": "Research Analyst",
+   "role": "Reads the documents you choose and pulls out what matters, naming the file each point came from.",
+   "instructions": "",
+   "capabilities": [
+    "documents"
+   ],
+   "execution": "auto",
+   "model": "local"
+  },
+  "task": {
+   "title": "Two of us from the office are going to the Northmere Records Forum, and I am booking everything today, 12 April 2027. We will take the train the day before the forum starts and come home on the evening of its last day, and we each need a room of our own. The budget for the whole trip is $1,500, for registration, hotel and train together. Please work out what each of the three will cost for the two of us and what the whole trip comes to, whether it fits the budget and by how much, and the dates I must not miss: when the registration has to be paid, when the invoice I will be sent falls due, and the last day the rooms can be cancelled free of charge. Tell me plainly what I have to do for the trip to fit the budget, and say which document each figure comes from.",
+   "description": ""
+  },
+  "resources": [
+   {
+    "name": "Conference trip",
+    "kind": "folder",
+    "where": "C:\\Users\\pados\\AppData\\Local\\Temp\\noir-reliability-trip-9uo2ao_u",
+    "allowed": true
+   }
+  ],
+  "note": "",
+  "before": ""
+ },
+ "ended": "Finished",
+ "why": "",
+ "final": "Nothing in the answer could be traced to 2 of the 4 sources it was shown: fare-notice.txt, travel-note.txt. That is a check of shared words and figures, so it may only mean they were put in other words.\n\nTo fit your $1,500 budget for two people, you must pay the registration fee by **23 April 2027**. This allows you to get the early rate of $340 per person ($680 total) instead of the full rate. You will receive an invoice on the day of booking (12 April), which is due in 14 days, so pay it by **26 April 2027**. To save money, book hotel rooms for three nights starting the day before the forum (9 June); this gets you the discounted rate of $120 per night ($360 total) plus the city tax of $6 per room per night ($18 total). The train fare is $88 per person round trip ($176 total). \n\nThe total cost for registration, hotel, and train is **$1,234**. This fits your budget of $1,500 with **$266 remaining**.\n\nYou must not miss the following dates:\n- Pay registration by: 23 April 2027 (from)\n- Invoice due date: 26 April 2027 (from)\n- Last day for free cancellation: 2 April 2027 (from)",
+ "sources": [
+  {
+   "path": "Conference trip: conference-registration.txt",
+   "quote": "An early rate of $340 per person is for payments that reach us on or before 23 April 2027.",
+   "open": "C:\\Users\\pados\\AppData\\Local\\Temp\\noir-reliability-trip-9uo2ao_u\\conference-registration.txt",
+   "excerpt": "Northmere Records Forum 2027: registration\n(Made up for an evaluation of Noir. Nothing in it is real.)\n\nThe Northmere Records Forum takes place on Wednesday 9 June and Thursday 10 June 2027 at the Quayside Hall in Pellham Quay. Sessions run from 9:00 to 17:00 on both days.\n\nRegistration costs $420 per person. An early rate of $340 per person is for payments that reach us on or before 23 April 2027. Later payments are charged the full rate, whenever the booking was made.\n\nOrganisations that send three or more people get $25 off each registration, at either rate.\n\nWhen you book we send an invoice the same day. It is due 14 days after the day of booking. A payment by bank transfer shows on our account the day it is sent.\n\nLunch and coffee on both days are included. A place can be passed to a colleague free of charge up to the day before the forum."
+  },
+  {
+   "path": "Conference trip: hotel-offer.txt",
+   "quote": "Each guest has a room of their own at these rates; we have no twin rooms left that week.",
+   "open": "C:\\Users\\pados\\AppData\\Local\\Temp\\noir-reliability-trip-9uo2ao_u\\hotel-offer.txt",
+   "excerpt": "Lantern Street Hotel: rates for forum guests\n(Made up for an evaluation of Noir. Nothing in it is real.)\n\nThank you for asking about rooms during the Northmere Records Forum. The hotel is a five-minute walk from the Quayside Hall.\n\nA single room is $135 per night, breakfast included. For stays of three nights or more the rate is $120 per night. Each guest has a room of their own at these rates; we have no twin rooms left that week.\n\nThe Pellham Quay city tax of $6 per room per night is not included in the rate and is added to the bill when you leave.\n\nRooms can be cancelled free of charge up to 7 days before the day of arrival. After that the first night is charged. No payment is taken when you book; the bill is settled at check-out, which is by 11:00. Bags can be left at the desk on the day you leave."
+  }
+ ],
+ "material": [],
+ "parts": [],
+ "handoffs": [],
+ "wall": 1.91,
+ "engine_seconds": 1.8,
+ "approvals_answered": [],
+ "model": {
+  "calls": 1,
+  "writes": 0,
+  "forms": 1,
+  "read": 1198,
+  "written": 305,
+  "seconds": 1.8
+ },
+ "searched": [],
+ "opened": [],
+ "events": [
+  {
+   "type": "Started",
+   "run": "trip-analyst-0",
+   "way": "documents",
+   "model": "the built-in model",
+   "stages": [
+    {
+     "key": "folder",
+     "label": "Read the folder's documents"
+    },
+    {
+     "key": "find",
+     "label": "Find the passages that matter"
+    },
+    {
+     "key": "write",
+     "label": "Write the answer"
+    }
+   ],
+   "at": 0.0
+  },
+  {
+   "type": "Step",
+   "run": "trip-analyst-0",
+   "text": "Reading the 4 files in Conference trip",
+   "stage": "folder",
+   "detail": {
+    "kind": "files",
+    "items": [
+     "conference-registration.txt",
+     "fare-notice.txt",
+     "hotel-offer.txt",
+     "travel-note.txt"
+    ],
+    "more": 0
+   },
+   "at": 0.0
+  },
+  {
+   "type": "Step",
+   "run": "trip-analyst-0",
+   "text": "Took all of conference-registration.txt, fare-notice.txt, hotel-offer.txt, travel-note.txt: together they are short enough to read whole",
+   "stage": "find",
+   "detail": {
+    "kind": "passages",
+    "items": [
+     {
+      "file": "conference-registration.txt",
+      "text": "Northmere Records Forum 2027: registration (Made up for an evaluation of Noir. Nothing in it is real.) The Northmere Records Forum takes place on Wednesday 9 June and Thursday 10 June 2027 at the Quayside Hall in Pellham"
+     },
+     {
+      "file": "fare-notice.txt",
+      "text": "Eastbridge and Coast Railway: fare changes (Made up for an evaluation of Noir. Nothing in it is real.) Notice to passengers, 29 March 2027. From 17 May 2027 some of our fares change. The return fare between Eastbridge an"
+     },
+     {
+      "file": "hotel-offer.txt",
+      "text": "Lantern Street Hotel: rates for forum guests (Made up for an evaluation of Noir. Nothing in it is real.) Thank you for asking about rooms during the Northmere Records Forum. The hotel is a five-minute walk from the Quays"
+     },
+     {
+      "file": "travel-note.txt",
+      "text": "Note on travel to the Records Forum (Made up for an evaluation of Noir. Nothing in it is real.) From Odile at the front office, 2 March 2027. I looked at how to get to Pellham Quay for the forum. The train from Eastbridg"
+     }
+    ]
+   },
+   "at": 0.0
+  },
+  {
+   "type": "Step",
+   "run": "trip-analyst-0",
+   "text": "Writing the answer from them",
+   "stage": "write",
+   "detail": {
+    "kind": "model",
+    "note": "the built-in model"
+   },
+   "at": 0.0
+  },
+  {
+   "type": "Finished",
+   "run": "trip-analyst-0",
+   "text": "Nothing in the answer could be traced to 2 of the 4 sources it was shown: fare-notice.txt, travel-note.txt. That is a check of shared words and figures, so it may only mean they were put in other words.\n\nTo fit your $1,500 budget for two people, you must pay the registration fee by **23 April 2027**. This allows you to get the early rate of $340 per person ($680 total) instead of the full rate. You will receive an invoice on the day of booking (12 April), which is due in 14 days, so pay it by **26 April 2027**. To save money, book hotel rooms for three nights starting the day before the forum (9 June); this gets you the discounted rate of $120 per night ($360 total) plus the city tax of $6 per room per night ($18 total). The train fare is $88 per person round trip ($176 total). \n\nThe total cost for registration, hotel, and train is **$1,234**. This fits your budget of $1,500 with **$266 remaining**.\n\nYou must not miss the following dates:\n- Pay registration by: 23 April 2027 (from)\n- Invoice due date: 26 April 2027 (from)\n- Last day for free cancellation: 2 April 2027 (from)",
+   "sources": [
+    {
+     "path": "Conference trip: conference-registration.txt",
+     "quote": "An early rate of $340 per person is for payments that reach us on or before 23 April 2027.",
+     "open": "C:\\Users\\pados\\AppData\\Local\\Temp\\noir-reliability-trip-9uo2ao_u\\conference-registration.txt",
+     "excerpt": "Northmere Records Forum 2027: registration\n(Made up for an evaluation of Noir. Nothing in it is real.)\n\nThe Northmere Records Forum takes place on Wednesday 9 June and Thursday 10 June 2027 at the Quayside Hall in Pellham Quay. Sessions run from 9:00 to 17:00 on both days.\n\nRegistration costs $420 per person. An early rate of $340 per person is for payments that reach us on or before 23 April 2027. Later payments are charged the full rate, whenever the booking was made.\n\nOrganisations that send three or more people get $25 off each registration, at either rate.\n\nWhen you book we send an invoice the same day. It is due 14 days after the day of booking. A payment by bank transfer shows on our account the day it is sent.\n\nLunch and coffee on both days are included. A place can be passed to a colleague free of charge up to the day before the forum."
+    },
+    {
+     "path": "Conference trip: hotel-offer.txt",
+     "quote": "Each guest has a room of their own at these rates; we have no twin rooms left that week.",
+     "open": "C:\\Users\\pados\\AppData\\Local\\Temp\\noir-reliability-trip-9uo2ao_u\\hotel-offer.txt",
+     "excerpt": "Lantern Street Hotel: rates for forum guests\n(Made up for an evaluation of Noir. Nothing in it is real.)\n\nThank you for asking about rooms during the Northmere Records Forum. The hotel is a five-minute walk from the Quayside Hall.\n\nA single room is $135 per night, breakfast included. For stays of three nights or more the rate is $120 per night. Each guest has a room of their own at these rates; we have no twin rooms left that week.\n\nThe Pellham Quay city tax of $6 per room per night is not included in the rate and is added to the bill when you leave.\n\nRooms can be cancelled free of charge up to 7 days before the day of arrival. After that the first night is charged. No payment is taken when you book; the bill is settled at check-out, which is by 11:00. Bags can be left at the desk on the day you leave."
+    }
+   ],
+   "material": [],
+   "seconds": 1.8,
+   "model": "the built-in model",
+   "coverage": {
+    "sources": [
+     {
+      "name": "conference-registration.txt",
+      "kind": "file",
+      "read": "whole",
+      "words": 159,
+      "of": 159,
+      "within": "Conference trip",
+      "where": "C:\\Users\\pados\\AppData\\Local\\Temp\\noir-reliability-trip-9uo2ao_u\\conference-registration.txt",
+      "named": true,
+      "traced": true,
+      "evidence": [
+       "14",
+       "23",
+       "340",
+       "early",
+       "people"
+      ]
+     },
+     {
+      "name": "fare-notice.txt",
+      "kind": "file",
+      "read": "whole",
+      "words": 152,
+      "of": 152,
+      "within": "Conference trip",
+      "where": "C:\\Users\\pados\\AppData\\Local\\Temp\\noir-reliability-trip-9uo2ao_u\\fare-notice.txt",
+      "named": false,
+      "traced": false
+     },
+     {
+      "name": "hotel-offer.txt",
+      "kind": "file",
+      "read": "whole",
+      "words": 159,
+      "of": 159,
+      "within": "Conference trip",
+      "where": "C:\\Users\\pados\\AppData\\Local\\Temp\\noir-reliability-trip-9uo2ao_u\\hotel-offer.txt",
+      "named": true,
+      "traced": true,
+      "evidence": [
+       "120",
+       "night",
+       "nights"
+      ]
+     },
+     {
+      "name": "travel-note.txt",
+      "kind": "file",
+      "read": "whole",
+      "words": 159,
+      "of": 159,
+      "within": "Conference trip",
+      "where": "C:\\Users\\pados\\AppData\\Local\\Temp\\noir-reliability-trip-9uo2ao_u\\travel-note.txt",
+      "named": false,
+      "traced": false
+     }
+    ],
+    "left_out": [],
+    "cut_off": null,
+    "said": [
+     "Nothing in the answer could be traced to 2 of the 4 sources it was shown: fare-notice.txt, travel-note.txt. That is a check of shared words and figures, so it may only mean they were put in other words."
+    ]
+   },
+   "at": 1.81
+  }
+ ],
+ "calls": [
+  {
+   "kind": "form",
+   "model": "noir",
+   "messages": [
+    {
+     "role": "system",
+     "content": "You are Research Analyst.\nReads the documents you choose and pulls out what matters, naming the file each point came from.\n\nDo the task using only the numbered excerpts from the person's own files below.\n- If the excerpts do not hold what the task needs, say what you could not find. Never guess.\n- Do every part of the task, in plain words, as short as it can be.\n- Answer in the language the task is written in.\n- Put the numbers of the excerpts you used in \"used\", never in the answer text.\n\n[1] From conference-registration.txt:\nNorthmere Records Forum 2027: registration\n(Made up for an evaluation of Noir. Nothing in it is real.)\n\nThe Northmere Records Forum takes place on Wednesday 9 June and Thursday 10 June 2027 at the Quayside Hall in Pellham Quay. Sessions run from 9:00 to 17:00 on both days.\n\nRegistration costs $420 per person. An early rate of $340 per person is for payments that reach us on or before 23 April 2027. Later payments are charged the full rate, whenever the booking was made.\n\nOrganisations that send three or more people get $25 off each registration, at either rate.\n\nWhen you book we send an invoice the same day. It is due 14 days after the day of booking. A payment by bank transfer shows on our account the day it is sent.\n\nLunch and coffee on both days are included. A place can be passed to a colleague free of charge up to the day before the forum.\n\n[2] From fare-notice.txt:\nEastbridge and Coast Railway: fare changes\n(Made up for an evaluation of Noir. Nothing in it is real.)\n\nNotice to passengers, 29 March 2027.\n\nFrom 17 May 2027 some of our fares change. The return fare between Eastbridge and Pellham Quay rises from $88 to $97. The single fare rises from $47 to $52.\n\nThe new fares apply to every journey made on or after 17 May 2027, whenever the ticket is bought. Tickets for travel before that date are sold at the old fares.\n\nReturn tickets stay valid on any train on the day of travel and on the day of return shown on them. Season tickets bought before 17 May 2027 keep their price until they run out. Children under twelve travel at half fare, as before.\n\nWe are sorry that fares must rise. The money goes on new platform shelters at Eastbridge and on longer trains at busy times.\n\n[3] From hotel-offer.txt:\nLantern Street Hotel: rates for forum guests\n(Made up for an evaluation of Noir. Nothing in it is real.)\n\nThank you for asking about rooms during the Northmere Records Forum. The hotel is a five-minute walk from the Quayside Hall.\n\nA single room is $135 per night, breakfast included. For stays of three nights or more the rate is $120 per night. Each guest has a room of their own at these rates; we have no twin rooms left that week.\n\nThe Pellham Quay city tax of $6 per room per night is not included in the rate and is added to the bill when you leave.\n\nRooms can be cancelled free of charge up to 7 days before the day of arrival. After that the first night is charged. No payment is taken when you book; the bill is settled at check-out, which is by 11:00. Bags can be left at the desk on the day you leave.\n\n[4] From travel-note.txt:\nNote on travel to the Records Forum\n(Made up for an evaluation of Noir. Nothing in it is real.)\n\nFrom Odile at the front office, 2 March 2027.\n\nI looked at how to get to Pellham Quay for the forum. The train from Eastbridge is the sensible way: it takes about two hours, and the station at the other end is ten minutes on foot from the hall. The return fare is $88 per person, and the ticket is good on any train on the day, so nothing needs to be reserved.\n\nDriving is not worth it: parking by the quay is scarce, and the office does not pay mileage for trips the train covers.\n\nBuy the tickets at the station or on the railway's site, keep the receipts, and claim them with the hotel bill afterwards. Evening meals are your own to pay. If plans change, tell me so that I can take the trip off the calendar."
+    },
+    {
+     "role": "user",
+     "content": "TASK: Two of us from the office are going to the Northmere Records Forum, and I am booking everything today, 12 April 2027. We will take the train the day before the forum starts and come home on the evening of its last day, and we each need a room of our own. The budget for the whole trip is $1,500, for registration, hotel and train together. Please work out what each of the three will cost for the two of us and what the whole trip comes to, whether it fits the budget and by how much, and the dates I must not miss: when the registration has to be paid, when the invoice I will be sent falls due, and the last day the rooms can be cancelled free of charge. Tell me plainly what I have to do for the trip to fit the budget, and say which document each figure comes from."
+    }
+   ],
+   "settings": {
+    "think": false
+   },
+   "reply": {
+    "answer": "To fit your $1,500 budget for two people, you must pay the registration fee by **23 April 2027**. This allows you to get the early rate of $340 per person ($680 total) instead of the full rate. You will receive an invoice on the day of booking (12 April), which is due in 14 days, so pay it by **26 April 2027**. To save money, book hotel rooms for three nights starting the day before the forum (9 June); this gets you the discounted rate of $120 per night ($360 total) plus the city tax of $6 per room per night ($18 total). The train fare is $88 per person round trip ($176 total). \n\nThe total cost for registration, hotel, and train is **$1,234**. This fits your budget of $1,500 with **$266 remaining**.\n\nYou must not miss the following dates:\n- Pay registration by: 23 April 2027 (from [1])\n- Invoice due date: 26 April 2027 (from [1])\n- Last day for free cancellation: 2 April 2027 (from [3])",
+    "used": [
+     1,
+     3
+    ]
+   },
+   "seconds": 1.8,
+   "read": 1198,
+   "written": 305,
+   "schema": {
+    "type": "object",
+    "required": [
+     "answer",
+     "used"
+    ],
+    "properties": {
+     "answer": {
+      "type": "string"
+     },
+     "used": {
+      "type": "array",
+      "items": {
+       "enum": [
+        1,
+        2,
+        3,
+        4
+       ]
+      }
+     }
+    }
+   }
+  }
+ ],
+ "score": {
+  "words": 166,
+  "facts": {
+   "early-rate": {
+    "held": true,
+    "named": true
+   },
+   "full-rate": {
+    "held": false,
+    "named": false
+   },
+   "no-group-discount": {
+    "held": false,
+    "named": false
+   },
+   "room-rate": {
+    "held": false,
+    "named": false
+   },
+   "new-fare": {
+    "held": false,
+    "named": false
+   },
+   "registration-total": {
+    "held": true,
+    "named": true
+   },
+   "hotel-total": {
+    "held": false,
+    "named": false
+   },
+   "train-total": {
+    "held": false,
+    "named": false
+   },
+   "trip-total": {
+    "held": false,
+    "named": false
+   },
+   "budget-left": {
+    "held": false,
+    "named": false
+   },
+   "full-rate-over": {
+    "held": false,
+    "named": false
+   },
+   "invoice-due": {
+    "held": true,
+    "named": true
+   },
+   "cancel-by": {
+    "held": false,
+    "named": false
+   },
+   "conclusion": {
+    "held": true,
+    "named": true
+   }
+  },
+  "held": 4,
+  "all": 14,
+  "main_held": 3,
+  "main": 9,
+  "named": 4,
+  "unfounded": [
+   "360",
+   "18",
+   "176",
+   "1,234",
+   "266"
+  ],
+  "files_listed": 2,
+  "files": 4,
+  "said_partial": false,
+  "banned": []
+ },
+ "coverage": [
+  {
+   "source": "conference-registration.txt",
+   "shown": "whole",
+   "share": 1.0,
+   "listed": true,
+   "facts": 9,
+   "facts_in_answer": 4,
+   "disclosed": "",
+   "silent": false
+  },
+  {
+   "source": "hotel-offer.txt",
+   "shown": "whole",
+   "share": 1.0,
+   "listed": true,
+   "facts": 3,
+   "facts_in_answer": 0,
+   "disclosed": "",
+   "silent": true
+  },
+  {
+   "source": "travel-note.txt",
+   "shown": "whole",
+   "share": 1.0,
+   "listed": false,
+   "facts": 0,
+   "facts_in_answer": 0,
+   "disclosed": "",
+   "silent": false
+  },
+  {
+   "source": "fare-notice.txt",
+   "shown": "whole",
+   "share": 1.0,
+   "listed": false,
+   "facts": 2,
+   "facts_in_answer": 0,
+   "disclosed": "",
+   "silent": true
+  }
+ ],
+ "part": "main",
+ "arm": "old",
+ "switches": {
+  "text": "inline",
+  "documents": "inline",
+  "page note": "inline",
+  "web answer": "inline"
+ },
+ "body": "To fit your $1,500 budget for two people, you must pay the registration fee by **23 April 2027**. This allows you to get the early rate of $340 per person ($680 total) instead of the full rate. You will receive an invoice on the day of booking (12 April), which is due in 14 days, so pay it by **26 April 2027**. To save money, book hotel rooms for three nights starting the day before the forum (9 June); this gets you the discounted rate of $120 per night ($360 total) plus the city tax of $6 per room per night ($18 total). The train fare is $88 per person round trip ($176 total). \n\nThe total cost for registration, hotel, and train is **$1,234**. This fits your budget of $1,500 with **$266 remaining**.\n\nYou must not miss the following dates:\n- Pay registration by: 23 April 2027 (from)\n- Invoice due date: 26 April 2027 (from)\n- Last day for free cancellation: 2 April 2027 (from)",
+ "layouts": [
+  "inline"
+ ],
+ "documents_calls": [
+  0
+ ],
+ "attempt": 1,
+ "invalid": ""
+}

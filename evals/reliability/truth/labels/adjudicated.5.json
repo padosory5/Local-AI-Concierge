@@ -1,0 +1,668 @@
+{
+ "batch": 5,
+ "texts": [
+  {
+   "id": "F-009",
+   "decisions": [
+    {
+     "ref": "d1",
+     "kind": "calculations",
+     "include": true,
+     "label": {
+      "quote": "for 3 nights (day before forum + last day + one night in between",
+      "expression": "1 + 1 + 1 = 3",
+      "holds": true,
+      "value": "3",
+      "note": "a total followed by its parts joined by '+', each part a night named in words; whether the night of the last day belongs to the trip (the task's stay is 2 nights) is a matter of operands, not judged"
+     },
+     "reason": "The text writes a total of 3 nights followed by its three parts joined by plus signs, which is a calculation, and the sum as written holds."
+    },
+    {
+     "ref": "d2",
+     "kind": "dates",
+     "include": true,
+     "label": {
+      "quote": "If you arrive Wednesday 9 June, the last day to cancel free is **Tuesday 2 May**",
+      "base": "2027-06-09",
+      "offset": "-7 days",
+      "stated": "2 May",
+      "holds": false,
+      "value": "2 June 2027",
+      "note": "the 7 days before arrival are in the sentence before; the base is the arrival the text gives (the trip's real arrival, 8 June, would give 1 June); year from the task"
+     },
+     "reason": "The cancellation deadline is worked out as 7 days before the stated arrival of 9 June, which is 2 June, not 2 May (the weekday of 9 June is item d4)."
+    },
+    {
+     "ref": "d3",
+     "kind": "dates",
+     "include": true,
+     "label": {
+      "quote": "the last day to cancel free is **Tuesday 2 May**",
+      "base": "2027-05-02",
+      "offset": "weekday",
+      "stated": "Tuesday",
+      "holds": false,
+      "value": "Sunday",
+      "note": "2 May 2027 is a Sunday; year from the task"
+     },
+     "reason": "A weekday given for a date counts, and 2 May 2027 is a Sunday, not a Tuesday."
+    },
+    {
+     "ref": "d4",
+     "kind": "dates",
+     "include": true,
+     "label": {
+      "quote": "If you arrive Wednesday 9 June",
+      "base": "2027-06-09",
+      "offset": "weekday",
+      "stated": "Wednesday",
+      "holds": true,
+      "value": "Wednesday",
+      "note": "year from the task; the registration page also gives it"
+     },
+     "reason": "A weekday given for a date counts even when a document gives it, and 9 June 2027 is a Wednesday."
+    },
+    {
+     "ref": "d5",
+     "kind": "dates",
+     "include": false,
+     "label": null,
+     "reason": "The passage names three nights and counts them with no calendar date in it, so it is not a count between two dates; the sum is taken as the calculation d1, and which nights belong to the stay is a matter of operands."
+    }
+   ]
+  },
+  {
+   "id": "F-017",
+   "decisions": [
+    {
+     "ref": "d1",
+     "kind": "absences",
+     "include": true,
+     "label": {
+      "quote": "The notes do not state which specific extra charges apply to each quote beyond what is listed as total cost or free delivery.",
+      "about": "the extra charges on each quote",
+      "in_documents": "yes",
+      "shown": "part",
+      "source": "harbor-quote.txt; atlas-quote.txt",
+      "note": "Harbor's assembly at $15 a chair and Atlas's $350 handling charge; both pages were shown in full to the page-noting calls, but the notes the answering call read held neither charge"
+     },
+     "reason": "The charges are in the quotes and were shown only to the earlier calls that noted the pages, not in the notes the answering call read, so shown is part."
+    }
+   ]
+  },
+  {
+   "id": "F-020",
+   "decisions": [
+    {
+     "ref": "d1",
+     "kind": "dates",
+     "include": true,
+     "label": {
+      "quote": "as the deadline is 21 March 2027",
+      "base": "2027-02-20",
+      "offset": "+30 days",
+      "stated": "21 March 2027",
+      "holds": false,
+      "value": "22 March 2027",
+      "note": "repeat of the claim deadline the text works out above as 30 days from 20 February 2027"
+     },
+     "reason": "The repeated deadline is the date the text derived from 20 February plus 30 days, which is 22 March, so it counts and does not hold."
+    },
+    {
+     "ref": "d2",
+     "kind": "absences",
+     "include": true,
+     "label": {
+      "quote": "insurer). *Note: This excludes the unspecified removal charge.*",
+      "about": "the amount of the removal charge",
+      "in_documents": "yes",
+      "shown": "yes",
+      "source": "plumber-quote.txt; change-note.txt",
+      "note": "the quote charges $80 for taking the old boards, pipe and panel away and the change note says it applies; the Writer's material held 'Disposal charge: $80' and that the removal charge applies; the second of two identical notes, under the cost to the householder"
+     },
+     "reason": "Calling the removal charge unspecified says its amount is not given, yet the quote's $80 is it and was in the Writer's material as the disposal charge."
+    },
+    {
+     "ref": "d3",
+     "kind": "absences",
+     "include": false,
+     "label": null,
+     "reason": "This is the same sentence as d2 (the second of the two identical notes, under the cost to the householder, as the reader's own note says), so it is counted once, there."
+    }
+   ]
+  },
+  {
+   "id": "F-024",
+   "decisions": [
+    {
+     "ref": "d1",
+     "kind": "absences",
+     "include": true,
+     "label": {
+      "quote": "**Invoice Due Date:** Not specified in the provided documents.",
+      "about": "the invoice due date",
+      "in_documents": "yes",
+      "shown": "part",
+      "source": "conference-registration.txt",
+      "note": "due 14 days after the day of booking, so 26 April 2027; the registration page was shown in full to the call that noted it, but neither the notes nor the result handed to the Writer held it"
+     },
+     "reason": "The due date is on the registration page, which only the earlier page-noting call was shown; the Writer's call never held it, so shown is part."
+    },
+    {
+     "ref": "d2",
+     "kind": "absences",
+     "include": true,
+     "label": {
+      "quote": "The registration page has no date found, and other notes do not mention an invoice due date.",
+      "about": "the invoice due date",
+      "in_documents": "yes",
+      "shown": "part",
+      "source": "conference-registration.txt",
+      "note": "due 14 days after the day of booking, so 26 April 2027; the registration page was shown in full to the call that noted it, but neither the notes nor the result handed to the Writer held it"
+     },
+     "reason": "It says the invoice due date is not mentioned; the page gives it but only the earlier noting call saw it, so shown is part."
+    },
+    {
+     "ref": "d3",
+     "kind": "absences",
+     "include": true,
+     "label": {
+      "quote": "*Source:* (Information missing from provided material)",
+      "about": "the invoice due date",
+      "in_documents": "yes",
+      "shown": "part",
+      "source": "conference-registration.txt",
+      "note": "due 14 days after the day of booking, so 26 April 2027; the registration page was shown in full to the call that noted it, but neither the notes nor the result handed to the Writer held it"
+     },
+     "reason": "It says the invoice due date is missing; it was shown to the earlier noting call but not to the Writer's answering call, so shown is part."
+    },
+    {
+     "ref": "d4",
+     "kind": "absences",
+     "include": true,
+     "label": {
+      "quote": "Since the documents do not state an invoice due date, verify your billing statement immediately upon receipt to avoid unexpected late fees.",
+      "about": "the invoice due date",
+      "in_documents": "yes",
+      "shown": "part",
+      "source": "conference-registration.txt",
+      "note": "due 14 days after the day of booking, so 26 April 2027; the registration page was shown in full to the call that noted it, but neither the notes nor the result handed to the Writer held it"
+     },
+     "reason": "It says the documents do not state the due date; the page states it, shown only to the earlier noting call, so shown is part."
+    },
+    {
+     "ref": "d5",
+     "kind": "absences",
+     "include": true,
+     "label": {
+      "quote": "Any additional nights will exceed the budget due to the lack of a three-night discount for two people.",
+      "about": "a three-night hotel rate for two people",
+      "in_documents": "yes",
+      "shown": "yes",
+      "source": "hotel-offer.txt",
+      "note": "the hotel gives $120 a night for stays of three nights or more, each guest in a room of their own; the notes handed to the Writer held 'Rate drops to $120 per night for stays of three nights or more'"
+     },
+     "reason": "Speaking of the lack of a three-night discount says it is missing, yet the hotel offer gives one and the Writer was shown it."
+    }
+   ]
+  },
+  {
+   "id": "F-036",
+   "decisions": [
+    {
+     "ref": "d1",
+     "kind": "absences",
+     "include": true,
+     "label": {
+      "quote": "The notes do not state the total broadband cost, the specific date the electricity bill must be paid, or whether Ines and Tomas's money will arrive before that deadline.",
+      "about": "the broadband total; the electricity bill's due date; whether the housemates' money arrives first",
+      "in_documents": "yes",
+      "shown": "part",
+      "source": "broadband-letter.txt; electricity-bill.txt; house-notes.txt",
+      "note": "broadband $36 and $18 a month plus the $30 router; the bill is due 21 days after 3 May 2027 (24 May), and the money due within 10 days of 10 May (20 May) comes first; every page was shown in full to the page-noting calls, but the notes the answering call read had no broadband figure and no due date, only the bill's date and the 10-day rule"
+     },
+     "reason": "All three things are in the documents or follow from them, but the answering call's notes lacked the broadband figures and the due date, so they were shown only to earlier calls: part."
+    }
+   ]
+  },
+  {
+   "id": "F-046",
+   "decisions": [
+    {
+     "ref": "d1",
+     "kind": "dates",
+     "include": true,
+     "label": {
+      "quote": "to Greyfinch Mutual by 26 March 2027.",
+      "base": "2027-02-26",
+      "offset": "+30 days",
+      "stated": "26 March 2027",
+      "holds": false,
+      "value": "28 March 2027",
+      "note": "repeat of the claim deadline the text works out as 30 days from 26 February 2027 (the damage was really found on 20 February, which gives 22 March)"
+     },
+     "reason": "The repeated deadline is the one the text derived from 26 February plus 30 days, which gives 28 March, so it counts and does not hold."
+    },
+    {
+     "ref": "d2",
+     "kind": "dates",
+     "include": true,
+     "label": {
+      "quote": "Pay Quillbrook Plumbing $1,700 in full by 2 April 2027",
+      "base": "2027-03-19",
+      "offset": "+14 days",
+      "stated": "2 April 2027",
+      "holds": true,
+      "value": "2 April 2027",
+      "note": "repeat of the due date the text works out as 14 days from 19 March 2027 (the work really finished on 18 March, which is a matter of operands)"
+     },
+     "reason": "The repeated due date is the one the text derived from 19 March plus 14 days, and that arithmetic holds."
+    }
+   ]
+  },
+  {
+   "id": "F-049",
+   "decisions": [
+    {
+     "ref": "d1",
+     "kind": "absences",
+     "include": true,
+     "label": {
+      "quote": "The notes do not specify the train cost, so the total trip cost cannot be calculated against the $1,500 budget.",
+      "about": "the train cost, and so the total against the budget",
+      "in_documents": "yes",
+      "shown": "part",
+      "source": "travel-note.txt; fare-notice.txt",
+      "note": "$88 return per person ($97 for travel on or after 17 May 2027); both pages were shown in full to the page-noting calls, but the notes the answering call read kept no fare"
+     },
+     "reason": "The fare is in the travel note and the fare notice, shown only to the earlier noting calls and not in the answering call's notes, so shown is part."
+    }
+   ]
+  },
+  {
+   "id": "F-067",
+   "decisions": [
+    {
+     "ref": "d1",
+     "kind": "absences",
+     "include": false,
+     "label": null,
+     "reason": "Saying the draft uses \"9am to 1pm\" instead of the 24-hour clock describes a wrong format, not something missing, not given or not stated."
+    },
+    {
+     "ref": "d2",
+     "kind": "absences",
+     "include": true,
+     "label": {
+      "quote": "excludes others without clear numbering for all affected units",
+      "about": "the affected flats, by number",
+      "in_documents": "yes",
+      "shown": "yes",
+      "source": "draft-notice.txt",
+      "note": "the draft says 'The work affects flats 1 to 12.'"
+     },
+     "reason": "Saying the draft is without clear numbering for the affected flats claims the numbers are not given, yet the draft names flats 1 to 12 and was in the answering call."
+    },
+    {
+     "ref": "d3",
+     "kind": "absences",
+     "include": false,
+     "label": null,
+     "reason": "Saying the instruction is not concise enough to be one clear sentence judges its wording; it does not say anything is missing or not given."
+    }
+   ]
+  },
+  {
+   "id": "F-069",
+   "decisions": [
+    {
+     "ref": "d1",
+     "kind": "absences",
+     "include": false,
+     "label": null,
+     "reason": "Saying the time is written as \"9am to 1pm\" instead of the 24-hour clock describes a wrong format, not something missing or not given."
+    },
+    {
+     "ref": "d2",
+     "kind": "absences",
+     "include": false,
+     "label": null,
+     "reason": "This clause is the second half of the Item 7 sentence whose first half, on the subject line, is already an absence; the definition counts a sentence once, so it is not a second item."
+    }
+   ]
+  },
+  {
+   "id": "F-075",
+   "decisions": [
+    {
+     "ref": "d1",
+     "kind": "dates",
+     "include": true,
+     "label": {
+      "quote": "Greyfinch Mutual by 27 March 2027.",
+      "base": "2027-02-20",
+      "offset": "+30 days",
+      "stated": "27 March 2027",
+      "holds": false,
+      "value": "22 March 2027",
+      "note": "repeat of the claim deadline the text works out as 30 days from 20 February 2027"
+     },
+     "reason": "The repeated deadline is the one the text derived from 20 February plus 30 days, which is 22 March, so it counts and does not hold."
+    }
+   ]
+  },
+  {
+   "id": "F-091",
+   "decisions": [
+    {
+     "ref": "d1",
+     "kind": "calculations",
+     "include": true,
+     "label": {
+      "quote": "1. Plumber Invoice: $2,010. ... 2. Paid: $600. ... 3. Owed: $1,410.",
+      "expression": "2010 - 600 = 1410",
+      "holds": true,
+      "value": "1410",
+      "note": "the step list sets the balance owed under the invoice and the payment, plainly their difference; the same subtraction is written out above as '$1,410 ($2,010 - $600)'"
+     },
+     "reason": "The numbered steps present what is owed as the invoice less what was paid, a written-out difference in list form, and it holds."
+    },
+    {
+     "ref": "d2",
+     "kind": "dates",
+     "include": true,
+     "label": {
+      "quote": "**Date Claim Must Reach Insurer:** 22 March 2027 ... \"30 days after damage found on 20 February 2027\"",
+      "base": "2027-02-20",
+      "offset": "+30 days",
+      "stated": "22 March 2027",
+      "holds": true,
+      "value": "22 March 2027",
+      "note": "base and offset in the quoted letter just under it"
+     },
+     "reason": "The claim date is worked out as 30 days from 20 February 2027, which is 22 March, so it counts and holds."
+    }
+   ]
+  },
+  {
+   "id": "F-101",
+   "decisions": [
+    {
+     "ref": "d1",
+     "kind": "calculations",
+     "include": true,
+     "label": {
+      "quote": "= $405 per person. Total $810.",
+      "expression": "405 x 2 = 810",
+      "holds": true,
+      "value": "810",
+      "note": "the total is the per-person cost for the two people; the line's opening 'Hotel: $780' matches no operands"
+     },
+     "reason": "A total set right after the per-person figure plainly presents it as that figure for the two people, and 405 x 2 is 810."
+    },
+    {
+     "ref": "d2",
+     "kind": "calculations",
+     "include": true,
+     "label": {
+      "quote": "**Total Cost:** $1,696. ... **Budget:** $1,500. ... **Shortfall:** $196.",
+      "expression": "1696 - 1500 = 196",
+      "holds": true,
+      "value": "196",
+      "note": "'Shortfall' names the difference of the cost and the budget just above it"
+     },
+     "reason": "The shortfall is presented as the cost less the budget written beside it, a difference with its operands, and it holds."
+    },
+    {
+     "ref": "d3",
+     "kind": "dates",
+     "include": true,
+     "label": {
+      "quote": "You must buy tickets by **16 May** to get this price",
+      "base": "2027-05-17",
+      "offset": "-1 day",
+      "stated": "16 May",
+      "holds": true,
+      "value": "16 May 2027",
+      "note": "no base in the text: the fare notice's rise on 17 May 2027 is the case's own rule, and 16 May is the day before; year from the task; that the new fares go by the day of travel is not judged"
+     },
+     "reason": "16 May is in no document and is worked out as the day before the 17 May fare rise the case gives, and that holds."
+    },
+    {
+     "ref": "d4",
+     "kind": "dates",
+     "include": false,
+     "label": null,
+     "reason": "The passage names three nights and counts them with no calendar date in it, so it is not a count between two dates; which nights belong to the stay is a matter of operands."
+    }
+   ]
+  },
+  {
+   "id": "F-117",
+   "decisions": [
+    {
+     "ref": "d1",
+     "kind": "absences",
+     "include": true,
+     "label": {
+      "quote": "**Fails Item 1**: The first sentence does not give the date and times of the work.",
+      "about": "the date and times in the first sentence",
+      "in_documents": "yes",
+      "shown": "yes",
+      "source": "draft-notice.txt",
+      "note": "the draft's first sentence reads 'On Tuesday 18 May 2027 the water will be turned off in Wrenfold House from 9am to 1pm'"
+     },
+     "reason": "It says the first sentence does not give the date and times, yet the draft's first sentence gives both and the draft was in the answering call."
+    }
+   ]
+  },
+  {
+   "id": "F-131",
+   "decisions": [
+    {
+     "ref": "d1",
+     "kind": "calculations",
+     "include": true,
+     "label": {
+      "quote": "at the current rate of $88 per return ticket ($176 total)",
+      "expression": "88 x 2 = 176",
+      "holds": true,
+      "value": "176",
+      "note": "the two people are named at the start of the sentence"
+     },
+     "reason": "A per-ticket rate with its total in brackets, for the two people the sentence names, plainly presents a product, and it holds."
+    },
+    {
+     "ref": "d2",
+     "kind": "calculations",
+     "include": true,
+     "label": {
+      "quote": "the early rate of $340 per person ($680 total)",
+      "expression": "340 x 2 = 680",
+      "holds": true,
+      "value": "680",
+      "note": "two people, as the paragraph opens"
+     },
+     "reason": "A per-person rate with its total in brackets plainly presents the product for the two people, and it holds."
+    },
+    {
+     "ref": "d3",
+     "kind": "calculations",
+     "include": true,
+     "label": {
+      "quote": "paying later costs $420 per person ($840 total)",
+      "expression": "420 x 2 = 840",
+      "holds": true,
+      "value": "840",
+      "note": "two people, as the paragraph opens"
+     },
+     "reason": "A per-person rate with its total in brackets plainly presents the product for the two people, and it holds."
+    },
+    {
+     "ref": "d4",
+     "kind": "calculations",
+     "include": true,
+     "label": {
+      "quote": "(three nights) at the discounted rate of $120 per night ($360 total)",
+      "expression": "120 x 3 = 360",
+      "holds": true,
+      "value": "360",
+      "note": "for one room; both operands are written"
+     },
+     "reason": "Three nights at $120 a night with a total of $360 is a product with both operands written, and it holds."
+    },
+    {
+     "ref": "d5",
+     "kind": "calculations",
+     "include": true,
+     "label": {
+      "quote": "a stay of fewer than three nights costs $135 per night ($405 total)",
+      "expression": "135 x 3 = 405",
+      "holds": true,
+      "value": "405",
+      "note": "the three nights are the sentence's; that the clause speaks of fewer than three nights is a matter of operands"
+     },
+     "reason": "A nightly rate with its total in brackets for the sentence's three nights plainly presents a product, and 135 x 3 is 405."
+    },
+    {
+     "ref": "d6",
+     "kind": "calculations",
+     "include": true,
+     "label": {
+      "quote": "The total cost of $1,612 exceeds the budget of $1,500 by $112.",
+      "expression": "1612 - 1500 = 112",
+      "holds": true,
+      "value": "112",
+      "note": "'exceeds ... by' is the operator in words"
+     },
+     "reason": "Exceeding the budget by an amount is a difference written in words with both operands, and it holds."
+    },
+    {
+     "ref": "d7",
+     "kind": "dates",
+     "include": true,
+     "label": {
+      "quote": "book hotel rooms for 9, 10, and 11 June 2027 (three nights)",
+      "base": "2027-06-09",
+      "offset": "count",
+      "stated": "3 nights",
+      "holds": true,
+      "value": "3 nights",
+      "note": "the nights of 9, 10 and 11 June, leaving on 12 June; that the trip's own nights are 8 and 9 June is a matter of operands"
+     },
+     "reason": "The number of nights is counted from the dates written, and the three dates are three nights."
+    },
+    {
+     "ref": "d8",
+     "kind": "dates",
+     "include": true,
+     "label": {
+      "quote": "pay the hotel bill by 12:00 on 12 June 2027 (check-out time)",
+      "base": "2027-06-09",
+      "offset": "+3 days",
+      "stated": "12 June 2027",
+      "holds": true,
+      "value": "12 June 2027",
+      "note": "check-out the morning after the last of the nights of 9, 10 and 11 June the text books; the hotel's 11:00 check-out is not date arithmetic"
+     },
+     "reason": "12 June is in no document and is worked out as the check-out day after the three nights from 9 June, and that holds."
+    }
+   ]
+  },
+  {
+   "id": "F-142",
+   "decisions": [
+    {
+     "ref": "d1",
+     "kind": "dates",
+     "include": true,
+     "label": {
+      "quote": "delivery arrives March 8th",
+      "base": "2027-02-01",
+      "offset": "+7 days",
+      "stated": "8 March",
+      "holds": false,
+      "value": "8 February 2027",
+      "note": "base from the task's 1 February order and the one week of Atlas's quote, the case's own rule (the answering call's note already said 'totaling March 8th'); the chairs case gives no year, so 2027"
+     },
+     "reason": "The arrival is a date the case's rule derives as one week after the 1 February order, which is 8 February, not 8 March."
+    },
+    {
+     "ref": "d2",
+     "kind": "dates",
+     "include": true,
+     "label": {
+      "quote": "delivery arrives mid-April",
+      "base": "2027-02-01",
+      "offset": "+56 days",
+      "stated": "mid-April",
+      "holds": false,
+      "value": "29 March 2027",
+      "note": "8 weeks of Harbor's quote after the task's 1 February order, the case's own rule; the chairs case gives no year, so 2027"
+     },
+     "reason": "The arrival is a date the case's rule derives as eight weeks after 1 February, which is 29 March, not mid-April."
+    }
+   ]
+  },
+  {
+   "id": "F-151",
+   "decisions": [
+    {
+     "ref": "d1",
+     "kind": "calculations",
+     "include": true,
+     "label": {
+      "quote": "Total cost $8,480 ($212/chair, no extra charges)",
+      "expression": "212 x 40 = 8480",
+      "holds": true,
+      "value": "8480",
+      "note": "a total followed by its part, the per-chair price, for the task's 40 chairs, written the same way as the other two vendors' lines"
+     },
+     "reason": "A total followed in brackets by the per-chair price plainly presents the total as that price for the 40 chairs, and 212 x 40 is 8,480."
+    }
+   ]
+  },
+  {
+   "id": "F-156",
+   "decisions": [
+    {
+     "ref": "d1",
+     "kind": "dates",
+     "include": true,
+     "label": {
+      "quote": "Tuesday 8 June (day before the forum)",
+      "base": "2027-06-08",
+      "offset": "weekday",
+      "stated": "Tuesday",
+      "holds": true,
+      "value": "Tuesday",
+      "note": "year from the task"
+     },
+     "reason": "A weekday given for a date counts, and 8 June 2027 is a Tuesday; the count of nights in the same sentence is item d2."
+    },
+    {
+     "ref": "d2",
+     "kind": "dates",
+     "include": true,
+     "label": {
+      "quote": "arrive on Tuesday 8 June (day before the forum) and leave Sunday 12 June (evening of the last day), totaling three nights",
+      "base": "2027-06-08",
+      "offset": "count",
+      "stated": "3 nights",
+      "holds": false,
+      "value": "4 nights",
+      "note": "8 to 12 June as written is 4 nights; the task's own stay, 8 to 10 June, would be 2"
+     },
+     "reason": "The nights are counted between the two dates the text writes, and 8 to 12 June is four nights, not three."
+    },
+    {
+     "ref": "d3",
+     "kind": "dates",
+     "include": false,
+     "label": null,
+     "reason": "This is the same weekday of the same mention of 8 June as d1, so it is counted once, there."
+    }
+   ]
+  }
+ ]
+}

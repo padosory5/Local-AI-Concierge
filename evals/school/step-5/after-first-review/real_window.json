@@ -1,0 +1,405 @@
+{
+ "home": "C:\\Users\\pados\\AppData\\Local\\Temp\\noir-school-step-5-96l23smn",
+ "the stand-in calendar": "http://127.0.0.1:62711",
+ "first": {
+  "part": "first",
+  "steps": [
+   {
+    "what": "open the fold",
+    "seen": "pressed"
+   },
+   {
+    "what": "fold it again",
+    "seen": "pressed"
+   },
+   {
+    "what": "Hide it from Home",
+    "seen": "pressed"
+   },
+   {
+    "what": "Paste a course's list",
+    "seen": "pressed"
+   },
+   {
+    "what": "choose BIO 201",
+    "seen": "BIO 201"
+   },
+   {
+    "what": "paste the list",
+    "seen": "pasted"
+   },
+   {
+    "what": "Add them",
+    "seen": "pressed"
+   },
+   {
+    "what": "tick the essay",
+    "seen": "pressed"
+   },
+   {
+    "what": "Make a Space for each course",
+    "seen": "pressed"
+   },
+   {
+    "what": "Make the Spaces",
+    "seen": "pressed"
+   },
+   {
+    "what": "Start on it, Homework 7",
+    "seen": "pressed"
+   },
+   {
+    "what": "Cancel",
+    "seen": "pressed"
+   }
+  ],
+  "pictures": {
+   "1_home_the_week_and_a_class_that_repeats.png": {
+    "drawn by the window": true,
+    "share in the page's own colours": 0.94,
+    "share that is dark": 0.98,
+    "kept": true
+   },
+   "2_the_lecture_hidden_from_home.png": {
+    "drawn by the window": true,
+    "share in the page's own colours": 0.95,
+    "share that is dark": 0.98,
+    "kept": true
+   },
+   "3_a_gradescope_list_read_before_it_is_kept.png": {
+    "drawn by the window": true,
+    "share in the page's own colours": 0.25,
+    "share that is dark": 0.98,
+    "kept": true
+   },
+   "4_home_with_canvas_and_gradescope.png": {
+    "drawn by the window": true,
+    "share in the page's own colours": 0.93,
+    "share that is dark": 0.98,
+    "kept": true
+   },
+   "5_the_essay_ticked_done.png": {
+    "drawn by the window": true,
+    "share in the page's own colours": 0.93,
+    "share that is dark": 0.98,
+    "kept": true
+   },
+   "6_bio_201_space_with_both_lists.png": {
+    "drawn by the window": true,
+    "share in the page's own colours": 0.95,
+    "share that is dark": 0.98,
+    "kept": true
+   },
+   "7_start_on_it_from_a_pasted_list.png": {
+    "drawn by the window": true,
+    "share in the page's own colours": 0.35,
+    "share that is dark": 0.98,
+    "kept": true
+   }
+  },
+  "checks": {
+   "1. the week's summary": {
+    "summary": [
+     "This week: 5 to hand in",
+     "Problem set 9 is due today, Reading response 4 tomorrow at 09:00, Lab report 3 on Wednesday, and 2 more this week. Nothing is shown as overdue from Canvas's calendar link: it can't tell what you've handed in, so tick Done when you have.",
+     "5 to hand in · 5 calendar events · 0 done"
+    ],
+    "folds": [
+     "1 calendar event",
+     "4 calendar events"
+    ],
+    "offer": [
+     "“Lecture” in BIO 201 is on your list 17 times. It looks like something that repeats. | Hidden in Noir only: Canvas keeps it, and you can show it again. | Hide it from Home | Keep it"
+    ],
+    "badge": [
+     "5 to do"
+    ],
+    "rows": [
+     "Problem set 9",
+     "Reading response 4",
+     "Lab report 3",
+     "Quiz 6",
+     "Essay draft"
+    ],
+    "holds": true
+   },
+   "2. folded and unfolded": {
+    "unfolded": [
+     "Problem set 9",
+     "Lecture",
+     "Reading response 4",
+     "Lab report 3",
+     "Quiz 6",
+     "Essay draft"
+    ],
+    "folded again": [
+     "Problem set 9",
+     "Reading response 4",
+     "Lab report 3",
+     "Quiz 6",
+     "Essay draft"
+    ],
+    "holds": true
+   },
+   "3. hidden from Home": {
+    "line": [
+     "Hidden from Home: Lecture, BIO 201 (17) | Show again"
+    ],
+    "offers": [],
+    "kept": [
+     [
+      "canvas",
+      "BIO 201",
+      "Lecture"
+     ]
+    ],
+    "folds": [
+     "1 calendar event"
+    ],
+    "holds": true
+   },
+   "4. a pasted list": {
+    "card before": [],
+    "courses offered": [
+     "BIO 201",
+     "ENGL 110",
+     "MATH 240",
+     "Another course"
+    ],
+    "read": [
+     "Found 3 assignments with a due date.",
+     "Lab report 3 · Wed 23:59 | Quiz 6 · Sat 17:00 | Homework 7 · Thu 17:00",
+     "1 is already on Canvas (Lab report 3), so it's shown once.",
+     "Quiz 6 is also on Canvas, due Fri 25 Dec, 14:00: both are shown, since the dates don't agree.",
+     "1 line had no due date and was left out: Lab report 4."
+    ],
+    "toast": "Added 3 assignments for BIO 201.",
+    "kept": {
+     "BIO 201": {
+      "when": "2026-12-21T09:13:29Z",
+      "count": 3,
+      "of": "canvas"
+     }
+    },
+    "holds": true
+   },
+   "5. shown once, or twice": {
+    "Lab report 3": [
+     {
+      "title": "Lab report 3",
+      "tags": [
+       "Handed in",
+       "Canvas · Gradescope"
+      ],
+      "sub": "BIO 201 · Wed 23:59 · as pasted 01:13",
+      "tick": null
+     }
+    ],
+    "Quiz 6": [
+     {
+      "title": "Quiz 6",
+      "tags": [
+       "Canvas"
+      ],
+      "sub": "BIO 201 · Fri 14:00 · also on Gradescope, due Sat 26 Dec, 17:00",
+      "tick": "false"
+     },
+     {
+      "title": "Quiz 6",
+      "tags": [
+       "Not handed in",
+       "Gradescope"
+      ],
+      "sub": "BIO 201 · Sat 17:00 · also on Canvas, due Fri 25 Dec, 14:00 · as pasted 01:13",
+      "tick": "false"
+     }
+    ],
+    "Homework 7": [
+     {
+      "title": "Homework 7",
+      "tags": [
+       "Not handed in",
+       "Gradescope"
+      ],
+      "sub": "BIO 201 · Thu 17:00 · as pasted 01:13",
+      "tick": "false"
+     }
+    ],
+    "source": [
+     "Canvas · read 01:13 · Gradescope pasted 01:13"
+    ],
+    "holds": true
+   },
+   "6. done, in Noir": {
+    "essay": [
+     {
+      "title": "Essay draft",
+      "tags": [
+       "Done"
+      ],
+      "sub": "ENGL 110 · Sat",
+      "tick": "true"
+     }
+    ],
+    "summary before": [
+     "This week: 6 to hand in",
+     "Problem set 9 is due today, Reading response 4 tomorrow at 09:00, Homework 7 on Thursday at 17:00, and 3 more this week. Nothing is shown as overdue from Canvas's calendar link: it can't tell what you've handed in, so tick Done when you have.",
+     "6 to hand in · 1 calendar event · 1 done"
+    ],
+    "summary after": [
+     "This week: 5 to hand in",
+     "Problem set 9 is due today, Reading response 4 tomorrow at 09:00, Homework 7 on Thursday at 17:00, and 2 more this week. Nothing is shown as overdue from Canvas's calendar link: it can't tell what you've handed in, so tick Done when you have.",
+     "5 to hand in · 1 calendar event · 2 done"
+    ],
+    "kept": [
+     "canvas:feed:event-assignment-5"
+    ],
+    "holds": true
+   },
+   "7. the course's Space": {
+    "sheet": [
+     "BIO 201 | No folder yet | Choose a folder",
+     "ENGL 110 | No folder yet | Choose a folder",
+     "MATH 240 | No folder yet | Choose a folder"
+    ],
+    "head": [
+     "Due in BIO 201"
+    ],
+    "rows": [
+     "Lab report 3",
+     "Homework 7",
+     "Quiz 6",
+     "Quiz 6"
+    ],
+    "folds": [
+     "1 calendar event",
+     "3 calendar events"
+    ],
+    "holds": true
+   },
+   "8. start on it": {
+    "said": [
+     "Its instructions are in Gradescope: Noir has only its title and when it is due, from the list you pasted. Paste them here, or add them as a file."
+    ],
+    "written in": "Set out what this assignment asks, from its instructions alone: what to hand in and in what form, by when, how it is marked, and what it draws on (lectures, readings, data). Then list the steps to do it, in order. Where the instructions leave something out, say it is not said. Do not do the assignment itself.\n\nHomework 7, for BIO 201. Due Thu 17:00.",
+    "space": true,
+    "asked of the calendar": 0,
+    "holds": true
+   },
+   "9. what else": {
+    "errors": [],
+    "link in a file": [],
+    "asked": [
+     {
+      "path": "the calendar link",
+      "method": "GET"
+     },
+     {
+      "path": "the calendar link",
+      "method": "GET"
+     },
+     {
+      "path": "the calendar link",
+      "method": "GET"
+     }
+    ],
+    "holds": true
+   }
+  },
+  "connected before the window opened": {
+   "ok": true,
+   "found": "25 dates in your calendar"
+  },
+  "errors on the page": [],
+  "ran to its end": true,
+  "every check holds": true,
+  "asked of the stand-in": [
+   {
+    "path": "the calendar link",
+    "method": "GET"
+   },
+   {
+    "path": "the calendar link",
+    "method": "GET"
+   },
+   {
+    "path": "the calendar link",
+    "method": "GET"
+   }
+  ],
+  "links opened": []
+ },
+ "again": {
+  "part": "again",
+  "steps": [],
+  "pictures": {
+   "8_opened_again_the_essay_moved_and_still_done.png": {
+    "drawn by the window": true,
+    "share in the page's own colours": 0.93,
+    "share that is dark": 0.98,
+    "kept": true
+   }
+  },
+  "checks": {
+   "1. opened again": {
+    "essay": [
+     {
+      "title": "Essay draft",
+      "tags": [
+       "Done"
+      ],
+      "sub": "ENGL 110 · Sun",
+      "tick": "true"
+     }
+    ],
+    "hidden": [
+     "Hidden from Home: Lecture, BIO 201 (17) | Show again"
+    ],
+    "Lab report 3": [
+     {
+      "title": "Lab report 3",
+      "tags": [
+       "Handed in",
+       "Canvas · Gradescope"
+      ],
+      "sub": "BIO 201 · Wed 23:59 · as pasted 01:13",
+      "tick": null
+     }
+    ],
+    "Quiz 6": [
+     {
+      "title": "Quiz 6",
+      "tags": [
+       "Canvas"
+      ],
+      "sub": "BIO 201 · Fri 14:00 · also on Gradescope, due Sat 26 Dec, 17:00",
+      "tick": "false"
+     },
+     {
+      "title": "Quiz 6",
+      "tags": [
+       "Not handed in",
+       "Gradescope"
+      ],
+      "sub": "BIO 201 · Sat 17:00 · also on Canvas, due Fri 25 Dec, 14:00 · as pasted 01:13",
+      "tick": "false"
+     }
+    ],
+    "errors": [],
+    "read again": 1,
+    "link in a file": [],
+    "holds": true
+   }
+  },
+  "errors on the page": [],
+  "ran to its end": true,
+  "every check holds": true,
+  "asked of the stand-in": [
+   {
+    "path": "the calendar link",
+    "method": "GET"
+   }
+  ],
+  "links opened": []
+ }
+}

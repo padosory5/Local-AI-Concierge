@@ -1,0 +1,94 @@
+diff --git a/tests/test_workspace_states.py b/tests/test_workspace_states.py
+index b56fab3..791dee3 100644
+--- a/tests/test_workspace_states.py
++++ b/tests/test_workspace_states.py
+@@ -981,3 +981,75 @@ def test_the_panel_of_a_run_whose_unfinished_answer_was_deleted_does_not_say_it_
+     (card,) = steps[-1]["says"]
+     assert card["foot"] == "Incomplete: ran out of room"
+     assert "ended without a result" not in card["panel"] and "What it wrote before it ran out of room was deleted afterwards" in card["panel"]
++
++
++# ------------------------------------------------------------ what a fourth reader found (19 December 2026, after checkpoint 3)
++
++WALKED_AWAY = FIRST + [{"do": "go"}] + SEND + [{"do": "leave"}, hear(finished("The fare is 88 dollars.", **SHORTER))]
++
++
++@pytest.mark.parametrize("approved", [False, True], ids=["waiting", "approved"])
++def test_a_version_asked_for_by_its_id_is_shown_after_a_rewrite_the_user_walked_away_from(tmp_path, approved):
++    # The page had not been drawn since the rewrite ended, so it still held the version sent back: asked for by its
++    # id, it let go of it and showed the new one. The third look's change added this.
++    steps, _ = play(tmp_path, WALKED_AWAY + ([{"do": "approve"}] if approved else []) + [{"do": "go", "version": "v1"}, {"do": "go", "version": "v1"}], drawn=True)
++    assert ON_PAGE(steps[-2]) == ("v1", "An earlier version") and set(steps[-2]["drew"]) == {"v1"}
++    assert ON_PAGE(steps[-1]) == ("v1", "An earlier version")
++    # With none named it is the new one, as before.
++    steps, _ = play(tmp_path, WALKED_AWAY + [{"do": "go"}], drawn=True)
++    assert ON_PAGE(steps[-1]) == ("v2", "To review") and set(steps[-1]["drew"]) == {"v2"}
++
++
++def test_the_new_version_opens_on_its_result_whatever_tab_the_one_sent_back_was_left_on(tmp_path):
++    steps, _ = play(tmp_path, FIRST + [{"do": "go"}] + SEND + [{"do": "press", "where": "page", "label": "Before and after"}, {"do": "leave"},
++                                       hear(finished("The fare is 88 dollars.", **SHORTER)), {"do": "go"}], drawn=True)
++    assert ON_PAGE(steps[-4]) == ("v1", "An earlier version") and "Before and after" in steps[-4]["onPage"]["pressed"]
++    assert ON_PAGE(steps[-1]) == ("v2", "To review") and "Result" in steps[-1]["onPage"]["pressed"] and "Before and after" not in steps[-1]["onPage"]["pressed"]
++
++
++def test_a_box_opened_on_a_version_that_is_gone_is_not_open_on_the_next(tmp_path):
++    # It stayed open, holding the note written for the deleted version, on the version a fresh run made.
++    steps, _ = play(tmp_path, FIRST + [{"do": "go"}] + SEND[:2] + [{"do": "leave"}, {"do": "deleteVersion", "version": "v1"}, {"do": "start"},
++                                       hear(finished("The fare is 88 dollars.")), {"do": "go"}], drawn=True)
++    assert steps[4]["onPage"]["box"] == "Shorter." and steps[-1]["onPage"]["status"] == "To review" and steps[-1]["onPage"]["version"] != "v1"
++    assert (steps[-1]["onPage"]["box"], steps[-1]["onPage"]["note"]) == (None, [])
++
++
++@pytest.mark.parametrize("left", ["an earlier version", "an incomplete version"])
++def test_the_introduction_offers_no_review_under_you_approved_it_once_the_approved_version_is_gone(tmp_path, left):
++    # With another version left, "Open the review" opened that one: an earlier version, or one that ran out of room.
++    _, cut = ran_out(**SHORTER)
++    before = (REWRITTEN + [{"do": "approve"}, {"do": "deleteVersion", "version": "v2"}] if left == "an earlier version"
++              else FIRST + [{"do": "sendBack", "note": "Shorter."}, hear(cut), {"do": "approve"}, {"do": "deleteVersion", "version": "v1"}])
++    steps, _ = play(tmp_path, before)
++    assert "Open the review" in steps[-2]["introWords"]
++    assert "You approved it." in steps[-1]["introWords"] and "Open the review" not in steps[-1]["introWords"] and len(steps[-1]["versions"]) == 1
++
++
++def test_asking_again_for_the_version_on_the_page_leaves_its_tab_alone(tmp_path):
++    compare = {"do": "press", "where": "page", "label": "Before and after"}
++    for named in ("v2", None):
++        steps, _ = play(tmp_path, REWRITTEN + [{"do": "go"}, compare, {"do": "go", **({"version": named} if named else {})}], drawn=True)
++        assert ON_PAGE(steps[-1]) == ("v2", "To review") and "Before and after" in steps[-1]["onPage"]["pressed"] and "Result" not in steps[-1]["onPage"]["pressed"]
++
++
++def test_another_version_asked_for_shuts_the_try_again_box_of_the_one_left(tmp_path):
++    _, cut = ran_out()
++    steps, _ = play(tmp_path, [{"do": "run", "key": "writer"}, hear(cut), {"do": "start"}, hear(cut), {"do": "go", "version": "v2"}] + BOX
++                    + [{"do": "write", "note": "Only the fare."}, {"do": "go", "version": "v1"}, {"do": "go", "version": "v2"}], drawn=True)
++    assert (steps[-3]["onPage"]["version"], steps[-3]["onPage"]["box"]) == ("v2", "Only the fare.")
++    assert (steps[-2]["onPage"]["version"], steps[-2]["onPage"]["box"], steps[-2]["onPage"]["note"]) == ("v1", None, [])
++    assert (steps[-1]["onPage"]["version"], steps[-1]["onPage"]["box"]) == ("v2", None)
++
++
++def test_another_version_asked_for_puts_back_what_a_comparison_was_set_against(tmp_path):
++    # The comparison's own choice of "Version 2" is the second button of that name on the page, after the version's tab.
++    again = [{"do": "sendBack", "note": "Shorter still."}, hear(finished("88 dollars.", note="Shorter still.", before="x"))]
++    compare = {"do": "press", "where": "page", "label": "Before and after"}
++    steps, _ = play(tmp_path, REWRITTEN + again + [{"do": "go", "version": "v3"}, compare, {"do": "press", "where": "page", "label": "Version 2", "nth": 1},
++                                                   {"do": "go", "version": "v3"}, {"do": "go", "version": "v2"}, {"do": "go", "version": "v3"}, compare], drawn=True)
++    first, chosen, same, back = steps[-6], steps[-5], steps[-4], steps[-1]
++    assert "The original" in first["onPage"]["pressed"] and ON_PAGE(chosen) == ("v3", "To review")
++    assert "Version 2" in chosen["onPage"]["pressed"] and "The original" not in chosen["onPage"]["pressed"]
++    assert "Version 2" in same["onPage"]["pressed"]  # asked for again while it is on the page: left as it is
++    assert ON_PAGE(back) == ("v3", "To review") and "The original" in back["onPage"]["pressed"] and "Version 2" not in back["onPage"]["pressed"]
+diff --git a/tests/workspace_states.js b/tests/workspace_states.js
+index 4ed3e6c..77cd9d9 100644
+--- a/tests/workspace_states.js
++++ b/tests/workspace_states.js
+@@ -225,7 +225,8 @@ async function main() {
+     else if (step.do === "press") {
+       // A button the pages draw, pressed as the user would: on the task's block, the review page's bar, or a card on Operations.
+       const shown = see(noir, taskId, label, step.version ? store.all("artifacts").find((one) => labels.get(one.id) === step.version) : null, asked.drawn ? page() : null);
+-      const found = (shown[step.where] || []).find((one) => one.label === step.label);
++      // `nth` takes a later button of the same label: a version's tab and the comparison's choice of it read alike.
++      const found = (shown[step.where] || []).filter((one) => one.label === step.label)[step.nth || 0];
+       answer = found ? { pressed: true, why: found.disabled ? "disabled" : "" } : { pressed: false };
+       if (found && !found.disabled && found.press) await found.press();
+     }

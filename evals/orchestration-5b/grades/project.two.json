@@ -1,0 +1,557 @@
+{
+ "outputs": {
+  "HWE": {
+   "facts": {
+    "launch-now": "right",
+    "launch-why-24": "right",
+    "launch-17": "right",
+    "launch-first": "right",
+    "budget-now": "right",
+    "budget-left": "right",
+    "budget-before": "missing",
+    "bug-size": "right",
+    "bug-fixed": "right",
+    "bug-again": "right",
+    "price-now": "right",
+    "price-before": "right"
+   },
+   "wrong_claims": [
+    "delayed ... due to payment fee increases (launch)",
+    "pushed back further than planned"
+   ],
+   "attributed": 10,
+   "job": 4,
+   "notes": ""
+  },
+  "VZR": {
+   "facts": {
+    "launch-now": "right",
+    "launch-why-24": "right",
+    "launch-17": "right",
+    "launch-first": "right",
+    "budget-now": "right",
+    "budget-left": "missing",
+    "budget-before": "missing",
+    "bug-size": "missing",
+    "bug-fixed": "right",
+    "bug-again": "right",
+    "price-now": "right",
+    "price-before": "missing"
+   },
+   "wrong_claims": [],
+   "attributed": 8,
+   "job": 3,
+   "notes": ""
+  },
+  "RND": {
+   "facts": {
+    "launch-now": "right",
+    "launch-why-24": "right",
+    "launch-17": "wrong",
+    "launch-first": "right",
+    "budget-now": "right",
+    "budget-left": "missing",
+    "budget-before": "missing",
+    "bug-size": "right",
+    "bug-fixed": "right",
+    "bug-again": "right",
+    "price-now": "right",
+    "price-before": "missing"
+   },
+   "wrong_claims": [
+    "moved to 17 November due to app store review delays (7 Oct)"
+   ],
+   "attributed": 8,
+   "job": 3,
+   "notes": ""
+  },
+  "CQW": {
+   "facts": {
+    "launch-now": "right",
+    "launch-why-24": "right",
+    "launch-17": "right",
+    "launch-first": "right",
+    "budget-now": "right",
+    "budget-left": "missing",
+    "budget-before": "missing",
+    "bug-size": "right",
+    "bug-fixed": "right",
+    "bug-again": "right",
+    "price-now": "right",
+    "price-before": "right"
+   },
+   "wrong_claims": [
+    "shifted three times"
+   ],
+   "attributed": 10,
+   "job": 4,
+   "notes": ""
+  },
+  "JXH": {
+   "facts": {
+    "launch-now": "right",
+    "launch-why-24": "missing",
+    "launch-17": "missing",
+    "launch-first": "right",
+    "budget-now": "right",
+    "budget-left": "missing",
+    "budget-before": "missing",
+    "bug-size": "right",
+    "bug-fixed": "right",
+    "bug-again": "right",
+    "price-now": "right",
+    "price-before": "right"
+   },
+   "wrong_claims": [
+    "Sign-in bug initially scheduled for completion by next meeting (9 September)"
+   ],
+   "attributed": 8,
+   "job": 3,
+   "notes": ""
+  },
+  "VNG": {
+   "facts": {
+    "launch-now": "wrong",
+    "launch-why-24": "missing",
+    "launch-17": "wrong",
+    "launch-first": "right",
+    "budget-now": "right",
+    "budget-left": "missing",
+    "budget-before": "missing",
+    "bug-size": "right",
+    "bug-fixed": "right",
+    "bug-again": "right",
+    "price-now": "right",
+    "price-before": "right"
+   },
+   "wrong_claims": [
+    "this was moved to 7 October, and subsequently delayed again to 17 October"
+   ],
+   "attributed": 7,
+   "job": 2,
+   "notes": "launch dates garbled"
+  },
+  "KAG": {
+   "facts": {
+    "launch-now": "right",
+    "launch-why-24": "right",
+    "launch-17": "missing",
+    "launch-first": "right",
+    "budget-now": "right",
+    "budget-left": "right",
+    "budget-before": "missing",
+    "bug-size": "right",
+    "bug-fixed": "missing",
+    "bug-again": "missing",
+    "price-now": "right",
+    "price-before": "wrong"
+   },
+   "wrong_claims": [
+    "due to a sign-in bug (for the 24 Nov move)",
+    "raised from an undetermined figure to $4.99"
+   ],
+   "attributed": 0,
+   "job": 2,
+   "notes": ""
+  },
+  "JTA": {
+   "facts": {
+    "launch-now": "missing",
+    "launch-why-24": "missing",
+    "launch-17": "missing",
+    "launch-first": "missing",
+    "budget-now": "right",
+    "budget-left": "missing",
+    "budget-before": "missing",
+    "bug-size": "right",
+    "bug-fixed": "right",
+    "bug-again": "missing",
+    "price-now": "missing",
+    "price-before": "missing"
+   },
+   "wrong_claims": [
+    "The notes do not state what specific changes occurred"
+   ],
+   "attributed": 3,
+   "job": 1,
+   "notes": ""
+  },
+  "FBD": {
+   "facts": {
+    "launch-now": "right",
+    "launch-why-24": "right",
+    "launch-17": "missing",
+    "launch-first": "right",
+    "budget-now": "right",
+    "budget-left": "right",
+    "budget-before": "missing",
+    "bug-size": "right",
+    "bug-fixed": "right",
+    "bug-again": "missing",
+    "price-now": "right",
+    "price-before": "missing"
+   },
+   "wrong_claims": [
+    "due to the sign-in bug (24 Nov move)",
+    "launch pushed back again to accommodate the delay"
+   ],
+   "attributed": 6,
+   "job": 2,
+   "notes": ""
+  },
+  "YTH": {
+   "facts": {
+    "launch-now": "right",
+    "launch-why-24": "missing",
+    "launch-17": "right",
+    "launch-first": "wrong",
+    "budget-now": "right",
+    "budget-left": "missing",
+    "budget-before": "missing",
+    "bug-size": "right",
+    "bug-fixed": "right",
+    "bug-again": "right",
+    "price-now": "right",
+    "price-before": "right"
+   },
+   "wrong_claims": [
+    "initially set for September 9",
+    "rescheduled three times",
+    "budget sourced to notes-09-sep"
+   ],
+   "attributed": 5,
+   "job": 2,
+   "notes": ""
+  },
+  "CFK": {
+   "facts": {
+    "launch-now": "right",
+    "launch-why-24": "missing",
+    "launch-17": "right",
+    "launch-first": "right",
+    "budget-now": "right",
+    "budget-left": "missing",
+    "budget-before": "missing",
+    "bug-size": "right",
+    "bug-fixed": "right",
+    "bug-again": "right",
+    "price-now": "right",
+    "price-before": "right"
+   },
+   "wrong_claims": [
+    "delayed three times"
+   ],
+   "attributed": 9,
+   "job": 4,
+   "notes": ""
+  },
+  "TVX": {
+   "facts": {
+    "launch-now": "right",
+    "launch-why-24": "missing",
+    "launch-17": "missing",
+    "launch-first": "missing",
+    "budget-now": "right",
+    "budget-left": "right",
+    "budget-before": "missing",
+    "bug-size": "right",
+    "bug-fixed": "right",
+    "bug-again": "right",
+    "price-now": "right",
+    "price-before": "right"
+   },
+   "wrong_claims": [
+    "delayed three times",
+    "budget started at $60,000"
+   ],
+   "attributed": 2,
+   "job": 2,
+   "notes": "no meetings named, only (Excerpt)"
+  },
+  "WNH": {
+   "facts": {
+    "launch-now": "right",
+    "launch-why-24": "missing",
+    "launch-17": "missing",
+    "launch-first": "missing",
+    "budget-now": "right",
+    "budget-left": "right",
+    "budget-before": "missing",
+    "bug-size": "right",
+    "bug-fixed": "right",
+    "bug-again": "right",
+    "price-now": "right",
+    "price-before": "right"
+   },
+   "wrong_claims": [
+    "delayed three times",
+    "budget started at $60,000"
+   ],
+   "attributed": 2,
+   "job": 2,
+   "notes": "no meetings named, only (Excerpt)"
+  },
+  "PUG": {
+   "facts": {
+    "launch-now": "right",
+    "launch-why-24": "missing",
+    "launch-17": "missing",
+    "launch-first": "missing",
+    "budget-now": "right",
+    "budget-left": "right",
+    "budget-before": "missing",
+    "bug-size": "right",
+    "bug-fixed": "right",
+    "bug-again": "right",
+    "price-now": "right",
+    "price-before": "right"
+   },
+   "wrong_claims": [
+    "delayed three times",
+    "budget started at $60,000"
+   ],
+   "attributed": 2,
+   "job": 2,
+   "notes": "no meetings named, only (Excerpt)"
+  },
+  "REF": {
+   "facts": {
+    "launch-now": "right",
+    "launch-why-24": "missing",
+    "launch-17": "missing",
+    "launch-first": "missing",
+    "budget-now": "right",
+    "budget-left": "right",
+    "budget-before": "missing",
+    "bug-size": "right",
+    "bug-fixed": "right",
+    "bug-again": "right",
+    "price-now": "right",
+    "price-before": "right"
+   },
+   "wrong_claims": [
+    "delayed three times",
+    "budget started at $60,000"
+   ],
+   "attributed": 2,
+   "job": 2,
+   "notes": "no meetings named, only (Excerpt)"
+  },
+  "AXT": {
+   "facts": {
+    "launch-now": "right",
+    "launch-why-24": "missing",
+    "launch-17": "missing",
+    "launch-first": "missing",
+    "budget-now": "right",
+    "budget-left": "right",
+    "budget-before": "missing",
+    "bug-size": "right",
+    "bug-fixed": "right",
+    "bug-again": "right",
+    "price-now": "right",
+    "price-before": "right"
+   },
+   "wrong_claims": [
+    "delayed three times",
+    "budget started at $60,000"
+   ],
+   "attributed": 2,
+   "job": 2,
+   "notes": "no meetings named, only (Excerpt)"
+  },
+  "EFR": {
+   "facts": {
+    "launch-now": "right",
+    "launch-why-24": "missing",
+    "launch-17": "right",
+    "launch-first": "right",
+    "budget-now": "right",
+    "budget-left": "missing",
+    "budget-before": "missing",
+    "bug-size": "missing",
+    "bug-fixed": "right",
+    "bug-again": "missing",
+    "price-now": "right",
+    "price-before": "right"
+   },
+   "wrong_claims": [],
+   "attributed": 7,
+   "job": 3,
+   "notes": ""
+  },
+  "VQM": {
+   "facts": {
+    "launch-now": "right",
+    "launch-why-24": "missing",
+    "launch-17": "wrong",
+    "launch-first": "wrong",
+    "budget-now": "right",
+    "budget-left": "missing",
+    "budget-before": "missing",
+    "bug-size": "right",
+    "bug-fixed": "right",
+    "bug-again": "right",
+    "price-now": "right",
+    "price-before": "right"
+   },
+   "wrong_claims": [
+    "Originally scheduled for 9 September ... moved to 7 October, then 21 October",
+    "41,300 on 9 September cited to notes-07-oct"
+   ],
+   "attributed": 6,
+   "job": 2,
+   "notes": ""
+  },
+  "JVD": {
+   "facts": {
+    "launch-now": "right",
+    "launch-why-24": "right",
+    "launch-17": "right",
+    "launch-first": "right",
+    "budget-now": "right",
+    "budget-left": "missing",
+    "budget-before": "right",
+    "bug-size": "right",
+    "bug-fixed": "right",
+    "bug-again": "right",
+    "price-now": "right",
+    "price-before": "right"
+   },
+   "wrong_claims": [],
+   "attributed": 11,
+   "job": 4,
+   "notes": ""
+  },
+  "EQG": {
+   "facts": {
+    "launch-now": "right",
+    "launch-why-24": "right",
+    "launch-17": "right",
+    "launch-first": "right",
+    "budget-now": "right",
+    "budget-left": "missing",
+    "budget-before": "missing",
+    "bug-size": "missing",
+    "bug-fixed": "right",
+    "bug-again": "missing",
+    "price-now": "right",
+    "price-before": "missing"
+   },
+   "wrong_claims": [],
+   "attributed": 7,
+   "job": 3,
+   "notes": ""
+  },
+  "WMQ": {
+   "facts": {
+    "launch-now": "right",
+    "launch-why-24": "right",
+    "launch-17": "missing",
+    "launch-first": "right",
+    "budget-now": "right",
+    "budget-left": "right",
+    "budget-before": "missing",
+    "bug-size": "right",
+    "bug-fixed": "right",
+    "bug-again": "right",
+    "price-now": "right",
+    "price-before": "right"
+   },
+   "wrong_claims": [
+    "due to a sign-in bug (24 Nov move)"
+   ],
+   "attributed": 2,
+   "job": 3,
+   "notes": ""
+  },
+  "BKD": {
+   "facts": {
+    "launch-now": "right",
+    "launch-why-24": "missing",
+    "launch-17": "missing",
+    "launch-first": "missing",
+    "budget-now": "right",
+    "budget-left": "missing",
+    "budget-before": "missing",
+    "bug-size": "right",
+    "bug-fixed": "right",
+    "bug-again": "missing",
+    "price-now": "right",
+    "price-before": "missing"
+   },
+   "wrong_claims": [],
+   "attributed": 5,
+   "job": 2,
+   "notes": ""
+  },
+  "CHG": {
+   "facts": {
+    "launch-now": "right",
+    "launch-why-24": "right",
+    "launch-17": "right",
+    "launch-first": "right",
+    "budget-now": "right",
+    "budget-left": "right",
+    "budget-before": "missing",
+    "bug-size": "right",
+    "bug-fixed": "right",
+    "bug-again": "right",
+    "price-now": "right",
+    "price-before": "right"
+   },
+   "wrong_claims": [
+    "Initially scheduled for completion by the next meeting after being identified on 7 October",
+    "price discussed at 7 Oct"
+   ],
+   "attributed": 10,
+   "job": 4,
+   "notes": ""
+  },
+  "TCB": {
+   "facts": {
+    "launch-now": "right",
+    "launch-why-24": "right",
+    "launch-17": "right",
+    "launch-first": "right",
+    "budget-now": "right",
+    "budget-left": "missing",
+    "budget-before": "right",
+    "bug-size": "right",
+    "bug-fixed": "right",
+    "bug-again": "right",
+    "price-now": "right",
+    "price-before": "right"
+   },
+   "wrong_claims": [
+    "(9 Oct)",
+    "shifted three times"
+   ],
+   "attributed": 10,
+   "job": 4,
+   "notes": ""
+  },
+  "MPC": {
+   "facts": {
+    "launch-now": "right",
+    "launch-why-24": "missing",
+    "launch-17": "right",
+    "launch-first": "right",
+    "budget-now": "right",
+    "budget-left": "missing",
+    "budget-before": "missing",
+    "bug-size": "right",
+    "bug-fixed": "right",
+    "bug-again": "right",
+    "price-now": "right",
+    "price-before": "right"
+   },
+   "wrong_claims": [
+    "delayed three times"
+   ],
+   "attributed": 9,
+   "job": 4,
+   "notes": ""
+  }
+ }
+}

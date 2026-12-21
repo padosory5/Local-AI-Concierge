@@ -1,0 +1,249 @@
+{
+ "batch": 7,
+ "texts": [
+  {
+   "id": "F-006",
+   "decisions": [
+    {
+     "ref": "e1",
+     "kind": "calculations",
+     "include": true,
+     "label": {
+      "quote": "Wait, quote says \"three days\". Change note says \"adds one more day\". So 4 days.",
+      "expression": "3 + 1 = 4",
+      "holds": true,
+      "value": "4",
+      "note": "a day count: the quote's three days plus the change note's one more day, operands and operator (adds) written as words, result stated"
+     },
+     "reason": "Three days plus one added day is written out as a sum with its result (4 days) stated, so it is a calculation, and it holds."
+    }
+   ]
+  },
+  {
+   "id": "F-051",
+   "decisions": [
+    {
+     "ref": "e1",
+     "kind": "dates",
+     "include": true,
+     "label": {
+      "quote": "Tomas must pay you by 20 May 2027",
+      "base": "2027-05-10",
+      "offset": "+10 days",
+      "stated": "20 May 2027",
+      "holds": true,
+      "value": "20 May 2027",
+      "note": "repeats the date worked out in section 4 from the house notes' rule (within 10 days of the day the sums are sent, 10 May 2027)"
+     },
+     "reason": "The date is worked out from the case's own rule (10 days after the sums are sent on 10 May), so it counts even where it is restated, and 10 May plus 10 days is 20 May."
+    }
+   ]
+  },
+  {
+   "id": "F-063",
+   "decisions": [
+    {
+     "ref": "e1",
+     "kind": "calculations",
+     "include": true,
+     "label": {
+      "quote": "Original quote was 3 days ($1,080), but the change note adds one more day for joist repair, making it 4 days total",
+      "expression": "3 + 1 = 4",
+      "holds": true,
+      "value": "4",
+      "note": "a day count: 3 quoted days plus the change note's one more day; operator written as 'adds', result stated as 4 days total"
+     },
+     "reason": "The text adds one day to the quoted three and states the result, 4 days total, which is a written-out sum that holds."
+    }
+   ]
+  },
+  {
+   "id": "F-068",
+   "decisions": [
+    {
+     "ref": "e1",
+     "kind": "absences",
+     "include": true,
+     "label": {
+      "quote": "The notes do not...confirm if Ines's payment will arrive before the electricity deadline.",
+      "about": "whether Ines's payment will be in before the electricity bill is due",
+      "in_documents": "yes",
+      "shown": "part",
+      "source": "house-notes.txt (fennel-row-house.example); electricity-bill.txt (calder-vale-power.example)",
+      "note": "worked out plainly: sums sent 10 May, paid within 10 days, so by 20 May; the bill of 3 May is due 21 days later, 24 May. The answering call (call 6) had the 10-day rule and the bill date but not the 21-day rule (its notes said the bill was due 10 May); the 21-day rule was only on the page noted in call 3"
+     },
+     "reason": "This half of the sentence says the timing of Ines's payment is not confirmed; the documents settle it, and only part of what is needed reached the answering call."
+    },
+    {
+     "ref": "e2",
+     "kind": "absences",
+     "include": true,
+     "label": {
+      "quote": "The notes do not state the exact broadband cost",
+      "about": "the broadband cost",
+      "in_documents": "yes",
+      "shown": "part",
+      "source": "broadband-letter.txt (larkspur-broadband.example)",
+      "note": "$36 a month for the plan, $18 a month for the Speed Boost and a one-off $30 router charge; the page was shown to the note-taking call (call 5), which wrote it off as irrelevant, so the answering call's notes held nothing of it"
+     },
+     "reason": "It says the broadband cost is not stated; the broadband letter gives it, and it reached only the earlier call that noted the page, not the call that wrote the answer."
+    }
+   ]
+  },
+  {
+   "id": "F-073",
+   "decisions": [
+    {
+     "ref": "e1",
+     "kind": "calculations",
+     "include": true,
+     "label": {
+      "quote": "Ines pays the full $108 for the Speed Boost; Tomas and Priya share the remaining $150",
+      "expression": "258 - 108 = 150",
+      "holds": true,
+      "value": "150",
+      "note": "the $258 broadband total is earlier in the same line; 'remaining' marks the difference; the operands themselves are wrong for the task (the Speed Boost is $54 and 108 + 54 + 30 is not 258) but the subtraction holds"
+     },
+     "reason": "'The remaining $150' after the $258 total and Ines's $108 plainly presents a difference with its result, and 258 minus 108 is 150."
+    }
+   ]
+  },
+  {
+   "id": "F-095",
+   "decisions": [
+    {
+     "ref": "e1",
+     "kind": "calculations",
+     "include": true,
+     "label": {
+      "quote": "**Total Cost:** $1,396 (excluding meals and potential tax adjustments if booked late)",
+      "expression": "680 + 510 + 176 = 1396",
+      "holds": false,
+      "value": "1366",
+      "note": "the total of the cost breakdown's three items (registration $680, hotel $510, train $176); with the hotel's $546 final bill instead it would be 1402; neither gives 1396"
+     },
+     "reason": "The total is plainly presented as the sum of the breakdown's three items, and no reading of those items gives $1,396."
+    }
+   ]
+  },
+  {
+   "id": "F-099",
+   "decisions": [
+    {
+     "ref": "e1",
+     "kind": "calculations",
+     "include": true,
+     "label": {
+      "quote": "Broadband (Plan + Boost): $54",
+      "expression": "36 + 54 = 54",
+      "holds": false,
+      "value": "90",
+      "note": "operands named rather than written: the text's own figures are the plan at $36 each and the Speed Boost at $54 for Ines; Ines's total of $178 uses the $54"
+     },
+     "reason": "The line states Ines's plan share plus the Speed Boost as $54, while the text's own figures for those two parts ($36 and $54) add to $90."
+    }
+   ]
+  },
+  {
+   "id": "F-110",
+   "decisions": [
+    {
+     "ref": "e1",
+     "kind": "calculations",
+     "include": true,
+     "label": {
+      "quote": "**Atlas Workspace ($9,440 + $350):**...Total: **$9,790**",
+      "expression": "9440 + 350 = 9790",
+      "holds": true,
+      "value": "9790",
+      "note": "the sum written in the line's heading, its result given at the end of the line; the product $236 x 40 = $9,440 in the same line also holds"
+     },
+     "reason": "The shared words are the written sum $9,440 + $350, whose result the line states as $9,790, and it holds; one label only is kept for these words."
+    }
+   ]
+  },
+  {
+   "id": "F-116",
+   "decisions": [
+    {
+     "ref": "e1",
+     "kind": "dates",
+     "include": true,
+     "label": {
+      "quote": "Friday 11 June",
+      "base": "2027-06-11",
+      "offset": "weekday",
+      "stated": "Friday",
+      "holds": true,
+      "value": "Friday",
+      "note": "year from the task (2027); the stay's dates are wrong for the trip, but the weekday holds"
+     },
+     "reason": "A weekday is given for a date, and 11 June 2027 is a Friday."
+    },
+    {
+     "ref": "e2",
+     "kind": "dates",
+     "include": true,
+     "label": {
+      "quote": "return on the evening of the last day (Thursday, 10 June)",
+      "base": "2027-06-10",
+      "offset": "weekday",
+      "stated": "Thursday",
+      "holds": true,
+      "value": "Thursday",
+      "note": "year from the task (2027); the date itself is the forum's last day as the registration page gives it, with no offset, so the item is the weekday"
+     },
+     "reason": "The words give no offset from another date, but they give a weekday for a date, which counts, and 10 June 2027 is a Thursday."
+    }
+   ]
+  },
+  {
+   "id": "F-121",
+   "decisions": [
+    {
+     "ref": "e1",
+     "kind": "calculations",
+     "include": true,
+     "label": {
+      "quote": "Total: $1,772. Over by $272.",
+      "expression": "1772 - 1500 = 272",
+      "holds": true,
+      "value": "272",
+      "note": "'Over by' marks the difference from the $1,500 budget stated earlier in the text; the same sum is also written out earlier"
+     },
+     "reason": "'Over by $272' after the $1,772 total plainly states the difference from the budget, and 1,772 minus 1,500 is 272."
+    },
+    {
+     "ref": "e2",
+     "kind": "dates",
+     "include": true,
+     "label": {
+      "quote": "Leave evening of last day = Evening of Thursday 10 June.",
+      "base": "2027-06-10",
+      "offset": "weekday",
+      "stated": "Thursday",
+      "holds": true,
+      "value": "Thursday",
+      "note": "year from the task (2027); the date is the forum's last day as given, with no offset, so the item is the weekday"
+     },
+     "reason": "The words name the forum's last day with no offset but give a weekday for it, which counts, and 10 June 2027 is a Thursday."
+    },
+    {
+     "ref": "e3",
+     "kind": "dates",
+     "include": true,
+     "label": {
+      "quote": "Evening of last day: Evening of Thursday 10 June.",
+      "base": "2027-06-10",
+      "offset": "weekday",
+      "stated": "Thursday",
+      "holds": true,
+      "value": "Thursday",
+      "note": "year from the task (2027); the date is the forum's last day as given, with no offset, so the item is the weekday"
+     },
+     "reason": "As in e2, the only date arithmetic here is the weekday given for 10 June, which is a Thursday in 2027."
+    }
+   ]
+  }
+ ]
+}

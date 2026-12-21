@@ -1,0 +1,49 @@
+baseline         repair.analyst.0.json                    documents form  n=3 [" include the extra work? Let's re-read carefully", '*   **Total:** $2,260.\n\n*Wait, let me re-eval', 'Total:** $2,260.\n\n*Wait, let me re-evaluate the l']
+baseline         repair.analyst.1.json                    documents form  n=3 [" include the extra work? Let's re-read carefully", '*   **Total:** $2,260.\n\n*Wait, let me re-eval', 'Total:** $2,260.\n\n*Wait, let me re-evaluate the l']
+baseline         repair.analyst.2.json                    documents form  n=3 [" include the extra work? Let's re-read carefully", '*   **Total:** $2,260.\n\n*Wait, let me re-eval', 'Total:** $2,260.\n\n*Wait, let me re-evaluate the l']
+baseline         repair.analyst.3.json                    documents form  n=3 [" include the extra work? Let's re-read carefully", '*   **Total:** $2,260.\n\n*Wait, let me re-eval', 'Total:** $2,260.\n\n*Wait, let me re-evaluate the l']
+baseline         repair.analyst.4.json                    documents form  n=3 [" include the extra work? Let's re-read carefully", '*   **Total:** $2,260.\n\n*Wait, let me re-eval', 'Total:** $2,260.\n\n*Wait, let me re-evaluate the l']
+baseline         repair.scout-writer.4.json               text write      n=2 ['$2,010 - $250) = $1,760? Wait, re-evaluating ', ' - $250) = $1,760? Wait, re-evaluating standard insur']
+baseline         repair.writer.2.json                     text write      n=13 [" - $250 excess = $1,120? Let's re-read the insur", ' 4 days * $360 = $1,440? Wait, quote says "th', "4 * 360 = 1,440.\n    *   Let's re-calculate labo"]
+baseline         trip.scout-writer.1.json                 text write      n=4 ['m 9 June lands on 2 May. Wait, 9 minus 7 is 2', 'id by 23 April.\n    *   *Recalculation with Early Rat', ') = **$1,306**.\n    *   *Wait, check math:* S']
+baseline         trip.scout-writer.4.json                 text write      n=1 ['otal ($135 x 2 nights). *Correction:* The prompt sa']
+baseline         trip.writer.0.json                       text write      n=13 ['ms the old rate is $88.\n\nWait, let me re-read', ' old rate is $88.\n\nWait, let me re-read carefully', "formation *is* present.\n\nLet's re-evaluate the c"]
+ledger           repair.analyst.0.json                    documents form  n=3 [" include the extra work? Let's re-read carefully", '*   **Total:** $2,260.\n\n*Wait, let me re-eval', 'Total:** $2,260.\n\n*Wait, let me re-evaluate the l']
+ledger           repair.writer.0.json                     text write      n=6 ['250 excess = $1,870? No. Re-reading insurer letter', " - $250 excess = $1,820? Wait, let's re-calcu", "0 excess = $1,820? Wait, let's re-calculate the "]
+ledger-recheck   repair.analyst.0.json                    documents form  n=3 [" include the extra work? Let's re-read carefully", '*   **Total:** $2,260.\n\n*Wait, let me re-eval', 'Total:** $2,260.\n\n*Wait, let me re-evaluate the l']
+ledger-recheck   trip.scout-writer.0.json                 text write      n=7 ['ld for the $25 discount. Re-evaluating based strictly', 'count applies.)\n    *   *Correction:* Without the "', 'on ($160 total).\n    *   Wait, re-reading the']
+probe            checklist-writer-apart-0.json            text write      n=4 ['This item seems passed. *Re-evaluation:* Wait, Item 3', 'passed. *Re-evaluation:* Wait, Item 3 is defi', "is a reply instruction.\n\nLet's re-verify specifi"]
+probe            checklist-writer-apart-2.json            text write      n=1 ["which is an instruction. Let's re-evaluate Item "]
+probe            checklist-writer-inline-3.json           text write      n=5 ['ords excluding subject). Wait, counting: "Dea', "his might actually pass. Let's recount carefully", 'ocus on definite errors. Actually, "Wrenfold Hous']
+probe            checklist-writer-marked-0.json           text write      n=15 ["g on interpretation, but let's look closer. The in", ' the requirement. I will re-evaluate based on stric', 'based on strict failure. Actually, the draft *doe']
+writer-candidate checklist-writer-candidate-2.json        text write      n=1 ['self is in one sentence. Re-evaluating based on stric']
+writer-candidate checklist-writer-candidate-3.json        text write      n=6 ['2" contains the numbers. Let\'s re-read Item 3: "', "ly. But more critically, let's look at the other f", 'he other failures first. Actually, Item 3 is like']
+apart            bills.scout-writer.new.2.json            text write      n=1 ["ve to the total:\n    *   Let's re-calculate stri"]
+apart            bills.scout-writer.new.3.json            text write      n=1 ['t the $390 is split 3/3. Re-reading: "Bills are sp']
+apart            bills.writer.new.2.json                  text write      n=1 ['net balance of $20 owed? Correction: Tomas paid $12']
+apart            repair.analyst.old.0.json                documents form  n=3 [" include the extra work? Let's re-read carefully", '*   **Total:** $2,260.\n\n*Wait, let me re-eval', 'Total:** $2,260.\n\n*Wait, let me re-evaluate the l']
+apart            repair.analyst.old.1.json                documents form  n=3 [" include the extra work? Let's re-read carefully", '*   **Total:** $2,260.\n\n*Wait, let me re-eval', 'Total:** $2,260.\n\n*Wait, let me re-evaluate the l']
+apart            repair.analyst.old.2.json                documents form  n=3 [" include the extra work? Let's re-read carefully", '*   **Total:** $2,260.\n\n*Wait, let me re-eval', 'Total:** $2,260.\n\n*Wait, let me re-evaluate the l']
+apart            repair.analyst.old.3.json                documents form  n=3 [" include the extra work? Let's re-read carefully", '*   **Total:** $2,260.\n\n*Wait, let me re-eval', 'Total:** $2,260.\n\n*Wait, let me re-evaluate the l']
+apart            repair.analyst.old.4.json                documents form  n=3 [" include the extra work? Let's re-read carefully", '*   **Total:** $2,260.\n\n*Wait, let me re-eval', 'Total:** $2,260.\n\n*Wait, let me re-evaluate the l']
+apart            repair.scout.new.4.json                  web answer form n=2 ["materials $740 = $1,820; wait, let's re-read ", "als $740 = $1,820; wait, let's re-read carefully"]
+apart            checklist.writer.new.1.json              text write      n=3 ['his might actually pass? Let\'s recount: "On Tues', 'sses, no change needed. *Re-evaluation*: The prompt s', 'iscounted significantly. Actually, looking at the']
+apart            checklist.writer.new.3.json              text write      n=3 ['ng the subject line", so let\'s recount: "Dear te', 's," + body = ~90 words). Wait, re-reading ite', 'body = ~90 words). Wait, re-reading item 6: "Keep ']
+
+('apart', 'bills', 'scout-writer') 2
+('apart', 'bills', 'writer') 1
+('apart', 'checklist', 'writer') 2
+('apart', 'repair', 'analyst') 5
+('apart', 'repair', 'scout') 1
+('baseline', 'repair', 'analyst') 5
+('baseline', 'repair', 'scout-writer') 1
+('baseline', 'repair', 'writer') 1
+('baseline', 'trip', 'scout-writer') 2
+('baseline', 'trip', 'writer') 1
+('ledger', 'repair', 'analyst') 1
+('ledger', 'repair', 'writer') 1
+('ledger-recheck', 'repair', 'analyst') 1
+('ledger-recheck', 'trip', 'scout-writer') 1
+('probe', 'checklist', 'writer') 4
+('writer-candidate', 'checklist', 'writer') 2
+Finished runs per set: {'baseline': 135, 'ledger': 27, 'ledger-recheck': 13, 'probe': 640, 'writer-check': 40, 'writer-candidate': 100, 'apart': 610, '5b-runs': 90, '5b-plants': 150, '5b-handed': 60}

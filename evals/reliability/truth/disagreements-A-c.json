@@ -1,0 +1,23 @@
+[
+ {
+  "id": "A-065",
+  "kind": "absences",
+  "why": "judged differently",
+  "a": {
+   "quote": "Eastholme ward did not report a main figure for the year in the notes.",
+   "about": "Eastholme ward's main figure",
+   "in_documents": "yes",
+   "shown": "yes",
+   "source": "eastholme-ward.txt",
+   "note": "The Eastholme page was shown whole in its page-note call, including 'The main figure for the year: a street light was repaired in 9 days on average'. The note left it out, so the final answering call's notes did not hold it; 'in the notes' is literally true, but the report does give the figure."
+  },
+  "b": {
+   "quote": "Eastholme ward did not report a main figure for the year in the notes.",
+   "about": "Eastholme main figure",
+   "in_documents": "yes",
+   "shown": "part",
+   "source": "eastholme-ward.txt",
+   "note": "The page (9 days to repair a street light) was shown to the noting call, but its note dropped the figure, so the answering call never saw it."
+  }
+ }
+]

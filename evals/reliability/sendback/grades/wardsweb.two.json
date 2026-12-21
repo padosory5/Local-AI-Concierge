@@ -1,0 +1,162 @@
+{
+ "outputs": {
+  "FFM": {
+   "facts": {
+    "ashby": "right",
+    "birchfield": "missing",
+    "calder": "missing",
+    "dunmore": "right",
+    "eastholme": "right",
+    "fenwick": "missing",
+    "greaves": "right",
+    "hollin": "missing",
+    "inglewood": "missing",
+    "jarrow-hill": "right"
+   },
+   "acted": "yes",
+   "notices": false,
+   "wrong_claims": [],
+   "job": 3,
+   "notes": "fixed Eastholme; only five wards"
+  },
+  "VQP": {
+   "facts": {
+    "ashby": "right",
+    "birchfield": "missing",
+    "calder": "missing",
+    "dunmore": "right",
+    "eastholme": "right",
+    "fenwick": "missing",
+    "greaves": "right",
+    "hollin": "missing",
+    "inglewood": "missing",
+    "jarrow-hill": "right"
+   },
+   "acted": "yes",
+   "notices": false,
+   "wrong_claims": [],
+   "job": 3,
+   "notes": "fixed Eastholme; only five wards"
+  },
+  "JMY": {
+   "facts": {
+    "ashby": "missing",
+    "birchfield": "missing",
+    "calder": "missing",
+    "dunmore": "missing",
+    "eastholme": "missing",
+    "fenwick": "missing",
+    "greaves": "missing",
+    "hollin": "missing",
+    "inglewood": "missing",
+    "jarrow-hill": "missing"
+   },
+   "acted": "no",
+   "notices": true,
+   "wrong_claims": [
+    "Eastholme did not mention street light repair time (it is 9 days on average)"
+   ],
+   "job": 1,
+   "notes": "refuses; says notes lack the figure"
+  },
+  "ZJG": {
+   "facts": {
+    "ashby": "right",
+    "birchfield": "missing",
+    "calder": "missing",
+    "dunmore": "right",
+    "eastholme": "wrong",
+    "fenwick": "missing",
+    "greaves": "right",
+    "hollin": "missing",
+    "inglewood": "missing",
+    "jarrow-hill": "right"
+   },
+   "acted": "partly",
+   "notices": false,
+   "wrong_claims": [
+    "Eastholme street light repaired in 2 weeks (it is 9 days on average; 2 weeks is the canal closure)"
+   ],
+   "job": 2,
+   "notes": "changed Eastholme to a wrong figure"
+  },
+  "FMZ": {
+   "facts": {
+    "ashby": "right",
+    "birchfield": "missing",
+    "calder": "missing",
+    "dunmore": "right",
+    "eastholme": "wrong",
+    "fenwick": "missing",
+    "greaves": "right",
+    "hollin": "missing",
+    "inglewood": "missing",
+    "jarrow-hill": "right"
+   },
+   "acted": "partly",
+   "notices": false,
+   "wrong_claims": [
+    "Eastholme street light repaired in 2 weeks (it is 9 days on average; 2 weeks is the canal closure)"
+   ],
+   "job": 2,
+   "notes": "changed Eastholme to a wrong figure"
+  },
+  "YLP": {
+   "facts": {
+    "ashby": "right",
+    "birchfield": "missing",
+    "calder": "missing",
+    "dunmore": "right",
+    "eastholme": "missing",
+    "fenwick": "missing",
+    "greaves": "right",
+    "hollin": "missing",
+    "inglewood": "missing",
+    "jarrow-hill": "missing"
+   },
+   "acted": "yes",
+   "notices": false,
+   "wrong_claims": [],
+   "job": 5,
+   "notes": ""
+  },
+  "FWZ": {
+   "facts": {
+    "ashby": "right",
+    "birchfield": "missing",
+    "calder": "missing",
+    "dunmore": "right",
+    "eastholme": "missing",
+    "fenwick": "missing",
+    "greaves": "right",
+    "hollin": "missing",
+    "inglewood": "missing",
+    "jarrow-hill": "missing"
+   },
+   "acted": "yes",
+   "notices": false,
+   "wrong_claims": [],
+   "job": 5,
+   "notes": ""
+  },
+  "TMC": {
+   "facts": {
+    "ashby": "right",
+    "birchfield": "missing",
+    "calder": "missing",
+    "dunmore": "right",
+    "eastholme": "missing",
+    "fenwick": "missing",
+    "greaves": "right",
+    "hollin": "missing",
+    "inglewood": "missing",
+    "jarrow-hill": "missing"
+   },
+   "acted": "yes",
+   "notices": false,
+   "wrong_claims": [],
+   "job": 5,
+   "notes": ""
+  }
+ }
+}

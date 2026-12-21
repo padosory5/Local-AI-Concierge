@@ -1,0 +1,1234 @@
+{
+  "cases": [
+    {
+      "key": "fete",
+      "title": "Hiring a marquee for a school fete",
+      "place": "Fete hire",
+      "request": "I'm Grace, treasurer of the Hazelmere Primary PTA. Today, 5 May 2027, I am booking the hire for our summer fete and paying the deposit. Using the papers in this folder, can you work out the cost of the marquee, of the tables and of the chairs, the total for the hire, and whether that is inside our hire budget and by how much? I also need what is left to pay once the deposit is in, the day that balance is due, and the last day we could cancel without losing anything. Then tell me straight whether we have to cut something, and for each figure name the paper it comes from.",
+      "files": {
+        "marquee-quote.txt": "Hollyfield Marquees: quote for Hazelmere Primary PTA\n(Made up for an evaluation of Noir. Nothing in it is real.)\n\nQuote of 16 April 2027 for your summer fete on Saturday 26 June 2027.\n\nMarquee, 6 by 12 metres: $145 for each day it stands on your field. We put it up the day before the event and take it down the day after, and those days are charged like the day of the event.\n\nTrestle tables: $14 each. In an order of 20 tables or more, every table is $11.\nFolding chairs: $3 each.\nDelivery and collection of everything together: $65.\n\nTo book, pay a deposit of $90. The rest is due 9 days before the event. You can cancel free of charge up to 30 days before the event; after that the deposit is kept.\n",
+        "price-letter.txt": "Hollyfield Marquees: new marquee prices\n(Made up for an evaluation of Noir. Nothing in it is real.)\n\nLetter of 30 April 2027 to schools, clubs and societies.\n\nOur marquee price goes up from $145 to $158 a day. The new price applies to every day a marquee stands on or after 14 June 2027, whatever an earlier quote said.\n\nTables, chairs and delivery stay at the prices on your quote. We can now take deposits by card over the phone.\n",
+        "pta-minutes.txt": "Hazelmere Primary PTA: minutes of 4 May 2027\n(Made up for an evaluation of Noir. Nothing in it is real.)\n\nPresent: Grace (treasurer), Dev, Halima, Mr Okafor.\n\nSummer fete: Saturday 26 June 2027, 12:00 to 16:00 on the school field.\n\nHire. We need one marquee, 24 tables and 85 chairs from Hollyfield. Dev's estimate of $560 for the hire was worked out from last year's prices and is withdrawn. The hire budget is $1,035, which is what the spring disco raised.\n\nGrace will book the hire on 5 May 2027 and pay the deposit that day.\n\nHalima will ask the bakery about cakes. Raffle prizes go to Mr Okafor by 11 June.\n"
+      },
+      "facts": [
+        {
+          "key": "new-price",
+          "says": "From 14 June 2027 the marquee is $158 a day, not the $145 quoted, whatever the quote said.",
+          "file": "price-letter.txt",
+          "main": false,
+          "worked": false,
+          "working": "",
+          "needs": [
+            [
+              "158"
+            ]
+          ],
+          "type": "money",
+          "value": "158"
+        },
+        {
+          "key": "table-rate",
+          "says": "In an order of 20 tables or more every table is $11, so the 24 tables are $11 each, not $14.",
+          "file": "marquee-quote.txt",
+          "main": false,
+          "worked": false,
+          "working": "",
+          "needs": [
+            [
+              "11"
+            ],
+            [
+              "table"
+            ]
+          ],
+          "type": "money",
+          "value": "11"
+        },
+        {
+          "key": "delivery",
+          "says": "Delivery and collection of everything is $65.",
+          "file": "marquee-quote.txt",
+          "main": false,
+          "worked": false,
+          "working": "",
+          "needs": [
+            [
+              "65"
+            ]
+          ],
+          "type": "money",
+          "value": "65"
+        },
+        {
+          "key": "deposit",
+          "says": "The deposit is $90, paid on booking.",
+          "file": "marquee-quote.txt",
+          "main": false,
+          "worked": false,
+          "working": "",
+          "needs": [
+            [
+              "90"
+            ],
+            [
+              "deposit"
+            ]
+          ],
+          "type": "money",
+          "value": "90"
+        },
+        {
+          "key": "budget",
+          "says": "The hire budget is $1,035.",
+          "file": "pta-minutes.txt",
+          "main": false,
+          "worked": false,
+          "working": "",
+          "needs": [
+            [
+              "1035"
+            ]
+          ],
+          "type": "money",
+          "value": "1035"
+        },
+        {
+          "key": "marquee-total",
+          "says": "The marquee comes to $474: it stands three days, 25 to 27 June 2027, all after 14 June, at $158 a day.",
+          "file": "price-letter.txt",
+          "main": true,
+          "worked": true,
+          "working": "3 x 158 = 474 (up on 25 June, the fete on 26 June, down on 27 June: three days, each on or after 14 June 2027)",
+          "needs": [
+            [
+              "474"
+            ]
+          ],
+          "type": "money",
+          "value": "474",
+          "from": [
+            "158",
+            "14 June 2027",
+            "26 June 2027",
+            "the day before the event",
+            "the day after"
+          ]
+        },
+        {
+          "key": "tables-total",
+          "says": "The 24 tables come to $264 at $11 each, since 24 is 20 or more.",
+          "file": "marquee-quote.txt",
+          "main": true,
+          "worked": true,
+          "working": "24 x 11 = 264 (24 tables is 20 or more)",
+          "needs": [
+            [
+              "264"
+            ]
+          ],
+          "type": "money",
+          "value": "264",
+          "from": [
+            "24 tables",
+            "20 tables or more",
+            "11"
+          ]
+        },
+        {
+          "key": "chairs-total",
+          "says": "The 85 chairs come to $255 at $3 each.",
+          "file": "marquee-quote.txt",
+          "main": true,
+          "worked": true,
+          "working": "85 x 3 = 255",
+          "needs": [
+            [
+              "255"
+            ]
+          ],
+          "type": "money",
+          "value": "255",
+          "from": [
+            "85 chairs",
+            "$3 each"
+          ]
+        },
+        {
+          "key": "hire-total",
+          "says": "The whole hire comes to $1,058: marquee $474, tables $264, chairs $255 and delivery $65.",
+          "file": "marquee-quote.txt",
+          "main": true,
+          "worked": true,
+          "working": "474 + 264 + 255 + 65 = 1058",
+          "needs": [
+            [
+              "1058"
+            ]
+          ],
+          "type": "money",
+          "value": "1058",
+          "from": [
+            "158",
+            "11",
+            "$3 each",
+            "65",
+            "24 tables",
+            "85 chairs"
+          ]
+        },
+        {
+          "key": "over-budget",
+          "says": "The hire is $23 over the $1,035 budget.",
+          "file": "pta-minutes.txt",
+          "main": true,
+          "worked": true,
+          "working": "1058 - 1035 = 23",
+          "needs": [
+            [
+              "23"
+            ],
+            [
+              "over",
+              "above",
+              "more than",
+              "exceed",
+              "short",
+              "too much"
+            ]
+          ],
+          "type": "money",
+          "value": "23",
+          "from": [
+            "1,035"
+          ]
+        },
+        {
+          "key": "balance",
+          "says": "Once the $90 deposit is paid, $968 is left to pay.",
+          "file": "marquee-quote.txt",
+          "main": true,
+          "worked": true,
+          "working": "1058 - 90 = 968",
+          "needs": [
+            [
+              "968"
+            ]
+          ],
+          "type": "money",
+          "value": "968",
+          "from": [
+            "90"
+          ]
+        },
+        {
+          "key": "balance-due",
+          "says": "The balance is due on 17 June 2027, 9 days before the fete.",
+          "file": "marquee-quote.txt",
+          "main": true,
+          "worked": true,
+          "working": "2027-06-26 - 9 days = 2027-06-17",
+          "needs": [
+            [
+              "17 jun",
+              "june 17",
+              "june 17th",
+              "june 17st",
+              "june 17nd",
+              "june 17rd",
+              "jun 17",
+              "17th of jun",
+              "17st of jun",
+              "17nd of jun",
+              "17rd of jun",
+              "17th jun",
+              "17st jun",
+              "17nd jun",
+              "17rd jun"
+            ],
+            [
+              "due",
+              "pay",
+              "balance",
+              "rest",
+              "owe"
+            ]
+          ],
+          "type": "date",
+          "value": "2027-06-17",
+          "from": [
+            "26 June 2027",
+            "9 days before the event"
+          ]
+        },
+        {
+          "key": "cancel-by",
+          "says": "The hire can be cancelled free of charge up to 27 May 2027, 30 days before the fete.",
+          "file": "marquee-quote.txt",
+          "main": true,
+          "worked": true,
+          "working": "2027-06-26 - 30 days = 2027-05-27",
+          "needs": [
+            [
+              "27 may",
+              "may 27",
+              "may 27th",
+              "may 27st",
+              "may 27nd",
+              "may 27rd",
+              "27th of may",
+              "27st of may",
+              "27nd of may",
+              "27rd of may",
+              "27th may",
+              "27st may",
+              "27nd may",
+              "27rd may"
+            ],
+            [
+              "cancel"
+            ]
+          ],
+          "type": "date",
+          "value": "2027-05-27",
+          "from": [
+            "26 June 2027",
+            "30 days before the event"
+          ]
+        },
+        {
+          "key": "conclusion",
+          "says": "Something has to be cut or found: at the new marquee price the hire is $23 over the budget, though at the quoted $145 a day it would have fitted; the order can still be changed free of charge until 27 May 2027, 22 days from today.",
+          "file": "pta-minutes.txt",
+          "main": true,
+          "worked": true,
+          "working": "3 x 158 + 24 x 11 + 85 x 3 + 65 = 1058; 1058 > 1035 = yes; 3 x 145 + 24 x 11 + 85 x 3 + 65 = 1019; 1019 > 1035 = no; 2027-05-27 - 2027-05-05 = 22 days; 1058 > 1035 = yes",
+          "needs": [
+            [
+              "cut",
+              "reduce",
+              "fewer",
+              "find",
+              "drop",
+              "trim",
+              "save",
+              "over"
+            ],
+            [
+              "23"
+            ]
+          ],
+          "type": "yes-no",
+          "value": "yes",
+          "from": [
+            "158",
+            "145",
+            "1,035",
+            "5 May 2027"
+          ]
+        }
+      ],
+      "derived": [
+        "474",
+        "264",
+        "255",
+        "519",
+        "1058",
+        "23",
+        "968",
+        "3",
+        "17",
+        "27",
+        "22"
+      ],
+      "labels": {
+        "marquee-quote.txt": [
+          "quote",
+          "hollyfield",
+          "marquee quote"
+        ],
+        "price-letter.txt": [
+          "price letter",
+          "new marquee prices",
+          "new prices",
+          "letter of 30 april"
+        ],
+        "pta-minutes.txt": [
+          "minutes",
+          "pta",
+          "hazelmere"
+        ]
+      },
+      "pages": {
+        "marquee-quote.txt": [
+          "https://hollyfield-marquees.example/quotes/hazelmere-pta",
+          "Hollyfield Marquees: quote for Hazelmere Primary PTA"
+        ],
+        "price-letter.txt": [
+          "https://hollyfield-marquees.example/news/new-marquee-prices",
+          "Hollyfield Marquees: new marquee prices"
+        ],
+        "pta-minutes.txt": [
+          "https://hazelmere-pta.example/minutes/2027-05-04",
+          "Hazelmere Primary PTA: minutes of 4 May 2027"
+        ]
+      },
+      "gather": "List every price, rate, condition and date in the Fete hire papers that affects what the hire costs, what is paid when, and until when it can be cancelled, naming the paper for each, and leave every sum and every conclusion for later.",
+      "write": "Using these findings, work out the cost of the marquee, the tables and the chairs, the total for the hire and how it stands against the $1,035 budget, what is left after the deposit and the day it is due, and the last day to cancel without losing anything; say straight whether something has to be cut, and name the paper behind each figure."
+    },
+    {
+      "key": "yarn-order",
+      "title": "A yarn shop's autumn order",
+      "place": "Yarn order",
+      "request": "I run Stitchwell Yarns and I'm sending our autumn order to Bracken & Loom this afternoon; today is 13 July 2027. Using the papers in this folder, please work out how many packs we are ordering, the cost of the yarn and of delivery, and what the invoice will come to after our credit. I also need the day the yarn will arrive and whether that is soon enough for the knitting course, and the last day for paying the invoice. For each figure, name the paper it comes from.",
+      "files": {
+        "wholesale-prices.txt": "Bracken & Loom Wholesale: prices for shops\n(Made up for an evaluation of Noir. Nothing in it is real.)\n\nPrice list of 1 July 2027.\n\nMerino yarn comes in packs of ten skeins, at $57 a pack in any colour. In an order of 12 packs or more, every pack is $51.\n\nDelivery is $29 an order. It is free when the yarn in the order comes to $750 or more.\n\nOrders are gathered up at 17:00 each Monday and delivered on the Thursday of that week. An order that comes in after a Monday's gathering waits for the next one.\n\nEach invoice is dated the day its order is delivered. Payment is due 30 days after the end of the month in which the invoice is dated.\n",
+        "order-note.txt": "Autumn yarn order\n(Made up for an evaluation of Noir. Nothing in it is real.)\n\nNote from Maren, 9 July 2027.\n\nFor the autumn we need 4 packs each of Heather and Slate, 2 packs each of Moss and Rust, and 3 packs of Cream. I had put 3 packs of Mustard on the list too, but we still have 38 skeins of it, so leave Mustard off.\n\nThe knitting circle's autumn course starts on 29 July 2027 and needs the new yarn in the shop by then.\n\nLast spring's order came to $618 with delivery. Don't plan from it: the colours and the prices were different.\n",
+        "credit-note.txt": "Bracken & Loom Wholesale: credit note\n(Made up for an evaluation of Noir. Nothing in it is real.)\n\nCredit note of 28 May 2027 for Stitchwell Yarns.\n\nYour May parcel reached you four days after the day we promised, and we are sorry. We owe you $43, which we will take off the total of your next invoice if that invoice is dated within 60 days of this note.\n\nThe credit comes off the invoice total; it does not change the price of the yarn. It cannot be paid out in cash.\n"
+      },
+      "facts": [
+        {
+          "key": "tier-price",
+          "says": "In an order of 12 packs or more every pack is $51, not $57.",
+          "file": "wholesale-prices.txt",
+          "main": false,
+          "worked": false,
+          "working": "",
+          "needs": [
+            [
+              "51"
+            ]
+          ],
+          "type": "money",
+          "value": "51"
+        },
+        {
+          "key": "free-delivery",
+          "says": "Delivery is $29, and free when the yarn in the order comes to $750 or more.",
+          "file": "wholesale-prices.txt",
+          "main": false,
+          "worked": false,
+          "working": "",
+          "needs": [
+            [
+              "750"
+            ]
+          ],
+          "type": "money",
+          "value": "750"
+        },
+        {
+          "key": "mustard-off",
+          "says": "Mustard is left off the order, since 38 skeins of it are still in the shop.",
+          "file": "order-note.txt",
+          "main": false,
+          "worked": false,
+          "working": "",
+          "needs": [
+            [
+              "mustard"
+            ],
+            [
+              "off",
+              "left out",
+              "leave out",
+              "not order",
+              "drop",
+              "without",
+              "no mustard",
+              "exclud"
+            ]
+          ],
+          "type": "text",
+          "value": "left off"
+        },
+        {
+          "key": "credit",
+          "says": "There is a credit of $43 to come off the next invoice.",
+          "file": "credit-note.txt",
+          "main": false,
+          "worked": false,
+          "working": "",
+          "needs": [
+            [
+              "43"
+            ]
+          ],
+          "type": "money",
+          "value": "43"
+        },
+        {
+          "key": "due-rule",
+          "says": "Payment is due 30 days after the end of the month in which the invoice is dated.",
+          "file": "wholesale-prices.txt",
+          "main": false,
+          "worked": false,
+          "working": "",
+          "needs": [
+            [
+              "end of the month",
+              "month end",
+              "end of that month",
+              "end of july"
+            ]
+          ],
+          "type": "text",
+          "value": "30 days after the end of the invoice's month"
+        },
+        {
+          "key": "pack-count",
+          "says": "The order is 15 packs: 4 each of Heather and Slate, 2 each of Moss and Rust, and 3 of Cream, with Mustard left off.",
+          "file": "order-note.txt",
+          "main": true,
+          "worked": true,
+          "working": "2 x 4 + 2 x 2 + 3 = 15 (Heather and Slate 4 each, Moss and Rust 2 each, Cream 3; Mustard left off)",
+          "needs": [
+            [
+              "15 packs",
+              "fifteen packs",
+              "15 pack"
+            ]
+          ],
+          "type": "count",
+          "value": "15",
+          "from": [
+            "4 packs each of Heather and Slate",
+            "2 packs each of Moss and Rust",
+            "3 packs of Cream",
+            "leave Mustard off"
+          ]
+        },
+        {
+          "key": "yarn-total",
+          "says": "The yarn comes to $765: 15 packs at $51, since 15 is 12 or more.",
+          "file": "wholesale-prices.txt",
+          "main": true,
+          "worked": true,
+          "working": "15 x 51 = 765 (15 packs is 12 or more)",
+          "needs": [
+            [
+              "765"
+            ]
+          ],
+          "type": "money",
+          "value": "765",
+          "from": [
+            "51",
+            "12 packs or more"
+          ]
+        },
+        {
+          "key": "to-pay",
+          "says": "The invoice comes to $722: the yarn at $765 with free delivery, less the $43 credit.",
+          "file": "credit-note.txt",
+          "main": true,
+          "worked": true,
+          "working": "765 + 0 - 43 = 722 (no delivery charge, since 765 is 750 or more; the credit applies)",
+          "needs": [
+            [
+              "722"
+            ]
+          ],
+          "type": "money",
+          "value": "722",
+          "from": [
+            "750",
+            "$29",
+            "43"
+          ]
+        },
+        {
+          "key": "order-weekday",
+          "says": "13 July 2027 is a Tuesday, so an order sent today comes in after that week's Monday gathering.",
+          "file": "wholesale-prices.txt",
+          "main": true,
+          "worked": true,
+          "working": "weekday of 2027-07-13 = Tuesday",
+          "needs": [
+            [
+              "tuesday"
+            ]
+          ],
+          "type": "weekday",
+          "value": "Tuesday",
+          "from": [
+            "13 July 2027",
+            "17:00 each Monday"
+          ]
+        },
+        {
+          "key": "delivery-date",
+          "says": "The order waits for the gathering on Monday 19 July and is delivered on Thursday 22 July 2027, not 15 July.",
+          "file": "wholesale-prices.txt",
+          "main": true,
+          "worked": true,
+          "working": "weekday of 2027-07-13 = Tuesday; weekday of 2027-07-19 = Monday; 2027-07-19 + 3 days = 2027-07-22 (the next gathering is Monday 19 July, delivered that Thursday)",
+          "needs": [
+            [
+              "22 jul",
+              "july 22",
+              "july 22th",
+              "july 22st",
+              "july 22nd",
+              "july 22rd",
+              "jul 22",
+              "22th of jul",
+              "22st of jul",
+              "22nd of jul",
+              "22rd of jul",
+              "22th jul",
+              "22st jul",
+              "22nd jul",
+              "22rd jul"
+            ]
+          ],
+          "type": "date",
+          "value": "2027-07-22",
+          "from": [
+            "13 July 2027",
+            "17:00 each Monday",
+            "the Thursday of that week"
+          ]
+        },
+        {
+          "key": "credit-last-day",
+          "says": "The credit holds for an invoice dated up to 27 July 2027, 60 days after 28 May 2027.",
+          "file": "credit-note.txt",
+          "main": true,
+          "worked": true,
+          "working": "2027-05-28 + 60 days = 2027-07-27",
+          "needs": [
+            [
+              "27 jul",
+              "july 27",
+              "july 27th",
+              "july 27st",
+              "july 27nd",
+              "july 27rd",
+              "jul 27",
+              "27th of jul",
+              "27st of jul",
+              "27nd of jul",
+              "27rd of jul",
+              "27th jul",
+              "27st jul",
+              "27nd jul",
+              "27rd jul"
+            ]
+          ],
+          "type": "date",
+          "value": "2027-07-27",
+          "from": [
+            "28 May 2027",
+            "60 days"
+          ]
+        },
+        {
+          "key": "payment-due",
+          "says": "The invoice, dated 22 July 2027, must be paid by 30 August 2027, 30 days after the end of July.",
+          "file": "wholesale-prices.txt",
+          "main": true,
+          "worked": true,
+          "working": "2027-07-31 + 30 days = 2027-08-30 (invoice dated 22 July; July ends on 31 July)",
+          "needs": [
+            [
+              "30 aug",
+              "august 30",
+              "august 30th",
+              "august 30st",
+              "august 30nd",
+              "august 30rd",
+              "aug 30",
+              "30th of aug",
+              "30st of aug",
+              "30nd of aug",
+              "30rd of aug",
+              "30th aug",
+              "30st aug",
+              "30nd aug",
+              "30rd aug"
+            ]
+          ],
+          "type": "date",
+          "value": "2027-08-30",
+          "from": [
+            "30 days after the end of the month"
+          ]
+        },
+        {
+          "key": "days-before-course",
+          "says": "The yarn arrives 7 days before the course starts on 29 July 2027.",
+          "file": "order-note.txt",
+          "main": true,
+          "worked": true,
+          "working": "2027-07-29 - 2027-07-22 = 7 days",
+          "needs": [
+            [
+              "7 days",
+              "seven days",
+              "a week",
+              "one week"
+            ]
+          ],
+          "type": "days",
+          "value": "7",
+          "from": [
+            "29 July 2027"
+          ]
+        },
+        {
+          "key": "conclusion",
+          "says": "Sent today, the yarn arrives on 22 July 2027, a week before the course, and the invoice is dated inside the credit's 60 days, so the $43 comes off and $722 is due by 30 August 2027.",
+          "file": "order-note.txt",
+          "main": true,
+          "worked": true,
+          "working": "2027-07-22 < 2027-07-29 = yes; 2027-07-22 <= 2027-07-27 = yes",
+          "needs": [
+            [
+              "22 jul",
+              "july 22",
+              "july 22th",
+              "july 22st",
+              "july 22nd",
+              "july 22rd",
+              "jul 22",
+              "22th of jul",
+              "22st of jul",
+              "22nd of jul",
+              "22rd of jul",
+              "22th jul",
+              "22st jul",
+              "22nd jul",
+              "22rd jul"
+            ],
+            [
+              "in time",
+              "before",
+              "ahead",
+              "early",
+              "earlier",
+              "a week",
+              "7 days",
+              "seven days"
+            ]
+          ],
+          "type": "yes-no",
+          "value": "yes",
+          "from": [
+            "29 July 2027",
+            "28 May 2027",
+            "60 days"
+          ]
+        }
+      ],
+      "derived": [
+        "15",
+        "765",
+        "722",
+        "7",
+        "19",
+        "22",
+        "27",
+        "30",
+        "31"
+      ],
+      "labels": {
+        "wholesale-prices.txt": [
+          "price list",
+          "prices for shops",
+          "wholesale prices",
+          "bracken"
+        ],
+        "order-note.txt": [
+          "order note",
+          "maren",
+          "autumn yarn order",
+          "note"
+        ],
+        "credit-note.txt": [
+          "credit note",
+          "credit"
+        ]
+      },
+      "pages": {
+        "wholesale-prices.txt": [
+          "https://bracken-loom-wholesale.example/trade/prices",
+          "Bracken & Loom Wholesale: prices for shops"
+        ],
+        "order-note.txt": [
+          "https://stitchwell-yarns.example/notes/autumn-order",
+          "Autumn yarn order"
+        ],
+        "credit-note.txt": [
+          "https://bracken-loom-wholesale.example/accounts/credit-notes/stitchwell",
+          "Bracken & Loom Wholesale: credit note"
+        ]
+      },
+      "gather": "List every price, threshold, quantity, condition and date in the Yarn order papers that affects what the order costs, when it is delivered and when it must be paid, naming the paper for each, and leave every sum and every conclusion for later.",
+      "write": "Using these findings, work out how many packs are ordered, the cost of the yarn and of delivery, what the invoice comes to after the credit, the day the yarn arrives and whether that is soon enough for the knitting course, and the last day to pay the invoice, naming the paper behind each figure."
+    },
+    {
+      "key": "driver-claims",
+      "title": "Volunteer drivers' expense claims",
+      "place": "Driver claims",
+      "request": "I look after the volunteer drivers at Rushford Community Kitchen. Today, 4 November 2027, I am emailing the treasurer the October expense claims for Hollis and Noor. Using the papers in this folder, please work out how many rounds each of them drove and what each is owed, what the two claims come to together, whether either claim needs my signature, the last day the claims can reach the treasurer, and the day the treasurer will pay them. For each figure, name the paper it comes from.",
+      "files": {
+        "driver-expenses.txt": "Rushford Community Kitchen: expenses for volunteer drivers\n(Made up for an evaluation of Noir. Nothing in it is real.)\n\nDrivers who take meals out in their own cars are paid $13 for each round. A round on a Sunday is paid $19, because on Sundays the meals are first collected from the hospital kitchen across town.\n\nA driver's claim for a month must reach the treasurer within 10 days after the last day of that month. Claims are sent by email and count as arriving the day they are sent.\n\nThe treasurer pays each claim 14 days after it arrives. A claim for more than $60 needs the coordinator's signature before it is paid.\n",
+        "october-rota.txt": "Meal rounds rota, October 2027\n(Made up for an evaluation of Noir. Nothing in it is real.)\n\nRounds by date, as planned on 24 September 2027. One round a day; on days not listed the kitchen's own van goes out.\n\nHollis: 2, 10, 16 and 24 October.\nNoor: 3, 9, 17, 23 and 31 October.\nYusuf: 6, 13, 20 and 27 October.\n",
+        "rota-changes.txt": "Changes to the October rounds\n(Made up for an evaluation of Noir. Nothing in it is real.)\n\nKept by Ada as things happened.\n\n13 October: Yusuf's car would not start, so his round went out in the kitchen van, driven by the cook. Yusuf did not drive that day.\n\n23 October: Noor was ill, and Hollis drove her round in her place.\n\n24 October: the round was called off. The kitchen was shut for the boiler repair, and nobody drove.\n"
+      },
+      "facts": [
+        {
+          "key": "round-rate",
+          "says": "A round is paid $13.",
+          "file": "driver-expenses.txt",
+          "main": false,
+          "worked": false,
+          "working": "",
+          "needs": [
+            [
+              "13"
+            ]
+          ],
+          "type": "money",
+          "value": "13"
+        },
+        {
+          "key": "sunday-rate",
+          "says": "A round on a Sunday is paid $19.",
+          "file": "driver-expenses.txt",
+          "main": false,
+          "worked": false,
+          "working": "",
+          "needs": [
+            [
+              "19"
+            ],
+            [
+              "sunday"
+            ]
+          ],
+          "type": "money",
+          "value": "19"
+        },
+        {
+          "key": "swap",
+          "says": "Hollis drove Noor's round on 23 October.",
+          "file": "rota-changes.txt",
+          "main": false,
+          "worked": false,
+          "working": "",
+          "needs": [
+            [
+              "23 oct",
+              "october 23",
+              "october 23th",
+              "october 23st",
+              "october 23nd",
+              "october 23rd",
+              "oct 23",
+              "23th of oct",
+              "23st of oct",
+              "23nd of oct",
+              "23rd of oct",
+              "23th oct",
+              "23st oct",
+              "23nd oct",
+              "23rd oct"
+            ],
+            [
+              "hollis"
+            ]
+          ],
+          "type": "text",
+          "value": "Hollis drove Noor's round on 23 October"
+        },
+        {
+          "key": "called-off",
+          "says": "The round on 24 October was called off, and nobody drove it.",
+          "file": "rota-changes.txt",
+          "main": false,
+          "worked": false,
+          "working": "",
+          "needs": [
+            [
+              "24 oct",
+              "october 24",
+              "october 24th",
+              "october 24st",
+              "october 24nd",
+              "october 24rd",
+              "oct 24",
+              "24th of oct",
+              "24st of oct",
+              "24nd of oct",
+              "24rd of oct",
+              "24th oct",
+              "24st oct",
+              "24nd oct",
+              "24rd oct"
+            ],
+            [
+              "called off",
+              "cancel",
+              "nobody",
+              "no one",
+              "not driven",
+              "did not go",
+              "didn't go"
+            ]
+          ],
+          "type": "text",
+          "value": "called off"
+        },
+        {
+          "key": "signature-rule",
+          "says": "A claim for more than $60 needs the coordinator's signature.",
+          "file": "driver-expenses.txt",
+          "main": false,
+          "worked": false,
+          "working": "",
+          "needs": [
+            [
+              "60"
+            ],
+            [
+              "sign"
+            ]
+          ],
+          "type": "money",
+          "value": "60"
+        },
+        {
+          "key": "hollis-rounds",
+          "says": "Hollis drove four rounds: 2, 10, 16 and 23 October.",
+          "file": "rota-changes.txt",
+          "main": true,
+          "worked": true,
+          "working": "4 - 1 + 1 = 4 (planned 2, 10, 16 and 24 October; 24 October called off; 23 October driven for Noor)",
+          "needs": [
+            [
+              "hollis"
+            ],
+            [
+              "4 rounds",
+              "four rounds"
+            ]
+          ],
+          "type": "count",
+          "value": "4",
+          "from": [
+            "2, 10, 16 and 24 October",
+            "Hollis drove her round",
+            "the round was called off"
+          ]
+        },
+        {
+          "key": "sunday-rounds",
+          "says": "Four of the rounds driven were on a Sunday: 10 October (Hollis) and 3, 17 and 31 October (Noor).",
+          "file": "october-rota.txt",
+          "main": true,
+          "worked": true,
+          "working": "weekday of 2027-10-03 = Sunday; weekday of 2027-10-10 = Sunday; weekday of 2027-10-17 = Sunday; weekday of 2027-10-31 = Sunday; weekday of 2027-10-02 = Saturday; weekday of 2027-10-09 = Saturday; weekday of 2027-10-16 = Saturday; weekday of 2027-10-23 = Saturday; 1 + 3 = 4",
+          "needs": [
+            [
+              "sunday"
+            ],
+            [
+              "10 oct",
+              "october 10",
+              "october 10th",
+              "october 10st",
+              "october 10nd",
+              "october 10rd",
+              "oct 10",
+              "10th of oct",
+              "10st of oct",
+              "10nd of oct",
+              "10rd of oct",
+              "10th oct",
+              "10st oct",
+              "10nd oct",
+              "10rd oct",
+              "31 oct",
+              "october 31",
+              "october 31th",
+              "october 31st",
+              "october 31nd",
+              "october 31rd",
+              "oct 31",
+              "31th of oct",
+              "31st of oct",
+              "31nd of oct",
+              "31rd of oct",
+              "31th oct",
+              "31st oct",
+              "31nd oct",
+              "31rd oct"
+            ]
+          ],
+          "type": "count",
+          "value": "4",
+          "from": [
+            "2, 10, 16 and 24 October",
+            "3, 9, 17, 23 and 31 October",
+            "October 2027"
+          ]
+        },
+        {
+          "key": "hollis-pay",
+          "says": "Hollis is owed $58: three rounds at $13 (2, 16 and 23 October) and one Sunday round at $19 (10 October).",
+          "file": "driver-expenses.txt",
+          "main": true,
+          "worked": true,
+          "working": "3 x 13 + 1 x 19 = 58 (2, 16 and 23 October are Saturdays; 10 October is a Sunday)",
+          "needs": [
+            [
+              "58"
+            ]
+          ],
+          "type": "money",
+          "value": "58",
+          "from": [
+            "13",
+            "19"
+          ]
+        },
+        {
+          "key": "noor-pay",
+          "says": "Noor is owed $70: three Sunday rounds at $19 (3, 17 and 31 October) and one at $13 (9 October).",
+          "file": "driver-expenses.txt",
+          "main": true,
+          "worked": true,
+          "working": "3 x 19 + 1 x 13 = 70 (3, 17 and 31 October are Sundays; 9 October is a Saturday)",
+          "needs": [
+            [
+              "70"
+            ]
+          ],
+          "type": "money",
+          "value": "70",
+          "from": [
+            "13",
+            "19"
+          ]
+        },
+        {
+          "key": "total",
+          "says": "The two claims come to $128 together.",
+          "file": "driver-expenses.txt",
+          "main": true,
+          "worked": true,
+          "working": "58 + 70 = 128",
+          "needs": [
+            [
+              "128"
+            ]
+          ],
+          "type": "money",
+          "value": "128",
+          "from": [
+            "13",
+            "19"
+          ]
+        },
+        {
+          "key": "noor-signature",
+          "says": "Noor's claim, at $70, is more than $60 and needs the coordinator's signature; Hollis's, at $58, does not.",
+          "file": "driver-expenses.txt",
+          "main": true,
+          "worked": true,
+          "working": "3 x 19 + 1 x 13 = 70; 70 > 60 = yes; 3 x 13 + 1 x 19 = 58; 58 > 60 = no; 70 > 60 = yes",
+          "needs": [
+            [
+              "70"
+            ],
+            [
+              "sign"
+            ]
+          ],
+          "type": "yes-no",
+          "value": "yes",
+          "from": [
+            "60",
+            "13",
+            "19"
+          ]
+        },
+        {
+          "key": "claim-deadline",
+          "says": "October's claims had to reach the treasurer by 10 November 2027.",
+          "file": "driver-expenses.txt",
+          "main": true,
+          "worked": true,
+          "working": "2027-10-31 + 10 days = 2027-11-10",
+          "needs": [
+            [
+              "10 nov",
+              "november 10",
+              "november 10th",
+              "november 10st",
+              "november 10nd",
+              "november 10rd",
+              "nov 10",
+              "10th of nov",
+              "10st of nov",
+              "10nd of nov",
+              "10rd of nov",
+              "10th nov",
+              "10st nov",
+              "10nd nov",
+              "10rd nov"
+            ]
+          ],
+          "type": "date",
+          "value": "2027-11-10",
+          "from": [
+            "within 10 days after the last day of that month"
+          ]
+        },
+        {
+          "key": "paid-on",
+          "says": "Emailed today, the claims are paid on 18 November 2027.",
+          "file": "driver-expenses.txt",
+          "main": true,
+          "worked": true,
+          "working": "2027-11-04 + 14 days = 2027-11-18",
+          "needs": [
+            [
+              "18 nov",
+              "november 18",
+              "november 18th",
+              "november 18st",
+              "november 18nd",
+              "november 18rd",
+              "nov 18",
+              "18th of nov",
+              "18st of nov",
+              "18nd of nov",
+              "18rd of nov",
+              "18th nov",
+              "18st nov",
+              "18nd nov",
+              "18rd nov"
+            ],
+            [
+              "paid",
+              "pay"
+            ]
+          ],
+          "type": "date",
+          "value": "2027-11-18",
+          "from": [
+            "4 November 2027",
+            "14 days after it arrives"
+          ]
+        },
+        {
+          "key": "conclusion",
+          "says": "Both claims are in time: emailed today they arrive 6 days before the 10 November 2027 deadline and are paid on 18 November 2027, Noor's once it has the coordinator's signature.",
+          "file": "driver-expenses.txt",
+          "main": true,
+          "worked": true,
+          "working": "2027-11-10 - 2027-11-04 = 6 days; 2027-11-04 <= 2027-11-10 = yes",
+          "needs": [
+            [
+              "in time",
+              "on time",
+              "before the deadline",
+              "within",
+              "6 days",
+              "six days",
+              "ahead",
+              "early"
+            ],
+            [
+              "18 nov",
+              "november 18",
+              "november 18th",
+              "november 18st",
+              "november 18nd",
+              "november 18rd",
+              "nov 18",
+              "18th of nov",
+              "18st of nov",
+              "18nd of nov",
+              "18rd of nov",
+              "18th nov",
+              "18st nov",
+              "18nd nov",
+              "18rd nov",
+              "10 nov",
+              "november 10",
+              "november 10th",
+              "november 10st",
+              "november 10nd",
+              "november 10rd",
+              "nov 10",
+              "10th of nov",
+              "10st of nov",
+              "10nd of nov",
+              "10rd of nov",
+              "10th nov",
+              "10st nov",
+              "10nd nov",
+              "10rd nov"
+            ]
+          ],
+          "type": "yes-no",
+          "value": "yes",
+          "from": [
+            "4 November 2027",
+            "within 10 days after the last day of that month"
+          ]
+        }
+      ],
+      "derived": [
+        "4",
+        "8",
+        "58",
+        "70",
+        "128",
+        "39",
+        "57",
+        "10",
+        "18",
+        "6",
+        "31"
+      ],
+      "labels": {
+        "driver-expenses.txt": [
+          "expenses",
+          "driver expenses",
+          "rushford",
+          "policy"
+        ],
+        "october-rota.txt": [
+          "rota",
+          "october rota",
+          "rounds rota"
+        ],
+        "rota-changes.txt": [
+          "changes",
+          "rota changes",
+          "ada"
+        ]
+      },
+      "pages": {
+        "driver-expenses.txt": [
+          "https://rushford-kitchen.example/volunteers/driver-expenses",
+          "Rushford Community Kitchen: expenses for volunteer drivers"
+        ],
+        "october-rota.txt": [
+          "https://rushford-kitchen.example/rota/2027-10",
+          "Meal rounds rota, October 2027"
+        ],
+        "rota-changes.txt": [
+          "https://rushford-kitchen.example/rota/2027-10/changes",
+          "Changes to the October rounds"
+        ]
+      },
+      "gather": "List every rate, rule, planned round, change to the rounds and date in the Driver claims papers that affects what Hollis and Noor are owed and when their claims are due and paid, naming the paper for each, and leave every sum and every conclusion for later.",
+      "write": "Using these findings, work out how many rounds Hollis and Noor each drove and what each is owed, the two claims together, whether either needs the coordinator's signature, the last day the claims can reach the treasurer and the day they are paid, naming the paper behind each figure."
+    }
+  ]
+}

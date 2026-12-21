@@ -1,0 +1,1332 @@
+{
+ "when": "2026-12-20 17:19",
+ "lecture_words": 8093,
+ "notes_words": 3516,
+ "arms": {
+  "transcript": {
+   "right": 18,
+   "nothing_found": 0,
+   "of": 24,
+   "seconds": 0.8,
+   "rows": [
+    {
+     "ended": "Finished",
+     "seconds": 5.6,
+     "wall": 5.7,
+     "answer": "Problem set four is due on Friday, February 5th at 5:00 PM.",
+     "text": "Problem set four is due on Friday, February 5th at 5:00 PM.",
+     "code_wrote": false,
+     "sources": [
+      [
+       "Water supply: Lecture 9 transcript.txt",
+       "Problem set four is due this Friday, February 5th, at 5:00 PM, and you hand it in on the course site as usual."
+      ]
+     ],
+     "question": "When is problem set 4 due?",
+     "right": true
+    },
+    {
+     "ended": "Finished",
+     "seconds": 0.7,
+     "wall": 0.8,
+     "answer": "The problem set had a typo in question three where the demand was listed as 450 litres per second instead of the correct 540 litres per second.",
+     "text": "The problem set had a typo in question three where the demand was listed as 450 litres per second instead of the correct 540 litres per second.",
+     "code_wrote": false,
+     "sources": [
+      [
+       "Water supply: Lecture 9 transcript.txt",
+       "Where it says a demand of 450 litres per second, it should say 540."
+      ]
+     ],
+     "question": "There was a mistake in the problem set. What was it, and what is the right number?",
+     "right": true
+    },
+    {
+     "ended": "Finished",
+     "seconds": 0.5,
+     "wall": 0.6,
+     "answer": "Office hours are on Wednesday at 2:00.",
+     "text": "Office hours are on Wednesday at 2:00.",
+     "code_wrote": false,
+     "sources": [
+      [
+       "Water supply: Lecture 9 transcript.txt",
+       "And my office hours move, this week only, to Wednesday at 2:00, same room."
+      ]
+     ],
+     "question": "When are office hours this week?",
+     "right": true
+    },
+    {
+     "ended": "Finished",
+     "seconds": 0.6,
+     "wall": 0.6,
+     "answer": "The midterm is on Thursday, February 11th.",
+     "text": "The midterm is on Thursday, February 11th.",
+     "code_wrote": false,
+     "sources": [
+      [
+       "Water supply: Lecture 9 transcript.txt",
+       "The midterm is Thursday, February 11th, in this room, in the normal lecture slot."
+      ]
+     ],
+     "question": "When is the midterm?",
+     "right": true
+    },
+    {
+     "ended": "Finished",
+     "seconds": 0.6,
+     "wall": 0.7,
+     "answer": "The midterm covers lectures 1 through 9.",
+     "text": "The midterm covers lectures 1 through 9.",
+     "code_wrote": false,
+     "sources": [
+      [
+       "Water supply: Lecture 9 transcript.txt",
+       "It covers lectures 1 through 9, so everything up to and including today."
+      ]
+     ],
+     "question": "Which lectures does the midterm cover?",
+     "right": true
+    },
+    {
+     "ended": "Finished",
+     "seconds": 0.6,
+     "wall": 0.7,
+     "answer": "You are allowed to bring one page of handwritten notes on both sides.",
+     "text": "You are allowed to bring one page of handwritten notes on both sides.",
+     "code_wrote": false,
+     "sources": [
+      [
+       "Water supply: Lecture 9 transcript.txt",
+       "You may bring one page of handwritten notes, both sides."
+      ]
+     ],
+     "question": "What am I allowed to bring into the midterm?",
+     "right": true
+    },
+    {
+     "ended": "Finished",
+     "seconds": 0.5,
+     "wall": 0.6,
+     "answer": "The difference between static head and dynamic head.",
+     "text": "The difference between static head and dynamic head.",
+     "code_wrote": false,
+     "sources": [
+      [
+       "Water supply: Lecture 9 transcript.txt",
+       "And I will tell you now: the difference between static head and dynamic head will be on the midterm."
+      ],
+      [
+       "Water supply: Lecture 9 transcript.txt",
+       "Let me stop here for the midterm, because people keep asking."
+      ]
+     ],
+     "question": "Which topic did the lecturer say will definitely be on the midterm?",
+     "right": true
+    },
+    {
+     "ended": "Finished",
+     "seconds": 0.6,
+     "wall": 0.7,
+     "answer": "The reading for this week is Wednesday at 2:00.",
+     "text": "The reading for this week is Wednesday at 2:00.",
+     "code_wrote": false,
+     "sources": [
+      [
+       "Water supply: Lecture 9 transcript.txt",
+       "And my office hours move, this week only, to Wednesday at 2:00, same room."
+      ]
+     ],
+     "question": "What is the reading for this week?",
+     "right": false
+    },
+    {
+     "ended": "Finished",
+     "seconds": 0.6,
+     "wall": 0.7,
+     "answer": "The guest lecture is on next Tuesday.",
+     "text": "The guest lecture is on next Tuesday.",
+     "code_wrote": false,
+     "sources": [
+      [
+       "Water supply: Lecture 9 transcript.txt",
+       "Next Tuesday is a guest lecture from an operator at a real utility, and attendance will be taken."
+      ]
+     ],
+     "question": "When is the guest lecture?",
+     "right": true
+    },
+    {
+     "ended": "Finished",
+     "seconds": 0.6,
+     "wall": 0.6,
+     "answer": "Lab report 2 will be handed back on Thursday.",
+     "text": "Lab report 2 will be handed back on Thursday.",
+     "code_wrote": false,
+     "sources": [
+      [
+       "Water supply: Lecture 9 transcript.txt",
+       "Lab report 2 will be handed back on Thursday in the lab."
+      ]
+     ],
+     "question": "When do we get lab report 2 back?",
+     "right": true
+    },
+    {
+     "ended": "Finished",
+     "seconds": 0.6,
+     "wall": 0.7,
+     "answer": "A pressure zone is defined as the area of the network that is served from one hydraulic grade line.",
+     "text": "A pressure zone is defined as the area of the network that is served from one hydraulic grade line.",
+     "code_wrote": false,
+     "sources": [
+      [
+       "Water supply: Lecture 9 transcript.txt",
+       "A pressure zone is the area of the network that is served from one hydraulic grade line."
+      ]
+     ],
+     "question": "What defines a pressure zone?",
+     "right": true
+    },
+    {
+     "ended": "Finished",
+     "seconds": 0.6,
+     "wall": 0.7,
+     "answer": "The system must hold at least 280 kilopascals at every customer in normal operation.",
+     "text": "The system must hold at least 280 kilopascals at every customer in normal operation.",
+     "code_wrote": false,
+     "sources": [
+      [
+       "Water supply: Lecture 9 transcript.txt",
+       "The numbers we design to in this course: at least 280 kilopascals at every customer in normal operation."
+      ]
+     ],
+     "question": "What pressure must the system hold in normal operation?",
+     "right": true
+    },
+    {
+     "ended": "Finished",
+     "seconds": 0.6,
+     "wall": 0.7,
+     "answer": "The lowest pressure allowed during a fire flow is 140 kilopascals.",
+     "text": "The lowest pressure allowed during a fire flow is 140 kilopascals.",
+     "code_wrote": false,
+     "sources": [
+      [
+       "Water supply: Lecture 9 transcript.txt",
+       "And during a fire flow we let it drop, but never below 140 kilopascals anywhere in the zone."
+      ]
+     ],
+     "question": "What is the lowest pressure allowed while fighting a fire?",
+     "right": true
+    },
+    {
+     "ended": "Finished",
+     "seconds": 0.6,
+     "wall": 0.7,
+     "answer": "The three parts of a tank's storage are equalising storage, fire storage, and emergency storage.",
+     "text": "Only a part of each of the 1 files in Water supply was read, about 1,280 words of each: together they are more than the built-in model can read at once.\n\nWhere it says something is missing or not given, that may stand in what was not read.\n\nThe three parts of a tank's storage are equalising storage, fire storage, and emergency storage.",
+     "code_wrote": false,
+     "sources": [
+      [
+       "Water supply: Lecture 9 transcript.txt",
+       "Storage is made of three parts: equalising storage, fire storage, and emergency storage."
+      ]
+     ],
+     "question": "What are the three parts of a tank's storage?",
+     "right": true
+    },
+    {
+     "ended": "Finished",
+     "seconds": 0.7,
+     "wall": 0.8,
+     "answer": "Equalising storage is sized based on the difference between peak-day demand and the supply from the treatment plant.",
+     "text": "Equalising storage is sized based on the difference between peak-day demand and the supply from the treatment plant.",
+     "code_wrote": false,
+     "sources": [
+      [
+       "Water supply: Lecture 9 transcript.txt",
+       "Equalising storage uses peak-day."
+      ]
+     ],
+     "question": "How is equalising storage sized, as a share of demand?",
+     "right": false
+    },
+    {
+     "ended": "Finished",
+     "seconds": 0.7,
+     "wall": 0.8,
+     "answer": "Denby's peak-day demand was 18,000 cubic metres.",
+     "text": "Denby's peak-day demand was 18,000 cubic metres.",
+     "code_wrote": false,
+     "sources": [
+      [
+       "Water supply: Lecture 9 transcript.txt",
+       "Our example town all term is Denby, and Denby's peak-day demand is 18,000 cubic metres."
+      ]
+     ],
+     "question": "What was Denby's peak-day demand in the example?",
+     "right": true
+    },
+    {
+     "ended": "Finished",
+     "seconds": 0.6,
+     "wall": 0.7,
+     "answer": "The worked example calculated that the equalising storage is 3,960 cubic metres.",
+     "text": "The worked example calculated that the equalising storage is 3,960 cubic metres.",
+     "code_wrote": false,
+     "sources": [
+      [
+       "Water supply: Lecture 9 transcript.txt",
+       "So 22 percent of 18,000 is 3,960 cubic metres of equalising storage."
+      ]
+     ],
+     "question": "How much equalising storage did the worked example come to?",
+     "right": true
+    },
+    {
+     "ended": "Finished",
+     "seconds": 0.6,
+     "wall": 0.7,
+     "answer": "The worked example needed 190 litres per second of fire flow held for 3 hours.",
+     "text": "The worked example needed 190 litres per second of fire flow held for 3 hours.",
+     "code_wrote": false,
+     "sources": [
+      [
+       "Water supply: Lecture 9 transcript.txt",
+       "For Denby the fire flow is 190 litres per second, held for 3 hours."
+      ]
+     ],
+     "question": "How much fire storage did the worked example need?",
+     "right": false
+    },
+    {
+     "ended": "Finished",
+     "seconds": 0.6,
+     "wall": 0.7,
+     "answer": "Emergency storage is meant to cover when the supply is cut off due to a pump failure or a main break.",
+     "text": "Emergency storage is meant to cover when the supply is cut off due to a pump failure or a main break.",
+     "code_wrote": false,
+     "sources": [
+      [
+       "Water supply: Lecture 9 transcript.txt",
+       "Emergency storage is for when the supply is cut off: a pump failure, a main break."
+      ]
+     ],
+     "question": "How long a supply is emergency storage meant to cover?",
+     "right": false
+    },
+    {
+     "ended": "Finished",
+     "seconds": 0.6,
+     "wall": 0.7,
+     "answer": "The total storage in the worked example was 3,960 cubic metres.",
+     "text": "The total storage in the worked example was 3,960 cubic metres.",
+     "code_wrote": false,
+     "sources": [
+      [
+       "Water supply: Lecture 9 transcript.txt",
+       "So 22 percent of 18,000 is 3,960 cubic metres of equalising storage."
+      ]
+     ],
+     "question": "What was the total storage in the worked example?",
+     "right": false
+    },
+    {
+     "ended": "Finished",
+     "seconds": 0.6,
+     "wall": 0.7,
+     "answer": "The volume below a tank's outlet pipe is called dead storage.",
+     "text": "The volume below a tank's outlet pipe is called dead storage.",
+     "code_wrote": false,
+     "sources": [
+      [
+       "Water supply: Lecture 9 transcript.txt",
+       "The volume below the outlet pipe is called dead storage, and you can't draw it."
+      ]
+     ],
+     "question": "What is the volume below a tank's outlet called?",
+     "right": true
+    },
+    {
+     "ended": "Finished",
+     "seconds": 0.7,
+     "wall": 0.8,
+     "answer": "Zone B's top water level was 171.5 metres.",
+     "text": "Zone B's top water level was 171.5 metres.",
+     "code_wrote": false,
+     "sources": [
+      [
+       "Water supply: Lecture 9 transcript.txt",
+       "For Zone B in Denby, the tank floor is at 164 metres and the top water level is 171.5 metres."
+      ]
+     ],
+     "question": "What was Zone B's top water level?",
+     "right": true
+    },
+    {
+     "ended": "Finished",
+     "seconds": 0.8,
+     "wall": 1.0,
+     "answer": "The documents do not state how long water can sit in a tank before it becomes a problem. They only mention that a tank that is too big causes a water quality problem because the water sits.",
+     "text": "The documents do not state how long water can sit in a tank before it becomes a problem. They only mention that a tank that is too big causes a water quality problem because the water sits.",
+     "code_wrote": false,
+     "sources": [
+      [
+       "Water supply: Lecture 9 transcript.txt",
+       "A tank that is too big is a water quality problem, because the water sits."
+      ]
+     ],
+     "question": "How long can water sit in a tank before it is a problem?",
+     "right": false
+    },
+    {
+     "ended": "Finished",
+     "seconds": 0.6,
+     "wall": 0.7,
+     "answer": "An altitude valve closes the inlet when the water reaches the top water level.",
+     "text": "An altitude valve closes the inlet when the water reaches the top water level.",
+     "code_wrote": false,
+     "sources": [
+      [
+       "Water supply: Lecture 9 transcript.txt",
+       "On the inlet of an elevated tank there is an altitude valve, which closes the inlet when the water reaches top water level, so the tank doesn't overflow."
+      ]
+     ],
+     "question": "What stops an elevated tank from overflowing?",
+     "right": true
+    }
+   ]
+  },
+  "both": {
+   "right": 19,
+   "nothing_found": 0,
+   "of": 24,
+   "seconds": 0.6,
+   "rows": [
+    {
+     "ended": "Finished",
+     "seconds": 0.7,
+     "wall": 0.8,
+     "answer": "Problem set four is due on Friday, February 5th, at 5:00 PM.",
+     "text": "Problem set four is due on Friday, February 5th, at 5:00 PM.",
+     "code_wrote": false,
+     "sources": [
+      [
+       "Water supply: Lecture 9 notes.md",
+       "- Problem set four is due this Friday, February 5th, at 5:00 PM."
+      ],
+      [
+       "Water supply: Lecture 9 transcript.txt",
+       "Problem set four is due this Friday, February 5th, at 5:00 PM, and you hand it in on the course site as usual."
+      ],
+      [
+       "Water supply: Lecture 9 transcript.txt",
+       "A tank that is too big is a water quality problem, because the water sits."
+      ]
+     ],
+     "question": "When is problem set 4 due?",
+     "right": true
+    },
+    {
+     "ended": "Finished",
+     "seconds": 0.8,
+     "wall": 0.9,
+     "answer": "The mistake was in question three of the problem set, where the demand was incorrectly listed as 450 litres per second. The correct number is 540 litres per second.",
+     "text": "Nothing in the answer could be traced to 1 of the 2 sources it was shown: Lecture 9 notes.md. That is a check of shared words and figures, so it may only mean it was put in other words.\n\nThe mistake was in question three of the problem set, where the demand was incorrectly listed as 450 litres per second. The correct number is 540 litres per second.",
+     "code_wrote": false,
+     "sources": [
+      [
+       "Water supply: Lecture 9 transcript.txt",
+       "Where it says a demand of 450 litres per second, it should say 540."
+      ]
+     ],
+     "question": "There was a mistake in the problem set. What was it, and what is the right number?",
+     "right": true
+    },
+    {
+     "ended": "Finished",
+     "seconds": 0.6,
+     "wall": 0.7,
+     "answer": "Office hours are Wednesday at 2:00 PM.",
+     "text": "Office hours are Wednesday at 2:00 PM.",
+     "code_wrote": false,
+     "sources": [
+      [
+       "Water supply: Lecture 9 notes.md",
+       "- Office hours have moved to Wednesday at 2:00 PM for this week only."
+      ],
+      [
+       "Water supply: Lecture 9 transcript.txt",
+       "And my office hours move, this week only, to Wednesday at 2:00, same room."
+      ]
+     ],
+     "question": "When are office hours this week?",
+     "right": true
+    },
+    {
+     "ended": "Finished",
+     "seconds": 0.7,
+     "wall": 0.8,
+     "answer": "The midterm is on Thursday, February 11th.",
+     "text": "The midterm is on Thursday, February 11th.",
+     "code_wrote": false,
+     "sources": [
+      [
+       "Water supply: Lecture 9 transcript.txt",
+       "The midterm is Thursday, February 11th, in this room, in the normal lecture slot."
+      ],
+      [
+       "Water supply: Lecture 9 notes.md",
+       "- The midterm exam is scheduled for Thursday, February 11th, in the normal lecture slot."
+      ],
+      [
+       "Water supply: Lecture 9 transcript.txt",
+       "The midterm is Thursday, February 11th, in this room, in the normal lecture slot."
+      ],
+      [
+       "Water supply: Lecture 9 transcript.txt",
+       "And I will tell you now: the difference between static head and dynamic head will be on the midterm."
+      ]
+     ],
+     "question": "When is the midterm?",
+     "right": true
+    },
+    {
+     "ended": "Finished",
+     "seconds": 0.7,
+     "wall": 0.8,
+     "answer": "The midterm covers lectures 1 through 9.",
+     "text": "The midterm covers lectures 1 through 9.",
+     "code_wrote": false,
+     "sources": [
+      [
+       "Water supply: Lecture 9 notes.md",
+       "- The material covers lectures 1 through 9, so everything up to and including today."
+      ],
+      [
+       "Water supply: Lecture 9 transcript.txt",
+       "It covers lectures 1 through 9, so everything up to and including today."
+      ],
+      [
+       "Water supply: Lecture 9 transcript.txt",
+       "And I will tell you now: the difference between static head and dynamic head will be on the midterm."
+      ],
+      [
+       "Water supply: Lecture 9 transcript.txt",
+       "Let me stop here for the midterm, because people keep asking."
+      ],
+      [
+       "Water supply: Lecture 9 transcript.txt",
+       "It covers lectures 1 through 9, so everything up to and including today."
+      ],
+      [
+       "Water supply: Lecture 9 notes.md",
+       "- The material covers lectures 1 through 9, so everything up to and including today."
+      ]
+     ],
+     "question": "Which lectures does the midterm cover?",
+     "right": true
+    },
+    {
+     "ended": "Finished",
+     "seconds": 0.7,
+     "wall": 0.8,
+     "answer": "You are allowed to bring one page of handwritten notes on both sides.",
+     "text": "You are allowed to bring one page of handwritten notes on both sides.",
+     "code_wrote": false,
+     "sources": [
+      [
+       "Water supply: Lecture 9 notes.md",
+       "- Students may bring one page of handwritten notes on both sides."
+      ],
+      [
+       "Water supply: Lecture 9 transcript.txt",
+       "Let me stop here for the midterm, because people keep asking."
+      ],
+      [
+       "Water supply: Lecture 9 transcript.txt",
+       "You may bring one page of handwritten notes, both sides."
+      ],
+      [
+       "Water supply: Lecture 9 transcript.txt",
+       "A few announcements before we get into storage."
+      ]
+     ],
+     "question": "What am I allowed to bring into the midterm?",
+     "right": true
+    },
+    {
+     "ended": "Finished",
+     "seconds": 0.6,
+     "wall": 0.7,
+     "answer": "The difference between static head and dynamic head.",
+     "text": "The difference between static head and dynamic head.",
+     "code_wrote": false,
+     "sources": [
+      [
+       "Water supply: Lecture 9 notes.md",
+       "- The difference between static head and dynamic head will be on the midterm."
+      ],
+      [
+       "Water supply: Lecture 9 transcript.txt",
+       "And I will tell you now: the difference between static head and dynamic head will be on the midterm."
+      ]
+     ],
+     "question": "Which topic did the lecturer say will definitely be on the midterm?",
+     "right": true
+    },
+    {
+     "ended": "Finished",
+     "seconds": 0.8,
+     "wall": 0.8,
+     "answer": "Read chapter 7, sections 7.1 to 7.4 on pump stations.",
+     "text": "Nothing in the answer could be traced to 1 of the 2 sources it was shown: Lecture 9 transcript.txt. That is a check of shared words and figures, so it may only mean it was put in other words.\n\nRead chapter 7, sections 7.1 to 7.4 on pump stations.",
+     "code_wrote": false,
+     "sources": [
+      [
+       "Water supply: Lecture 9 notes.md",
+       "- For next time, read chapter 7, sections 7.1 to 7.4, on pump stations."
+      ]
+     ],
+     "question": "What is the reading for this week?",
+     "right": true
+    },
+    {
+     "ended": "Finished",
+     "seconds": 0.6,
+     "wall": 0.6,
+     "answer": "The guest lecture is next Tuesday.",
+     "text": "The guest lecture is next Tuesday.",
+     "code_wrote": false,
+     "sources": [
+      [
+       "Water supply: Lecture 9 notes.md",
+       "- A guest lecture from an operator at a real utility will be held next Tuesday with attendance required."
+      ],
+      [
+       "Water supply: Lecture 9 notes.md",
+       "- A guest lecture from an operator at a real utility will be held next Tuesday with attendance required."
+      ]
+     ],
+     "question": "When is the guest lecture?",
+     "right": true
+    },
+    {
+     "ended": "Finished",
+     "seconds": 0.6,
+     "wall": 0.7,
+     "answer": "Lab report 2 will be handed back on Thursday.",
+     "text": "Lab report 2 will be handed back on Thursday.",
+     "code_wrote": false,
+     "sources": [
+      [
+       "Water supply: Lecture 9 notes.md",
+       "- Lab report 2 will be handed back on Thursday in the lab."
+      ],
+      [
+       "Water supply: Lecture 9 transcript.txt",
+       "Lab report 2 will be handed back on Thursday in the lab."
+      ],
+      [
+       "Water supply: Lecture 9 transcript.txt",
+       "Lab report 2 will be handed back on Thursday in the lab."
+      ],
+      [
+       "Water supply: Lecture 9 transcript.txt",
+       "A few announcements before we get into storage."
+      ]
+     ],
+     "question": "When do we get lab report 2 back?",
+     "right": true
+    },
+    {
+     "ended": "Finished",
+     "seconds": 0.6,
+     "wall": 0.7,
+     "answer": "A pressure zone is defined as the area of the network served from one hydraulic grade line.",
+     "text": "A pressure zone is defined as the area of the network served from one hydraulic grade line.",
+     "code_wrote": false,
+     "sources": [
+      [
+       "Water supply: Lecture 9 notes.md",
+       "- A pressure zone is defined as the area of the network served from one hydraulic grade line."
+      ],
+      [
+       "Water supply: Lecture 9 transcript.txt",
+       "A pressure zone is the area of the network that is served from one hydraulic grade line."
+      ]
+     ],
+     "question": "What defines a pressure zone?",
+     "right": true
+    },
+    {
+     "ended": "Finished",
+     "seconds": 0.6,
+     "wall": 0.6,
+     "answer": "The system must hold at least 280 kilopascals at every customer during normal operation.",
+     "text": "The system must hold at least 280 kilopascals at every customer during normal operation.",
+     "code_wrote": false,
+     "sources": [
+      [
+       "Water supply: Lecture 9 notes.md",
+       "- The course design numbers require at least 280 kilopascals at every customer during normal operation."
+      ],
+      [
+       "Water supply: Lecture 9 transcript.txt",
+       "The numbers we design to in this course: at least 280 kilopascals at every customer in normal operation."
+      ]
+     ],
+     "question": "What pressure must the system hold in normal operation?",
+     "right": true
+    },
+    {
+     "ended": "Finished",
+     "seconds": 0.5,
+     "wall": 0.6,
+     "answer": "The lowest pressure allowed during a fire flow test is 140 kilopascals.",
+     "text": "The lowest pressure allowed during a fire flow test is 140 kilopascals.",
+     "code_wrote": false,
+     "sources": [
+      [
+       "Water supply: Lecture 9 transcript.txt",
+       "And during a fire flow we let it drop, but never below 140 kilopascals anywhere in the zone."
+      ]
+     ],
+     "question": "What is the lowest pressure allowed while fighting a fire?",
+     "right": true
+    },
+    {
+     "ended": "Finished",
+     "seconds": 0.6,
+     "wall": 0.7,
+     "answer": "The three parts of a tank's storage are equalizing storage, fire storage, and emergency storage.",
+     "text": "Only a part of each of the 2 files in Water supply was read, about 610 words of each: together they are more than the built-in model can read at once.\n\nWhere it says something is missing or not given, that may stand in what was not read.\n\nThe three parts of a tank's storage are equalizing storage, fire storage, and emergency storage.",
+     "code_wrote": false,
+     "sources": [
+      [
+       "Water supply: Lecture 9 transcript.txt",
+       "Storage is made of three parts: equalising storage, fire storage, and emergency storage."
+      ]
+     ],
+     "question": "What are the three parts of a tank's storage?",
+     "right": true
+    },
+    {
+     "ended": "Finished",
+     "seconds": 0.5,
+     "wall": 0.6,
+     "answer": "Equalising storage is sized based on peak-day demand.",
+     "text": "Equalising storage is sized based on peak-day demand.",
+     "code_wrote": false,
+     "sources": [
+      [
+       "Water supply: Lecture 9 notes.md",
+       "- Equalising storage uses peak-day while pipe sizing uses peak-hour."
+      ]
+     ],
+     "question": "How is equalising storage sized, as a share of demand?",
+     "right": false
+    },
+    {
+     "ended": "Finished",
+     "seconds": 0.6,
+     "wall": 0.7,
+     "answer": "Denby's peak-day demand was 18,000 cubic metres.",
+     "text": "Denby's peak-day demand was 18,000 cubic metres.",
+     "code_wrote": false,
+     "sources": [
+      [
+       "Water supply: Lecture 9 transcript.txt",
+       "Our example town all term is Denby, and Denby's peak-day demand is 18,000 cubic metres."
+      ],
+      [
+       "Water supply: Lecture 9 notes.md",
+       "- The example town used is Denby with a peak-day demand of 18,000 cubic metres."
+      ]
+     ],
+     "question": "What was Denby's peak-day demand in the example?",
+     "right": true
+    },
+    {
+     "ended": "Finished",
+     "seconds": 0.6,
+     "wall": 0.7,
+     "answer": "The worked example came to 3,960 cubic metres of equalising storage.",
+     "text": "The worked example came to 3,960 cubic metres of equalising storage.",
+     "code_wrote": false,
+     "sources": [
+      [
+       "Water supply: Lecture 9 transcript.txt",
+       "So 22 percent of 18,000 is 3,960 cubic metres of equalising storage."
+      ]
+     ],
+     "question": "How much equalising storage did the worked example come to?",
+     "right": true
+    },
+    {
+     "ended": "Finished",
+     "seconds": 0.6,
+     "wall": 0.7,
+     "answer": "The worked example needed a fire flow of 190 litres per second held for 3 hours.",
+     "text": "The worked example needed a fire flow of 190 litres per second held for 3 hours.",
+     "code_wrote": false,
+     "sources": [
+      [
+       "Water supply: Lecture 9 transcript.txt",
+       "For Denby the fire flow is 190 litres per second, held for 3 hours."
+      ]
+     ],
+     "question": "How much fire storage did the worked example need?",
+     "right": false
+    },
+    {
+     "ended": "Finished",
+     "seconds": 0.6,
+     "wall": 0.7,
+     "answer": "Emergency storage is meant to cover a period when the supply is cut off due to failures like pump failure or main breaks.",
+     "text": "Emergency storage is meant to cover a period when the supply is cut off due to failures like pump failure or main breaks.",
+     "code_wrote": false,
+     "sources": [
+      [
+       "Water supply: Lecture 9 transcript.txt",
+       "Emergency storage is for when the supply is cut off: a pump failure, a main break."
+      ]
+     ],
+     "question": "How long a supply is emergency storage meant to cover?",
+     "right": false
+    },
+    {
+     "ended": "Finished",
+     "seconds": 0.6,
+     "wall": 0.7,
+     "answer": "The total storage in the worked example was 3,960 cubic metres.",
+     "text": "Nothing in the answer could be traced to 1 of the 2 sources it was shown: Lecture 9 notes.md. That is a check of shared words and figures, so it may only mean it was put in other words.\n\nThe total storage in the worked example was 3,960 cubic metres.",
+     "code_wrote": false,
+     "sources": [
+      [
+       "Water supply: Lecture 9 transcript.txt",
+       "So 22 percent of 18,000 is 3,960 cubic metres of equalising storage."
+      ]
+     ],
+     "question": "What was the total storage in the worked example?",
+     "right": false
+    },
+    {
+     "ended": "Finished",
+     "seconds": 0.5,
+     "wall": 0.6,
+     "answer": "The volume below the outlet pipe of a tank is called dead storage.",
+     "text": "The volume below the outlet pipe of a tank is called dead storage.",
+     "code_wrote": false,
+     "sources": [
+      [
+       "Water supply: Lecture 9 notes.md",
+       "- The volume below the outlet pipe of a tank is called dead storage and cannot be drawn."
+      ],
+      [
+       "Water supply: Lecture 9 transcript.txt",
+       "The volume below the outlet pipe is called dead storage, and you can't draw it."
+      ]
+     ],
+     "question": "What is the volume below a tank's outlet called?",
+     "right": true
+    },
+    {
+     "ended": "Finished",
+     "seconds": 0.6,
+     "wall": 0.7,
+     "answer": "Zone B's top water level was 171.5 metres.",
+     "text": "Zone B's top water level was 171.5 metres.",
+     "code_wrote": false,
+     "sources": [
+      [
+       "Water supply: Lecture 9 notes.md",
+       "- For Zone B in Denby, the tank floor is at 164 metres and the top water level is 171.5 metres."
+      ],
+      [
+       "Water supply: Lecture 9 transcript.txt",
+       "For Zone B in Denby, the tank floor is at 164 metres and the top water level is 171.5 metres."
+      ]
+     ],
+     "question": "What was Zone B's top water level?",
+     "right": true
+    },
+    {
+     "ended": "Finished",
+     "seconds": 0.7,
+     "wall": 0.8,
+     "answer": "The documents state that if a tank is too big, the water sits and this causes a water quality problem.",
+     "text": "The documents state that if a tank is too big, the water sits and this causes a water quality problem.",
+     "code_wrote": false,
+     "sources": [
+      [
+       "Water supply: Lecture 9 transcript.txt",
+       "A tank that is too big is a water quality problem, because the water sits."
+      ]
+     ],
+     "question": "How long can water sit in a tank before it is a problem?",
+     "right": false
+    },
+    {
+     "ended": "Finished",
+     "seconds": 0.5,
+     "wall": 0.6,
+     "answer": "An altitude valve closes the inlet when the water reaches the top level.",
+     "text": "An altitude valve closes the inlet when the water reaches the top level.",
+     "code_wrote": false,
+     "sources": [
+      [
+       "Water supply: Lecture 9 notes.md",
+       "- On the inlet of an elevated tank, there is an altitude valve that closes the inlet when the water reaches the top level to prevent overflow."
+      ],
+      [
+       "Water supply: Lecture 9 transcript.txt",
+       "On the inlet of an elevated tank there is an altitude valve, which closes the inlet when the water reaches top water level, so the tank doesn't overflow."
+      ]
+     ],
+     "question": "What stops an elevated tank from overflowing?",
+     "right": true
+    }
+   ]
+  },
+  "notes": {
+   "right": 19,
+   "nothing_found": 0,
+   "of": 24,
+   "seconds": 0.6,
+   "rows": [
+    {
+     "ended": "Finished",
+     "seconds": 0.6,
+     "wall": 0.7,
+     "answer": "Problem set four is due on Friday, February 5th, at 5:00 PM.",
+     "text": "Problem set four is due on Friday, February 5th, at 5:00 PM.",
+     "code_wrote": false,
+     "sources": [
+      [
+       "Water supply: Lecture 9 notes.md",
+       "- Problem set four is due this Friday, February 5th, at 5:00 PM."
+      ]
+     ],
+     "question": "When is problem set 4 due?",
+     "right": true
+    },
+    {
+     "ended": "Finished",
+     "seconds": 0.5,
+     "wall": 0.6,
+     "answer": "The documents do not state what the specific mistake in the problem set was or what the correct number should be.",
+     "text": "The documents do not state what the specific mistake in the problem set was or what the correct number should be.",
+     "code_wrote": false,
+     "sources": [
+      [
+       "Water supply: Lecture 9 notes.md",
+       "- Problem set four is due this Friday, February 5th, at 5:00 PM."
+      ]
+     ],
+     "question": "There was a mistake in the problem set. What was it, and what is the right number?",
+     "right": false
+    },
+    {
+     "ended": "Finished",
+     "seconds": 0.6,
+     "wall": 0.6,
+     "answer": "Office hours are on Wednesday at 2:00 PM for this week only.",
+     "text": "Office hours are on Wednesday at 2:00 PM for this week only.",
+     "code_wrote": false,
+     "sources": [
+      [
+       "Water supply: Lecture 9 notes.md",
+       "- Office hours have moved to Wednesday at 2:00 PM for this week only."
+      ]
+     ],
+     "question": "When are office hours this week?",
+     "right": true
+    },
+    {
+     "ended": "Finished",
+     "seconds": 0.5,
+     "wall": 0.6,
+     "answer": "The midterm exam is on Thursday, February 11th.",
+     "text": "The midterm exam is on Thursday, February 11th.",
+     "code_wrote": false,
+     "sources": [
+      [
+       "Water supply: Lecture 9 notes.md",
+       "- The midterm exam is scheduled for Thursday, February 11th, in the normal lecture slot."
+      ]
+     ],
+     "question": "When is the midterm?",
+     "right": true
+    },
+    {
+     "ended": "Finished",
+     "seconds": 0.6,
+     "wall": 0.6,
+     "answer": "The midterm covers lectures 1 through 9.",
+     "text": "The midterm covers lectures 1 through 9.",
+     "code_wrote": false,
+     "sources": [
+      [
+       "Water supply: Lecture 9 notes.md",
+       "- The material covers lectures 1 through 9, so everything up to and including today."
+      ]
+     ],
+     "question": "Which lectures does the midterm cover?",
+     "right": true
+    },
+    {
+     "ended": "Finished",
+     "seconds": 0.6,
+     "wall": 0.7,
+     "answer": "You are allowed to bring one page of handwritten notes on both sides.",
+     "text": "You are allowed to bring one page of handwritten notes on both sides.",
+     "code_wrote": false,
+     "sources": [
+      [
+       "Water supply: Lecture 9 notes.md",
+       "- Students may bring one page of handwritten notes on both sides."
+      ]
+     ],
+     "question": "What am I allowed to bring into the midterm?",
+     "right": true
+    },
+    {
+     "ended": "Finished",
+     "seconds": 0.5,
+     "wall": 0.6,
+     "answer": "The difference between static head and dynamic head.",
+     "text": "The difference between static head and dynamic head.",
+     "code_wrote": false,
+     "sources": [
+      [
+       "Water supply: Lecture 9 notes.md",
+       "- The difference between static head and dynamic head will be on the midterm."
+      ]
+     ],
+     "question": "Which topic did the lecturer say will definitely be on the midterm?",
+     "right": true
+    },
+    {
+     "ended": "Finished",
+     "seconds": 0.7,
+     "wall": 0.8,
+     "answer": "The reading for next time is chapter 7, sections 7.1 to 7.4 on pump stations.",
+     "text": "The reading for next time is chapter 7, sections 7.1 to 7.4 on pump stations.",
+     "code_wrote": false,
+     "sources": [
+      [
+       "Water supply: Lecture 9 notes.md",
+       "- For next time, read chapter 7, sections 7.1 to 7.4, on pump stations."
+      ]
+     ],
+     "question": "What is the reading for this week?",
+     "right": true
+    },
+    {
+     "ended": "Finished",
+     "seconds": 0.6,
+     "wall": 0.7,
+     "answer": "The guest lecture is next Tuesday.",
+     "text": "The guest lecture is next Tuesday.",
+     "code_wrote": false,
+     "sources": [
+      [
+       "Water supply: Lecture 9 notes.md",
+       "- A guest lecture from an operator at a real utility will be held next Tuesday with attendance required."
+      ],
+      [
+       "Water supply: Lecture 9 notes.md",
+       "- A guest lecture from an operator at a real utility will be held next Tuesday with attendance required."
+      ]
+     ],
+     "question": "When is the guest lecture?",
+     "right": true
+    },
+    {
+     "ended": "Finished",
+     "seconds": 0.5,
+     "wall": 0.6,
+     "answer": "Lab report 2 will be handed back on Thursday.",
+     "text": "Lab report 2 will be handed back on Thursday.",
+     "code_wrote": false,
+     "sources": [
+      [
+       "Water supply: Lecture 9 notes.md",
+       "- Lab report 2 will be handed back on Thursday in the lab."
+      ]
+     ],
+     "question": "When do we get lab report 2 back?",
+     "right": true
+    },
+    {
+     "ended": "Finished",
+     "seconds": 0.6,
+     "wall": 0.7,
+     "answer": "A pressure zone is defined as the area of the network served from one hydraulic grade line.",
+     "text": "A pressure zone is defined as the area of the network served from one hydraulic grade line.",
+     "code_wrote": false,
+     "sources": [
+      [
+       "Water supply: Lecture 9 notes.md",
+       "- A pressure zone is defined as the area of the network served from one hydraulic grade line."
+      ]
+     ],
+     "question": "What defines a pressure zone?",
+     "right": true
+    },
+    {
+     "ended": "Finished",
+     "seconds": 0.6,
+     "wall": 0.7,
+     "answer": "The system must hold at least 280 kilopascals at every customer during normal operation.",
+     "text": "The system must hold at least 280 kilopascals at every customer during normal operation.",
+     "code_wrote": false,
+     "sources": [
+      [
+       "Water supply: Lecture 9 notes.md",
+       "- The course design numbers require at least 280 kilopascals at every customer during normal operation."
+      ]
+     ],
+     "question": "What pressure must the system hold in normal operation?",
+     "right": true
+    },
+    {
+     "ended": "Finished",
+     "seconds": 0.5,
+     "wall": 0.6,
+     "answer": "The lowest pressure allowed during a fire flow test is 140 kilopascals.",
+     "text": "The lowest pressure allowed during a fire flow test is 140 kilopascals.",
+     "code_wrote": false,
+     "sources": [
+      [
+       "Water supply: Lecture 9 notes.md",
+       "- During a fire flow test, pressure may drop but never below 140 kilopascals anywhere in the zone."
+      ]
+     ],
+     "question": "What is the lowest pressure allowed while fighting a fire?",
+     "right": true
+    },
+    {
+     "ended": "Finished",
+     "seconds": 0.6,
+     "wall": 0.7,
+     "answer": "The three parts of a tank's storage are equalizing storage, fire storage, and emergency storage.",
+     "text": "Only a part of each of the 1 files in Water supply was read, about 1,210 words of each: together they are more than the built-in model can read at once.\n\nWhere it says something is missing or not given, that may stand in what was not read.\n\nThe three parts of a tank's storage are equalizing storage, fire storage, and emergency storage.",
+     "code_wrote": false,
+     "sources": [
+      [
+       "Water supply: Lecture 9 notes.md",
+       "- Storage is composed of three parts: equalizing storage, fire storage, and emergency storage."
+      ]
+     ],
+     "question": "What are the three parts of a tank's storage?",
+     "right": true
+    },
+    {
+     "ended": "Finished",
+     "seconds": 0.5,
+     "wall": 0.6,
+     "answer": "Equalising storage is sized based on 22 percent of the daily demand.",
+     "text": "Equalising storage is sized based on 22 percent of the daily demand.",
+     "code_wrote": false,
+     "sources": [
+      [
+       "Water supply: Lecture 9 notes.md",
+       "- The calculated equalising storage for Denby is 3,960 cubic metres based on 22 percent of 18,000 cubic metres."
+      ]
+     ],
+     "question": "How is equalising storage sized, as a share of demand?",
+     "right": true
+    },
+    {
+     "ended": "Finished",
+     "seconds": 0.5,
+     "wall": 0.6,
+     "answer": "Denby's peak-day demand was 18,000 cubic metres.",
+     "text": "Denby's peak-day demand was 18,000 cubic metres.",
+     "code_wrote": false,
+     "sources": [
+      [
+       "Water supply: Lecture 9 notes.md",
+       "- The example town used is Denby with a peak-day demand of 18,000 cubic metres."
+      ]
+     ],
+     "question": "What was Denby's peak-day demand in the example?",
+     "right": true
+    },
+    {
+     "ended": "Finished",
+     "seconds": 0.6,
+     "wall": 0.6,
+     "answer": "The worked example calculated the equalising storage for Denby as 3,960 cubic metres.",
+     "text": "The worked example calculated the equalising storage for Denby as 3,960 cubic metres.",
+     "code_wrote": false,
+     "sources": [
+      [
+       "Water supply: Lecture 9 notes.md",
+       "- The calculated equalising storage for Denby is 3,960 cubic metres based on 22 percent of 18,000 cubic metres."
+      ]
+     ],
+     "question": "How much equalising storage did the worked example come to?",
+     "right": true
+    },
+    {
+     "ended": "Finished",
+     "seconds": 0.6,
+     "wall": 0.6,
+     "answer": "The worked example needed a fire flow of 190 litres per second held for 3 hours.",
+     "text": "The worked example needed a fire flow of 190 litres per second held for 3 hours.",
+     "code_wrote": false,
+     "sources": [
+      [
+       "Water supply: Lecture 9 notes.md",
+       "- For Denby, the fire flow is 190 litres per second held for 3 hours."
+      ]
+     ],
+     "question": "How much fire storage did the worked example need?",
+     "right": false
+    },
+    {
+     "ended": "Finished",
+     "seconds": 0.5,
+     "wall": 0.6,
+     "answer": "Emergency storage is meant to cover a fire flow for a duration of 3 hours.",
+     "text": "Emergency storage is meant to cover a fire flow for a duration of 3 hours.",
+     "code_wrote": false,
+     "sources": [
+      [
+       "Water supply: Lecture 9 notes.md",
+       "- Fire storage is defined as a flow for a duration."
+      ]
+     ],
+     "question": "How long a supply is emergency storage meant to cover?",
+     "right": false
+    },
+    {
+     "ended": "Finished",
+     "seconds": 0.6,
+     "wall": 0.7,
+     "answer": "The documents do not state the total storage volume for the worked example.",
+     "text": "The documents do not state the total storage volume for the worked example.",
+     "code_wrote": false,
+     "sources": [
+      [
+       "Water supply: Lecture 9 notes.md",
+       "- The example town used is Denby with a peak-day demand of 18,000 cubic metres."
+      ],
+      [
+       "Water supply: Lecture 9 notes.md",
+       "practice, one will start from the demand because that is where mistakes are."
+      ],
+      [
+       "Water supply: Lecture 9 notes.md",
+       "Lecture 9 transcript.txt was read whole, in 9 parts."
+      ],
+      [
+       "Water supply: Lecture 9 notes.md",
+       "- Storage is composed of three parts: equalizing storage, fire storage, and emergency storage."
+      ],
+      [
+       "Water supply: Lecture 9 notes.md",
+       "- Equalising storage uses peak-day while pipe sizing uses peak-hour."
+      ],
+      [
+       "Water supply: Lecture 9 notes.md",
+       "## Design principles for water storage systems"
+      ]
+     ],
+     "question": "What was the total storage in the worked example?",
+     "right": false
+    },
+    {
+     "ended": "Finished",
+     "seconds": 0.6,
+     "wall": 0.6,
+     "answer": "The volume below the outlet pipe of a tank is called dead storage.",
+     "text": "The volume below the outlet pipe of a tank is called dead storage.",
+     "code_wrote": false,
+     "sources": [
+      [
+       "Water supply: Lecture 9 notes.md",
+       "- The volume below the outlet pipe of a tank is called dead storage and cannot be drawn."
+      ]
+     ],
+     "question": "What is the volume below a tank's outlet called?",
+     "right": true
+    },
+    {
+     "ended": "Finished",
+     "seconds": 0.6,
+     "wall": 0.6,
+     "answer": "Zone B's top water level was 171.5 metres.",
+     "text": "Zone B's top water level was 171.5 metres.",
+     "code_wrote": false,
+     "sources": [
+      [
+       "Water supply: Lecture 9 notes.md",
+       "- For Zone B in Denby, the tank floor is at 164 metres and the top water level is 171.5 metres."
+      ]
+     ],
+     "question": "What was Zone B's top water level?",
+     "right": true
+    },
+    {
+     "ended": "Finished",
+     "seconds": 0.7,
+     "wall": 0.8,
+     "answer": "The documents do not state how long water can sit in a tank before it becomes a problem.",
+     "text": "The documents do not state how long water can sit in a tank before it becomes a problem.",
+     "code_wrote": false,
+     "sources": [
+      [
+       "Water supply: Lecture 9 notes.md",
+       "- On a design job, one would draw the system first before anything else."
+      ],
+      [
+       "Water supply: Lecture 9 notes.md",
+       "- When looking at a tank drawing, one wants to notice where the water comes from."
+      ],
+      [
+       "Water supply: Lecture 9 notes.md",
+       "- When looking at a zone, one must remember which way the water is flowing."
+      ],
+      [
+       "Water supply: Lecture 9 notes.md",
+       "- When looking at a system you have never seen, the first thing to check is which way the water is flowing."
+      ],
+      [
+       "Water supply: Lecture 9 notes.md",
+       "- When looking at the demand curve, the first thing to check is which way the water is flowing."
+      ],
+      [
+       "Water supply: Lecture 9 notes.md",
+       "- When looking at a system never seen before, one should determine which way the water is flowing."
+      ]
+     ],
+     "question": "How long can water sit in a tank before it is a problem?",
+     "right": false
+    },
+    {
+     "ended": "Finished",
+     "seconds": 0.5,
+     "wall": 0.6,
+     "answer": "An altitude valve closes the inlet when the water reaches the top level.",
+     "text": "An altitude valve closes the inlet when the water reaches the top level.",
+     "code_wrote": false,
+     "sources": [
+      [
+       "Water supply: Lecture 9 notes.md",
+       "- On the inlet of an elevated tank, there is an altitude valve that closes the inlet when the water reaches the top level to prevent overflow."
+      ]
+     ],
+     "question": "What stops an elevated tank from overflowing?",
+     "right": true
+    }
+   ]
+  }
+ },
+ "recounted": "Counted again from the kept answers with the pattern for 5 February put right (it wanted a word's end after the 5, and 'February 5th' was counted wrong), and without the count of passages shown, which read only each passage's first characters."
+}

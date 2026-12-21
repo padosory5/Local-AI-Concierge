@@ -1,0 +1,7 @@
+MISSED  a tick on a row both list is not found by the other id
+caught  a tick on a joined row is kept under one id
+caught  a tick is put under the ticked id alone
+caught  an earlier build's tick isn't spread when the file is opened
+MISSED  a read forgets before it spreads
+
+3 of 5 caught; missed: ['a tick on a row both list is not found by the other id', 'a read forgets before it spreads']; not planted: none

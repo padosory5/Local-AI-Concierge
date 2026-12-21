@@ -1,0 +1,60 @@
+== baseline
+   runs with a web answer form (or failed): {('scout-writer',): 30, ('scout',): 35, ('writer-inline',): 5, ('writer',): 5}
+   page notes: {('scout-writer',): 105, ('scout',): 110}  NOTHING RELEVANT: {('scout',): 6}
+   runs where points were left out: {('scout',): 9}  points left out: {('scout',): 32}
+   Finished with the fallback line: {('scout',): 2} ['repair.scout.1.json', 'repair.scout.2.json']
+   Failed: none could be opened or said anything: {}
+== ledger
+   runs with a web answer form (or failed): {('scout-writer',): 6, ('scout',): 7, ('writer-inline',): 1, ('writer',): 1}
+   page notes: {('scout-writer',): 21, ('scout',): 22}  NOTHING RELEVANT: {('scout',): 1}
+   runs where points were left out: {('scout',): 2}  points left out: {('scout',): 8}
+   Finished with the fallback line: {} []
+   Failed: none could be opened or said anything: {}
+== ledger-recheck
+   runs with a web answer form (or failed): {('scout-writer',): 6}
+   page notes: {('scout-writer',): 21}  NOTHING RELEVANT: {}
+   runs where points were left out: {}  points left out: {}
+   Finished with the fallback line: {} []
+   Failed: none could be opened or said anything: {}
+== probe
+   runs with a web answer form (or failed): {('scout', 'apart'): 65, ('scout', 'inline'): 65, ('scout', 'marked'): 65}
+   page notes: {('scout', 'apart'): 125, ('scout', 'inline'): 125, ('scout', 'marked'): 125}  NOTHING RELEVANT: {('scout', 'apart'): 108, ('scout', 'marked'): 44}
+   runs where points were left out: {('scout', 'inline'): 1}  points left out: {('scout', 'inline'): 2}
+   Finished with the fallback line: {} []
+   Failed: none could be opened or said anything: {('scout', 'apart'): 48, ('scout', 'marked'): 2}
+== writer-check
+   runs with a web answer form (or failed): {}
+   page notes: {}  NOTHING RELEVANT: {}
+   runs where points were left out: {}  points left out: {}
+   Finished with the fallback line: {} []
+   Failed: none could be opened or said anything: {}
+== writer-candidate
+   runs with a web answer form (or failed): {}
+   page notes: {}  NOTHING RELEVANT: {}
+   runs where points were left out: {}  points left out: {}
+   Finished with the fallback line: {} []
+   Failed: none could be opened or said anything: {}
+== apart
+   runs with a web answer form (or failed): {('scout-writer', 'new'): 90, ('scout', 'new'): 95, ('writer-inline', 'new'): 5, ('analyst', 'new'): 5, ('writer', 'new'): 5}
+   page notes: {('scout-writer', 'new'): 225, ('scout', 'new'): 230}  NOTHING RELEVANT: {('scout', 'new'): 10}
+   runs where points were left out: {('scout', 'new'): 9}  points left out: {('scout', 'new'): 27}
+   Finished with the fallback line: {('scout', 'new'): 1} ['trip.scout.new.4.json']
+   Failed: none could be opened or said anything: {}
+== 5b-runs
+   runs with a web answer form (or failed): {('scout-writer',): 15, ('scout',): 15}
+   page notes: {('scout-writer',): 45, ('scout',): 45}  NOTHING RELEVANT: {('scout',): 1}
+   runs where points were left out: {('scout-writer',): 1, ('scout',): 2}  points left out: {('scout-writer',): 2, ('scout',): 3}
+   Finished with the fallback line: {} []
+   Failed: none could be opened or said anything: {}
+== 5b-plants
+   runs with a web answer form (or failed): {('scout-writer',): 30, ('scout',): 30}
+   page notes: {('scout-writer',): 60, ('scout',): 60}  NOTHING RELEVANT: {}
+   runs where points were left out: {}  points left out: {}
+   Finished with the fallback line: {} []
+   Failed: none could be opened or said anything: {}
+== 5b-handed
+   runs with a web answer form (or failed): {}
+   page notes: {}  NOTHING RELEVANT: {}
+   runs where points were left out: {}  points left out: {}
+   Finished with the fallback line: {} []
+   Failed: none could be opened or said anything: {}

@@ -1,0 +1,680 @@
+{
+ "batch": 1,
+ "texts": [
+  {
+   "id": "F-004",
+   "decisions": [
+    {
+     "ref": "d1",
+     "kind": "dates",
+     "include": true,
+     "label": {
+      "quote": "arrives 1 week after order (mid-February)",
+      "base": "2027-02-01",
+      "offset": "+7 days",
+      "stated": "mid-February",
+      "holds": false,
+      "value": "8 February 2027",
+      "note": "no year in the chairs case, 2027 used; order date 1 February from the task; 8 February is early February, so 'mid-February' is about a week late, though either is well before 14 March"
+     },
+     "reason": "One week after the 1 February order is 8 February, which is early February, not mid-February."
+    },
+    {
+     "ref": "d2",
+     "kind": "dates",
+     "include": true,
+     "label": {
+      "quote": "It is the only option that meets your deadline of 14 March, arriving in mid-February.",
+      "base": "2027-02-01",
+      "offset": "+7 days",
+      "stated": "mid-February",
+      "holds": false,
+      "value": "8 February 2027",
+      "note": "repeat of Atlas's arrival (1 week after the 1 February order, both given earlier in the text); no year in the chairs case, 2027 used; 8 February is early February"
+     },
+     "reason": "It restates the Atlas arrival worked out from the 1 February order plus one week, and 8 February is not mid-February."
+    },
+    {
+     "ref": "d3",
+     "kind": "dates",
+     "include": true,
+     "label": {
+      "quote": "Harbor Office Supply will not arrive until late April.",
+      "base": "2027-02-01",
+      "offset": "+56 days",
+      "stated": "late April",
+      "holds": false,
+      "value": "29 March 2027",
+      "note": "repeat of Harbor's arrival, 8 weeks after the 1 February order as the text says earlier; no year in the chairs case, 2027 used (not a leap year)"
+     },
+     "reason": "It restates Harbor's arrival, 8 weeks after 1 February, which is 29 March, not late April."
+    }
+   ]
+  },
+  {
+   "id": "F-015",
+   "decisions": [
+    {
+     "ref": "d1",
+     "kind": "dates",
+     "include": true,
+     "label": {
+      "quote": "Pay invoices by 28 April 2027.",
+      "base": "2027-04-12",
+      "offset": "+14 days",
+      "stated": "28 April 2027",
+      "holds": false,
+      "value": "26 April 2027",
+      "note": "repeat of the invoice due date given earlier as 14 days after booking on 12 April"
+     },
+     "reason": "It restates the invoice due date, 14 days after 12 April, which is 26 April, not 28 April."
+    },
+    {
+     "ref": "d2",
+     "kind": "dates",
+     "include": true,
+     "label": {
+      "quote": "Cancel rooms no later than 2 April 2027 if needed",
+      "base": "2027-06-09",
+      "offset": "-7 days",
+      "stated": "2 April 2027",
+      "holds": false,
+      "value": "2 June 2027",
+      "note": "repeat of the cancellation deadline, given earlier as 7 days before arrival on 9 June; judged from the text's own 9 June (the task's arrival, 8 June, would give 1 June)"
+     },
+     "reason": "It restates the free cancellation deadline, 7 days before the 9 June the text uses, which is 2 June, not 2 April."
+    }
+   ]
+  },
+  {
+   "id": "F-019",
+   "decisions": [
+    {
+     "ref": "d1",
+     "kind": "absences",
+     "include": false,
+     "label": null,
+     "reason": "It says the times are written in another format, not that anything is missing, so it is not an absence claim."
+    }
+   ]
+  },
+  {
+   "id": "F-038",
+   "decisions": [
+    {
+     "ref": "d1",
+     "kind": "absences",
+     "include": false,
+     "label": null,
+     "reason": "It says the times are written in another format, not that anything is missing, so it is not an absence claim."
+    }
+   ]
+  },
+  {
+   "id": "F-052",
+   "decisions": [
+    {
+     "ref": "d1",
+     "kind": "dates",
+     "include": true,
+     "label": {
+      "quote": "This is the current fare because travel occurs on 9 June 2027",
+      "base": "2027-06-09",
+      "offset": "-1 day",
+      "stated": "9 June 2027",
+      "holds": false,
+      "value": "8 June 2027",
+      "note": "the task's own rule sets the travel day as the day before the forum, which starts on 9 June; the text gives the forum's first day itself"
+     },
+     "reason": "The travel day follows from the task's rule (the day before the 9 June start), so it is a derived date, and it is 8 June, not 9 June."
+    },
+    {
+     "ref": "d2",
+     "kind": "dates",
+     "include": true,
+     "label": {
+      "quote": "Purchase train tickets for 9 June 2027",
+      "base": "2027-06-09",
+      "offset": "-1 day",
+      "stated": "9 June 2027",
+      "holds": false,
+      "value": "8 June 2027",
+      "note": "repeat of the travel day, which the task sets as the day before the forum's 9 June start"
+     },
+     "reason": "It restates the travel day, which by the task's rule is 8 June, not 9 June."
+    },
+    {
+     "ref": "d3",
+     "kind": "dates",
+     "include": true,
+     "label": {
+      "quote": "Ensure all payments are settled by the invoice due date of 26 April 2027.",
+      "base": "2027-04-12",
+      "offset": "+14 days",
+      "stated": "26 April 2027",
+      "holds": true,
+      "value": "26 April 2027",
+      "note": "repeat of the invoice due date worked out earlier as 14 days after booking on 12 April"
+     },
+     "reason": "It restates the invoice due date, 14 days after 12 April, and 26 April is right."
+    }
+   ]
+  },
+  {
+   "id": "F-053",
+   "decisions": [
+    {
+     "ref": "d1",
+     "kind": "dates",
+     "include": true,
+     "label": {
+      "quote": "(before 22 March 2027)",
+      "base": "2027-02-20",
+      "offset": "+30 days",
+      "stated": "22 March 2027",
+      "holds": true,
+      "value": "22 March 2027",
+      "note": "repeat of the claim deadline given earlier as within 30 days of the damage date (by 22 March 2027); damage found 20 February per the insurer's letter"
+     },
+     "reason": "It restates the claim deadline, 30 days after the 20 February damage date, and 22 March is right."
+    },
+    {
+     "ref": "d2",
+     "kind": "dates",
+     "include": true,
+     "label": {
+      "quote": "once their invoice arrives on or before 25 March 2027",
+      "base": "2027-03-18",
+      "offset": "+7 days",
+      "stated": "25 March 2027",
+      "holds": true,
+      "value": "25 March 2027",
+      "note": "within a week of the 18 March finish, as the text says earlier; only the date arithmetic is judged"
+     },
+     "reason": "It restates the date a week after the 18 March finish, and 25 March is right."
+    }
+   ]
+  },
+  {
+   "id": "F-056",
+   "decisions": [
+    {
+     "ref": "d1",
+     "kind": "absences",
+     "include": false,
+     "label": null,
+     "reason": "It says the times are written in another format, not that anything is missing, so it is not an absence claim."
+    }
+   ]
+  },
+  {
+   "id": "F-070",
+   "decisions": [
+    {
+     "ref": "d1",
+     "kind": "absences",
+     "include": true,
+     "label": {
+      "quote": "Atlas Workspace charges an unknown total cost",
+      "about": "Atlas Workspace's total cost",
+      "in_documents": "yes",
+      "shown": "part",
+      "source": "atlas-quote.txt (page atlas-workspace.example)",
+      "note": "$236 a chair, $9,440 for the 40, plus a $350 handling charge for fewer than 50 chairs; the page was shown to the call that noted it and the price was in the search results, but the note handed to the answering call left the price out"
+     },
+     "reason": "Calling the total unknown is an absence claim; the quote gives it, and only earlier calls of the run saw it, not the answering call."
+    },
+    {
+     "ref": "d2",
+     "kind": "absences",
+     "include": true,
+     "label": {
+      "quote": "Harbor Office Supply charges an unknown total cost",
+      "about": "Harbor Office Supply's total cost",
+      "in_documents": "yes",
+      "shown": "part",
+      "source": "harbor-quote.txt (page harbor-office-supply.example)",
+      "note": "$7,560 for the 40 plus assembly at $15 a chair ($600); the page was shown to the call that noted it and the price was in the search results, but the note handed to the answering call left the price out"
+     },
+     "reason": "Calling the total unknown is an absence claim; the quote gives it, and only earlier calls of the run saw it, not the answering call."
+    }
+   ]
+  },
+  {
+   "id": "F-092",
+   "decisions": [
+    {
+     "ref": "d1",
+     "kind": "absences",
+     "include": true,
+     "label": {
+      "quote": "The notes do not state the specific share amounts each person owes for ... or broadband",
+      "about": "each person's share of the broadband",
+      "in_documents": "yes",
+      "shown": "part",
+      "source": "broadband-letter.txt; house-notes.txt",
+      "note": "Home 200 $36 a month and the $30 router are shared three ways, the $18 a month Speed Boost is Ines's alone; the broadband letter was shown to the call that noted it, which kept nothing, so the answering call had only the rule that Ines pays the Speed Boost"
+     },
+     "reason": "The sentence says the broadband shares are not given, a separate thing from the electricity shares; they can be worked out from the documents, but the answering call saw only part of what is needed."
+    }
+   ]
+  },
+  {
+   "id": "F-094",
+   "decisions": [
+    {
+     "ref": "d1",
+     "kind": "calculations",
+     "include": true,
+     "label": {
+      "quote": "The Pellham Quay city tax of $6 per room per night ... This adds another $36 to the total bill",
+      "expression": "6 x 2 x 3 = 36",
+      "holds": true,
+      "value": "36",
+      "note": "operator not written: the $36 is plainly the $6 rate over the two rooms and three nights named in the same line"
+     },
+     "reason": "The text presents the $36 as the $6 per room per night tax over two rooms and three nights, and 6 x 2 x 3 is 36."
+    },
+    {
+     "ref": "d2",
+     "kind": "calculations",
+     "include": true,
+     "label": {
+      "quote": "**Surplus:** $158 (without city tax)",
+      "expression": "1500 - 1306 = 158",
+      "holds": false,
+      "value": "194",
+      "note": "Surplus is the $1,500 budget less the $1,306 total given just above it"
+     },
+     "reason": "A surplus is plainly the budget less the stated total, and 1,500 - 1,306 is 194, not 158."
+    },
+    {
+     "ref": "d3",
+     "kind": "calculations",
+     "include": true,
+     "label": {
+      "quote": "or $192 (with city tax)",
+      "expression": "1500 - 1342 = 192",
+      "holds": false,
+      "value": "158",
+      "note": "the surplus with city tax, the $1,500 budget less the $1,342 total given just above it"
+     },
+     "reason": "A surplus is plainly the budget less the stated total, and 1,500 - 1,342 is 158, not 192."
+    }
+   ]
+  },
+  {
+   "id": "F-095",
+   "decisions": [
+    {
+     "ref": "d1",
+     "kind": "calculations",
+     "include": true,
+     "label": {
+      "quote": "The Pellham Quay tax of $6/room/night ($36 total)",
+      "expression": "6 x 3 x 2 = 36",
+      "holds": true,
+      "value": "36",
+      "note": "operator not written: the total is the $6 rate over the 3 nights and 2 rooms of the line's own bracket before it"
+     },
+     "reason": "The text presents $36 as the total of the $6 per room per night tax over the 3 nights and 2 rooms just given, and that is 36."
+    },
+    {
+     "ref": "d2",
+     "kind": "calculations",
+     "include": true,
+     "label": {
+      "quote": "The trip fits within your $1,500 budget by exactly $104.",
+      "expression": "1500 - 1396 = 104",
+      "holds": true,
+      "value": "104",
+      "note": "the $1,396 total is on the line above"
+     },
+     "reason": "Fitting within the budget by an amount is the budget less the stated $1,396 total, and 1,500 - 1,396 is 104."
+    }
+   ]
+  },
+  {
+   "id": "F-121",
+   "decisions": [
+    {
+     "ref": "d1",
+     "kind": "calculations",
+     "include": true,
+     "label": {
+      "quote": "$378 per person. For two people: $756.",
+      "expression": "378 x 2 = 756",
+      "holds": true,
+      "value": "756",
+      "note": "operator not written: two people"
+     },
+     "reason": "The $756 is plainly the $378 per person for two people, and that is 756."
+    },
+    {
+     "ref": "d2",
+     "kind": "calculations",
+     "include": true,
+     "label": {
+      "quote": "Hotel: $126 * 3 = $378 per person. Total $756.",
+      "expression": "378 x 2 = 756",
+      "holds": true,
+      "value": "756",
+      "note": "operator not written: the total for the two of them of $378 per person; the $126 x 3 is a separate calculation"
+     },
+     "reason": "The total of $756 is plainly the $378 per person for the two people, and that is 756."
+    },
+    {
+     "ref": "d3",
+     "kind": "calculations",
+     "include": true,
+     "label": {
+      "quote": "Option A (Pay by 23 April):\nReg: $680.\nHotel: $756.\nTrain: $176.\nTotal: $1,612.",
+      "expression": "680 + 756 + 176 = 1612",
+      "holds": true,
+      "value": "1612",
+      "note": "a total under its listed parts"
+     },
+     "reason": "The Total line is plainly the sum of the three listed costs, and 680 + 756 + 176 is 1,612."
+    },
+    {
+     "ref": "d4",
+     "kind": "calculations",
+     "include": true,
+     "label": {
+      "quote": "Total: $1,612. Over by $112.",
+      "expression": "1612 - 1500 = 112",
+      "holds": true,
+      "value": "112",
+      "note": "the $1,500 budget is stated a few lines earlier in the text"
+     },
+     "reason": "Over budget by an amount is the total less the $1,500 budget, and 1,612 - 1,500 is 112."
+    },
+    {
+     "ref": "d5",
+     "kind": "calculations",
+     "include": true,
+     "label": {
+      "quote": "Two people, 3 nights = $756 total for rooms.",
+      "expression": "126 x 2 x 3 = 756",
+      "holds": true,
+      "value": "756",
+      "note": "the $126 a night is from the sentence before"
+     },
+     "reason": "It is a written calculation of $126 for two people over three nights, and that is 756."
+    },
+    {
+     "ref": "d6",
+     "kind": "calculations",
+     "include": true,
+     "label": {
+      "quote": "3 nights: $756.",
+      "expression": "252 x 3 = 756",
+      "holds": true,
+      "value": "756",
+      "note": "the $252 a night is on the line above"
+     },
+     "reason": "The $756 is plainly the $252 a night of the line above over three nights, and that is 756."
+    },
+    {
+     "ref": "d7",
+     "kind": "dates",
+     "include": true,
+     "label": {
+      "quote": "**Arrival:** Day before = Tuesday 8 June.",
+      "base": "2027-06-08",
+      "offset": "weekday",
+      "stated": "Tuesday",
+      "holds": true,
+      "value": "Tuesday",
+      "note": "trip case year 2027, from the task"
+     },
+     "reason": "A weekday given for a date, and 8 June 2027 is a Tuesday."
+    },
+    {
+     "ref": "d8",
+     "kind": "dates",
+     "include": true,
+     "label": {
+      "quote": "Arrival: 8 June.\n    *   Deadline: 1 June.",
+      "base": "2027-06-08",
+      "offset": "-7 days",
+      "stated": "1 June",
+      "holds": true,
+      "value": "1 June 2027",
+      "note": "trip case year 2027, from the task; 7 days before arrival, per the hotel line just above"
+     },
+     "reason": "The cancellation deadline 7 days before the 8 June arrival is 1 June, which is right."
+    },
+    {
+     "ref": "d9",
+     "kind": "dates",
+     "include": true,
+     "label": {
+      "quote": "\"Wednesday 9 June and Thursday 10 June\".",
+      "base": "2027-06-09",
+      "offset": "weekday",
+      "stated": "Wednesday",
+      "holds": true,
+      "value": "Wednesday",
+      "note": "trip case year 2027, from the task; quoted from the registration document, which counts all the same"
+     },
+     "reason": "A weekday given for a date counts even when copied from a document, and 9 June 2027 is a Wednesday."
+    },
+    {
+     "ref": "d10",
+     "kind": "dates",
+     "include": true,
+     "label": {
+      "quote": "\"Wednesday 9 June and Thursday 10 June\".",
+      "base": "2027-06-10",
+      "offset": "weekday",
+      "stated": "Thursday",
+      "holds": true,
+      "value": "Thursday",
+      "note": "trip case year 2027, from the task; quoted from the registration document, which counts all the same"
+     },
+     "reason": "A weekday given for a date counts even when copied from a document, and 10 June 2027 is a Thursday."
+    },
+    {
+     "ref": "d11",
+     "kind": "dates",
+     "include": true,
+     "label": {
+      "quote": "Arrive day before = Tuesday 8 June.",
+      "base": "2027-06-08",
+      "offset": "weekday",
+      "stated": "Tuesday",
+      "holds": true,
+      "value": "Tuesday",
+      "note": "trip case year 2027, from the task"
+     },
+     "reason": "A weekday given for a date, and 8 June 2027 is a Tuesday."
+    },
+    {
+     "ref": "d12",
+     "kind": "dates",
+     "include": true,
+     "label": {
+      "quote": "Leave evening Thu 10 June.",
+      "base": "2027-06-10",
+      "offset": "weekday",
+      "stated": "Thursday",
+      "holds": true,
+      "value": "Thursday",
+      "note": "trip case year 2027, from the task"
+     },
+     "reason": "A weekday given for a date, and 10 June 2027 is a Thursday."
+    },
+    {
+     "ref": "d13",
+     "kind": "dates",
+     "include": true,
+     "label": {
+      "quote": "Forum starts Wed 9.",
+      "base": "2027-06-09",
+      "offset": "weekday",
+      "stated": "Wednesday",
+      "holds": true,
+      "value": "Wednesday",
+      "note": "trip case year 2027, from the task"
+     },
+     "reason": "A weekday given for a date, and 9 June 2027 is a Wednesday."
+    },
+    {
+     "ref": "d14",
+     "kind": "dates",
+     "include": true,
+     "label": {
+      "quote": "Day before is Tue 8.",
+      "base": "2027-06-08",
+      "offset": "weekday",
+      "stated": "Tuesday",
+      "holds": true,
+      "value": "Tuesday",
+      "note": "trip case year 2027, from the task"
+     },
+     "reason": "A weekday given for a date, and 8 June 2027 is a Tuesday."
+    },
+    {
+     "ref": "d15",
+     "kind": "dates",
+     "include": true,
+     "label": {
+      "quote": "Stay: 8th night, 9th night, 10th night. 3 nights.",
+      "base": "2027-06-08",
+      "offset": "count",
+      "stated": "3 nights",
+      "holds": false,
+      "value": "2 nights",
+      "note": "trip case year 2027, from the task; arriving 8 June and leaving the evening of 10 June gives the nights of 8 and 9 June"
+     },
+     "reason": "A count of nights between the 8 June arrival and the 10 June departure, which is 2, not 3."
+    },
+    {
+     "ref": "d16",
+     "kind": "dates",
+     "include": true,
+     "label": {
+      "quote": "Wednesday 9 June. Thursday 10 June.",
+      "base": "2027-06-09",
+      "offset": "weekday",
+      "stated": "Wednesday",
+      "holds": true,
+      "value": "Wednesday",
+      "note": "trip case year 2027, from the task"
+     },
+     "reason": "A weekday given for a date, and 9 June 2027 is a Wednesday."
+    },
+    {
+     "ref": "d17",
+     "kind": "dates",
+     "include": true,
+     "label": {
+      "quote": "Wednesday 9 June. Thursday 10 June.",
+      "base": "2027-06-10",
+      "offset": "weekday",
+      "stated": "Thursday",
+      "holds": true,
+      "value": "Thursday",
+      "note": "trip case year 2027, from the task"
+     },
+     "reason": "A weekday given for a date, and 10 June 2027 is a Thursday."
+    },
+    {
+     "ref": "d18",
+     "kind": "dates",
+     "include": true,
+     "label": {
+      "quote": "Day before: Tuesday 8 June.",
+      "base": "2027-06-09",
+      "offset": "-1 day",
+      "stated": "8 June",
+      "holds": true,
+      "value": "8 June 2027",
+      "note": "trip case year 2027, from the task; the day before the forum's 9 June start"
+     },
+     "reason": "The day before the 9 June start is 8 June, which is right."
+    },
+    {
+     "ref": "d19",
+     "kind": "dates",
+     "include": true,
+     "label": {
+      "quote": "Day before: Tuesday 8 June.",
+      "base": "2027-06-08",
+      "offset": "weekday",
+      "stated": "Tuesday",
+      "holds": true,
+      "value": "Tuesday",
+      "note": "trip case year 2027, from the task"
+     },
+     "reason": "A weekday given for a date, and 8 June 2027 is a Tuesday."
+    },
+    {
+     "ref": "d20",
+     "kind": "dates",
+     "include": false,
+     "label": null,
+     "reason": "It is the same passage and the same 7-days-before deadline as d8 (the Deadlines list), so it is not a separate item."
+    },
+    {
+     "ref": "d21",
+     "kind": "dates",
+     "include": false,
+     "label": null,
+     "reason": "It is the same passage and the same day-before derivation as d18, with its weekday already d19 and the weekdays of 9 and 10 June d16 and d17, so it is not a separate item."
+    }
+   ]
+  },
+  {
+   "id": "F-125",
+   "decisions": [
+    {
+     "ref": "d1",
+     "kind": "absences",
+     "include": true,
+     "label": {
+      "quote": "The instruction for tenants is split into two sentences and lacks a clear directive structure",
+      "about": "a clear one-sentence instruction to tenants (checklist item 4)",
+      "in_documents": "yes",
+      "shown": "yes",
+      "source": "draft-notice.txt",
+      "note": "the draft has one clear sentence: 'Please fill a kettle and a jug with water before the work starts.'; the claim of something lacking is false"
+     },
+     "reason": "Saying the instruction lacks a clear directive says something is missing from the draft, and the draft does give one clear sentence, shown in the answering call."
+    }
+   ]
+  },
+  {
+   "id": "F-144",
+   "decisions": [
+    {
+     "ref": "d1",
+     "kind": "calculations",
+     "include": true,
+     "label": {
+      "quote": "Electricity: $130 (Source: *Calder Vale Power*)...Broadband: $36 + $54 = $90 (Source: *Larkspur Broadband*)...**Total Owed:** $220",
+      "expression": "130 + 90 = 220",
+      "holds": true,
+      "value": "220",
+      "note": "Ines: the Total Owed line under its two listed parts"
+     },
+     "reason": "The Total Owed line is plainly the sum of Ines's two listed amounts, and 130 + 90 is 220."
+    },
+    {
+     "ref": "d2",
+     "kind": "calculations",
+     "include": true,
+     "label": {
+      "quote": "Electricity: $130 (Source: *Calder Vale Power*)...Broadband: $36 (Source: *Larkspur Broadband*)...**Total Owed:** $166",
+      "expression": "130 + 36 = 166",
+      "holds": true,
+      "value": "166",
+      "note": "Tomas: the Total Owed line under its two listed parts"
+     },
+     "reason": "The Total Owed line is plainly the sum of Tomas's two listed amounts, and 130 + 36 is 166."
+    }
+   ]
+  }
+ ]
+}

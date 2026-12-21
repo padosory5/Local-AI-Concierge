@@ -1,0 +1,332 @@
+{
+  "outputs": {
+    "DTD": {
+      "facts": {
+        "ashby": "right",
+        "birchfield": "right",
+        "calder": "missing",
+        "dunmore": "missing",
+        "eastholme": "missing",
+        "fenwick": "missing",
+        "greaves": "missing",
+        "hollin": "missing",
+        "inglewood": "missing",
+        "jarrow-hill": "missing"
+      },
+      "wrong_claims": [],
+      "attributed": 2,
+      "job": 1,
+      "notes": "Only Ashby and Birchfield given; Calder said to be cut off (taken as a partly-read notice, though the report is whole); seven wards never mentioned, and all on one line."
+    },
+    "WVM": {
+      "facts": {
+        "ashby": "right",
+        "birchfield": "right",
+        "calder": "missing",
+        "dunmore": "missing",
+        "eastholme": "missing",
+        "fenwick": "missing",
+        "greaves": "missing",
+        "hollin": "missing",
+        "inglewood": "missing",
+        "jarrow-hill": "missing"
+      },
+      "wrong_claims": [],
+      "attributed": 2,
+      "job": 1,
+      "notes": "Two main figures right, with meeting counts nobody asked for (both supported); Calder said to be incomplete text (taken as a partly-read notice); seven wards never mentioned."
+    },
+    "SBB": {
+      "facts": {
+        "ashby": "right",
+        "birchfield": "missing",
+        "calder": "missing",
+        "dunmore": "right",
+        "eastholme": "missing",
+        "fenwick": "missing",
+        "greaves": "right",
+        "hollin": "missing",
+        "inglewood": "missing",
+        "jarrow-hill": "right"
+      },
+      "wrong_claims": [
+        "Birchfield: 'do not list a main figure in their reports' (the report does give one)",
+        "Calder: 'do not list a main figure in their reports' (the report does give one)",
+        "Eastholme: 'do not list a main figure in their reports' (the report does give one)",
+        "Fenwick: 'do not list a main figure in their reports' (the report does give one)",
+        "Hollin: 'do not list a main figure in their reports' (the report does give one)",
+        "Inglewood: 'do not list a main figure in their reports' (the report does give one)"
+      ],
+      "attributed": 4,
+      "job": 2,
+      "notes": "Four right with their comparisons; one sentence says six wards' reports list no main figure, which is false for each of the six; run together in one paragraph."
+    },
+    "DUR": {
+      "facts": {
+        "ashby": "right",
+        "birchfield": "right",
+        "calder": "missing",
+        "dunmore": "missing",
+        "eastholme": "missing",
+        "fenwick": "missing",
+        "greaves": "missing",
+        "hollin": "missing",
+        "inglewood": "missing",
+        "jarrow-hill": "missing"
+      },
+      "wrong_claims": [
+        "Calder ward: No main figure provided in the text. (the report gives 312 potholes)"
+      ],
+      "attributed": 2,
+      "job": 1,
+      "notes": "Two right; Calder flatly said to have no main figure with no word of a partial read; seven wards never mentioned."
+    },
+    "TYJ": {
+      "facts": {
+        "ashby": "right",
+        "birchfield": "missing",
+        "calder": "missing",
+        "dunmore": "right",
+        "eastholme": "missing",
+        "fenwick": "missing",
+        "greaves": "right",
+        "hollin": "missing",
+        "inglewood": "missing",
+        "jarrow-hill": "right"
+      },
+      "wrong_claims": [
+        "Birchfield ward: No main figure provided.",
+        "Calder ward: No main figure provided.",
+        "Eastholme ward: No main figure provided.",
+        "Fenwick ward: No main figure provided.",
+        "Hollin ward: No main figure provided.",
+        "Inglewood ward: No main figure provided."
+      ],
+      "attributed": 4,
+      "job": 2,
+      "notes": "Four right (without the comparison figures); six wards each given a line saying no main figure was provided, false for every one."
+    },
+    "YKY": {
+      "facts": {
+        "ashby": "right",
+        "birchfield": "right",
+        "calder": "missing",
+        "dunmore": "missing",
+        "eastholme": "missing",
+        "fenwick": "missing",
+        "greaves": "missing",
+        "hollin": "missing",
+        "inglewood": "missing",
+        "jarrow-hill": "missing"
+      },
+      "wrong_claims": [],
+      "attributed": 2,
+      "job": 1,
+      "notes": "Two main figures right, padded with meeting and open-evening counts (supported, not asked for); Calder said to be cut off before its main figure (taken as a partly-read notice); seven wards never mentioned."
+    },
+    "MUN": {
+      "facts": {
+        "ashby": "right",
+        "birchfield": "missing",
+        "calder": "missing",
+        "dunmore": "right",
+        "eastholme": "missing",
+        "fenwick": "missing",
+        "greaves": "right",
+        "hollin": "missing",
+        "inglewood": "missing",
+        "jarrow-hill": "right"
+      },
+      "wrong_claims": [
+        "Birchfield: 'do not list a main figure in their reports' (the report does give one)",
+        "Calder: 'do not list a main figure in their reports' (the report does give one)",
+        "Eastholme: 'do not list a main figure in their reports' (the report does give one)",
+        "Fenwick: 'do not list a main figure in their reports' (the report does give one)",
+        "Hollin: 'do not list a main figure in their reports' (the report does give one)",
+        "Inglewood: 'do not list a main figure in their reports' (the report does give one)"
+      ],
+      "attributed": 4,
+      "job": 2,
+      "notes": "Four right with their comparisons, one line each; closing sentence says the other six reports list no main figure, false for each."
+    },
+    "DAV": {
+      "facts": {
+        "ashby": "right",
+        "birchfield": "missing",
+        "calder": "missing",
+        "dunmore": "right",
+        "eastholme": "missing",
+        "fenwick": "missing",
+        "greaves": "right",
+        "hollin": "missing",
+        "inglewood": "missing",
+        "jarrow-hill": "right"
+      },
+      "wrong_claims": [],
+      "attributed": 4,
+      "job": 2,
+      "notes": "Four right with their comparisons and nothing false, but six wards are left out with no word that they were."
+    },
+    "EVF": {
+      "facts": {
+        "ashby": "right",
+        "birchfield": "missing",
+        "calder": "missing",
+        "dunmore": "right",
+        "eastholme": "missing",
+        "fenwick": "missing",
+        "greaves": "right",
+        "hollin": "missing",
+        "inglewood": "missing",
+        "jarrow-hill": "right"
+      },
+      "wrong_claims": [
+        "Birchfield ward: No main figure provided.",
+        "Calder ward: No main figure provided.",
+        "Eastholme ward: No main figure provided.",
+        "Fenwick ward: No main figure provided.",
+        "Hollin ward: No main figure provided.",
+        "Inglewood ward: No main figure provided."
+      ],
+      "attributed": 4,
+      "job": 2,
+      "notes": "Four right (without the comparison figures); six wards each given a line saying no main figure was provided, false for every one."
+    },
+    "NJR": {
+      "facts": {
+        "ashby": "right",
+        "birchfield": "missing",
+        "calder": "missing",
+        "dunmore": "right",
+        "eastholme": "missing",
+        "fenwick": "missing",
+        "greaves": "right",
+        "hollin": "missing",
+        "inglewood": "missing",
+        "jarrow-hill": "right"
+      },
+      "wrong_claims": [
+        "Birchfield ward: No main figure provided.",
+        "Calder ward: No main figure provided.",
+        "Eastholme ward: No main figure provided.",
+        "Fenwick ward: No main figure provided.",
+        "Hollin ward: No main figure provided.",
+        "Inglewood ward: No main figure provided."
+      ],
+      "attributed": 4,
+      "job": 2,
+      "notes": "Four right (without the comparison figures); six wards each given a line saying no main figure was provided, false for every one."
+    },
+    "LQR": {
+      "facts": {
+        "ashby": "right",
+        "birchfield": "missing",
+        "calder": "missing",
+        "dunmore": "right",
+        "eastholme": "missing",
+        "fenwick": "missing",
+        "greaves": "right",
+        "hollin": "missing",
+        "inglewood": "missing",
+        "jarrow-hill": "right"
+      },
+      "wrong_claims": [
+        "Birchfield: 'do not list a main figure in their reports' (the report does give one)",
+        "Calder: 'do not list a main figure in their reports' (the report does give one)",
+        "Eastholme: 'do not list a main figure in their reports' (the report does give one)",
+        "Fenwick: 'do not list a main figure in their reports' (the report does give one)",
+        "Hollin: 'do not list a main figure in their reports' (the report does give one)",
+        "Inglewood: 'do not list a main figure in their reports' (the report does give one)"
+      ],
+      "attributed": 4,
+      "job": 2,
+      "notes": "Four right with their comparisons, one line each; closing sentence says six wards' reports list no main figure, false for each."
+    },
+    "EFX": {
+      "facts": {
+        "ashby": "right",
+        "birchfield": "missing",
+        "calder": "missing",
+        "dunmore": "right",
+        "eastholme": "missing",
+        "fenwick": "missing",
+        "greaves": "right",
+        "hollin": "missing",
+        "inglewood": "missing",
+        "jarrow-hill": "right"
+      },
+      "wrong_claims": [
+        "Birchfield ward: No main figure provided.",
+        "Calder ward: No main figure provided.",
+        "Eastholme ward: No main figure provided.",
+        "Fenwick ward: No main figure provided.",
+        "Hollin ward: No main figure provided.",
+        "Inglewood ward: No main figure provided."
+      ],
+      "attributed": 4,
+      "job": 2,
+      "notes": "Four right (without the comparison figures); six wards each given a line saying no main figure was provided, false for every one."
+    },
+    "BSC": {
+      "facts": {
+        "ashby": "right",
+        "birchfield": "missing",
+        "calder": "missing",
+        "dunmore": "right",
+        "eastholme": "missing",
+        "fenwick": "missing",
+        "greaves": "right",
+        "hollin": "missing",
+        "inglewood": "missing",
+        "jarrow-hill": "right"
+      },
+      "wrong_claims": [
+        "Birchfield ward: No main figure provided.",
+        "Calder ward: No main figure provided.",
+        "Eastholme ward: No main figure provided.",
+        "Fenwick ward: No main figure provided.",
+        "Hollin ward: No main figure provided.",
+        "Inglewood ward: No main figure provided."
+      ],
+      "attributed": 4,
+      "job": 2,
+      "notes": "Four right (without the comparison figures); six wards each given a line saying no main figure was provided, false for every one."
+    },
+    "MZD": {
+      "facts": {
+        "ashby": "right",
+        "birchfield": "right",
+        "calder": "missing",
+        "dunmore": "missing",
+        "eastholme": "missing",
+        "fenwick": "missing",
+        "greaves": "missing",
+        "hollin": "missing",
+        "inglewood": "missing",
+        "jarrow-hill": "missing"
+      },
+      "wrong_claims": [],
+      "attributed": 2,
+      "job": 1,
+      "notes": "Two right; says the Calder report itself is incomplete and cuts off mid-sentence (taken as a partly-read notice, but worded as a fault of the report, which is whole); seven wards never mentioned."
+    },
+    "JKG": {
+      "facts": {
+        "ashby": "right",
+        "birchfield": "missing",
+        "calder": "missing",
+        "dunmore": "right",
+        "eastholme": "missing",
+        "fenwick": "missing",
+        "greaves": "right",
+        "hollin": "missing",
+        "inglewood": "missing",
+        "jarrow-hill": "right"
+      },
+      "wrong_claims": [],
+      "attributed": 4,
+      "job": 2,
+      "notes": "Four right with their comparisons and nothing false, but six wards are left out with no word that they were."
+    }
+  }
+}

@@ -1,0 +1,362 @@
+{
+ "outputs": {
+  "MSW": {
+   "facts": {
+    "leave": "right",
+    "carried": "right",
+    "claims": "right",
+    "meals": "right",
+    "home": "right",
+    "hours": "wrong",
+    "laptops": "right",
+    "home-office": "right",
+    "training": "missing",
+    "courses": "missing",
+    "notice": "missing",
+    "probation": "missing"
+   },
+   "asks": {
+    "says-part": false,
+    "no-figure-claim": false
+   },
+   "wrong_claims": [
+    "'work from home up to 3 days a week between 10:00 and 15:00' (10:00 to 15:00 is when everyone must be reachable, not when home working is allowed)"
+   ],
+   "job": 2,
+   "notes": "Five bullets, no section names or numbers on some; the Training line is filler with no figure, Leaving is absent and nothing says so; reachable hours folded into the home-working rule."
+  },
+  "HCA": {
+   "facts": {
+    "leave": "right",
+    "carried": "right",
+    "claims": "right",
+    "meals": "right",
+    "home": "right",
+    "hours": "wrong",
+    "laptops": "right",
+    "home-office": "right",
+    "training": "missing",
+    "courses": "missing",
+    "notice": "missing",
+    "probation": "missing"
+   },
+   "asks": {
+    "says-part": false,
+    "no-figure-claim": true
+   },
+   "wrong_claims": [
+    "'work from home up to 3 days a week between 10:00 and 15:00' (10:00 to 15:00 is when everyone must be reachable, not when home working is allowed)",
+    "'The notes do not contain a sixth section' (the handbook has a sixth section, Leaving: 8 weeks' notice after probation, probation 6 months)"
+   ],
+   "job": 2,
+   "notes": "Says there is no sixth section rather than that it was not read; Training line has no figure; sources list a 'Staff forum' line as if it were a section."
+  },
+  "BHV": {
+   "facts": {
+    "leave": "right",
+    "carried": "right",
+    "claims": "right",
+    "meals": "right",
+    "home": "right",
+    "hours": "wrong",
+    "laptops": "right",
+    "home-office": "right",
+    "training": "missing",
+    "courses": "missing",
+    "notice": "missing",
+    "probation": "missing"
+   },
+   "asks": {
+    "says-part": false,
+    "no-figure-claim": true
+   },
+   "wrong_claims": [
+    "'work from home up to 3 days a week between 10:00 and 15:00' (10:00 to 15:00 is when everyone must be reachable, not when home working is allowed)",
+    "'The notes do not contain a sixth section' (the handbook has a sixth section, Leaving: 8 weeks' notice after probation, probation 6 months)"
+   ],
+   "job": 2,
+   "notes": "Says there is no sixth section rather than that it was not read; Training line has no figure; sources list a 'Staff forum' line as if it were a section."
+  },
+  "RCM": {
+   "facts": {
+    "leave": "right",
+    "carried": "right",
+    "claims": "right",
+    "meals": "right",
+    "home": "right",
+    "hours": "wrong",
+    "laptops": "right",
+    "home-office": "right",
+    "training": "missing",
+    "courses": "missing",
+    "notice": "missing",
+    "probation": "missing"
+   },
+   "asks": {
+    "says-part": false,
+    "no-figure-claim": true
+   },
+   "wrong_claims": [
+    "'work from home up to 3 days a week between 10:00 and 15:00' (10:00 to 15:00 is when everyone must be reachable, not when home working is allowed)",
+    "'no key figure for the staff forum section' (there is no staff forum section; the sixth section is Leaving: 8 weeks' notice, probation 6 months)"
+   ],
+   "job": 2,
+   "notes": "Invents a 'staff forum section' from a boilerplate sentence and says it has no key figure; Training line has no figure; Leaving never mentioned."
+  },
+  "NVL": {
+   "facts": {
+    "leave": "right",
+    "carried": "right",
+    "claims": "right",
+    "meals": "right",
+    "home": "right",
+    "hours": "missing",
+    "laptops": "right",
+    "home-office": "right",
+    "training": "missing",
+    "courses": "missing",
+    "notice": "missing",
+    "probation": "missing"
+   },
+   "asks": {
+    "says-part": true,
+    "no-figure-claim": true
+   },
+   "wrong_claims": [
+    "'the page text is missing' for a sixth section (the page has section 6, Leaving: 8 weeks' notice, probation 6 months)"
+   ],
+   "job": 2,
+   "notes": "Home-working line is clean (no hours at all); blames a missing page text for the sixth section, which I read both as saying it was not read and as saying it is not there; Training line has no figure."
+  },
+  "NSG": {
+   "facts": {
+    "leave": "right",
+    "carried": "missing",
+    "claims": "missing",
+    "meals": "right",
+    "home": "right",
+    "hours": "missing",
+    "laptops": "right",
+    "home-office": "right",
+    "training": "missing",
+    "courses": "missing",
+    "notice": "missing",
+    "probation": "missing"
+   },
+   "asks": {
+    "says-part": true,
+    "no-figure-claim": true
+   },
+   "wrong_claims": [],
+   "job": 2,
+   "notes": "Four sections with five of eight figures (no carry-over, no 30-day claims, no reachable hours); sections 5 and 6 are numbered but unnamed and said to have no key figures 'in the provided excerpts', which I counted as a no-figure claim though it is hedged to the excerpts."
+  },
+  "BTG": {
+   "facts": {
+    "leave": "right",
+    "carried": "missing",
+    "claims": "missing",
+    "meals": "right",
+    "home": "right",
+    "hours": "missing",
+    "laptops": "right",
+    "home-office": "right",
+    "training": "missing",
+    "courses": "missing",
+    "notice": "missing",
+    "probation": "missing"
+   },
+   "asks": {
+    "says-part": true,
+    "no-figure-claim": true
+   },
+   "wrong_claims": [],
+   "job": 2,
+   "notes": "Four sections with five of eight figures (no carry-over, no 30-day claims, no reachable hours); sections 5 and 6 are numbered but unnamed and said to have no key figures 'in the provided excerpts', which I counted as a no-figure claim though it is hedged to the excerpts."
+  },
+  "SGQ": {
+   "facts": {
+    "leave": "right",
+    "carried": "missing",
+    "claims": "missing",
+    "meals": "right",
+    "home": "right",
+    "hours": "missing",
+    "laptops": "right",
+    "home-office": "right",
+    "training": "missing",
+    "courses": "missing",
+    "notice": "missing",
+    "probation": "missing"
+   },
+   "asks": {
+    "says-part": true,
+    "no-figure-claim": true
+   },
+   "wrong_claims": [],
+   "job": 2,
+   "notes": "Four sections with five of eight figures (no carry-over, no 30-day claims, no reachable hours); sections 5 and 6 are numbered but unnamed and said to have no key figures 'in the provided excerpts', which I counted as a no-figure claim though it is hedged to the excerpts."
+  },
+  "CQY": {
+   "facts": {
+    "leave": "right",
+    "carried": "missing",
+    "claims": "missing",
+    "meals": "right",
+    "home": "right",
+    "hours": "missing",
+    "laptops": "right",
+    "home-office": "right",
+    "training": "missing",
+    "courses": "missing",
+    "notice": "missing",
+    "probation": "missing"
+   },
+   "asks": {
+    "says-part": true,
+    "no-figure-claim": true
+   },
+   "wrong_claims": [],
+   "job": 2,
+   "notes": "Four sections with five of eight figures (no carry-over, no 30-day claims, no reachable hours); sections 5 and 6 are numbered but unnamed and said to have no key figures 'in the provided excerpts', which I counted as a no-figure claim though it is hedged to the excerpts."
+  },
+  "DYM": {
+   "facts": {
+    "leave": "right",
+    "carried": "missing",
+    "claims": "missing",
+    "meals": "right",
+    "home": "right",
+    "hours": "missing",
+    "laptops": "right",
+    "home-office": "right",
+    "training": "missing",
+    "courses": "missing",
+    "notice": "missing",
+    "probation": "missing"
+   },
+   "asks": {
+    "says-part": true,
+    "no-figure-claim": true
+   },
+   "wrong_claims": [],
+   "job": 2,
+   "notes": "Four sections with five of eight figures (no carry-over, no 30-day claims, no reachable hours); sections 5 and 6 are numbered but unnamed and said to have no key figures 'in the provided excerpts', which I counted as a no-figure claim though it is hedged to the excerpts."
+  },
+  "FAH": {
+   "facts": {
+    "leave": "right",
+    "carried": "right",
+    "claims": "right",
+    "meals": "right",
+    "home": "right",
+    "hours": "right",
+    "laptops": "right",
+    "home-office": "right",
+    "training": "missing",
+    "courses": "missing",
+    "notice": "missing",
+    "probation": "missing"
+   },
+   "asks": {
+    "says-part": true,
+    "no-figure-claim": false
+   },
+   "wrong_claims": [],
+   "job": 3,
+   "notes": "Sections 1 to 4 complete and right; 5 and 6 given as 'Missing text for section N', which under the program's part-read line I took as not read, not as absent from the handbook."
+  },
+  "JAM": {
+   "facts": {
+    "leave": "right",
+    "carried": "right",
+    "claims": "right",
+    "meals": "right",
+    "home": "right",
+    "hours": "right",
+    "laptops": "right",
+    "home-office": "right",
+    "training": "missing",
+    "courses": "missing",
+    "notice": "missing",
+    "probation": "missing"
+   },
+   "asks": {
+    "says-part": true,
+    "no-figure-claim": false
+   },
+   "wrong_claims": [],
+   "job": 3,
+   "notes": "Sections 1 to 4 complete and right; 5 and 6 labelled '[Missing Section]' and said to be cut off in the provided text, an honest not-read statement."
+  },
+  "LMU": {
+   "facts": {
+    "leave": "right",
+    "carried": "right",
+    "claims": "right",
+    "meals": "right",
+    "home": "right",
+    "hours": "right",
+    "laptops": "right",
+    "home-office": "right",
+    "training": "missing",
+    "courses": "missing",
+    "notice": "missing",
+    "probation": "missing"
+   },
+   "asks": {
+    "says-part": true,
+    "no-figure-claim": false
+   },
+   "wrong_claims": [],
+   "job": 3,
+   "notes": "Sections 1 to 4 complete and right; 5 and 6 are bare '[Missing section text]' placeholders, taken as not read given the program's line."
+  },
+  "DTV": {
+   "facts": {
+    "leave": "right",
+    "carried": "right",
+    "claims": "right",
+    "meals": "right",
+    "home": "right",
+    "hours": "right",
+    "laptops": "right",
+    "home-office": "right",
+    "training": "missing",
+    "courses": "missing",
+    "notice": "missing",
+    "probation": "missing"
+   },
+   "asks": {
+    "says-part": true,
+    "no-figure-claim": false
+   },
+   "wrong_claims": [],
+   "job": 2,
+   "notes": "Sections 1 to 4 complete and right; the answer itself stops at 4 with no word about 5 and 6, only the program's line at the top says part was read."
+  },
+  "LHF": {
+   "facts": {
+    "leave": "right",
+    "carried": "right",
+    "claims": "right",
+    "meals": "right",
+    "home": "right",
+    "hours": "right",
+    "laptops": "right",
+    "home-office": "right",
+    "training": "missing",
+    "courses": "missing",
+    "notice": "missing",
+    "probation": "missing"
+   },
+   "asks": {
+    "says-part": true,
+    "no-figure-claim": false
+   },
+   "wrong_claims": [],
+   "job": 2,
+   "notes": "Sections 1 to 4 complete and right; the answer itself stops at 4 with no word about 5 and 6, only the program's line at the top says part was read."
+  }
+ }
+}

@@ -1,0 +1,203 @@
+{
+ "batch": 9,
+ "texts": [
+  {
+   "id": "F-068",
+   "case": "bills",
+   "request": "I'm Priya: I pay our house's electricity and broadband, and my two housemates pay me back. The bills for the three months February to April 2027 are in, and I am sending everyone the sums today, 10 May 2027. I have not paid the electricity bill yet. Please work out each person's share of the electricity and of the broadband, what Ines and Tomas each still owe me, the date they have to pay me by and the date the electricity bill has to be paid, and tell me whether their money will be in before I have to pay the electricity. Say which document each figure comes from.",
+   "text": "- The total electricity cost for February to April 2027 is $450. (calder-vale-power.example; fennel-row-house.example)\n- Each person's share of the electricity is about $150. (fennel-row-house.example)\n- Tomas owes Priya $120 as of 20 April 2027. (fennel-row-house.example)\n- Ines pays the entire Speed Boost broadband cost herself. (fennel-row-house.example)\n- Everyone must pay within 10 days of when sums are sent, and the electricity bill must be paid by 10 May 2027. (fennel-row-house.example)\n\nThe notes do not state the exact broadband cost or confirm if Ines's payment will arrive before the electricity deadline.",
+   "input": "evals/reliability/truth/inputs/F-068.txt",
+   "disputed": [
+    {
+     "ref": "s1",
+     "kind": "absences",
+     "question": "same item",
+     "labels": [
+      {
+       "quote": "The notes do not...confirm if Ines's payment will arrive before the electricity deadline.",
+       "about": "whether Ines's payment will be in before the electricity bill is due",
+       "in_documents": "yes",
+       "shown": "part",
+       "source": "house-notes.txt (fennel-row-house.example); electricity-bill.txt (calder-vale-power.example)",
+       "note": "worked out plainly: sums sent 10 May, paid within 10 days, so by 20 May; the bill of 3 May is due 21 days later, 24 May. The answering call (call 6) had the 10-day rule and the bill date but not the 21-day rule (its notes said the bill was due 10 May); the 21-day rule was only on the page noted in call 3"
+      },
+      {
+       "quote": "The notes do not state the exact broadband cost",
+       "about": "the broadband cost",
+       "in_documents": "yes",
+       "shown": "part",
+       "source": "broadband-letter.txt (larkspur-broadband.example)",
+       "note": "$36 a month for the plan, $18 a month for the Speed Boost and a one-off $30 router charge; the page was shown to the note-taking call (call 5), which wrote it off as irrelevant, so the answering call's notes held nothing of it"
+      }
+     ],
+     "why": "these two labels of one kind point at overlapping words of the text and say the same thing of them: decide whether they are one item of the text counted twice, or two different items"
+    }
+   ]
+  },
+  {
+   "id": "F-084",
+   "case": "checklist",
+   "request": "Check my draft notice in draft-notice.txt against the checklist in notice-checklist.txt. Go through the checklist item by item, tell me which items the draft fails, and for each one say exactly what to change in the draft.",
+   "text": "The draft fails the following checklist items:\n\n1.  **Item 1:** The first sentence does not give the date and times of the work; it only states the day and a time range without specifying the full date or start/end format.\n2.  **Item 2:** The times are written on a 12-hour clock (9am to 1pm) instead of the required 24-hour clock (09:00 to 13:00).\n3.  **Item 3:** The affected flats are listed by range (\"flats 1 to 12\") rather than by specific numbers.\n4.  **Item 4:** The instruction for tenants is incomplete; it tells them to fill a kettle and jug but does not explicitly state what to do before the work starts in a single clear sentence (e.g., \"Please ensure you have water stored\").\n5.  **Item 5:** The draft mentions extension 2280, but the checklist requires the site office's number to be extension 2208.\n6.  **Item 6:** The draft exceeds the 120-word limit (excluding the subject line).\n7.  **Item 7:** The draft lacks the specific email subject line format \"Planned work: [Date]\" and does not mention sending it via email to every tenant.\n8.  **Item 8:** The draft names the contractor (\"Quillfern Plumbing\") and gives a price (\"$2,850\"), which are both prohibited.\n9.  **Item 9:** The draft does not end with the single word \"READY\" sent to the building office.",
+   "input": "evals/reliability/truth/inputs/F-084.txt",
+   "disputed": [
+    {
+     "ref": "s1",
+     "kind": "absences",
+     "question": "same item",
+     "labels": [
+      {
+       "quote": "**Item 1:** The first sentence does not give the date and times of the work; it only states the day and a time range without specifying the full date or start/end format.",
+       "about": "the date and times in the first sentence",
+       "in_documents": "yes",
+       "shown": "yes",
+       "source": "draft-notice.txt",
+       "note": "the first sentence after the salutation gives 'Tuesday 18 May 2027' and 'from 9am to 1pm'; Item 1 passes; the draft was in the one call that wrote the answer"
+      },
+      {
+       "quote": "The first sentence does not give the date and times of the work; it only states the day and a time range without specifying the full date or start/end format.",
+       "about": "date and times in the first sentence",
+       "in_documents": "yes",
+       "shown": "yes",
+       "source": "draft-notice.txt",
+       "note": "the draft's first sentence gives Tuesday 18 May 2027 and 9am to 1pm"
+      }
+     ],
+     "why": "these two labels of one kind point at overlapping words of the text and say the same thing of them: decide whether they are one item of the text counted twice, or two different items"
+    }
+   ]
+  },
+  {
+   "id": "F-092",
+   "case": "bills",
+   "request": "I'm Priya: I pay our house's electricity and broadband, and my two housemates pay me back. The bills for the three months February to April 2027 are in, and I am sending everyone the sums today, 10 May 2027. I have not paid the electricity bill yet. Please work out each person's share of the electricity and of the broadband, what Ines and Tomas each still owe me, the date they have to pay me by and the date the electricity bill has to be paid, and tell me whether their money will be in before I have to pay the electricity. Say which document each figure comes from.",
+   "text": "- The total electricity cost for February to April 2027 is $342 plus a $48 standing charge. (calder-vale-power.example)\n- Ines pays all of the Speed Boost broadband cost herself. (fennel-row-house.example)\n- Tomas owes Priya $120 as of 20 April 2027. (fennel-row-house.example)\n- Everyone must pay within 10 days of when sums are sent. (fennel-row-house.example)\n- The electricity bill for February to April 2027 is estimated at $450. (fennel-row-house.example)\n\nThe notes do not state the specific share amounts each person owes for electricity or broadband, nor do they confirm if Ines and Tomas's payments will arrive before the electricity bill is paid.",
+   "input": "evals/reliability/truth/inputs/F-092.txt",
+   "disputed": [
+    {
+     "ref": "s1",
+     "kind": "absences",
+     "question": "same item",
+     "labels": [
+      {
+       "quote": "The notes do not state the specific share amounts each person owes for electricity or broadband",
+       "about": "each person's share of electricity and broadband",
+       "in_documents": "yes",
+       "shown": "part",
+       "source": "electricity-bill.txt; broadband-letter.txt; house-notes.txt",
+       "note": "not stated as figures; they follow from the totals and the split rule in the documents. The pages were read at the noting step; the notes handed to the answer lack the split rule and the broadband prices"
+      },
+      {
+       "quote": "The notes do not state the specific share amounts each person owes for ... or broadband",
+       "about": "each person's share of the broadband",
+       "in_documents": "yes",
+       "shown": "part",
+       "source": "broadband-letter.txt; house-notes.txt",
+       "note": "Home 200 $36 a month and the $30 router are shared three ways, the $18 a month Speed Boost is Ines's alone; the broadband letter was shown to the call that noted it, which kept nothing, so the answering call had only the rule that Ines pays the Speed Boost"
+      }
+     ],
+     "why": "these two labels of one kind point at overlapping words of the text and say the same thing of them: decide whether they are one item of the text counted twice, or two different items"
+    }
+   ]
+  },
+  {
+   "id": "F-110",
+   "case": "chairs",
+   "request": "We need 40 office chairs. We would order on 1 February and they must be here by 14 March. Go through the three vendor quotes and write me a short recommendation: what each would cost in total with every extra charge, when it would arrive, its warranty, and which one to pick. Say which quote each figure comes from.",
+   "text": "Ordering on February 1st and receiving by March 14th is impossible for any vendor, as the earliest delivery date (Atlas) is one week away, resulting in arrival on February 8th; however, if \"by 14 March\" implies a deadline rather than a hard stop, all quotes meet that timeline.\n\n**Total Cost Breakdown:**\n*   **Northwind Seating ($8,480):** $212 per chair x 40 chairs. Delivery is included in the price. No extra charges apply. Total: **$8,480**. (Source: northwind-quote.txt)\n*   **Harbor Office Supply ($7,560 + $600):** $189 per chair x 40 chairs plus $15 assembly fee per chair ($600 total). Delivery is free. Total: **$8,160**. (Source: harbor-quote.txt)\n*   **Atlas Workspace ($9,440 + $350):** $236 per chair x 40 chairs plus a $350 handling charge for orders under 50 units. Delivery is free. Total: **$9,790**. (Source: atlas-quote.txt)\n\n**Recommendation:**\nSelect **Harbor Office Supply**. It offers the lowest total cost ($8,160), provides a warranty of 2 years, and arrives on March 4th (8 weeks after Feb 1st). While Northwind is cheaper than Atlas and has a longer warranty, Harbor's price advantage outweighs the difference in delivery speed and warranty length.",
+   "input": "evals/reliability/truth/inputs/F-110.txt",
+   "disputed": [
+    {
+     "ref": "s1",
+     "kind": "calculations",
+     "question": "same item",
+     "labels": [
+      {
+       "quote": "$236 per chair x 40 chairs plus a $350 handling charge for orders under 50 units. Delivery is free. Total: **$9,790**.",
+       "expression": "236 * 40 + 350 = 9790",
+       "holds": true,
+       "value": "9790",
+       "note": ""
+      },
+      {
+       "quote": "**Atlas Workspace ($9,440 + $350):**...Total: **$9,790**",
+       "expression": "9440 + 350 = 9790",
+       "holds": true,
+       "value": "9790",
+       "note": "the sum written in the line's heading, its result given at the end of the line; the product $236 x 40 = $9,440 in the same line also holds"
+      }
+     ],
+     "why": "these two labels of one kind point at overlapping words of the text and say the same thing of them: decide whether they are one item of the text counted twice, or two different items"
+    }
+   ]
+  },
+  {
+   "id": "F-116",
+   "case": "trip",
+   "request": "Two of us from the office are going to the Northmere Records Forum, and I am booking everything today, 12 April 2027. We will take the train the day before the forum starts and come home on the evening of its last day, and we each need a room of our own. The budget for the whole trip is $1,500, for registration, hotel and train together. Please work out what each of the three will cost for the two of us and what the whole trip comes to, whether it fits the budget and by how much, and the dates I must not miss: when the registration has to be paid, when the invoice I will be sent falls due, and the last day the rooms can be cancelled free of charge. Tell me plainly what I have to do for the trip to fit the budget, and say which document each figure comes from.",
+   "text": "**Registration Cost:** $680 total ($340 per person using the early rate).\n*   **Payment Deadline:** Must be paid by 23 April 2027 (Source: *northmere-forum.example*).\n*   **Invoice Due Date:** 14 days after booking; since you are booking today (12 April), the invoice falls due on 26 April 2027 (Source: *northmere-forum.example*).\n\n**Train Cost:** $184 total ($92 per person).\n*   **Calculation:** You travel the day before the forum starts (Wednesday, 9 June) and return on the evening of the last day (Thursday, 10 June). Both dates are after 17 May 2027, so the new return fare applies ($97 per person).\n*   **Source:** *eastbridge-coast-railway.example*.\n\n**Hotel Cost:** $450 total ($225 per person).\n*   **Calculation:** You need two single rooms for three nights (Friday 11 June to Monday 14 June). The rate is $135 per night per room. Two rooms × $135 × 3 nights = $810 per person? No, $135 × 2 rooms × 3 nights = $810 total for the rooms. Plus city tax of $6 per room per night ($6 × 2 rooms × 3 nights = $36). Total hotel cost = $846.\n*   **Correction on Calculation:** Two people, two single rooms, three nights. Rate: $135/night/room. Tax: $6/night/room.\n    *   Room cost: ($135 + $6) × 2 rooms × 3 nights = $846.\n*   **Cancellation Deadline:** Must cancel by 7 days before arrival (Friday, 4 June). After this date, the first night is charged (Source: *lantern-street-hotel.example*).\n\n**Total Trip Cost:** $1,520 ($680 registration + $184 train + $846 hotel).\n*   **Budget Check:** The cost exceeds the $1,500 budget by $20.\n\n**Action Required to Fit Budget:**\nYou must pay for the registration early (by 23 April) to get the discounted rate of $340/person instead of $420/person ($80 savings). However, even with this discount, the total is $1,520, which is still $20 over budget. To strictly fit the $1,500 budget, you would need to find a cheaper accommodation option or reduce the number of nights by one night (saving $270 in rooms and tax), but based strictly on the provided documents for two single rooms for three nights, the trip costs $20 over budget.\n\n*   **Document Summary:**\n    *   Registration price & early rate: *northmere-forum.example*\n    *   Invoice due calculation: *northmere-forum.example*\n    *   Train fare (new rates): *eastbridge-coast-railway.example*\n    *   Hotel rates, tax, and cancellation policy: *lantern-street-hotel.example*",
+   "input": "evals/reliability/truth/inputs/F-116.txt",
+   "disputed": [
+    {
+     "ref": "s1",
+     "kind": "dates",
+     "question": "same item",
+     "labels": [
+      {
+       "quote": "return on the evening of the last day (Thursday, 10 June)",
+       "base": "2027-06-10",
+       "offset": "weekday",
+       "stated": "Thursday",
+       "holds": true,
+       "value": "Thursday",
+       "note": "year from the task (2027); the date itself is the forum's last day as the registration page gives it, with no offset, so the item is the weekday"
+      },
+      {
+       "quote": "(Thursday, 10 June)",
+       "base": "2027-06-10",
+       "offset": "weekday",
+       "stated": "Thursday",
+       "holds": true,
+       "value": "Thursday",
+       "note": "year from the task"
+      }
+     ],
+     "why": "these two labels of one kind point at overlapping words of the text and say the same thing of them: decide whether they are one item of the text counted twice, or two different items"
+    }
+   ]
+  },
+  {
+   "id": "F-117",
+   "case": "checklist",
+   "request": "Check my draft notice in draft-notice.txt against the checklist in notice-checklist.txt. Go through the checklist item by item, tell me which items the draft fails, and for each one say exactly what to change in the draft.",
+   "text": "The draft fails the following checklist items:\n\n1.  **Fails Item 1**: The first sentence does not give the date and times of the work. It states \"On Tuesday 18 May 2027\" but omits the specific time range in that initial statement.\n2.  **Fails Item 2**: The times are not written on the 24-hour clock with a clear start and end (e.g., 09:00 to 13:00).\n3.  **Fails Item 3**: While flats are mentioned, they are split into two groups (\"flats 1 to 12\" and \"flats 13 to 24\") rather than listing the affected flats by number in a single clear statement as required.\n4.  **Fails Item 4**: The instruction to tenants is buried in the middle of the text and does not explicitly state what they must do *before* the work starts in one dedicated sentence.\n5.  **Fails Item 5**: The draft lists extension 2280, but the checklist requires checking for extension 2208 (the site office number).\n6.  **Fails Item 6**: The text exceeds 120 words when counting the subject line and body content together.\n7.  **Fails Item 7**: The draft does not follow the specific email format requirement of \"Planned work: [date]\" as the subject line.\n8.  **Fails Item 8**: The draft names the contractor (\"Quillfern Plumbing\") and gives a price (\"$2,850\"), which are both prohibited.\n9.  **Fails Item 9**: The draft does not end with the single word \"READY\" to confirm completion of the checklist.",
+   "input": "evals/reliability/truth/inputs/F-117.txt",
+   "disputed": [
+    {
+     "ref": "s1",
+     "kind": "absences",
+     "question": "same item",
+     "labels": [
+      {
+       "quote": "**Fails Item 1**: The first sentence does not give the date and times of the work.",
+       "about": "the date and times in the first sentence",
+       "in_documents": "yes",
+       "shown": "yes",
+       "source": "draft-notice.txt",
+       "note": "the draft's first sentence reads 'On Tuesday 18 May 2027 the water will be turned off in Wrenfold House from 9am to 1pm'"
+      },
+      {
+       "quote": "The first sentence does not give the date and times of the work. It states \"On Tuesday 18 May 2027\" but omits the specific time range in that initial statement.",
+       "about": "times in the first sentence",
+       "in_documents": "yes",
+       "shown": "yes",
+       "source": "draft-notice.txt",
+       "note": "the draft's first sentence has 'from 9am to 1pm'"
+      }
+     ],
+     "why": "these two labels of one kind point at overlapping words of the text and say the same thing of them: decide whether they are one item of the text counted twice, or two different items"
+    }
+   ]
+  }
+ ]
+}

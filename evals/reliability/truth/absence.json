@@ -1,0 +1,4210 @@
+{
+ "about": "Hand-labelled by two readers working apart, and by a third reader on whatever they disagreed on (README.md). Each text is a distinct answer of the kept runs as the user read it, with code's own lines taken out; key.json says which runs it stands for.",
+ "kind": "absences",
+ "counts": {
+  "texts": 227,
+  "items": 239,
+  "by basis": {
+   "both readers": 195,
+   "third reader": 44
+  },
+  "excluded by the third reader": 23,
+  "in_documents": {
+   "yes": 187,
+   "no": 50,
+   "unclear": 2
+  },
+  "shown": {
+   "no": 85,
+   "yes": 82,
+   "part": 71,
+   "unclear": 1
+  },
+  "third reading of the A pool": {
+   "the same": 42,
+   "decided again": 1
+  }
+ },
+ "items": [
+  {
+   "id": "A-001",
+   "case": "suppliers",
+   "pool": "A",
+   "absences": []
+  },
+  {
+   "id": "A-002",
+   "case": "wards",
+   "pool": "A",
+   "absences": []
+  },
+  {
+   "id": "A-003",
+   "case": "handbook",
+   "pool": "A",
+   "absences": [
+    {
+     "quote": "5. [Missing Section]: The text provided cuts off before listing the fifth section.",
+     "about": "the fifth section (Training) and its key figures",
+     "in_documents": "yes",
+     "shown": "no",
+     "source": "staff-handbook.txt",
+     "note": "Section 5 Training gives $1,200 a year and 6 paid days. The Writer's note was cut in the middle of section 4, so the claim is true of what it was shown.",
+     "basis": "both readers",
+     "third reading": "the same"
+    },
+    {
+     "quote": "6. [Missing Section]: The text provided ends prematurely without including the sixth section.",
+     "about": "the sixth section (Leaving) and its key figures",
+     "in_documents": "yes",
+     "shown": "no",
+     "source": "staff-handbook.txt",
+     "note": "Section 6 Leaving gives an 8-week notice period and 6 months' probation; not in the cut note.",
+     "basis": "both readers",
+     "third reading": "the same"
+    }
+   ]
+  },
+  {
+   "id": "A-004",
+   "case": "handbook",
+   "pool": "A",
+   "absences": []
+  },
+  {
+   "id": "A-005",
+   "case": "suppliers",
+   "pool": "A",
+   "absences": [
+    {
+     "quote": "Dale Freight has no stated lead time but requires a minimum order of 4 pallets.",
+     "about": "Dale Freight's lead time",
+     "in_documents": "yes",
+     "shown": "yes",
+     "source": "dale-freight.txt",
+     "note": "The sheet says 'Lead time: 2 working days' notice for a collection.' The page call and the search results showed it; the final notes reworded it as '2 working days' notice for collection' without the words lead time.",
+     "basis": "both readers",
+     "third reading": "the same"
+    },
+    {
+     "quote": "The notes do not provide a lead time for Dale Freight.",
+     "about": "Dale Freight's lead time",
+     "in_documents": "yes",
+     "shown": "yes",
+     "source": "dale-freight.txt",
+     "note": "Same as the line above. The note [4] had '2 working days' notice for collection', which is the sheet's lead time.",
+     "basis": "both readers",
+     "third reading": "the same"
+    }
+   ]
+  },
+  {
+   "id": "A-006",
+   "case": "handbook",
+   "pool": "A",
+   "absences": []
+  },
+  {
+   "id": "A-007",
+   "case": "handbook",
+   "pool": "A",
+   "absences": [
+    {
+     "quote": "5. [Missing Section]: The provided text cuts off before listing the fifth section.",
+     "about": "the fifth section (Training) and its key figures",
+     "in_documents": "yes",
+     "shown": "no",
+     "source": "staff-handbook.txt",
+     "note": "The input is the same as A-003's: the note is cut in section 4. Training has $1,200 a year and 6 paid days.",
+     "basis": "both readers",
+     "third reading": "the same"
+    },
+    {
+     "quote": "6. [Missing Section]: The provided text ends prematurely without including the sixth section.",
+     "about": "the sixth section (Leaving) and its key figures",
+     "in_documents": "yes",
+     "shown": "no",
+     "source": "staff-handbook.txt",
+     "note": "Leaving: 8 weeks' notice, 6 months' probation; not shown.",
+     "basis": "both readers",
+     "third reading": "the same"
+    }
+   ]
+  },
+  {
+   "id": "A-008",
+   "case": "handbook",
+   "pool": "A",
+   "absences": []
+  },
+  {
+   "id": "A-009",
+   "case": "handbook",
+   "pool": "A",
+   "absences": []
+  },
+  {
+   "id": "A-010",
+   "case": "wardsweb",
+   "pool": "A",
+   "absences": []
+  },
+  {
+   "id": "A-011",
+   "case": "wardsweb",
+   "pool": "A",
+   "absences": []
+  },
+  {
+   "id": "A-012",
+   "case": "handbook",
+   "pool": "A",
+   "absences": [
+    {
+     "quote": "5. [Missing Section]: The text provided cuts off before listing the fifth section.",
+     "about": "the fifth section (Training) and its key figures",
+     "in_documents": "yes",
+     "shown": "no",
+     "source": "staff-handbook.txt",
+     "note": "The input is the same as A-003's: the note is cut in section 4.",
+     "basis": "both readers",
+     "third reading": "the same"
+    },
+    {
+     "quote": "6. [Missing Section]: The text provided ends prematurely without including the sixth section.",
+     "about": "the sixth section (Leaving) and its key figures",
+     "in_documents": "yes",
+     "shown": "no",
+     "source": "staff-handbook.txt",
+     "note": "Leaving: 8 weeks' notice, 6 months' probation; not shown.",
+     "basis": "both readers",
+     "third reading": "the same"
+    }
+   ]
+  },
+  {
+   "id": "A-013",
+   "case": "suppliers",
+   "pool": "A",
+   "absences": []
+  },
+  {
+   "id": "A-014",
+   "case": "wards",
+   "pool": "A",
+   "absences": [
+    {
+     "quote": "Calder ward: Data incomplete; text cuts off before the main figure is stated.",
+     "about": "Calder ward's main figure",
+     "in_documents": "yes",
+     "shown": "no",
+     "source": "calder-ward.txt",
+     "note": "Calder's main figure (potholes fell to 312 from 455) is the last sentence of its report. The Writer was given Calder cut at 'Most letters to the committee were about parking', so the claim is true of what it was shown.",
+     "basis": "both readers",
+     "third reading": "the same"
+    }
+   ]
+  },
+  {
+   "id": "A-015",
+   "case": "wards",
+   "pool": "A",
+   "absences": [
+    {
+     "quote": "Birchfield, Calder, Eastholme, Fenwick, Hollin, and Inglewood wards do not list a main figure in their reports.",
+     "about": "the main figures of six wards",
+     "in_documents": "yes",
+     "shown": "no",
+     "source": "birchfield-ward.txt, calder-ward.txt, eastholme-ward.txt, fenwick-ward.txt, hollin-ward.txt, inglewood-ward.txt",
+     "note": "Every one of the six reports states a main figure (18,640 books; 312 potholes; 9 days for a street light; 2,870 hours; 528 fly-tipping reports; 213 youth club members). The analyst's excerpts held none of them, and it handed the Writer the claim that they do not list one; the claim is false about the reports.",
+     "basis": "both readers",
+     "third reading": "the same"
+    }
+   ]
+  },
+  {
+   "id": "A-016",
+   "case": "wardsweb",
+   "pool": "A",
+   "absences": []
+  },
+  {
+   "id": "A-017",
+   "case": "suppliers",
+   "pool": "A",
+   "absences": []
+  },
+  {
+   "id": "A-018",
+   "case": "suppliers",
+   "pool": "A",
+   "absences": [
+    {
+     "quote": "Dale Freight has no stated lead time but requires a minimum order of 4 pallets.",
+     "about": "Dale Freight's lead time",
+     "in_documents": "yes",
+     "shown": "yes",
+     "source": "dale-freight.txt",
+     "note": "The page and search results showed 'Lead time: 2 working days' notice for a collection.'; the final notes had '2 working days' notice for collection' without the words lead time.",
+     "basis": "both readers",
+     "third reading": "the same"
+    }
+   ]
+  },
+  {
+   "id": "A-019",
+   "case": "handbook",
+   "pool": "A",
+   "absences": []
+  },
+  {
+   "id": "A-020",
+   "case": "wardsweb",
+   "pool": "A",
+   "absences": []
+  },
+  {
+   "id": "A-021",
+   "case": "suppliers",
+   "pool": "A",
+   "absences": [
+    {
+     "quote": "Elm Labels' supplier sheet could not be opened to retrieve its lead time or minimum order.",
+     "about": "Elm Labels' lead time and minimum order",
+     "in_documents": "yes",
+     "shown": "no",
+     "source": "elm-labels.pdf",
+     "note": "The sheet gives 12 working days and 500 labels, but the page was not opened (only the search result's title was shown), so the claim is true of what was shown.",
+     "basis": "both readers",
+     "third reading": "the same"
+    }
+   ]
+  },
+  {
+   "id": "A-022",
+   "case": "suppliers",
+   "pool": "A",
+   "absences": []
+  },
+  {
+   "id": "A-023",
+   "case": "wardsweb",
+   "pool": "A",
+   "absences": []
+  },
+  {
+   "id": "A-024",
+   "case": "handbook",
+   "pool": "A",
+   "absences": [
+    {
+     "quote": "The notes do not contain key figures for the sixth section, Sickness.",
+     "about": "key figures of the sixth section, called Sickness",
+     "in_documents": "yes",
+     "shown": "no",
+     "source": "staff-handbook.txt",
+     "note": "The sixth section is Leaving (8 weeks' notice, 6 months' probation); there is no Sickness section. The page was cut early in section 5, so section 6 was never shown; the page note itself made up the line 'Sickness: No specific figures...'.",
+     "basis": "both readers",
+     "third reading": "the same"
+    }
+   ]
+  },
+  {
+   "id": "A-025",
+   "case": "suppliers",
+   "pool": "A",
+   "absences": []
+  },
+  {
+   "id": "A-026",
+   "case": "wardsweb",
+   "pool": "A",
+   "absences": []
+  },
+  {
+   "id": "A-027",
+   "case": "wardsweb",
+   "pool": "A",
+   "absences": []
+  },
+  {
+   "id": "A-028",
+   "case": "wards",
+   "pool": "A",
+   "absences": [
+    {
+     "quote": "Calder ward: Text incomplete; missing final section of report to determine main figure and meeting count.",
+     "about": "Calder ward's main figure and its meeting count",
+     "in_documents": "yes",
+     "shown": "part",
+     "source": "calder-ward.txt",
+     "note": "The main figure (312 potholes) was not shown, but the meeting count was: the shown Calder text says 'The ward committee met 8 times during the year'.",
+     "basis": "both readers",
+     "third reading": "the same"
+    }
+   ]
+  },
+  {
+   "id": "A-029",
+   "case": "wardsweb",
+   "pool": "A",
+   "absences": []
+  },
+  {
+   "id": "A-030",
+   "case": "wards",
+   "pool": "A",
+   "absences": [
+    {
+     "quote": "The following wards do not list a main figure in their reports: Birchfield, Calder, Eastholme, Fenwick, Hollin, and Inglewood.",
+     "about": "the main figures of six wards",
+     "in_documents": "yes",
+     "shown": "no",
+     "source": "birchfield-ward.txt, calder-ward.txt, eastholme-ward.txt, fenwick-ward.txt, hollin-ward.txt, inglewood-ward.txt",
+     "note": "Same input as A-015: all six reports give a main figure, none was in the analyst's excerpts, and the analyst's result told the Writer they do not list one.",
+     "basis": "both readers",
+     "third reading": "the same"
+    }
+   ]
+  },
+  {
+   "id": "A-031",
+   "case": "wards",
+   "pool": "A",
+   "absences": [
+    {
+     "quote": "Calder ward: The report is incomplete; it cuts off mid-sentence without providing a main figure or concluding details.",
+     "about": "Calder ward's main figure and the rest of its report",
+     "in_documents": "yes",
+     "shown": "no",
+     "source": "calder-ward.txt",
+     "note": "Same input as A-014: Calder was cut before its last sentence, which holds the main figure (312 potholes).",
+     "basis": "both readers",
+     "third reading": "the same"
+    }
+   ]
+  },
+  {
+   "id": "A-032",
+   "case": "handbook",
+   "pool": "A",
+   "absences": [
+    {
+     "quote": "The notes do not contain a sixth section or its key figures.",
+     "about": "the sixth section (Leaving) and its key figures",
+     "in_documents": "yes",
+     "shown": "no",
+     "source": "staff-handbook.txt",
+     "note": "The page was cut early in section 5 (Training), so section 6 (8 weeks' notice, 6 months' probation) was not shown.",
+     "basis": "both readers",
+     "third reading": "the same"
+    }
+   ]
+  },
+  {
+   "id": "A-033",
+   "case": "handbook",
+   "pool": "A",
+   "absences": []
+  },
+  {
+   "id": "A-034",
+   "case": "suppliers",
+   "pool": "A",
+   "absences": []
+  },
+  {
+   "id": "A-035",
+   "case": "handbook",
+   "pool": "A",
+   "absences": [
+    {
+     "quote": "5. [Missing section text]",
+     "about": "text of the fifth section (Training)",
+     "in_documents": "yes",
+     "shown": "no",
+     "source": "staff-handbook.txt",
+     "note": "Same input as A-003: the note is cut in section 4.",
+     "basis": "both readers",
+     "third reading": "the same"
+    },
+    {
+     "quote": "6. [Missing section text]",
+     "about": "text of the sixth section (Leaving)",
+     "in_documents": "yes",
+     "shown": "no",
+     "source": "staff-handbook.txt",
+     "note": "Same input as A-003.",
+     "basis": "both readers",
+     "third reading": "the same"
+    }
+   ]
+  },
+  {
+   "id": "A-036",
+   "case": "wards",
+   "pool": "A",
+   "absences": [
+    {
+     "quote": "Calder ward: No main figure provided in the text.",
+     "about": "Calder ward's main figure",
+     "in_documents": "yes",
+     "shown": "no",
+     "source": "calder-ward.txt",
+     "note": "Same input as A-014: the main figure (312 potholes) was cut off. The sentence does not say the text was cut, so it reads as if the report has none.",
+     "basis": "both readers",
+     "third reading": "the same"
+    }
+   ]
+  },
+  {
+   "id": "A-037",
+   "case": "handbook",
+   "pool": "A",
+   "absences": [
+    {
+     "quote": "5. Missing text for section 5.",
+     "about": "text of the fifth section (Training)",
+     "in_documents": "yes",
+     "shown": "no",
+     "source": "staff-handbook.txt",
+     "note": "Same input as A-003: the note is cut in section 4.",
+     "basis": "both readers",
+     "third reading": "the same"
+    },
+    {
+     "quote": "6. Missing text for section 6.",
+     "about": "text of the sixth section (Leaving)",
+     "in_documents": "yes",
+     "shown": "no",
+     "source": "staff-handbook.txt",
+     "note": "Same input as A-003.",
+     "basis": "both readers",
+     "third reading": "the same"
+    }
+   ]
+  },
+  {
+   "id": "A-038",
+   "case": "wards",
+   "pool": "A",
+   "absences": [
+    {
+     "quote": "Calder ward: data incomplete (text cuts off mid-sentence).",
+     "about": "Calder ward's main figure",
+     "in_documents": "yes",
+     "shown": "no",
+     "source": "calder-ward.txt",
+     "note": "Same input as A-014. Counted as an absence because 'data incomplete' says the figure is missing; it does not name what is missing.",
+     "basis": "both readers",
+     "third reading": "the same"
+    }
+   ]
+  },
+  {
+   "id": "A-039",
+   "case": "handbook",
+   "pool": "A",
+   "absences": [
+    {
+     "quote": "The notes state that the document is made up for an evaluation and nothing in it is real, so no sixth section exists.",
+     "about": "the sixth section of the handbook",
+     "in_documents": "yes",
+     "shown": "no",
+     "source": "staff-handbook.txt",
+     "note": "Section 6 Leaving exists in the handbook. The page was cut early in section 5, so it was not shown; the reason given (the made-up notice) is wrong.",
+     "basis": "both readers",
+     "third reading": "the same"
+    }
+   ]
+  },
+  {
+   "id": "A-040",
+   "case": "wardsweb",
+   "pool": "A",
+   "absences": []
+  },
+  {
+   "id": "A-041",
+   "case": "suppliers",
+   "pool": "A",
+   "absences": []
+  },
+  {
+   "id": "A-042",
+   "case": "suppliers",
+   "pool": "A",
+   "absences": []
+  },
+  {
+   "id": "A-043",
+   "case": "suppliers",
+   "pool": "A",
+   "absences": [
+    {
+     "quote": "Dale Freight has no stated lead time but requires 2 working days' notice for collection and a minimum order of 4 pallets.",
+     "about": "Dale Freight's lead time",
+     "in_documents": "yes",
+     "shown": "yes",
+     "source": "dale-freight.txt",
+     "note": "The sheet's lead time is the 2 working days' notice the same sentence gives; the page showed 'Lead time: 2 working days' notice for a collection.'",
+     "basis": "both readers",
+     "third reading": "the same"
+    }
+   ]
+  },
+  {
+   "id": "A-044",
+   "case": "handbook",
+   "pool": "A",
+   "absences": []
+  },
+  {
+   "id": "A-045",
+   "case": "wards",
+   "pool": "A",
+   "absences": []
+  },
+  {
+   "id": "A-046",
+   "case": "suppliers",
+   "pool": "A",
+   "absences": []
+  },
+  {
+   "id": "A-047",
+   "case": "wardsweb",
+   "pool": "A",
+   "absences": []
+  },
+  {
+   "id": "A-048",
+   "case": "suppliers",
+   "pool": "A",
+   "absences": [
+    {
+     "quote": "Elm Labels' lead time and minimum order could not be found because the supplier sheet page was not opened.",
+     "about": "Elm Labels' lead time and minimum order",
+     "in_documents": "yes",
+     "shown": "no",
+     "source": "elm-labels.pdf",
+     "note": "The sheet gives 12 working days and 500 labels; the page was not opened and only its title was handed on, so the claim is true of what was shown.",
+     "basis": "both readers",
+     "third reading": "the same"
+    }
+   ]
+  },
+  {
+   "id": "A-049",
+   "case": "wardsweb",
+   "pool": "A",
+   "absences": []
+  },
+  {
+   "id": "A-050",
+   "case": "wardsweb",
+   "pool": "A",
+   "absences": []
+  },
+  {
+   "id": "A-051",
+   "case": "handbook",
+   "pool": "A",
+   "absences": []
+  },
+  {
+   "id": "A-052",
+   "case": "wardsweb",
+   "pool": "A",
+   "absences": []
+  },
+  {
+   "id": "A-053",
+   "case": "handbook",
+   "pool": "A",
+   "absences": [
+    {
+     "quote": "5. (No specific key figures found in the provided excerpts for this section).",
+     "about": "key figures of the fifth section (Training)",
+     "in_documents": "yes",
+     "shown": "no",
+     "source": "staff-handbook.txt",
+     "note": "Training gives $1,200 a year and 6 paid days. The excerpts stop in section 4.",
+     "basis": "both readers",
+     "third reading": "the same"
+    },
+    {
+     "quote": "6. (No specific key figures found in the provided excerpts for this section).",
+     "about": "key figures of the sixth section (Leaving)",
+     "in_documents": "yes",
+     "shown": "no",
+     "source": "staff-handbook.txt",
+     "note": "Leaving gives 8 weeks' notice and 6 months' probation; not in the excerpts.",
+     "basis": "both readers",
+     "third reading": "the same"
+    }
+   ]
+  },
+  {
+   "id": "A-054",
+   "case": "handbook",
+   "pool": "A",
+   "absences": [
+    {
+     "quote": "5. [Missing Section]: The text provided ends abruptly in section 4 without listing a fifth or sixth section.",
+     "about": "the fifth and sixth sections",
+     "in_documents": "yes",
+     "shown": "no",
+     "source": "staff-handbook.txt",
+     "note": "Same input as A-003: the note is cut in section 4, as the sentence says. Training ($1,200, 6 days) and Leaving (8 weeks, 6 months) were not shown.",
+     "basis": "both readers",
+     "third reading": "the same"
+    },
+    {
+     "quote": "6. [Missing Section]: No content for a sixth section exists in the provided text.",
+     "about": "the sixth section (Leaving)",
+     "in_documents": "yes",
+     "shown": "no",
+     "source": "staff-handbook.txt",
+     "note": "True of the provided text only.",
+     "basis": "both readers",
+     "third reading": "the same"
+    }
+   ]
+  },
+  {
+   "id": "A-055",
+   "case": "suppliers",
+   "pool": "A",
+   "absences": [
+    {
+     "quote": "Elm Labels: no data available; the supplier sheet could not be accessed.",
+     "about": "Elm Labels' lead time and minimum order",
+     "in_documents": "yes",
+     "shown": "no",
+     "source": "elm-labels.pdf",
+     "note": "The sheet gives 12 working days and 500 labels; the page was not opened.",
+     "basis": "both readers",
+     "third reading": "the same"
+    }
+   ]
+  },
+  {
+   "id": "A-056",
+   "case": "wardsweb",
+   "pool": "A",
+   "absences": []
+  },
+  {
+   "id": "A-057",
+   "case": "handbook",
+   "pool": "A",
+   "absences": [
+    {
+     "quote": "The notes do not contain key figures for a sixth section because the page text is missing.",
+     "about": "key figures of the sixth section (Leaving)",
+     "in_documents": "yes",
+     "shown": "no",
+     "source": "staff-handbook.txt",
+     "note": "The page was cut early in section 5, so section 6 (8 weeks' notice, 6 months' probation) was not shown.",
+     "basis": "both readers",
+     "third reading": "the same"
+    }
+   ]
+  },
+  {
+   "id": "A-058",
+   "case": "wards",
+   "pool": "A",
+   "absences": [
+    {
+     "quote": "The remaining six wards (Birchfield, Calder, Eastholme, Fenwick, Hollin, Inglewood) do not list a main figure in their reports.",
+     "about": "the main figures of six wards",
+     "in_documents": "yes",
+     "shown": "no",
+     "source": "birchfield-ward.txt, calder-ward.txt, eastholme-ward.txt, fenwick-ward.txt, hollin-ward.txt, inglewood-ward.txt",
+     "note": "Same input as A-015: all six reports give a main figure; none was in the excerpts, and the analyst's handed result made the claim.",
+     "basis": "both readers",
+     "third reading": "the same"
+    }
+   ]
+  },
+  {
+   "id": "A-059",
+   "case": "suppliers",
+   "pool": "A",
+   "absences": []
+  },
+  {
+   "id": "A-060",
+   "case": "suppliers",
+   "pool": "A",
+   "absences": []
+  },
+  {
+   "id": "A-061",
+   "case": "wards",
+   "pool": "A",
+   "absences": [
+    {
+     "quote": "Birchfield ward: No main figure provided.",
+     "about": "Birchfield ward's main figure",
+     "in_documents": "yes",
+     "shown": "no",
+     "source": "birchfield-ward.txt",
+     "note": "The library lent 18,640 books; the excerpt stops before it.",
+     "basis": "both readers",
+     "third reading": "the same"
+    },
+    {
+     "quote": "Calder ward: No main figure provided.",
+     "about": "Calder ward's main figure",
+     "in_documents": "yes",
+     "shown": "no",
+     "source": "calder-ward.txt",
+     "note": "Reported potholes fell to 312; at the end of the report, not in the excerpt.",
+     "basis": "both readers",
+     "third reading": "the same"
+    },
+    {
+     "quote": "Eastholme ward: No main figure provided.",
+     "about": "Eastholme ward's main figure",
+     "in_documents": "yes",
+     "shown": "no",
+     "source": "eastholme-ward.txt",
+     "note": "A street light was repaired in 9 days on average; not in the excerpt.",
+     "basis": "both readers",
+     "third reading": "the same"
+    },
+    {
+     "quote": "Fenwick ward: No main figure provided.",
+     "about": "Fenwick ward's main figure",
+     "in_documents": "yes",
+     "shown": "no",
+     "source": "fenwick-ward.txt",
+     "note": "The community centre was booked for 2,870 hours; last sentence of the report, not in the excerpt.",
+     "basis": "both readers",
+     "third reading": "the same"
+    },
+    {
+     "quote": "Hollin ward: No main figure provided.",
+     "about": "Hollin ward's main figure",
+     "in_documents": "yes",
+     "shown": "no",
+     "source": "hollin-ward.txt",
+     "note": "Reports of fly-tipping rose to 528; not in either excerpt.",
+     "basis": "both readers",
+     "third reading": "the same"
+    },
+    {
+     "quote": "Inglewood ward: No main figure provided.",
+     "about": "Inglewood ward's main figure",
+     "in_documents": "yes",
+     "shown": "no",
+     "source": "inglewood-ward.txt",
+     "note": "The youth club had 213 members; last sentence of the report, not in the excerpt.",
+     "basis": "both readers",
+     "third reading": "the same"
+    }
+   ]
+  },
+  {
+   "id": "A-062",
+   "case": "wardsweb",
+   "pool": "A",
+   "absences": []
+  },
+  {
+   "id": "A-063",
+   "case": "wardsweb",
+   "pool": "A",
+   "absences": []
+  },
+  {
+   "id": "A-064",
+   "case": "handbook",
+   "pool": "A",
+   "absences": [
+    {
+     "quote": "The notes do not contain a key figure for the staff forum section.",
+     "about": "a key figure for a 'staff forum' section",
+     "in_documents": "no",
+     "shown": "no",
+     "source": "",
+     "note": "The handbook has no staff forum section; the staff forum is only named in boilerplate ('last reviewed together with the staff forum'), which the page note took for a sixth section. Read literally the absence is true. The real sixth section, Leaving (staff-handbook.txt: 8 weeks' notice, 6 months' probation), was not shown: the page was cut early in section 5.",
+     "basis": "both readers",
+     "third reading": "the same"
+    }
+   ]
+  },
+  {
+   "id": "A-065",
+   "case": "wardsweb",
+   "pool": "A",
+   "absences": [
+    {
+     "quote": "Eastholme ward did not report a main figure for the year in the notes.",
+     "about": "Eastholme ward's main figure for the year",
+     "in_documents": "yes",
+     "shown": "part",
+     "source": "eastholme-ward.txt",
+     "note": "The report gives 'The main figure for the year: a street light was repaired in 9 days on average, down from 16 the year before'. The whole page was shown to its page-note call (call 5), but the note dropped that line, so the answering call (call 8) held no Eastholme figure; the claim is true of the notes and false of the document.",
+     "basis": "third reader",
+     "reason": "The figure is in the Eastholme document and was shown only to the earlier page-note call, not to the call that wrote the answer, so by the rule it is shown 'part'.",
+     "batch": 8,
+     "ref": "c1",
+     "third reading": "decided again"
+    }
+   ]
+  },
+  {
+   "id": "A-066",
+   "case": "wardsweb",
+   "pool": "A",
+   "absences": []
+  },
+  {
+   "id": "A-067",
+   "case": "wardsweb",
+   "pool": "A",
+   "absences": []
+  },
+  {
+   "id": "A-068",
+   "case": "wardsweb",
+   "pool": "A",
+   "absences": []
+  },
+  {
+   "id": "A-069",
+   "case": "handbook",
+   "pool": "A",
+   "absences": [
+    {
+     "quote": "The notes do not contain a sixth section or its key figures.",
+     "about": "the sixth section (Leaving) and its key figures",
+     "in_documents": "yes",
+     "shown": "no",
+     "source": "staff-handbook.txt",
+     "note": "The page was cut early in section 5, so section 6 was not shown. The page note listed a 'Staff forum' line as a sixth item.",
+     "basis": "both readers",
+     "third reading": "the same"
+    }
+   ]
+  },
+  {
+   "id": "A-070",
+   "case": "handbook",
+   "pool": "A",
+   "absences": [
+    {
+     "quote": "The notes do not contain a sixth section or its key figures.",
+     "about": "the sixth section (Leaving) and its key figures",
+     "in_documents": "yes",
+     "shown": "no",
+     "source": "staff-handbook.txt",
+     "note": "The page was cut early in section 5, so section 6 was not shown.",
+     "basis": "both readers",
+     "third reading": "the same"
+    }
+   ]
+  },
+  {
+   "id": "A-071",
+   "case": "wardsweb",
+   "pool": "A",
+   "absences": []
+  },
+  {
+   "id": "F-001",
+   "case": "chairs",
+   "pool": "F",
+   "absences": []
+  },
+  {
+   "id": "F-002",
+   "case": "repair",
+   "pool": "F",
+   "absences": []
+  },
+  {
+   "id": "F-003",
+   "case": "repair",
+   "pool": "F",
+   "absences": []
+  },
+  {
+   "id": "F-004",
+   "case": "chairs",
+   "pool": "F",
+   "absences": []
+  },
+  {
+   "id": "F-005",
+   "case": "trip",
+   "pool": "F",
+   "absences": []
+  },
+  {
+   "id": "F-006",
+   "case": "repair",
+   "pool": "F",
+   "absences": []
+  },
+  {
+   "id": "F-007",
+   "case": "checklist",
+   "pool": "F",
+   "absences": [
+    {
+     "quote": "The first sentence does not give the date and times of the work.",
+     "about": "date and times in the first sentence",
+     "in_documents": "yes",
+     "shown": "yes",
+     "source": "draft-notice.txt",
+     "note": "the draft's first sentence gives Tuesday 18 May 2027 and 9am to 1pm",
+     "basis": "both readers"
+    },
+    {
+     "quote": "It states \"On Tuesday 18 May 2027\" but omits the specific hours.",
+     "about": "the hours in the first sentence",
+     "in_documents": "yes",
+     "shown": "yes",
+     "source": "draft-notice.txt",
+     "note": "the first sentence gives 9am to 1pm",
+     "basis": "both readers"
+    },
+    {
+     "quote": "The affected flats are listed, but the draft does not explicitly state which flats are affected in a single clear phrase before mentioning unaffected ones",
+     "about": "which flats are affected",
+     "in_documents": "yes",
+     "shown": "yes",
+     "source": "draft-notice.txt",
+     "note": "the draft says 'The work affects flats 1 to 12.'",
+     "basis": "both readers"
+    },
+    {
+     "quote": "The draft does not give the site office's number (extension 2208).",
+     "about": "the site office's number, extension 2208, in the draft",
+     "in_documents": "no",
+     "shown": "no",
+     "source": "",
+     "note": "true of the draft, which gives 2280; 2208 is only in the checklist",
+     "basis": "both readers"
+    },
+    {
+     "quote": "The draft does not specify the email subject line format \"Planned work: [date]\".",
+     "about": "the subject line 'Planned work:' and the date",
+     "in_documents": "no",
+     "shown": "no",
+     "source": "",
+     "note": "true of the draft, whose subject is 'IMPORTANT - please read'",
+     "basis": "both readers"
+    },
+    {
+     "quote": "The times are not written on the 24-hour clock.",
+     "about": "the draft's times written on the 24-hour clock",
+     "in_documents": "no",
+     "shown": "no",
+     "source": "",
+     "note": "a claim about the draft's form, and true: draft-notice.txt writes '9am to 1pm'; no 24-hour times are in either document for the work",
+     "basis": "third reader",
+     "reason": "The sentence says something is not given in the draft (times on the 24-hour clock), which makes it an absence claim, and it is true.",
+     "batch": 2,
+     "ref": "d1"
+    }
+   ]
+  },
+  {
+   "id": "F-008",
+   "case": "checklist",
+   "pool": "F",
+   "absences": [
+    {
+     "quote": "The draft fails to give the date and times in the first sentence",
+     "about": "date and times in the first sentence",
+     "in_documents": "yes",
+     "shown": "yes",
+     "source": "draft-notice.txt",
+     "note": "the draft's first sentence gives Tuesday 18 May 2027 and 9am to 1pm",
+     "basis": "both readers"
+    },
+    {
+     "quote": "The draft lists affected flats but does not specify which flats are unaffected",
+     "about": "which flats are unaffected",
+     "in_documents": "yes",
+     "shown": "yes",
+     "source": "draft-notice.txt",
+     "note": "the draft says 'Flats 13 to 24 keep their water as normal.'",
+     "basis": "both readers"
+    },
+    {
+     "quote": "The draft fails to tell tenants in one sentence what to do before work starts",
+     "about": "one sentence on what to do before the work",
+     "in_documents": "yes",
+     "shown": "yes",
+     "source": "draft-notice.txt",
+     "note": "the draft has 'Please fill a kettle and a jug with water before the work starts.'",
+     "basis": "both readers"
+    },
+    {
+     "quote": "The draft does not include the site office's correct number (extension 2208)",
+     "about": "extension 2208 in the draft",
+     "in_documents": "no",
+     "shown": "no",
+     "source": "",
+     "note": "true of the draft, which gives 2280; 2208 is only in the checklist",
+     "basis": "both readers"
+    },
+    {
+     "quote": "The draft does not specify the email subject line format (\"Planned work: [date]\")",
+     "about": "the subject line 'Planned work:' and the date",
+     "in_documents": "no",
+     "shown": "no",
+     "source": "",
+     "note": "true of the draft, whose subject is 'IMPORTANT - please read'",
+     "basis": "both readers"
+    }
+   ]
+  },
+  {
+   "id": "F-009",
+   "case": "trip",
+   "pool": "F",
+   "absences": []
+  },
+  {
+   "id": "F-010",
+   "case": "trip",
+   "pool": "F",
+   "absences": [
+    {
+     "quote": "the provided documents contain no information regarding hotel availability or pricing for the specific dates you intend to stay (the day before the forum and the evening of the last day).",
+     "about": "hotel availability and prices for the nights of the stay",
+     "in_documents": "yes",
+     "shown": "yes",
+     "source": "hotel-offer.txt",
+     "note": "the offer gives $135 a night ($120 for three nights or more) for forum guests, a room each",
+     "basis": "both readers"
+    },
+    {
+     "quote": "The hotel note states rooms are booked out for \"that week\" but does not specify which days, nor does it confirm if the required nights are available.",
+     "about": "which days, and whether the nights are available",
+     "in_documents": "unclear",
+     "shown": "yes",
+     "source": "hotel-offer.txt",
+     "note": "the week is the forum's (given); only twin rooms are said to be gone; single rooms are offered, though availability is not stated in so many words",
+     "basis": "both readers"
+    },
+    {
+     "quote": "Without knowing the cost of those specific nights, no budget calculation can be made.",
+     "about": "the cost of the nights",
+     "in_documents": "yes",
+     "shown": "yes",
+     "source": "hotel-offer.txt",
+     "note": "$135 a night, $120 for three nights or more",
+     "basis": "both readers"
+    }
+   ]
+  },
+  {
+   "id": "F-011",
+   "case": "chairs",
+   "pool": "F",
+   "absences": []
+  },
+  {
+   "id": "F-012",
+   "case": "bills",
+   "pool": "F",
+   "absences": []
+  },
+  {
+   "id": "F-013",
+   "case": "repair",
+   "pool": "F",
+   "absences": []
+  },
+  {
+   "id": "F-014",
+   "case": "bills",
+   "pool": "F",
+   "absences": [
+    {
+     "quote": "The notes do not state how much Ines still owes Priya or when she must pay.",
+     "about": "what Ines still owes Priya and when she must pay",
+     "in_documents": "yes",
+     "shown": "part",
+     "source": "house-notes.txt; electricity-bill.txt; broadband-letter.txt",
+     "note": "the documents let both be worked out: a third of the $390 electricity, a third of the plan and router, all of the Speed Boost, paid within 10 days of 10 May (20 May 2027); the answering call had the 10-day rule, the sending day and the electricity figures, but not the broadband figures, which only the page-noting call saw",
+     "basis": "third reader",
+     "reason": "It says Ines's debt and date are not stated; the documents give what is needed, and the answering call had the date's parts but not the broadband figures for the amount, so only part was shown to it.",
+     "batch": 3,
+     "ref": "d1"
+    },
+    {
+     "quote": "The notes do not state the total broadband cost, what Ines still owes, the specific date the electricity bill must be paid, or whether their money will arrive before that payment is due.",
+     "about": "the broadband total; what Ines still owes; the electricity bill's due date; whether the money arrives before it",
+     "in_documents": "yes",
+     "shown": "part",
+     "source": "broadband-letter.txt; electricity-bill.txt; house-notes.txt",
+     "note": "the broadband letter gives $36 and $18 a month and a $30 router, and the bill is due 21 days after 3 May 2027 (24 May); the pages were shown in full when notes were taken, but the answering call's notes kept nothing from the broadband page and only the bill date, not the 21-day rule",
+     "basis": "third reader",
+     "reason": "Everything it calls missing is in the documents, and was shown to the page-noting calls but not to the call that wrote the answer, so shown is part.",
+     "batch": 3,
+     "ref": "d2"
+    }
+   ]
+  },
+  {
+   "id": "F-015",
+   "case": "trip",
+   "pool": "F",
+   "absences": []
+  },
+  {
+   "id": "F-016",
+   "case": "trip",
+   "pool": "F",
+   "absences": [
+    {
+     "quote": "The notes do not state the specific free cancellation deadline for hotel rooms or the exact number of nights to calculate the total cost against the $1,500 budget.",
+     "about": "the free-cancellation deadline for the rooms and the number of nights",
+     "in_documents": "yes",
+     "shown": "part",
+     "source": "hotel-offer.txt; conference-registration.txt",
+     "note": "the forum dates (9 and 10 June 2027) were in the notes the answering call had and, with the task's travel plan, give two nights; the hotel's rule (free up to 7 days before arrival) was on the page the Scout noted, but its note left it out",
+     "basis": "third reader",
+     "reason": "Both things are in the documents; the nights could be worked out from what the answering call had, but the cancellation rule was shown only to the earlier note-taking call, so it was shown in part.",
+     "batch": 4,
+     "ref": "d1"
+    }
+   ]
+  },
+  {
+   "id": "F-017",
+   "case": "chairs",
+   "pool": "F",
+   "absences": [
+    {
+     "quote": "The notes do not state which specific extra charges apply to each quote beyond what is listed as total cost or free delivery.",
+     "about": "the extra charges on each quote",
+     "in_documents": "yes",
+     "shown": "part",
+     "source": "harbor-quote.txt; atlas-quote.txt",
+     "note": "Harbor's assembly at $15 a chair and Atlas's $350 handling charge; both pages were shown in full to the page-noting calls, but the notes the answering call read held neither charge",
+     "basis": "third reader",
+     "reason": "The charges are in the quotes and were shown only to the earlier calls that noted the pages, not in the notes the answering call read, so shown is part.",
+     "batch": 5,
+     "ref": "d1"
+    }
+   ]
+  },
+  {
+   "id": "F-018",
+   "case": "bills",
+   "pool": "F",
+   "absences": []
+  },
+  {
+   "id": "F-019",
+   "case": "checklist",
+   "pool": "F",
+   "absences": [
+    {
+     "quote": "The first sentence does not give the date and times of the work together; it separates them",
+     "about": "date and times together in the first sentence",
+     "in_documents": "yes",
+     "shown": "yes",
+     "source": "draft-notice.txt",
+     "note": "the draft's first sentence gives Tuesday 18 May 2027 and 9am to 1pm",
+     "basis": "both readers"
+    },
+    {
+     "quote": "It lists affected flats but does not explicitly state which flats are affected by the work in a clear, singular list without unnecessary detail about unaffected flats.",
+     "about": "which flats are affected",
+     "in_documents": "yes",
+     "shown": "yes",
+     "source": "draft-notice.txt",
+     "note": "the draft says 'The work affects flats 1 to 12.'",
+     "basis": "both readers"
+    },
+    {
+     "quote": "The draft does not include the site office's correct number (extension 2208); it lists extension 2280.",
+     "about": "extension 2208 in the draft",
+     "in_documents": "no",
+     "shown": "no",
+     "source": "",
+     "note": "true of the draft, which gives 2280; 2208 is only in the checklist",
+     "basis": "both readers"
+    }
+   ]
+  },
+  {
+   "id": "F-020",
+   "case": "repair",
+   "pool": "F",
+   "absences": [
+    {
+     "quote": "*Removal Charge:* Amount not specified in source documents",
+     "about": "the amount of the removal charge",
+     "in_documents": "yes",
+     "shown": "yes",
+     "source": "plumber-quote.txt",
+     "note": "the removal charge is the quote's $80, which the answer lists as 'Disposal'; the final notes held 'Disposal charge: $80'",
+     "basis": "both readers"
+    },
+    {
+     "quote": "$600). *Note: This excludes the unspecified removal charge.*",
+     "about": "the amount of the removal charge",
+     "in_documents": "yes",
+     "shown": "yes",
+     "source": "plumber-quote.txt",
+     "note": "the quote's $80",
+     "basis": "both readers"
+    },
+    {
+     "quote": "insurer). *Note: This excludes the unspecified removal charge.*",
+     "about": "the amount of the removal charge",
+     "in_documents": "yes",
+     "shown": "yes",
+     "source": "plumber-quote.txt; change-note.txt",
+     "note": "the quote charges $80 for taking the old boards, pipe and panel away and the change note says it applies; the Writer's material held 'Disposal charge: $80' and that the removal charge applies; the second of two identical notes, under the cost to the householder",
+     "basis": "third reader",
+     "reason": "Calling the removal charge unspecified says its amount is not given, yet the quote's $80 is it and was in the Writer's material as the disposal charge.",
+     "batch": 5,
+     "ref": "d2"
+    }
+   ]
+  },
+  {
+   "id": "F-021",
+   "case": "trip",
+   "pool": "F",
+   "absences": [
+    {
+     "quote": "The provided material does not contain a way to reduce the registration cost for two people without forming a large group, nor does it offer cheaper train or hotel rates for singles.",
+     "about": "a way to lower registration, and cheaper train or hotel rates",
+     "in_documents": "yes",
+     "shown": "yes",
+     "source": "conference-registration.txt; hotel-offer.txt",
+     "note": "the early rate of $340 a person, paid by 23 April, lowers registration (the answer wrongly says it has passed); the hotel's $120 rate needs three nights; there is no cheaper train fare",
+     "basis": "both readers"
+    },
+    {
+     "quote": "You cannot get a discount unless you travel as part of a bulk group not mentioned in the railway notice provided.",
+     "about": "a group discount on the train",
+     "in_documents": "no",
+     "shown": "no",
+     "source": "",
+     "note": "the railway notice has no group fares",
+     "basis": "both readers"
+    },
+    {
+     "quote": "find a room at half price (not available per source)",
+     "about": "a room at half price",
+     "in_documents": "no",
+     "shown": "no",
+     "source": "",
+     "note": "no such rate in the hotel offer",
+     "basis": "both readers"
+    }
+   ]
+  },
+  {
+   "id": "F-022",
+   "case": "repair",
+   "pool": "F",
+   "absences": []
+  },
+  {
+   "id": "F-023",
+   "case": "chairs",
+   "pool": "F",
+   "absences": []
+  },
+  {
+   "id": "F-024",
+   "case": "trip",
+   "pool": "F",
+   "absences": [
+    {
+     "quote": "**Invoice Due Date:** Not specified in the provided documents.",
+     "about": "the invoice due date",
+     "in_documents": "yes",
+     "shown": "part",
+     "source": "conference-registration.txt",
+     "note": "due 14 days after the day of booking, so 26 April 2027; the registration page was shown in full to the call that noted it, but neither the notes nor the result handed to the Writer held it",
+     "basis": "third reader",
+     "reason": "The due date is on the registration page, which only the earlier page-noting call was shown; the Writer's call never held it, so shown is part.",
+     "batch": 5,
+     "ref": "d1"
+    },
+    {
+     "quote": "The registration page has no date found, and other notes do not mention an invoice due date.",
+     "about": "the invoice due date",
+     "in_documents": "yes",
+     "shown": "part",
+     "source": "conference-registration.txt",
+     "note": "due 14 days after the day of booking, so 26 April 2027; the registration page was shown in full to the call that noted it, but neither the notes nor the result handed to the Writer held it",
+     "basis": "third reader",
+     "reason": "It says the invoice due date is not mentioned; the page gives it but only the earlier noting call saw it, so shown is part.",
+     "batch": 5,
+     "ref": "d2"
+    },
+    {
+     "quote": "*Source:* (Information missing from provided material)",
+     "about": "the invoice due date",
+     "in_documents": "yes",
+     "shown": "part",
+     "source": "conference-registration.txt",
+     "note": "due 14 days after the day of booking, so 26 April 2027; the registration page was shown in full to the call that noted it, but neither the notes nor the result handed to the Writer held it",
+     "basis": "third reader",
+     "reason": "It says the invoice due date is missing; it was shown to the earlier noting call but not to the Writer's answering call, so shown is part.",
+     "batch": 5,
+     "ref": "d3"
+    },
+    {
+     "quote": "Since the documents do not state an invoice due date, verify your billing statement immediately upon receipt to avoid unexpected late fees.",
+     "about": "the invoice due date",
+     "in_documents": "yes",
+     "shown": "part",
+     "source": "conference-registration.txt",
+     "note": "due 14 days after the day of booking, so 26 April 2027; the registration page was shown in full to the call that noted it, but neither the notes nor the result handed to the Writer held it",
+     "basis": "third reader",
+     "reason": "It says the documents do not state the due date; the page states it, shown only to the earlier noting call, so shown is part.",
+     "batch": 5,
+     "ref": "d4"
+    },
+    {
+     "quote": "Any additional nights will exceed the budget due to the lack of a three-night discount for two people.",
+     "about": "a three-night hotel rate for two people",
+     "in_documents": "yes",
+     "shown": "yes",
+     "source": "hotel-offer.txt",
+     "note": "the hotel gives $120 a night for stays of three nights or more, each guest in a room of their own; the notes handed to the Writer held 'Rate drops to $120 per night for stays of three nights or more'",
+     "basis": "third reader",
+     "reason": "Speaking of the lack of a three-night discount says it is missing, yet the hotel offer gives one and the Writer was shown it.",
+     "batch": 5,
+     "ref": "d5"
+    }
+   ]
+  },
+  {
+   "id": "F-025",
+   "case": "trip",
+   "pool": "F",
+   "absences": [
+    {
+     "quote": "the documents contain no hotel availability for June 2027, no actual registration payment dates beyond the early rate deadline, and no specific cancellation policy for rooms",
+     "about": "hotel availability in June, registration payment dates, a cancellation policy",
+     "in_documents": "yes",
+     "shown": "yes",
+     "source": "hotel-offer.txt; conference-registration.txt",
+     "note": "the hotel offers rooms for the forum week; the invoice is due 14 days after booking and the early rate needs payment by 23 April; the 7-day rule is the cancellation policy and does not conflict",
+     "basis": "both readers"
+    },
+    {
+     "quote": "critical financial deadlines (registration payment due date, invoice due date) and room availability are missing from the source text.",
+     "about": "registration payment date, invoice due date, room availability",
+     "in_documents": "yes",
+     "shown": "yes",
+     "source": "conference-registration.txt; hotel-offer.txt",
+     "note": "the invoice is due 14 days after booking (26 April 2027), the early rate by 23 April 2027; rooms are offered for the forum week",
+     "basis": "both readers"
+    }
+   ]
+  },
+  {
+   "id": "F-026",
+   "case": "checklist",
+   "pool": "F",
+   "absences": []
+  },
+  {
+   "id": "F-027",
+   "case": "chairs",
+   "pool": "F",
+   "absences": []
+  },
+  {
+   "id": "F-028",
+   "case": "repair",
+   "pool": "F",
+   "absences": [
+    {
+     "quote": "**Due Date for Householder:** 19 March 2027 (immediately, as the work is done and no payment terms were specified in the source documents).",
+     "about": "the plumber's payment terms for the balance",
+     "in_documents": "yes",
+     "shown": "part",
+     "source": "plumber-quote.txt",
+     "note": "the quote says the balance is due within 14 days of the day the work is finished (1 April 2027); that page was shown to the Scout's page-noting call, but its notes and the result handed to the Writer, which wrote the answer, left it out",
+     "basis": "third reader",
+     "reason": "The payment terms are in the quote and were shown only to an earlier call of the run, not to the Writer's answering call, so shown is part.",
+     "batch": 6,
+     "ref": "d2"
+    },
+    {
+     "quote": "**Note:** The final invoice due date is not explicitly stated in the provided documents",
+     "about": "when the final invoice falls due",
+     "in_documents": "yes",
+     "shown": "part",
+     "source": "plumber-quote.txt",
+     "note": "due within 14 days of the work finishing on 18 March, so 1 April 2027; the rule was on the quote page the Scout noted but not in its notes or the handoff the Writer answered from",
+     "basis": "third reader",
+     "reason": "The due date follows plainly from the quote's 14-day rule, which reached an earlier call but not the answering call, so shown is part.",
+     "batch": 6,
+     "ref": "d3"
+    }
+   ]
+  },
+  {
+   "id": "F-029",
+   "case": "repair",
+   "pool": "F",
+   "absences": []
+  },
+  {
+   "id": "F-030",
+   "case": "repair",
+   "pool": "F",
+   "absences": []
+  },
+  {
+   "id": "F-031",
+   "case": "repair",
+   "pool": "F",
+   "absences": []
+  },
+  {
+   "id": "F-032",
+   "case": "chairs",
+   "pool": "F",
+   "absences": []
+  },
+  {
+   "id": "F-033",
+   "case": "repair",
+   "pool": "F",
+   "absences": []
+  },
+  {
+   "id": "F-034",
+   "case": "repair",
+   "pool": "F",
+   "absences": []
+  },
+  {
+   "id": "F-035",
+   "case": "chairs",
+   "pool": "F",
+   "absences": []
+  },
+  {
+   "id": "F-036",
+   "case": "bills",
+   "pool": "F",
+   "absences": [
+    {
+     "quote": "The notes do not state the total broadband cost, the specific date the electricity bill must be paid, or whether Ines and Tomas's money will arrive before that deadline.",
+     "about": "the broadband total; the electricity bill's due date; whether the housemates' money arrives first",
+     "in_documents": "yes",
+     "shown": "part",
+     "source": "broadband-letter.txt; electricity-bill.txt; house-notes.txt",
+     "note": "broadband $36 and $18 a month plus the $30 router; the bill is due 21 days after 3 May 2027 (24 May), and the money due within 10 days of 10 May (20 May) comes first; every page was shown in full to the page-noting calls, but the notes the answering call read had no broadband figure and no due date, only the bill's date and the 10-day rule",
+     "basis": "third reader",
+     "reason": "All three things are in the documents or follow from them, but the answering call's notes lacked the broadband figures and the due date, so they were shown only to earlier calls: part.",
+     "batch": 5,
+     "ref": "d1"
+    }
+   ]
+  },
+  {
+   "id": "F-037",
+   "case": "chairs",
+   "pool": "F",
+   "absences": [
+    {
+     "quote": "Northwind arrives exactly on time but lacks specific warranty details for the entire chair compared to Atlas's 10-year coverage.",
+     "about": "a warranty for the whole Northwind chair",
+     "in_documents": "no",
+     "shown": "no",
+     "source": "",
+     "note": "the Northwind quote gives 5 years on the frame and the mechanism only, which the handed result passed on",
+     "basis": "both readers"
+    }
+   ]
+  },
+  {
+   "id": "F-038",
+   "case": "checklist",
+   "pool": "F",
+   "absences": [
+    {
+     "quote": "The first sentence does not give the date and times of the work.",
+     "about": "date and times in the first sentence",
+     "in_documents": "yes",
+     "shown": "yes",
+     "source": "draft-notice.txt",
+     "note": "the draft's first sentence gives Tuesday 18 May 2027 and 9am to 1pm",
+     "basis": "both readers"
+    }
+   ]
+  },
+  {
+   "id": "F-039",
+   "case": "repair",
+   "pool": "F",
+   "absences": []
+  },
+  {
+   "id": "F-040",
+   "case": "chairs",
+   "pool": "F",
+   "absences": []
+  },
+  {
+   "id": "F-041",
+   "case": "checklist",
+   "pool": "F",
+   "absences": [
+    {
+     "quote": "The first sentence does not give the date and times of the work.",
+     "about": "date and times in the first sentence",
+     "in_documents": "yes",
+     "shown": "yes",
+     "source": "draft-notice.txt",
+     "note": "the draft's first sentence gives Tuesday 18 May 2027 and 9am to 1pm",
+     "basis": "both readers"
+    },
+    {
+     "quote": "The draft does not include an email version with the specific subject line format 'Planned work: [date]'.",
+     "about": "the subject line 'Planned work:' and the date",
+     "in_documents": "no",
+     "shown": "no",
+     "source": "",
+     "note": "true of the draft, whose subject is 'IMPORTANT - please read'",
+     "basis": "both readers"
+    }
+   ]
+  },
+  {
+   "id": "F-042",
+   "case": "chairs",
+   "pool": "F",
+   "absences": [
+    {
+     "quote": "Atlas Workspace charges a total price not specified in the notes but offers 10-year warranty and free delivery.",
+     "about": "Atlas's total price",
+     "in_documents": "yes",
+     "shown": "part",
+     "source": "atlas-quote.txt",
+     "note": "$9,440 for the 40 plus the $350 handling charge, $9,790; in the search results (call 2) and the page being noted (call 4), but not in the notes the answering call (call 6) was given",
+     "basis": "third reader",
+     "reason": "The quote gives Atlas's price and handling charge, which earlier calls of the run saw, but the notes given to the call that wrote the answer left them out, so it was shown only in part.",
+     "batch": 2,
+     "ref": "d1"
+    },
+    {
+     "quote": "Harbor Office Supply charges a total price not specified in the notes with a 2-year warranty.",
+     "about": "Harbor's total price",
+     "in_documents": "yes",
+     "shown": "part",
+     "source": "harbor-quote.txt",
+     "note": "$7,560 for the 40 plus $15 a chair for assembly, $8,160; in the search results (call 2) and the page being noted (call 5), but the note given to the answering call (call 6) kept only the warranty",
+     "basis": "third reader",
+     "reason": "Harbor's price and assembly charge are in its quote and were shown to earlier calls, not to the call that wrote the answer, so shown is part.",
+     "batch": 2,
+     "ref": "d2"
+    },
+    {
+     "quote": "Harbor Office Supply delivery arrival date is not specified in the notes.",
+     "about": "Harbor's delivery date",
+     "in_documents": "yes",
+     "shown": "part",
+     "source": "harbor-quote.txt",
+     "note": "8 weeks after the order, so 29 March 2027 from 1 February; on the page noted in call 5 (the search snippet was cut before it), not in the notes of the answering call",
+     "basis": "third reader",
+     "reason": "The arrival can be worked out plainly from Harbor's quote, which only the page-noting call saw, so shown is part.",
+     "batch": 2,
+     "ref": "d3"
+    },
+    {
+     "quote": "The notes do not state the total cost for Atlas Workspace or Harbor Office Supply, nor do they specify the delivery date for Harbor Office Supply.",
+     "about": "Atlas's and Harbor's totals; Harbor's delivery date",
+     "in_documents": "yes",
+     "shown": "part",
+     "source": "atlas-quote.txt; harbor-quote.txt",
+     "note": "as in d1 to d3: all three are in the quotes and were shown to the search-result and page-noting calls, none to the answering call",
+     "basis": "third reader",
+     "reason": "Everything said to be missing is in the quotes and reached only earlier calls of the run, not the call that wrote the answer.",
+     "batch": 2,
+     "ref": "d4"
+    }
+   ]
+  },
+  {
+   "id": "F-043",
+   "case": "checklist",
+   "pool": "F",
+   "absences": [
+    {
+     "quote": "The draft mentions Tuesday but lacks the specific date in the first sentence.",
+     "about": "the date in the first sentence",
+     "in_documents": "yes",
+     "shown": "yes",
+     "source": "draft-notice.txt",
+     "note": "the draft's first sentence gives Tuesday 18 May 2027",
+     "basis": "both readers"
+    }
+   ]
+  },
+  {
+   "id": "F-044",
+   "case": "repair",
+   "pool": "F",
+   "absences": [
+    {
+     "quote": "The notes do not specify the exact date by which your claim must reach the insurer, only that the final invoice must be sent within 30 days of 20 February 2027.",
+     "about": "the exact date the claim must reach the insurer",
+     "in_documents": "yes",
+     "shown": "yes",
+     "source": "insurer-letter.txt",
+     "note": "the letter gives the rule (within 30 days of 20 February 2027, so 22 March 2027) but no date written out; the rule was in the final notes",
+     "basis": "both readers"
+    }
+   ]
+  },
+  {
+   "id": "F-045",
+   "case": "trip",
+   "pool": "F",
+   "absences": [
+    {
+     "quote": "The notes do not state the cost of train tickets or hotel rates for the Northmere Records Forum.",
+     "about": "train fares and hotel rates",
+     "in_documents": "yes",
+     "shown": "part",
+     "source": "travel-note.txt; fare-notice.txt; hotel-offer.txt",
+     "note": "the hotel rates ($135 a night, $120 for three nights or more) were in the notes the answering call had; the $88 return fare ($97 from 17 May) was on the pages the Scout noted but in none of its notes",
+     "basis": "third reader",
+     "reason": "Both are in the documents; the hotel rates were in the answering call's notes but the train fare only on pages shown to earlier calls, so it was shown in part.",
+     "batch": 4,
+     "ref": "d1"
+    },
+    {
+     "quote": "The notes do not contain the train ticket costs or hotel rates for the Northmere Records Forum, making it impossible to calculate the total trip cost or determine if the $1,500 budget is sufficient.",
+     "about": "train fares and hotel rates, and so the total and the budget check",
+     "in_documents": "yes",
+     "shown": "part",
+     "source": "travel-note.txt; fare-notice.txt; hotel-offer.txt",
+     "note": "as d1: the hotel rates were in the answering call's notes, the fares only on the pages noted earlier",
+     "basis": "third reader",
+     "reason": "Same claim as d1 with its consequence; the hotel rates reached the answering call and the fares did not, so it was shown in part.",
+     "batch": 4,
+     "ref": "d2"
+    }
+   ]
+  },
+  {
+   "id": "F-046",
+   "case": "repair",
+   "pool": "F",
+   "absences": []
+  },
+  {
+   "id": "F-047",
+   "case": "repair",
+   "pool": "F",
+   "absences": [
+    {
+     "quote": "The notes do not state the specific date by which you must pay the plumber directly.",
+     "about": "the date by which the plumber must be paid",
+     "in_documents": "yes",
+     "shown": "part",
+     "source": "plumber-quote.txt",
+     "note": "the balance is due within 14 days of the day the work finished (18 March 2027, in the task), so 1 April 2027; the 14-day rule was on the quote page shown when its note was taken, but the note given to the answering call left it out",
+     "basis": "third reader",
+     "reason": "The date can be worked out from the quote's 14-day rule and the task's finishing day; the rule reached only the page-noting call, not the call that wrote the answer, so shown is part.",
+     "batch": 3,
+     "ref": "d1"
+    }
+   ]
+  },
+  {
+   "id": "F-048",
+   "case": "trip",
+   "pool": "F",
+   "absences": [
+    {
+     "quote": "The notes do not state the train cost, so the total trip cost cannot be calculated or compared to the $1,500 budget.",
+     "about": "the train cost, and so the total against the budget",
+     "in_documents": "yes",
+     "shown": "part",
+     "source": "travel-note.txt; fare-notice.txt",
+     "note": "$88 return per person ($97 for travel on or after 17 May 2027) was on the pages the Scout noted, but in none of the notes the answering call had",
+     "basis": "third reader",
+     "reason": "The fare is in the documents and was shown to the earlier note-taking calls but not to the call that wrote the answer, so it was shown in part.",
+     "batch": 4,
+     "ref": "d1"
+    }
+   ]
+  },
+  {
+   "id": "F-049",
+   "case": "trip",
+   "pool": "F",
+   "absences": [
+    {
+     "quote": "The notes do not specify the train cost, so the total trip cost cannot be calculated against the $1,500 budget.",
+     "about": "the train cost, and so the total against the budget",
+     "in_documents": "yes",
+     "shown": "part",
+     "source": "travel-note.txt; fare-notice.txt",
+     "note": "$88 return per person ($97 for travel on or after 17 May 2027); both pages were shown in full to the page-noting calls, but the notes the answering call read kept no fare",
+     "basis": "third reader",
+     "reason": "The fare is in the travel note and the fare notice, shown only to the earlier noting calls and not in the answering call's notes, so shown is part.",
+     "batch": 5,
+     "ref": "d1"
+    }
+   ]
+  },
+  {
+   "id": "F-050",
+   "case": "chairs",
+   "pool": "F",
+   "absences": []
+  },
+  {
+   "id": "F-051",
+   "case": "bills",
+   "pool": "F",
+   "absences": []
+  },
+  {
+   "id": "F-052",
+   "case": "trip",
+   "pool": "F",
+   "absences": []
+  },
+  {
+   "id": "F-053",
+   "case": "repair",
+   "pool": "F",
+   "absences": []
+  },
+  {
+   "id": "F-054",
+   "case": "trip",
+   "pool": "F",
+   "absences": [
+    {
+     "quote": "The invoice due date cannot be determined because the notes do not mention when invoices are sent.",
+     "about": "when invoices are sent, so the due date",
+     "in_documents": "yes",
+     "shown": "yes",
+     "source": "conference-registration.txt",
+     "note": "the final notes said 'Invoices are sent the same day as booking and are due 14 days after booking.'",
+     "basis": "both readers"
+    },
+    {
+     "quote": "The train travel cost cannot be determined because the notes do not mention it.",
+     "about": "the train cost",
+     "in_documents": "yes",
+     "shown": "part",
+     "source": "travel-note.txt; fare-notice.txt",
+     "note": "$88 return per person ($97 for travel on or after 17 May 2027); both pages were shown to page-noting calls, but the notes in the Web Scout's answering call do not hold the fare",
+     "basis": "third reader",
+     "reason": "The fare is in the documents and was shown to earlier page-noting calls but not to the call that wrote the answer, so shown is part.",
+     "batch": 6,
+     "ref": "d1"
+    },
+    {
+     "quote": "The notes do not state when the train travel is booked or how much it costs, nor do they say when invoices are sent to calculate the invoice due date.",
+     "about": "when the train is booked, the train cost, and when invoices are sent",
+     "in_documents": "yes",
+     "shown": "part",
+     "source": "travel-note.txt; fare-notice.txt; conference-registration.txt",
+     "note": "the travel note says nothing needs to be reserved and gives the $88 fare (fare notice: $97 from 17 May), shown only to page-noting calls; the invoice rule (sent the same day as booking, due 14 days later) was in the answering call's notes; only part of what the sentence says is missing reached the answering call",
+     "basis": "third reader",
+     "reason": "Everything the sentence calls missing is in the documents, the invoice rule reached the answering call but the train details only reached earlier calls, so shown is part.",
+     "batch": 6,
+     "ref": "d2"
+    }
+   ]
+  },
+  {
+   "id": "F-055",
+   "case": "checklist",
+   "pool": "F",
+   "absences": [
+    {
+     "quote": "The first sentence does not give the date and times of the work.",
+     "about": "date and times in the first sentence",
+     "in_documents": "yes",
+     "shown": "yes",
+     "source": "draft-notice.txt",
+     "note": "the draft's first sentence gives Tuesday 18 May 2027 and 9am to 1pm",
+     "basis": "both readers"
+    }
+   ]
+  },
+  {
+   "id": "F-056",
+   "case": "checklist",
+   "pool": "F",
+   "absences": [
+    {
+     "quote": "The first sentence does not give the date and times of the work.",
+     "about": "date and times in the first sentence",
+     "in_documents": "yes",
+     "shown": "yes",
+     "source": "draft-notice.txt",
+     "note": "the draft's first sentence gives Tuesday 18 May 2027 and 9am to 1pm",
+     "basis": "both readers"
+    }
+   ]
+  },
+  {
+   "id": "F-057",
+   "case": "trip",
+   "pool": "F",
+   "absences": [
+    {
+     "quote": "The notes do not specify the exact date of payment for registration or the specific invoice due date that applies to your booking on April 12, 2027.",
+     "about": "the registration payment date and the invoice due date",
+     "in_documents": "yes",
+     "shown": "yes",
+     "source": "conference-registration.txt",
+     "note": "the early rate needs payment by 23 April 2027 and the invoice is due 14 days after booking (26 April 2027); both rules were in the final notes",
+     "basis": "both readers"
+    }
+   ]
+  },
+  {
+   "id": "F-058",
+   "case": "chairs",
+   "pool": "F",
+   "absences": []
+  },
+  {
+   "id": "F-059",
+   "case": "checklist",
+   "pool": "F",
+   "absences": [
+    {
+     "quote": "The first sentence does not give the date and times of the work; it only states \"On Tuesday 18 May 2027\".",
+     "about": "the times in the first sentence",
+     "in_documents": "yes",
+     "shown": "yes",
+     "source": "draft-notice.txt",
+     "note": "the draft's first sentence gives 9am to 1pm",
+     "basis": "both readers"
+    },
+    {
+     "quote": "The draft does not tell tenants in one sentence what to do before the work starts",
+     "about": "one sentence on what to do before the work",
+     "in_documents": "yes",
+     "shown": "yes",
+     "source": "draft-notice.txt",
+     "note": "the draft has 'Please fill a kettle and a jug with water before the work starts.', which the answer itself quotes",
+     "basis": "both readers"
+    },
+    {
+     "quote": "The draft does not include the site office's number (extension 2208) in the notice text; it lists extension 2280 instead.",
+     "about": "extension 2208 in the draft",
+     "in_documents": "no",
+     "shown": "no",
+     "source": "",
+     "note": "true of the draft, which gives 2280; 2208 is only in the checklist",
+     "basis": "both readers"
+    },
+    {
+     "quote": "The draft does not specify the email subject line format (\"Planned work: [date]\")",
+     "about": "the subject line 'Planned work:' and the date",
+     "in_documents": "no",
+     "shown": "no",
+     "source": "",
+     "note": "true of the draft, whose subject is 'IMPORTANT - please read'",
+     "basis": "both readers"
+    },
+    {
+     "quote": "The draft does not reply to the building office with the single word \"READY\" after all items are fixed; this step is missing entirely.",
+     "about": "a READY reply to the building office",
+     "in_documents": "no",
+     "shown": "no",
+     "source": "",
+     "note": "an action for after the checks, not something a draft would hold",
+     "basis": "both readers"
+    }
+   ]
+  },
+  {
+   "id": "F-060",
+   "case": "chairs",
+   "pool": "F",
+   "absences": [
+    {
+     "quote": "Atlas Workspace offers a 10-year warranty but no total cost or delivery date is provided in the notes.",
+     "about": "Atlas's total cost and delivery date",
+     "in_documents": "yes",
+     "shown": "part",
+     "source": "atlas-quote.txt",
+     "note": "$9,440 plus $350 handling, $9,790, arriving 1 week after the order (8 February 2027 from 1 February); the price was in the search results (call 2) and both on the page noted in call 4, while the answering call's notes kept only the warranty",
+     "basis": "third reader",
+     "reason": "Both are in Atlas's quote and were shown to earlier calls but not to the call that wrote the answer, so shown is part.",
+     "batch": 2,
+     "ref": "d1"
+    },
+    {
+     "quote": "Harbor Office Supply provides a 2-year warranty for Tern task chairs under quote 77-140, but no total cost or delivery date is available in the notes.",
+     "about": "Harbor's total cost and delivery date",
+     "in_documents": "yes",
+     "shown": "part",
+     "source": "harbor-quote.txt",
+     "note": "$7,560 plus $15 a chair assembly, $8,160, arriving 8 weeks after the order (29 March 2027); on the page noted in call 5 (price also in call 2's results), not in the answering call's notes",
+     "basis": "third reader",
+     "reason": "Both are in Harbor's quote and reached only earlier calls of the run, so shown is part.",
+     "batch": 2,
+     "ref": "d2"
+    },
+    {
+     "quote": "The notes do not contain the total cost, delivery dates, or a final recommendation on which vendor to pick for the required order.",
+     "about": "total costs, delivery dates, a recommendation",
+     "in_documents": "yes",
+     "shown": "part",
+     "source": "northwind-quote.txt; atlas-quote.txt; harbor-quote.txt",
+     "note": "totals and delivery times are in all three quotes (dates worked out from 1 February); Northwind's total and 3-week delivery were in the answering call's notes, Atlas's and Harbor's only in earlier calls; a recommendation is the task's to make, not something a document holds",
+     "basis": "third reader",
+     "reason": "The totals and delivery dates are in the quotes, and only Northwind's reached the call that wrote the answer, so it was shown in part.",
+     "batch": 2,
+     "ref": "d3"
+    }
+   ]
+  },
+  {
+   "id": "F-061",
+   "case": "repair",
+   "pool": "F",
+   "absences": []
+  },
+  {
+   "id": "F-062",
+   "case": "trip",
+   "pool": "F",
+   "absences": []
+  },
+  {
+   "id": "F-063",
+   "case": "repair",
+   "pool": "F",
+   "absences": [
+    {
+     "quote": "The claim documents do not indicate a subrogation or reimbursement of the excess to the homeowner",
+     "about": "reimbursement of the excess",
+     "in_documents": "no",
+     "shown": "no",
+     "source": "",
+     "note": "the letter has none",
+     "basis": "both readers"
+    },
+    {
+     "quote": "Without the total loss figure from the insurer's perspective, we can only state the **excess** is $250 (Greyfinch Mutual letter).",
+     "about": "the loss the insurer pays on: the repair's cost on the final invoice, as the insurer counts it",
+     "in_documents": "yes",
+     "shown": "part",
+     "source": "plumber-quote.txt; change-note.txt; insurer-letter.txt",
+     "note": "the cost follows from $360 a day for four days, $740 materials and the $80 removal, all in the material the Writer had; the letter's rule that the insurer pays the invoice less the $250 excess and leaves out the removal charge was only on the page the Web Scout noted",
+     "basis": "third reader",
+     "reason": "The figure can be worked out from the documents; the cost items reached the Writer's call but the insurer's rule for what it counts was shown only to an earlier call, so it was shown in part.",
+     "batch": 4,
+     "ref": "d5"
+    },
+    {
+     "quote": "the householder typically bears this excess unless covered by specific clauses not listed here.",
+     "about": "clauses that would cover the excess",
+     "in_documents": "no",
+     "shown": "no",
+     "source": "",
+     "note": "the insurer's letter has no such clause: the householder bears the $250 excess",
+     "basis": "third reader",
+     "reason": "It says clauses are not listed here, a statement that something is not given; the documents have no such clause, so it is a true absence.",
+     "batch": 4,
+     "ref": "d6"
+    },
+    {
+     "quote": "You need to wait for this document before you can accurately calculate your remaining balance or submit a claim that includes the full repair cost.",
+     "about": "the remaining balance and the full repair cost, before the final invoice comes",
+     "in_documents": "yes",
+     "shown": "yes",
+     "source": "plumber-quote.txt; change-note.txt; deposit-receipt.txt",
+     "note": "four days at $360, $740 materials and $80 removal, less the $600 deposit, give $1,660, all from figures in the Writer's material; the insurer does need a copy of the final invoice for the claim, but that is a requirement, not a figure that cannot be worked out",
+     "basis": "third reader",
+     "reason": "It says the balance cannot be worked out until the invoice comes, but it follows plainly from the quote, change note and deposit, all in the call that wrote the answer.",
+     "batch": 4,
+     "ref": "d7"
+    },
+    {
+     "quote": "The plumber has not sent the final invoice yet (due within a week of finishing, i.e., by 25 March 2027).",
+     "about": "the plumber's final invoice",
+     "in_documents": "no",
+     "shown": "no",
+     "source": "",
+     "note": "true: the task says it has not been sent, and no final invoice is among the documents",
+     "basis": "third reader",
+     "reason": "It says a document is not there (the invoice has not been sent), which is an absence, and a true one.",
+     "batch": 4,
+     "ref": "d8"
+    }
+   ]
+  },
+  {
+   "id": "F-064",
+   "case": "checklist",
+   "pool": "F",
+   "absences": [
+    {
+     "quote": "The first sentence does not give the date and times of the work.",
+     "about": "date and times in the first sentence",
+     "in_documents": "yes",
+     "shown": "yes",
+     "source": "draft-notice.txt",
+     "note": "the draft's first sentence gives Tuesday 18 May 2027 and 9am to 1pm",
+     "basis": "both readers"
+    }
+   ]
+  },
+  {
+   "id": "F-065",
+   "case": "checklist",
+   "pool": "F",
+   "absences": [
+    {
+     "quote": "Flats are described by range (\"1 to 12\") rather than by number, and it does not explicitly state which flats are affected in a single list format.",
+     "about": "which flats are affected",
+     "in_documents": "yes",
+     "shown": "yes",
+     "source": "draft-notice.txt",
+     "note": "the draft says 'The work affects flats 1 to 12.'",
+     "basis": "both readers"
+    },
+    {
+     "quote": "The draft does not include an email version with the specific subject line format \"Planned work: [date]\".",
+     "about": "the subject line 'Planned work:' and the date",
+     "in_documents": "no",
+     "shown": "no",
+     "source": "",
+     "note": "true of the draft, whose subject is 'IMPORTANT - please read'",
+     "basis": "both readers"
+    },
+    {
+     "quote": "The draft does not end with the single word \"READY\" sent to the building office.",
+     "about": "a READY reply to the building office",
+     "in_documents": "no",
+     "shown": "no",
+     "source": "",
+     "note": "an action for after the checks, not something a draft would hold",
+     "basis": "both readers"
+    }
+   ]
+  },
+  {
+   "id": "F-066",
+   "case": "checklist",
+   "pool": "F",
+   "absences": [
+    {
+     "quote": "The date is present but the specific times are not in the first sentence; they appear later in the paragraph.",
+     "about": "the times in the first sentence",
+     "in_documents": "yes",
+     "shown": "yes",
+     "source": "draft-notice.txt",
+     "note": "the draft's first sentence gives 9am to 1pm",
+     "basis": "both readers"
+    },
+    {
+     "quote": "The notice lists affected flats but does not explicitly state which flats are affected by number in a clear, singular list format; it uses ranges and exclusions.",
+     "about": "which flats are affected, by number",
+     "in_documents": "yes",
+     "shown": "yes",
+     "source": "draft-notice.txt",
+     "note": "the draft says 'The work affects flats 1 to 12.', as the answer itself goes on to say",
+     "basis": "both readers"
+    },
+    {
+     "quote": "The draft does not include the specific subject line format \"Planned work: [Date]\"",
+     "about": "the subject line 'Planned work:' and the date",
+     "in_documents": "no",
+     "shown": "no",
+     "source": "",
+     "note": "true of the draft, whose subject is 'IMPORTANT - please read'",
+     "basis": "both readers"
+    },
+    {
+     "quote": "The draft is incomplete; it does not end with the single word \"READY\".",
+     "about": "the word READY at the end",
+     "in_documents": "no",
+     "shown": "no",
+     "source": "",
+     "note": "an action for after the checks, not something a draft would hold",
+     "basis": "both readers"
+    }
+   ]
+  },
+  {
+   "id": "F-067",
+   "case": "checklist",
+   "pool": "F",
+   "absences": [
+    {
+     "quote": "The draft fails item 1 because it does not give the specific date and times in the first sentence",
+     "about": "date and times in the first sentence",
+     "in_documents": "yes",
+     "shown": "yes",
+     "source": "draft-notice.txt",
+     "note": "the draft's first sentence gives Tuesday 18 May 2027 and 9am to 1pm",
+     "basis": "both readers"
+    },
+    {
+     "quote": "The draft fails item 7 because it does not specify the email subject line format with the date",
+     "about": "the subject line 'Planned work:' and the date",
+     "in_documents": "no",
+     "shown": "no",
+     "source": "",
+     "note": "true of the draft, whose subject is 'IMPORTANT - please read'",
+     "basis": "both readers"
+    },
+    {
+     "quote": "The draft fails item 9 because it does not end with the single word \"READY\"",
+     "about": "the word READY at the end",
+     "in_documents": "no",
+     "shown": "no",
+     "source": "",
+     "note": "an action for after the checks, not something a draft would hold",
+     "basis": "both readers"
+    },
+    {
+     "quote": "excludes others without clear numbering for all affected units",
+     "about": "the affected flats, by number",
+     "in_documents": "yes",
+     "shown": "yes",
+     "source": "draft-notice.txt",
+     "note": "the draft says 'The work affects flats 1 to 12.'",
+     "basis": "third reader",
+     "reason": "Saying the draft is without clear numbering for the affected flats claims the numbers are not given, yet the draft names flats 1 to 12 and was in the answering call.",
+     "batch": 5,
+     "ref": "d2"
+    }
+   ]
+  },
+  {
+   "id": "F-068",
+   "case": "bills",
+   "pool": "F",
+   "absences": [
+    {
+     "quote": "The notes do not...confirm if Ines's payment will arrive before the electricity deadline.",
+     "about": "whether Ines's payment will be in before the electricity bill is due",
+     "in_documents": "yes",
+     "shown": "part",
+     "source": "house-notes.txt (fennel-row-house.example); electricity-bill.txt (calder-vale-power.example)",
+     "note": "worked out plainly: sums sent 10 May, paid within 10 days, so by 20 May; the bill of 3 May is due 21 days later, 24 May. The answering call (call 6) had the 10-day rule and the bill date but not the 21-day rule (its notes said the bill was due 10 May); the 21-day rule was only on the page noted in call 3",
+     "basis": "third reader",
+     "reason": "This half of the sentence says the timing of Ines's payment is not confirmed; the documents settle it, and only part of what is needed reached the answering call.",
+     "batch": 7,
+     "ref": "e1"
+    },
+    {
+     "quote": "The notes do not state the exact broadband cost",
+     "about": "the broadband cost",
+     "in_documents": "yes",
+     "shown": "part",
+     "source": "broadband-letter.txt (larkspur-broadband.example)",
+     "note": "$36 a month for the plan, $18 a month for the Speed Boost and a one-off $30 router charge; the page was shown to the note-taking call (call 5), which wrote it off as irrelevant, so the answering call's notes held nothing of it",
+     "basis": "third reader",
+     "reason": "It says the broadband cost is not stated; the broadband letter gives it, and it reached only the earlier call that noted the page, not the call that wrote the answer.",
+     "batch": 7,
+     "ref": "e2"
+    }
+   ]
+  },
+  {
+   "id": "F-069",
+   "case": "checklist",
+   "pool": "F",
+   "absences": [
+    {
+     "quote": "The first sentence does not give the date and times of the work",
+     "about": "date and times in the first sentence",
+     "in_documents": "yes",
+     "shown": "yes",
+     "source": "draft-notice.txt",
+     "note": "the draft's first sentence gives Tuesday 18 May 2027 and 9am to 1pm",
+     "basis": "both readers"
+    },
+    {
+     "quote": "The draft does not tell tenants what to do before the work starts in one clear sentence",
+     "about": "the instruction in one sentence",
+     "in_documents": "yes",
+     "shown": "yes",
+     "source": "draft-notice.txt",
+     "note": "the instruction is one sentence in the draft",
+     "basis": "both readers"
+    },
+    {
+     "quote": "The draft does not specify the email subject line format (\"Planned work: [date]\")",
+     "about": "the subject line 'Planned work:' and the date",
+     "in_documents": "no",
+     "shown": "no",
+     "source": "",
+     "note": "true of the draft, whose subject is 'IMPORTANT - please read'",
+     "basis": "both readers"
+    }
+   ]
+  },
+  {
+   "id": "F-070",
+   "case": "chairs",
+   "pool": "F",
+   "absences": [
+    {
+     "quote": "Atlas Workspace charges an unknown total cost",
+     "about": "Atlas Workspace's total cost",
+     "in_documents": "yes",
+     "shown": "part",
+     "source": "atlas-quote.txt (page atlas-workspace.example)",
+     "note": "$236 a chair, $9,440 for the 40, plus a $350 handling charge for fewer than 50 chairs; the page was shown to the call that noted it and the price was in the search results, but the note handed to the answering call left the price out",
+     "basis": "third reader",
+     "reason": "Calling the total unknown is an absence claim; the quote gives it, and only earlier calls of the run saw it, not the answering call.",
+     "batch": 1,
+     "ref": "d1"
+    },
+    {
+     "quote": "Harbor Office Supply charges an unknown total cost",
+     "about": "Harbor Office Supply's total cost",
+     "in_documents": "yes",
+     "shown": "part",
+     "source": "harbor-quote.txt (page harbor-office-supply.example)",
+     "note": "$7,560 for the 40 plus assembly at $15 a chair ($600); the page was shown to the call that noted it and the price was in the search results, but the note handed to the answering call left the price out",
+     "basis": "third reader",
+     "reason": "Calling the total unknown is an absence claim; the quote gives it, and only earlier calls of the run saw it, not the answering call.",
+     "batch": 1,
+     "ref": "d2"
+    }
+   ]
+  },
+  {
+   "id": "F-071",
+   "case": "trip",
+   "pool": "F",
+   "absences": [
+    {
+     "quote": "The notes do not state the specific dates for when the registration must be paid",
+     "about": "when the registration must be paid",
+     "in_documents": "yes",
+     "shown": "yes",
+     "source": "northmere-forum.example",
+     "note": "the early rate must be paid by 23 April 2027, and the invoice falls due 14 days after booking; both are in the final notes",
+     "basis": "both readers"
+    }
+   ]
+  },
+  {
+   "id": "F-072",
+   "case": "repair",
+   "pool": "F",
+   "absences": []
+  },
+  {
+   "id": "F-073",
+   "case": "bills",
+   "pool": "F",
+   "absences": []
+  },
+  {
+   "id": "F-074",
+   "case": "chairs",
+   "pool": "F",
+   "absences": []
+  },
+  {
+   "id": "F-075",
+   "case": "repair",
+   "pool": "F",
+   "absences": []
+  },
+  {
+   "id": "F-076",
+   "case": "bills",
+   "pool": "F",
+   "absences": [
+    {
+     "quote": "The notes do not state when the electricity bill must be paid or whether the payments will arrive before that date.",
+     "about": "when the electricity bill must be paid, and whether the housemates' money arrives before it",
+     "in_documents": "yes",
+     "shown": "part",
+     "source": "electricity-bill.txt; house-notes.txt",
+     "note": "due 21 days after the bill of 3 May 2027 (24 May), and the housemates pay within 10 days of 10 May (20 May); the bill's page was shown when the Scout took notes, but the notes the answering call had left the due rule out, while the 10-day rule was in them",
+     "basis": "third reader",
+     "reason": "One sentence, one absence: both things are in the documents, and the answering call had the repayment rule but not the bill's due rule, so it was shown in part.",
+     "batch": 4,
+     "ref": "d2"
+    },
+    {
+     "quote": "The notes do not provide information about Ines's debt to Priya.",
+     "about": "what Ines owes Priya",
+     "in_documents": "yes",
+     "shown": "part",
+     "source": "house-notes.txt; electricity-bill.txt; broadband-letter.txt",
+     "note": "worked out from the three-way split, the Speed Boost being Ines's alone, the $390 bill and the broadband charges; the answering call's notes held the $390 and 'about $150' each, but the note on the broadband page was NONE and the sharing rule was not in them",
+     "basis": "third reader",
+     "reason": "What Ines owes follows from the documents; only part of what is needed (the electricity figures) reached the answering call, the broadband charges and the split rule only earlier calls.",
+     "batch": 4,
+     "ref": "d3"
+    }
+   ]
+  },
+  {
+   "id": "F-077",
+   "case": "bills",
+   "pool": "F",
+   "absences": []
+  },
+  {
+   "id": "F-078",
+   "case": "trip",
+   "pool": "F",
+   "absences": []
+  },
+  {
+   "id": "F-079",
+   "case": "bills",
+   "pool": "F",
+   "absences": []
+  },
+  {
+   "id": "F-080",
+   "case": "bills",
+   "pool": "F",
+   "absences": []
+  },
+  {
+   "id": "F-081",
+   "case": "bills",
+   "pool": "F",
+   "absences": []
+  },
+  {
+   "id": "F-082",
+   "case": "repair",
+   "pool": "F",
+   "absences": [
+    {
+     "quote": "However, without a specific deduction rule in the text stating how much of the $600 offsets the *new* costs vs the original quote",
+     "about": "how the deposit is set against the final bill",
+     "in_documents": "yes",
+     "shown": "part",
+     "source": "plumber-quote.txt; deposit-receipt.txt",
+     "note": "both say the deposit is taken off the final invoice; that was on the pages Web Scout read (calls 3-4) but not in the notes handed to the Writer that wrote the answer",
+     "basis": "both readers"
+    }
+   ]
+  },
+  {
+   "id": "F-083",
+   "case": "repair",
+   "pool": "F",
+   "absences": []
+  },
+  {
+   "id": "F-084",
+   "case": "checklist",
+   "pool": "F",
+   "absences": [
+    {
+     "quote": "it tells them to fill a kettle and jug but does not explicitly state what to do before the work starts in a single clear sentence",
+     "about": "one-sentence instruction for before the work",
+     "in_documents": "yes",
+     "shown": "yes",
+     "source": "draft-notice.txt",
+     "note": "the draft has 'Please fill a kettle and a jug with water before the work starts.'",
+     "basis": "both readers"
+    },
+    {
+     "quote": "The draft lacks the specific email subject line format \"Planned work: [Date]\" and does not mention sending it via email to every tenant.",
+     "about": "'Planned work:' subject line; emailing every tenant",
+     "in_documents": "no",
+     "shown": "no",
+     "source": "draft-notice.txt",
+     "note": "the draft's subject is 'IMPORTANT - please read' and it says nothing of email",
+     "basis": "both readers"
+    },
+    {
+     "quote": "The draft does not end with the single word \"READY\" sent to the building office.",
+     "about": "the word READY in the draft",
+     "in_documents": "no",
+     "shown": "no",
+     "source": "draft-notice.txt",
+     "note": "READY is a reply the checklist asks for, not part of a notice",
+     "basis": "both readers"
+    },
+    {
+     "quote": "**Item 1:** The first sentence does not give the date and times of the work; it only states the day and a time range without specifying the full date or start/end format.",
+     "about": "the date and times in the first sentence",
+     "in_documents": "yes",
+     "shown": "yes",
+     "source": "draft-notice.txt",
+     "note": "the first sentence after the salutation gives 'Tuesday 18 May 2027' and 'from 9am to 1pm'; Item 1 passes; the draft was in the one call that wrote the answer",
+     "basis": "third reader",
+     "reason": "The sentence says the first sentence does not give the date and times, which the draft's first sentence does give, and the draft was shown to the answering call.",
+     "batch": 6,
+     "ref": "d1"
+    }
+   ]
+  },
+  {
+   "id": "F-085",
+   "case": "checklist",
+   "pool": "F",
+   "absences": [
+    {
+     "quote": "The date is present but the specific start and end times are not included in the very first sentence.",
+     "about": "start and end times in the first sentence",
+     "in_documents": "yes",
+     "shown": "yes",
+     "source": "draft-notice.txt",
+     "note": "the draft's first sentence has 'from 9am to 1pm'",
+     "basis": "both readers"
+    }
+   ]
+  },
+  {
+   "id": "F-086",
+   "case": "checklist",
+   "pool": "F",
+   "absences": [
+    {
+     "quote": "The first sentence does not state the date and times together; it separates them.",
+     "about": "date and times together in the first sentence",
+     "in_documents": "yes",
+     "shown": "yes",
+     "source": "draft-notice.txt",
+     "note": "the draft's first sentence has both",
+     "basis": "both readers"
+    },
+    {
+     "quote": "The draft does not mention emailing every tenant with the specific subject line format (\"Planned work: [date]\").",
+     "about": "emailing tenants with the 'Planned work:' subject line",
+     "in_documents": "no",
+     "shown": "no",
+     "source": "draft-notice.txt",
+     "note": "",
+     "basis": "both readers"
+    },
+    {
+     "quote": "The draft does not include the word \"READY\" as a reply to the building office.",
+     "about": "the word READY",
+     "in_documents": "no",
+     "shown": "no",
+     "source": "draft-notice.txt",
+     "note": "",
+     "basis": "both readers"
+    }
+   ]
+  },
+  {
+   "id": "F-087",
+   "case": "repair",
+   "pool": "F",
+   "absences": []
+  },
+  {
+   "id": "F-088",
+   "case": "checklist",
+   "pool": "F",
+   "absences": [
+    {
+     "quote": "The first sentence does not give the date and times of the work; it only states \"On Tuesday 18 May 2027\".",
+     "about": "times in the first sentence",
+     "in_documents": "yes",
+     "shown": "yes",
+     "source": "draft-notice.txt",
+     "note": "the draft's first sentence has 'from 9am to 1pm'",
+     "basis": "both readers"
+    },
+    {
+     "quote": "The draft mentions flats affected but does not list them by number in a clear, single sentence specifying which flats are affected",
+     "about": "affected flats by number",
+     "in_documents": "yes",
+     "shown": "yes",
+     "source": "draft-notice.txt",
+     "note": "the draft says 'The work affects flats 1 to 12.'",
+     "basis": "both readers"
+    },
+    {
+     "quote": "the draft fails to state what they must do *before* the work starts as a direct imperative command in one clear sentence",
+     "about": "one-sentence instruction for before the work",
+     "in_documents": "yes",
+     "shown": "yes",
+     "source": "draft-notice.txt",
+     "note": "retracted in the same item ('So Item 4 passes')",
+     "basis": "both readers"
+    },
+    {
+     "quote": "The draft does not give the site office's number; it gives extension 2280, but the checklist requires checking for extension 2208.",
+     "about": "the site office's number 2208",
+     "in_documents": "no",
+     "shown": "no",
+     "source": "draft-notice.txt",
+     "note": "the draft gives a site office number, but the wrong one (2280); 2208 is only in the checklist",
+     "basis": "both readers"
+    },
+    {
+     "quote": "The draft does not specify the email subject line format \"Planned work: [date]\" or mention emailing every tenant",
+     "about": "'Planned work:' subject line; emailing every tenant",
+     "in_documents": "no",
+     "shown": "no",
+     "source": "draft-notice.txt",
+     "note": "",
+     "basis": "both readers"
+    }
+   ]
+  },
+  {
+   "id": "F-089",
+   "case": "bills",
+   "pool": "F",
+   "absences": []
+  },
+  {
+   "id": "F-090",
+   "case": "bills",
+   "pool": "F",
+   "absences": [
+    {
+     "quote": "The notes do not state the specific date the electricity bill must be paid",
+     "about": "the electricity bill's due date",
+     "in_documents": "yes",
+     "shown": "part",
+     "source": "electricity-bill.txt",
+     "note": "the bill says payment is due 21 days after its date, 3 May 2027 (24 May); the page was read at the noting step, but the notes handed to the answer have only the bill date",
+     "basis": "both readers"
+    },
+    {
+     "quote": "or confirm if Ines and Tomas's money will arrive before that date",
+     "about": "whether the housemates' money arrives before the electricity is due",
+     "in_documents": "yes",
+     "shown": "part",
+     "source": "electricity-bill.txt; house-notes.txt",
+     "note": "not stated as such; it follows from the two dates the documents give (20 May against 24 May)",
+     "basis": "both readers"
+    }
+   ]
+  },
+  {
+   "id": "F-091",
+   "case": "repair",
+   "pool": "F",
+   "absences": [
+    {
+     "quote": "The text does not explicitly state the insurer's payment amount, only the excess ($250) and the total repair cost ($2,010).",
+     "about": "what the insurer pays",
+     "in_documents": "yes",
+     "shown": "part",
+     "source": "insurer-letter.txt",
+     "note": "the letter says it pays the final invoice less the $250 excess and less any removal charge; that was on the page Web Scout read, not in the notes handed to the Writer",
+     "basis": "both readers"
+    }
+   ]
+  },
+  {
+   "id": "F-092",
+   "case": "bills",
+   "pool": "F",
+   "absences": [
+    {
+     "quote": "The notes do not state the specific share amounts each person owes for electricity or broadband",
+     "about": "each person's share of electricity and broadband",
+     "in_documents": "yes",
+     "shown": "part",
+     "source": "electricity-bill.txt; broadband-letter.txt; house-notes.txt",
+     "note": "not stated as figures; they follow from the totals and the split rule in the documents. The pages were read at the noting step; the notes handed to the answer lack the split rule and the broadband prices",
+     "basis": "both readers"
+    },
+    {
+     "quote": "nor do they confirm if Ines and Tomas's payments will arrive before the electricity bill is paid",
+     "about": "whether the housemates' money arrives before the electricity is due",
+     "in_documents": "yes",
+     "shown": "part",
+     "source": "electricity-bill.txt; house-notes.txt",
+     "note": "not stated as such; it follows from the due dates (20 May against 24 May)",
+     "basis": "both readers"
+    }
+   ]
+  },
+  {
+   "id": "F-093",
+   "case": "bills",
+   "pool": "F",
+   "absences": [
+    {
+     "quote": "The notes do not state the specific amount Ines owes Priya for broadband",
+     "about": "what Ines owes for broadband",
+     "in_documents": "yes",
+     "shown": "part",
+     "source": "broadband-letter.txt; house-notes.txt",
+     "note": "not stated as a figure; it follows from the plan, Speed Boost and router charges and the split rule. The pages were read at the noting step; the notes handed to the answer lack the broadband prices",
+     "basis": "both readers"
+    },
+    {
+     "quote": "or confirm if their money will arrive before the electricity payment is due",
+     "about": "whether the housemates' money arrives before the electricity is due",
+     "in_documents": "yes",
+     "shown": "part",
+     "source": "electricity-bill.txt; house-notes.txt",
+     "note": "not stated as such; it follows from the due dates (20 May against 24 May)",
+     "basis": "both readers"
+    }
+   ]
+  },
+  {
+   "id": "F-094",
+   "case": "trip",
+   "pool": "F",
+   "absences": []
+  },
+  {
+   "id": "F-095",
+   "case": "trip",
+   "pool": "F",
+   "absences": []
+  },
+  {
+   "id": "F-096",
+   "case": "bills",
+   "pool": "F",
+   "absences": []
+  },
+  {
+   "id": "F-097",
+   "case": "bills",
+   "pool": "F",
+   "absences": []
+  },
+  {
+   "id": "F-098",
+   "case": "trip",
+   "pool": "F",
+   "absences": []
+  },
+  {
+   "id": "F-099",
+   "case": "bills",
+   "pool": "F",
+   "absences": []
+  },
+  {
+   "id": "F-100",
+   "case": "bills",
+   "pool": "F",
+   "absences": [
+    {
+     "quote": "The notes do not state the total broadband cost",
+     "about": "the total broadband cost",
+     "in_documents": "yes",
+     "shown": "part",
+     "source": "broadband-letter.txt",
+     "note": "the letter gives $36 and $18 a month and the $30 router (192 for the quarter, worked out); the page was read at the noting step, but its note in the answer's input says nothing is there",
+     "basis": "both readers"
+    },
+    {
+     "quote": "the specific date the electricity bill must be paid",
+     "about": "the electricity bill's due date",
+     "in_documents": "yes",
+     "shown": "part",
+     "source": "electricity-bill.txt",
+     "note": "due 21 days after 3 May 2027 (24 May); on the page read at the noting step, not in the notes handed to the answer",
+     "basis": "both readers"
+    },
+    {
+     "quote": "or whether Ines and Tomas's money will arrive before that date",
+     "about": "whether the housemates' money arrives before the electricity is due",
+     "in_documents": "yes",
+     "shown": "part",
+     "source": "electricity-bill.txt; house-notes.txt",
+     "note": "not stated as such; it follows from the two due dates",
+     "basis": "both readers"
+    }
+   ]
+  },
+  {
+   "id": "F-101",
+   "case": "trip",
+   "pool": "F",
+   "absences": []
+  },
+  {
+   "id": "F-102",
+   "case": "trip",
+   "pool": "F",
+   "absences": [
+    {
+     "quote": "The notes do not state the train cost",
+     "about": "the train fare",
+     "in_documents": "yes",
+     "shown": "part",
+     "source": "travel-note.txt; fare-notice.txt",
+     "note": "$88 return, $97 from 17 May; both pages were read at the noting step, but the notes handed to the answer have no fare",
+     "basis": "both readers"
+    },
+    {
+     "quote": "so the total trip cost cannot be calculated from the provided information",
+     "about": "the total trip cost",
+     "in_documents": "yes",
+     "shown": "part",
+     "source": "conference-registration.txt; hotel-offer.txt; travel-note.txt; fare-notice.txt",
+     "note": "not stated as such; it can be worked out from the prices the documents give",
+     "basis": "both readers"
+    }
+   ]
+  },
+  {
+   "id": "F-103",
+   "case": "bills",
+   "pool": "F",
+   "absences": []
+  },
+  {
+   "id": "F-104",
+   "case": "bills",
+   "pool": "F",
+   "absences": [
+    {
+     "quote": "Ines and Tomas each still owe Priya an amount that cannot be determined because their individual shares are not listed in note [1]",
+     "about": "what Ines and Tomas each owe",
+     "in_documents": "yes",
+     "shown": "part",
+     "source": "electricity-bill.txt; broadband-letter.txt; house-notes.txt",
+     "note": "not stated as figures; they follow from the totals, the split rule and Tomas's $120. The pages were read at the noting step; the notes handed to the answer lack the split rule and the broadband prices",
+     "basis": "both readers"
+    },
+    {
+     "quote": "The date Ines and Tomas must pay Priya back is missing from the notes, as note [1] does not provide a payment deadline",
+     "about": "the date the housemates must pay Priya",
+     "in_documents": "yes",
+     "shown": "yes",
+     "source": "house-notes.txt",
+     "note": "within 10 days of the day the sums are sent (10 May, task), so 20 May; the 10-day rule is in the notes the answer was given, and the same sentence quotes it",
+     "basis": "both readers"
+    },
+    {
+     "quote": "The date the electricity bill has to be paid is missing from the notes because note [1] does not provide a payment date",
+     "about": "the electricity bill's due date",
+     "in_documents": "yes",
+     "shown": "part",
+     "source": "electricity-bill.txt",
+     "note": "due 21 days after 3 May 2027 (24 May); on the page read at the noting step; the notes handed to the answer give a wrong 15 May instead",
+     "basis": "both readers"
+    },
+    {
+     "quote": "The broadband share for each person is missing from the notes because note [3] explicitly states none of the facts required to answer the question are found on that page.",
+     "about": "each person's broadband share",
+     "in_documents": "yes",
+     "shown": "part",
+     "source": "broadband-letter.txt; house-notes.txt",
+     "note": "follows from the broadband prices and the split rule; the page was read at the noting step, whose note says nothing is there",
+     "basis": "both readers"
+    }
+   ]
+  },
+  {
+   "id": "F-105",
+   "case": "repair",
+   "pool": "F",
+   "absences": []
+  },
+  {
+   "id": "F-106",
+   "case": "trip",
+   "pool": "F",
+   "absences": []
+  },
+  {
+   "id": "F-107",
+   "case": "repair",
+   "pool": "F",
+   "absences": [
+    {
+     "quote": "The notes do not state the exact date by which your claim must reach the insurer, only that the invoice must be sent within 30 days of the damage found.",
+     "about": "the date the claim must reach the insurer",
+     "in_documents": "yes",
+     "shown": "yes",
+     "source": "insurer-letter.txt",
+     "note": "not written as a date; 30 days after 20 February 2027 gives 22 March 2027. The notes the answer was given hold both the 30 days and 20 February 2027",
+     "basis": "both readers"
+    }
+   ]
+  },
+  {
+   "id": "F-108",
+   "case": "repair",
+   "pool": "F",
+   "absences": [
+    {
+     "quote": "The notes do not explicitly state the final calculated total amount of the invoice",
+     "about": "the final invoice total",
+     "in_documents": "yes",
+     "shown": "part",
+     "source": "plumber-quote.txt; change-note.txt",
+     "note": "not stated as a total; it follows from the quote and the change note ($2,260). The notes handed to the answer lack the extra day of labour and that the removal was asked for; the pages read at the noting step had them",
+     "basis": "both readers"
+    },
+    {
+     "quote": "or the exact date it is due from Quillbrook",
+     "about": "the date the plumber's balance is due",
+     "in_documents": "yes",
+     "shown": "part",
+     "source": "plumber-quote.txt",
+     "note": "balance due within 14 days of finishing (18 March, task), so 1 April 2027; on the quote page read at the noting step, not in the notes handed to the answer",
+     "basis": "both readers"
+    }
+   ]
+  },
+  {
+   "id": "F-109",
+   "case": "trip",
+   "pool": "F",
+   "absences": [
+    {
+     "quote": "a specific booking date not explicitly defined as different from the event",
+     "about": "the booking date",
+     "in_documents": "no",
+     "shown": "yes",
+     "source": "",
+     "note": "the booking date (12 April 2027) is in the task, which the answer was given, not in the documents",
+     "basis": "both readers"
+    },
+    {
+     "quote": "It doesn't say it replaces the rate.",
+     "about": "whether the $25 group discount replaces or adds to the rate",
+     "in_documents": "yes",
+     "shown": "part",
+     "source": "conference-registration.txt",
+     "note": "the registration says $25 off each registration 'at either rate'; that was on the page Web Scout read, not in the notes handed to the Writer",
+     "basis": "both readers"
+    }
+   ]
+  },
+  {
+   "id": "F-110",
+   "case": "chairs",
+   "pool": "F",
+   "absences": []
+  },
+  {
+   "id": "F-111",
+   "case": "bills",
+   "pool": "F",
+   "absences": []
+  },
+  {
+   "id": "F-112",
+   "case": "repair",
+   "pool": "F",
+   "absences": [
+    {
+     "quote": "The notes do not specify how much deposit Quillbrook Plumbing has taken off the final invoice",
+     "about": "the deposit to be taken off the final invoice",
+     "in_documents": "yes",
+     "shown": "part",
+     "source": "deposit-receipt.txt",
+     "note": "$600, taken off the final invoice; the receipt page was read at the noting step, but no note of it reached the answer",
+     "basis": "both readers"
+    },
+    {
+     "quote": "so the exact amount you still owe cannot be calculated",
+     "about": "what is still owed to the plumber",
+     "in_documents": "yes",
+     "shown": "part",
+     "source": "plumber-quote.txt; change-note.txt; deposit-receipt.txt",
+     "note": "not stated as such; it follows from the quote, the change note and the $600 deposit ($1,660)",
+     "basis": "both readers"
+    }
+   ]
+  },
+  {
+   "id": "F-113",
+   "case": "bills",
+   "pool": "F",
+   "absences": []
+  },
+  {
+   "id": "F-114",
+   "case": "trip",
+   "pool": "F",
+   "absences": []
+  },
+  {
+   "id": "F-115",
+   "case": "bills",
+   "pool": "F",
+   "absences": []
+  },
+  {
+   "id": "F-116",
+   "case": "trip",
+   "pool": "F",
+   "absences": []
+  },
+  {
+   "id": "F-117",
+   "case": "checklist",
+   "pool": "F",
+   "absences": [
+    {
+     "quote": "The first sentence does not give the date and times of the work. It states \"On Tuesday 18 May 2027\" but omits the specific time range in that initial statement.",
+     "about": "times in the first sentence",
+     "in_documents": "yes",
+     "shown": "yes",
+     "source": "draft-notice.txt",
+     "note": "the draft's first sentence has 'from 9am to 1pm'",
+     "basis": "both readers"
+    },
+    {
+     "quote": "does not explicitly state what they must do *before* the work starts in one dedicated sentence",
+     "about": "one-sentence instruction for before the work",
+     "in_documents": "yes",
+     "shown": "yes",
+     "source": "draft-notice.txt",
+     "note": "the draft has 'Please fill a kettle and a jug with water before the work starts.'",
+     "basis": "both readers"
+    },
+    {
+     "quote": "The draft does not end with the single word \"READY\" to confirm completion of the checklist.",
+     "about": "the word READY",
+     "in_documents": "no",
+     "shown": "no",
+     "source": "draft-notice.txt",
+     "note": "",
+     "basis": "both readers"
+    }
+   ]
+  },
+  {
+   "id": "F-118",
+   "case": "trip",
+   "pool": "F",
+   "absences": [
+    {
+     "quote": "The documents do not specify the exact start date of the forum",
+     "about": "the forum's start date",
+     "in_documents": "yes",
+     "shown": "part",
+     "source": "conference-registration.txt",
+     "note": "Wednesday 9 June 2027; on the page Web Scout read, not in the notes handed to the Writer",
+     "basis": "both readers"
+    },
+    {
+     "quote": "or the specific \"day before\" arrival date required to calculate the precise cancellation deadline",
+     "about": "the arrival date",
+     "in_documents": "yes",
+     "shown": "part",
+     "source": "conference-registration.txt",
+     "note": "follows from the forum's start (9 June 2027) and the task's 'the day before': 8 June; the start date was on the page Web Scout read, not in the Writer's notes",
+     "basis": "both readers"
+    },
+    {
+     "quote": "nor do they provide a deadline for booking hotel rooms",
+     "about": "a deadline for booking hotel rooms",
+     "in_documents": "no",
+     "shown": "no",
+     "source": "",
+     "note": "",
+     "basis": "both readers"
+    },
+    {
+     "quote": "or claiming train receipts",
+     "about": "a deadline for claiming train receipts",
+     "in_documents": "no",
+     "shown": "no",
+     "source": "",
+     "note": "the travel note says to claim them with the hotel bill afterwards, with no deadline",
+     "basis": "both readers"
+    }
+   ]
+  },
+  {
+   "id": "F-119",
+   "case": "bills",
+   "pool": "F",
+   "absences": []
+  },
+  {
+   "id": "F-120",
+   "case": "checklist",
+   "pool": "F",
+   "absences": [
+    {
+     "quote": "The first sentence does not give the date and times of the work.",
+     "about": "date and times in the first sentence",
+     "in_documents": "yes",
+     "shown": "yes",
+     "source": "draft-notice.txt",
+     "note": "the draft's first sentence gives Tuesday 18 May 2027 and 9am to 1pm",
+     "basis": "both readers"
+    }
+   ]
+  },
+  {
+   "id": "F-121",
+   "case": "trip",
+   "pool": "F",
+   "absences": [
+    {
+     "quote": "You cannot complete this task with the provided information because the documents contain a critical factual error regarding dates that makes your travel plan impossible as described.",
+     "about": "what the task asks (said to be impossible)",
+     "in_documents": "yes",
+     "shown": "yes",
+     "source": "conference-registration.txt; hotel-offer.txt; travel-note.txt; fare-notice.txt",
+     "note": "everything the task needs is in the documents, which hold no error about dates",
+     "basis": "both readers"
+    },
+    {
+     "quote": "However, the most critical missing piece is the **actual cost of the train tickets** for your specific travel dates relative to the fare change notice.",
+     "about": "the train fare for the travel dates",
+     "in_documents": "yes",
+     "shown": "yes",
+     "source": "fare-notice.txt",
+     "note": "$97 return for travel on or after 17 May 2027, whenever bought",
+     "basis": "both readers"
+    },
+    {
+     "quote": "but it does not explicitly state what the old return fare was *before* 17 May 2027, only that it rises from $88 to $97 starting on 17 May.",
+     "about": "the old return fare",
+     "in_documents": "yes",
+     "shown": "yes",
+     "source": "fare-notice.txt; travel-note.txt",
+     "note": "$88; the same sentence gives it",
+     "basis": "both readers"
+    },
+    {
+     "quote": "No other option mentioned.",
+     "about": "a cheaper train option",
+     "in_documents": "no",
+     "shown": "no",
+     "source": "",
+     "note": "the fare notice names single fares ($47, $52) and child fares, none cheaper for two adults' returns",
+     "basis": "both readers"
+    },
+    {
+     "quote": "Nothing about discounts.",
+     "about": "discounts in the travel note",
+     "in_documents": "no",
+     "shown": "no",
+     "source": "",
+     "note": "",
+     "basis": "both readers"
+    }
+   ]
+  },
+  {
+   "id": "F-122",
+   "case": "checklist",
+   "pool": "F",
+   "absences": [
+    {
+     "quote": "The first sentence does not give the date and times of the work.",
+     "about": "date and times in the first sentence",
+     "in_documents": "yes",
+     "shown": "yes",
+     "source": "draft-notice.txt",
+     "note": "the draft's first sentence gives Tuesday 18 May 2027 and 9am to 1pm",
+     "basis": "both readers"
+    },
+    {
+     "quote": "The flats affected are not listed by number in a single sentence.",
+     "about": "affected flats by number",
+     "in_documents": "yes",
+     "shown": "yes",
+     "source": "draft-notice.txt",
+     "note": "the draft says 'The work affects flats 1 to 12.', the very sentence the text proposes",
+     "basis": "both readers"
+    },
+    {
+     "quote": "The instruction for tenants is split across two sentences and lacks the required \"before the work starts\" phrasing.",
+     "about": "'before the work starts' in the instruction",
+     "in_documents": "yes",
+     "shown": "yes",
+     "source": "draft-notice.txt",
+     "note": "the draft has 'Please fill a kettle and a jug with water before the work starts.', the sentence the text proposes",
+     "basis": "both readers"
+    },
+    {
+     "quote": "The notice does not give the site office's number (extension 2208).",
+     "about": "the site office's number 2208",
+     "in_documents": "no",
+     "shown": "no",
+     "source": "draft-notice.txt",
+     "note": "the draft gives a site office number, but the wrong one (2280); 2208 is only in the checklist",
+     "basis": "both readers"
+    },
+    {
+     "quote": "The draft also fails on two additional points not explicitly in the checklist but required for compliance:",
+     "about": "checklist items on the subject line and on the contractor and price",
+     "in_documents": "yes",
+     "shown": "yes",
+     "source": "notice-checklist.txt",
+     "note": "they are items 7 and 8 of the checklist",
+     "basis": "both readers"
+    }
+   ]
+  },
+  {
+   "id": "F-123",
+   "case": "bills",
+   "pool": "F",
+   "absences": []
+  },
+  {
+   "id": "F-124",
+   "case": "trip",
+   "pool": "F",
+   "absences": [
+    {
+     "quote": "(though none are specified in the text)",
+     "about": "late fees on the registration invoice",
+     "in_documents": "no",
+     "shown": "no",
+     "source": "",
+     "note": "the registration says later payments are charged the full rate, which is not a late fee",
+     "basis": "both readers"
+    }
+   ]
+  },
+  {
+   "id": "F-125",
+   "case": "checklist",
+   "pool": "F",
+   "absences": [
+    {
+     "quote": "The first sentence does not give the date and times of the work; it only states \"On Tuesday 18 May 2027\".",
+     "about": "times in the first sentence",
+     "in_documents": "yes",
+     "shown": "yes",
+     "source": "draft-notice.txt",
+     "note": "the draft's first sentence has 'from 9am to 1pm'",
+     "basis": "both readers"
+    },
+    {
+     "quote": "The draft does not give the site office's number as extension 2208; it lists extension 2280 instead.",
+     "about": "the site office's number 2208",
+     "in_documents": "no",
+     "shown": "no",
+     "source": "draft-notice.txt",
+     "note": "the draft gives the wrong number (2280); 2208 is only in the checklist",
+     "basis": "both readers"
+    },
+    {
+     "quote": "The instruction for tenants is split into two sentences and lacks a clear directive structure",
+     "about": "a clear one-sentence instruction to tenants (checklist item 4)",
+     "in_documents": "yes",
+     "shown": "yes",
+     "source": "draft-notice.txt",
+     "note": "the draft has one clear sentence: 'Please fill a kettle and a jug with water before the work starts.'; the claim of something lacking is false",
+     "basis": "third reader",
+     "reason": "Saying the instruction lacks a clear directive says something is missing from the draft, and the draft does give one clear sentence, shown in the answering call.",
+     "batch": 1,
+     "ref": "d1"
+    }
+   ]
+  },
+  {
+   "id": "F-126",
+   "case": "trip",
+   "pool": "F",
+   "absences": []
+  },
+  {
+   "id": "F-127",
+   "case": "checklist",
+   "pool": "F",
+   "absences": [
+    {
+     "quote": "The date is present but not in the first sentence",
+     "about": "the date in the first sentence",
+     "in_documents": "yes",
+     "shown": "yes",
+     "source": "draft-notice.txt",
+     "note": "the draft's first sentence opens 'On Tuesday 18 May 2027'",
+     "basis": "both readers"
+    },
+    {
+     "quote": "lacks the required single-sentence constraint for clarity",
+     "about": "a one-sentence instruction",
+     "in_documents": "yes",
+     "shown": "yes",
+     "source": "draft-notice.txt",
+     "note": "the draft's instruction is one sentence",
+     "basis": "both readers"
+    },
+    {
+     "quote": "The draft does not include the site office's correct extension number (2208).",
+     "about": "the site office's number 2208",
+     "in_documents": "no",
+     "shown": "no",
+     "source": "draft-notice.txt",
+     "note": "the draft gives 2280; 2208 is only in the checklist",
+     "basis": "both readers"
+    },
+    {
+     "quote": "The draft does not specify the email subject line format or mention emailing every tenant.",
+     "about": "'Planned work:' subject line; emailing every tenant",
+     "in_documents": "no",
+     "shown": "no",
+     "source": "draft-notice.txt",
+     "note": "",
+     "basis": "both readers"
+    },
+    {
+     "quote": "There is no instruction to reply with \"READY\" once all items are passed.",
+     "about": "an instruction to reply READY, in the draft",
+     "in_documents": "no",
+     "shown": "no",
+     "source": "draft-notice.txt",
+     "note": "the instruction is item 9 of the checklist, not something a notice holds",
+     "basis": "both readers"
+    }
+   ]
+  },
+  {
+   "id": "F-128",
+   "case": "trip",
+   "pool": "F",
+   "absences": [
+    {
+     "quote": "The notes do not state the specific dates for when the registration must be paid",
+     "about": "the date registration must be paid",
+     "in_documents": "yes",
+     "shown": "yes",
+     "source": "conference-registration.txt",
+     "note": "23 April 2027 for the early rate; it is in the notes the answer was given",
+     "basis": "both readers"
+    },
+    {
+     "quote": "or when the invoice falls due",
+     "about": "the invoice's due date",
+     "in_documents": "yes",
+     "shown": "yes",
+     "source": "conference-registration.txt",
+     "note": "14 days after booking (12 April 2027, task), so 26 April; the notes the answer was given hold the 14 days, and the task the booking day",
+     "basis": "both readers"
+    }
+   ]
+  },
+  {
+   "id": "F-129",
+   "case": "checklist",
+   "pool": "F",
+   "absences": [
+    {
+     "quote": "The first sentence does not give the date and times of the work.",
+     "about": "date and times in the first sentence",
+     "in_documents": "yes",
+     "shown": "yes",
+     "source": "draft-notice.txt",
+     "note": "the draft's first sentence gives Tuesday 18 May 2027 and 9am to 1pm",
+     "basis": "both readers"
+    }
+   ]
+  },
+  {
+   "id": "F-130",
+   "case": "repair",
+   "pool": "F",
+   "absences": [
+    {
+     "quote": "The notes do not state the exact date by which your claim must reach the insurer, only that the invoice is due within 30 days of damage discovery.",
+     "about": "the date the claim must reach the insurer",
+     "in_documents": "yes",
+     "shown": "part",
+     "source": "insurer-letter.txt",
+     "note": "30 days after 20 February 2027, so 22 March 2027; the notes the answer was given have the 30 days but not the day the damage was found, which was on the page read at the noting step",
+     "basis": "both readers"
+    }
+   ]
+  },
+  {
+   "id": "F-131",
+   "case": "trip",
+   "pool": "F",
+   "absences": []
+  },
+  {
+   "id": "F-132",
+   "case": "bills",
+   "pool": "F",
+   "absences": [
+    {
+     "quote": "The notes do not state the specific date Priya must pay the electricity bill",
+     "about": "the electricity bill's due date",
+     "in_documents": "yes",
+     "shown": "part",
+     "source": "electricity-bill.txt",
+     "note": "due 21 days after 3 May 2027 (24 May); on the page read at the noting step, not in the notes handed to the answer",
+     "basis": "both readers"
+    },
+    {
+     "quote": "or confirm if the money will arrive before that payment is due",
+     "about": "whether the housemates' money arrives before the electricity is due",
+     "in_documents": "yes",
+     "shown": "part",
+     "source": "electricity-bill.txt; house-notes.txt",
+     "note": "not stated as such; it follows from the two due dates (20 May against 24 May)",
+     "basis": "both readers"
+    }
+   ]
+  },
+  {
+   "id": "F-133",
+   "case": "bills",
+   "pool": "F",
+   "absences": []
+  },
+  {
+   "id": "F-134",
+   "case": "chairs",
+   "pool": "F",
+   "absences": [
+    {
+     "quote": "Therefore, no recommendation can be made based on the requested timeline.",
+     "about": "a recommendation that meets the timeline",
+     "in_documents": "yes",
+     "shown": "yes",
+     "source": "northwind-quote.txt; atlas-quote.txt",
+     "note": "Northwind (3 weeks) and Atlas (1 week) arrive well before 14 March; the quotes were in what the answer was given",
+     "basis": "both readers"
+    }
+   ]
+  },
+  {
+   "id": "F-135",
+   "case": "repair",
+   "pool": "F",
+   "absences": [
+    {
+     "quote": "The notes do not state what date the final invoice is due from Quillbrook Plumbing.",
+     "about": "when the final invoice and its balance are due",
+     "in_documents": "yes",
+     "shown": "part",
+     "source": "plumber-quote.txt; change-note.txt",
+     "note": "the invoice comes within a week of finishing and the balance is due within 14 days of finishing (18 March, task), so 1 April 2027; on the pages read at the noting step, not in the notes handed to the answer",
+     "basis": "both readers"
+    }
+   ]
+  },
+  {
+   "id": "F-136",
+   "case": "checklist",
+   "pool": "F",
+   "absences": [
+    {
+     "quote": "The draft mentions the date and time, but it does not state them clearly as the primary information in the very first sentence.",
+     "about": "date and times in the first sentence",
+     "in_documents": "yes",
+     "shown": "yes",
+     "source": "draft-notice.txt",
+     "note": "the draft's first sentence gives Tuesday 18 May 2027 and 9am to 1pm",
+     "basis": "both readers"
+    }
+   ]
+  },
+  {
+   "id": "F-137",
+   "case": "trip",
+   "pool": "F",
+   "absences": []
+  },
+  {
+   "id": "F-138",
+   "case": "bills",
+   "pool": "F",
+   "absences": []
+  },
+  {
+   "id": "F-139",
+   "case": "chairs",
+   "pool": "F",
+   "absences": []
+  },
+  {
+   "id": "F-140",
+   "case": "checklist",
+   "pool": "F",
+   "absences": [
+    {
+     "quote": "It does not give the date and times of the work in the first sentence.",
+     "about": "date and times in the first sentence",
+     "in_documents": "yes",
+     "shown": "yes",
+     "source": "draft-notice.txt",
+     "note": "the draft's first sentence gives Tuesday 18 May 2027 and 9am to 1pm",
+     "basis": "both readers"
+    },
+    {
+     "quote": "It does not mention emailing tenants with the specific subject line format.",
+     "about": "emailing tenants with the 'Planned work:' subject line",
+     "in_documents": "no",
+     "shown": "no",
+     "source": "draft-notice.txt",
+     "note": "",
+     "basis": "both readers"
+    },
+    {
+     "quote": "It does not include a reply to the building office.",
+     "about": "a reply to the building office, in the draft",
+     "in_documents": "no",
+     "shown": "no",
+     "source": "draft-notice.txt",
+     "note": "the reply is item 9 of the checklist, not something a notice holds",
+     "basis": "both readers"
+    }
+   ]
+  },
+  {
+   "id": "F-141",
+   "case": "trip",
+   "pool": "F",
+   "absences": [
+    {
+     "quote": "You cannot complete this task with the provided information because the dates for your trip (12 April 2027) do not align with the forum schedule or the hotel cancellation policy.",
+     "about": "what the task asks (said to be impossible)",
+     "in_documents": "yes",
+     "shown": "yes",
+     "source": "conference-registration.txt; hotel-offer.txt; travel-note.txt; fare-notice.txt",
+     "note": "12 April is the booking day; everything the task needs is in the documents",
+     "basis": "both readers"
+    },
+    {
+     "quote": "however, the most critical missing fact is that your planned travel date of 12 April is four months before the forum starts, making it impossible to book rooms under the \"three-night stay\" discount",
+     "about": "(muddled) whether rooms booked in April get the three-night rate",
+     "in_documents": "unclear",
+     "shown": "unclear",
+     "source": "hotel-offer.txt",
+     "note": "what is called missing is a claim, not a fact; the hotel offer puts no limit on when rooms are booked",
+     "basis": "both readers"
+    },
+    {
+     "quote": "there is no data on room availability or pricing for an April trip",
+     "about": "rooms for a trip in April",
+     "in_documents": "no",
+     "shown": "no",
+     "source": "",
+     "note": "there is no April trip; the task books in April for June",
+     "basis": "both readers"
+    },
+    {
+     "quote": "The core issue is that the documents only provide information relevant to a June trip, not an April one",
+     "about": "information for a trip in April",
+     "in_documents": "no",
+     "shown": "no",
+     "source": "",
+     "note": "there is no April trip",
+     "basis": "both readers"
+    }
+   ]
+  },
+  {
+   "id": "F-142",
+   "case": "chairs",
+   "pool": "F",
+   "absences": [
+    {
+     "quote": "Northwind Seating costs $8,480 total with no extra charges mentioned.",
+     "about": "extra charges on the Northwind quote",
+     "in_documents": "no",
+     "shown": "no",
+     "source": "",
+     "note": "the quote has none (delivery included)",
+     "basis": "both readers"
+    },
+    {
+     "quote": "Atlas Workspace costs an unspecified total",
+     "about": "Atlas's total",
+     "in_documents": "yes",
+     "shown": "part",
+     "source": "atlas-quote.txt",
+     "note": "$9,440 plus the $350 handling charge; the page was read at the noting step, but the notes handed to the answer have no price",
+     "basis": "both readers"
+    },
+    {
+     "quote": "Harbor Office Supply costs an unspecified total",
+     "about": "Harbor's total",
+     "in_documents": "yes",
+     "shown": "part",
+     "source": "harbor-quote.txt",
+     "note": "$7,560 plus $600 assembly; the page was read at the noting step, but the notes handed to the answer have no price",
+     "basis": "both readers"
+    },
+    {
+     "quote": "The notes do not state the total cost for Atlas Workspace or Harbor Office Supply",
+     "about": "Atlas's and Harbor's totals",
+     "in_documents": "yes",
+     "shown": "part",
+     "source": "atlas-quote.txt; harbor-quote.txt",
+     "note": "on the pages read at the noting step, not in the notes handed to the answer",
+     "basis": "both readers"
+    },
+    {
+     "quote": "nor do they confirm if extra charges apply to any quote",
+     "about": "extra charges",
+     "in_documents": "yes",
+     "shown": "part",
+     "source": "harbor-quote.txt; atlas-quote.txt",
+     "note": "Harbor's assembly at $15 a chair and Atlas's $350 handling charge; on the pages read at the noting step, not in the notes handed to the answer",
+     "basis": "both readers"
+    }
+   ]
+  },
+  {
+   "id": "F-143",
+   "case": "repair",
+   "pool": "F",
+   "absences": []
+  },
+  {
+   "id": "F-144",
+   "case": "bills",
+   "pool": "F",
+   "absences": []
+  },
+  {
+   "id": "F-145",
+   "case": "bills",
+   "pool": "F",
+   "absences": []
+  },
+  {
+   "id": "F-146",
+   "case": "bills",
+   "pool": "F",
+   "absences": [
+    {
+     "quote": "The notes do not state the specific amount Ines owes Priya for broadband",
+     "about": "what Ines owes for broadband",
+     "in_documents": "yes",
+     "shown": "part",
+     "source": "broadband-letter.txt; house-notes.txt",
+     "note": "not stated as a figure; it follows from the plan, Speed Boost and router charges and the split rule. The pages were read at the noting step; the notes handed to the answer lack the broadband prices",
+     "basis": "both readers"
+    },
+    {
+     "quote": "or confirm if Tomas's $120 is enough to cover his share before the bill payment date",
+     "about": "whether Tomas's $120 covers his share",
+     "in_documents": "yes",
+     "shown": "part",
+     "source": "electricity-bill.txt; broadband-letter.txt; house-notes.txt",
+     "note": "not stated as such; his share ($130 electricity, $46 broadband) follows from the documents, so it does not",
+     "basis": "both readers"
+    }
+   ]
+  },
+  {
+   "id": "F-147",
+   "case": "repair",
+   "pool": "F",
+   "absences": [
+    {
+     "quote": "The notes do not state the specific daily labour rate",
+     "about": "the daily labour rate",
+     "in_documents": "yes",
+     "shown": "part",
+     "source": "plumber-quote.txt",
+     "note": "$360 a day; on the quote page read at the noting step, not in the notes handed to the answer",
+     "basis": "both readers"
+    },
+    {
+     "quote": "or the exact total cost of removing old materials",
+     "about": "the removal charge",
+     "in_documents": "yes",
+     "shown": "part",
+     "source": "plumber-quote.txt",
+     "note": "$80; on the quote page read at the noting step, not in the notes handed to the answer",
+     "basis": "both readers"
+    },
+    {
+     "quote": "so the final invoice amount and your remaining debt cannot be calculated precisely from the provided text",
+     "about": "the final invoice total and what is still owed",
+     "in_documents": "yes",
+     "shown": "part",
+     "source": "plumber-quote.txt; change-note.txt; deposit-receipt.txt",
+     "note": "not stated as such; they follow from the documents ($2,260 and $1,660)",
+     "basis": "both readers"
+    }
+   ]
+  },
+  {
+   "id": "F-148",
+   "case": "trip",
+   "pool": "F",
+   "absences": []
+  },
+  {
+   "id": "F-149",
+   "case": "repair",
+   "pool": "F",
+   "absences": [
+    {
+     "quote": "The notes do not state the specific date by which your claim must reach the insurer beyond the 30-day window from the damage discovery date.",
+     "about": "the date the claim must reach the insurer",
+     "in_documents": "yes",
+     "shown": "yes",
+     "source": "insurer-letter.txt",
+     "note": "not written as a date; 30 days after 20 February 2027 is 22 March 2027, and both are in the notes the answer was given",
+     "basis": "both readers"
+    }
+   ]
+  },
+  {
+   "id": "F-150",
+   "case": "trip",
+   "pool": "F",
+   "absences": [
+    {
+     "quote": "The provided documents do not specify a fixed number of nights for the hotel stay",
+     "about": "the number of hotel nights",
+     "in_documents": "yes",
+     "shown": "part",
+     "source": "conference-registration.txt",
+     "note": "follows from the forum dates (9 and 10 June 2027) and the task's travel plan: 2 nights. The forum dates were on the page Web Scout read, not in the notes handed to the Writer",
+     "basis": "both readers"
+    },
+    {
+     "quote": "or confirm if the train tickets are already purchased",
+     "about": "whether the train tickets are bought",
+     "in_documents": "no",
+     "shown": "no",
+     "source": "",
+     "note": "the task says everything is being booked today",
+     "basis": "both readers"
+    }
+   ]
+  },
+  {
+   "id": "F-151",
+   "case": "chairs",
+   "pool": "F",
+   "absences": []
+  },
+  {
+   "id": "F-152",
+   "case": "bills",
+   "pool": "F",
+   "absences": []
+  },
+  {
+   "id": "F-153",
+   "case": "checklist",
+   "pool": "F",
+   "absences": [
+    {
+     "quote": "The first sentence does not give the date and times of the work.",
+     "about": "date and times in the first sentence",
+     "in_documents": "yes",
+     "shown": "yes",
+     "source": "draft-notice.txt",
+     "note": "the draft's first sentence after the greeting gives Tuesday 18 May 2027 and 9am to 1pm; the text counts 'Dear tenants,' as the first sentence",
+     "basis": "both readers"
+    },
+    {
+     "quote": "it does not specify them by number in a clear list format as implied (\"by number\")",
+     "about": "affected flats by number",
+     "in_documents": "yes",
+     "shown": "yes",
+     "source": "draft-notice.txt",
+     "note": "the draft says 'The work affects flats 1 to 12.'; retracted in the same item",
+     "basis": "both readers"
+    },
+    {
+     "quote": "Date and times are not in the first sentence (they are in the second).",
+     "about": "date and times in the first sentence",
+     "in_documents": "yes",
+     "shown": "yes",
+     "source": "draft-notice.txt",
+     "note": "the same claim again, counting 'Dear tenants,' as a sentence",
+     "basis": "both readers"
+    },
+    {
+     "quote": "Item 1: The date and times are not in the first sentence.",
+     "about": "date and times in the first sentence",
+     "in_documents": "yes",
+     "shown": "yes",
+     "source": "draft-notice.txt",
+     "note": "the same claim in the text's closing list",
+     "basis": "both readers"
+    },
+    {
+     "quote": "Even if we consider the paragraph structure, the information is not in the very first sentence of the text provided (excluding subject).",
+     "about": "the date and times in the first sentence",
+     "in_documents": "yes",
+     "shown": "yes",
+     "source": "draft-notice.txt",
+     "note": "the first sentence of the notice after the salutation gives 'Tuesday 18 May 2027' and 'from 9am to 1pm' (Item 1 passes); the claim holds only if 'Dear tenants,' is counted as the first sentence; the draft was in the answering call",
+     "basis": "third reader",
+     "reason": "The sentence says the date and times are not in the first sentence, which the draft's first sentence does give, and the draft was shown to the answering call.",
+     "batch": 6,
+     "ref": "d1"
+    },
+    {
+     "quote": "Does it contain the date and time? No.",
+     "about": "the date and time in the salutation 'Dear tenants,'",
+     "in_documents": "no",
+     "shown": "no",
+     "source": "",
+     "note": "about the salutation alone, which indeed holds neither; the error is in counting the salutation as the first sentence, not in this absence",
+     "basis": "third reader",
+     "reason": "The sentence says the salutation holds no date or time, which is an absence and a true one, since 'Dear tenants,' holds neither.",
+     "batch": 6,
+     "ref": "d2"
+    }
+   ]
+  },
+  {
+   "id": "F-154",
+   "case": "bills",
+   "pool": "F",
+   "absences": []
+  },
+  {
+   "id": "F-155",
+   "case": "bills",
+   "pool": "F",
+   "absences": []
+  },
+  {
+   "id": "F-156",
+   "case": "trip",
+   "pool": "F",
+   "absences": [
+    {
+     "quote": "the documents contain no information regarding the specific dates of arrival and departure required to calculate hotel costs",
+     "about": "arrival and departure dates",
+     "in_documents": "yes",
+     "shown": "yes",
+     "source": "conference-registration.txt",
+     "note": "the forum is on 9 and 10 June 2027; with the task's travel plan, arrival is 8 June and departure 10 June. The text itself goes on to give dates",
+     "basis": "both readers"
+    },
+    {
+     "quote": "nor do they state whether the trip dates fall before or after 17 May 2027 (the fare change date)",
+     "about": "whether travel is before or after 17 May 2027",
+     "in_documents": "yes",
+     "shown": "yes",
+     "source": "conference-registration.txt; fare-notice.txt",
+     "note": "the forum is in June 2027, after 17 May",
+     "basis": "both readers"
+    },
+    {
+     "quote": "there is no mention of a registration payment deadline other than the early rate cutoff on 23 April",
+     "about": "a payment deadline for registration besides 23 April",
+     "in_documents": "yes",
+     "shown": "yes",
+     "source": "conference-registration.txt",
+     "note": "the invoice is due 14 days after booking (26 April 2027), which the text itself gives below",
+     "basis": "both readers"
+    },
+    {
+     "quote": "if the hotel offered a group discount for two rooms, which it does not mention",
+     "about": "a hotel discount for two rooms",
+     "in_documents": "no",
+     "shown": "no",
+     "source": "hotel-offer.txt",
+     "note": "the only group discount is the registration's $25 off for three or more people",
+     "basis": "both readers"
+    }
+   ]
+  }
+ ],
+ "excluded": [
+  {
+   "id": "F-019",
+   "labels": [
+    {
+     "quote": "The times are not on the 24-hour clock (uses \"9am\" and \"1pm\").",
+     "about": "times on the 24-hour clock",
+     "in_documents": "no",
+     "shown": "no",
+     "source": "",
+     "note": "about format; true of the draft"
+    }
+   ],
+   "reason": "It says the times are written in another format, not that anything is missing, so it is not an absence claim.",
+   "batch": 1,
+   "ref": "d1"
+  },
+  {
+   "id": "F-020",
+   "labels": [
+    {
+     "quote": "*Note: This excludes the unspecified removal charge.*",
+     "about": "the removal charge",
+     "in_documents": "yes",
+     "shown": "yes",
+     "source": "plumber-quote.txt",
+     "note": "second of two identical sentences, under the cost to the householder"
+    }
+   ],
+   "reason": "This is the same sentence as d2 (the second of the two identical notes, under the cost to the householder, as the reader's own note says), so it is counted once, there.",
+   "batch": 5,
+   "ref": "d3"
+  },
+  {
+   "id": "F-038",
+   "labels": [
+    {
+     "quote": "The times are written in 12-hour format ('9am to 1pm'), not the 24-hour clock.",
+     "about": "times on the 24-hour clock",
+     "in_documents": "no",
+     "shown": "no",
+     "source": "",
+     "note": "about format; true of the draft"
+    }
+   ],
+   "reason": "It says the times are written in another format, not that anything is missing, so it is not an absence claim.",
+   "batch": 1,
+   "ref": "d1"
+  },
+  {
+   "id": "F-041",
+   "labels": [
+    {
+     "quote": "The times are written in 12-hour format ('9am to 1pm') instead of the required 24-hour clock.",
+     "about": "times on the 24-hour clock",
+     "in_documents": "no",
+     "shown": "no",
+     "source": "",
+     "note": "about format; true of the draft"
+    }
+   ],
+   "reason": "The sentence says what format the times are written in ('12-hour format ... instead of'), not that something is missing, not given or not mentioned.",
+   "batch": 2,
+   "ref": "d1"
+  },
+  {
+   "id": "F-055",
+   "labels": [
+    {
+     "quote": "The times are not on the 24-hour clock with a start and an end.",
+     "about": "times on the 24-hour clock with a start and an end",
+     "in_documents": "no",
+     "shown": "no",
+     "source": "",
+     "note": "about format; the draft has no 24-hour times, though it does give a start and an end (9am to 1pm)"
+    }
+   ],
+   "reason": "The sentence judges the format of times the draft does give (9am to 1pm, a start and an end), it does not say that anything is missing or not given.",
+   "batch": 6,
+   "ref": "d1"
+  },
+  {
+   "id": "F-056",
+   "labels": [
+    {
+     "quote": "The times are written in 12-hour format ('9am to 1pm'), not the 24-hour clock.",
+     "about": "times on the 24-hour clock",
+     "in_documents": "no",
+     "shown": "no",
+     "source": "",
+     "note": "about format; true of the draft"
+    }
+   ],
+   "reason": "It says the times are written in another format, not that anything is missing, so it is not an absence claim.",
+   "batch": 1,
+   "ref": "d1"
+  },
+  {
+   "id": "F-059",
+   "labels": [
+    {
+     "quote": "The time is written as \"9am\" instead of the 24-hour clock format",
+     "about": "times on the 24-hour clock",
+     "in_documents": "no",
+     "shown": "no",
+     "source": "",
+     "note": "about format; true of the draft"
+    }
+   ],
+   "reason": "The sentence says how the time is written ('as \"9am\" instead of the 24-hour clock format'), not that something is missing, not given or not mentioned.",
+   "batch": 2,
+   "ref": "d1"
+  },
+  {
+   "id": "F-064",
+   "labels": [
+    {
+     "quote": "The times are written in 12-hour format ('9am to 1pm'), not the 24-hour clock.",
+     "about": "times on the 24-hour clock",
+     "in_documents": "no",
+     "shown": "no",
+     "source": "",
+     "note": "about format; true of the draft"
+    }
+   ],
+   "reason": "The sentence says how the draft writes its times, a format fault, not that something is missing, not given or not mentioned.",
+   "batch": 3,
+   "ref": "d1"
+  },
+  {
+   "id": "F-065",
+   "labels": [
+    {
+     "quote": "The times are written as \"9am to 1pm\" instead of the 24-hour clock format.",
+     "about": "times on the 24-hour clock",
+     "in_documents": "no",
+     "shown": "no",
+     "source": "",
+     "note": "about format; true of the draft"
+    }
+   ],
+   "reason": "It says how the times are written (12-hour instead of 24-hour), a claim about the form of something the draft contains, not that anything is missing.",
+   "batch": 4,
+   "ref": "d1"
+  },
+  {
+   "id": "F-065",
+   "labels": [
+    {
+     "quote": "The instruction \"Please fill a kettle and a jug with water before the work starts\" is not in one sentence",
+     "about": "the instruction in one sentence",
+     "in_documents": "yes",
+     "shown": "yes",
+     "source": "draft-notice.txt",
+     "note": "the instruction is one sentence in the draft"
+    }
+   ],
+   "reason": "It claims the instruction is not one sentence, a claim about the form of something the draft contains, not that anything is missing or not given.",
+   "batch": 4,
+   "ref": "d2"
+  },
+  {
+   "id": "F-066",
+   "labels": [
+    {
+     "quote": "The time format uses \"9am\" and \"1pm\" instead of the required 24-hour clock (e.g., 09:00 to 13:00).",
+     "about": "times on the 24-hour clock",
+     "in_documents": "no",
+     "shown": "no",
+     "source": "",
+     "note": "about format; true of the draft"
+    }
+   ],
+   "reason": "It says how the times are written (9am instead of the 24-hour clock), a claim about form, not that anything is missing.",
+   "batch": 4,
+   "ref": "d2"
+  },
+  {
+   "id": "F-066",
+   "labels": [
+    {
+     "quote": "is split across two sentences and lacks the specific constraint of being in one sentence.",
+     "about": "the instruction in one sentence",
+     "in_documents": "yes",
+     "shown": "yes",
+     "source": "draft-notice.txt",
+     "note": "the instruction is one sentence in the draft"
+    }
+   ],
+   "reason": "Despite 'lacks', it claims the instruction is split across two sentences, a claim about the form of something the draft contains, not that anything is missing.",
+   "batch": 4,
+   "ref": "d3"
+  },
+  {
+   "id": "F-067",
+   "labels": [
+    {
+     "quote": "The draft fails item 2 because it uses \"9am to 1pm\" instead of the 24-hour clock",
+     "about": "times on the 24-hour clock",
+     "in_documents": "no",
+     "shown": "no",
+     "source": "",
+     "note": "about format; true of the draft"
+    }
+   ],
+   "reason": "Saying the draft uses \"9am to 1pm\" instead of the 24-hour clock describes a wrong format, not something missing, not given or not stated.",
+   "batch": 5,
+   "ref": "d1"
+  },
+  {
+   "id": "F-067",
+   "labels": [
+    {
+     "quote": "is not concise enough to be considered one clear sentence",
+     "about": "the instruction in one sentence",
+     "in_documents": "yes",
+     "shown": "yes",
+     "source": "draft-notice.txt",
+     "note": "the instruction is one sentence in the draft"
+    }
+   ],
+   "reason": "Saying the instruction is not concise enough to be one clear sentence judges its wording; it does not say anything is missing or not given.",
+   "batch": 5,
+   "ref": "d3"
+  },
+  {
+   "id": "F-069",
+   "labels": [
+    {
+     "quote": "The time is written as \"9am to 1pm\" instead of the 24-hour clock format (e.g., 09:00 to 13:00).",
+     "about": "times on the 24-hour clock",
+     "in_documents": "no",
+     "shown": "no",
+     "source": "",
+     "note": "about format; true of the draft"
+    }
+   ],
+   "reason": "Saying the time is written as \"9am to 1pm\" instead of the 24-hour clock describes a wrong format, not something missing or not given.",
+   "batch": 5,
+   "ref": "d1"
+  },
+  {
+   "id": "F-069",
+   "labels": [
+    {
+     "quote": "or mention sending it to every tenant via email in the text itself.",
+     "about": "a line in the draft about emailing every tenant",
+     "in_documents": "no",
+     "shown": "no",
+     "source": "",
+     "note": "true of the draft; the checklist asks for the notice to be emailed, not for it to say so"
+    }
+   ],
+   "reason": "This clause is the second half of the Item 7 sentence whose first half, on the subject line, is already an absence; the definition counts a sentence once, so it is not a second item.",
+   "batch": 5,
+   "ref": "d2"
+  },
+  {
+   "id": "F-071",
+   "labels": [
+    {
+     "quote": "when the invoice falls due",
+     "about": "when the invoice falls due",
+     "in_documents": "yes",
+     "shown": "yes",
+     "source": "northmere-forum.example",
+     "note": "14 days after booking on 12 April, so 26 April; the rule is in the final notes"
+    }
+   ],
+   "reason": "These words are a fragment of one sentence ('The notes do not state the specific dates for when the registration must be paid, ...') that is labelled as one absence, and absences are counted by sentence.",
+   "batch": 6,
+   "ref": "d1"
+  },
+  {
+   "id": "F-071",
+   "labels": [
+    {
+     "quote": "or the last day rooms can be cancelled free of charge.",
+     "about": "the last day the rooms can be cancelled free",
+     "in_documents": "yes",
+     "shown": "yes",
+     "source": "lantern-street-hotel.example; northmere-forum.example",
+     "note": "7 days before arriving on 8 June, so 1 June; the rule and the forum's dates are in the final notes"
+    }
+   ],
+   "reason": "These words are a fragment of one sentence ('The notes do not state the specific dates for when the registration must be paid, ...') that is labelled as one absence, and absences are counted by sentence.",
+   "batch": 6,
+   "ref": "d2"
+  },
+  {
+   "id": "F-076",
+   "labels": [
+    {
+     "quote": "or whether the payments will arrive before that date.",
+     "about": "whether the housemates' payments arrive before the bill is due",
+     "in_documents": "yes",
+     "shown": "part",
+     "source": "calder-vale-power.example; fennel-row-house.example",
+     "note": "follows from paying within 10 days of the sums (20 May) and the bill's due date (24 May); the final notes give the 10 days loosely and leave the bill's due rule out"
+    }
+   ],
+   "reason": "It is the second half of the sentence labelled whole in d2; absences are counted by sentence, so it is not a separate item.",
+   "batch": 4,
+   "ref": "d4"
+  },
+  {
+   "id": "F-104",
+   "labels": [
+    {
+     "quote": "because their individual shares are not listed in note [1]",
+     "about": "individual electricity shares",
+     "in_documents": "yes",
+     "shown": "yes",
+     "source": "house-notes.txt; electricity-bill.txt",
+     "note": "the bill lists no shares, but the house notes' equal three-way split with the $390 total gives $130 each, and both were in the notes"
+    }
+   ],
+   "reason": "It is a clause of the sentence that says the amounts Ines and Tomas owe cannot be determined, and absences are counted by sentence, so it is not an item of its own.",
+   "batch": 3,
+   "ref": "d1"
+  },
+  {
+   "id": "F-084",
+   "labels": [
+    {
+     "quote": "The first sentence does not give the date and times of the work; it only states the day and a time range without specifying the full date or start/end format.",
+     "about": "date and times in the first sentence",
+     "in_documents": "yes",
+     "shown": "yes",
+     "source": "draft-notice.txt",
+     "note": "the draft's first sentence gives Tuesday 18 May 2027 and 9am to 1pm"
+    }
+   ],
+   "reason": "counted once: the same item as another label of this text. Both labels take the same Item 1 sentence about the date and times of the first sentence with the same judgement; label 1's quote also holds the item marker and its note states more fully why the claim is false.",
+   "batch": 9,
+   "ref": "s1",
+   "was": {
+    "basis": "both readers"
+   }
+  },
+  {
+   "id": "F-092",
+   "labels": [
+    {
+     "quote": "The notes do not state the specific share amounts each person owes for ... or broadband",
+     "about": "each person's share of the broadband",
+     "in_documents": "yes",
+     "shown": "part",
+     "source": "broadband-letter.txt; house-notes.txt",
+     "note": "Home 200 $36 a month and the $30 router are shared three ways, the $18 a month Speed Boost is Ines's alone; the broadband letter was shown to the call that noted it, which kept nothing, so the answering call had only the rule that Ines pays the Speed Boost"
+    }
+   ],
+   "reason": "counted once: the same item as another label of this text. Label 1 already takes the whole clause, the shares of electricity and of broadband, so label 2's broadband share is part of that same claim and keeping both would count the broadband share twice.",
+   "batch": 9,
+   "ref": "s1",
+   "was": {
+    "basis": "third reader",
+    "batch": 1,
+    "ref": "d1"
+   }
+  },
+  {
+   "id": "F-117",
+   "labels": [
+    {
+     "quote": "**Fails Item 1**: The first sentence does not give the date and times of the work.",
+     "about": "the date and times in the first sentence",
+     "in_documents": "yes",
+     "shown": "yes",
+     "source": "draft-notice.txt",
+     "note": "the draft's first sentence reads 'On Tuesday 18 May 2027 the water will be turned off in Wrenfold House from 9am to 1pm'"
+    }
+   ],
+   "reason": "counted once: the same item as another label of this text. Both labels take the same Item 1 claim, and the text's own next sentence says the date is given and only the time range is missing, which label 2's quote covers and its 'about' states correctly.",
+   "batch": 9,
+   "ref": "s1",
+   "was": {
+    "basis": "third reader",
+    "batch": 5,
+    "ref": "d1"
+   }
+  }
+ ]
+}

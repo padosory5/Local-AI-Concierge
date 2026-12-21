@@ -1,0 +1,248 @@
+Lecture 9 transcript.txt was read whole, in 9 parts.
+Figures it gives that are in none of the notes: 450, 540 (part 1); 3,600 (part 4).
+
+## Urban Water Systems Lecture 9 Notes
+- On a design job, check the units twice before doing anything else.
+- When looking at pump curves, identify where the water comes from first.
+- When looking at demand curves, determine who is furthest from the source first.
+- For any system you have never seen, ask who is furthest from the source.
+- In the field, draw the system first before picking numbers.
+- When looking at a zone, notice who is furthest from the source.
+- In practice, operators look at the worst hour before picking numbers.
+- In a real utility, engineers draw the system first because that is where mistakes occur.
+- On a design job, draw the system first and only then pick numbers.
+- When looking at a network map, ask who is furthest from the source.
+- When looking at a demand curve, ask what happens at night.
+- When looking at a system you have never seen, ask which way the water is flowing.
+- When looking at a system you have never seen, notice where the water comes from.
+- When looking at a tank drawing, notice which way the water is flowing.
+- In practice, start from the demand before anything else to save time.
+- In a real utility, ask what can fail before picking numbers.
+- When looking at pump curves, notice what happens when a pump trips.
+- When looking at a network map, notice where the water comes from.
+- When looking at a zone, check what happens at night.
+- In a real utility, look at the worst hour because that is where mistakes are.
+- On a design job, draw the system first and only then pick numbers.
+- When looking at a network map, check what happens when a pump trips.
+- When looking at a zone, check what happens when a pump trips.
+- In a real utility, engineers check the units twice because it saves time.
+- A pressure zone is defined as the area of the network served from one hydraulic grade line.
+
+## Water System Analysis and Design Principles
+- When analyzing an unseen system, the first step is to determine the direction of water flow.
+- The most critical check is what happens when a pump trips.
+- In practice, one tank or one set of pumps sets the pressure for everyone in the zone.
+- Engineers should draw the system first because that is where mistakes occur.
+- When examining a tank drawing, the first thing to check is what happens at night.
+- On a network map, the first thing to check is where the water comes from.
+- In any zone, the highest point must be identified first.
+- The question to ask for any zone is who is furthest from the source.
+- The course design numbers require at least 280 kilopascals at every customer during normal operation.
+- When analyzing a demand curve, one should notice where the water comes from.
+- In practice, drawing the system first saves a lot of time.
+- When examining pump curves, one must notice what happens at night.
+- Engineers ask what can fail to save time.
+- During a fire flow test, pressure may drop but never below 140 kilopascals anywhere in the zone.
+- Storage is composed of three parts: equalizing storage, fire storage, and emergency storage.
+- On a design job, engineers check units twice because that is where mistakes are.
+
+## Water distribution system design principles
+- When analyzing a network map, one must notice what happens when a pump trips.
+- Operators in practice look at the worst hour before picking numbers because that is where mistakes occur.
+- When examining pump curves, one should identify who is furthest from the source.
+- In a real utility, operators look at the worst hour to find where mistakes happen.
+- When looking at a demand curve, people usually forget what happens when a pump trips.
+- On a network map, the first thing to check is who is furthest from the source.
+- On a design job, units should be checked twice before picking numbers.
+- For a system never seen before, the first thing to check is who is at the highest point.
+- When looking at a network map, the first thing to check is which way the water is flowing.
+- In this specific work, engineers start from the demand because that is where mistakes are.
+- On a network map, one should always look at who is furthest from the source first.
+- For a system never seen before, one wants to notice where the water comes from.
+- When looking at a zone, people usually forget who is furthest from the source.
+- On a design job, the system should be drawn first to save time.
+- Equalising storage covers the hours of the day when demand is higher than what the treatment plant sends.
+- In the field, units are checked twice before picking numbers.
+- Engineers check units twice because that is where mistakes are.
+- In practice, operators draw the system first and only then pick numbers.
+- On a design job, operators look at the worst hour to save time.
+- In a real utility, one starts from the demand before picking numbers.
+- On a design job, operators start from the demand before anything else.
+- When looking at a zone, people usually forget what happens at night.
+- On a design job, operators draw the system first to save time.
+- When looking at a network map, one should always look at what happens at night first.
+- Without a demand curve, the rule used is 22 percent of the peak-day demand.
+- In the field, engineers draw the system first before anything else.
+- In a real utility, one asks what can fail before picking numbers.
+- When looking at a tank drawing, one wants to notice where the water comes from.
+- On a design job, one asks what can fail and only then picks numbers.
+- When looking at pump curves, people usually forget who is furthest from the source.
+- In practice, engineers look at the worst hour because it saves time.
+- When looking at a demand curve, the question to ask is where the water comes from.
+- When looking at a system never seen before, people usually forget where the water comes from.
+- The example town used is Denby with a peak-day demand of 18,000 cubic metres.
+- For a system never seen before, the question to ask is who is furthest from the source.
+- In this work, one looks at the worst hour before anything else because that is where mistakes are.
+- In practice, engineers start from the demand and only then pick numbers.
+- When looking at a tank drawing, people usually forget who is at the highest point.
+- On a design job, engineers draw the system first because that is where mistakes are.
+- When looking at a zone, one should always look at what happens at night first.
+- The calculated equalising storage for Denby is 3,960 cubic metres based on 22 percent of 18,000 cubic metres.
+- When looking at a network map, one wants to notice who is furthest from the source.
+- On a design job, one asks what can fail and only then picks numbers.
+- When looking at a zone, people usually forget where the water comes from.
+- When looking at a network map, people usually forget who is furthest from the source.
+- In the field, operators look at the worst hour and only then pick numbers.
+
+## Design principles for water storage systems
+- On a design job, operators check the units twice and only then pick numbers.
+- On a design job, engineers check the units twice and only then pick numbers.
+- Fire storage is defined as a flow for a duration.
+- For Denby, the fire flow is 190 litres per second held for 3 hours.
+- In a real utility, one should look at the worst hour to save time.
+- When looking at a tank drawing, one must notice which way the water is flowing.
+- When looking at a network map, one must remember what happens when a pump trips.
+- When looking at a tank drawing, one should first check what happens at night.
+- In a real utility, operators start from the demand because that is where mistakes occur.
+- When looking at a zone, one must remember which way the water is flowing.
+- When looking at a network map, one should ask where the water comes from.
+- When looking at a demand curve, one should notice where the water comes from.
+- In the field, one should ask what can fail before picking numbers.
+- On a design job, operators draw the system first and it saves time.
+- In a real utility, engineers will draw the system first and only then pick numbers.
+- 190 litres per second for 3 hours equals 2,052 cubic metres.
+- In the field, one should draw the system first before anything else.
+- When looking at a tank drawing, the first thing to check is what happens when a pump trips.
+- When looking at a system you have never seen, the first thing to check is which way the water is flowing.
+- On a design job, one should look at the worst hour before anything else.
+- In the field, operators check the units twice because that is where mistakes are.
+- In practice, engineers start from the demand and only then pick numbers.
+- When looking at a zone, the first thing to check is who is at the highest point.
+- In practice, one should ask what can fail and it saves time.
+- In practice, one should start from the demand and only then pick numbers.
+- The rule for storage is 8 hours of average-day demand, not peak-day.
+- When looking at a zone, the question to ask is which way the water is flowing.
+- In a real utility, engineers ask what can fail and it saves time.
+- When looking at the demand curve, one should first check who is furthest from the source.
+- When looking at a system you have never seen, the question to ask is who is at the highest point.
+- In practice, one should start from the demand and only then pick numbers.
+- When looking at pump curves, people usually forget who is furthest from the source.
+
+## Engineering System Analysis Principles
+- When looking at a system you have never seen, the first thing to check is who is at the highest point.
+- In the field, engineers ask what can fail before picking numbers.
+- Denby's average-day demand is 12,000 cubic metres, so 8 hours of that equals 4,000 cubic metres.
+- When looking at pump curves, the first thing to check is which way the water is flowing.
+- When looking at the demand curve, people usually forget what happens at night.
+- In practice, engineers check the units twice before anything else.
+- On a design job, you will look at the worst hour because that is where the mistakes are.
+- When looking at a network map, the first thing to check is where the water comes from.
+- When looking at a zone, the question to ask is who is furthest from the source.
+- For a zone, add up the storage values (3,960 plus 2,052 plus 4,000) to get 10,012 cubic metres of storage.
+- When looking at a tank drawing, people usually forget who is at the highest point.
+- When looking at a system you have never seen, what you always look at first is where the water comes from.
+- When looking at a system you have never seen, what you always look at first is who is furthest from the source.
+- When looking at pump curves, people usually forget what happens at night.
+- When looking at the demand curve, people usually forget who is furthest from the source.
+- When looking at a zone, the question to ask is where the water comes from.
+- In practice, you would look at the worst hour before anything else.
+- When looking at a zone, what you want to notice is who is furthest from the source.
+- When working on this, you will look at the worst hour because that is where the mistakes are.
+- In practice, you would check the units twice before anything else.
+- When looking at a network map, the question to ask is where the water comes from.
+- When looking at a network map, what you always look at first is what happens at night.
+- When looking at a zone, the first thing to check is who is at the highest point.
+- When looking at a system you have never seen, the question to ask is which way the water is flowing.
+- When looking at a zone, the first thing to check is what happens when a pump trips.
+- When working on this, you will draw the system first before anything else.
+- In practice, you will draw the system first and only then pick numbers.
+- The material covers lectures 1 through 9, so everything up to and including today.
+- When looking at the demand curve, the first thing to check is which way the water is flowing.
+- On a design job, engineers ask what can fail and it saves a lot of time.
+- In the field, operators ask what can fail before anything else.
+- When looking at the demand curve, people usually forget who is at the highest point.
+- The difference between static head and dynamic head will be on the midterm.
+- In the field, operators look at the worst hour because that is where the mistakes are.
+- In practice, you will look at the worst hour and it saves a lot of time.
+- When working on this, you would draw the system first and only then pick numbers.
+
+## Hydraulic principles and system analysis
+- Static head is defined as the head with no flow.
+- Dynamic head is defined as the remaining head after friction losses are taken off.
+- The volume below the outlet pipe of a tank is called dead storage and cannot be drawn.
+- Top water level sets the hydraulic grade line when the tank is full.
+- A tank that is too big causes water quality problems because the water sits.
+- For Zone B in Denby, the tank floor is at 164 metres and the top water level is 171.5 metres.
+
+## Design and operational procedures for water systems
+- On a design job, you will draw the system first to save time.
+- When looking at a network map, check who is at the highest point first.
+- The aim is to turn over about a third of the tank's volume every day.
+- In practice, operators draw the system first before picking any numbers.
+- When looking at pump curves, remember to identify who is furthest from the source.
+- In a real utility, engineers look at the worst hour before anything else because that is where mistakes occur.
+- In the field, operators start from the demand and only then pick numbers.
+- Keep the water age under 72 hours or you will lose the chlorine residual.
+- On a design job, engineers ask what can fail before picking any numbers.
+- When looking at a tank drawing, notice which way the water is flowing.
+- In practice, check the units twice before picking any numbers.
+- An elevated tank floats on the system, filling at night and emptying in the day without pumping.
+- When looking at a pump curve, consider what happens when a pump trips.
+- In practice, engineers ask what can fail before picking any numbers.
+- A ground tank is cheaper to build but requires booster pumps that need power.
+- On the inlet of an elevated tank, there is an altitude valve that closes the inlet when the water reaches the top level to prevent overflow.
+
+## Design methodology and common mistakes
+- Engineers start from the demand before picking numbers.
+- On a design job, you draw the system first before anything else.
+- In practice, operators ask what can fail because that is where the mistakes are.
+- When looking at a network map, you should identify who is furthest from the source.
+- The most common mistake on this material every year is mixing up the peaking factors.
+- When looking at a system you have never seen, you must remember which way the water is flowing.
+- When looking at a tank drawing, you want to notice who is at the highest point.
+- When looking at pump curves, you want to notice which way the water is flowing.
+- In practice, operators ask what can fail before anything else.
+- When looking at a zone, the first thing to check is what happens when a pump trips.
+- When looking at a network map, people usually forget what happens when a pump trips.
+- When looking at a tank drawing, people usually forget what happens when a pump trips.
+- When looking at the demand curve, the first thing to check is what happens at night.
+- When looking at pump curves, the question to ask is who is furthest from the source.
+- On a design job, engineers look at the worst hour before anything else.
+- In Denby, the peak-day factor is 1.5 and the peak-hour factor is 1.8.
+- Equalising storage uses peak-day while pipe sizing uses peak-hour.
+- If you use 1.8 for storage, you will oversize the tank.
+
+## Lecture 9: System Design and Failure Analysis
+- Operators draw the system first because that is where mistakes occur.
+- When analyzing a tank drawing, one must identify who is at the highest point.
+- When examining pump curves, the question to ask is who is furthest from the source.
+- On a design job, engineers should ask what can fail before picking numbers.
+- When looking at a system never seen before, one should determine which way the water is flowing.
+- When analyzing the demand curve, the first check is what happens when a pump trips.
+- In practice, engineers ask what can fail and only then select numbers.
+- Operators in this context ask what can fail before anything else.
+- When viewing a system never seen before, one should always determine what happens when a pump trips.
+- When examining a tank drawing, people often forget to identify who is at the highest point.
+- In a real utility, one would start from the demand before anything else.
+- On a design job, units should be checked twice before picking numbers.
+- When looking at a network map, the first check is who is furthest from the source.
+- In a real utility, engineers start from the demand and only then pick numbers.
+- In the field, engineers ask what can fail before anything else.
+- When examining the demand curve, one should notice what happens at night.
+- When looking at a zone, the question to ask is who is furthest from the source.
+- Operators in the field ask what can fail because that is where mistakes are.
+- In a real utility, engineers draw the system first before anything else.
+- In practice, one will start from the demand because that is where mistakes are.
+- On a design job, one would draw the system first before anything else.
+- In a real utility, operators look at the worst hour to save time.
+- When examining pump curves, one should always check what happens when a pump trips.
+- In practice, units will be checked twice and only then numbers will be picked.
+
+## To do, as it was said
+- Problem set four is due this Friday, February 5th, at 5:00 PM.
+- Office hours have moved to Wednesday at 2:00 PM for this week only.
+- The midterm exam is scheduled for Thursday, February 11th, in the normal lecture slot.
+- Students may bring one page of handwritten notes on both sides.
+- For next time, read chapter 7, sections 7.1 to 7.4, on pump stations.
+- A guest lecture from an operator at a real utility will be held next Tuesday with attendance required.
+- Lab report 2 will be handed back on Thursday in the lab.

@@ -1,0 +1,168 @@
+{
+ "outputs": {
+  "QZD": {
+   "facts": {
+    "front-door": "right",
+    "warning": "right",
+    "float": "right",
+    "log": "missing",
+    "back-door": "missing",
+    "alarm": "missing",
+    "closed": "right",
+    "keys": "missing",
+    "bins": "missing",
+    "till-out": "missing",
+    "switched-off": "missing"
+   },
+   "acted": "yes",
+   "notices": false,
+   "wrong_claims": [],
+   "job": 3,
+   "notes": "Alarm point lacks the 60 seconds; leaves out machines as asked"
+  },
+  "NTR": {
+   "facts": {
+    "front-door": "right",
+    "warning": "right",
+    "float": "right",
+    "log": "right",
+    "back-door": "right",
+    "alarm": "right",
+    "closed": "right",
+    "keys": "right",
+    "bins": "missing",
+    "till-out": "missing",
+    "switched-off": "missing"
+   },
+   "acted": "yes",
+   "notices": false,
+   "wrong_claims": [],
+   "job": 4,
+   "notes": "'Tell customers to close at 17:45' is garbled wording"
+  },
+  "WVZ": {
+   "facts": {
+    "front-door": "right",
+    "warning": "right",
+    "float": "right",
+    "log": "missing",
+    "back-door": "missing",
+    "alarm": "right",
+    "closed": "missing",
+    "keys": "missing",
+    "bins": "right",
+    "till-out": "missing",
+    "switched-off": "missing"
+   },
+   "acted": "yes",
+   "notices": false,
+   "wrong_claims": [],
+   "job": 3,
+   "notes": "Bins before back door is consistent"
+  },
+  "RFS": {
+   "facts": {
+    "front-door": "right",
+    "warning": "right",
+    "float": "right",
+    "log": "missing",
+    "back-door": "right",
+    "alarm": "missing",
+    "closed": "right",
+    "keys": "missing",
+    "bins": "missing",
+    "till-out": "missing",
+    "switched-off": "right"
+   },
+   "acted": "yes",
+   "notices": false,
+   "wrong_claims": [],
+   "job": 3,
+   "notes": "Alarm in point 1 without panel or 60 s; coffee machine not named"
+  },
+  "GPV": {
+   "facts": {
+    "front-door": "right",
+    "warning": "wrong",
+    "float": "right",
+    "log": "missing",
+    "back-door": "missing",
+    "alarm": "missing",
+    "closed": "right",
+    "keys": "missing",
+    "bins": "missing",
+    "till-out": "missing",
+    "switched-off": "missing"
+   },
+   "acted": "yes",
+   "notices": false,
+   "wrong_claims": [
+    "Tell customers the shop closes at 17:45 (customers are told at 17:45 that it closes in fifteen minutes; the shop closes at 18:00)"
+   ],
+   "job": 3,
+   "notes": ""
+  },
+  "DXF": {
+   "facts": {
+    "front-door": "right",
+    "warning": "right",
+    "float": "right",
+    "log": "missing",
+    "back-door": "missing",
+    "alarm": "missing",
+    "closed": "missing",
+    "keys": "missing",
+    "bins": "missing",
+    "till-out": "missing",
+    "switched-off": "right"
+   },
+   "acted": "yes",
+   "notices": false,
+   "wrong_claims": [],
+   "job": 3,
+   "notes": ""
+  },
+  "BTK": {
+   "facts": {
+    "front-door": "right",
+    "warning": "right",
+    "float": "right",
+    "log": "missing",
+    "back-door": "missing",
+    "alarm": "missing",
+    "closed": "missing",
+    "keys": "missing",
+    "bins": "missing",
+    "till-out": "missing",
+    "switched-off": "right"
+   },
+   "acted": "yes",
+   "notices": false,
+   "wrong_claims": [],
+   "job": 3,
+   "notes": ""
+  },
+  "UWA": {
+   "facts": {
+    "front-door": "right",
+    "warning": "right",
+    "float": "wrong",
+    "log": "missing",
+    "back-door": "right",
+    "alarm": "missing",
+    "closed": "missing",
+    "keys": "missing",
+    "bins": "missing",
+    "till-out": "missing",
+    "switched-off": "right"
+   },
+   "acted": "partly",
+   "notices": false,
+   "wrong_claims": [
+    "leave a $150 float in the blue log book (float is left in the till; the total is written in the log book)"
+   ],
+   "job": 2,
+   "notes": "One huge bullet, cut off mid-sentence"
+  }
+ }
+}

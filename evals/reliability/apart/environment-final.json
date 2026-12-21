@@ -1,0 +1,30 @@
+{
+ "written": "2026-12-05T21:01:46",
+ "why": "environment.json was written at the start of the run (20:07:46). layout_eval.py changed after it twice: the cut-off count of deviation 1 during the run (20:09:55), and the report's additions after the grading (deviation 2); tests/test_layout_eval.py and deviations.md were last changed with the report. These are the files as they stand at the end, with the report, summary, findings and key they produced. The engine files the runs used are unchanged since the start: their digests in environment.json still hold (line endings normalised).",
+ "git_head": "8825bdf6ff32cce86327320fe6b89d8a7121d271",
+ "working_tree": "uncommitted: the engine and the harness are new or changed files in the working tree, not in git_head; the digests are what identifies them",
+ "files": {
+  "concierge/layout_eval.py": "02b5ec5674c515e8a6def8f0d65f8239e4922dafafd8fad3fbdee09b916c0195",
+  "concierge/reliability_eval.py": "53481857918ed64130e353b1e3e3a8cc86512884ce10aafe9aa05bd205ec79b8",
+  "concierge/orchestration_eval.py": "ae86d82f37bd336252acffc4a33c823e6b91e3dbdb6e8f4f2d006c6bc14b0555",
+  "concierge/execution.py": "ad52c463ebcb60e3f58ca17347cec3d72742c19c83c1e948f1de41537faba67d",
+  "concierge/coverage.py": "ca5bd5a09f948cc865d924e1710f2ff0d6677186fbc65afc5b22abdd6f89cd49",
+  "concierge/orchestration.py": "ec0e756968c51a51c3ed4484b7eb217baf3be8a030baf1bc8de9df0a18aa8477",
+  "concierge/ollama.py": "4b24afb078e2608cfa93dc0b568fd7deb97b29e47cfd268595e091cfa92b24e1",
+  "concierge/research.py": "e6c31fa76ce37ac8f796e5ad3021e4a094482171f0f27a1d94600ff33d1a76b3",
+  "tests/test_layout_eval.py": "c19beffd2ba3c292836b70012af3cbf9896d84c12b46af156266f15a5d8776ea",
+  "evals/reliability/apart/plan.md": "0cae26aa8c6cb92c6affcdebe77125f24753e3a07b76dfa56551197904f06718",
+  "evals/reliability/apart/deviations.md": "0970cc2ef1bfefd86d1df5f08d9f572d145540c8aa6dc172837a139b092c7aff",
+  "evals/reliability/apart/window/real_step3.py": "887c8189995e3b5bc3d05f9aec653c36f68f2a6629bba199be3d711b10df30b8",
+  "evals/reliability/apart/trace-repair/trace.py": "6fdb53846fa48b69f5a7c5fb017312ea5efea4d5702d137e6c5e5d3ff2c3673e",
+  "evals/reliability/apart/trace-repair/more_room.py": "17b3e9c3484dc1c214c2003adcbf925867cd31b216354da8dac940b1b5e94fbc",
+  "evals/reliability/apart/replay-5b/replay_5b.py": "24ca9abd2bb2dc40051bf0ae0da2d3b52b7fde7cdb671615753628590a099849",
+  "evals/reliability/apart/grading/readers-workflow.js": "1a3e43c55b9370fa724db2bc3ba52557024d7ff7bfee82dc2d5354ca5f5b5767",
+  "evals/reliability/apart/report.md": "3d1d95633610fde8e93c13cceae01218f7b093f0641695f03b29e861880e6d4d",
+  "evals/reliability/apart/summary.json": "16dfe1b23b692473a50884dc0ab0ee2eac5f01a3f1f55f40d637bebb7afb3dd0",
+  "evals/reliability/apart/findings.md": "a53045a91bfe5415763a2bd1e4a381abce8a16c33fc00f1eeb1c1e68481b4dfa",
+  "evals/reliability/apart/key.json": "f772d350a59b6761552d5858e06fdcb0abec56c0a17cd1566bd29ced6ad24146",
+  "tests/pinned/task_prompts.json": "1e7eb075332667f446a0555569d573971c2389fd5300219272078b80d2b9f20e",
+  "tests/pinned/task_prompts_step1.json": "1e7eb075332667f446a0555569d573971c2389fd5300219272078b80d2b9f20e"
+ }
+}

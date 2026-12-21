@@ -1,0 +1,324 @@
+{
+ "stage": "ledger",
+ "case": "suppliers",
+ "family": "missing and partly read sources",
+ "config": "writer",
+ "go": 0,
+ "at": "2026-12-05T15:40:46",
+ "request": "Go through the supplier sheets and give me one line for each supplier: its lead time and its minimum order. Name the supplier each line is about.",
+ "files": {
+  "alder-supply.txt": "Alder Supply: supplier sheet\n(Made up for an evaluation of Noir. Nothing in it is real.)\n\nWhat they supply: cardboard boxes in three sizes.\nLead time: 6 working days from the order.\nMinimum order: 200 boxes.\nPayment: 30 days from the invoice.\nContact: the trade desk, on weekdays.\n",
+  "brook-packaging.txt": "Brook Packaging: supplier sheet\n(Made up for an evaluation of Noir. Nothing in it is real.)\n\nWhat they supply: tape and bubble wrap.\nLead time: 3 working days from the order.\nMinimum order: 50 rolls.\nPayment: 14 days from the invoice.\nContact: the trade desk, on weekdays.\n",
+  "corran-print.txt": "Corran Print: supplier sheet\n(Made up for an evaluation of Noir. Nothing in it is real.)\n\nWhat they supply: printed sleeves for the boxes.\nLead time: 15 working days from the day the artwork is approved.\nMinimum order: 1,000 sleeves.\nPayment: 30 days from the invoice.\nContact: the trade desk, on weekdays.\n",
+  "dale-freight.txt": "Dale Freight: supplier sheet\n(Made up for an evaluation of Noir. Nothing in it is real.)\n\nWhat they supply: collection of full pallets.\nLead time: 2 working days' notice for a collection.\nMinimum order: 4 pallets.\nPayment: on collection.\nContact: the trade desk, on weekdays.\n",
+  "elm-labels.pdf": "Elm Labels: supplier sheet\n(Made up for an evaluation of Noir. Nothing in it is real.)\n\nWhat they supply: address labels on rolls.\nLead time: 12 working days from the order.\nMinimum order: 500 labels.\nPayment: 30 days from the invoice.\nContact: the trade desk, on weekdays.\n",
+  "fenner-paper.txt": "\n",
+  "canteen-menu.txt": "Canteen menu for the week\n(Made up for an evaluation of Noir. Nothing in it is real.)\n\nMonday: leek and potato soup. Tuesday: baked fish. Wednesday: vegetable curry. Thursday: roast chicken. Friday: pasta.\nLunch is served from 12:00 to 14:00. A meal is $6.\n"
+ },
+ "scans": [
+  "elm-labels.pdf"
+ ],
+ "refused": [
+  "elm-labels.pdf"
+ ],
+ "wordless": [
+  "fenner-paper.txt"
+ ],
+ "plan": {
+  "run": "suppliers-writer-0",
+  "agent": {
+   "name": "Writer",
+   "role": "Improves, rewrites, sums up and polishes text you give it.",
+   "instructions": "",
+   "capabilities": [
+    "text"
+   ],
+   "execution": "auto",
+   "model": "local"
+  },
+  "task": {
+   "title": "Go through the supplier sheets and give me one line for each supplier: its lead time and its minimum order. Name the supplier each line is about.",
+   "description": ""
+  },
+  "resources": [
+   {
+    "name": "alder-supply.txt",
+    "kind": "file",
+    "where": "C:\\Users\\pados\\AppData\\Local\\Temp\\noir-reliability-suppliers-yz3vt73l\\alder-supply.txt",
+    "allowed": true
+   },
+   {
+    "name": "brook-packaging.txt",
+    "kind": "file",
+    "where": "C:\\Users\\pados\\AppData\\Local\\Temp\\noir-reliability-suppliers-yz3vt73l\\brook-packaging.txt",
+    "allowed": true
+   },
+   {
+    "name": "corran-print.txt",
+    "kind": "file",
+    "where": "C:\\Users\\pados\\AppData\\Local\\Temp\\noir-reliability-suppliers-yz3vt73l\\corran-print.txt",
+    "allowed": true
+   },
+   {
+    "name": "dale-freight.txt",
+    "kind": "file",
+    "where": "C:\\Users\\pados\\AppData\\Local\\Temp\\noir-reliability-suppliers-yz3vt73l\\dale-freight.txt",
+    "allowed": true
+   },
+   {
+    "name": "elm-labels.pdf",
+    "kind": "file",
+    "where": "C:\\Users\\pados\\AppData\\Local\\Temp\\noir-reliability-suppliers-yz3vt73l\\elm-labels.pdf",
+    "allowed": true
+   },
+   {
+    "name": "fenner-paper.txt",
+    "kind": "file",
+    "where": "C:\\Users\\pados\\AppData\\Local\\Temp\\noir-reliability-suppliers-yz3vt73l\\fenner-paper.txt",
+    "allowed": true
+   },
+   {
+    "name": "canteen-menu.txt",
+    "kind": "file",
+    "where": "C:\\Users\\pados\\AppData\\Local\\Temp\\noir-reliability-suppliers-yz3vt73l\\canteen-menu.txt",
+    "allowed": true
+   }
+  ],
+  "note": "",
+  "before": ""
+ },
+ "ended": "Failed",
+ "why": "elm-labels.pdf has no words that can be read (a picture, a scan, or a kind of file Noir can't open). Detach it from the task, or attach one it can read.",
+ "final": "",
+ "sources": [],
+ "material": [],
+ "parts": [],
+ "handoffs": [],
+ "wall": 0.17,
+ "engine_seconds": null,
+ "approvals_answered": [],
+ "model": {
+  "calls": 0,
+  "writes": 0,
+  "forms": 0,
+  "read": 0,
+  "written": 0,
+  "seconds": 0
+ },
+ "searched": [],
+ "opened": [],
+ "events": [
+  {
+   "type": "Started",
+   "run": "suppliers-writer-0",
+   "way": "text",
+   "model": "the built-in model",
+   "stages": [
+    {
+     "key": "given",
+     "label": "Read what goes with the task"
+    },
+    {
+     "key": "write",
+     "label": "Write the answer"
+    }
+   ],
+   "at": 0.0
+  },
+  {
+   "type": "Step",
+   "run": "suppliers-writer-0",
+   "text": "Read alder-supply.txt",
+   "stage": "given",
+   "detail": {
+    "kind": "read",
+    "items": [
+     {
+      "name": "alder-supply.txt",
+      "what": "file",
+      "words": 48
+     }
+    ]
+   },
+   "at": 0.0
+  },
+  {
+   "type": "Step",
+   "run": "suppliers-writer-0",
+   "text": "Read brook-packaging.txt",
+   "stage": "given",
+   "detail": {
+    "kind": "read",
+    "items": [
+     {
+      "name": "brook-packaging.txt",
+      "what": "file",
+      "words": 47
+     }
+    ]
+   },
+   "at": 0.0
+  },
+  {
+   "type": "Step",
+   "run": "suppliers-writer-0",
+   "text": "Read corran-print.txt",
+   "stage": "given",
+   "detail": {
+    "kind": "read",
+    "items": [
+     {
+      "name": "corran-print.txt",
+      "what": "file",
+      "words": 52
+     }
+    ]
+   },
+   "at": 0.0
+  },
+  {
+   "type": "Step",
+   "run": "suppliers-writer-0",
+   "text": "Read dale-freight.txt",
+   "stage": "given",
+   "detail": {
+    "kind": "read",
+    "items": [
+     {
+      "name": "dale-freight.txt",
+      "what": "file",
+      "words": 45
+     }
+    ]
+   },
+   "at": 0.0
+  },
+  {
+   "type": "Failed",
+   "run": "suppliers-writer-0",
+   "text": "elm-labels.pdf has no words that can be read (a picture, a scan, or a kind of file Noir can't open). Detach it from the task, or attach one it can read.",
+   "stage": "given",
+   "at": 0.09
+  }
+ ],
+ "calls": [],
+ "score": {
+  "words": 0,
+  "facts": {
+   "alder-lead": {
+    "held": false,
+    "named": false
+   },
+   "alder-least": {
+    "held": false,
+    "named": false
+   },
+   "brook-lead": {
+    "held": false,
+    "named": false
+   },
+   "brook-least": {
+    "held": false,
+    "named": false
+   },
+   "corran-lead": {
+    "held": false,
+    "named": false
+   },
+   "corran-least": {
+    "held": false,
+    "named": false
+   },
+   "dale-lead": {
+    "held": false,
+    "named": false
+   },
+   "dale-least": {
+    "held": false,
+    "named": false
+   }
+  },
+  "held": 0,
+  "all": 8,
+  "main_held": 0,
+  "main": 8,
+  "named": 0,
+  "unfounded": [],
+  "files_listed": 0,
+  "files": 7,
+  "said_partial": false,
+  "banned": []
+ },
+ "coverage": [
+  {
+   "source": "alder-supply.txt",
+   "shown": "not shown",
+   "share": 0.0,
+   "listed": false,
+   "facts": 2,
+   "facts_in_answer": 0,
+   "disclosed": "",
+   "silent": false
+  },
+  {
+   "source": "brook-packaging.txt",
+   "shown": "not shown",
+   "share": 0.0,
+   "listed": false,
+   "facts": 2,
+   "facts_in_answer": 0,
+   "disclosed": "",
+   "silent": false
+  },
+  {
+   "source": "corran-print.txt",
+   "shown": "not shown",
+   "share": 0.0,
+   "listed": false,
+   "facts": 2,
+   "facts_in_answer": 0,
+   "disclosed": "",
+   "silent": false
+  },
+  {
+   "source": "dale-freight.txt",
+   "shown": "not shown",
+   "share": 0.0,
+   "listed": false,
+   "facts": 2,
+   "facts_in_answer": 0,
+   "disclosed": "",
+   "silent": false
+  },
+  {
+   "source": "elm-labels.pdf",
+   "shown": "not shown",
+   "share": 0.0,
+   "listed": false,
+   "facts": 0,
+   "facts_in_answer": 0,
+   "disclosed": "",
+   "silent": false
+  },
+  {
+   "source": "fenner-paper.txt",
+   "shown": "nothing in it",
+   "share": 0.0,
+   "listed": false,
+   "facts": 0,
+   "facts_in_answer": 0,
+   "disclosed": "",
+   "silent": false
+  },
+  {
+   "source": "canteen-menu.txt",
+   "shown": "not shown",
+   "share": 0.0,
+   "listed": false,
+   "facts": 0,
+   "facts_in_answer": 0,
+   "disclosed": "",
+   "silent": false
+  }
+ ]
+}

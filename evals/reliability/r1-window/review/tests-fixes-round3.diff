@@ -1,0 +1,103 @@
+--- a/tests/workspace_states.js (after the second round)
++++ b/tests/workspace_states.js
+@@ -322,6 +322,8 @@
+     bar: buttons(top[0]).map((one) => ({ label: one.label, disabled: one.disabled, title: one.title || "" })),
+     note: find(top[0], (one) => one.cls === "review-note").flatMap(buttons).map((one) => one.label),
+     box: find(top[0], (one) => one.tag === "input").map((one) => one.value)[0] ?? null,
++    // The tabs shown as chosen: the version's, and Result or Before and after where there are both.
++    pressed: find(all, (one) => one.tag === "button" && one.attrs["aria-pressed"] === "true").map(words),
+     banners: find(all, (one) => one.cls === "banner").map(words) };
+ }
+ 
+--- a/tests/test_workspace_states.py (after the second round)
++++ b/tests/test_workspace_states.py
+@@ -823,6 +823,8 @@
+     end = steps[-1]
+     assert end["status"] == "created" and end["versions"] == [] and end["inReview"] is None
+     assert [one["kind"] for one in end["attention"]] == ["unassigned"]
++    # Its Space went too: it is not told to assign an agent, which nobody could do there.
++    assert end["canStart"] == {"ok": False, "why": GONE_SPACE}
+ 
+ 
+ def test_a_task_whose_space_went_with_the_sample_data_is_not_offered_a_start_that_cannot_be_made(tmp_path):
+@@ -902,3 +904,80 @@
+     gone = steps[-2]["onPage"]
+     assert steps[-3]["onPage"]["box"] == "Shorter." and gone["box"] is None and gone["note"] == []
+     assert steps[-1]["answer"] == {"pressed": False} and steps[-1]["toasts"] == [] and steps[-1]["status"] == "review"
++
++
++# ------------------------------------------------------------ what the third look found (19 December 2026)
++
++REWRITTEN = FIRST + [{"do": "sendBack", "note": "Shorter."}, hear(finished("The fare is 88 dollars.", **SHORTER))]
++ON_PAGE = lambda step: (step["onPage"]["version"], step["onPage"]["status"])  # noqa: E731
++
++
++@pytest.mark.parametrize("leaves", [True, False], ids=["from elsewhere", "on the page"])
++def test_review_with_no_version_named_opens_on_the_version_that_waits_and_not_a_tab_picked_earlier(tmp_path, leaves):
++    # "Review" under "Ready for your review" opened the earlier version whose tab had been picked on another visit.
++    steps, _ = play(tmp_path, REWRITTEN + [{"do": "go"}, {"do": "press", "where": "page", "label": "Version 1"}] + ([{"do": "leave"}] if leaves else []) + [{"do": "go"}], drawn=True)
++    picked = steps[-3] if leaves else steps[-2]
++    assert ON_PAGE(picked) == ("v1", "An earlier version")
++    assert ON_PAGE(steps[-1]) == ("v2", "To review") and set(steps[-1]["drew"]) == {"v2"}
++
++
++def test_asking_again_for_the_version_being_rewritten_keeps_it_held_so_the_page_moves_on_when_it_is_over(tmp_path):
++    # Asked for by its id a second time while it was rewritten, the page let go of it and stayed on it for good.
++    steps, _ = play(tmp_path, FIRST + [{"do": "go", "version": "v1"}] + SEND + [{"do": "go", "version": "v1"}, hear(finished("The fare is 88 dollars.", **SHORTER))], drawn=True)
++    assert set(steps[-2]["drew"]) == {"v1"}
++    assert steps[-1]["drew"][-1] == "v2" and ON_PAGE(steps[-1]) == ("v2", "To review")
++
++
++@pytest.mark.parametrize("named", [True, False], ids=["by its route", "as the page's own choice"])
++def test_asking_again_for_the_version_on_the_page_leaves_its_open_box_alone(tmp_path, named):
++    # Open on its card, or its output's block, shut the box the user was writing in.
++    there = [{"do": "go", "version": "v1"}] if named else [{"do": "go"}]
++    steps, _ = play(tmp_path, FIRST + there + SEND[:2] + [{"do": "go", "version": "v1"}], drawn=True)
++    assert (steps[-1]["onPage"]["version"], steps[-1]["onPage"]["box"], steps[-1]["onPage"]["note"]) == ("v1", "Shorter.", ["Cancel", "Send back"])
++    _, cut = ran_out()
++    steps, _ = play(tmp_path, [{"do": "run", "key": "writer"}, hear(cut)] + there + BOX + [{"do": "write", "note": "Only the fare."}, {"do": "go", "version": "v1"}], drawn=True)
++    assert (steps[-1]["onPage"]["version"], steps[-1]["onPage"]["box"], steps[-1]["onPage"]["note"]) == ("v1", "Only the fare.", ["Cancel", "Try again"])
++
++
++def test_another_version_asked_for_by_its_id_opens_on_its_result_and_shuts_the_box_of_the_one_left(tmp_path):
++    again = [{"do": "sendBack", "note": "Shorter still."}, hear(finished("88 dollars.", note="Shorter still.", before="x"))]
++    steps, _ = play(tmp_path, REWRITTEN + again + [{"do": "go", "version": "v3"}, {"do": "press", "where": "page", "label": "Before and after"},
++                                                   {"do": "press", "where": "bar", "label": "Send back"}, {"do": "write", "note": "One word."}, {"do": "go", "version": "v2"}, {"do": "go"}], drawn=True)
++    compared, other, back = steps[-3], steps[-2], steps[-1]
++    assert "Before and after" in compared["onPage"]["pressed"] and compared["onPage"]["box"] == "One word."
++    assert other["onPage"]["version"] == "v2" and "Result" in other["onPage"]["pressed"] and "Before and after" not in other["onPage"]["pressed"]
++    assert (back["onPage"]["version"], back["onPage"]["box"]) == ("v3", None)
++
++
++def test_a_fresh_try_that_ends_before_the_engine_answers_leaves_no_box_with_a_note_the_page_no_longer_holds(tmp_path):
++    # The same race as a send-back's. The engine's own events for an answer cut before its first word: it tells no
++    # words, and words are what bring a later draw, so the draw at the run's end is the last one the store asks for.
++    _, cut = ran_out()
++    _, again = given(Full((1164, 2932), pieces=()), end=INCOMPLETE, resources=[TRIP], note="Only the fare.")
++    assert [one["type"] for one in again if one["type"] in ("Text", "Incomplete")] == ["Incomplete"]
++    steps, _ = play(tmp_path, [{"do": "run", "key": "writer"}, hear(cut), {"do": "go"}] + BOX + [{"do": "write", "note": "Only the fare."}, {"do": "press", "where": "note", "label": "Try again", "early": again}], drawn=True)
++    over = steps[-1]
++    assert over["status"] == "incomplete" and [one["state"] for one in over["versions"]] == ["incomplete", "incomplete"]
++    assert (over["onPage"]["box"], over["onPage"]["note"]) == (None, [])
++
++
++def test_the_real_app_tells_the_review_page_and_draws_again_when_the_route_is_the_same():
++    # The harness plays a stand-in for the app. These are the two lines of the real one that it stands in for; the
++    # real window's play (evals/reliability/r1-window/after-review/real_window_round2.py) is what presses them.
++    review = (WEB / "app.js").read_text(encoding="utf-8").split("const review = ")[1].split("};")[0]
++    assert "window.noir.review.ask(taskId, versionId);" in review and "if (route === to) render(); else go(to);" in review
++
++
++def test_the_introduction_offers_no_review_of_a_result_that_is_gone(tmp_path):
++    # "Open the review" led to "This task has no result to review yet." once the approved version was deleted.
++    steps, _ = play(tmp_path, FIRST + [{"do": "approve"}, {"do": "deleteVersion", "version": "v1"}])
++    assert "Open the review" in steps[1]["introWords"] and "Open the review" in steps[2]["introWords"]
++    assert "You approved it." in steps[-1]["introWords"] and "Open the review" not in steps[-1]["introWords"]
++
++
++def test_the_panel_of_a_run_whose_unfinished_answer_was_deleted_does_not_say_it_ended_without_one(tmp_path):
++    _, cut = ran_out()
++    steps, _ = play(tmp_path, [{"do": "run", "key": "writer"}, hear(cut), {"do": "deleteVersion", "version": "v1"}])
++    (card,) = steps[-1]["says"]
++    assert card["foot"] == "Incomplete: ran out of room"
++    assert "ended without a result" not in card["panel"] and "What it wrote before it ran out of room was deleted afterwards" in card["panel"]

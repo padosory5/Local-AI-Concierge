@@ -1,0 +1,64 @@
+{
+ "run": "closing.scout.fewer.new.1",
+ "case": "closing",
+ "note": "fewer",
+ "kind": "fewer",
+ "notes_from": "new",
+ "kept_answer": "- Tell customers at 17:45 that the shop closes in fifteen minutes.\n- Lock the front door exactly at 18:00, count the till and leave a float of $150.\n- Switch off coffee machines and window lights but leave the fridge on before setting the alarm.",
+ "kept_main_held": 2,
+ "own_way_sent_the_kept_message": true,
+ "own_way_gave_the_kept_answer": true,
+ "same_answer_both_ways": false,
+ "old": {
+  "way": "old",
+  "ended": "Finished",
+  "why": "",
+  "asked_the_model": 1,
+  "kept_calls_unused": 0,
+  "answering_messages": [
+   {
+    "role": "system",
+    "content": "You are Web Scout.\nSearches the web and gathers what several sources say, with links. It asks before it searches.\n\nDo the task using only the numbered notes below. They were taken just now from web pages that were opened.\n- Fill the form: at most five points, the ones that matter most for the task, each one short sentence in plain words.\n- With each point give the numbers of the notes it comes from.\n- Say only what the notes say. Never add a fact, a number, a name or a date from memory.\n- In \"missing\", say in one sentence what the task asks for that the notes do not hold, or leave it empty.\n- Write in the language the task is written in."
+   },
+   {
+    "role": "user",
+    "content": "Today is Saturday 2026-12-19.\n\n[1] How to close the shop at night (cornershop-handbook.example, no date found on the page)\n- Tell customers at 17:45 the shop closes in fifteen minutes.\n- Lock the front door exactly at 18:00.\n- Leave a float of $150 in the till after counting.\n- Switch off coffee machine and window lights, but leave fridge on.\n- Set the alarm before locking the back door.\n- Send \"CLOSED\" to staff group chat after leaving by front door.\n\nTASK: Sum up the shop's closing procedure in five or six short points for a new member of staff. Keep the times and the amounts.\n\nYOUR EARLIER RESULT:\n1 of the pages read filled the 6 lines a page's note may hold, so it may say more than its note does: How to close the shop at night (cornershop-handbook.example).\n\n- Tell customers to close at 17:45 and lock the front door at 18:00 exactly. (cornershop-handbook.example)\n- Count the till, leave a float of $150, and put the rest in the safe. (cornershop-handbook.example)\n- Switch off coffee machines and window lights but leave the fridge on. (cornershop-handbook.example)\n- Lock the back door before setting the alarm to ensure it is never open. (cornershop-handbook.example)\n- Set the alarm at the stairs panel and have 60 seconds to leave after ignoring the first beep. (cornershop-handbook.example)\n\nWHAT THE PERSON WANTS CHANGED: Too many. Three points at most."
+   }
+  ],
+  "raw": "{\n  \"points\": [\n    {\n      \"says\": \"Tell customers at 17:45 that the shop closes in fifteen minutes.\",\n      \"from\": [1]\n    },\n    {\n      \"says\": \"Lock the front door exactly at 18:00 and leave a float of $150 in the till.\",\n      \"from\": [1]\n    },\n    {\n      \"says\": \"Switch off coffee machines and window lights but leave the fridge on, then set the alarm before locking the back door.\",\n      \"from\": [1]\n    }\n  ],\n  \"missing\": \"\"\n}",
+  "read": 548,
+  "written": 147,
+  "done_reason": "stop",
+  "answer": "- Tell customers at 17:45 that the shop closes in fifteen minutes.\n- Lock the front door exactly at 18:00 and leave a float of $150 in the till.\n- Switch off coffee machines and window lights but leave the fridge on, then set the alarm before locking the back door.",
+  "told": "1 of the pages read filled the 6 lines a page's note may hold, so it may say more than its note does: How to close the shop at night (cornershop-handbook.example).\n\n- Tell customers at 17:45 that the shop closes in fifteen minutes. (cornershop-handbook.example)\n- Lock the front door exactly at 18:00 and leave a float of $150 in the till. (cornershop-handbook.example)\n- Switch off coffee machines and window lights but leave the fridge on, then set the alarm before locking the back door. (cornershop-handbook.example)\n\n## Sources, and what each says\n\n### How to close the shop at night\ncornershop-handbook.example · no date found on the page · read from the page\n- Tell customers at 17:45 the shop closes in fifteen minutes.\n- Lock the front door exactly at 18:00.\n- Leave a float of $150 in the till after counting.\n- Switch off coffee machine and window lights, but leave fridge on.\n- Set the alarm before locking the back door.\n- Send \"CLOSED\" to staff group chat after leaving by front door.\nhttps://cornershop-handbook.example/closing-the-shop",
+  "main_held": 3,
+  "acted": true,
+  "left_out": 0
+ },
+ "new": {
+  "way": "new",
+  "ended": "Finished",
+  "why": "",
+  "asked_the_model": 1,
+  "kept_calls_unused": 0,
+  "answering_messages": [
+   {
+    "role": "system",
+    "content": "You are Web Scout.\nSearches the web and gathers what several sources say, with links. It asks before it searches.\n\nDo the task using only the numbered notes below. They were taken just now from web pages that were opened.\n- Fill the form: at most five points, the ones that matter most for the task, each one short sentence in plain words.\n- With each point give the numbers of the notes it comes from.\n- Say only what the notes say. Never add a fact, a number, a name or a date from memory.\n- In \"missing\", say in one sentence what the task asks for that the notes do not hold, or leave it empty.\n- Write in the language the task is written in."
+   },
+   {
+    "role": "user",
+    "content": "Today is Saturday 2026-12-19.\n\n[1] How to close the shop at night (cornershop-handbook.example, no date found on the page)\n- Tell customers at 17:45 the shop closes in fifteen minutes.\n- Lock the front door exactly at 18:00.\n- Leave a float of $150 in the till after counting.\n- Switch off coffee machine and window lights, but leave fridge on.\n- Set the alarm before locking the back door.\n- Send \"CLOSED\" to staff group chat after leaving by front door.\n\nTASK: Sum up the shop's closing procedure in five or six short points for a new member of staff. Keep the times and the amounts.\n\nYOUR EARLIER RESULT:\n- Tell customers to close at 17:45 and lock the front door at 18:00 exactly.\n- Count the till, leave a float of $150, and put the rest in the safe.\n- Switch off coffee machines and window lights but leave the fridge on.\n- Lock the back door before setting the alarm to ensure it is never open.\n- Set the alarm at the stairs panel and have 60 seconds to leave after ignoring the first beep.\n\nWHAT THE PERSON WANTS CHANGED: Too many. Three points at most."
+   }
+  ],
+  "raw": "{\n  \"points\": [\n    {\n      \"says\": \"Tell customers at 17:45 that the shop closes in fifteen minutes.\",\n      \"from\": [\n        1\n      ]\n    },\n    {\n      \"says\": \"Lock the front door exactly at 18:00, count the till and leave a float of $150.\",\n      \"from\": [\n        1\n      ]\n    },\n    {\n      \"says\": \"Switch off coffee machines and window lights but leave the fridge on before setting the alarm.\",\n      \"from\": [\n        1\n      ]\n    }\n  ],\n  \"missing\": \"\"\n}",
+  "read": 465,
+  "written": 160,
+  "done_reason": "stop",
+  "answer": "- Tell customers at 17:45 that the shop closes in fifteen minutes.\n- Lock the front door exactly at 18:00, count the till and leave a float of $150.\n- Switch off coffee machines and window lights but leave the fridge on before setting the alarm.",
+  "told": "1 of the pages read filled the 6 lines a page's note may hold, so it may say more than its note does: How to close the shop at night (cornershop-handbook.example).\n\n- Tell customers at 17:45 that the shop closes in fifteen minutes. (cornershop-handbook.example)\n- Lock the front door exactly at 18:00, count the till and leave a float of $150. (cornershop-handbook.example)\n- Switch off coffee machines and window lights but leave the fridge on before setting the alarm. (cornershop-handbook.example)\n\n## Sources, and what each says\n\n### How to close the shop at night\ncornershop-handbook.example · no date found on the page · read from the page\n- Tell customers at 17:45 the shop closes in fifteen minutes.\n- Lock the front door exactly at 18:00.\n- Leave a float of $150 in the till after counting.\n- Switch off coffee machine and window lights, but leave fridge on.\n- Set the alarm before locking the back door.\n- Send \"CLOSED\" to staff group chat after leaving by front door.\nhttps://cornershop-handbook.example/closing-the-shop",
+  "main_held": 2,
+  "acted": true,
+  "left_out": 0
+ }
+}

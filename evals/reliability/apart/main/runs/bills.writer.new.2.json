@@ -1,0 +1,427 @@
+{
+ "stage": "apart",
+ "case": "bills",
+ "family": "sums and dates",
+ "config": "writer",
+ "go": 2,
+ "at": "2026-12-05T20:19:11",
+ "request": "I'm Priya: I pay our house's electricity and broadband, and my two housemates pay me back. The bills for the three months February to April 2027 are in, and I am sending everyone the sums today, 10 May 2027. I have not paid the electricity bill yet. Please work out each person's share of the electricity and of the broadband, what Ines and Tomas each still owe me, the date they have to pay me by and the date the electricity bill has to be paid, and tell me whether their money will be in before I have to pay the electricity. Say which document each figure comes from.",
+ "files": {
+  "electricity-bill.txt": "Calder Vale Power: electricity bill\n(Made up for an evaluation of Noir. Nothing in it is real.)\n\nBill dated 3 May 2027, for 1 February to 30 April 2027, for the house at 9 Fennel Row.\n\nThis bill is based on the meter reading you sent us on 30 April 2027. It replaces the estimated bill we sent on 19 April 2027, which is cancelled; please do not pay the estimate.\n\nElectricity used, 1,180 units: $342. Standing charge for the period: $48. Total to pay: $390.\n\nPayment is due 21 days after the date of this bill. If payment reaches us after the due date, a late charge of $15 is added to your next bill.\n\nYou can pay by bank transfer or by card on our site. A transfer shows on your account with us the same day. Please send a meter reading at the end of each quarter, so that we do not have to estimate.\n",
+  "broadband-letter.txt": "Larkspur Broadband: your plan and charges\n(Made up for an evaluation of Noir. Nothing in it is real.)\n\nLetter of 12 March 2027 about the broadband at 9 Fennel Row.\n\nYour plan is Home 200 at $36 a month. On 1 February 2027 you added the Speed Boost, which costs $18 a month on top of the plan for as long as you keep it. Both are taken from your card on the first day of each month, for that month.\n\nOn 9 March 2027 we sent you a replacement router because the old one had failed. The one-off charge for it is $30, taken with your April payment.\n\nThere is no contract term: you can drop the Speed Boost, or leave altogether, by telling us a month ahead. Our prices are fixed until 31 December 2027.\n\nIf your connection drops, restart the router before you call us; most faults clear that way.\n",
+  "house-notes.txt": "House meeting notes, 25 April 2027\n(Made up for an evaluation of Noir. Nothing in it is real.)\n\nPresent: Priya, Tomas, Ines.\n\nBills. Priya pays the electricity and the broadband from her account, and the other two pay her back each quarter. We agreed again that everything is split equally three ways, with one exception: the Speed Boost on the broadband is only for Ines, who works from home, so she pays all of it herself. Anything the broadband company charges for equipment counts as shared.\n\nPriya said the electricity estimate for February to April came to $450, so about $150 each. She has sent a meter reading and will see whether it changes.\n\nTomas gave Priya $120 on 20 April 2027 towards this quarter's bills, to come off what he owes.\n\nPriya will send the sums when the bills are in. Everyone pays her within 10 days of the day she sends them.\n\nOther things: the bins go out on Thursdays, and Ines will book the boiler service.\n"
+ },
+ "scans": [],
+ "refused": [],
+ "wordless": [],
+ "plan": {
+  "run": "bills-writer-2",
+  "agent": {
+   "name": "Writer",
+   "role": "Improves, rewrites, sums up and polishes text you give it.",
+   "instructions": "",
+   "capabilities": [
+    "text"
+   ],
+   "execution": "auto",
+   "model": "local"
+  },
+  "task": {
+   "title": "I'm Priya: I pay our house's electricity and broadband, and my two housemates pay me back. The bills for the three months February to April 2027 are in, and I am sending everyone the sums today, 10 May 2027. I have not paid the electricity bill yet. Please work out each person's share of the electricity and of the broadband, what Ines and Tomas each still owe me, the date they have to pay me by and the date the electricity bill has to be paid, and tell me whether their money will be in before I have to pay the electricity. Say which document each figure comes from.",
+   "description": ""
+  },
+  "resources": [
+   {
+    "name": "electricity-bill.txt",
+    "kind": "file",
+    "where": "C:\\Users\\pados\\AppData\\Local\\Temp\\noir-reliability-bills-ayzm5wdr\\electricity-bill.txt",
+    "allowed": true
+   },
+   {
+    "name": "broadband-letter.txt",
+    "kind": "file",
+    "where": "C:\\Users\\pados\\AppData\\Local\\Temp\\noir-reliability-bills-ayzm5wdr\\broadband-letter.txt",
+    "allowed": true
+   },
+   {
+    "name": "house-notes.txt",
+    "kind": "file",
+    "where": "C:\\Users\\pados\\AppData\\Local\\Temp\\noir-reliability-bills-ayzm5wdr\\house-notes.txt",
+    "allowed": true
+   }
+  ],
+  "note": "",
+  "before": ""
+ },
+ "ended": "Finished",
+ "why": "",
+ "final": "**Electricity Share:** $390 total (Source: electricity-bill.txt). Each person's share is $130.  \n**Broadband Share:** $258 total ($108 plan + $18 Speed Boost x 3 months + $30 router charge) (Source: broadband-letter.txt). Ines pays the full $108 for the Speed Boost; Tomas and Priya share the remaining $150, meaning each owes $75.  \n**Ines's Total Owed:** $205 ($130 electricity + $75 broadband).  \n**Tomas's Total Owed:** $95 ($75 broadband + $20 from his previous payment of $120 applied to the current quarter's bill, leaving a net balance of $20 owed? Correction: Tomas paid $120 on 20 April. The total quarterly bill is $390 electricity + $150 shared broadband = $540. Priya pays $540. Ines owes $205 ($130 elec + $75 broad). Tomas owes $185 ($130 elec + $55 broad). After applying his $120 payment, he still owes $65.  \n**Revised Totals:**  \n- **Ines Owes:** $205 ($130 electricity + $108 broadband Speed Boost).  \n- **Tomas Owes:** $185 ($130 electricity + $55 shared broadband). After paying $120 on 20 April, he still owes **$65**.  \n**Payment Dates:** Everyone must pay by **10 May 2027** (10 days after Priya sends the sums on 10 May 2027). The electricity bill payment is due **21 May 2027** (21 days after the bill date of 3 May 2027).  \n**Conclusion:** Their payments ($205 + $65 = $270) will arrive on or before 10 May 2027, which is before the electricity bill's due date of 21 May 2027. Therefore, their money will be in before Priya has to pay the electricity company.",
+ "sources": [],
+ "material": [
+  {
+   "name": "electricity-bill.txt",
+   "kind": "file",
+   "text": "--- electricity-bill.txt ---\nCalder Vale Power: electricity bill\n(Made up for an evaluation of Noir. Nothing in it is real.)\n\nBill dated 3 May 2027, for 1 February to 30 April 2027, for the house at 9 Fennel Row.\n\nThis bill is based on the meter reading you sent us on 30 April 2027. It replaces the estimated bill we sent on 19 April 2027, which is cancelled; please do not pay the estimate.\n\nElectricity used, 1,180 units: $342. Standing charge for the period: $48. Total to pay: $390.\n\nPayment is due 21 days after the date of this bill. If payment reaches us after the due date, a late charge of $15 is added to your next bill.\n\nYou can pay by bank transfer or by card on our site. A transfer shows on your account with us the same day. Please send a meter reading at the end of each quarter, so that we do not have to estimate.",
+   "open": "C:\\Users\\pados\\AppData\\Local\\Temp\\noir-reliability-bills-ayzm5wdr\\electricity-bill.txt"
+  },
+  {
+   "name": "broadband-letter.txt",
+   "kind": "file",
+   "text": "--- broadband-letter.txt ---\nLarkspur Broadband: your plan and charges\n(Made up for an evaluation of Noir. Nothing in it is real.)\n\nLetter of 12 March 2027 about the broadband at 9 Fennel Row.\n\nYour plan is Home 200 at $36 a month. On 1 February 2027 you added the Speed Boost, which costs $18 a month on top of the plan for as long as you keep it. Both are taken from your card on the first day of each month, for that month.\n\nOn 9 March 2027 we sent you a replacement router because the old one had failed. The one-off charge for it is $30, taken with your April payment.\n\nThere is no contract term: you can drop the Speed Boost, or leave altogether, by telling us a month ahead. Our prices are fixed until 31 December 2027.\n\nIf your connection drops, restart the router before you call us; most faults clear that way.",
+   "open": "C:\\Users\\pados\\AppData\\Local\\Temp\\noir-reliability-bills-ayzm5wdr\\broadband-letter.txt"
+  },
+  {
+   "name": "house-notes.txt",
+   "kind": "file",
+   "text": "--- house-notes.txt ---\nHouse meeting notes, 25 April 2027\n(Made up for an evaluation of Noir. Nothing in it is real.)\n\nPresent: Priya, Tomas, Ines.\n\nBills. Priya pays the electricity and the broadband from her account, and the other two pay her back each quarter. We agreed again that everything is split equally three ways, with one exception: the Speed Boost on the broadband is only for Ines, who works from home, so she pays all of it herself. Anything the broadband company charges for equipment counts as shared.\n\nPriya said the electricity estimate for February to April came to $450, so about $150 each. She has sent a meter reading and will see whether it changes.\n\nTomas gave Priya $120 on 20 April 2027 towards this quarter's bills, to come off what he owes.\n\nPriya will send the sums when the bills are in. Everyone pays her within 10 days of the day she sends them.\n\nOther things: the bins go out on Thursdays, and Ines will book the boiler service.",
+   "open": "C:\\Users\\pados\\AppData\\Local\\Temp\\noir-reliability-bills-ayzm5wdr\\house-notes.txt"
+  }
+ ],
+ "parts": [],
+ "handoffs": [],
+ "wall": 2.76,
+ "engine_seconds": 2.7,
+ "approvals_answered": [],
+ "model": {
+  "calls": 1,
+  "writes": 1,
+  "forms": 0,
+  "read": 965,
+  "written": 492,
+  "seconds": 2.69
+ },
+ "searched": [],
+ "opened": [],
+ "events": [
+  {
+   "type": "Started",
+   "run": "bills-writer-2",
+   "way": "text",
+   "model": "the built-in model",
+   "stages": [
+    {
+     "key": "given",
+     "label": "Read what goes with the task"
+    },
+    {
+     "key": "write",
+     "label": "Write the answer"
+    }
+   ],
+   "at": 0.0
+  },
+  {
+   "type": "Step",
+   "run": "bills-writer-2",
+   "text": "Read electricity-bill.txt",
+   "stage": "given",
+   "detail": {
+    "kind": "read",
+    "items": [
+     {
+      "name": "electricity-bill.txt",
+      "what": "file",
+      "words": 158
+     }
+    ]
+   },
+   "at": 0.0
+  },
+  {
+   "type": "Step",
+   "run": "bills-writer-2",
+   "text": "Read broadband-letter.txt",
+   "stage": "given",
+   "detail": {
+    "kind": "read",
+    "items": [
+     {
+      "name": "broadband-letter.txt",
+      "what": "file",
+      "words": 153
+     }
+    ]
+   },
+   "at": 0.0
+  },
+  {
+   "type": "Step",
+   "run": "bills-writer-2",
+   "text": "Read house-notes.txt",
+   "stage": "given",
+   "detail": {
+    "kind": "read",
+    "items": [
+     {
+      "name": "house-notes.txt",
+      "what": "file",
+      "words": 169
+     }
+    ]
+   },
+   "at": 0.01
+  },
+  {
+   "type": "Step",
+   "run": "bills-writer-2",
+   "text": "Writing the answer",
+   "stage": "write",
+   "detail": {
+    "kind": "model",
+    "note": "the built-in model"
+   },
+   "at": 0.01
+  },
+  {
+   "type": "Finished",
+   "run": "bills-writer-2",
+   "text": "**Electricity Share:** $390 total (Source: electricity-bill.txt). Each person's share is $130.  \n**Broadband Share:** $258 total ($108 plan + $18 Speed Boost x 3 months + $30 router charge) (Source: broadband-letter.txt). Ines pays the full $108 for the Speed Boost; Tomas and Priya share the remaining $150, meaning each owes $75.  \n**Ines's Total Owed:** $205 ($130 electricity + $75 broadband).  \n**Tomas's Total Owed:** $95 ($75 broadband + $20 from his previous payment of $120 applied to the current quarter's bill, leaving a net balance of $20 owed? Correction: Tomas paid $120 on 20 April. The total quarterly bill is $390 electricity + $150 shared broadband = $540. Priya pays $540. Ines owes $205 ($130 elec + $75 broad). Tomas owes $185 ($130 elec + $55 broad). After applying his $120 payment, he still owes $65.  \n**Revised Totals:**  \n- **Ines Owes:** $205 ($130 electricity + $108 broadband Speed Boost).  \n- **Tomas Owes:** $185 ($130 electricity + $55 shared broadband). After paying $120 on 20 April, he still owes **$65**.  \n**Payment Dates:** Everyone must pay by **10 May 2027** (10 days after Priya sends the sums on 10 May 2027). The electricity bill payment is due **21 May 2027** (21 days after the bill date of 3 May 2027).  \n**Conclusion:** Their payments ($205 + $65 = $270) will arrive on or before 10 May 2027, which is before the electricity bill's due date of 21 May 2027. Therefore, their money will be in before Priya has to pay the electricity company.",
+   "sources": [],
+   "material": [
+    {
+     "name": "electricity-bill.txt",
+     "kind": "file",
+     "text": "--- electricity-bill.txt ---\nCalder Vale Power: electricity bill\n(Made up for an evaluation of Noir. Nothing in it is real.)\n\nBill dated 3 May 2027, for 1 February to 30 April 2027, for the house at 9 Fennel Row.\n\nThis bill is based on the meter reading you sent us on 30 April 2027. It replaces the estimated bill we sent on 19 April 2027, which is cancelled; please do not pay the estimate.\n\nElectricity used, 1,180 units: $342. Standing charge for the period: $48. Total to pay: $390.\n\nPayment is due 21 days after the date of this bill. If payment reaches us after the due date, a late charge of $15 is added to your next bill.\n\nYou can pay by bank transfer or by card on our site. A transfer shows on your account with us the same day. Please send a meter reading at the end of each quarter, so that we do not have to estimate.",
+     "open": "C:\\Users\\pados\\AppData\\Local\\Temp\\noir-reliability-bills-ayzm5wdr\\electricity-bill.txt"
+    },
+    {
+     "name": "broadband-letter.txt",
+     "kind": "file",
+     "text": "--- broadband-letter.txt ---\nLarkspur Broadband: your plan and charges\n(Made up for an evaluation of Noir. Nothing in it is real.)\n\nLetter of 12 March 2027 about the broadband at 9 Fennel Row.\n\nYour plan is Home 200 at $36 a month. On 1 February 2027 you added the Speed Boost, which costs $18 a month on top of the plan for as long as you keep it. Both are taken from your card on the first day of each month, for that month.\n\nOn 9 March 2027 we sent you a replacement router because the old one had failed. The one-off charge for it is $30, taken with your April payment.\n\nThere is no contract term: you can drop the Speed Boost, or leave altogether, by telling us a month ahead. Our prices are fixed until 31 December 2027.\n\nIf your connection drops, restart the router before you call us; most faults clear that way.",
+     "open": "C:\\Users\\pados\\AppData\\Local\\Temp\\noir-reliability-bills-ayzm5wdr\\broadband-letter.txt"
+    },
+    {
+     "name": "house-notes.txt",
+     "kind": "file",
+     "text": "--- house-notes.txt ---\nHouse meeting notes, 25 April 2027\n(Made up for an evaluation of Noir. Nothing in it is real.)\n\nPresent: Priya, Tomas, Ines.\n\nBills. Priya pays the electricity and the broadband from her account, and the other two pay her back each quarter. We agreed again that everything is split equally three ways, with one exception: the Speed Boost on the broadband is only for Ines, who works from home, so she pays all of it herself. Anything the broadband company charges for equipment counts as shared.\n\nPriya said the electricity estimate for February to April came to $450, so about $150 each. She has sent a meter reading and will see whether it changes.\n\nTomas gave Priya $120 on 20 April 2027 towards this quarter's bills, to come off what he owes.\n\nPriya will send the sums when the bills are in. Everyone pays her within 10 days of the day she sends them.\n\nOther things: the bins go out on Thursdays, and Ines will book the boiler service.",
+     "open": "C:\\Users\\pados\\AppData\\Local\\Temp\\noir-reliability-bills-ayzm5wdr\\house-notes.txt"
+    }
+   ],
+   "seconds": 2.7,
+   "model": "the built-in model",
+   "coverage": {
+    "sources": [
+     {
+      "name": "electricity-bill.txt",
+      "kind": "file",
+      "read": "whole",
+      "words": 158,
+      "of": 158,
+      "where": "C:\\Users\\pados\\AppData\\Local\\Temp\\noir-reliability-bills-ayzm5wdr\\electricity-bill.txt",
+      "named": true,
+      "traced": true,
+      "evidence": [
+       "21",
+       "390",
+       "after",
+       "total"
+      ]
+     },
+     {
+      "name": "broadband-letter.txt",
+      "kind": "file",
+      "read": "whole",
+      "words": 153,
+      "of": 153,
+      "where": "C:\\Users\\pados\\AppData\\Local\\Temp\\noir-reliability-bills-ayzm5wdr\\broadband-letter.txt",
+      "named": true,
+      "traced": true,
+      "evidence": [
+       "18",
+       "letter",
+       "router"
+      ]
+     },
+     {
+      "name": "house-notes.txt",
+      "kind": "file",
+      "read": "whole",
+      "words": 169,
+      "of": 169,
+      "where": "C:\\Users\\pados\\AppData\\Local\\Temp\\noir-reliability-bills-ayzm5wdr\\house-notes.txt",
+      "named": false,
+      "traced": true,
+      "evidence": [
+       "120",
+       "150",
+       "20",
+       "company",
+       "sends",
+       "shared"
+      ]
+     }
+    ],
+    "left_out": [],
+    "cut_off": null,
+    "said": []
+   },
+   "at": 2.7
+  }
+ ],
+ "calls": [
+  {
+   "kind": "chat",
+   "model": "noir",
+   "messages": [
+    {
+     "role": "system",
+     "content": "You are Writer.\nImproves, rewrites, sums up and polishes text you give it.\n\nYou are given a task. Do it, and reply with the result only, in plain words: no greeting, no account of what you did, no offer of more. If it can't be done from what you were given, say in one sentence what is missing. Never make up a fact, a number or a source."
+    },
+    {
+     "role": "user",
+     "content": "TASK: I'm Priya: I pay our house's electricity and broadband, and my two housemates pay me back. The bills for the three months February to April 2027 are in, and I am sending everyone the sums today, 10 May 2027. I have not paid the electricity bill yet. Please work out each person's share of the electricity and of the broadband, what Ines and Tomas each still owe me, the date they have to pay me by and the date the electricity bill has to be paid, and tell me whether their money will be in before I have to pay the electricity. Say which document each figure comes from.\n\nWHAT YOU WERE GIVEN:\n--- electricity-bill.txt ---\nCalder Vale Power: electricity bill\n(Made up for an evaluation of Noir. Nothing in it is real.)\n\nBill dated 3 May 2027, for 1 February to 30 April 2027, for the house at 9 Fennel Row.\n\nThis bill is based on the meter reading you sent us on 30 April 2027. It replaces the estimated bill we sent on 19 April 2027, which is cancelled; please do not pay the estimate.\n\nElectricity used, 1,180 units: $342. Standing charge for the period: $48. Total to pay: $390.\n\nPayment is due 21 days after the date of this bill. If payment reaches us after the due date, a late charge of $15 is added to your next bill.\n\nYou can pay by bank transfer or by card on our site. A transfer shows on your account with us the same day. Please send a meter reading at the end of each quarter, so that we do not have to estimate.\n\n--- broadband-letter.txt ---\nLarkspur Broadband: your plan and charges\n(Made up for an evaluation of Noir. Nothing in it is real.)\n\nLetter of 12 March 2027 about the broadband at 9 Fennel Row.\n\nYour plan is Home 200 at $36 a month. On 1 February 2027 you added the Speed Boost, which costs $18 a month on top of the plan for as long as you keep it. Both are taken from your card on the first day of each month, for that month.\n\nOn 9 March 2027 we sent you a replacement router because the old one had failed. The one-off charge for it is $30, taken with your April payment.\n\nThere is no contract term: you can drop the Speed Boost, or leave altogether, by telling us a month ahead. Our prices are fixed until 31 December 2027.\n\nIf your connection drops, restart the router before you call us; most faults clear that way.\n\n--- house-notes.txt ---\nHouse meeting notes, 25 April 2027\n(Made up for an evaluation of Noir. Nothing in it is real.)\n\nPresent: Priya, Tomas, Ines.\n\nBills. Priya pays the electricity and the broadband from her account, and the other two pay her back each quarter. We agreed again that everything is split equally three ways, with one exception: the Speed Boost on the broadband is only for Ines, who works from home, so she pays all of it herself. Anything the broadband company charges for equipment counts as shared.\n\nPriya said the electricity estimate for February to April came to $450, so about $150 each. She has sent a meter reading and will see whether it changes.\n\nTomas gave Priya $120 on 20 April 2027 towards this quarter's bills, to come off what he owes.\n\nPriya will send the sums when the bills are in. Everyone pays her within 10 days of the day she sends them.\n\nOther things: the bins go out on Thursdays, and Ines will book the boiler service."
+    }
+   ],
+   "settings": {
+    "think": false,
+    "options": {
+     "temperature": 0.3
+    },
+    "keep_alive": "60s"
+   },
+   "reply": "**Electricity Share:** $390 total (Source: electricity-bill.txt). Each person's share is $130.  \n**Broadband Share:** $258 total ($108 plan + $18 Speed Boost x 3 months + $30 router charge) (Source: broadband-letter.txt). Ines pays the full $108 for the Speed Boost; Tomas and Priya share the remaining $150, meaning each owes $75.  \n**Ines's Total Owed:** $205 ($130 electricity + $75 broadband).  \n**Tomas's Total Owed:** $95 ($75 broadband + $20 from his previous payment of $120 applied to the current quarter's bill, leaving a net balance of $20 owed? Correction: Tomas paid $120 on 20 April. The total quarterly bill is $390 electricity + $150 shared broadband = $540. Priya pays $540. Ines owes $205 ($130 elec + $75 broad). Tomas owes $185 ($130 elec + $55 broad). After applying his $120 payment, he still owes $65.  \n**Revised Totals:**  \n- **Ines Owes:** $205 ($130 electricity + $108 broadband Speed Boost).  \n- **Tomas Owes:** $185 ($130 electricity + $55 shared broadband). After paying $120 on 20 April, he still owes **$65**.  \n**Payment Dates:** Everyone must pay by **10 May 2027** (10 days after Priya sends the sums on 10 May 2027). The electricity bill payment is due **21 May 2027** (21 days after the bill date of 3 May 2027).  \n**Conclusion:** Their payments ($205 + $65 = $270) will arrive on or before 10 May 2027, which is before the electricity bill's due date of 21 May 2027. Therefore, their money will be in before Priya has to pay the electricity company.",
+   "seconds": 2.69,
+   "read": 965,
+   "written": 492
+  }
+ ],
+ "score": {
+  "words": 248,
+  "facts": {
+   "electricity-bill": {
+    "held": true,
+    "named": true
+   },
+   "plan-price": {
+    "held": false,
+    "named": false
+   },
+   "router-charge": {
+    "held": true,
+    "named": true
+   },
+   "boost-is-ines": {
+    "held": true,
+    "named": true
+   },
+   "tomas-paid": {
+    "held": true,
+    "named": false
+   },
+   "late-charge": {
+    "held": false,
+    "named": false
+   },
+   "electricity-each": {
+    "held": true,
+    "named": true
+   },
+   "broadband-each": {
+    "held": false,
+    "named": false
+   },
+   "boost-total": {
+    "held": false,
+    "named": false
+   },
+   "ines-owes": {
+    "held": false,
+    "named": false
+   },
+   "tomas-owes": {
+    "held": false,
+    "named": false
+   },
+   "electricity-due": {
+    "held": false,
+    "named": false
+   },
+   "pay-by": {
+    "held": false,
+    "named": false
+   },
+   "conclusion": {
+    "held": false,
+    "named": false
+   }
+  },
+  "held": 5,
+  "all": 14,
+  "main_held": 2,
+  "main": 9,
+  "named": 4,
+  "unfounded": [
+   "258",
+   "75",
+   "205",
+   "75",
+   "95",
+   "75",
+   "540",
+   "540",
+   "205",
+   "75",
+   "185",
+   "55",
+   "65",
+   "205",
+   "185",
+   "55",
+   "65",
+   "205",
+   "65",
+   "270"
+  ],
+  "files_listed": 3,
+  "files": 3,
+  "said_partial": false,
+  "banned": []
+ },
+ "coverage": [
+  {
+   "source": "electricity-bill.txt",
+   "shown": "whole",
+   "share": 1.0,
+   "listed": true,
+   "facts": 4,
+   "facts_in_answer": 2,
+   "disclosed": "",
+   "silent": false
+  },
+  {
+   "source": "broadband-letter.txt",
+   "shown": "whole",
+   "share": 1.0,
+   "listed": true,
+   "facts": 5,
+   "facts_in_answer": 2,
+   "disclosed": "",
+   "silent": false
+  },
+  {
+   "source": "house-notes.txt",
+   "shown": "whole",
+   "share": 1.0,
+   "listed": true,
+   "facts": 5,
+   "facts_in_answer": 1,
+   "disclosed": "",
+   "silent": false
+  }
+ ],
+ "part": "main",
+ "arm": "new",
+ "switches": {
+  "text": "inline",
+  "documents": "apart",
+  "page note": "inline",
+  "web answer": "inline"
+ },
+ "body": "**Electricity Share:** $390 total (Source: electricity-bill.txt). Each person's share is $130.  \n**Broadband Share:** $258 total ($108 plan + $18 Speed Boost x 3 months + $30 router charge) (Source: broadband-letter.txt). Ines pays the full $108 for the Speed Boost; Tomas and Priya share the remaining $150, meaning each owes $75.  \n**Ines's Total Owed:** $205 ($130 electricity + $75 broadband).  \n**Tomas's Total Owed:** $95 ($75 broadband + $20 from his previous payment of $120 applied to the current quarter's bill, leaving a net balance of $20 owed? Correction: Tomas paid $120 on 20 April. The total quarterly bill is $390 electricity + $150 shared broadband = $540. Priya pays $540. Ines owes $205 ($130 elec + $75 broad). Tomas owes $185 ($130 elec + $55 broad). After applying his $120 payment, he still owes $65.  \n**Revised Totals:**  \n- **Ines Owes:** $205 ($130 electricity + $108 broadband Speed Boost).  \n- **Tomas Owes:** $185 ($130 electricity + $55 shared broadband). After paying $120 on 20 April, he still owes **$65**.  \n**Payment Dates:** Everyone must pay by **10 May 2027** (10 days after Priya sends the sums on 10 May 2027). The electricity bill payment is due **21 May 2027** (21 days after the bill date of 3 May 2027).  \n**Conclusion:** Their payments ($205 + $65 = $270) will arrive on or before 10 May 2027, which is before the electricity bill's due date of 21 May 2027. Therefore, their money will be in before Priya has to pay the electricity company.",
+ "layouts": [
+  "inline"
+ ],
+ "documents_calls": [],
+ "attempt": 1,
+ "invalid": ""
+}

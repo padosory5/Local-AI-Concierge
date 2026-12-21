@@ -1,0 +1,81 @@
+===== call 1 (form), system =====
+You are Research Analyst.
+Reads the documents you choose and pulls out what matters, naming the file each point came from.
+
+Do the task using only the numbered excerpts from the person's own files below.
+- If the excerpts do not hold what the task needs, say what you could not find. Never guess.
+- Do every part of the task, in plain words, as short as it can be.
+- Answer in the language the task is written in.
+- Put the numbers of the excerpts you used in "used", never in the answer text.
+
+[1] From ashby-ward.txt:
+Ashby ward: report for the year
+(Made up for an evaluation of Noir. Nothing in it is real.)
+
+The main figure for the year: 47% of household waste was recycled, up from 41% the year before. The ward committee met 6 times during the year, and every meeting was open to residents. Minutes of each meeting were put on the notice board outside the hall within a week. 31 residents came to the open evening in the spring, a few more than the year before. Councillors held a surgery on the first Saturday of each month. Most letters to the committee were about parking near the school at the start and end of the day. The committee thanks the volunteers
+
+[2] From birchfield-ward.txt:
+Birchfield ward: report for the year
+(Made up for an evaluation of Noir. Nothing in it is real.)
+
+Councillors held a surgery on the first Saturday of each month. Most letters to the committee were about parking near the school at the start and end of the day. The committee thanks the volunteers who kept the flower beds on the main road. A leaflet about the changes to bin collections went to every household in the autumn. The play area was inspected 3 times and its swings were replaced after the summer. Grit bins were filled before the first frost, as they are every year. The footpath by the canal was closed for 3 weeks while the bank was
+
+[3] From calder-ward.txt:
+Calder ward: report for the year
+(Made up for an evaluation of Noir. Nothing in it is real.)
+
+A leaflet about the changes to bin collections went to every household in the autumn. The play area was inspected 4 times and its swings were replaced after the summer. Grit bins were filled before the first frost, as they are every year. The footpath by the canal was closed for 4 weeks while the bank was repaired. Residents asked again for a crossing by the shops, and the request has gone to the highways team. The hall's heating was serviced, and the roof will be looked at next year. A meeting about the bus timetable drew 8 questions, which were
+
+[4] From dunmore-ward.txt:
+Dunmore ward: report for the year
+(Made up for an evaluation of Noir. Nothing in it is real.)
+
+The main figure for the year: the new bus route carried 96,300 passengers in its first year. The footpath by the canal was closed for 5 weeks while the bank was repaired. Residents asked again for a crossing by the shops, and the request has gone to the highways team. The hall's heating was serviced, and the roof will be looked at next year. A meeting about the bus timetable drew 9 questions, which were passed to the operator. The allotment society reported a waiting list of 52 people. Signs at the ward's edge were cleaned and two were replaced.
+
+[5] From eastholme-ward.txt:
+Eastholme ward: report for the year
+(Made up for an evaluation of Noir. Nothing in it is real.)
+
+A meeting about the bus timetable drew 10 questions, which were passed to the operator. The allotment society reported a waiting list of 59 people. Signs at the ward's edge were cleaned and two were replaced. The committee's small grants went to 2 local groups this year. The ward committee met 10 times during the year, and every meeting was open to residents. Minutes of each meeting were put on the notice board outside the hall within a week. 59 residents came to the open evening in the spring, a few more than the year before.
+
+Councillors held
+
+[6] From fenwick-ward.txt:
+Fenwick ward: report for the year
+(Made up for an evaluation of Noir. Nothing in it is real.)
+
+The committee's small grants went to 3 local groups this year. The ward committee met 11 times during the year, and every meeting was open to residents. Minutes of each meeting were put on the notice board outside the hall within a week. 66 residents came to the open evening in the spring, a few more than the year before. Councillors held a surgery on the first Saturday of each month. Most letters to the committee were about parking near the school at the start and end of the day. The committee thanks the volunteers who kept the flower beds on
+
+[7] From greaves-ward.txt:
+Greaves ward: report for the year
+(Made up for an evaluation of Noir. Nothing in it is real.)
+
+The main figure for the year: 74 new trees were planted, against a target of 60. 73 residents came to the open evening in the spring, a few more than the year before. Councillors held a surgery on the first Saturday of each month. Most letters to the committee were about parking near the school at the start and end of the day. The committee thanks the volunteers who kept the flower beds on the main road. A leaflet about the changes to bin collections went to every household in the autumn. The play area was inspected 4 times and its swings were
+
+[8] From hollin-ward.txt:
+Hollin ward: report for the year
+(Made up for an evaluation of Noir. Nothing in it is real.)
+
+The committee thanks the volunteers who kept the flower beds on the main road. A leaflet about the changes to bin collections went to every household in the autumn. The play area was inspected 5 times and its swings were replaced
+
+[9] From hollin-ward.txt:
+were passed to the operator. The allotment society reported a waiting list of 80 people. Signs at the ward's edge were cleaned and two were replaced. The committee's small grants went to 5 local groups this year. The ward committee met 13 times during the year, and every meeting was open to residents. Minutes of each
+
+[10] From inglewood-ward.txt:
+Inglewood ward: report for the year
+(Made up for an evaluation of Noir. Nothing in it is real.)
+
+Grit bins were filled before the first frost, as they are every year. The footpath by the canal was closed for 2 weeks while the bank was repaired. Residents asked again for a crossing by the shops, and the request has gone to the highways team. The hall's heating was serviced, and the roof will be looked at next year. A meeting about the bus timetable drew 14 questions, which were passed to the operator. The allotment society reported a waiting list of 87 people. Signs at the ward's edge were cleaned and two were replaced.
+
+The committee's
+
+[11] From jarrow-hill-ward.txt:
+Jarrow Hill ward: report for the year
+(Made up for an evaluation of Noir. Nothing in it is real.)
+
+The main figure for the year: the flood defence work cost 1,260,000, against a budget of 1,100,000. The hall's heating was serviced, and the roof will be looked at next year. A meeting about the bus timetable drew 15 questions, which were passed to the operator. The allotment society reported a waiting list of 94 people. Signs at the ward's edge were cleaned and two were replaced. The committee's small grants went to 3 local groups this year. The ward committee met 15 times during the year, and every meeting was open to residents.
+
+Minutes of
+
+===== call 1 (form), user =====
+TASK: Go through the ten ward reports and give me one line for each ward with its main figure for the year. Name the ward each line is about.

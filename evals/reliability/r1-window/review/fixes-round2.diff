@@ -1,0 +1,151 @@
+--- a/concierge/ui/workspace/web/app.js (17 December)
++++ b/concierge/ui/workspace/web/app.js (after the second round)
+@@ -152,7 +152,12 @@
+ 
+   // Reading a task's result and deciding about it has a screen of its own.
+   // The review of a task, on the version it waits on, or on the version named (an incomplete run's card, an output).
+-  const review = (taskId, versionId = "") => go(versionId ? `review/${taskId}/${versionId}` : `review/${taskId}`);
++  const review = (taskId, versionId = "") => {
++    const to = versionId ? `review/${taskId}/${versionId}` : `review/${taskId}`;
++    // The review page is told which version was asked for, since asking for the same one again leaves the route as it was.
++    window.noir.review.ask(taskId, versionId);
++    if (route === to) render(); else go(to);
++  };
+ 
+   return { go, select, open, review, render, route: () => route, selected: () => chosen };
+ })();
+--- a/concierge/ui/workspace/web/guide.js (17 December)
++++ b/concierge/ui/workspace/web/guide.js (after the second round)
+@@ -50,7 +50,9 @@
+       return [
+         at.result ? el("div", "draft", window.noir.reading.lead(at.result.text)) : null,
+         ...from.slice(0, 4).map((source) => el("div", "source", el("b", "", source.quote || source.path), source.quote ? el("span", "", `  ${source.path}`) : null)),
+-        el("p", "part-quiet", `${how} ${at.task.status === "review" ? "It is waiting for your review: open it to approve it or send it back." : "You approved it."}`.trim()),
++        // Sending back needs somebody to write it again: with nobody assigned the card does not offer it.
++        el("p", "part-quiet", `${how} ${at.task.status !== "review" ? "You approved it." : store.assignee(at.task.id) ? "It is waiting for your review: open it to approve it or send it back."
++          : "It is waiting for your review. Nobody is assigned to it now, so it can be approved but not sent back."}`.trim()),
+       ];
+     }
+     if (at.state === "failed") return [el("p", "part-quiet bad", (at.run && at.run.error) || "It didn't finish.")];
+--- a/concierge/ui/workspace/web/ops.js (17 December)
++++ b/concierge/ui/workspace/web/ops.js (after the second round)
+@@ -323,13 +323,16 @@
+     } else if (node.key === "review") {
+       body.push(part("Your review", node.line ? el("p", "step-words", node.line) : null,
+         node.status === "upcoming" ? quiet("When the run finishes, its result waits here for you to read, approve or send back.") : null,
+-        node.status === "skipped" && !view.result ? quiet("The run ended without a result, so there is nothing to review.") : null,
++        node.status === "skipped" && !view.result && !node.gone ? quiet("The run ended without a result, so there is nothing to review.") : null,
++        // Deleted by the user: the run did end with a result, and the panel a "Result deleted" card opens says so.
++        node.gone ? quiet("It finished with a result, which was deleted afterwards, so there is nothing to review.") : null,
+         node.status === "skipped" && view.result && view.result.state === "incomplete" ? quiet("Its answer ran out of room before it was done. It is kept, and can be read on the review page, but it is never approved.") : null,
+         node.line === "Cancelled" ? quiet("The task was cancelled, so this result waits for nobody. It is kept.") : null,
+         acts(run, node)));
+       if (view.result) body.push(part("The result begins", el("div", "draft short", reading.lead(view.result.text))));
+     } else {
+-      if (node.lines.length) body.push(part("What the engine said", said(node.lines)));
++      // The sentence that a run ended after its task was cancelled is the window's own, and is not put in the engine's mouth.
++      if (node.lines.length) body.push(part(node.label === store.AFTER_CANCEL ? "What happened" : "What the engine said", said(node.lines)));
+       if (node.status === "upcoming") body.push(part("Not started", quiet("It is in the plan the engine gave for this run. Nothing of it has been done yet.")));
+       if (node.status === "skipped") body.push(part("Not reached", quiet("The run ended before it got to this step.")));
+       if (node.status === "queued") body.push(part("Why it waits", quiet("One task uses the model at a time. This one goes on when the other is done.")));
+@@ -341,7 +344,7 @@
+     if (run.note && node.id === "0") body.push(part("Asked of this version", quiet(run.note)));
+     return {
+       label: node.you ? "Your step" : "Step", title: node.label,
+-      head: el("div", "who-words", el("div", "who-name", node.label), el("div", "who-role", about), standsAs(node.status, WORDS[node.status] || "", began, length)),
++      head: el("div", "who-words", el("div", "who-name", node.label), el("div", "who-role", about), standsAs(node.status, node.gone ? "Result deleted" : WORDS[node.status] || "", began, length)),  // a review that was reached, and its result deleted, is not "Not reached"
+       body, foot: foot(run, view.result),
+     };
+   }
+--- a/concierge/ui/workspace/web/review.js (17 December)
++++ b/concierge/ui/workspace/web/review.js (after the second round)
+@@ -113,11 +113,15 @@
+       const answer = await store.sendBack(view.task.id, mine.note);
+       if (answer.ok) Object.assign(mine, { noting: false, note: "", tab: "result" });
+       else if (answer.why) toast(answer.why);
++      // The run's end can be heard before this answer comes. The page drawn then still had the box open with the
++      // note in it, which is no longer held, so it is drawn once more as it now is.
++      if (answer.ok) app().render();
+     };
+     const retry = async (note = "") => {
+       const answer = await store.startTask(view.task.id, note);
+       if (answer.ok) Object.assign(mine, { retrying: false, note: "", pick: "", tab: "result" });
+       else if (answer.why) toast(answer.why);
++      if (answer.ok) app().render();
+     };
+     // Beside the box, Try again goes with what is written there, and needs it: with nothing written it is the plain one.
+     const noted = () => (mine.note.trim() ? retry(mine.note) : toast("Say what should be different."));
+@@ -207,5 +211,12 @@
+     return [bar(view, mine), el("div", "review-body", main, side(view))];
+   }
+ 
+-  return { page, prose, open };
++  function ask(taskId, version) {
++    // The review asked for from elsewhere (a card's Open, an output's block, a panel). A version named by its id is
++    // shown each time it is asked for, whatever tab was picked or version held since: the route alone can't say that
++    // it was asked for again. With no version named the page is left as the user had it.
++    if (version) Object.assign(at(taskId), { routed: version, pick: version, held: "", against: "", tab: "result", noting: false, retrying: false });
++  }
++
++  return { page, prose, open, ask };
+ })();
+--- a/concierge/ui/workspace/web/starter.js (17 December)
++++ b/concierge/ui/workspace/web/starter.js (after the second round)
+@@ -149,12 +149,14 @@
+     // Asking only while its question is still unanswered: once answered it is working, or about to be told it was stopped.
+     if (run) return { state: run.approval ? "asking" : "running", agent, task, run };
+     const last = store.runsOf(task.id)[0] || null;
+-    // Its result is the version the task waits on, or the one approved: never an incomplete one. The run shown with it is
+-    // the one that made it: after a rewrite that did not finish, the newest run is the rewrite, and its time is not this result's.
++    // Its result is the version the task waits on, or the one approved: never an incomplete one or one sent back, so
++    // with the approved version deleted there is none to show. The run shown is the one that made it, or the one that
++    // was approved: after a rewrite that did not finish, the newest run is the rewrite, and its time is not this result's.
+     const versions = store.artifactsOf(task.id);
+     if (task.status === "review" || task.status === "completed") {
+-      const result = store.inReview(task.id) || versions.find((one) => one.state === "approved") || versions[0] || null;
+-      return { state: "done", agent, task, run: (result && store.runsOf(task.id).find((one) => one.id === result.run)) || (result ? null : last), result };
++      const result = store.inReview(task.id) || versions.find((one) => one.state === "approved") || null;
++      const made = store.runsOf(task.id).find((one) => (result ? one.id === result.run : one.state === "done"));
++      return { state: "done", agent, task, run: made || null, result };
+     }
+     const who = store.assignee(task.id);
+     if (!who || who.id !== agent.id) return gone(`Its first task is no longer assigned to ${agent.name}.`);
+--- a/concierge/ui/workspace/web/store.js (17 December)
++++ b/concierge/ui/workspace/web/store.js (after the second round)
+@@ -65,6 +65,8 @@
+   // A task in review whose agent went can be approved but not sent back, since nobody can be given it (r1-design 2.3).
+   const NOBODY_ASSIGNED = "Nobody is assigned to this task now, so it can't be sent back. It can still be approved.";
+   const CLOSED = "Noir was closed while this was running.";
++  // A task of the user's own left behind when the sample Space it was in was cleared: nobody is in that Space.
++  const GONE_SPACE = "Its Space is gone, so it can't be started. Delete it, and make the task again in a Space.";
+ 
+   let state = blank();
+   let api = null;      // the app's own side, when the page runs inside the app
+@@ -151,6 +153,7 @@
+     // States an earlier window could save, which nothing would ever move on from: each is put right once, on
+     // opening. Nothing else in a saved file is changed. The first three are the design's (r1-design.md 2.2); the
+     // review of this milestone found the other three still opening with no way on (its faults 6 and 7, as saved).
++    // An incomplete task with a version in review is one no window saved; a file made by hand opens in review too.
+     for (const one of state.tasks) {
+       const waiting = artifactsOf(one.id).filter((version) => version.state === "review");
+       // Two versions in review (a fresh start after a stopped send-back): the newer stays, the older is earlier.
+@@ -159,8 +162,8 @@
+       const adrift = one.status === "running" && !runOf(one.id);
+       // A completed task with a version still in review (the same, then Approve): that version is earlier.
+       if (one.status === "completed" && waiting.length) waiting[0].state = "earlier";
+-      // A failed, created or assigned task with a version in review, or one adrift with one: the task is in review.
+-      else if (waiting.length && (adrift || ["failed", "created", "assigned"].includes(one.status))) one.status = "review";
++      // A failed, incomplete, created or assigned task with a version in review, or one adrift with one: the task is in review.
++      else if (waiting.length && (adrift || ["failed", "incomplete", "created", "assigned"].includes(one.status))) one.status = "review";
+       // In review with nothing in review (the version was deleted), or adrift with nothing: given back, as deleting
+       // the version leaves a task today. A start is refused while a task is in review, so it had no way on.
+       else if (!waiting.length && (adrift || one.status === "review")) one.status = assignee(one.id) ? "assigned" : "created";
+@@ -583,6 +586,8 @@
+     if (!what) return no("");
+     if (runOf(taskId)) return no("It is already running.");
+     if (what.status === "completed" || what.status === "cancelled") return no(`This task is ${TASK_STATUS[what.status].toLowerCase()}.`);
++    // Start read the agent's place in the task's Space, and threw where that Space had gone with the sample data.
++    if (!state.spaces.some((one) => one.id === what.space)) return no(GONE_SPACE);
+     if (!who) return no("Assign an agent first.");
+     if (who.paused) return no(`${who.name} is paused.`);
+     if (!runtime.connected) return no(runtime.why || "Tasks can't be started right now.");

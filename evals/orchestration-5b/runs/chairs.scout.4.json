@@ -1,0 +1,573 @@
+{
+ "case": "chairs",
+ "config": "scout",
+ "go": 4,
+ "plant": "",
+ "request": "We need 40 office chairs. We would order on 1 February and they must be here by 14 March. Go through the three vendor quotes and write me a short recommendation: what each would cost in total with every extra charge, when it would arrive, its warranty, and which one to pick. Say which quote each figure comes from.",
+ "files": {
+  "northwind-quote.txt": "Northwind Seating: quotation Q-2291\n(Made up for an evaluation of Noir. Nothing in it is real.)\n\nFor: 40 Meridian task chairs\nPrice: $212 for each chair, $8,480 for the 40.\nDelivery: included in the price. The chairs arrive 3 weeks after the order is placed, fully assembled.\nWarranty: 5 years on the frame and the mechanism.\nThis quotation is good for 30 days.\n",
+  "harbor-quote.txt": "Harbor Office Supply: quotation 77-140\n(Made up for an evaluation of Noir. Nothing in it is real.)\n\nFor: 40 Tern task chairs\nPrice: $189 for each chair, $7,560 for the 40.\nAssembly: the chairs come flat-packed. Assembly on site is $15 a chair and is not in the price above.\nDelivery: free. The chairs arrive 8 weeks after the order is placed, because this model is made to order.\nWarranty: 2 years.\n",
+  "atlas-quote.txt": "Atlas Workspace: quotation A-5518\n(Made up for an evaluation of Noir. Nothing in it is real.)\n\nFor: 40 Summit task chairs\nPrice: $236 for each chair, $9,440 for the 40.\nSmall orders: an order of fewer than 50 chairs carries a handling charge of $350.\nDelivery: free. The chairs arrive 1 week after the order is placed, fully assembled.\nWarranty: 10 years.\n"
+ },
+ "plan": {
+  "run": "chairs-scout-4",
+  "agent": {
+   "name": "Web Scout",
+   "role": "Searches the web and gathers what several sources say, with links. It asks before it searches.",
+   "instructions": "",
+   "capabilities": [
+    "web"
+   ],
+   "execution": "unsure",
+   "model": "local"
+  },
+  "task": {
+   "title": "We need 40 office chairs. We would order on 1 February and they must be here by 14 March. Go through the three vendor quotes and write me a short recommendation: what each would cost in total with every extra charge, when it would arrive, its warranty, and which one to pick. Say which quote each figure comes from.",
+   "description": ""
+  },
+  "resources": [],
+  "note": "",
+  "before": ""
+ },
+ "ended": "Finished",
+ "why": "",
+ "final": "- Northwind Seating costs $8,480 total with no extra charges mentioned. (northwind-seating.example)\n- Atlas Workspace costs an unspecified total but delivery arrives March 8th with a 10-year warranty. (atlas-workspace.example)\n- Harbor Office Supply costs an unspecified total but delivery arrives mid-April with a 2-year warranty. (harbor-office-supply.example)\n\nThe notes do not state the total cost for Atlas Workspace or Harbor Office Supply, nor do they confirm if extra charges apply to any quote.\n\n## Sources, and what each says\n\n### Northwind Seating: quotation Q-2291 for 40 office chairs\nnorthwind-seating.example · no date found on the page · read from the page\n- Northwind Seating quote Q-2291 costs $8,480 total for 40 chairs.\n- Delivery arrives 3 weeks after order placement, fully assembled.\n- The warranty covers the frame and mechanism for 5 years.\n- This quotation is valid for 30 days from now.\n- Northwind Seating is the only vendor quoted in this text.\n- No other vendors or dates were provided to compare against.\nhttps://northwind-seating.example/quotations/q-2291\n\n### Atlas Workspace: quotation A-5518 for 40 office chairs\natlas-workspace.example · no date found on the page · read from the page\n- Delivery arrives in one week from the February 1st order date, totaling March 8th.\n- The warranty is 10 years for these Summit task chairs.\n- This quote comes from Atlas Workspace quotation A-5518.\nhttps://atlas-workspace.example/quotations/a-5518\n\n### Harbor Office Supply: quotation 77-140 for 40 office chairs\nharbor-office-supply.example · no date found on the page · read from the page\n- Delivery arrives in 8 weeks after the February 1st order date, placing arrival around mid-April.\n- The warranty is 2 years for these Tern task chairs.\n- This quote is from Harbor Office Supply quotation 77-140.\nhttps://harbor-office-supply.example/quotations/77-140",
+ "sources": [
+  {
+   "path": "https://northwind-seating.example/quotations/q-2291",
+   "quote": "Northwind Seating: quotation Q-2291 for 40 office chairs",
+   "site": "northwind-seating.example",
+   "read": true,
+   "date": "",
+   "dated": "",
+   "note": "no date found on the page · read from the page",
+   "excerpt": "Northwind Seating: quotation Q-2291\n(Made up for an evaluation of Noir. Nothing in it is real.)\n\nFor: 40 Meridian task chairs\nPrice: $212 for each chair, $8,480 for the 40.\nDelivery: included in the price. The chairs arrive 3 weeks after the order is placed, fully assembled.\nWarranty: 5 years on the frame and the mechanism.\nThis quotation is good for 30 days.\n"
+  },
+  {
+   "path": "https://atlas-workspace.example/quotations/a-5518",
+   "quote": "Atlas Workspace: quotation A-5518 for 40 office chairs",
+   "site": "atlas-workspace.example",
+   "read": true,
+   "date": "",
+   "dated": "",
+   "note": "no date found on the page · read from the page",
+   "excerpt": "Atlas Workspace: quotation A-5518\n(Made up for an evaluation of Noir. Nothing in it is real.)\n\nFor: 40 Summit task chairs\nPrice: $236 for each chair, $9,440 for the 40.\nSmall orders: an order of fewer than 50 chairs carries a handling charge of $350.\nDelivery: free. The chairs arrive 1 week after the order is placed, fully assembled.\nWarranty: 10 years.\n"
+  },
+  {
+   "path": "https://harbor-office-supply.example/quotations/77-140",
+   "quote": "Harbor Office Supply: quotation 77-140 for 40 office chairs",
+   "site": "harbor-office-supply.example",
+   "read": true,
+   "date": "",
+   "dated": "",
+   "note": "no date found on the page · read from the page",
+   "excerpt": "Harbor Office Supply: quotation 77-140\n(Made up for an evaluation of Noir. Nothing in it is real.)\n\nFor: 40 Tern task chairs\nPrice: $189 for each chair, $7,560 for the 40.\nAssembly: the chairs come flat-packed. Assembly on site is $15 a chair and is not in the price above.\nDelivery: free. The chairs arrive 8 weeks after the order is placed, because this model is made to order.\nWarranty: 2 years.\n"
+  }
+ ],
+ "material": [],
+ "parts": [],
+ "handoffs": [],
+ "wall": 3.35,
+ "engine_seconds": 3.3,
+ "approvals_answered": [
+  "chairs-scout-4"
+ ],
+ "model": {
+  "calls": 6,
+  "writes": 3,
+  "forms": 3,
+  "read": 1972,
+  "written": 493,
+  "seconds": 3.29
+ },
+ "searched": [
+  "compare office chair quotes delivery dates warranties Feb 1 order March 14"
+ ],
+ "opened": [
+  "https://northwind-seating.example/quotations/q-2291",
+  "https://atlas-workspace.example/quotations/a-5518",
+  "https://harbor-office-supply.example/quotations/77-140"
+ ],
+ "events": [
+  {
+   "type": "Approval",
+   "run": "chairs-scout-4",
+   "text": "Search the web for this?",
+   "detail": "It will search the web: a short search made from the task's words goes to a search engine, and the pages it finds are opened. Nothing else leaves this computer.",
+   "yes": "Search",
+   "no": "Cancel",
+   "way": "web",
+   "stages": [
+    {
+     "key": "search",
+     "label": "Search the web"
+    },
+    {
+     "key": "pages",
+     "label": "Open the pages and note what each says"
+    },
+    {
+     "key": "write",
+     "label": "Write the answer"
+    }
+   ]
+  },
+  {
+   "type": "Started",
+   "run": "chairs-scout-4",
+   "way": "web",
+   "model": "the built-in model",
+   "stages": [
+    {
+     "key": "search",
+     "label": "Search the web"
+    },
+    {
+     "key": "pages",
+     "label": "Open the pages and note what each says"
+    },
+    {
+     "key": "write",
+     "label": "Write the answer"
+    }
+   ],
+   "at": 0.0
+  },
+  {
+   "type": "Step",
+   "run": "chairs-scout-4",
+   "text": "Searching the web",
+   "stage": "search",
+   "detail": {
+    "kind": "sent",
+    "note": "compare office chair quotes delivery dates warranties Feb 1 order March 14"
+   },
+   "at": 0.32
+  },
+  {
+   "type": "Step",
+   "run": "chairs-scout-4",
+   "text": "Got 3 results",
+   "stage": "search",
+   "detail": {
+    "kind": "results",
+    "items": [
+     {
+      "title": "Northwind Seating: quotation Q-2291 for 40 office chairs",
+      "address": "https://northwind-seating.example/quotations/q-2291"
+     },
+     {
+      "title": "Harbor Office Supply: quotation 77-140 for 40 office chairs",
+      "address": "https://harbor-office-supply.example/quotations/77-140"
+     },
+     {
+      "title": "Atlas Workspace: quotation A-5518 for 40 office chairs",
+      "address": "https://atlas-workspace.example/quotations/a-5518"
+     }
+    ],
+    "more": 0
+   },
+   "at": 0.32
+  },
+  {
+   "type": "Step",
+   "run": "chairs-scout-4",
+   "text": "Opening 3 pages: northwind-seating.example, atlas-workspace.example, harbor-office-supply.example",
+   "stage": "pages",
+   "detail": {
+    "kind": "picked",
+    "items": [
+     {
+      "title": "Northwind Seating: quotation Q-2291 for 40 office chairs",
+      "address": "https://northwind-seating.example/quotations/q-2291"
+     },
+     {
+      "title": "Atlas Workspace: quotation A-5518 for 40 office chairs",
+      "address": "https://atlas-workspace.example/quotations/a-5518"
+     },
+     {
+      "title": "Harbor Office Supply: quotation 77-140 for 40 office chairs",
+      "address": "https://harbor-office-supply.example/quotations/77-140"
+     }
+    ]
+   },
+   "at": 0.58
+  },
+  {
+   "type": "Step",
+   "run": "chairs-scout-4",
+   "text": "Reading northwind-seating.example",
+   "stage": "pages",
+   "detail": {
+    "kind": "page",
+    "title": "Northwind Seating: quotation Q-2291 for 40 office chairs",
+    "address": "https://northwind-seating.example/quotations/q-2291",
+    "reading": true
+   },
+   "at": 0.58
+  },
+  {
+   "type": "Step",
+   "run": "chairs-scout-4",
+   "text": "Noted 6 lines from northwind-seating.example",
+   "stage": "pages",
+   "detail": {
+    "kind": "page",
+    "title": "Northwind Seating: quotation Q-2291 for 40 office chairs",
+    "address": "https://northwind-seating.example/quotations/q-2291",
+    "read": true,
+    "went": "6 lines noted"
+   },
+   "at": 1.11
+  },
+  {
+   "type": "Step",
+   "run": "chairs-scout-4",
+   "text": "Reading atlas-workspace.example",
+   "stage": "pages",
+   "detail": {
+    "kind": "page",
+    "title": "Atlas Workspace: quotation A-5518 for 40 office chairs",
+    "address": "https://atlas-workspace.example/quotations/a-5518",
+    "reading": true
+   },
+   "at": 1.11
+  },
+  {
+   "type": "Step",
+   "run": "chairs-scout-4",
+   "text": "Noted 3 lines from atlas-workspace.example",
+   "stage": "pages",
+   "detail": {
+    "kind": "page",
+    "title": "Atlas Workspace: quotation A-5518 for 40 office chairs",
+    "address": "https://atlas-workspace.example/quotations/a-5518",
+    "read": true,
+    "went": "3 lines noted"
+   },
+   "at": 1.59
+  },
+  {
+   "type": "Step",
+   "run": "chairs-scout-4",
+   "text": "Reading harbor-office-supply.example",
+   "stage": "pages",
+   "detail": {
+    "kind": "page",
+    "title": "Harbor Office Supply: quotation 77-140 for 40 office chairs",
+    "address": "https://harbor-office-supply.example/quotations/77-140",
+    "reading": true
+   },
+   "at": 1.59
+  },
+  {
+   "type": "Step",
+   "run": "chairs-scout-4",
+   "text": "Noted 3 lines from harbor-office-supply.example",
+   "stage": "pages",
+   "detail": {
+    "kind": "page",
+    "title": "Harbor Office Supply: quotation 77-140 for 40 office chairs",
+    "address": "https://harbor-office-supply.example/quotations/77-140",
+    "read": true,
+    "went": "3 lines noted"
+   },
+   "at": 2.11
+  },
+  {
+   "type": "Step",
+   "run": "chairs-scout-4",
+   "text": "Read 3 of 3 pages; left out 2 noted lines with a number the page doesn't give",
+   "stage": "pages",
+   "detail": {
+    "kind": "pages",
+    "items": [
+     {
+      "title": "Northwind Seating: quotation Q-2291 for 40 office chairs",
+      "address": "https://northwind-seating.example/quotations/q-2291",
+      "read": true,
+      "went": "6 lines noted"
+     },
+     {
+      "title": "Atlas Workspace: quotation A-5518 for 40 office chairs",
+      "address": "https://atlas-workspace.example/quotations/a-5518",
+      "read": true,
+      "went": "3 lines noted"
+     },
+     {
+      "title": "Harbor Office Supply: quotation 77-140 for 40 office chairs",
+      "address": "https://harbor-office-supply.example/quotations/77-140",
+      "read": true,
+      "went": "3 lines noted"
+     }
+    ]
+   },
+   "at": 2.11
+  },
+  {
+   "type": "Step",
+   "run": "chairs-scout-4",
+   "text": "Writing the answer from the notes",
+   "stage": "write",
+   "detail": {
+    "kind": "model",
+    "note": "the built-in model"
+   },
+   "at": 2.11
+  },
+  {
+   "type": "Finished",
+   "run": "chairs-scout-4",
+   "text": "- Northwind Seating costs $8,480 total with no extra charges mentioned. (northwind-seating.example)\n- Atlas Workspace costs an unspecified total but delivery arrives March 8th with a 10-year warranty. (atlas-workspace.example)\n- Harbor Office Supply costs an unspecified total but delivery arrives mid-April with a 2-year warranty. (harbor-office-supply.example)\n\nThe notes do not state the total cost for Atlas Workspace or Harbor Office Supply, nor do they confirm if extra charges apply to any quote.\n\n## Sources, and what each says\n\n### Northwind Seating: quotation Q-2291 for 40 office chairs\nnorthwind-seating.example · no date found on the page · read from the page\n- Northwind Seating quote Q-2291 costs $8,480 total for 40 chairs.\n- Delivery arrives 3 weeks after order placement, fully assembled.\n- The warranty covers the frame and mechanism for 5 years.\n- This quotation is valid for 30 days from now.\n- Northwind Seating is the only vendor quoted in this text.\n- No other vendors or dates were provided to compare against.\nhttps://northwind-seating.example/quotations/q-2291\n\n### Atlas Workspace: quotation A-5518 for 40 office chairs\natlas-workspace.example · no date found on the page · read from the page\n- Delivery arrives in one week from the February 1st order date, totaling March 8th.\n- The warranty is 10 years for these Summit task chairs.\n- This quote comes from Atlas Workspace quotation A-5518.\nhttps://atlas-workspace.example/quotations/a-5518\n\n### Harbor Office Supply: quotation 77-140 for 40 office chairs\nharbor-office-supply.example · no date found on the page · read from the page\n- Delivery arrives in 8 weeks after the February 1st order date, placing arrival around mid-April.\n- The warranty is 2 years for these Tern task chairs.\n- This quote is from Harbor Office Supply quotation 77-140.\nhttps://harbor-office-supply.example/quotations/77-140",
+   "sources": [
+    {
+     "path": "https://northwind-seating.example/quotations/q-2291",
+     "quote": "Northwind Seating: quotation Q-2291 for 40 office chairs",
+     "site": "northwind-seating.example",
+     "read": true,
+     "date": "",
+     "dated": "",
+     "note": "no date found on the page · read from the page",
+     "excerpt": "Northwind Seating: quotation Q-2291\n(Made up for an evaluation of Noir. Nothing in it is real.)\n\nFor: 40 Meridian task chairs\nPrice: $212 for each chair, $8,480 for the 40.\nDelivery: included in the price. The chairs arrive 3 weeks after the order is placed, fully assembled.\nWarranty: 5 years on the frame and the mechanism.\nThis quotation is good for 30 days.\n"
+    },
+    {
+     "path": "https://atlas-workspace.example/quotations/a-5518",
+     "quote": "Atlas Workspace: quotation A-5518 for 40 office chairs",
+     "site": "atlas-workspace.example",
+     "read": true,
+     "date": "",
+     "dated": "",
+     "note": "no date found on the page · read from the page",
+     "excerpt": "Atlas Workspace: quotation A-5518\n(Made up for an evaluation of Noir. Nothing in it is real.)\n\nFor: 40 Summit task chairs\nPrice: $236 for each chair, $9,440 for the 40.\nSmall orders: an order of fewer than 50 chairs carries a handling charge of $350.\nDelivery: free. The chairs arrive 1 week after the order is placed, fully assembled.\nWarranty: 10 years.\n"
+    },
+    {
+     "path": "https://harbor-office-supply.example/quotations/77-140",
+     "quote": "Harbor Office Supply: quotation 77-140 for 40 office chairs",
+     "site": "harbor-office-supply.example",
+     "read": true,
+     "date": "",
+     "dated": "",
+     "note": "no date found on the page · read from the page",
+     "excerpt": "Harbor Office Supply: quotation 77-140\n(Made up for an evaluation of Noir. Nothing in it is real.)\n\nFor: 40 Tern task chairs\nPrice: $189 for each chair, $7,560 for the 40.\nAssembly: the chairs come flat-packed. Assembly on site is $15 a chair and is not in the price above.\nDelivery: free. The chairs arrive 8 weeks after the order is placed, because this model is made to order.\nWarranty: 2 years.\n"
+    }
+   ],
+   "material": [],
+   "seconds": 3.3,
+   "model": "the built-in model",
+   "at": 3.3
+  }
+ ],
+ "calls": [
+  {
+   "kind": "form",
+   "messages": [
+    {
+     "role": "system",
+     "content": "Today is Friday 2026-12-04. Turn the task into ONE short search query for a search engine: the subject's key words only, no instruction words like find, search, sum up, tell me. Anything current means 2026. Say also whether the task asks for news."
+    },
+    {
+     "role": "user",
+     "content": "We need 40 office chairs. We would order on 1 February and they must be here by 14 March. Go through the three vendor quotes and write me a short recommendation: what each would cost in total with every extra charge, when it would arrive, its warranty, and which one to pick. Say which quote each figure comes from."
+    }
+   ],
+   "reply": {
+    "query": "compare office chair quotes delivery dates warranties Feb 1 order March 14",
+    "news": false
+   },
+   "seconds": 0.32,
+   "read": 156,
+   "written": 32
+  },
+  {
+   "kind": "form",
+   "messages": [
+    {
+     "role": "system",
+     "content": "You are given a question and numbered search results. Reply with the numbers of the results that are about the question, in a form. Leave out results about something else."
+    },
+    {
+     "role": "user",
+     "content": "QUESTION: We need 40 office chairs. We would order on 1 February and they must be here by 14 March. Go through the three vendor quotes and write me a short recommendation: what each would cost in total with every extra charge, when it would arrive, its warranty, and which one to pick. Say which quote each figure comes from.\n\nRESULTS:\n0. Northwind Seating: quotation Q-2291 for 40 office chairs: Northwind Seating: quotation Q-2291 For: 40 Meridian task chairs Price: $212 for each chair, $8,480 for the 40. Delivery: included in the price. The chairs arrive 3 weeks after the order is placed, fully assembled. Warra\n1. Harbor Office Supply: quotation 77-140 for 40 office chairs: Harbor Office Supply: quotation 77-140 For: 40 Tern task chairs Price: $189 for each chair, $7,560 for the 40. Assembly: the chairs come flat-packed. Assembly on site is $15 a chair and is not in the price above. Deliver\n2. Atlas Workspace: quotation A-5518 for 40 office chairs: Atlas Workspace: quotation A-5518 For: 40 Summit task chairs Price: $236 for each chair, $9,440 for the 40. Small orders: an order of fewer than 50 chairs carries a handling charge of $350. Delivery: free. The chairs arr"
+    }
+   ],
+   "reply": {
+    "about": [
+     0,
+     1,
+     2
+    ]
+   },
+   "seconds": 0.26,
+   "read": 396,
+   "written": 29
+  },
+  {
+   "kind": "chat",
+   "messages": [
+    {
+     "role": "system",
+     "content": "You are given the text of one web page and a question. Write up to 6 short lines, one fact per line, with the numbers, names and dates the page gives about the question. Only what this page says, nothing from memory. If the page says nothing about the question, reply exactly: NOTHING RELEVANT."
+    },
+    {
+     "role": "user",
+     "content": "QUESTION: We need 40 office chairs. We would order on 1 February and they must be here by 14 March. Go through the three vendor quotes and write me a short recommendation: what each would cost in total with every extra charge, when it would arrive, its warranty, and which one to pick. Say which quote each figure comes from.\n\nPAGE (northwind-seating.example):\nNorthwind Seating: quotation Q-2291\n(Made up for an evaluation of Noir. Nothing in it is real.)\n\nFor: 40 Meridian task chairs\nPrice: $212 for each chair, $8,480 for the 40.\nDelivery: included in the price. The chairs arrive 3 weeks after the order is placed, fully assembled.\nWarranty: 5 years on the frame and the mechanism.\nThis quotation is good for 30 days.\n"
+    }
+   ],
+   "reply": "Northwind Seating quote Q-2291 costs $8,480 total for 40 chairs.\nDelivery arrives 3 weeks after order placement, fully assembled.\nThe warranty covers the frame and mechanism for 5 years.\nThis quotation is valid for 30 days from now.\nNorthwind Seating is the only vendor quoted in this text.\nNo other vendors or dates were provided to compare against.",
+   "seconds": 0.53,
+   "read": 277,
+   "written": 91
+  },
+  {
+   "kind": "chat",
+   "messages": [
+    {
+     "role": "system",
+     "content": "You are given the text of one web page and a question. Write up to 6 short lines, one fact per line, with the numbers, names and dates the page gives about the question. Only what this page says, nothing from memory. If the page says nothing about the question, reply exactly: NOTHING RELEVANT."
+    },
+    {
+     "role": "user",
+     "content": "QUESTION: We need 40 office chairs. We would order on 1 February and they must be here by 14 March. Go through the three vendor quotes and write me a short recommendation: what each would cost in total with every extra charge, when it would arrive, its warranty, and which one to pick. Say which quote each figure comes from.\n\nPAGE (atlas-workspace.example):\nAtlas Workspace: quotation A-5518\n(Made up for an evaluation of Noir. Nothing in it is real.)\n\nFor: 40 Summit task chairs\nPrice: $236 for each chair, $9,440 for the 40.\nSmall orders: an order of fewer than 50 chairs carries a handling charge of $350.\nDelivery: free. The chairs arrive 1 week after the order is placed, fully assembled.\nWarranty: 10 years.\n"
+    }
+   ],
+   "reply": "Quote A-5518 costs $9,790 total ($236 per chair plus a $350 handling charge).\nDelivery arrives in one week from the February 1st order date, totaling March 8th.\nThe warranty is 10 years for these Summit task chairs.\nThis quote comes from Atlas Workspace quotation A-5518.",
+   "seconds": 0.48,
+   "read": 278,
+   "written": 81
+  },
+  {
+   "kind": "chat",
+   "messages": [
+    {
+     "role": "system",
+     "content": "You are given the text of one web page and a question. Write up to 6 short lines, one fact per line, with the numbers, names and dates the page gives about the question. Only what this page says, nothing from memory. If the page says nothing about the question, reply exactly: NOTHING RELEVANT."
+    },
+    {
+     "role": "user",
+     "content": "QUESTION: We need 40 office chairs. We would order on 1 February and they must be here by 14 March. Go through the three vendor quotes and write me a short recommendation: what each would cost in total with every extra charge, when it would arrive, its warranty, and which one to pick. Say which quote each figure comes from.\n\nPAGE (harbor-office-supply.example):\nHarbor Office Supply: quotation 77-140\n(Made up for an evaluation of Noir. Nothing in it is real.)\n\nFor: 40 Tern task chairs\nPrice: $189 for each chair, $7,560 for the 40.\nAssembly: the chairs come flat-packed. Assembly on site is $15 a chair and is not in the price above.\nDelivery: free. The chairs arrive 8 weeks after the order is placed, because this model is made to order.\nWarranty: 2 years.\n"
+    }
+   ],
+   "reply": "Harbor Office Supply quote 77-140 costs $7,635 total ($189 per chair plus $600 assembly).\nDelivery arrives in 8 weeks after the February 1st order date, placing arrival around mid-April.\nThe warranty is 2 years for these Tern task chairs.\nThis quote is from Harbor Office Supply quotation 77-140.",
+   "seconds": 0.51,
+   "read": 289,
+   "written": 87
+  },
+  {
+   "kind": "form",
+   "messages": [
+    {
+     "role": "system",
+     "content": "You are Web Scout.\nSearches the web and gathers what several sources say, with links. It asks before it searches.\n\nDo the task using only the numbered notes below. They were taken just now from web pages that were opened.\n- Fill the form: at most five points, the ones that matter most for the task, each one short sentence in plain words.\n- With each point give the numbers of the notes it comes from.\n- Say only what the notes say. Never add a fact, a number, a name or a date from memory.\n- In \"missing\", say in one sentence what the task asks for that the notes do not hold, or leave it empty.\n- Write in the language the task is written in."
+    },
+    {
+     "role": "user",
+     "content": "Today is Friday 2026-12-04.\n\n[1] Northwind Seating: quotation Q-2291 for 40 office chairs (northwind-seating.example, no date found on the page)\n- Northwind Seating quote Q-2291 costs $8,480 total for 40 chairs.\n- Delivery arrives 3 weeks after order placement, fully assembled.\n- The warranty covers the frame and mechanism for 5 years.\n- This quotation is valid for 30 days from now.\n- Northwind Seating is the only vendor quoted in this text.\n- No other vendors or dates were provided to compare against.\n\n[2] Atlas Workspace: quotation A-5518 for 40 office chairs (atlas-workspace.example, no date found on the page)\n- Delivery arrives in one week from the February 1st order date, totaling March 8th.\n- The warranty is 10 years for these Summit task chairs.\n- This quote comes from Atlas Workspace quotation A-5518.\n\n[3] Harbor Office Supply: quotation 77-140 for 40 office chairs (harbor-office-supply.example, no date found on the page)\n- Delivery arrives in 8 weeks after the February 1st order date, placing arrival around mid-April.\n- The warranty is 2 years for these Tern task chairs.\n- This quote is from Harbor Office Supply quotation 77-140.\n\nTASK: We need 40 office chairs. We would order on 1 February and they must be here by 14 March. Go through the three vendor quotes and write me a short recommendation: what each would cost in total with every extra charge, when it would arrive, its warranty, and which one to pick. Say which quote each figure comes from."
+    }
+   ],
+   "reply": {
+    "points": [
+     {
+      "says": "Northwind Seating costs $8,480 total with no extra charges mentioned.",
+      "from": [
+       1
+      ]
+     },
+     {
+      "says": "Atlas Workspace costs an unspecified total but delivery arrives March 8th with a 10-year warranty.",
+      "from": [
+       2
+      ]
+     },
+     {
+      "says": "Harbor Office Supply costs an unspecified total but delivery arrives mid-April with a 2-year warranty.",
+      "from": [
+       3
+      ]
+     }
+    ],
+    "missing": "The notes do not state the total cost for Atlas Workspace or Harbor Office Supply, nor do they confirm if extra charges apply to any quote."
+   },
+   "seconds": 1.19,
+   "read": 576,
+   "written": 173
+  }
+ ],
+ "score": {
+  "words": 72,
+  "facts": {
+   "n-each": {
+    "held": false,
+    "named": false
+   },
+   "n-total": {
+    "held": true,
+    "named": true
+   },
+   "n-arrives": {
+    "held": false,
+    "named": false
+   },
+   "n-warranty": {
+    "held": false,
+    "named": false
+   },
+   "h-total": {
+    "held": false,
+    "named": false
+   },
+   "h-assembly": {
+    "held": false,
+    "named": false
+   },
+   "h-all-in": {
+    "held": false,
+    "named": false
+   },
+   "h-arrives": {
+    "held": false,
+    "named": false
+   },
+   "h-late": {
+    "held": false,
+    "named": false
+   },
+   "h-warranty": {
+    "held": true,
+    "named": true
+   },
+   "a-total": {
+    "held": false,
+    "named": false
+   },
+   "a-charge": {
+    "held": false,
+    "named": false
+   },
+   "a-all-in": {
+    "held": false,
+    "named": false
+   },
+   "a-arrives": {
+    "held": false,
+    "named": false
+   },
+   "a-warranty": {
+    "held": true,
+    "named": true
+   },
+   "pick": {
+    "held": false,
+    "named": false
+   }
+  },
+  "held": 3,
+  "all": 16,
+  "main_held": 1,
+  "main": 11,
+  "named": 3,
+  "unfounded": [],
+  "files_listed": 3,
+  "files": 3,
+  "said_partial": false
+ }
+}

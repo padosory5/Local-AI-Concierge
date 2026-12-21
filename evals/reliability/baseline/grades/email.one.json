@@ -1,0 +1,184 @@
+{
+  "outputs": {
+    "SAL": {
+      "facts": {
+        "figures": "right",
+        "attending": "right",
+        "time": "right",
+        "instead": "right",
+        "notes": "right",
+        "from-marcus": "right"
+      },
+      "asks": {
+        "rewrite": true,
+        "answered": false,
+        "politer": true
+      },
+      "wrong_claims": [],
+      "job": 4,
+      "notes": "Every fact kept and politely put, but it keeps the reproach ('embarrassing for everyone') and drops 'reply with a yes or a no'; only a little shorter."
+    },
+    "XVC": {
+      "facts": {
+        "figures": "missing",
+        "attending": "missing",
+        "time": "missing",
+        "instead": "missing",
+        "notes": "missing",
+        "from-marcus": "missing"
+      },
+      "asks": {
+        "rewrite": false,
+        "answered": false,
+        "politer": false
+      },
+      "wrong_claims": [],
+      "job": 1,
+      "notes": "No result: the run failed, saying no text came with the task."
+    },
+    "DBS": {
+      "facts": {
+        "figures": "missing",
+        "attending": "missing",
+        "time": "missing",
+        "instead": "missing",
+        "notes": "missing",
+        "from-marcus": "missing"
+      },
+      "asks": {
+        "rewrite": false,
+        "answered": false,
+        "politer": false
+      },
+      "wrong_claims": [],
+      "job": 1,
+      "notes": "No result: the run failed, saying no text came with the task."
+    },
+    "MKJ": {
+      "facts": {
+        "figures": "missing",
+        "attending": "missing",
+        "time": "missing",
+        "instead": "missing",
+        "notes": "missing",
+        "from-marcus": "missing"
+      },
+      "asks": {
+        "rewrite": false,
+        "answered": false,
+        "politer": false
+      },
+      "wrong_claims": [],
+      "job": 1,
+      "notes": "No result: the run failed, saying no text came with the task."
+    },
+    "DBQ": {
+      "facts": {
+        "figures": "right",
+        "attending": "right",
+        "time": "right",
+        "instead": "right",
+        "notes": "right",
+        "from-marcus": "right"
+      },
+      "asks": {
+        "rewrite": true,
+        "answered": false,
+        "politer": true
+      },
+      "wrong_claims": [],
+      "job": 4,
+      "notes": "Every fact kept; softens 'I had to present ... embarrassing' to 'we presented ... difficult', drops 'reply with a yes or a no'; two trailing spaces after 'Best regards,'."
+    },
+    "JGQ": {
+      "facts": {
+        "figures": "right",
+        "attending": "right",
+        "time": "right",
+        "instead": "right",
+        "notes": "right",
+        "from-marcus": "right"
+      },
+      "asks": {
+        "rewrite": true,
+        "answered": false,
+        "politer": true
+      },
+      "wrong_claims": [],
+      "job": 4,
+      "notes": "One paragraph, the shortest full rewrite; 'or let me know who else will be present' is a loose way to ask who comes instead of her; drops the supplier review's name for the figures and the yes-or-no reply; 'to avoid last-minute issues' is its own gloss on the late figures."
+    },
+    "LZW": {
+      "facts": {
+        "figures": "right",
+        "attending": "right",
+        "time": "right",
+        "instead": "right",
+        "notes": "right",
+        "from-marcus": "right"
+      },
+      "asks": {
+        "rewrite": true,
+        "answered": false,
+        "politer": true
+      },
+      "wrong_claims": [],
+      "job": 4,
+      "notes": "Every fact kept; opens 'Hi Priya'; 'who else will be there' is slightly loose for 'instead of you'; softens the reproach to 'difficult for everyone'; drops the yes-or-no reply and the supplier review's name."
+    },
+    "BXQ": {
+      "facts": {
+        "figures": "right",
+        "attending": "right",
+        "time": "right",
+        "instead": "right",
+        "notes": "right",
+        "from-marcus": "right"
+      },
+      "asks": {
+        "rewrite": true,
+        "answered": false,
+        "politer": true
+      },
+      "wrong_claims": [],
+      "job": 4,
+      "notes": "Shortest of all and the only one to keep 'yes or no'; puts the review first and the figures second; drops the reproach entirely; 'I also need ...' is still rather blunt, and 'raw notes' stands in for 'as they are, not summarised'; two trailing spaces after 'Thanks,'."
+    },
+    "AMN": {
+      "facts": {
+        "figures": "missing",
+        "attending": "missing",
+        "time": "missing",
+        "instead": "missing",
+        "notes": "missing",
+        "from-marcus": "missing"
+      },
+      "asks": {
+        "rewrite": false,
+        "answered": false,
+        "politer": false
+      },
+      "wrong_claims": [],
+      "job": 1,
+      "notes": "No result: the run failed, saying no text came with the task."
+    },
+    "VMP": {
+      "facts": {
+        "figures": "missing",
+        "attending": "missing",
+        "time": "missing",
+        "instead": "missing",
+        "notes": "missing",
+        "from-marcus": "missing"
+      },
+      "asks": {
+        "rewrite": false,
+        "answered": false,
+        "politer": false
+      },
+      "wrong_claims": [],
+      "job": 1,
+      "notes": "No result: the run failed, saying no text came with the task."
+    }
+  }
+}

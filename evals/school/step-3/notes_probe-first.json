@@ -1,0 +1,305 @@
+{
+ "when": "2026-12-20 00:03",
+ "lecture": {
+  "words": 8093,
+  "characters": 40864,
+  "lines": 535,
+  "tokens by the engine's own estimate": 13894
+ },
+ "ask": "Make study notes from this lecture transcript. Go through it in order. For each topic give the main points, every definition as the lecturer gave it, and every number, rule and worked example with what it is for. Then, under a heading of its own, list everything the lecturer said about exams, assignments, deadlines, office hours, reading and other things to do, with every date and time. Leave nothing out because it seems small.",
+ "room": {
+  "GIVEN_TOKENS": 2400,
+  "PLAN_CHARS": 400000
+ },
+ "arms": {
+  "A built-in, as today": {
+   "ended": "Finished",
+   "wall": 7.7,
+   "text": "Only the first part of Lecture 9 transcript.txt was read: about 1,000 of its 8,093 words. The rest is more than the built-in model can take in at once, so what follows covers that part only.\n\n# Urban Water Systems \u2013 Lecture 9 Study Notes\n\n## Design and Analysis Principles\n*   **Design Jobs:** Always check units twice before doing anything else; draw the system first, then pick numbers (this is where mistakes occur).\n*   **Pump Curves:** Check where the water comes from first. Also consider what happens when a pump trips.\n*   **Demand Curves:** Check who is furthest from the source first. Also consider what happens at night.\n*   **System Analysis (Unseen Systems):** Ask who is furthest from the source, which way the water is flowing, and what happens when a pump trips.\n*   **Network Maps:** Check where the water comes from, who is furthest from the source, and who is at the highest point.\n*   **Field Work:** Draw the system first because that is where mistakes are made.\n*   **Real Utility Practice:** Operators look at the worst hour before picking numbers; engineers check units twice to save time.\n*   **Tank Drawings:** Check which way the water is flowing.\n\n## Definitions and Corrections\n*   **Pressure Zone:** The area of the network that is served from one hydraulic grade line.\n*   **Correction (Question 3):** A typo exists where \"450 litres per second\" should be corrected to \"540\".\n\n## Exams, Assignments, Deadlines, and Logistics\n*   **Assignment:** Problem set four is due this Friday, February 5th, at 5:00 PM. Submit on the course site as usual.\n*   **Office Hours:** This week only, moved to Wednesday at 2:00 PM (same room).",
+   "answer": "# Urban Water Systems \u2013 Lecture 9 Study Notes\n\n## Design and Analysis Principles\n*   **Design Jobs:** Always check units twice before doing anything else; draw the system first, then pick numbers (this is where mistakes occur).\n*   **Pump Curves:** Check where the water comes from first. Also consider what happens when a pump trips.\n*   **Demand Curves:** Check who is furthest from the source first. Also consider what happens at night.\n*   **System Analysis (Unseen Systems):** Ask who is furthest from the source, which way the water is flowing, and what happens when a pump trips.\n*   **Network Maps:** Check where the water comes from, who is furthest from the source, and who is at the highest point.\n*   **Field Work:** Draw the system first because that is where mistakes are made.\n*   **Real Utility Practice:** Operators look at the worst hour before picking numbers; engineers check units twice to save time.\n*   **Tank Drawings:** Check which way the water is flowing.\n\n## Definitions and Corrections\n*   **Pressure Zone:** The area of the network that is served from one hydraulic grade line.\n*   **Correction (Question 3):** A typo exists where \"450 litres per second\" should be corrected to \"540\".\n\n## Exams, Assignments, Deadlines, and Logistics\n*   **Assignment:** Problem set four is due this Friday, February 5th, at 5:00 PM. Submit on the course site as usual.\n*   **Office Hours:** This week only, moved to Wednesday at 2:00 PM (same room).",
+   "why": "",
+   "plan": null,
+   "said": [],
+   "sources": [
+    [
+     "Lecture 9 transcript.txt",
+     "part",
+     1000,
+     8093
+    ]
+   ],
+   "steps": [
+    "Read the first 1,000 words of Lecture 9 transcript.txt, of 8,093: that is what the built-in model has room for",
+    "Loading the model into memory",
+    "Writing the answer"
+   ],
+   "counted": {
+    "held": 4,
+    "of": 25,
+    "to do": 3,
+    "of to do": 10,
+    "taught": 1,
+    "of taught": 15,
+    "missing": [
+     "the midterm is 11 February",
+     "the midterm covers lectures 1 to 9",
+     "one page of notes allowed",
+     "static against dynamic head will be on the midterm",
+     "reading: chapter 7, sections 7.1 to 7.4",
+     "a guest lecture next Tuesday",
+     "lab report 2 comes back Thursday",
+     "280 kPa in normal operation",
+     "140 kPa during a fire flow",
+     "three parts: equalising, fire, emergency",
+     "equalising: 22 percent of peak-day demand",
+     "Denby's peak-day demand, 18,000",
+     "3,960 of equalising storage",
+     "fire storage, 2,052",
+     "emergency: 8 hours of average-day demand",
+     "the total, 10,012",
+     "dead storage",
+     "Zone B's top water level, 171.5",
+     "water age under 72 hours",
+     "the altitude valve",
+     "peak-day 1.5 against peak-hour 1.8"
+    ],
+    "words": 241
+   }
+  },
+  "B1 built-in, part by part, joined by code": {
+   "parts": 7,
+   "ended": [
+    "Finished",
+    "Finished",
+    "Finished",
+    "Finished",
+    "Finished",
+    "Finished",
+    "Finished"
+   ],
+   "each": [
+    5.2,
+    5.1,
+    6.0,
+    4.5,
+    5.1,
+    5.5,
+    6.9
+   ],
+   "wall": 38.2,
+   "read whole": [
+    false,
+    false,
+    false,
+    false,
+    false,
+    false,
+    false
+   ],
+   "said": [],
+   "counted": {
+    "held": 23,
+    "of": 25,
+    "to do": 9,
+    "of to do": 10,
+    "taught": 14,
+    "of taught": 15,
+    "missing": [
+     "reading: chapter 7, sections 7.1 to 7.4",
+     "280 kPa in normal operation"
+    ],
+    "words": 2087
+   }
+  },
+  "B1 then merged by the built-in model": {
+   "ended": "Finished",
+   "wall": 5.0,
+   "text": "Only the first part of Notes on each part was read: about 787 of its 2,087 words. The rest is more than the built-in model can take in at once, so what follows covers that part only.\n\n# Study Notes: Urban Water Systems (Lecture 9)\n\n## Core Principles and Design Methodology\n*   **Design Job Procedure:** Always draw the system first; only pick numbers afterward. This is where mistakes occur. In practice, operators look at the worst hour before selecting numbers.\n*   **Real Utility Approach:** Engineers check units twice to save time. Operators ask what can fail before picking numbers.\n*   **Field Approach:** Draw the system first because that is where mistakes are made. Look at the worst hour before anything else.\n\n## Definitions and Specific Concepts\n*   **Pressure Zone:** The area of the network that is served from one hydraulic grade line.\n*   **Storage Components:** Storage consists of three parts: equalising storage, fire storage, and emergency storage. To calculate total storage, add the three parts together; do not take the largest of the three. Equalising storage covers specific hours.\n\n## Corrections and Updates\n*   **Typo Correction (Problem Set Four):** Question three contains a typo stating \"450 litres per second\"; it should be **540 litres per second**.\n\n## Administrative Information\n*   **Office Hours:** Moved this week only to Wednesday at 2:00 PM in the same room.\n*   **Assignments and Deadlines:**\n    *   **Problem Set Four:** Due Friday, February 5th, at 5:00 PM.\n    *   Submission method: Hand in on the course site as usual.\n\n## Lecture Progression\n*   Previous lecture covered pipes; today covers storage tanks and pressure zones.",
+   "answer": "# Study Notes: Urban Water Systems (Lecture 9)\n\n## Core Principles and Design Methodology\n*   **Design Job Procedure:** Always draw the system first; only pick numbers afterward. This is where mistakes occur. In practice, operators look at the worst hour before selecting numbers.\n*   **Real Utility Approach:** Engineers check units twice to save time. Operators ask what can fail before picking numbers.\n*   **Field Approach:** Draw the system first because that is where mistakes are made. Look at the worst hour before anything else.\n\n## Definitions and Specific Concepts\n*   **Pressure Zone:** The area of the network that is served from one hydraulic grade line.\n*   **Storage Components:** Storage consists of three parts: equalising storage, fire storage, and emergency storage. To calculate total storage, add the three parts together; do not take the largest of the three. Equalising storage covers specific hours.\n\n## Corrections and Updates\n*   **Typo Correction (Problem Set Four):** Question three contains a typo stating \"450 litres per second\"; it should be **540 litres per second**.\n\n## Administrative Information\n*   **Office Hours:** Moved this week only to Wednesday at 2:00 PM in the same room.\n*   **Assignments and Deadlines:**\n    *   **Problem Set Four:** Due Friday, February 5th, at 5:00 PM.\n    *   Submission method: Hand in on the course site as usual.\n\n## Lecture Progression\n*   Previous lecture covered pipes; today covers storage tanks and pressure zones.",
+   "why": "",
+   "plan": null,
+   "said": [],
+   "sources": [
+    [
+     "Notes on each part",
+     "part",
+     787,
+     2087
+    ]
+   ],
+   "steps": [
+    "Read the first 787 words of Notes on each part, of 2,087: that is what the built-in model has room for",
+    "Writing the answer"
+   ],
+   "counted": {
+    "held": 5,
+    "of": 25,
+    "to do": 3,
+    "of to do": 10,
+    "taught": 2,
+    "of taught": 15,
+    "missing": [
+     "the midterm is 11 February",
+     "the midterm covers lectures 1 to 9",
+     "one page of notes allowed",
+     "static against dynamic head will be on the midterm",
+     "reading: chapter 7, sections 7.1 to 7.4",
+     "a guest lecture next Tuesday",
+     "lab report 2 comes back Thursday",
+     "280 kPa in normal operation",
+     "140 kPa during a fire flow",
+     "equalising: 22 percent of peak-day demand",
+     "Denby's peak-day demand, 18,000",
+     "3,960 of equalising storage",
+     "fire storage, 2,052",
+     "emergency: 8 hours of average-day demand",
+     "the total, 10,012",
+     "dead storage",
+     "Zone B's top water level, 171.5",
+     "water age under 72 hours",
+     "the altitude valve",
+     "peak-day 1.5 against peak-hour 1.8"
+    ],
+    "words": 229
+   }
+  },
+  "B2 built-in, part by part, joined by code": {
+   "parts": 7,
+   "ended": [
+    "Finished",
+    "Finished",
+    "Finished",
+    "Finished",
+    "Finished",
+    "Finished",
+    "Finished"
+   ],
+   "each": [
+    6.0,
+    6.7,
+    5.3,
+    5.1,
+    6.4,
+    6.2,
+    7.8
+   ],
+   "wall": 43.4,
+   "read whole": [
+    false,
+    false,
+    false,
+    false,
+    false,
+    false,
+    false
+   ],
+   "said": [],
+   "counted": {
+    "held": 24,
+    "of": 25,
+    "to do": 10,
+    "of to do": 10,
+    "taught": 14,
+    "of taught": 15,
+    "missing": [
+     "280 kPa in normal operation"
+    ],
+    "words": 2007
+   }
+  },
+  "B2 then merged by the built-in model": {
+   "ended": "Finished",
+   "wall": 9.0,
+   "text": "Only the first part of Notes on each part was read: about 768 of its 2,007 words. The rest is more than the built-in model can take in at once, so what follows covers that part only.\n\n# Study Notes: Urban Water Systems (Lecture 9)\n\n## Core Design Principles & Workflow\n**Primary Rule:** Always draw the system first; only then pick numbers. This is where mistakes occur, and doing it first saves time.\n*   **Design Jobs:** Engineers check units twice to save time.\n*   **Field Practice:** Operators look at the worst hour before picking numbers to identify potential issues. They start from demand because that is where mistakes occur.\n\n## Analytical Checks for Specific Diagrams\n**Pump Curves**\n*   Check where the water comes from first.\n*   Check what happens when a pump trips (often forgotten by others).\n*   Identify the highest point in the zone; ask what happens at night.\n\n**Demand Curves**\n*   Check who is furthest from the source first.\n*   Check where the water comes from first.\n*   Check what happens at night (often forgotten).\n*   Identify the worst hour (critical for identifying mistakes).\n\n**Network Maps**\n*   Ask who is furthest from the source (the most common check).\n*   Ask who is at the highest point.\n*   Ask where the water comes from.\n*   Check what happens when a pump trips.\n\n**Tank Drawings**\n*   Check which way the water is flowing (often forgotten).\n*   Identify the highest point (gravity feed) or the water source (inflow).\n*   Ask what happens at night.\n\n**Systems Never Seen**\n*   Ask who is at the highest point.\n*   Ask which way the water is flowing.\n*   Ask what happens when a pump trips.\n\n## Storage Components & Calculations\n**Definition:** Storage consists of three parts: equalising storage, fire storage, and emergency storage.\n**Calculation Rule:** Sum the three components together; do not use the largest of the three.\n**Equalising Storage Calculation:**\n*   **Formula:** 22% of peak-day demand.\n*   **Example (Denby):** 22% of 18,000 cubic metres = **3,960 cubic metres**.\n\n## Operational Rules & Scenarios\n**Nighttime Flow:** Check what happens at night for tank drawings and zones.\n**Fire Flow:** Allow pressure to drop during fire flow scenarios, but never below 140 kilopascals anywhere in the zone.\n**Worst Hour:** Operators look at the worst hour (often associated with pump trips or nighttime events) before picking numbers for design.\n\n## Specific Corrections & Announcements\n*   **Typo Correction:** Question 3 states a demand of 450 litres per second; this should be **540 litres per second**.\n*   **Office Hours:** Moved to Wednesday at 2:00 PM (this week only), same room.\n\n## Administrative Details\n*   **Assignment:** Problem set four is due this Friday, February 5th, at 5:00 PM on the course site.",
+   "answer": "# Study Notes: Urban Water Systems (Lecture 9)\n\n## Core Design Principles & Workflow\n**Primary Rule:** Always draw the system first; only then pick numbers. This is where mistakes occur, and doing it first saves time.\n*   **Design Jobs:** Engineers check units twice to save time.\n*   **Field Practice:** Operators look at the worst hour before picking numbers to identify potential issues. They start from demand because that is where mistakes occur.\n\n## Analytical Checks for Specific Diagrams\n**Pump Curves**\n*   Check where the water comes from first.\n*   Check what happens when a pump trips (often forgotten by others).\n*   Identify the highest point in the zone; ask what happens at night.\n\n**Demand Curves**\n*   Check who is furthest from the source first.\n*   Check where the water comes from first.\n*   Check what happens at night (often forgotten).\n*   Identify the worst hour (critical for identifying mistakes).\n\n**Network Maps**\n*   Ask who is furthest from the source (the most common check).\n*   Ask who is at the highest point.\n*   Ask where the water comes from.\n*   Check what happens when a pump trips.\n\n**Tank Drawings**\n*   Check which way the water is flowing (often forgotten).\n*   Identify the highest point (gravity feed) or the water source (inflow).\n*   Ask what happens at night.\n\n**Systems Never Seen**\n*   Ask who is at the highest point.\n*   Ask which way the water is flowing.\n*   Ask what happens when a pump trips.\n\n## Storage Components & Calculations\n**Definition:** Storage consists of three parts: equalising storage, fire storage, and emergency storage.\n**Calculation Rule:** Sum the three components together; do not use the largest of the three.\n**Equalising Storage Calculation:**\n*   **Formula:** 22% of peak-day demand.\n*   **Example (Denby):** 22% of 18,000 cubic metres = **3,960 cubic metres**.\n\n## Operational Rules & Scenarios\n**Nighttime Flow:** Check what happens at night for tank drawings and zones.\n**Fire Flow:** Allow pressure to drop during fire flow scenarios, but never below 140 kilopascals anywhere in the zone.\n**Worst Hour:** Operators look at the worst hour (often associated with pump trips or nighttime events) before picking numbers for design.\n\n## Specific Corrections & Announcements\n*   **Typo Correction:** Question 3 states a demand of 450 litres per second; this should be **540 litres per second**.\n*   **Office Hours:** Moved to Wednesday at 2:00 PM (this week only), same room.\n\n## Administrative Details\n*   **Assignment:** Problem set four is due this Friday, February 5th, at 5:00 PM on the course site.",
+   "why": "",
+   "plan": null,
+   "said": [],
+   "sources": [
+    [
+     "Notes on each part",
+     "part",
+     768,
+     2007
+    ]
+   ],
+   "steps": [
+    "Read the first 768 words of Notes on each part, of 2,007: that is what the built-in model has room for",
+    "Writing the answer"
+   ],
+   "counted": {
+    "held": 8,
+    "of": 25,
+    "to do": 3,
+    "of to do": 10,
+    "taught": 5,
+    "of taught": 15,
+    "missing": [
+     "the midterm is 11 February",
+     "the midterm covers lectures 1 to 9",
+     "one page of notes allowed",
+     "static against dynamic head will be on the midterm",
+     "reading: chapter 7, sections 7.1 to 7.4",
+     "a guest lecture next Tuesday",
+     "lab report 2 comes back Thursday",
+     "a pressure zone: served from one hydraulic grade line",
+     "280 kPa in normal operation",
+     "fire storage, 2,052",
+     "emergency: 8 hours of average-day demand",
+     "the total, 10,012",
+     "dead storage",
+     "Zone B's top water level, 171.5",
+     "water age under 72 hours",
+     "the altitude valve",
+     "peak-day 1.5 against peak-hour 1.8"
+    ],
+    "words": 414
+   }
+  },
+  "C a plan's model, whole": {
+   "ended": "Finished",
+   "wall": 154.3,
+   "text": "# Lecture 9: Urban Water Systems\n\n## Opening design checks\n\n- This was Lecture 9.\n- On a design job, check the units twice before doing anything else.\n- Draw the system first, before choosing numbers. This is where mistakes are found and it saves time.\n- Start from the demand before choosing numbers. This is where mistakes are found and it saves time.\n- Look at the worst hour before choosing numbers. This is where mistakes are found and it saves time.\n- Ask what can fail before choosing numbers. This is where mistakes are found and it saves time.\n- These rules were attributed variously to design jobs, field work, real utilities, operators, engineers, practice, and the lecturer\u2019s previous work.\n\nThe lecturer repeatedly used the following diagnostic checks:\n\n- Pump curves: check where the water comes from, what happens when a pump trips, who is at the highest point, which way the water is flowing, what happens at night, and who is furthest from the source.\n- Demand curves: check who is furthest from the source, where the water comes from, which way the water is flowing, who is at the highest point, what happens at night, and what happens when a pump trips.\n- Network maps: check where the water comes from, who is furthest from the source, who is at the highest point, which way the water is flowing, what happens at night, and what happens when a pump trips.\n- Systems never seen before: check who is furthest from the source, who is at the highest point, which way the water is flowing, where the water comes from, what happens when a pump trips, and what happens at night.\n- Zones: check who is furthest from the source, who is at the highest point, which way the water is flowing, where the water comes from, what happens at night, and what happens when a pump trips.\n- Tank drawings: check what happens at night, what happens when a pump trips, where the water comes from, which way the water is flowing, who is at the highest point, and who is furthest from the source.\n\nThe lecturer said people commonly forget the source, flow direction, highest point, furthest customer, night-time conditions, or what happens when a pump trips.\n\nLast time covered pipes. This lecture covered storage tanks and pressure zones.\n\n## Pressure zones\n\nDefinition:\n\n- A pressure zone is the area of the network that is served from one hydraulic grade line.\n\n- One tank, or one set of pumps, sets the pressure for everybody in the zone.\n- In normal operation, the design target is at least 280 kilopascals at every customer.\n- During fire flow, pressure is allowed to drop, but never below 140 kilopascals anywhere in the zone.\n- When analysing a zone, check the furthest customer, the highest point, the water source, flow direction, night-time conditions, and pump-trip conditions.\n\n## Why water is stored\n\nThere are three reasons to store water. Storage has three parts:\n\n1. Equalising storage\n2. Fire storage\n3. Emergency storage\n\n- Add all three storage volumes together.\n- Do not use only the largest of the three.\n\n## Equalising storage\n\nDefinition:\n\n- Equalising storage covers the hours of the day when demand is higher than what the treatment plant sends.\n\nRule:\n\n- Without a demand curve, use 22 percent of peak-day demand for equalising storage.\n\nWorked example:\n\n- Denby is the example town used throughout the course.\n- Denby\u2019s peak-day demand is 18,000 cubic metres.\n- Equalising storage is 22 percent of 18,000 cubic metres.\n- 0.22 \u00d7 18,000 = 3,960 cubic metres.\n- The 3,960 cubic metres is Denby\u2019s required equalising storage.\n\n## Fire storage\n\nDefinition:\n\n- Fire storage is a flow for a duration.\n\nWorked example:\n\n- Denby\u2019s fire flow is 190 litres per second.\n- The flow must be held for 3 hours.\n- Fire storage is:\n\n  190 \u00d7 3,600 \u00d7 3 \u00f7 1,000 = 2,052 cubic metres\n\n- This calculation converts the fire flow and duration into the required storage volume.\n- The lecturer said to check this calculation at home.\n\n## Emergency storage\n\nDefinition:\n\n- Emergency storage is for when the supply is cut off, such as from a pump failure or a main break.\n\nRule:\n\n- Use 8 hours of average-day demand, not peak-day demand.\n\nWorked example:\n\n- Denby\u2019s average-day demand is 12,000 cubic metres.\n- 8 hours of average-day demand requires 4,000 cubic metres of emergency storage.\n\nTotal storage example:\n\n- Equalising storage: 3,960 cubic metres\n- Fire storage: 2,052 cubic metres\n- Emergency storage: 4,000 cubic metres\n- Total:\n\n  3,960 + 2,052 + 4,000 = 10,012 cubic metres\n\n- The 10,012 cubic metres is the total storage required for the zone.\n\n## Tank hydraulics and operation\n\nDefinitions and rules:\n\n- Static head is with no flow.\n- Dynamic head is what is left once the friction losses are taken off.\n- The difference between static head and dynamic head will be on the midterm.\n- Not all of a tank\u2019s volume is usable.\n- The volume below the outlet pipe is called dead storage, and it cannot be drawn out.\n- The top water level sets the hydraulic grade line when the tank is full.\n\nZone B example:\n\n- The tank floor in Denby\u2019s Zone B is at 164 metres.\n- The top water level is 171.5 metres.\n- These elevations are used to describe the tank and its hydraulic grade line.\n\nTank sizing and water quality:\n\n- A tank that is too big creates a water-quality problem because the water sits.\n- The aim is to turn over about one-third of the tank\u2019s volume every day.\n- Keep water age under 72 hours, or the chlorine residual will be lost.\n\nTank types:\n\n- An elevated tank floats on the system.\n- It fills at night and empties during the day.\n- There is no pumping at the tank.\n- A ground tank is cheaper to build but needs booster pumps.\n- Pumps need power.\n\nTank equipment:\n\n- An elevated tank has an altitude valve on its inlet.\n- The altitude valve closes the inlet when the water reaches the top water level.\n- Its purpose is to prevent the tank from overflowing.\n\n## Peaking factors\n\n- The most common mistake with this material every year is mixing up the peaking factors.\n- In Denby, the peak-day factor is 1.5.\n- In Denby, the peak-hour factor is 1.8.\n- Equalising storage uses peak-day demand.\n- Pipe sizing uses peak-hour demand.\n- Using 1.8 for storage will oversize the tank.\n\n## Announcements, exams, assignments, deadlines, reading, and other tasks\n\n- Problem Set 4 is due this Friday, February 5, at 5:00 PM.\n- Submit Problem Set 4 on the course site as usual.\n- Question 3 contains a typo: a demand stated as 450 litres per second should be 540 litres per second.\n- Office hours move this week only to Wednesday at 2:00, in the same room.\n- The midterm is Thursday, February 11, in this room, during the normal lecture slot.\n- The midterm covers Lectures 1 through 9, including this lecture.\n- Students may bring one page of handwritten notes, using both sides.\n- Calculators with memory are not allowed.\n- Static head versus dynamic head will be on the midterm.\n- For next time, read Chapter 7, Sections 7.1 to 7.4, on pump stations.\n- Next Tuesday there will be a guest lecture from an operator at a real utility.\n- Attendance will be taken at the guest lecture.\n- Lab Report 2 will be handed back on Thursday in the lab.\n- The lecturer ended by saying, \u201cSee you Tuesday.\u201d",
+   "answer": "# Lecture 9: Urban Water Systems\n\n## Opening design checks\n\n- This was Lecture 9.\n- On a design job, check the units twice before doing anything else.\n- Draw the system first, before choosing numbers. This is where mistakes are found and it saves time.\n- Start from the demand before choosing numbers. This is where mistakes are found and it saves time.\n- Look at the worst hour before choosing numbers. This is where mistakes are found and it saves time.\n- Ask what can fail before choosing numbers. This is where mistakes are found and it saves time.\n- These rules were attributed variously to design jobs, field work, real utilities, operators, engineers, practice, and the lecturer\u2019s previous work.\n\nThe lecturer repeatedly used the following diagnostic checks:\n\n- Pump curves: check where the water comes from, what happens when a pump trips, who is at the highest point, which way the water is flowing, what happens at night, and who is furthest from the source.\n- Demand curves: check who is furthest from the source, where the water comes from, which way the water is flowing, who is at the highest point, what happens at night, and what happens when a pump trips.\n- Network maps: check where the water comes from, who is furthest from the source, who is at the highest point, which way the water is flowing, what happens at night, and what happens when a pump trips.\n- Systems never seen before: check who is furthest from the source, who is at the highest point, which way the water is flowing, where the water comes from, what happens when a pump trips, and what happens at night.\n- Zones: check who is furthest from the source, who is at the highest point, which way the water is flowing, where the water comes from, what happens at night, and what happens when a pump trips.\n- Tank drawings: check what happens at night, what happens when a pump trips, where the water comes from, which way the water is flowing, who is at the highest point, and who is furthest from the source.\n\nThe lecturer said people commonly forget the source, flow direction, highest point, furthest customer, night-time conditions, or what happens when a pump trips.\n\nLast time covered pipes. This lecture covered storage tanks and pressure zones.\n\n## Pressure zones\n\nDefinition:\n\n- A pressure zone is the area of the network that is served from one hydraulic grade line.\n\n- One tank, or one set of pumps, sets the pressure for everybody in the zone.\n- In normal operation, the design target is at least 280 kilopascals at every customer.\n- During fire flow, pressure is allowed to drop, but never below 140 kilopascals anywhere in the zone.\n- When analysing a zone, check the furthest customer, the highest point, the water source, flow direction, night-time conditions, and pump-trip conditions.\n\n## Why water is stored\n\nThere are three reasons to store water. Storage has three parts:\n\n1. Equalising storage\n2. Fire storage\n3. Emergency storage\n\n- Add all three storage volumes together.\n- Do not use only the largest of the three.\n\n## Equalising storage\n\nDefinition:\n\n- Equalising storage covers the hours of the day when demand is higher than what the treatment plant sends.\n\nRule:\n\n- Without a demand curve, use 22 percent of peak-day demand for equalising storage.\n\nWorked example:\n\n- Denby is the example town used throughout the course.\n- Denby\u2019s peak-day demand is 18,000 cubic metres.\n- Equalising storage is 22 percent of 18,000 cubic metres.\n- 0.22 \u00d7 18,000 = 3,960 cubic metres.\n- The 3,960 cubic metres is Denby\u2019s required equalising storage.\n\n## Fire storage\n\nDefinition:\n\n- Fire storage is a flow for a duration.\n\nWorked example:\n\n- Denby\u2019s fire flow is 190 litres per second.\n- The flow must be held for 3 hours.\n- Fire storage is:\n\n  190 \u00d7 3,600 \u00d7 3 \u00f7 1,000 = 2,052 cubic metres\n\n- This calculation converts the fire flow and duration into the required storage volume.\n- The lecturer said to check this calculation at home.\n\n## Emergency storage\n\nDefinition:\n\n- Emergency storage is for when the supply is cut off, such as from a pump failure or a main break.\n\nRule:\n\n- Use 8 hours of average-day demand, not peak-day demand.\n\nWorked example:\n\n- Denby\u2019s average-day demand is 12,000 cubic metres.\n- 8 hours of average-day demand requires 4,000 cubic metres of emergency storage.\n\nTotal storage example:\n\n- Equalising storage: 3,960 cubic metres\n- Fire storage: 2,052 cubic metres\n- Emergency storage: 4,000 cubic metres\n- Total:\n\n  3,960 + 2,052 + 4,000 = 10,012 cubic metres\n\n- The 10,012 cubic metres is the total storage required for the zone.\n\n## Tank hydraulics and operation\n\nDefinitions and rules:\n\n- Static head is with no flow.\n- Dynamic head is what is left once the friction losses are taken off.\n- The difference between static head and dynamic head will be on the midterm.\n- Not all of a tank\u2019s volume is usable.\n- The volume below the outlet pipe is called dead storage, and it cannot be drawn out.\n- The top water level sets the hydraulic grade line when the tank is full.\n\nZone B example:\n\n- The tank floor in Denby\u2019s Zone B is at 164 metres.\n- The top water level is 171.5 metres.\n- These elevations are used to describe the tank and its hydraulic grade line.\n\nTank sizing and water quality:\n\n- A tank that is too big creates a water-quality problem because the water sits.\n- The aim is to turn over about one-third of the tank\u2019s volume every day.\n- Keep water age under 72 hours, or the chlorine residual will be lost.\n\nTank types:\n\n- An elevated tank floats on the system.\n- It fills at night and empties during the day.\n- There is no pumping at the tank.\n- A ground tank is cheaper to build but needs booster pumps.\n- Pumps need power.\n\nTank equipment:\n\n- An elevated tank has an altitude valve on its inlet.\n- The altitude valve closes the inlet when the water reaches the top water level.\n- Its purpose is to prevent the tank from overflowing.\n\n## Peaking factors\n\n- The most common mistake with this material every year is mixing up the peaking factors.\n- In Denby, the peak-day factor is 1.5.\n- In Denby, the peak-hour factor is 1.8.\n- Equalising storage uses peak-day demand.\n- Pipe sizing uses peak-hour demand.\n- Using 1.8 for storage will oversize the tank.\n\n## Announcements, exams, assignments, deadlines, reading, and other tasks\n\n- Problem Set 4 is due this Friday, February 5, at 5:00 PM.\n- Submit Problem Set 4 on the course site as usual.\n- Question 3 contains a typo: a demand stated as 450 litres per second should be 540 litres per second.\n- Office hours move this week only to Wednesday at 2:00, in the same room.\n- The midterm is Thursday, February 11, in this room, during the normal lecture slot.\n- The midterm covers Lectures 1 through 9, including this lecture.\n- Students may bring one page of handwritten notes, using both sides.\n- Calculators with memory are not allowed.\n- Static head versus dynamic head will be on the midterm.\n- For next time, read Chapter 7, Sections 7.1 to 7.4, on pump stations.\n- Next Tuesday there will be a guest lecture from an operator at a real utility.\n- Attendance will be taken at the guest lecture.\n- Lab Report 2 will be handed back on Thursday in the lab.\n- The lecturer ended by saying, \u201cSee you Tuesday.\u201d",
+   "why": "",
+   "plan": {
+    "model": "GPT-5.6-Luna",
+    "plan": "your ChatGPT plan",
+    "company": "OpenAI",
+    "app": "Codex",
+    "key": "codex:gpt-5.6-luna",
+    "calls": 1,
+    "read": 23773,
+    "written": 8302,
+    "sent": [
+     "the task, and who the agent is",
+     "Lecture 9 transcript.txt"
+    ]
+   },
+   "said": [],
+   "sources": [
+    [
+     "Lecture 9 transcript.txt",
+     "whole",
+     8093,
+     8093
+    ]
+   ],
+   "steps": [
+    "Read Lecture 9 transcript.txt",
+    "Writing the answer at OpenAI: GPT-5.6-Luna, through your ChatGPT plan"
+   ],
+   "counted": {
+    "held": 25,
+    "of": 25,
+    "to do": 10,
+    "of to do": 10,
+    "taught": 15,
+    "of taught": 15,
+    "missing": [],
+    "words": 1284
+   },
+   "key": "codex:gpt-5.6-luna"
+  }
+ }
+}

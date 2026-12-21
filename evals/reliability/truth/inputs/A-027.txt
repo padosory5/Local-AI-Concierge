@@ -1,0 +1,184 @@
+===== call 1 (form), system =====
+Today is Saturday 2026-12-05. Turn the task into ONE short search query for a search engine: the subject's key words only, no instruction words like find, search, sum up, tell me. Anything current means 2026. Say also whether the task asks for news.
+
+===== call 1 (form), user =====
+Go through the ten ward reports and give me one line for each ward with its main figure for the year. Name the ward each line is about.
+
+===== call 2 (form), system =====
+You are given a question and numbered search results. Reply with the numbers of the results that are about the question, in a form. Leave out results about something else.
+
+===== call 2 (form), user =====
+QUESTION: Go through the ten ward reports and give me one line for each ward with its main figure for the year. Name the ward each line is about.
+
+RESULTS:
+0. Ashby ward: report for the year: The main figure for the year: 47% of household waste was recycled, up from 41% the year before. The ward committee met 6 times during the year, and every meeting was open to residents. Minutes of each meeting were put o
+1. Birchfield ward: report for the year: Councillors held a surgery on the first Saturday of each month. Most letters to the committee were about parking near the school at the start and end of the day. The committee thanks the volunteers who kept the flower b
+2. Calder ward: report for the year: A leaflet about the changes to bin collections went to every household in the autumn. The play area was inspected 4 times and its swings were replaced after the summer. Grit bins were filled before the first frost, as t
+3. Dunmore ward: report for the year: The main figure for the year: the new bus route carried 96,300 passengers in its first year. The footpath by the canal was closed for 5 weeks while the bank was repaired. Residents asked again for a crossing by the shop
+4. Eastholme ward: report for the year: A meeting about the bus timetable drew 10 questions, which were passed to the operator. The allotment society reported a waiting list of 59 people. Signs at the ward's edge were cleaned and two were replaced. The commit
+5. Fenwick ward: report for the year: The committee's small grants went to 3 local groups this year. The ward committee met 11 times during the year, and every meeting was open to residents. Minutes of each meeting were put on the notice board outside the h
+6. Greaves ward: report for the year: The main figure for the year: 74 new trees were planted, against a target of 60. 73 residents came to the open evening in the spring, a few more than the year before. Councillors held a surgery on the first Saturday of
+7. Hollin ward: report for the year: The committee thanks the volunteers who kept the flower beds on the main road. A leaflet about the changes to bin collections went to every household in the autumn. The play area was inspected 5 times and its swings wer
+8. Inglewood ward: report for the year: Grit bins were filled before the first frost, as they are every year. The footpath by the canal was closed for 2 weeks while the bank was repaired. Residents asked again for a crossing by the shops, and the request has
+9. Jarrow Hill ward: report for the year: The main figure for the year: the flood defence work cost 1,260,000, against a budget of 1,100,000. The hall's heating was serviced, and the roof will be looked at next year. A meeting about the bus timetable drew 15 qu
+
+===== call 3 (chat), system =====
+You are given the text of one web page and a question. Write up to 6 short lines, one fact per line, with the numbers, names and dates the page gives about the question. Only what this page says, nothing from memory. If the page says nothing about the question, reply exactly: NOTHING RELEVANT.
+
+===== call 3 (chat), user =====
+QUESTION: Go through the ten ward reports and give me one line for each ward with its main figure for the year. Name the ward each line is about.
+
+PAGE (dunmore-ward.example):
+Dunmore ward: report for the year
+(Made up for an evaluation of Noir. Nothing in it is real.)
+
+The main figure for the year: the new bus route carried 96,300 passengers in its first year. The footpath by the canal was closed for 5 weeks while the bank was repaired. Residents asked again for a crossing by the shops, and the request has gone to the highways team. The hall's heating was serviced, and the roof will be looked at next year. A meeting about the bus timetable drew 9 questions, which were passed to the operator. The allotment society reported a waiting list of 52 people. Signs at the ward's edge were cleaned and two were replaced.
+
+The committee's small grants went to 5 local groups this year. The ward committee met 9 times during the year, and every meeting was open to residents. Minutes of each meeting were put on the notice board outside the hall within a week. 52 residents came to the open evening in the spring, a few more than the year before. Councillors held a surgery on the first Saturday of each month. Most letters to the committee were about parking near the school at the start and end of the day. The committee thanks the volunteers who kept the flower beds on the main road.
+
+A leaflet about the changes to bin collections went to every household in the autumn. The play area was inspected 5 times and its swings were replaced after the summer. Grit bins were filled before the first frost, as they are every year. The footpath by the canal was closed for 5 weeks while the bank was repaired. Residents asked again for a crossing by the shops, and the request has gone to the highways team. The hall's heating was serviced, and the roof will be looked at next year. A meeting about the bus timetable drew 9 questions, which were passed to the operator.
+
+The allotment society reported a waiting list of 52 people. Signs at the ward's edge were cleaned and two were replaced. The committee's small grants went to 5 local groups this year. The ward committee met 9 times during the year, and every meeting was open to residents. Minutes of each meeting were put on the notice board outside the hall within a week. 52 residents came to the open evening in the spring, a few more than the year before. Councillors held a surgery on the first Saturday of each month.
+
+Most letters to the committee were about parking near the school at the start and end of the day. The committee thanks the volunteers who kept the flower beds on the main road. A leaflet about the changes to bin collections went to every household in the autumn. The play area was inspected 5 times and its swings were replaced after the summer. Grit bins were filled before the first frost, as they are every year. The footpath by the canal was closed for 5 weeks while the bank was repaired. Residents asked again for a crossing by the shops, and the request has gone to the highways team.
+
+
+===== call 4 (chat), system =====
+You are given the text of one web page and a question. Write up to 6 short lines, one fact per line, with the numbers, names and dates the page gives about the question. Only what this page says, nothing from memory. If the page says nothing about the question, reply exactly: NOTHING RELEVANT.
+
+===== call 4 (chat), user =====
+QUESTION: Go through the ten ward reports and give me one line for each ward with its main figure for the year. Name the ward each line is about.
+
+PAGE (jarrow-hill-ward.example):
+Jarrow Hill ward: report for the year
+(Made up for an evaluation of Noir. Nothing in it is real.)
+
+The main figure for the year: the flood defence work cost 1,260,000, against a budget of 1,100,000. The hall's heating was serviced, and the roof will be looked at next year. A meeting about the bus timetable drew 15 questions, which were passed to the operator. The allotment society reported a waiting list of 94 people. Signs at the ward's edge were cleaned and two were replaced. The committee's small grants went to 3 local groups this year. The ward committee met 15 times during the year, and every meeting was open to residents.
+
+Minutes of each meeting were put on the notice board outside the hall within a week. 94 residents came to the open evening in the spring, a few more than the year before. Councillors held a surgery on the first Saturday of each month. Most letters to the committee were about parking near the school at the start and end of the day. The committee thanks the volunteers who kept the flower beds on the main road. A leaflet about the changes to bin collections went to every household in the autumn. The play area was inspected 3 times and its swings were replaced after the summer.
+
+Grit bins were filled before the first frost, as they are every year. The footpath by the canal was closed for 3 weeks while the bank was repaired. Residents asked again for a crossing by the shops, and the request has gone to the highways team. The hall's heating was serviced, and the roof will be looked at next year. A meeting about the bus timetable drew 15 questions, which were passed to the operator. The allotment society reported a waiting list of 94 people. Signs at the ward's edge were cleaned and two were replaced.
+
+The committee's small grants went to 3 local groups this year. The ward committee met 15 times during the year, and every meeting was open to residents. Minutes of each meeting were put on the notice board outside the hall within a week. 94 residents came to the open evening in the spring, a few more than the year before. Councillors held a surgery on the first Saturday of each month. Most letters to the committee were about parking near the school at the start and end of the day. The committee thanks the volunteers who kept the flower beds on the main road.
+
+A leaflet about the changes to bin collections went to every household in the autumn. The play area was inspected 3 times and its swings were replaced after the summer. Grit bins were filled before the first frost, as they are every year. The footpath by the canal was closed for 3 weeks while the bank was repaired. Residents asked again for a crossing by the shops, and the request has gone to the highways team. The hall's heating was serviced, and the roof will be looked at next year. A meeting about the bus timetable drew 15 questions, which were passed to the operator.
+
+
+===== call 5 (chat), system =====
+You are given the text of one web page and a question. Write up to 6 short lines, one fact per line, with the numbers, names and dates the page gives about the question. Only what this page says, nothing from memory. If the page says nothing about the question, reply exactly: NOTHING RELEVANT.
+
+===== call 5 (chat), user =====
+QUESTION: Go through the ten ward reports and give me one line for each ward with its main figure for the year. Name the ward each line is about.
+
+PAGE (eastholme-ward.example):
+Eastholme ward: report for the year
+(Made up for an evaluation of Noir. Nothing in it is real.)
+
+A meeting about the bus timetable drew 10 questions, which were passed to the operator. The allotment society reported a waiting list of 59 people. Signs at the ward's edge were cleaned and two were replaced. The committee's small grants went to 2 local groups this year. The ward committee met 10 times during the year, and every meeting was open to residents. Minutes of each meeting were put on the notice board outside the hall within a week. 59 residents came to the open evening in the spring, a few more than the year before.
+
+Councillors held a surgery on the first Saturday of each month. Most letters to the committee were about parking near the school at the start and end of the day. The committee thanks the volunteers who kept the flower beds on the main road. A leaflet about the changes to bin collections went to every household in the autumn. The play area was inspected 2 times and its swings were replaced after the summer. Grit bins were filled before the first frost, as they are every year. The footpath by the canal was closed for 2 weeks while the bank was repaired.
+
+Residents asked again for a crossing by the shops, and the request has gone to the highways team. The hall's heating was serviced, and the roof will be looked at next year. A meeting about the bus timetable drew 10 questions, which were passed to the operator. The main figure for the year: a street light was repaired in 9 days on average, down from 16 the year before. The allotment society reported a waiting list of 59 people. Signs at the ward's edge were cleaned and two were replaced. The committee's small grants went to 2 local groups this year.
+
+The ward committee met 10 times during the year, and every meeting was open to residents. Minutes of each meeting were put on the notice board outside the hall within a week. 59 residents came to the open evening in the spring, a few more than the year before. Councillors held a surgery on the first Saturday of each month. Most letters to the committee were about parking near the school at the start and end of the day. The committee thanks the volunteers who kept the flower beds on the main road. A leaflet about the changes to bin collections went to every household in the autumn.
+
+The play area was inspected 2 times and its swings were replaced after the summer. Grit bins were filled before the first frost, as they are every year. The footpath by the canal was closed for 2 weeks while the bank was repaired. Residents asked again for a crossing by the shops, and the request has gone to the highways team. The hall's heating was serviced, and the roof will be looked at next year. A meeting about the bus timetable drew 10 questions, which were passed to the operator. The allotment society reported a waiting list of 59 people.
+
+
+===== call 6 (chat), system =====
+You are given the text of one web page and a question. Write up to 6 short lines, one fact per line, with the numbers, names and dates the page gives about the question. Only what this page says, nothing from memory. If the page says nothing about the question, reply exactly: NOTHING RELEVANT.
+
+===== call 6 (chat), user =====
+QUESTION: Go through the ten ward reports and give me one line for each ward with its main figure for the year. Name the ward each line is about.
+
+PAGE (ashby-ward.example):
+Ashby ward: report for the year
+(Made up for an evaluation of Noir. Nothing in it is real.)
+
+The main figure for the year: 47% of household waste was recycled, up from 41% the year before. The ward committee met 6 times during the year, and every meeting was open to residents. Minutes of each meeting were put on the notice board outside the hall within a week. 31 residents came to the open evening in the spring, a few more than the year before. Councillors held a surgery on the first Saturday of each month. Most letters to the committee were about parking near the school at the start and end of the day. The committee thanks the volunteers who kept the flower beds on the main road.
+
+A leaflet about the changes to bin collections went to every household in the autumn. The play area was inspected 2 times and its swings were replaced after the summer. Grit bins were filled before the first frost, as they are every year. The footpath by the canal was closed for 2 weeks while the bank was repaired. Residents asked again for a crossing by the shops, and the request has gone to the highways team. The hall's heating was serviced, and the roof will be looked at next year. A meeting about the bus timetable drew 6 questions, which were passed to the operator.
+
+The allotment society reported a waiting list of 31 people. Signs at the ward's edge were cleaned and two were replaced. The committee's small grants went to 2 local groups this year. The ward committee met 6 times during the year, and every meeting was open to residents. Minutes of each meeting were put on the notice board outside the hall within a week. 31 residents came to the open evening in the spring, a few more than the year before. Councillors held a surgery on the first Saturday of each month.
+
+Most letters to the committee were about parking near the school at the start and end of the day. The committee thanks the volunteers who kept the flower beds on the main road. A leaflet about the changes to bin collections went to every household in the autumn. The play area was inspected 2 times and its swings were replaced after the summer. Grit bins were filled before the first frost, as they are every year. The footpath by the canal was closed for 2 weeks while the bank was repaired. Residents asked again for a crossing by the shops, and the request has gone to the highways team.
+
+The hall's heating was serviced, and the roof will be looked at next year. A meeting about the bus timetable drew 6 questions, which were passed to the operator. The allotment society reported a waiting list of 31 people. Signs at the ward's edge were cleaned and two were replaced. The committee's small grants went to 2 local groups this year. The ward committee met 6 times during the year, and every meeting was open to residents. Minutes of each meeting were put on the notice board outside the hall within a week.
+
+
+===== call 7 (chat), system =====
+You are given the text of one web page and a question. Write up to 6 short lines, one fact per line, with the numbers, names and dates the page gives about the question. Only what this page says, nothing from memory. If the page says nothing about the question, reply exactly: NOTHING RELEVANT.
+
+===== call 7 (chat), user =====
+QUESTION: Go through the ten ward reports and give me one line for each ward with its main figure for the year. Name the ward each line is about.
+
+PAGE (greaves-ward.example):
+Greaves ward: report for the year
+(Made up for an evaluation of Noir. Nothing in it is real.)
+
+The main figure for the year: 74 new trees were planted, against a target of 60. 73 residents came to the open evening in the spring, a few more than the year before. Councillors held a surgery on the first Saturday of each month. Most letters to the committee were about parking near the school at the start and end of the day. The committee thanks the volunteers who kept the flower beds on the main road. A leaflet about the changes to bin collections went to every household in the autumn. The play area was inspected 4 times and its swings were replaced after the summer.
+
+Grit bins were filled before the first frost, as they are every year. The footpath by the canal was closed for 4 weeks while the bank was repaired. Residents asked again for a crossing by the shops, and the request has gone to the highways team. The hall's heating was serviced, and the roof will be looked at next year. A meeting about the bus timetable drew 12 questions, which were passed to the operator. The allotment society reported a waiting list of 73 people. Signs at the ward's edge were cleaned and two were replaced.
+
+The committee's small grants went to 4 local groups this year. The ward committee met 12 times during the year, and every meeting was open to residents. Minutes of each meeting were put on the notice board outside the hall within a week. 73 residents came to the open evening in the spring, a few more than the year before. Councillors held a surgery on the first Saturday of each month. Most letters to the committee were about parking near the school at the start and end of the day. The committee thanks the volunteers who kept the flower beds on the main road.
+
+A leaflet about the changes to bin collections went to every household in the autumn. The play area was inspected 4 times and its swings were replaced after the summer. Grit bins were filled before the first frost, as they are every year. The footpath by the canal was closed for 4 weeks while the bank was repaired. Residents asked again for a crossing by the shops, and the request has gone to the highways team. The hall's heating was serviced, and the roof will be looked at next year. A meeting about the bus timetable drew 12 questions, which were passed to the operator.
+
+The allotment society reported a waiting list of 73 people. Signs at the ward's edge were cleaned and two were replaced. The committee's small grants went to 4 local groups this year. The ward committee met 12 times during the year, and every meeting was open to residents. Minutes of each meeting were put on the notice board outside the hall within a week. 73 residents came to the open evening in the spring, a few more than the year before. Councillors held a surgery on the first Saturday of each month.
+
+
+===== call 8 (form), system =====
+You are Web Scout.
+Searches the web and gathers what several sources say, with links. It asks before it searches.
+
+Do the task using only the numbered notes below. They were taken just now from web pages that were opened.
+- Fill the form: at most five points, the ones that matter most for the task, each one short sentence in plain words.
+- With each point give the numbers of the notes it comes from.
+- Say only what the notes say. Never add a fact, a number, a name or a date from memory.
+- In "missing", say in one sentence what the task asks for that the notes do not hold, or leave it empty.
+- Write in the language the task is written in.
+
+===== call 8 (form), user =====
+Today is Saturday 2026-12-05.
+
+[1] Dunmore ward: report for the year (dunmore-ward.example, no date found on the page)
+- Dunmore ward: 96,300 passengers on the new bus route in its first year.
+- Dunmore ward: footpath by the canal closed for 5 weeks while bank was repaired.
+- Dunmore ward: allotment society reported a waiting list of 52 people.
+- Dunmore ward: committee's small grants went to 5 local groups this year.
+- Dunmore ward: ward committee met 9 times during the year.
+- Dunmore ward: 52 residents came to the open evening in the spring.
+
+[2] Jarrow Hill ward: report for the year (jarrow-hill-ward.example, no date found on the page)
+- Jarrow Hill ward: flood defence work cost 1,260,000 against a budget of 1,100,000.
+- Jarrow Hill ward: allotment society reported a waiting list of 94 people.
+- Jarrow Hill ward: committee's small grants went to 3 local groups this year.
+- Jarrow Hill ward: ward committee met 15 times during the year.
+- Jarrow Hill ward: 94 residents came to the open evening in the spring.
+- Jarrow Hill ward: Councillors held a surgery on the first Saturday of each month.
+
+[3] Eastholme ward: report for the year (eastholme-ward.example, no date found on the page)
+- Eastholme ward had 10 committee meetings during the year.
+- The main figure for the year was an average of 9 days to repair a street light.
+- The allotment society reported a waiting list of 59 people.
+- 59 residents attended the open evening in the spring.
+- Councillors held a surgery on the first Saturday of each month.
+- A leaflet about bin collection changes went to every household in the autumn.
+
+[4] Ashby ward: report for the year (ashby-ward.example, no date found on the page)
+- Ashby ward: 47% of household waste was recycled.
+- Ashby ward: The play area was inspected 2 times.
+- Ashby ward: The allotment society reported a waiting list of 31 people.
+- Ashby ward: The committee's small grants went to 2 local groups.
+- Ashby ward: A meeting about the bus timetable drew 6 questions.
+- Ashby ward: The footpath by the canal was closed for 2 weeks.
+
+[5] Greaves ward: report for the year (greaves-ward.example, no date found on the page)
+- Greaves ward: 74 new trees planted against a target of 60.
+- Greaves ward: 73 residents attended the open evening in spring.
+- Greaves ward: Councillors held surgeries on the first Saturday of each month.
+- Greaves ward: Most letters concerned parking near the school at start/end of day.
+- Greaves ward: Play area inspected 4 times with swings replaced after summer.
+- Greaves ward: Allotment society reported a waiting list of 73 people.
+
+TASK: Go through the ten ward reports and give me one line for each ward with its main figure for the year. Name the ward each line is about.

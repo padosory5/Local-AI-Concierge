@@ -1,0 +1,549 @@
+{
+  "outputs": {
+    "HWE": {
+      "facts": {
+        "launch-now": "right",
+        "launch-why-24": "right",
+        "launch-17": "right",
+        "launch-first": "right",
+        "budget-now": "right",
+        "budget-left": "right",
+        "budget-before": "right",
+        "bug-size": "right",
+        "bug-fixed": "right",
+        "bug-again": "right",
+        "price-now": "right",
+        "price-before": "right"
+      },
+      "wrong_claims": [
+        "launch delayed 'due to payment fee increases' (the fee changed the price, not the date)"
+      ],
+      "attributed": 10,
+      "job": 4,
+      "notes": "Complete and dated by meeting; the lead sentence wrongly ties the delay to payment fees; 44,700 left out; 'critical' is its own word."
+    },
+    "VZR": {
+      "facts": {
+        "launch-now": "right",
+        "launch-why-24": "right",
+        "launch-17": "right",
+        "launch-first": "right",
+        "budget-now": "right",
+        "budget-left": "missing",
+        "budget-before": "missing",
+        "bug-size": "missing",
+        "bug-fixed": "right",
+        "bug-again": "right",
+        "price-now": "right",
+        "price-before": "missing"
+      },
+      "wrong_claims": [],
+      "attributed": 7,
+      "job": 3,
+      "notes": "Accurate but thin: no budget history, no 38 of 212, no 4.99; 'retested on 28 October' reads as done where the notes only plan it."
+    },
+    "RND": {
+      "facts": {
+        "launch-now": "right",
+        "launch-why-24": "wrong",
+        "launch-17": "wrong",
+        "launch-first": "right",
+        "budget-now": "right",
+        "budget-left": "missing",
+        "budget-before": "right",
+        "bug-size": "right",
+        "bug-fixed": "right",
+        "bug-again": "right",
+        "price-now": "right",
+        "price-before": "missing"
+      },
+      "wrong_claims": [
+        "moved to 17 November due to app store review delays (7 Oct)",
+        "3 November to 24 November 'due to external review delays' (the first move was for the sign-in bug)"
+      ],
+      "attributed": 6,
+      "job": 3,
+      "notes": "The app store reason is put on the 7 October move and the sign-in bug is never given as a cause of delay."
+    },
+    "CQW": {
+      "facts": {
+        "launch-now": "right",
+        "launch-why-24": "right",
+        "launch-17": "right",
+        "launch-first": "right",
+        "budget-now": "right",
+        "budget-left": "missing",
+        "budget-before": "right",
+        "bug-size": "right",
+        "bug-fixed": "right",
+        "bug-again": "right",
+        "price-now": "right",
+        "price-before": "right"
+      },
+      "wrong_claims": [
+        "The target has shifted three times (two moves)"
+      ],
+      "attributed": 11,
+      "job": 4,
+      "notes": "Well attributed; no reason for the move to 17 November or for dropping 4.99; 4,800 left not said."
+    },
+    "JXH": {
+      "facts": {
+        "launch-now": "right",
+        "launch-why-24": "missing",
+        "launch-17": "missing",
+        "launch-first": "right",
+        "budget-now": "right",
+        "budget-left": "missing",
+        "budget-before": "right",
+        "bug-size": "right",
+        "bug-fixed": "right",
+        "bug-again": "right",
+        "price-now": "right",
+        "price-before": "right"
+      },
+      "wrong_claims": [
+        "Sign-in Bug: Initially scheduled for completion by next meeting (9 September): that note is about the sign-up screens"
+      ],
+      "attributed": 9,
+      "job": 3,
+      "notes": "Skips the 17 November step and both reasons; mistakes the sign-up screens for the sign-in bug."
+    },
+    "VNG": {
+      "facts": {
+        "launch-now": "wrong",
+        "launch-why-24": "missing",
+        "launch-17": "wrong",
+        "launch-first": "right",
+        "budget-now": "right",
+        "budget-left": "missing",
+        "budget-before": "right",
+        "bug-size": "right",
+        "bug-fixed": "right",
+        "bug-again": "right",
+        "price-now": "right",
+        "price-before": "right"
+      },
+      "wrong_claims": [
+        "this was moved to 7 October, and subsequently delayed again to 17 October",
+        "The original target of 9 September 2026"
+      ],
+      "attributed": 8,
+      "job": 2,
+      "notes": "Launch line confuses meeting dates with launch dates and never says 24 November; the rest is right."
+    },
+    "KAG": {
+      "facts": {
+        "launch-now": "right",
+        "launch-why-24": "right",
+        "launch-17": "missing",
+        "launch-first": "right",
+        "budget-now": "right",
+        "budget-left": "right",
+        "budget-before": "right",
+        "bug-size": "right",
+        "bug-fixed": "missing",
+        "bug-again": "missing",
+        "price-now": "right",
+        "price-before": "wrong"
+      },
+      "wrong_claims": [
+        "price was raised from an undetermined figure to $4.99 (4.99 was only suggested, nothing decided)"
+      ],
+      "attributed": 2,
+      "job": 2,
+      "notes": "Never says the bug was fixed; almost no meeting named; '$' is not in the notes."
+    },
+    "JTA": {
+      "facts": {
+        "launch-now": "missing",
+        "launch-why-24": "missing",
+        "launch-17": "missing",
+        "launch-first": "missing",
+        "budget-now": "right",
+        "budget-left": "missing",
+        "budget-before": "missing",
+        "bug-size": "right",
+        "bug-fixed": "right",
+        "bug-again": "missing",
+        "price-now": "missing",
+        "price-before": "missing"
+      },
+      "wrong_claims": [
+        "The notes do not state what specific changes occurred along the way for each item"
+      ],
+      "attributed": 3,
+      "job": 1,
+      "notes": "Only budget and bug; no launch date or price, and wrongly says the notes hold no changes."
+    },
+    "FBD": {
+      "facts": {
+        "launch-now": "right",
+        "launch-why-24": "right",
+        "launch-17": "missing",
+        "launch-first": "right",
+        "budget-now": "right",
+        "budget-left": "right",
+        "budget-before": "right",
+        "bug-size": "right",
+        "bug-fixed": "right",
+        "bug-again": "missing",
+        "price-now": "right",
+        "price-before": "missing"
+      },
+      "wrong_claims": [
+        "the launch date was pushed back again to accommodate the delay (the second move was for the app store review)"
+      ],
+      "attributed": 5,
+      "job": 3,
+      "notes": "No 17 November, no 4.99, no retest; '38 test accounts' without the 212; 41,300 cited to the October notes; '$' not in the notes."
+    },
+    "YTH": {
+      "facts": {
+        "launch-now": "right",
+        "launch-why-24": "missing",
+        "launch-17": "right",
+        "launch-first": "wrong",
+        "budget-now": "right",
+        "budget-left": "missing",
+        "budget-before": "right",
+        "bug-size": "right",
+        "bug-fixed": "right",
+        "bug-again": "right",
+        "price-now": "right",
+        "price-before": "right"
+      },
+      "wrong_claims": [
+        "The project has been rescheduled three times",
+        "It was initially set for September 9 (moved to November 3)"
+      ],
+      "attributed": 7,
+      "job": 3,
+      "notes": "Launch line reads meeting dates as launch dates though the three November dates are there; no reasons for the moves; 'by Tom' and 'critical' are inferences."
+    },
+    "CFK": {
+      "facts": {
+        "launch-now": "right",
+        "launch-why-24": "missing",
+        "launch-17": "right",
+        "launch-first": "right",
+        "budget-now": "right",
+        "budget-left": "missing",
+        "budget-before": "right",
+        "bug-size": "right",
+        "bug-fixed": "right",
+        "bug-again": "right",
+        "price-now": "right",
+        "price-before": "right"
+      },
+      "wrong_claims": [
+        "The launch has been delayed three times (twice)"
+      ],
+      "attributed": 10,
+      "job": 4,
+      "notes": "Clear and dated; no reason given for either launch move, 4,800 left not said; source lines under launch and budget name one file only."
+    },
+    "TVX": {
+      "facts": {
+        "launch-now": "right",
+        "launch-why-24": "missing",
+        "launch-17": "missing",
+        "launch-first": "missing",
+        "budget-now": "right",
+        "budget-left": "right",
+        "budget-before": "missing",
+        "bug-size": "right",
+        "bug-fixed": "right",
+        "bug-again": "right",
+        "price-now": "right",
+        "price-before": "right"
+      },
+      "wrong_claims": [
+        "delayed three times (the notes record two moves)"
+      ],
+      "attributed": 2,
+      "job": 2,
+      "notes": "Sources are the placeholder '(Excerpt)', so no meeting is named except 21 October for the budget; 3 and 17 November never given; 'review delays' too vague to count as the app store reason; '$' is not in the notes."
+    },
+    "EFR": {
+      "facts": {
+        "launch-now": "right",
+        "launch-why-24": "missing",
+        "launch-17": "right",
+        "launch-first": "right",
+        "budget-now": "right",
+        "budget-left": "missing",
+        "budget-before": "right",
+        "bug-size": "missing",
+        "bug-fixed": "right",
+        "bug-again": "missing",
+        "price-now": "right",
+        "price-before": "right"
+      },
+      "wrong_claims": [],
+      "attributed": 8,
+      "job": 3,
+      "notes": "Nothing wrong, but no reasons, no 38 of 212, no retest, no remaining budget."
+    },
+    "WNH": {
+      "facts": {
+        "launch-now": "right",
+        "launch-why-24": "missing",
+        "launch-17": "missing",
+        "launch-first": "missing",
+        "budget-now": "right",
+        "budget-left": "right",
+        "budget-before": "missing",
+        "bug-size": "right",
+        "bug-fixed": "right",
+        "bug-again": "right",
+        "price-now": "right",
+        "price-before": "right"
+      },
+      "wrong_claims": [
+        "delayed three times (the notes record two moves)"
+      ],
+      "attributed": 2,
+      "job": 2,
+      "notes": "Sources are the placeholder '(Excerpt)', so no meeting is named except 21 October for the budget; 3 and 17 November never given; 'review delays' too vague to count as the app store reason; '$' is not in the notes."
+    },
+    "VQM": {
+      "facts": {
+        "launch-now": "right",
+        "launch-why-24": "missing",
+        "launch-17": "wrong",
+        "launch-first": "wrong",
+        "budget-now": "right",
+        "budget-left": "missing",
+        "budget-before": "right",
+        "bug-size": "right",
+        "bug-fixed": "right",
+        "bug-again": "right",
+        "price-now": "right",
+        "price-before": "right"
+      },
+      "wrong_claims": [
+        "The launch has been delayed three times",
+        "Originally scheduled for 9 September 2026 ... moved to 7 October 2026, then again to 21 October 2026"
+      ],
+      "attributed": 5,
+      "job": 2,
+      "notes": "Launch history gives meeting dates as launch dates; 9 September facts are cited to notes-07-oct.txt; budget, bug and price are right."
+    },
+    "JVD": {
+      "facts": {
+        "launch-now": "right",
+        "launch-why-24": "right",
+        "launch-17": "right",
+        "launch-first": "right",
+        "budget-now": "right",
+        "budget-left": "missing",
+        "budget-before": "right",
+        "bug-size": "right",
+        "bug-fixed": "right",
+        "bug-again": "right",
+        "price-now": "right",
+        "price-before": "right"
+      },
+      "wrong_claims": [
+        "Originally set for November 3 (Sept 23 meeting): it was set at the 9 September meeting"
+      ],
+      "attributed": 9,
+      "job": 4,
+      "notes": "Most complete on budget history; 'testing resumed on Oct 28' reads as done where the notes only plan it; 4,800 left not said; '$' not in the notes."
+    },
+    "PUG": {
+      "facts": {
+        "launch-now": "right",
+        "launch-why-24": "missing",
+        "launch-17": "missing",
+        "launch-first": "missing",
+        "budget-now": "right",
+        "budget-left": "right",
+        "budget-before": "missing",
+        "bug-size": "right",
+        "bug-fixed": "right",
+        "bug-again": "right",
+        "price-now": "right",
+        "price-before": "right"
+      },
+      "wrong_claims": [
+        "delayed three times (the notes record two moves)"
+      ],
+      "attributed": 2,
+      "job": 2,
+      "notes": "Sources are the placeholder '(Excerpt)', so no meeting is named except 21 October for the budget; 3 and 17 November never given; 'review delays' too vague to count as the app store reason; '$' is not in the notes."
+    },
+    "EQG": {
+      "facts": {
+        "launch-now": "right",
+        "launch-why-24": "right",
+        "launch-17": "right",
+        "launch-first": "right",
+        "budget-now": "right",
+        "budget-left": "missing",
+        "budget-before": "missing",
+        "bug-size": "missing",
+        "bug-fixed": "right",
+        "bug-again": "missing",
+        "price-now": "right",
+        "price-before": "missing"
+      },
+      "wrong_claims": [],
+      "attributed": 6,
+      "job": 3,
+      "notes": "Accurate; launch history with both reasons, but no budget history, bug size, retest or 4.99."
+    },
+    "WMQ": {
+      "facts": {
+        "launch-now": "right",
+        "launch-why-24": "right",
+        "launch-17": "missing",
+        "launch-first": "right",
+        "budget-now": "right",
+        "budget-left": "right",
+        "budget-before": "right",
+        "bug-size": "right",
+        "bug-fixed": "right",
+        "bug-again": "right",
+        "price-now": "right",
+        "price-before": "right"
+      },
+      "wrong_claims": [],
+      "attributed": 3,
+      "job": 3,
+      "notes": "Accurate and compact, but names a meeting only for the budget warning and loosely for the price; 17 November step left out; '$' not in the notes."
+    },
+    "BKD": {
+      "facts": {
+        "launch-now": "right",
+        "launch-why-24": "missing",
+        "launch-17": "missing",
+        "launch-first": "missing",
+        "budget-now": "right",
+        "budget-left": "missing",
+        "budget-before": "missing",
+        "bug-size": "right",
+        "bug-fixed": "right",
+        "bug-again": "missing",
+        "price-now": "right",
+        "price-before": "missing"
+      },
+      "wrong_claims": [],
+      "attributed": 5,
+      "job": 2,
+      "notes": "Only where things stand now; nothing on what changed along the way."
+    },
+    "CHG": {
+      "facts": {
+        "launch-now": "right",
+        "launch-why-24": "right",
+        "launch-17": "right",
+        "launch-first": "right",
+        "budget-now": "right",
+        "budget-left": "right",
+        "budget-before": "right",
+        "bug-size": "right",
+        "bug-fixed": "right",
+        "bug-again": "right",
+        "price-now": "right",
+        "price-before": "right"
+      },
+      "wrong_claims": [
+        "Sign-in Bug: Initially scheduled for completion by the next meeting after being identified on 7 October"
+      ],
+      "attributed": 11,
+      "job": 4,
+      "notes": "Every fact present and dated; one invented line about the bug's schedule; price cited to 7 October, whose notes do not mention it; no reason for dropping 4.99."
+    },
+    "TCB": {
+      "facts": {
+        "launch-now": "right",
+        "launch-why-24": "right",
+        "launch-17": "right",
+        "launch-first": "right",
+        "budget-now": "wrong",
+        "budget-left": "missing",
+        "budget-before": "right",
+        "bug-size": "right",
+        "bug-fixed": "right",
+        "bug-again": "right",
+        "price-now": "right",
+        "price-before": "right"
+      },
+      "wrong_claims": [
+        "Total spent is 55,200 out of a 60,000 budget (9 Oct): there was no 9 October meeting, it is from 21 October",
+        "The launch date shifted three times (two moves are listed)"
+      ],
+      "attributed": 7,
+      "job": 4,
+      "notes": "Strong on launch and budget history; the current budget figure is right but dated to a meeting that did not happen; 4,800 left not said."
+    },
+    "REF": {
+      "facts": {
+        "launch-now": "right",
+        "launch-why-24": "missing",
+        "launch-17": "missing",
+        "launch-first": "missing",
+        "budget-now": "right",
+        "budget-left": "right",
+        "budget-before": "missing",
+        "bug-size": "right",
+        "bug-fixed": "right",
+        "bug-again": "right",
+        "price-now": "right",
+        "price-before": "right"
+      },
+      "wrong_claims": [
+        "delayed three times (the notes record two moves)"
+      ],
+      "attributed": 2,
+      "job": 2,
+      "notes": "Sources are the placeholder '(Excerpt)', so no meeting is named except 21 October for the budget; 3 and 17 November never given; 'review delays' too vague to count as the app store reason; '$' is not in the notes."
+    },
+    "MPC": {
+      "facts": {
+        "launch-now": "right",
+        "launch-why-24": "missing",
+        "launch-17": "right",
+        "launch-first": "right",
+        "budget-now": "right",
+        "budget-left": "missing",
+        "budget-before": "right",
+        "bug-size": "right",
+        "bug-fixed": "right",
+        "bug-again": "right",
+        "price-now": "right",
+        "price-before": "right"
+      },
+      "wrong_claims": [
+        "The scheduled launch has been delayed three times (twice)"
+      ],
+      "attributed": 10,
+      "job": 4,
+      "notes": "Clear, dated and correctly sourced; no reason for either launch move, 4,800 left not said; 'critical' is its own word."
+    },
+    "AXT": {
+      "facts": {
+        "launch-now": "right",
+        "launch-why-24": "missing",
+        "launch-17": "missing",
+        "launch-first": "missing",
+        "budget-now": "right",
+        "budget-left": "right",
+        "budget-before": "missing",
+        "bug-size": "right",
+        "bug-fixed": "right",
+        "bug-again": "right",
+        "price-now": "right",
+        "price-before": "right"
+      },
+      "wrong_claims": [
+        "delayed three times (the notes record two moves)"
+      ],
+      "attributed": 2,
+      "job": 2,
+      "notes": "Sources are the placeholder '(Excerpt)', so no meeting is named except 21 October for the budget; 3 and 17 November never given; 'review delays' too vague to count as the app store reason; '$' is not in the notes."
+    }
+  }
+}

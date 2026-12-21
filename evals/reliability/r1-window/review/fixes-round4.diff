@@ -1,0 +1,58 @@
+diff --git a/concierge/ui/workspace/web/guide.js b/concierge/ui/workspace/web/guide.js
+index 087f6ad..d94e455 100644
+--- a/concierge/ui/workspace/web/guide.js
++++ b/concierge/ui/workspace/web/guide.js
+@@ -66,8 +66,9 @@ window.noir.guide = (() => {
+     const skip = button("btn", last ? "Skip this step and finish" : "Skip this step", () => starter.skip());
+     if (at.state === "running") return [button("btn", "Stop", () => store.stopRun(at.run.id))];
+     if (at.state === "asking") return [];
+-    // With every version of it deleted there is no review to open.
+-    if (at.state === "done") return [button("btn primary", onward, () => starter.next()), store.artifactsOf(at.task.id).length ? button("btn", "Open the review", () => app().review(at.task.id)) : null];
++    // Its result is the version it waits on or the one approved. With that one deleted there is no review of it to
++    // open: a version left over (an earlier one, or one that ran out of room) is not what this step shows.
++    if (at.state === "done") return [button("btn primary", onward, () => starter.next()), at.result ? button("btn", "Open the review", () => app().review(at.task.id)) : null];
+     if (at.state === "gone") return [button("btn primary", "Put it back", () => starter.restore(key)), skip];
+     const own = at.task && store.attached(at.task.id).some((file) => file.kind === "folder" && !file.shipped);
+     const run = button("btn primary", [icon("play", 14), at.state === "failed" || at.state === "incomplete" ? "Try again" : own ? "Run this task" : starter.STEPS[key].run], async () => say(await starter.run(key)), at.can.ok ? "" : at.can.why);
+diff --git a/concierge/ui/workspace/web/review.js b/concierge/ui/workspace/web/review.js
+index c716f04..c332687 100644
+--- a/concierge/ui/workspace/web/review.js
++++ b/concierge/ui/workspace/web/review.js
+@@ -15,7 +15,7 @@ window.noir.review = (() => {
+ 
+   // What the person is looking at, per task: which version, which way of reading it, and a note being written.
+   const looking = new Map();
+-  const at = (taskId) => { if (!looking.has(taskId)) looking.set(taskId, { pick: "", held: "", routed: "", tab: "result", against: "", noting: false, retrying: false, note: "" }); return looking.get(taskId); };
++  const at = (taskId) => { if (!looking.has(taskId)) looking.set(taskId, { pick: "", held: "", routed: "", last: "", tab: "result", against: "", noting: false, retrying: false, note: "" }); return looking.get(taskId); };
+   // Why a send-back carries only the task and the note, by the same reasons the engine says (store.sentWith, NOT_SENT).
+   const NOTHING_OF = {
+     code: "this version was written by code, not the model",
+@@ -173,6 +173,7 @@ window.noir.review = (() => {
+     // version to review. One the person picked meanwhile is theirs and stays.
+     if (mine.held && (mine.pick !== mine.held || !store.runOf(taskId))) { if (mine.pick === mine.held) mine.pick = ""; mine.held = ""; }
+     const view = reading.of(taskId, mine.pick);
++    mine.last = view ? view.shown.artifact.id : "";  // the version this page last showed, for `ask`
+     if (!view) {
+       const task = store.task(taskId);
+       return [el("div", "empty", el("p", "", task ? "This task has no result to review yet." : "That task is gone."), button("btn small", "Back", () => app().go(task ? `space/${task.space}` : "home")))];
+@@ -217,11 +218,15 @@ window.noir.review = (() => {
+     // shown, whatever tab was picked since; with none named it is the version the task waits on, not a tab picked on an
+     // earlier visit. A version held while it is written again stays held either way.
+     const mine = at(taskId);
+-    const shown = (pick) => { const view = reading.of(taskId, pick); return view ? view.shown.artifact.id : ""; };
+-    const next = version || (mine.held && mine.pick === mine.held ? mine.held : "");
+-    // Another version opens on its result with no box, as its tab does. The one already on the page is left as the
+-    // user has it: its box, what is written there, and its tab.
+-    if (shown(next) !== shown(mine.pick)) Object.assign(mine, { against: "", tab: "result", noting: false, retrying: false });
++    // A hold whose rewrite is over is let go here, as the page lets go of it when it is drawn. The page may not have
++    // been drawn since (the user walked away during the rewrite), and it then let go of the very version asked for.
++    if (mine.held && !store.runOf(taskId)) mine.held = "";
++    const next = version || mine.held;
++    const view = reading.of(taskId, next);
++    // Another version than the page last showed opens on its result with no box, as its tab does: by what the page
++    // drew, not by what its choice comes to now, since the version it showed may be gone or no longer the one that
++    // waits. The one already on the page is left as the user has it: its box, what is written there, and its tab.
++    if ((view ? view.shown.artifact.id : "") !== mine.last) Object.assign(mine, { against: "", tab: "result", noting: false, retrying: false });
+     Object.assign(mine, { pick: next, routed: version });
+   }
+ 

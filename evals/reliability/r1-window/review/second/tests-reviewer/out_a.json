@@ -1,0 +1,122 @@
+{
+ "A1_review_hold_out": {
+  "tail": "FAILED tests/test_workspace_states.py::test_the_version_sent_back_stays_on_the_page_while_it_is_rewritten_whatever_newer_version_there_is",
+  "failed": [
+   "tests/test_workspace_states.py::test_after_send_back_on_the_review_page_it_opens_on_the_version_to_review_once_the_rewrite_is_over",
+   "tests/test_workspace_states.py::test_the_version_sent_back_stays_on_the_page_while_it_is_rewritten_whatever_newer_version_there_is"
+  ],
+  "caught": true
+ },
+ "A2_try_again_out": {
+  "tail": "FAILED tests/test_workspace_states.py::test_with_the_note_box_open_there_is_one_try_again_and_it_needs_a_note",
+  "failed": [
+   "tests/test_workspace_states.py::test_with_the_note_box_open_there_is_one_try_again_and_it_needs_a_note"
+  ],
+  "caught": true
+ },
+ "A3s_store_late_reason_out": {
+  "tail": "FAILED tests/test_workspace_states.py::test_a_run_that_ended_after_cancel_says_how_it_ended_and_never_that_it_stopped_before_it_finished[send-back-incomplete]",
+  "failed": [
+   "tests/test_workspace_states.py::test_a_run_that_ended_after_cancel_says_how_it_ended_and_never_that_it_stopped_before_it_finished"
+  ],
+  "caught": true
+ },
+ "A3o_ops_late_out": {
+  "tail": "FAILED tests/test_workspace_states.py::test_a_run_that_ended_after_cancel_says_how_it_ended_and_never_that_it_stopped_before_it_finished[send-back-stopped]",
+  "failed": [
+   "tests/test_workspace_states.py::test_a_run_that_ended_after_cancel_says_how_it_ended_and_never_that_it_stopped_before_it_finished"
+  ],
+  "caught": true
+ },
+ "A4_starter_out": {
+  "tail": "FAILED tests/test_workspace_states.py::test_the_introductions_step_shows_the_run_that_made_the_result_it_shows",
+  "failed": [
+   "tests/test_workspace_states.py::test_the_introductions_step_shows_the_run_that_made_the_result_it_shows"
+  ],
+  "caught": true
+ },
+ "A5_ops_span": {
+  "tail": "FAILED tests/test_workspace_states.py::test_a_finished_cards_foot_keeps_its_words_and_its_buttons_apart",
+  "failed": [
+   "tests/test_workspace_states.py::test_a_finished_cards_foot_keeps_its_words_and_its_buttons_apart"
+  ],
+  "caught": true
+ },
+ "A6r_reading_deleted_out": {
+  "tail": "FAILED tests/test_workspace_states.py::test_a_run_whose_result_was_deleted_is_never_said_to_be_approved[earlier]",
+  "failed": [
+   "tests/test_workspace_states.py::test_a_run_whose_result_was_deleted_is_never_said_to_be_approved"
+  ],
+  "caught": true
+ },
+ "A6o_ops_standing_deleted_out": {
+  "tail": "FAILED tests/test_workspace_states.py::test_a_run_whose_result_was_deleted_is_never_said_to_be_approved[earlier]",
+  "failed": [
+   "tests/test_workspace_states.py::test_a_run_whose_result_was_deleted_is_never_said_to_be_approved"
+  ],
+  "caught": true
+ },
+ "A7a_putright_review_with_nothing_out": {
+  "tail": "FAILED tests/test_workspace_states.py::test_an_older_task_in_review_with_no_version_in_review_is_given_back[False]",
+  "failed": [
+   "tests/test_workspace_states.py::test_an_older_task_in_review_with_no_version_in_review_is_given_back"
+  ],
+  "caught": true
+ },
+ "A7b_putright_adrift_out": {
+  "tail": "FAILED tests/test_workspace_states.py::test_an_older_task_left_running_with_no_run_is_given_back[send-back-True]",
+  "failed": [
+   "tests/test_workspace_states.py::test_an_older_task_left_running_with_no_run_is_given_back"
+  ],
+  "caught": true
+ },
+ "A7c_putright_nobodys_out": {
+  "tail": "FAILED tests/test_workspace_states.py::test_an_older_task_whose_agent_went_after_it_failed_can_be_given_to_someone_again[assigned]",
+  "failed": [
+   "tests/test_workspace_states.py::test_an_older_task_whose_agent_went_after_it_failed_can_be_given_to_someone_again"
+  ],
+  "caught": true
+ },
+ "A8_clearsample_out": {
+  "tail": "FAILED tests/test_workspace_states.py::test_clearing_sample_data_never_leaves_a_task_in_review_with_nothing_to_review",
+  "failed": [
+   "tests/test_workspace_states.py::test_clearing_sample_data_never_leaves_a_task_in_review_with_nothing_to_review"
+  ],
+  "caught": true
+ },
+ "A9_bynumber_out": {
+  "tail": "FAILED tests/test_workspace_states.py::test_an_older_version_is_not_credited_with_the_note_of_a_later_try_again",
+  "failed": [
+   "tests/test_workspace_states.py::test_an_older_version_is_not_credited_with_the_note_of_a_later_try_again"
+  ],
+  "caught": true
+ },
+ "A10s_store_nobody_out": {
+  "tail": "FAILED tests/test_workspace_states.py::test_a_task_in_review_with_nobody_assigned_says_it_can_be_approved_and_not_sent_back[deleteAgent]",
+  "failed": [
+   "tests/test_workspace_states.py::test_a_task_in_review_with_nobody_assigned_says_it_can_be_approved_and_not_sent_back"
+  ],
+  "caught": true
+ },
+ "A10r_reading_can_out": {
+  "tail": "FAILED tests/test_workspace_states.py::test_a_task_in_review_with_nobody_assigned_says_it_can_be_approved_and_not_sent_back[deleteAgent]",
+  "failed": [
+   "tests/test_workspace_states.py::test_a_task_in_review_with_nobody_assigned_says_it_can_be_approved_and_not_sent_back"
+  ],
+  "caught": true
+ },
+ "A10b_review_disabled_out": {
+  "tail": "FAILED tests/test_workspace_states.py::test_a_task_in_review_with_nobody_assigned_says_it_can_be_approved_and_not_sent_back[deleteAgent]",
+  "failed": [
+   "tests/test_workspace_states.py::test_a_task_in_review_with_nobody_assigned_says_it_can_be_approved_and_not_sent_back"
+  ],
+  "caught": true
+ },
+ "A10w_review_banner_out": {
+  "tail": "FAILED tests/test_workspace_states.py::test_a_task_in_review_with_nobody_assigned_says_it_can_be_approved_and_not_sent_back[removeAgent]",
+  "failed": [
+   "tests/test_workspace_states.py::test_a_task_in_review_with_nobody_assigned_says_it_can_be_approved_and_not_sent_back"
+  ],
+  "caught": true
+ }
+}

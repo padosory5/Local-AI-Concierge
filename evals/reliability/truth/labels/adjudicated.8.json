@@ -1,0 +1,24 @@
+{
+ "batch": 8,
+ "texts": [
+  {
+   "id": "A-065",
+   "decisions": [
+    {
+     "ref": "c1",
+     "kind": "absences",
+     "include": true,
+     "label": {
+      "quote": "Eastholme ward did not report a main figure for the year in the notes.",
+      "about": "Eastholme ward's main figure for the year",
+      "in_documents": "yes",
+      "shown": "part",
+      "source": "eastholme-ward.txt",
+      "note": "The report gives 'The main figure for the year: a street light was repaired in 9 days on average, down from 16 the year before'. The whole page was shown to its page-note call (call 5), but the note dropped that line, so the answering call (call 8) held no Eastholme figure; the claim is true of the notes and false of the document."
+     },
+     "reason": "The figure is in the Eastholme document and was shown only to the earlier page-note call, not to the call that wrote the answer, so by the rule it is shown 'part'."
+    }
+   ]
+  }
+ ]
+}

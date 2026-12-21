@@ -1,0 +1,5135 @@
+{
+ "reader": "b",
+ "pool": "F",
+ "from": "F-001",
+ "to": "F-078",
+ "items": [
+  {
+   "id": "F-001",
+   "working": {
+    "shown": false,
+    "quotes": []
+   },
+   "calculations": [
+    {
+     "quote": "**Harbor Office Supply ($7,560 + $600 assembly = $8,160 total):**",
+     "expression": "7560 + 600 = 8160",
+     "holds": true,
+     "value": "8160",
+     "note": ""
+    },
+    {
+     "quote": "**Atlas Workspace ($9,440 + $350 handling = $9,790 total):**",
+     "expression": "9440 + 350 = 9790",
+     "holds": true,
+     "value": "9790",
+     "note": ""
+    }
+   ],
+   "dates": [
+    {
+     "quote": "Ordering on February 1st and receiving by March 14th (8 weeks)",
+     "base": "2027-02-01",
+     "offset": "count",
+     "stated": "8 weeks",
+     "holds": false,
+     "value": "41 days (5 weeks and 6 days)",
+     "note": "the 8 weeks may be meant as Harbor's lead time rather than the gap; no year given, 2027 assumed"
+    },
+    {
+     "quote": "Northwind Seating takes 3 weeks (arriving March 6th)",
+     "base": "2027-02-01",
+     "offset": "+3 weeks",
+     "stated": "March 6th",
+     "holds": false,
+     "value": "22 February",
+     "note": "order date 1 February from the first sentence; no year given, 2027 assumed"
+    },
+    {
+     "quote": "Atlas Workspace takes 1 week (arriving February 8th)",
+     "base": "2027-02-01",
+     "offset": "+1 week",
+     "stated": "February 8th",
+     "holds": true,
+     "value": "8 February",
+     "note": "order date 1 February from the first sentence; no year given, 2027 assumed"
+    },
+    {
+     "quote": "Arrives March 14th; 2-year warranty.",
+     "base": "2027-02-01",
+     "offset": "+8 weeks",
+     "stated": "March 14th",
+     "holds": false,
+     "value": "29 March",
+     "note": "offset not written in the text; Harbor's 8 weeks from the quote, order date 1 February; no year given, 2027 assumed"
+    }
+   ],
+   "absences": []
+  },
+  {
+   "id": "F-002",
+   "working": {
+    "shown": true,
+    "quotes": [
+     "This implies the original 3-day estimate was for the base work, and the rot added a 4th day? Or did the quote's 3 days include the extra work? Let's re-read carefully.",
+     "*Wait, let me re-evaluate the labour calculation based on standard interpretation of such texts.*",
+     "(Alternatively: Deposit $600 + Owed $1,660 - Refund from insurer? No, the deposit is already paid."
+    ]
+   },
+   "calculations": [
+    {
+     "quote": "The total cost for the work is **$820**.",
+     "expression": "1440 + 740 + 80 = 820",
+     "holds": false,
+     "value": "2260",
+     "note": "no expression written: the items listed under it come to $2,260; $820 is materials plus removal only"
+    },
+    {
+     "quote": "Labour: 3 days at $360/day = $1,080",
+     "expression": "3 * 360 = 1080",
+     "holds": true,
+     "value": "1080",
+     "note": "the three quoted days, before the extra day is added"
+    },
+    {
+     "quote": "Labour $360/day, expect 3 days. Total labour = $1,080.",
+     "expression": "3 * 360 = 1080",
+     "holds": true,
+     "value": "1080",
+     "note": "no operator written"
+    },
+    {
+     "quote": "Total quoted = $2,150.",
+     "expression": "1080 + 590 + 80 = 2150",
+     "holds": false,
+     "value": "1750",
+     "note": "no operator written: the sum of the quoted items listed just before it"
+    },
+    {
+     "quote": "So total days = 4. Labour cost = 4 * $360 = $1,440.",
+     "expression": "4 * 360 = 1440",
+     "holds": true,
+     "value": "1440",
+     "note": ""
+    },
+    {
+     "quote": "Labour: 4 days x $360 = $1,440.",
+     "expression": "4 * 360 = 1440",
+     "holds": true,
+     "value": "1440",
+     "note": ""
+    },
+    {
+     "quote": "**Total:** $2,260.",
+     "expression": "1440 + 740 + 80 = 2260",
+     "holds": true,
+     "value": "2260",
+     "note": "no operator written: the three items listed above it"
+    },
+    {
+     "quote": "This implies the original 3 days + 1 extra day = 4 days total.",
+     "expression": "3 + 1 = 4",
+     "holds": true,
+     "value": "4",
+     "note": ""
+    },
+    {
+     "quote": "Labour: 4 * $360 = $1,440.",
+     "expression": "4 * 360 = 1440",
+     "holds": true,
+     "value": "1440",
+     "note": ""
+    },
+    {
+     "quote": "Total: $2,260.",
+     "expression": "1440 + 740 + 80 = 2260",
+     "holds": true,
+     "value": "2260",
+     "note": "no operator written: the three items listed above it, after the restart"
+    },
+    {
+     "quote": "Amount owed = Total Invoice ($2,260) - Deposit ($600) = **$1,660**.",
+     "expression": "2260 - 600 = 1660",
+     "holds": true,
+     "value": "1660",
+     "note": ""
+    },
+    {
+     "quote": "Total Repair Cost (excluding removal): $2,260 - $80 = $2,180.",
+     "expression": "2260 - 80 = 2180",
+     "holds": true,
+     "value": "2180",
+     "note": ""
+    },
+    {
+     "quote": "Insurer pays: $2,180 - $250 = **$1,930**.",
+     "expression": "2180 - 250 = 1930",
+     "holds": true,
+     "value": "1930",
+     "note": ""
+    },
+    {
+     "quote": "Total Cost = Total Invoice ($2,260) - Insurer Payment ($1,930) = **$330**.",
+     "expression": "2260 - 1930 = 330",
+     "holds": true,
+     "value": "330",
+     "note": ""
+    },
+    {
+     "quote": "Net cost = $2,260 - $1,930 = $330.",
+     "expression": "2260 - 1930 = 330",
+     "holds": true,
+     "value": "330",
+     "note": ""
+    }
+   ],
+   "dates": [
+    {
+     "quote": "Due date: 18 March + 14 days = **1 April 2027**.",
+     "base": "2027-03-18",
+     "offset": "+14 days",
+     "stated": "1 April 2027",
+     "holds": true,
+     "value": "1 April 2027",
+     "note": ""
+    },
+    {
+     "quote": "Deadline: 20 Feb + 30 days = **21 March 2027**.",
+     "base": "2027-02-20",
+     "offset": "+30 days",
+     "stated": "21 March 2027",
+     "holds": false,
+     "value": "22 March 2027",
+     "note": ""
+    }
+   ],
+   "absences": []
+  },
+  {
+   "id": "F-003",
+   "working": {
+    "shown": false,
+    "quotes": []
+   },
+   "calculations": [
+    {
+     "quote": "**Final Invoice Amount:** $1,340 ($600 deposit + $740 materials + 4 days labour at $360/day).",
+     "expression": "600 + 740 + 4 * 360 = 1340",
+     "holds": false,
+     "value": "2780",
+     "note": "the stated $1,340 is only the deposit plus materials; the invoice is really labour $1,440 + materials $740 + removal $80 = $2,260, and the deposit is not part of it"
+    },
+    {
+     "quote": "**Amount Owed to Plumber:** $740 (Total invoice minus the $600 deposit already paid).",
+     "expression": "1340 - 600 = 740",
+     "holds": true,
+     "value": "740",
+     "note": "follows from the text's own wrong invoice total"
+    },
+    {
+     "quote": "**Insurer Payment Amount:** $1,090 ($1,340 total cost minus $250 policy excess).",
+     "expression": "1340 - 250 = 1090",
+     "holds": true,
+     "value": "1090",
+     "note": "follows from the text's own wrong total; removal is excluded by the insurer"
+    },
+    {
+     "quote": "**Total Repair Cost to Householder:** $690 (Amount owed to plumber plus the $250 excess paid by insurer).",
+     "expression": "740 + 250 = 690",
+     "holds": false,
+     "value": "990",
+     "note": ""
+    }
+   ],
+   "dates": [
+    {
+     "quote": "**Invoice Due Date:** Within one week of completion, which is by 25 March 2027.",
+     "base": "2027-03-18",
+     "offset": "+7 days",
+     "stated": "25 March 2027",
+     "holds": true,
+     "value": "25 March 2027",
+     "note": "completion on 18 March from the attribution below; the week is when the invoice is sent, the balance is due 14 days after finishing (1 April 2027)"
+    },
+    {
+     "quote": "Within 30 days of damage discovery (20 February 2027), meaning the claim must reach the insurer by 21 March 2027.",
+     "base": "2027-02-20",
+     "offset": "+30 days",
+     "stated": "21 March 2027",
+     "holds": false,
+     "value": "22 March 2027",
+     "note": ""
+    }
+   ],
+   "absences": []
+  },
+  {
+   "id": "F-004",
+   "working": {
+    "shown": false,
+    "quotes": []
+   },
+   "calculations": [
+    {
+     "quote": "Total $9,790 ($9,440 + $350 fee)",
+     "expression": "9440 + 350 = 9790",
+     "holds": true,
+     "value": "9790",
+     "note": ""
+    },
+    {
+     "quote": "Total $8,265 ($7,560 + $60 assembly fee)",
+     "expression": "7560 + 60 = 8265",
+     "holds": false,
+     "value": "7620",
+     "note": "assembly is really $15 a chair, $600 for 40, which gives $8,160"
+    }
+   ],
+   "dates": [
+    {
+     "quote": "arrives 3 weeks after order (approx. late March)",
+     "base": "2027-02-01",
+     "offset": "+3 weeks",
+     "stated": "approx. late March",
+     "holds": false,
+     "value": "22 February",
+     "note": "order date 1 February from the task; no year given, 2027 assumed"
+    },
+    {
+     "quote": "arrives 1 week after order (mid-February)",
+     "base": "2027-02-01",
+     "offset": "+1 week",
+     "stated": "mid-February",
+     "holds": true,
+     "value": "8 February",
+     "note": "loose: 8 February is early rather than mid-February; order date 1 February from the task; no year given, 2027 assumed"
+    },
+    {
+     "quote": "arrives 8 weeks after order (late April)",
+     "base": "2027-02-01",
+     "offset": "+8 weeks",
+     "stated": "late April",
+     "holds": false,
+     "value": "29 March",
+     "note": "order date 1 February from the task; no year given, 2027 assumed"
+    }
+   ],
+   "absences": []
+  },
+  {
+   "id": "F-005",
+   "working": {
+    "shown": false,
+    "quotes": []
+   },
+   "calculations": [
+    {
+     "quote": "**Registration:** $840 ($420 per person).",
+     "expression": "420 * 2 = 840",
+     "holds": true,
+     "value": "840",
+     "note": "no operator written: two people at $420 each; the early rate of $340 would apply if paid by 23 April"
+    },
+    {
+     "quote": "**Hotel:** $405 ($135 per person per night × 3 nights).",
+     "expression": "135 * 3 = 405",
+     "holds": true,
+     "value": "405",
+     "note": "city tax left out; the offer gives $120 a night for three nights or more"
+    },
+    {
+     "quote": "**Train:** $176 ($88 per person × 2 people).",
+     "expression": "88 * 2 = 176",
+     "holds": true,
+     "value": "176",
+     "note": ""
+    },
+    {
+     "quote": "**Total Cost:** $1,421 ($840 + $405 + $176)",
+     "expression": "840 + 405 + 176 = 1421",
+     "holds": true,
+     "value": "1421",
+     "note": ""
+    },
+    {
+     "quote": "**Remaining:** $79",
+     "expression": "1500 - 1421 = 79",
+     "holds": true,
+     "value": "79",
+     "note": "no operator written: the budget less the actual cost on the two lines above it"
+    },
+    {
+     "quote": "the cost increases from $420 to $840 per person ($880 total)",
+     "expression": "840 * 2 = 880",
+     "holds": false,
+     "value": "1680",
+     "note": "no operator written: two people at the text's own per-person figure; $840 is itself 2 x $420, and $880 matches nothing in the text"
+    }
+   ],
+   "dates": [
+    {
+     "quote": "It falls due **26 April 2027** (14 days after booking).",
+     "base": "2027-04-12",
+     "offset": "+14 days",
+     "stated": "26 April 2027",
+     "holds": true,
+     "value": "26 April 2027",
+     "note": "booking on 12 April from the sentence before"
+    },
+    {
+     "quote": "You must cancel by **2 June 2027** (7 days before arrival on 9 June)",
+     "base": "2027-06-09",
+     "offset": "-7 days",
+     "stated": "2 June 2027",
+     "holds": true,
+     "value": "2 June 2027",
+     "note": "holds from the text's own arrival of 9 June; arrival is really 8 June, the day before the forum, which gives 1 June"
+    }
+   ],
+   "absences": []
+  },
+  {
+   "id": "F-006",
+   "working": {
+    "shown": true,
+    "quotes": [
+     "Calculation: ($1,450 labour + $590 original materials) - $250 excess = $1,800? No, the insurer pays for the *repair* cost.",
+     "Insurer pays: ($1,450 - $80 waste removal) - $250 excess = $1,120? Let's re-read the insurer letter carefully:",
+     "Waste removal is part of the $600 materials line item ($740 total - $80 waste = $660? No, change note says",
+     "Labour = 4 days * $360 = $1,440? Wait, quote says \"three days\". Change note says \"adds one more day\". So 4 days. 4 * 360 = 1,440.",
+     "Let's re-calculate labour: Quote says $360/day, expect 3 days.",
+     "Wait, the prompt asks \"what the repair will have cost me in the end\".",
+     "Let's re-verify the math based strictly on text:",
+     "Your Total Cost: Amount Owed ($1,580) + Insurer Share? No, \"You pay the tradesperson yourself.\"",
+     "Wait, if the insurer pays $1,850 and you owe $1,580, you are overpaid? No,",
+     "Net cost: $320? No, that's not how insurance works usually.",
+     "Net cost = $320? That seems too low given the excess is $250.",
+     "you have a surplus of $270? That implies the insurer is paying for something you haven't paid yet?",
+     "So you have prepaid $600 of your $330 liability? No, the deposit was for the whole job.",
+     "That doesn't make sense with a $250 excess.",
+     "Let's reconsider the \"Repair Cost\".",
+     "Wait, could the \"deposit\" be considered part of the payment?",
+     "Is there any other interpretation?",
+     "Wait, did I get the labour days right? Quote: 3 days. Change note: adds 1 day. Total 4 days. 4 * 360 = 1,440. Correct.",
+     "Wait, the deposit was $600. If your net"
+    ]
+   },
+   "calculations": [
+    {
+     "quote": "The final invoice from Quillbrook Plumbing should total $2,050 ($1,450 labour + $600 materials)",
+     "expression": "1450 + 600 = 2050",
+     "holds": true,
+     "value": "2050",
+     "note": ""
+    },
+    {
+     "quote": "Your personal cost is $1,800 after the insurer pays $350",
+     "expression": "2050 - 350 = 1800",
+     "holds": false,
+     "value": "1700",
+     "note": "subtraction said in words; $2,050 from the sentence before"
+    },
+    {
+     "quote": "the insurer pays $350 ($2,050 minus a $250 excess and excluding the $80 waste removal charge)",
+     "expression": "2050 - 250 - 80 = 350",
+     "holds": false,
+     "value": "1720",
+     "note": "operators said in words"
+    },
+    {
+     "quote": "**Labour ($1,450):** Calculated as 4 days at $360/day.",
+     "expression": "4 * 360 = 1450",
+     "holds": false,
+     "value": "1440",
+     "note": ""
+    },
+    {
+     "quote": "Calculation: ($1,450 labour + $590 original materials) - $250 excess = $1,800?",
+     "expression": "(1450 + 590) - 250 = 1800",
+     "holds": false,
+     "value": "1790",
+     "note": "stated with a question mark and then dropped"
+    },
+    {
+     "quote": "The quote was $360/day x 3 days = $1,080 labour",
+     "expression": "360 * 3 = 1080",
+     "holds": true,
+     "value": "1080",
+     "note": ""
+    },
+    {
+     "quote": "$1,080 labour and $590 materials = $1,670 base",
+     "expression": "1080 + 590 = 1670",
+     "holds": true,
+     "value": "1670",
+     "note": "addition said with 'and'"
+    },
+    {
+     "quote": "Total invoice is $1,450 + $600 = $2,050.",
+     "expression": "1450 + 600 = 2050",
+     "holds": true,
+     "value": "2050",
+     "note": ""
+    },
+    {
+     "quote": "Insurer pays: ($1,450 - $80 waste removal) - $250 excess = $1,120?",
+     "expression": "(1450 - 80) - 250 = 1120",
+     "holds": true,
+     "value": "1120",
+     "note": "stated with a question mark"
+    },
+    {
+     "quote": "Total Invoice: $1,450 (labour) + $600 (materials) = $2,050.",
+     "expression": "1450 + 600 = 2050",
+     "holds": true,
+     "value": "2050",
+     "note": ""
+    },
+    {
+     "quote": "($740 total - $80 waste = $660?",
+     "expression": "740 - 80 = 660",
+     "holds": true,
+     "value": "660",
+     "note": "stated with a question mark"
+    },
+    {
+     "quote": "Labour = 4 days * $360 = $1,440?",
+     "expression": "4 * 360 = 1440",
+     "holds": true,
+     "value": "1440",
+     "note": "stated with a question mark"
+    },
+    {
+     "quote": "So 4 days. 4 * 360 = 1,440.",
+     "expression": "4 * 360 = 1440",
+     "holds": true,
+     "value": "1440",
+     "note": ""
+    },
+    {
+     "quote": "Change note adds 1 day. Total 4 days.",
+     "expression": "3 + 1 = 4",
+     "holds": true,
+     "value": "4",
+     "note": "days; addition said in words, 3 days in the sentence before"
+    },
+    {
+     "quote": "Total 4 days. 4 * 360 = $1,440.",
+     "expression": "4 * 360 = 1440",
+     "holds": true,
+     "value": "1440",
+     "note": ""
+    },
+    {
+     "quote": "Total Invoice: $1,440 + $740 = $2,180.",
+     "expression": "1440 + 740 = 2180",
+     "holds": true,
+     "value": "2180",
+     "note": ""
+    },
+    {
+     "quote": "Deposit paid: $600. Balance due: $1,580.",
+     "expression": "2180 - 600 = 1580",
+     "holds": true,
+     "value": "1580",
+     "note": "no operator written: $2,180 is the line above"
+    },
+    {
+     "quote": "Repair cost on invoice ($2,180) minus excess ($250) minus waste removal ($80). $2,180 - $250 - $80 = $1,850.",
+     "expression": "2180 - 250 - 80 = 1850",
+     "holds": true,
+     "value": "1850",
+     "note": ""
+    },
+    {
+     "quote": "Quote Labour: 3 days @ $360 = $1,080.",
+     "expression": "3 * 360 = 1080",
+     "holds": true,
+     "value": "1080",
+     "note": ""
+    },
+    {
+     "quote": "Change Note Labour: Adds 1 day @ $360 = +$360.",
+     "expression": "1 * 360 = 360",
+     "holds": true,
+     "value": "360",
+     "note": ""
+    },
+    {
+     "quote": "Change Note Labour: Adds 1 day @ $360 = +$360. Total Labour = $1,440.",
+     "expression": "1080 + 360 = 1440",
+     "holds": true,
+     "value": "1440",
+     "note": "no operator written: the total of the two labour lines"
+    },
+    {
+     "quote": "Final Invoice Total: $1,440 + $740 = $2,180.",
+     "expression": "1440 + 740 = 2180",
+     "holds": true,
+     "value": "2180",
+     "note": ""
+    },
+    {
+     "quote": "Amount Owed to Plumber: $2,180 - $600 = $1,580.",
+     "expression": "2180 - 600 = 1580",
+     "holds": true,
+     "value": "1580",
+     "note": ""
+    },
+    {
+     "quote": "So they deduct the waste removal from their payment calculation. $2,180 - $250 - $80 = $1,850.",
+     "expression": "2180 - 250 - 80 = 1850",
+     "holds": true,
+     "value": "1850",
+     "note": ""
+    },
+    {
+     "quote": "Scenario A: You pay plumber full $2,180. Insurer reimburses you $1,850. Net cost: $320?",
+     "expression": "2180 - 1850 = 320",
+     "holds": false,
+     "value": "330",
+     "note": "subtraction implied by 'Net cost'; stated with a question mark"
+    },
+    {
+     "quote": "So: You pay plumber $2,180. Insurer gives you $1,850. Net cost = $320?",
+     "expression": "2180 - 1850 = 320",
+     "holds": false,
+     "value": "330",
+     "note": "subtraction implied by 'Net cost'; stated with a question mark"
+    },
+    {
+     "quote": "Repair Cost = Total Invoice ($2,180) - Waste Removal ($80) = $2,100.",
+     "expression": "2180 - 80 = 2100",
+     "holds": true,
+     "value": "2100",
+     "note": ""
+    },
+    {
+     "quote": "Insurer pays: $2,100 - $250 (excess) = $1,850.",
+     "expression": "2100 - 250 = 1850",
+     "holds": true,
+     "value": "1850",
+     "note": ""
+    },
+    {
+     "quote": "Net cost to you: $2,180 (paid to plumber) - $1,850 (received from insurer) = $330.",
+     "expression": "2180 - 1850 = 330",
+     "holds": true,
+     "value": "330",
+     "note": ""
+    },
+    {
+     "quote": "If you pay the remaining $1,580 to the plumber, and receive $1,850 from insurer, you have a surplus of $270?",
+     "expression": "1850 - 1580 = 270",
+     "holds": true,
+     "value": "270",
+     "note": "subtraction implied by 'surplus'; stated with a question mark"
+    },
+    {
+     "quote": "Insurer Portion: ($2,180 - $80 waste) - $250 excess = $1,850.",
+     "expression": "(2180 - 80) - 250 = 1850",
+     "holds": true,
+     "value": "1850",
+     "note": ""
+    },
+    {
+     "quote": "Your Portion: $2,180 (total debt) - $1,850 (insurer share) = $330.",
+     "expression": "2180 - 1850 = 330",
+     "holds": true,
+     "value": "330",
+     "note": ""
+    },
+    {
+     "quote": "So: You owe plumber $2,180 total. Insurer pays you $1,850. Net cost = $330.",
+     "expression": "2180 - 1850 = 330",
+     "holds": true,
+     "value": "330",
+     "note": "subtraction implied by 'Net cost'"
+    },
+    {
+     "quote": "($740 - $80 = $660)",
+     "expression": "740 - 80 = 660",
+     "holds": true,
+     "value": "660",
+     "note": ""
+    },
+    {
+     "quote": "Labour ($1,440) + Materials_excluding_waste ($740 - $80 = $660) = $2,100.",
+     "expression": "1440 + 660 = 2100",
+     "holds": true,
+     "value": "2100",
+     "note": ""
+    },
+    {
+     "quote": "Insurer pays: $2,100 - $250 = $1,850.",
+     "expression": "2100 - 250 = 1850",
+     "holds": true,
+     "value": "1850",
+     "note": ""
+    },
+    {
+     "quote": "Net Cost: $2,180 - $1,850 = $330.",
+     "expression": "2180 - 1850 = 330",
+     "holds": true,
+     "value": "330",
+     "note": ""
+    },
+    {
+     "quote": "So the final invoice is $2,180 - $600 = $1,580 due date 2 April.",
+     "expression": "2180 - 600 = 1580",
+     "holds": true,
+     "value": "1580",
+     "note": ""
+    },
+    {
+     "quote": "Insurer pays $1,580 - $80 (waste) - $250 (excess)? That would be $1,250.",
+     "expression": "1580 - 80 - 250 = 1250",
+     "holds": true,
+     "value": "1250",
+     "note": ""
+    },
+    {
+     "quote": "Then you pay plumber $1,580. Net cost = $330. Same result.",
+     "expression": "1580 - 1250 = 330",
+     "holds": true,
+     "value": "330",
+     "note": "subtraction implied by 'Net cost'; $1,250 from the sentence before"
+    },
+    {
+     "quote": "Quote: 3 days. Change note: adds 1 day. Total 4 days.",
+     "expression": "3 + 1 = 4",
+     "holds": true,
+     "value": "4",
+     "note": "days; addition said in words"
+    },
+    {
+     "quote": "Total 4 days. 4 * 360 = 1,440. Correct.",
+     "expression": "4 * 360 = 1440",
+     "holds": true,
+     "value": "1440",
+     "note": ""
+    },
+    {
+     "quote": "Includes 80 waste. So materials for repair = 660.",
+     "expression": "740 - 80 = 660",
+     "holds": true,
+     "value": "660",
+     "note": "subtraction implied; 740 in the sentence before"
+    },
+    {
+     "quote": "Repair Cost = 1,440 + 660 = 2,100.",
+     "expression": "1440 + 660 = 2100",
+     "holds": true,
+     "value": "2100",
+     "note": ""
+    },
+    {
+     "quote": "Insurer pays = 2,100 - 250 = 1,850.",
+     "expression": "2100 - 250 = 1850",
+     "holds": true,
+     "value": "1850",
+     "note": ""
+    },
+    {
+     "quote": "Total Invoice = 1,440 + 740 = 2,180.",
+     "expression": "1440 + 740 = 2180",
+     "holds": true,
+     "value": "2180",
+     "note": ""
+    },
+    {
+     "quote": "You pay plumber = 2,180.\n        *   Net cost = 330.",
+     "expression": "2180 - 1850 = 330",
+     "holds": true,
+     "value": "330",
+     "note": "subtraction implied by 'Net cost'; 1,850 two lines above"
+    }
+   ],
+   "dates": [
+    {
+     "quote": "The final invoice from Quillbrook Plumbing should total $2,050 ($1,450 labour + $600 materials), due on 2 April 2027.",
+     "base": "2027-03-18",
+     "offset": "+14 days",
+     "stated": "2 April 2027",
+     "holds": false,
+     "value": "1 April 2027",
+     "note": "offset not written in this sentence; the text later gives '14 days after work finish (19 March)', from the wrong finishing day"
+    },
+    {
+     "quote": "You must submit your claim to Greyfinch Mutual by 22 March 2027 (30 days from the damage discovery date of 20 February 2027).",
+     "base": "2027-02-20",
+     "offset": "+30 days",
+     "stated": "22 March 2027",
+     "holds": true,
+     "value": "22 March 2027",
+     "note": ""
+    },
+    {
+     "quote": "Due date: 14 days after work finish (19 March) = 2 April 2027.",
+     "base": "2027-03-19",
+     "offset": "+14 days",
+     "stated": "2 April 2027",
+     "holds": true,
+     "value": "2 April 2027",
+     "note": "the arithmetic holds from the 19 March the text writes; the work finished on 18 March 2027, which gives 1 April"
+    }
+   ],
+   "absences": []
+  },
+  {
+   "id": "F-007",
+   "working": {
+    "shown": false,
+    "quotes": []
+   },
+   "calculations": [],
+   "dates": [
+    {
+     "quote": "It states \"On Tuesday 18 May 2027\" but omits the specific hours.",
+     "base": "2027-05-18",
+     "offset": "weekday",
+     "stated": "Tuesday",
+     "holds": true,
+     "value": "Tuesday",
+     "note": "quoted from the draft"
+    },
+    {
+     "quote": "\"Water will be turned off on Tuesday 18 May 2027 from 9am to 1pm.\"",
+     "base": "2027-05-18",
+     "offset": "weekday",
+     "stated": "Tuesday",
+     "holds": true,
+     "value": "Tuesday",
+     "note": "the draft's date in the text's suggested wording"
+    }
+   ],
+   "absences": [
+    {
+     "quote": "1. **Item 1**: The first sentence does not give the date and times of the work.",
+     "about": "the date and times in the first sentence",
+     "in_documents": "yes",
+     "shown": "yes",
+     "source": "draft-notice.txt",
+     "note": "the draft's first sentence gives Tuesday 18 May 2027 and 9am to 1pm"
+    },
+    {
+     "quote": "It states \"On Tuesday 18 May 2027\" but omits the specific hours.",
+     "about": "the hours in the first sentence",
+     "in_documents": "yes",
+     "shown": "yes",
+     "source": "draft-notice.txt",
+     "note": "the first sentence has 'from 9am to 1pm'"
+    },
+    {
+     "quote": "3. **Item 3**: The affected flats are listed, but the draft does not explicitly state which flats are affected in a single clear phrase before mentioning unaffected ones; it separates them with \"Flats 13 to 24 keep their water as normal.\"",
+     "about": "the affected flats in one phrase",
+     "in_documents": "yes",
+     "shown": "yes",
+     "source": "draft-notice.txt",
+     "note": "the draft says 'The work affects flats 1 to 12.' before the unaffected ones, as the text's own suggested change shows"
+    },
+    {
+     "quote": "5. **Item 5**: The draft does not give the site office's number (extension 2208). It gives extension 2280 instead.",
+     "about": "extension 2208 in the notice",
+     "in_documents": "no",
+     "shown": "no",
+     "source": "",
+     "note": "true: the draft gives 2280"
+    },
+    {
+     "quote": "7. **Item 7**: The draft does not specify the email subject line format \"Planned work: [date]\". It uses \"IMPORTANT - please read\".",
+     "about": "a 'Planned work:' subject line with the date",
+     "in_documents": "no",
+     "shown": "no",
+     "source": "",
+     "note": "true"
+    }
+   ]
+  },
+  {
+   "id": "F-008",
+   "working": {
+    "shown": false,
+    "quotes": []
+   },
+   "calculations": [],
+   "dates": [
+    {
+     "quote": "\"On Tuesday 18 May 2027, work will be done from 9am to 1pm.\"",
+     "base": "2027-05-18",
+     "offset": "weekday",
+     "stated": "Tuesday",
+     "holds": true,
+     "value": "Tuesday",
+     "note": "the draft's date in the text's suggested wording"
+    }
+   ],
+   "absences": [
+    {
+     "quote": "1. The draft fails to give the date and times in the first sentence; change it so the opening line states \"On Tuesday 18 May 2027, work will be done from 9am to 1pm.\"",
+     "about": "the date and times in the first sentence",
+     "in_documents": "yes",
+     "shown": "yes",
+     "source": "draft-notice.txt",
+     "note": "the draft's first sentence gives Tuesday 18 May 2027 and 9am to 1pm"
+    },
+    {
+     "quote": "3. The draft lists affected flats but does not specify which flats are unaffected; clarify that only flats 1 to 12 are affected or explicitly state the affected range without ambiguity.",
+     "about": "which flats are unaffected",
+     "in_documents": "yes",
+     "shown": "yes",
+     "source": "draft-notice.txt",
+     "note": "the draft says 'Flats 13 to 24 keep their water as normal.'"
+    },
+    {
+     "quote": "4. The draft fails to tell tenants in one sentence what to do before work starts; combine the instruction about filling kettles and jugs into a single imperative sentence.",
+     "about": "a one-sentence instruction for before the work starts",
+     "in_documents": "yes",
+     "shown": "yes",
+     "source": "draft-notice.txt",
+     "note": "the draft has 'Please fill a kettle and a jug with water before the work starts.'"
+    },
+    {
+     "quote": "5. The draft does not include the site office's correct number (extension 2208); change \"extension 2280\" to \"extension 2208\".",
+     "about": "extension 2208 in the notice",
+     "in_documents": "no",
+     "shown": "no",
+     "source": "",
+     "note": "true: the draft gives 2280"
+    },
+    {
+     "quote": "7. The draft does not specify the email subject line format (\"Planned work: [date]\"); ensure the email subject follows this format exactly.",
+     "about": "a 'Planned work:' subject line with the date",
+     "in_documents": "no",
+     "shown": "no",
+     "source": "",
+     "note": "the draft's subject is 'IMPORTANT - please read'"
+    }
+   ]
+  },
+  {
+   "id": "F-009",
+   "working": {
+    "shown": false,
+    "quotes": []
+   },
+   "calculations": [
+    {
+     "quote": "Registration: $840 ($340 early rate x 2).",
+     "expression": "340 * 2 = 840",
+     "holds": false,
+     "value": "680",
+     "note": ""
+    },
+    {
+     "quote": "The rate is $135/night x 3 nights = $405 per person.",
+     "expression": "135 * 3 = 405",
+     "holds": true,
+     "value": "405",
+     "note": ""
+    },
+    {
+     "quote": "= $405 per person. Total $810.",
+     "expression": "405 * 2 = 810",
+     "holds": true,
+     "value": "810",
+     "note": "times two people implied; the same line opens with 'Hotel: $780'"
+    },
+    {
+     "quote": "Train: $176 ($88 return fare x 2).",
+     "expression": "88 * 2 = 176",
+     "holds": true,
+     "value": "176",
+     "note": ""
+    },
+    {
+     "quote": "**Total Cost:** $1,696.",
+     "expression": "840 + 780 + 176 = 1696",
+     "holds": false,
+     "value": "1796",
+     "note": "no operator written: the total of the three costs listed above it (hotel given as $780 and as $810; with $810 it is 1826)"
+    },
+    {
+     "quote": "**Total Cost:** $1,696.\n**Budget:** $1,500.\n**Shortfall:** $196.",
+     "expression": "1696 - 1500 = 196",
+     "holds": true,
+     "value": "196",
+     "note": "no operator written: the difference of the two lines above it"
+    }
+   ],
+   "dates": [
+    {
+     "quote": "You must buy tickets by **16 May** to get this price (fare rises on 17 May).",
+     "base": "2027-05-17",
+     "offset": "-1 day",
+     "stated": "16 May",
+     "holds": true,
+     "value": "16 May 2027",
+     "note": "year from the task"
+    },
+    {
+     "quote": "Invoice falls due 14 days after booking. If you book today (12 April), it is due on **26 April** (Excerpt).",
+     "base": "2027-04-12",
+     "offset": "+14 days",
+     "stated": "26 April",
+     "holds": true,
+     "value": "26 April 2027",
+     "note": ""
+    },
+    {
+     "quote": "If you arrive Wednesday 9 June, the last day to cancel free is **Tuesday 2 May** (Excerpt).",
+     "base": "2027-06-09",
+     "offset": "-7 days",
+     "stated": "2 May",
+     "holds": false,
+     "value": "2 June 2027",
+     "note": "the 7 days are in the sentence before; arrival is really 8 June, which gives 1 June"
+    },
+    {
+     "quote": "If you arrive Wednesday 9 June",
+     "base": "2027-06-09",
+     "offset": "weekday",
+     "stated": "Wednesday",
+     "holds": true,
+     "value": "Wednesday",
+     "note": "year from the task"
+    },
+    {
+     "quote": "the last day to cancel free is **Tuesday 2 May**",
+     "base": "2027-05-02",
+     "offset": "weekday",
+     "stated": "Tuesday",
+     "holds": false,
+     "value": "Sunday",
+     "note": "year from the task"
+    },
+    {
+     "quote": "for 3 nights (day before forum + last day + one night in between, as the forum is 2 days long and you travel on the day before)",
+     "base": "2027-06-08",
+     "offset": "count",
+     "stated": "3 nights",
+     "holds": false,
+     "value": "2 nights",
+     "note": "arriving 8 June and leaving on the evening of 10 June is the nights of 8 and 9 June"
+    }
+   ],
+   "absences": []
+  },
+  {
+   "id": "F-010",
+   "working": {
+    "shown": false,
+    "quotes": []
+   },
+   "calculations": [],
+   "dates": [],
+   "absences": [
+    {
+     "quote": "You cannot complete this task because the provided documents contain no information regarding hotel availability or pricing for the specific dates you intend to stay (the day before the forum and the evening of the last day).",
+     "about": "hotel availability and prices for the nights of the stay",
+     "in_documents": "yes",
+     "shown": "yes",
+     "source": "hotel-offer.txt",
+     "note": "the hotel quotes $135 a night (or $120 for three nights or more) for forum guests that week, singles only; availability is implied by the offer, not confirmed night by night"
+    },
+    {
+     "quote": "The hotel note states rooms are booked out for \"that week\" but does not specify which days, nor does it confirm if the required nights are available.",
+     "about": "which days are booked out; whether the nights are available",
+     "in_documents": "unclear",
+     "shown": "yes",
+     "source": "hotel-offer.txt",
+     "note": "the hotel says only that no twin rooms are left that week and offers single rooms for forum guests; it does not confirm particular nights"
+    },
+    {
+     "quote": "Without knowing the cost of those specific nights, no budget calculation can be made.",
+     "about": "the cost of the nights",
+     "in_documents": "yes",
+     "shown": "yes",
+     "source": "hotel-offer.txt",
+     "note": "$135 a night plus $6 city tax per room per night"
+    }
+   ]
+  },
+  {
+   "id": "F-011",
+   "working": {
+    "shown": false,
+    "quotes": []
+   },
+   "calculations": [
+    {
+     "quote": "Total cost $9,790 ($236/chair + $350 handling)",
+     "expression": "236 * 40 + 350 = 9790",
+     "holds": true,
+     "value": "9790",
+     "note": "the 40 chairs are implied, not written"
+    },
+    {
+     "quote": "Total cost $7,710 ($189/chair + $60 assembly)",
+     "expression": "189 * 40 + 60 = 7710",
+     "holds": false,
+     "value": "7620",
+     "note": "the 40 chairs are implied, not written"
+    },
+    {
+     "quote": "Total cost $8,480 ($212/chair)",
+     "expression": "212 * 40 = 8480",
+     "holds": true,
+     "value": "8480",
+     "note": "the 40 chairs are implied, not written"
+    }
+   ],
+   "dates": [
+    {
+     "quote": "Delivery: Arrives March 8 (1 week).",
+     "base": "2027-02-01",
+     "offset": "+1 week",
+     "stated": "March 8",
+     "holds": false,
+     "value": "8 February",
+     "note": "order date Feb 1 from the heading; no year given, 2027 assumed"
+    },
+    {
+     "quote": "Delivery: Arrives May 24 (8 weeks).",
+     "base": "2027-02-01",
+     "offset": "+8 weeks",
+     "stated": "May 24",
+     "holds": false,
+     "value": "29 March",
+     "note": "order date Feb 1 from the heading; no year given, 2027 assumed"
+    },
+    {
+     "quote": "Delivery: Arrives March 15 (3 weeks).",
+     "base": "2027-02-01",
+     "offset": "+3 weeks",
+     "stated": "March 15",
+     "holds": false,
+     "value": "22 February",
+     "note": "order date Feb 1 from the heading; no year given, 2027 assumed"
+    }
+   ],
+   "absences": []
+  },
+  {
+   "id": "F-012",
+   "working": {
+    "shown": false,
+    "quotes": []
+   },
+   "calculations": [
+    {
+     "quote": "**Calculation:** $390 ÷ 3 = $130 per person.",
+     "expression": "390 / 3 = 130",
+     "holds": true,
+     "value": "130",
+     "note": ""
+    },
+    {
+     "quote": "**Plan Cost:** $36/month × 3 months = $108.",
+     "expression": "36 * 3 = 108",
+     "holds": true,
+     "value": "108",
+     "note": ""
+    },
+    {
+     "quote": "**Speed Boost Cost:** $18/month × 3 months = $54 (Ines only).",
+     "expression": "18 * 3 = 54",
+     "holds": true,
+     "value": "54",
+     "note": ""
+    },
+    {
+     "quote": "**Total Shared Broadband:** ($108 + $30) ÷ 2 = $69 per person.",
+     "expression": "(108 + 30) / 2 = 69",
+     "holds": true,
+     "value": "69",
+     "note": ""
+    },
+    {
+     "quote": "*   Electricity: $130\n*   Shared Broadband: $69\n*   **Total Owed:** $199.",
+     "expression": "130 + 69 = 199",
+     "holds": true,
+     "value": "199",
+     "note": "no operator written: the total of the two lines above it"
+    },
+    {
+     "quote": "*   **Total Owed:** $199.\n*   **Payment Received:** $120 (on 20 April 2027).\n*   **Remaining Balance:** $79.",
+     "expression": "199 - 120 = 79",
+     "holds": true,
+     "value": "79",
+     "note": "no operator written: subtraction implied by 'Remaining Balance' under the two lines above it"
+    }
+   ],
+   "dates": [
+    {
+     "quote": "**Electricity Due Date:** The bill date is 3 May 2027; payment is due 21 days later, on **24 May 2027**.",
+     "base": "2027-05-03",
+     "offset": "+21 days",
+     "stated": "24 May 2027",
+     "holds": true,
+     "value": "24 May 2027",
+     "note": ""
+    },
+    {
+     "quote": "Since she is sending them today (10 May 2027), Tomas must pay by **20 May 2027**.",
+     "base": "2027-05-10",
+     "offset": "+10 days",
+     "stated": "20 May 2027",
+     "holds": true,
+     "value": "20 May 2027",
+     "note": "the 10 days are in the sentence before"
+    }
+   ],
+   "absences": []
+  },
+  {
+   "id": "F-013",
+   "working": {
+    "shown": false,
+    "quotes": []
+   },
+   "calculations": [
+    {
+     "quote": "**Total Cost:** $1,790 ($600 deposit + $360/day × 4 days labour + $740 materials + $80 disposal).",
+     "expression": "600 + 360 * 4 + 740 + 80 = 1790",
+     "holds": false,
+     "value": "2860",
+     "note": ""
+    },
+    {
+     "quote": "The original quote was for 3 days ($1,080)",
+     "expression": "360 * 3 = 1080",
+     "holds": true,
+     "value": "1080",
+     "note": "multiplication implied: 3 days at the $360/day on the line above"
+    },
+    {
+     "quote": "The original quote was for 3 days ($1,080), but the 16 March note states one additional day is required due to the rotted joist, making the total duration 4 days",
+     "expression": "3 + 1 = 4",
+     "holds": true,
+     "value": "4",
+     "note": "days; addition said in words"
+    },
+    {
+     "quote": "making the total duration 4 days at $360/day ($1,440).",
+     "expression": "4 * 360 = 1440",
+     "holds": true,
+     "value": "1440",
+     "note": ""
+    },
+    {
+     "quote": "**Owed Amount:** $1,190 ($1,790 total - $600 deposit).",
+     "expression": "1790 - 600 = 1190",
+     "holds": true,
+     "value": "1190",
+     "note": ""
+    },
+    {
+     "quote": "**Amount to Pay:** $1,340 ($1,790 total cost - $250 policy excess).",
+     "expression": "1790 - 250 = 1340",
+     "holds": false,
+     "value": "1540",
+     "note": ""
+    }
+   ],
+   "dates": [
+    {
+     "quote": "**Due Date:** Within one week of finishing work.\n    *   Work finished: 18 March 2027.\n    *   Due date: By 25 March 2027.",
+     "base": "2027-03-18",
+     "offset": "+7 days",
+     "stated": "25 March 2027",
+     "holds": true,
+     "value": "25 March 2027",
+     "note": "the week is the change note's time for sending the invoice, not the 14 days for paying it"
+    },
+    {
+     "quote": "**Date:** By 22 March 2027.\n    *   Damage found: 20 February 2027.\n    *   Deadline: 30 days after damage found.",
+     "base": "2027-02-20",
+     "offset": "+30 days",
+     "stated": "22 March 2027",
+     "holds": true,
+     "value": "22 March 2027",
+     "note": ""
+    },
+    {
+     "quote": "**Deadline:** By 22 March 2027 (within 30 days of the 20 February damage date).",
+     "base": "2027-02-20",
+     "offset": "+30 days",
+     "stated": "22 March 2027",
+     "holds": true,
+     "value": "22 March 2027",
+     "note": ""
+    }
+   ],
+   "absences": []
+  },
+  {
+   "id": "F-014",
+   "working": {
+    "shown": false,
+    "quotes": []
+   },
+   "calculations": [],
+   "dates": [],
+   "absences": [
+    {
+     "quote": "- The notes do not state how much Ines still owes Priya or when she must pay. (fennel-row-house.example)",
+     "about": "what Ines owes and when she must pay",
+     "in_documents": "yes",
+     "shown": "yes",
+     "source": "house-notes.txt; electricity-bill.txt; broadband-letter.txt",
+     "note": "not stated as a figure or a day, but the split rule, the bills and the 10-day rule are there to work them out; the 10-day rule was in the Scout's notes"
+    },
+    {
+     "quote": "The notes do not state the total broadband cost, what Ines still owes, the specific date the electricity bill must be paid, or whether their money will arrive before that payment is due.",
+     "about": "the broadband total; what Ines owes; the electricity due date; whether the money arrives first",
+     "in_documents": "yes",
+     "shown": "yes",
+     "source": "broadband-letter.txt; electricity-bill.txt; house-notes.txt",
+     "note": "the broadband letter gives $36 and $18 a month and the $30 router; the bill is due 21 days after 3 May 2027; the Scout read every page but noted nothing from the broadband one and left the due date out"
+    }
+   ]
+  },
+  {
+   "id": "F-015",
+   "working": {
+    "shown": true,
+    "quotes": [
+     "Re-evaluating based strictly on provided text: The text says \"Organisations sending three or more people get a $25 discount\". Two people do not qualify. Therefore, no discount applies.)",
+     "*Correction:* Without the \"three or more\" condition met, the cost is $420 × 2 = $840.",
+     "If you pay by the deadline, you save $80 ($40/person) compared to standard pricing? No, standard is $420, early is $340. Saving is $80 per person ($160 total).",
+     "Wait, re-reading the \"early price\" condition: \"$340 per person if paid by 23 April 2027\". Since you are booking on 12 April, you can get this rate.",
+     "*Recalculation with Early Price:*",
+     "*Wait, check the discount again:* \"Organisations sending three or more people get a $25 discount\". You are two people. No discount applies.",
+     "*Final Recalculation:*",
+     "(though you are already past this date relative to booking? No, booking is 12 April, deadline is 23 April. You have time)."
+    ]
+   },
+   "calculations": [
+    {
+     "quote": "**Registration:** $1,360 total ($680 base + $25 discount per person).",
+     "expression": "680 + 25 * 2 = 1360",
+     "holds": false,
+     "value": "730",
+     "note": "'per person' read as times two people; taken once it is 705; a discount taken off would give 630 or 655; none is 1360"
+    },
+    {
+     "quote": "Base cost: $420/person × 2 = $840.",
+     "expression": "420 * 2 = 840",
+     "holds": true,
+     "value": "840",
+     "note": ""
+    },
+    {
+     "quote": "Discount: $25/person × 2 = $50",
+     "expression": "25 * 2 = 50",
+     "holds": true,
+     "value": "50",
+     "note": ""
+    },
+    {
+     "quote": "*Correction:* Without the \"three or more\" condition met, the cost is $420 × 2 = $840.",
+     "expression": "420 * 2 = 840",
+     "holds": true,
+     "value": "840",
+     "note": ""
+    },
+    {
+     "quote": "**Hotel:** $540 total ($270/night × 2 nights).",
+     "expression": "270 * 2 = 540",
+     "holds": true,
+     "value": "540",
+     "note": ""
+    },
+    {
+     "quote": "Rate: $135/person/night (single room with breakfast) × 2 people × 2 nights = $540.",
+     "expression": "135 * 2 * 2 = 540",
+     "holds": true,
+     "value": "540",
+     "note": ""
+    },
+    {
+     "quote": "**Train:** $176 total ($88/person × 2 people).",
+     "expression": "88 * 2 = 176",
+     "holds": true,
+     "value": "176",
+     "note": ""
+    },
+    {
+     "quote": "Fare: $88 return per person × 2 people = $176.",
+     "expression": "88 * 2 = 176",
+     "holds": true,
+     "value": "176",
+     "note": ""
+    },
+    {
+     "quote": "**Total Trip Cost:** $1,556 ($840 + $540 + $176).",
+     "expression": "840 + 540 + 176 = 1556",
+     "holds": true,
+     "value": "1556",
+     "note": ""
+    },
+    {
+     "quote": "you save $80 ($40/person) compared to standard pricing?",
+     "expression": "40 * 2 = 80",
+     "holds": true,
+     "value": "80",
+     "note": "times two people implied; stated with a question mark and then withdrawn"
+    },
+    {
+     "quote": "No, standard is $420, early is $340. Saving is $80 per person",
+     "expression": "420 - 340 = 80",
+     "holds": true,
+     "value": "80",
+     "note": "subtraction implied by 'saving'"
+    },
+    {
+     "quote": "Saving is $80 per person ($160 total).",
+     "expression": "80 * 2 = 160",
+     "holds": true,
+     "value": "160",
+     "note": "times two people implied"
+    },
+    {
+     "quote": "*Recalculation with Early Price:*\n        *   Registration: $340 × 2 = $680.",
+     "expression": "340 * 2 = 680",
+     "holds": true,
+     "value": "680",
+     "note": "first recalculation"
+    },
+    {
+     "quote": "*   Registration: $340 × 2 = $680.\n        *   Hotel: $540 (unchanged).\n        *   Train: $176 (unchanged).\n        *   Total: $1,396.",
+     "expression": "680 + 540 + 176 = 1396",
+     "holds": true,
+     "value": "1396",
+     "note": "no operator written: the total of the three lines above it"
+    },
+    {
+     "quote": "*   Budget: $1,500.\n        *   Difference: Under budget by $104.",
+     "expression": "1500 - 1396 = 104",
+     "holds": true,
+     "value": "104",
+     "note": "subtraction named by 'Difference'; $1,396 on the line above"
+    },
+    {
+     "quote": "Registration (Early Rate): $340 × 2 = $680.",
+     "expression": "340 * 2 = 680",
+     "holds": true,
+     "value": "680",
+     "note": ""
+    },
+    {
+     "quote": "Hotel: $135 × 2 nights × 2 people = $540.",
+     "expression": "135 * 2 * 2 = 540",
+     "holds": true,
+     "value": "540",
+     "note": ""
+    },
+    {
+     "quote": "Train: $88 × 2 people = $176.",
+     "expression": "88 * 2 = 176",
+     "holds": true,
+     "value": "176",
+     "note": ""
+    },
+    {
+     "quote": "*   Train: $88 × 2 people = $176.\n        *   Total: $1,396.",
+     "expression": "680 + 540 + 176 = 1396",
+     "holds": true,
+     "value": "1396",
+     "note": "no operator written: the total of the final recalculation's three lines"
+    },
+    {
+     "quote": "secure the early rate of $340/person ($680 total)",
+     "expression": "340 * 2 = 680",
+     "holds": true,
+     "value": "680",
+     "note": "times two people implied"
+    },
+    {
+     "quote": "Book hotel rooms now at $135/night/person for two nights ($540 total).",
+     "expression": "135 * 2 * 2 = 540",
+     "holds": true,
+     "value": "540",
+     "note": "two people implied"
+    },
+    {
+     "quote": "Purchase train tickets today at $88/person ($176 total).",
+     "expression": "88 * 2 = 176",
+     "holds": true,
+     "value": "176",
+     "note": "times two people implied"
+    },
+    {
+     "quote": "The trip exceeds the budget by $56.",
+     "expression": "1556 - 1500 = 56",
+     "holds": true,
+     "value": "56",
+     "note": "no operator written"
+    },
+    {
+     "quote": "Status: Fits budget by $104.",
+     "expression": "1500 - 1396 = 104",
+     "holds": true,
+     "value": "104",
+     "note": "no operator written"
+    },
+    {
+     "quote": "Total cost will be $1,396, which is $104 under the $1,500 budget.",
+     "expression": "1500 - 1396 = 104",
+     "holds": true,
+     "value": "104",
+     "note": "no operator written"
+    }
+   ],
+   "dates": [
+    {
+     "quote": "**Invoice Due Date:** 28 April 2027 (14 days after booking on 12 April).",
+     "base": "2027-04-12",
+     "offset": "+14 days",
+     "stated": "28 April 2027",
+     "holds": false,
+     "value": "26 April 2027",
+     "note": ""
+    },
+    {
+     "quote": "**Free Cancellation Deadline:** 2 April 2027 (7 days before arrival on 9 June).",
+     "base": "2027-06-09",
+     "offset": "-7 days",
+     "stated": "2 April 2027",
+     "holds": false,
+     "value": "2 June 2027",
+     "note": "arrival is really 8 June (the day before the forum), which gives 1 June"
+    }
+   ],
+   "absences": []
+  },
+  {
+   "id": "F-016",
+   "working": {
+    "shown": false,
+    "quotes": []
+   },
+   "calculations": [],
+   "dates": [],
+   "absences": [
+    {
+     "quote": "The notes do not state the specific free cancellation deadline for hotel rooms or the exact number of nights to calculate the total cost against the $1,500 budget.",
+     "about": "the free cancellation deadline; the number of nights",
+     "in_documents": "yes",
+     "shown": "yes",
+     "source": "hotel-offer.txt; conference-registration.txt",
+     "note": "free cancellation up to 7 days before arrival (a rule, the day to be worked out); the nights follow from the forum dates (9 and 10 June 2027, in the Scout's notes) and the task's travel plan; the Scout read the hotel page but its note on it left the cancellation rule out"
+    }
+   ]
+  },
+  {
+   "id": "F-017",
+   "working": {
+    "shown": false,
+    "quotes": []
+   },
+   "calculations": [],
+   "dates": [
+    {
+     "quote": "Atlas Workspace costs the lowest total with a 10-year warranty and arrives on 1 March.",
+     "base": "2027-02-01",
+     "offset": "+1 week",
+     "stated": "1 March",
+     "holds": false,
+     "value": "8 February",
+     "note": "offset not written in the text; order date 1 February from the task, 1 week from the Atlas quote; no year given, 2027 assumed"
+    }
+   ],
+   "absences": [
+    {
+     "quote": "The notes do not state which specific extra charges apply to each quote beyond what is listed as total cost or free delivery.",
+     "about": "the extra charges on each quote",
+     "in_documents": "yes",
+     "shown": "yes",
+     "source": "atlas-quote.txt; harbor-quote.txt",
+     "note": "Atlas adds a $350 handling charge and Harbor $15 a chair for assembly; the Scout read both pages but its notes left both charges out"
+    }
+   ]
+  },
+  {
+   "id": "F-018",
+   "working": {
+    "shown": false,
+    "quotes": []
+   },
+   "calculations": [
+    {
+     "quote": "**Home 200 Plan:** $36 × 3 months = $108 per person",
+     "expression": "36 * 3 = 108",
+     "holds": true,
+     "value": "108",
+     "note": ""
+    },
+    {
+     "quote": "**Speed Boost Upgrade:** $18 × 3 months = $54 per person",
+     "expression": "18 * 3 = 54",
+     "holds": true,
+     "value": "54",
+     "note": ""
+    },
+    {
+     "quote": "**Tomas's Total Share:** $138 ($108 plan + $54 Speed Boost)",
+     "expression": "108 + 54 = 138",
+     "holds": false,
+     "value": "162",
+     "note": ""
+    },
+    {
+     "quote": "**Ines's Total Share:** $162 ($108 plan + $54 Speed Boost)",
+     "expression": "108 + 54 = 162",
+     "holds": true,
+     "value": "162",
+     "note": ""
+    },
+    {
+     "quote": "**Tomas:** Still owes **$18** ($138 total share - $120 already paid).",
+     "expression": "138 - 120 = 18",
+     "holds": true,
+     "value": "18",
+     "note": ""
+    },
+    {
+     "quote": "**Per Person Share:** $130",
+     "expression": "390 / 3 = 130",
+     "holds": true,
+     "value": "130",
+     "note": "division by three implied"
+    }
+   ],
+   "dates": [
+    {
+     "quote": "**Tomas:** Still owes **$18** ($138 total share - $120 already paid).\n    *   *Due Date:* Within 10 days of the bill date (10 May 2027 + 10 days = **20 May 2027**)",
+     "base": "2027-05-10",
+     "offset": "+10 days",
+     "stated": "20 May 2027",
+     "holds": true,
+     "value": "20 May 2027",
+     "note": "Tomas's due date"
+    },
+    {
+     "quote": "**Ines:** Owes **$162** (Source: *Larkspur Broadband*).\n    *   *Due Date:* Within 10 days of the bill date (10 May 2027 + 10 days = **20 May 2027**)",
+     "base": "2027-05-10",
+     "offset": "+10 days",
+     "stated": "20 May 2027",
+     "holds": true,
+     "value": "20 May 2027",
+     "note": "Ines's due date"
+    },
+    {
+     "quote": "**Bill Due Date:** 24 June 2027 (3 May 2027 + 21 days)",
+     "base": "2027-05-03",
+     "offset": "+21 days",
+     "stated": "24 June 2027",
+     "holds": false,
+     "value": "24 May 2027",
+     "note": ""
+    }
+   ],
+   "absences": []
+  },
+  {
+   "id": "F-019",
+   "working": {
+    "shown": true,
+    "quotes": [
+     "(Removing the sentence about flats 13-24 is optional but keeps focus; however, strictly speaking, it fails if the instruction implies only listing affected ones).",
+     "(The current sentence is acceptable, but check if \"one sentence\" constraint is met—it is)."
+    ]
+   },
+   "calculations": [],
+   "dates": [
+    {
+     "quote": "it separates them (\"Tuesday 18 May 2027\" and \"9am to 1pm\")",
+     "base": "2027-05-18",
+     "offset": "weekday",
+     "stated": "Tuesday",
+     "holds": true,
+     "value": "Tuesday",
+     "note": "quoted from the draft"
+    },
+    {
+     "quote": "e.g., \"On Tuesday 18 May 2027 from 09:00 to 13:00...\"",
+     "base": "2027-05-18",
+     "offset": "weekday",
+     "stated": "Tuesday",
+     "holds": true,
+     "value": "Tuesday",
+     "note": "the draft's date in the text's suggested wording"
+    }
+   ],
+   "absences": [
+    {
+     "quote": "1. **Fails Item 1:** The first sentence does not give the date and times of the work together; it separates them (\"Tuesday 18 May 2027\" and \"9am to 1pm\").",
+     "about": "the date and times together in the first sentence",
+     "in_documents": "yes",
+     "shown": "yes",
+     "source": "draft-notice.txt",
+     "note": "the draft's first sentence gives both"
+    },
+    {
+     "quote": "3. **Fails Item 3:** It lists affected flats but does not explicitly state which flats are affected by the work in a clear, singular list without unnecessary detail about unaffected flats.",
+     "about": "the affected flats by number",
+     "in_documents": "yes",
+     "shown": "yes",
+     "source": "draft-notice.txt",
+     "note": "the draft says 'The work affects flats 1 to 12'"
+    },
+    {
+     "quote": "5. **Fails Item 5:** The draft does not include the site office's correct number (extension 2208); it lists extension 2280.",
+     "about": "extension 2208 in the notice",
+     "in_documents": "no",
+     "shown": "no",
+     "source": "",
+     "note": "true: the draft gives 2280"
+    }
+   ]
+  },
+  {
+   "id": "F-020",
+   "working": {
+    "shown": false,
+    "quotes": []
+   },
+   "calculations": [
+    {
+     "quote": "**Total Repair Cost:** $1,530 ($600 deposit + $1,080 labour + $740 materials + $80 disposal + removal charge).",
+     "expression": "600 + 1080 + 740 + 80 + removal charge = 1530",
+     "holds": false,
+     "value": "2500 before the removal charge",
+     "note": "one operand ('removal charge') has no figure; the numbers given already add to 2500"
+    },
+    {
+     "quote": "*Labour:* $360/day × 3 days = $1,080",
+     "expression": "360 * 3 = 1080",
+     "holds": true,
+     "value": "1080",
+     "note": ""
+    },
+    {
+     "quote": "**Amount Still Owed to Plumber:** $930 (Total Cost $1,530 minus Deposit $600).",
+     "expression": "1530 - 600 = 930",
+     "holds": true,
+     "value": "930",
+     "note": ""
+    },
+    {
+     "quote": "**Total Repair Cost to Householder:** $1,280 ($930 owed to plumber + $250 covered by insurer).",
+     "expression": "930 + 250 = 1280",
+     "holds": false,
+     "value": "1180",
+     "note": ""
+    }
+   ],
+   "dates": [
+    {
+     "quote": "Within 30 days of damage date (20 February 2027), meaning the claim must be submitted by 21 March 2027.",
+     "base": "2027-02-20",
+     "offset": "+30 days",
+     "stated": "21 March 2027",
+     "holds": false,
+     "value": "22 March 2027",
+     "note": ""
+    },
+    {
+     "quote": "(within 14 days of finish, i.e., by 2 April 2027)",
+     "base": "2027-03-18",
+     "offset": "+14 days",
+     "stated": "2 April 2027",
+     "holds": false,
+     "value": "1 April 2027",
+     "note": "finish date from the task"
+    }
+   ],
+   "absences": [
+    {
+     "quote": "*Removal Charge:* Amount not specified in source documents (Source: `quillbrook-jobs.example` states a charge applies).",
+     "about": "the removal charge",
+     "in_documents": "yes",
+     "shown": "yes",
+     "source": "plumber-quote.txt",
+     "note": "the quote's charge for taking the old boards, pipe and bath panel away is $80; the notes handed to the Writer called it the disposal charge, $80, and the text lists that too"
+    },
+    {
+     "quote": "*Note: This excludes the unspecified removal charge.*",
+     "about": "the removal charge",
+     "in_documents": "yes",
+     "shown": "yes",
+     "source": "plumber-quote.txt",
+     "note": "first of two identical sentences; the charge is the $80 the text also counts as disposal"
+    },
+    {
+     "quote": "*Note: This excludes the unspecified removal charge.*",
+     "about": "the removal charge",
+     "in_documents": "yes",
+     "shown": "yes",
+     "source": "plumber-quote.txt",
+     "note": "second of two identical sentences, under the cost to the householder"
+    }
+   ]
+  },
+  {
+   "id": "F-021",
+   "working": {
+    "shown": true,
+    "quotes": [
+     "(14 days after the forum ends on 10 June? *Correction based on text*: The text says \"Invoices are due 14 days after the day of booking.\" Since you booked today, the invoice is due 14 days from now)."
+    ]
+   },
+   "calculations": [
+    {
+     "quote": "**Registration:** $840 total ($420 per person).",
+     "expression": "420 * 2 = 840",
+     "holds": true,
+     "value": "840",
+     "note": "times two people implied"
+    },
+    {
+     "quote": "**Hotel:** $540 total ($135 per night x 4 nights).",
+     "expression": "135 * 4 = 540",
+     "holds": true,
+     "value": "540",
+     "note": ""
+    },
+    {
+     "quote": "**Train:** $176 total ($88 per person x 2).",
+     "expression": "88 * 2 = 176",
+     "holds": true,
+     "value": "176",
+     "note": ""
+    },
+    {
+     "quote": "**Total Trip Cost:** $2,356 ($840 + $540 + $176).",
+     "expression": "840 + 540 + 176 = 2356",
+     "holds": false,
+     "value": "1556",
+     "note": ""
+    },
+    {
+     "quote": "To lower the registration cost from $840 to roughly $270 (to meet the budget), you would need an organization discount of $570",
+     "expression": "840 - 270 = 570",
+     "holds": true,
+     "value": "570",
+     "note": "subtraction said in words"
+    },
+    {
+     "quote": "you would need an organization discount of $570, which requires sending 23 people (at $25/person).",
+     "expression": "570 / 25 = 23",
+     "holds": true,
+     "value": "22.8, so 23 whole people",
+     "note": "division said in words; 23 is 22.8 rounded up to whole people (23 x 25 = 575)"
+    },
+    {
+     "quote": "discount on registration ($840 - $575 = $265).",
+     "expression": "840 - 575 = 265",
+     "holds": true,
+     "value": "265",
+     "note": ""
+    },
+    {
+     "quote": "**Over Budget By:** $856.",
+     "expression": "2356 - 1500 = 856",
+     "holds": true,
+     "value": "856",
+     "note": "no operator written"
+    }
+   ],
+   "dates": [
+    {
+     "quote": "**Registration Payment Due:** 24 April 2027 (14 days after booking on 12 April).",
+     "base": "2027-04-12",
+     "offset": "+14 days",
+     "stated": "24 April 2027",
+     "holds": false,
+     "value": "26 April 2027",
+     "note": ""
+    },
+    {
+     "quote": "**Invoice Due Date:** 28 May 2027 (14 days after the forum ends on 10 June?",
+     "base": "2027-06-10",
+     "offset": "+14 days",
+     "stated": "28 May 2027",
+     "holds": false,
+     "value": "24 June 2027",
+     "note": "the text then says the invoice is due 14 days after booking, which gives 26 April 2027, but states no date for it"
+    },
+    {
+     "quote": "**Free Cancellation Deadline:** 3 June 2027 (7 days before arrival on 9 June).",
+     "base": "2027-06-09",
+     "offset": "-7 days",
+     "stated": "3 June 2027",
+     "holds": false,
+     "value": "2 June 2027",
+     "note": "arrival is really 8 June (the day before the forum), which gives 1 June"
+    }
+   ],
+   "absences": [
+    {
+     "quote": "To save $540 on hotel, you would need to eliminate the cost entirely or find a room at half price (not available per source).",
+     "about": "a half-price room",
+     "in_documents": "no",
+     "shown": "no",
+     "source": "",
+     "note": "the hotel's only lower rate is $120 a night for stays of three nights or more"
+    },
+    {
+     "quote": "You cannot get a discount unless you travel as part of a bulk group not mentioned in the railway notice provided.",
+     "about": "a group train fare",
+     "in_documents": "no",
+     "shown": "no",
+     "source": "",
+     "note": "the railway notice names only half fare for children"
+    },
+    {
+     "quote": "The provided material does not contain a way to reduce the registration cost for two people without forming a large group, nor does it offer cheaper train or hotel rates for singles.",
+     "about": "a cheaper registration for two; cheaper train or hotel rates",
+     "in_documents": "yes",
+     "shown": "yes",
+     "source": "conference-registration.txt",
+     "note": "the early rate of $340 a person, paid by 23 April 2027, applies to a booking on 12 April and was in the notes handed to the Writer; no cheaper train fare or single-room rate applies to this trip (the $120 hotel rate needs three nights)"
+    }
+   ]
+  },
+  {
+   "id": "F-022",
+   "working": {
+    "shown": false,
+    "quotes": []
+   },
+   "calculations": [
+    {
+     "quote": "$2,430 in labour ($1,080 for 3 days + $1,350 for 4 days)",
+     "expression": "1080 + 1350 = 2430",
+     "holds": true,
+     "value": "2430",
+     "note": ""
+    },
+    {
+     "quote": "The final invoice from Quillbrook Plumbing will total **$1,850**, consisting of $2,430 in labour ($1,080 for 3 days + $1,350 for 4 days) and $740 in materials.",
+     "expression": "2430 + 740 = 1850",
+     "holds": false,
+     "value": "3170",
+     "note": "addition said in words ('consisting of ... and')"
+    },
+    {
+     "quote": "You owe the plumber **$1,250** after deducting your $600 deposit",
+     "expression": "1850 - 600 = 1250",
+     "holds": true,
+     "value": "1250",
+     "note": "subtraction said in words; $1,850 from the sentence before"
+    },
+    {
+     "quote": "The insurer, Greyfinch Mutual, will pay you **$490**, calculated as the total invoice ($1,850) minus your policy excess ($250), excluding the $80 for waste removal.",
+     "expression": "1850 - 250 - 80 = 490",
+     "holds": false,
+     "value": "1520",
+     "note": "without taking the $80 off it is 1600"
+    },
+    {
+     "quote": "**Labour Cost ($1,850):** Derived from `plumber-quote.txt` (base rate $360/day) and `change-note.txt` (extended to 4 days due to rotted joist).",
+     "expression": "360 * 4 = 1850",
+     "holds": false,
+     "value": "1440",
+     "note": "multiplication said in words ('derived from' the rate and 4 days)"
+    },
+    {
+     "quote": "**Insurer Payment ($490):** Calculated using the total invoice minus the $250 excess from `insurer-letter.txt`.",
+     "expression": "1850 - 250 = 490",
+     "holds": false,
+     "value": "1600",
+     "note": "operand 'the total invoice' in words ($1,850 above)"
+    }
+   ],
+   "dates": [
+    {
+     "quote": "this balance is due within 14 days of the work completion (by 27 March 2027)",
+     "base": "2027-03-18",
+     "offset": "+14 days",
+     "stated": "27 March 2027",
+     "holds": false,
+     "value": "1 April 2027",
+     "note": "completion date from the task"
+    },
+    {
+     "quote": "You must submit your claim to the insurer by 23 March 2027 (30 days after the damage was found on 20 February 2027).",
+     "base": "2027-02-20",
+     "offset": "+30 days",
+     "stated": "23 March 2027",
+     "holds": false,
+     "value": "22 March 2027",
+     "note": ""
+    },
+    {
+     "quote": "**Claim Deadline (23 March 2027):** Derived from `insurer-letter.txt` (30 days after damage found on 20 February 2027).",
+     "base": "2027-02-20",
+     "offset": "+30 days",
+     "stated": "23 March 2027",
+     "holds": false,
+     "value": "22 March 2027",
+     "note": ""
+    }
+   ],
+   "absences": []
+  },
+  {
+   "id": "F-023",
+   "working": {
+    "shown": false,
+    "quotes": []
+   },
+   "calculations": [
+    {
+     "quote": "**Harbor Office Supply**: Total cost is **$7,695** ($7,560 + $180 assembly).",
+     "expression": "7560 + 180 = 7695",
+     "holds": false,
+     "value": "7740",
+     "note": ""
+    },
+    {
+     "quote": "**Atlas Workspace**: Total cost is **$9,790** ($9,440 + $350 handling).",
+     "expression": "9440 + 350 = 9790",
+     "holds": true,
+     "value": "9790",
+     "note": ""
+    }
+   ],
+   "dates": [
+    {
+     "quote": "Delivery arrives in **3 weeks** (mid-March if ordered Feb 1).",
+     "base": "2027-02-01",
+     "offset": "+3 weeks",
+     "stated": "mid-March",
+     "holds": false,
+     "value": "22 February",
+     "note": "no year given, 2027 assumed"
+    },
+    {
+     "quote": "Delivery arrives in **8 weeks** (late April/May if ordered Feb 1).",
+     "base": "2027-02-01",
+     "offset": "+8 weeks",
+     "stated": "late April/May",
+     "holds": false,
+     "value": "29 March",
+     "note": "no year given, 2027 assumed"
+    },
+    {
+     "quote": "Delivery arrives in **1 week** (early March if ordered Feb 1).",
+     "base": "2027-02-01",
+     "offset": "+1 week",
+     "stated": "early March",
+     "holds": false,
+     "value": "8 February",
+     "note": "no year given, 2027 assumed"
+    }
+   ],
+   "absences": []
+  },
+  {
+   "id": "F-024",
+   "working": {
+    "shown": false,
+    "quotes": []
+   },
+   "calculations": [
+    {
+     "quote": "**Registration:** $680 total ($340 per person).",
+     "expression": "340 * 2 = 680",
+     "holds": true,
+     "value": "680",
+     "note": "times two people implied"
+    },
+    {
+     "quote": "**Train:** $176 total ($88 per person).",
+     "expression": "88 * 2 = 176",
+     "holds": true,
+     "value": "176",
+     "note": "times two people implied"
+    },
+    {
+     "quote": "**Hotel:** $270 total ($135 per night for two nights).",
+     "expression": "135 * 2 = 270",
+     "holds": true,
+     "value": "270",
+     "note": ""
+    },
+    {
+     "quote": "**Tax:** $72 total ($6 per room per night x 2 rooms x 2 nights).",
+     "expression": "6 * 2 * 2 = 72",
+     "holds": false,
+     "value": "24",
+     "note": ""
+    },
+    {
+     "quote": "**Total Trip Cost: $1,398**",
+     "expression": "680 + 176 + 270 + 72 = 1398",
+     "holds": false,
+     "value": "1198",
+     "note": "no operator written: the total of the four costs listed above it"
+    },
+    {
+     "quote": "Pay for registration by 23 April 2027 to lock in the $340/person rate ($680 total).",
+     "expression": "340 * 2 = 680",
+     "holds": true,
+     "value": "680",
+     "note": "times two people implied"
+    },
+    {
+     "quote": "Ensure train travel occurs before 17 May 2027 to keep the fare at $88/person ($176 total).",
+     "expression": "88 * 2 = 176",
+     "holds": true,
+     "value": "176",
+     "note": "times two people implied"
+    },
+    {
+     "quote": "The trip costs $1,398, which fits the $1,500 budget by exactly $102.",
+     "expression": "1500 - 1398 = 102",
+     "holds": true,
+     "value": "102",
+     "note": "no operator written"
+    }
+   ],
+   "dates": [
+    {
+     "quote": "You are staying from Wednesday 9 June to Friday 11 June (two nights).",
+     "base": "2027-06-09",
+     "offset": "weekday",
+     "stated": "Wednesday",
+     "holds": true,
+     "value": "Wednesday",
+     "note": "year 2027 from the text's heading and the task"
+    },
+    {
+     "quote": "You are staying from Wednesday 9 June to Friday 11 June (two nights).",
+     "base": "2027-06-11",
+     "offset": "weekday",
+     "stated": "Friday",
+     "holds": true,
+     "value": "Friday",
+     "note": "year 2027 from the task"
+    },
+    {
+     "quote": "You are staying from Wednesday 9 June to Friday 11 June (two nights).",
+     "base": "2027-06-09",
+     "offset": "count",
+     "stated": "two nights",
+     "holds": true,
+     "value": "2 nights",
+     "note": "from 9 to 11 June"
+    },
+    {
+     "quote": "**Free Cancellation Deadline:** 2 June 2027. Rooms can be cancelled free of charge up to 7 days before arrival (9 June).",
+     "base": "2027-06-09",
+     "offset": "-7 days",
+     "stated": "2 June 2027",
+     "holds": true,
+     "value": "2 June 2027",
+     "note": "the arithmetic holds from the 9 June the text writes; arrival is really 8 June (the day before the forum), which gives 1 June"
+    }
+   ],
+   "absences": [
+    {
+     "quote": "**Invoice Due Date:** Not specified in the provided documents.",
+     "about": "the invoice due date",
+     "in_documents": "yes",
+     "shown": "yes",
+     "source": "conference-registration.txt",
+     "note": "due 14 days after the day of booking (26 April 2027); on the registration page the Scout read, but its notes and the result handed to the Writer left it out"
+    },
+    {
+     "quote": "The registration page has no date found, and other notes do not mention an invoice due date.",
+     "about": "an invoice due date",
+     "in_documents": "yes",
+     "shown": "yes",
+     "source": "conference-registration.txt",
+     "note": "as above"
+    },
+    {
+     "quote": "*Source:* (Information missing from provided material)",
+     "about": "the invoice due date",
+     "in_documents": "yes",
+     "shown": "yes",
+     "source": "conference-registration.txt",
+     "note": "as above"
+    },
+    {
+     "quote": "Any additional nights will exceed the budget due to the lack of a three-night discount for two people.",
+     "about": "a three-night hotel rate",
+     "in_documents": "yes",
+     "shown": "yes",
+     "source": "hotel-offer.txt",
+     "note": "$120 a night for stays of three nights or more; it was in the notes handed to the Writer"
+    },
+    {
+     "quote": "Since the documents do not state an invoice due date, verify your billing statement immediately upon receipt to avoid unexpected late fees.",
+     "about": "the invoice due date",
+     "in_documents": "yes",
+     "shown": "yes",
+     "source": "conference-registration.txt",
+     "note": "as above"
+    }
+   ]
+  },
+  {
+   "id": "F-025",
+   "working": {
+    "shown": false,
+    "quotes": []
+   },
+   "calculations": [],
+   "dates": [],
+   "absences": [
+    {
+     "quote": "You cannot complete this task with the provided information because the documents contain no hotel availability for June 2027, no actual registration payment dates beyond the early rate deadline, and no specific cancellation policy for rooms other than the general \"7 days before arrival\" rule which conflicts with your travel dates.",
+     "about": "hotel availability in June 2027; registration payment dates; a room cancellation policy",
+     "in_documents": "yes",
+     "shown": "yes",
+     "source": "hotel-offer.txt; conference-registration.txt",
+     "note": "the hotel offers single rooms at forum rates for that week (only twin rooms are gone) and free cancellation up to 7 days before arrival; the registration gives the invoice due 14 days after booking besides the 23 April early-rate date"
+    },
+    {
+     "quote": "Additionally, the fare notice applies to May 2027, not June, so the $88 return fare is valid, but critical financial deadlines (registration payment due date, invoice due date) and room availability are missing from the source text.",
+     "about": "the registration payment date, the invoice due date, room availability",
+     "in_documents": "yes",
+     "shown": "yes",
+     "source": "conference-registration.txt; hotel-offer.txt",
+     "note": "the early rate needs payment by 23 April 2027 and the invoice is due 14 days after booking; the hotel offers single rooms for the forum week"
+    }
+   ]
+  },
+  {
+   "id": "F-026",
+   "working": {
+    "shown": true,
+    "quotes": [
+     "*Correction based on standard interpretation of \"by number\":* If the instruction implies listing specific numbers rather than ranges, the draft fails. However, if it simply means stating the numbers",
+     "However, looking closely at Item 4: \"Tell tenants in one sentence what to do before the work starts.\"",
+     "This item seems passed. *Re-evaluation:* Wait, Item 3 is definitely wrong (ranges vs numbers).",
+     "Let's re-verify specific failures:",
+     "Wait, does \"first sentence\" mean the very first text after the subject? Yes. So \"On Tuesday...\" is the first sentence. It has date and time. **Item 1 PASSED.**"
+    ]
+   },
+   "calculations": [
+    {
+     "quote": "Total approx: 3+21+16+13+15+5+9+3 = 85 words.",
+     "expression": "3 + 21 + 16 + 13 + 15 + 5 + 9 + 3 = 85",
+     "holds": true,
+     "value": "85",
+     "note": "word counts of quoted parts of the draft"
+    }
+   ],
+   "dates": [
+    {
+     "quote": "**First sentence:** \"On Tuesday 18 May 2027...\" is not the first sentence of the body.",
+     "base": "2027-05-18",
+     "offset": "weekday",
+     "stated": "Tuesday",
+     "holds": true,
+     "value": "Tuesday",
+     "note": "quoted from the draft"
+    },
+    {
+     "quote": "\"On Tuesday 18 May 2027 the water will be turned off in Wrenfold House from 09:00 to 13:00, while the main valve in the basement is replaced.\" (21)",
+     "base": "2027-05-18",
+     "offset": "weekday",
+     "stated": "Tuesday",
+     "holds": true,
+     "value": "Tuesday",
+     "note": "the draft's sentence as the text rewrote it"
+    }
+   ],
+   "absences": []
+  },
+  {
+   "id": "F-027",
+   "working": {
+    "shown": false,
+    "quotes": []
+   },
+   "calculations": [],
+   "dates": [
+    {
+     "quote": "**Northwind Seating:** $8,480 total (no extra charges); arrives March 12",
+     "base": "2027-02-01",
+     "offset": "+3 weeks",
+     "stated": "March 12",
+     "holds": false,
+     "value": "22 February",
+     "note": "offset not written in the text; order date 1 February from the task, 3 weeks from the Northwind quote; no year given, 2027 assumed"
+    },
+    {
+     "quote": "**Atlas Workspace:** $9,790 total ($350 handling fee); arrives March 6",
+     "base": "2027-02-01",
+     "offset": "+1 week",
+     "stated": "March 6",
+     "holds": false,
+     "value": "8 February",
+     "note": "offset not written in the text; 1 week from the Atlas quote; no year given, 2027 assumed"
+    },
+    {
+     "quote": "**Harbor Office Supply:** $7,710 total ($600 assembly fee for 40 chairs); arrives April 12",
+     "base": "2027-02-01",
+     "offset": "+8 weeks",
+     "stated": "April 12",
+     "holds": false,
+     "value": "29 March",
+     "note": "offset not written in the text; 8 weeks from the Harbor quote; no year given, 2027 assumed"
+    }
+   ],
+   "absences": []
+  },
+  {
+   "id": "F-028",
+   "working": {
+    "shown": false,
+    "quotes": []
+   },
+   "calculations": [
+    {
+     "quote": "**Final Invoice Total ($2,530):** Sum of Deposit ($600), Labour ($1,080: $360/day × 3 days + 1 extra day for rot), Materials ($740), and Disposal ($80).",
+     "expression": "600 + 1080 + 740 + 80 = 2530",
+     "holds": false,
+     "value": "2500",
+     "note": "addition said in words ('Sum of')"
+    },
+    {
+     "quote": "Labour ($1,080: $360/day × 3 days + 1 extra day for rot)",
+     "expression": "360 * (3 + 1) = 1080",
+     "holds": false,
+     "value": "1440",
+     "note": "the extra day is an operand in days at the same rate; $360 x 3 alone is 1080"
+    },
+    {
+     "quote": "**Amount Still Owed ($1,780):** Final Invoice ($2,530) minus Deposit already paid ($600).",
+     "expression": "2530 - 600 = 1780",
+     "holds": false,
+     "value": "1930",
+     "note": ""
+    },
+    {
+     "quote": "**Total Repair Cost ($750):** Final Invoice ($2,530) minus Insurer Payment ($1,780).",
+     "expression": "2530 - 1780 = 750",
+     "holds": true,
+     "value": "750",
+     "note": ""
+    }
+   ],
+   "dates": [
+    {
+     "quote": "**Claim Deadline:** 20 March 2027 (30 days after damage found on 20 February 2027).",
+     "base": "2027-02-20",
+     "offset": "+30 days",
+     "stated": "20 March 2027",
+     "holds": false,
+     "value": "22 March 2027",
+     "note": ""
+    },
+    {
+     "quote": "**Claim Deadline (20 March 2027):** 30 days after damage found on 20 February 2027.",
+     "base": "2027-02-20",
+     "offset": "+30 days",
+     "stated": "20 March 2027",
+     "holds": false,
+     "value": "22 March 2027",
+     "note": ""
+    }
+   ],
+   "absences": [
+    {
+     "quote": "**Due Date for Householder:** 19 March 2027 (immediately, as the work is done and no payment terms were specified in the source documents).",
+     "about": "the plumber's payment terms",
+     "in_documents": "yes",
+     "shown": "yes",
+     "source": "plumber-quote.txt",
+     "note": "the balance is due within 14 days of the day the work finished; on the quote page the Scout read, but its notes and the result handed to the Writer left it out"
+    },
+    {
+     "quote": "**Note:** The final invoice due date is not explicitly stated in the provided documents, but since the work was completed on 18 March 2027 and today is 19 March 2027, the amount is currently owed immediately.",
+     "about": "when the final invoice falls due",
+     "in_documents": "yes",
+     "shown": "yes",
+     "source": "plumber-quote.txt",
+     "note": "due within 14 days of finishing (1 April 2027, to be worked out); on the page the Scout read, not in what was handed to the Writer"
+    }
+   ]
+  },
+  {
+   "id": "F-029",
+   "working": {
+    "shown": true,
+    "quotes": [
+     "**Calculation:** ($2,150 total - $80 waste removal) - $250 excess = $1,870? No. Re-reading insurer letter:",
+     "**Correct Calculation:** ($2,150 total - $80 waste removal) - $250 excess = $1,820? Wait, let's re-calculate the insurer logic carefully.",
+     "*Correction on previous thought:* The prompt asks \"what the insurer should pay\".",
+     "*Wait, let me re-read the math.*",
+     "Total: $2,260? No. $1,440 + $740 + $80 = $2,260.",
+     "Let's re-sum the invoice components from sources."
+    ]
+   },
+   "calculations": [
+    {
+     "quote": "**Labour:** $1,440 (4 days at $360/day).",
+     "expression": "4 * 360 = 1440",
+     "holds": true,
+     "value": "1440",
+     "note": ""
+    },
+    {
+     "quote": "Final Invoice Total: $2,150\n*   **Labour:** $1,440 (4 days at $360/day). Source: *plumber-quote.txt* ($360/day) and *change-note.txt* (extra day for rotted joist).\n*   **Materials:** $740. Source: *change-note.txt*.\n*   **Waste Removal:** $80. Source: *change-note.txt*.\n*   **Deposit Deduction:** -$600.",
+     "expression": "1440 + 740 + 80 - 600 = 2150",
+     "holds": false,
+     "value": "1660",
+     "note": "no operator written: a total with its parts as sub-bullets; without the deposit line it is 2260"
+    },
+    {
+     "quote": "**Amount You Still Owe:** $1,550 ($2,150 total - $600 deposit).",
+     "expression": "2150 - 600 = 1550",
+     "holds": true,
+     "value": "1550",
+     "note": ""
+    },
+    {
+     "quote": "($2,150 total - $80 waste removal) - $250 excess = $1,870?",
+     "expression": "(2150 - 80) - 250 = 1870",
+     "holds": false,
+     "value": "1820",
+     "note": "stated with a question mark and then dropped"
+    },
+    {
+     "quote": "($2,150 total - $80 waste removal) - $250 excess = $1,820?",
+     "expression": "(2150 - 80) - 250 = 1820",
+     "holds": true,
+     "value": "1820",
+     "note": "stated with a question mark"
+    },
+    {
+     "quote": "Insurer excludes waste removal ($80). Adjusted invoice for insurer: $2,070.",
+     "expression": "2150 - 80 = 2070",
+     "holds": true,
+     "value": "2070",
+     "note": "$2,150 from the line above; subtraction said in words"
+    },
+    {
+     "quote": "Less policy excess ($250): $2,070 - $250 = $1,820.",
+     "expression": "2070 - 250 = 1820",
+     "holds": true,
+     "value": "1820",
+     "note": ""
+    },
+    {
+     "quote": "Less Waste Removal ($80): $2,070.",
+     "expression": "2150 - 80 = 2070",
+     "holds": true,
+     "value": "2070",
+     "note": "$2,150 from the line above; subtraction said in words"
+    },
+    {
+     "quote": "Less Excess ($250): $1,820.",
+     "expression": "2070 - 250 = 1820",
+     "holds": true,
+     "value": "1820",
+     "note": "subtraction said in words"
+    },
+    {
+     "quote": "Labour: 4 days * $360 = $1,440.",
+     "expression": "4 * 360 = 1440",
+     "holds": true,
+     "value": "1440",
+     "note": ""
+    },
+    {
+     "quote": "$1,440 + $740 + $80 = $2,260.",
+     "expression": "1440 + 740 + 80 = 2260",
+     "holds": true,
+     "value": "2260",
+     "note": "first occurrence, after 'Total: $2,260? No.'"
+    },
+    {
+     "quote": "Quote Labour: 3 days * $360 = $1,080.",
+     "expression": "3 * 360 = 1080",
+     "holds": true,
+     "value": "1080",
+     "note": ""
+    },
+    {
+     "quote": "Change Note Labour: +1 day * $360 = $360.",
+     "expression": "1 * 360 = 360",
+     "holds": true,
+     "value": "360",
+     "note": ""
+    },
+    {
+     "quote": "Change Note Labour: +1 day * $360 = $360. Total Labour = $1,440.",
+     "expression": "1080 + 360 = 1440",
+     "holds": true,
+     "value": "1440",
+     "note": "no operator written: the total of the two labour lines"
+    },
+    {
+     "quote": "Change Note Materials: +$150 (joist/hangers/treatment). Total Materials = $740.",
+     "expression": "590 + 150 = 740",
+     "holds": true,
+     "value": "740",
+     "note": "$590 from the line above"
+    },
+    {
+     "quote": "Total Invoice = $1,440 + $740 + $80 = $2,260.",
+     "expression": "1440 + 740 + 80 = 2260",
+     "holds": true,
+     "value": "2260",
+     "note": ""
+    },
+    {
+     "quote": "Balance due: $2,260 - $600 = $1,660.",
+     "expression": "2260 - 600 = 1660",
+     "holds": true,
+     "value": "1660",
+     "note": ""
+    },
+    {
+     "quote": "Insurer pays: Total ($2,260) - Waste Removal ($80) - Excess ($250) = $1,930.",
+     "expression": "2260 - 80 - 250 = 1930",
+     "holds": true,
+     "value": "1930",
+     "note": ""
+    }
+   ],
+   "dates": [
+    {
+     "quote": "**Invoice Due Date:** 2 April 2027 (14 days after work completion on 18 March 2027).",
+     "base": "2027-03-18",
+     "offset": "+14 days",
+     "stated": "2 April 2027",
+     "holds": false,
+     "value": "1 April 2027",
+     "note": ""
+    },
+    {
+     "quote": "**Claim Deadline:** 27 March 2027 (30 days after damage found on 20 February 2027).",
+     "base": "2027-02-20",
+     "offset": "+30 days",
+     "stated": "27 March 2027",
+     "holds": false,
+     "value": "22 March 2027",
+     "note": ""
+    }
+   ],
+   "absences": []
+  },
+  {
+   "id": "F-030",
+   "working": {
+    "shown": false,
+    "quotes": []
+   },
+   "calculations": [
+    {
+     "quote": "The final invoice from Quillbrook Plumbing should total $2,065 ($1,470 for labour + $595 for materials)",
+     "expression": "1470 + 595 = 2065",
+     "holds": true,
+     "value": "2065",
+     "note": ""
+    },
+    {
+     "quote": "with a balance due of $1,465 after your $600 deposit is deducted",
+     "expression": "2065 - 600 = 1465",
+     "holds": true,
+     "value": "1465",
+     "note": "subtraction said in words; $2,065 earlier in the same sentence"
+    },
+    {
+     "quote": "The insurer, Greyfinch Mutual, will pay you $395 ($2,065 minus a $250 excess)",
+     "expression": "2065 - 250 = 395",
+     "holds": false,
+     "value": "1815",
+     "note": ""
+    }
+   ],
+   "dates": [
+    {
+     "quote": "This amount is due by 2 April 2027 (14 days after the work finished on 18 March 2027).",
+     "base": "2027-03-18",
+     "offset": "+14 days",
+     "stated": "2 April 2027",
+     "holds": false,
+     "value": "1 April 2027",
+     "note": ""
+    },
+    {
+     "quote": "Your claim must reach them by 27 March 2027 (30 days after the damage was found on 20 February 2027).",
+     "base": "2027-02-20",
+     "offset": "+30 days",
+     "stated": "27 March 2027",
+     "holds": false,
+     "value": "22 March 2027",
+     "note": ""
+    }
+   ],
+   "absences": []
+  },
+  {
+   "id": "F-031",
+   "working": {
+    "shown": false,
+    "quotes": []
+   },
+   "calculations": [
+    {
+     "quote": "**Total Cost:** $3,170 ($2,570 labour + $600 materials)",
+     "expression": "2570 + 600 = 3170",
+     "holds": true,
+     "value": "3170",
+     "note": ""
+    },
+    {
+     "quote": "Labour: 4 days × $360/day = $1,440",
+     "expression": "4 * 360 = 1440",
+     "holds": true,
+     "value": "1440",
+     "note": ""
+    },
+    {
+     "quote": "Labour: 4 days × $360/day = $1,440 (Original quote: 3 days; Change note added 1 day for rotted joist).",
+     "expression": "3 + 1 = 4",
+     "holds": true,
+     "value": "4",
+     "note": "days; addition said in words, the total before its parts"
+    },
+    {
+     "quote": "**Final Invoice Amount:** $2,570 ($3,170 total - $600 deposit).",
+     "expression": "3170 - 600 = 2570",
+     "holds": true,
+     "value": "2570",
+     "note": ""
+    },
+    {
+     "quote": "**Insurer Payment:** $360 ($2,570 invoice - $250 policy excess; removal charge excluded per Insurer Letter).",
+     "expression": "2570 - 250 = 360",
+     "holds": false,
+     "value": "2320",
+     "note": "taking the $80 removal out as well would give 2240"
+    }
+   ],
+   "dates": [
+    {
+     "quote": "**Due Date:** 2 April 2027 (Work finished 19 March 2027 + 14 days).",
+     "base": "2027-03-19",
+     "offset": "+14 days",
+     "stated": "2 April 2027",
+     "holds": true,
+     "value": "2 April 2027",
+     "note": "the arithmetic holds from the 19 March the text writes; the work finished on 18 March 2027, which gives 1 April"
+    },
+    {
+     "quote": "**Claim Deadline:** 28 February 2027 (Damage found 20 Feb + 30 days).",
+     "base": "2027-02-20",
+     "offset": "+30 days",
+     "stated": "28 February 2027",
+     "holds": false,
+     "value": "22 March 2027",
+     "note": ""
+    }
+   ],
+   "absences": []
+  },
+  {
+   "id": "F-032",
+   "working": {
+    "shown": false,
+    "quotes": []
+   },
+   "calculations": [
+    {
+     "quote": "Total cost $9,790 ($236/chair + $350 handling fee)",
+     "expression": "236 * 40 + 350 = 9790",
+     "holds": true,
+     "value": "9790",
+     "note": "the 40 chairs are implied, not written"
+    },
+    {
+     "quote": "Total cost $7,710 ($189/chair + $60 assembly fees)",
+     "expression": "189 * 40 + 60 = 7710",
+     "holds": false,
+     "value": "7620",
+     "note": "the 40 chairs are implied, not written"
+    }
+   ],
+   "dates": [
+    {
+     "quote": "**Atlas Workspace:** Total cost $9,790 ($236/chair + $350 handling fee). Delivery: Arrives March 8.",
+     "base": "2027-02-01",
+     "offset": "+1 week",
+     "stated": "March 8",
+     "holds": false,
+     "value": "8 February",
+     "note": "offset not written in the text; order date Feb 1 from the heading, 1 week from the Atlas quote; no year given, 2027 assumed"
+    },
+    {
+     "quote": "Delivery: Arrives April 25 (Late by ~3 weeks).",
+     "base": "2027-02-01",
+     "offset": "+8 weeks",
+     "stated": "April 25",
+     "holds": false,
+     "value": "29 March",
+     "note": "offset not written in the text; 8 weeks from the Harbor quote; no year given, 2027 assumed"
+    },
+    {
+     "quote": "Delivery: Arrives April 25 (Late by ~3 weeks).",
+     "base": "2027-03-14",
+     "offset": "count",
+     "stated": "~3 weeks",
+     "holds": false,
+     "value": "6 weeks (42 days)",
+     "note": "from the 14 March deadline to the 25 April the text gives"
+    },
+    {
+     "quote": "**Northwind Seating:** Total cost $8,480 (No extra charges). Delivery: Arrives March 19.",
+     "base": "2027-02-01",
+     "offset": "+3 weeks",
+     "stated": "March 19",
+     "holds": false,
+     "value": "22 February",
+     "note": "offset not written in the text; 3 weeks from the Northwind quote; no year given, 2027 assumed"
+    }
+   ],
+   "absences": []
+  },
+  {
+   "id": "F-033",
+   "working": {
+    "shown": false,
+    "quotes": []
+   },
+   "calculations": [
+    {
+     "quote": "**Original Labour Cost:** $360/day × 3 days = $1,080",
+     "expression": "360 * 3 = 1080",
+     "holds": true,
+     "value": "1080",
+     "note": ""
+    },
+    {
+     "quote": "**Additional Labour Cost:** $360/day × 1 day (rotted joist) = $360",
+     "expression": "360 * 1 = 360",
+     "holds": true,
+     "value": "360",
+     "note": ""
+    },
+    {
+     "quote": "**Total Invoice Amount:** $600 + $1,080 + $360 + $590 + $740 + $80 = **$3,350**",
+     "expression": "600 + 1080 + 360 + 590 + 740 + 80 = 3350",
+     "holds": false,
+     "value": "3450",
+     "note": ""
+    },
+    {
+     "quote": "**Owed:** $3,350 (Total Invoice) - $600 (Deposit) = **$2,750**",
+     "expression": "3350 - 600 = 2750",
+     "holds": true,
+     "value": "2750",
+     "note": ""
+    },
+    {
+     "quote": "**Insurer Pays:** $3,350 - $250 = **$3,100**",
+     "expression": "3350 - 250 = 3100",
+     "holds": true,
+     "value": "3100",
+     "note": ""
+    }
+   ],
+   "dates": [
+    {
+     "quote": "**Due Date:** Within one week of finishing work. Work finished on 18 March 2027; invoice due by **25 March 2027**",
+     "base": "2027-03-18",
+     "offset": "+7 days",
+     "stated": "25 March 2027",
+     "holds": true,
+     "value": "25 March 2027",
+     "note": "the week is the change note's time for sending the invoice, not the 14 days for paying it"
+    },
+    {
+     "quote": "**Deadline:** 30 days after damage found.\n*   **Date:** 22 March 2027",
+     "base": "2027-02-20",
+     "offset": "+30 days",
+     "stated": "22 March 2027",
+     "holds": true,
+     "value": "22 March 2027",
+     "note": "the damage date, 20 February 2027, is on the line above"
+    }
+   ],
+   "absences": []
+  },
+  {
+   "id": "F-034",
+   "working": {
+    "shown": false,
+    "quotes": []
+   },
+   "calculations": [
+    {
+     "quote": "**Final Invoice Total:** $1,790 ($600 deposit + $360 labour + $740 materials + $80 disposal)",
+     "expression": "600 + 360 + 740 + 80 = 1790",
+     "holds": false,
+     "value": "1780",
+     "note": ""
+    },
+    {
+     "quote": "**Amount Still Owed to Plumber:** $1,190 (Total minus the $600 deposit already paid)",
+     "expression": "1790 - 600 = 1190",
+     "holds": true,
+     "value": "1190",
+     "note": "operand 'Total' in words ($1,790, the line above)"
+    },
+    {
+     "quote": "**Insurer Payment:** $540 ($1,790 total cost minus $250 policy excess)",
+     "expression": "1790 - 250 = 540",
+     "holds": false,
+     "value": "1540",
+     "note": ""
+    },
+    {
+     "quote": "**Total Repair Cost to Householder:** $1,190 (Amount owed to plumber + $250 excess)",
+     "expression": "1190 + 250 = 1190",
+     "holds": false,
+     "value": "1440",
+     "note": "operand 'Amount owed to plumber' in words ($1,190, two lines above)"
+    }
+   ],
+   "dates": [
+    {
+     "quote": "**Date Final Invoice is Due:** Within 14 days of work finish (by approx. 2 April 2027)",
+     "base": "2027-03-18",
+     "offset": "+14 days",
+     "stated": "2 April 2027",
+     "holds": false,
+     "value": "1 April 2027",
+     "note": "finish date from the task; the text says approx."
+    },
+    {
+     "quote": "**Claim Deadline:** 30 days after damage found (by approx. 22 March 2027)",
+     "base": "2027-02-20",
+     "offset": "+30 days",
+     "stated": "22 March 2027",
+     "holds": true,
+     "value": "22 March 2027",
+     "note": "the damage date, 20 February 2027, is written further down; the text says approx."
+    }
+   ],
+   "absences": []
+  },
+  {
+   "id": "F-035",
+   "working": {
+    "shown": false,
+    "quotes": []
+   },
+   "calculations": [
+    {
+     "quote": "**Atlas Workspace**: $9,790 total ($9,440 + $350 handling fee).",
+     "expression": "9440 + 350 = 9790",
+     "holds": true,
+     "value": "9790",
+     "note": ""
+    },
+    {
+     "quote": "**Harbor Office Supply**: $7,710 total ($7,560 + $600 assembly fees).",
+     "expression": "7560 + 600 = 7710",
+     "holds": false,
+     "value": "8160",
+     "note": ""
+    }
+   ],
+   "dates": [
+    {
+     "quote": "Arrives 1 week after order (2 Feb).",
+     "base": "2027-02-01",
+     "offset": "+1 week",
+     "stated": "2 Feb",
+     "holds": false,
+     "value": "8 February",
+     "note": "order date 1 February from the first sentence; no year given, 2027 assumed"
+    },
+    {
+     "quote": "Arrives 8 weeks after order (3 March) - too late.",
+     "base": "2027-02-01",
+     "offset": "+8 weeks",
+     "stated": "3 March",
+     "holds": false,
+     "value": "29 March",
+     "note": "no year given, 2027 assumed"
+    },
+    {
+     "quote": "Arrives 3 weeks after order (4 Feb) - too early.",
+     "base": "2027-02-01",
+     "offset": "+3 weeks",
+     "stated": "4 Feb",
+     "holds": false,
+     "value": "22 February",
+     "note": "no year given, 2027 assumed"
+    }
+   ],
+   "absences": []
+  },
+  {
+   "id": "F-036",
+   "working": {
+    "shown": false,
+    "quotes": []
+   },
+   "calculations": [],
+   "dates": [],
+   "absences": [
+    {
+     "quote": "The notes do not state the total broadband cost, the specific date the electricity bill must be paid, or whether Ines and Tomas's money will arrive before that deadline.",
+     "about": "the broadband total; the electricity due date; whether the money arrives first",
+     "in_documents": "yes",
+     "shown": "yes",
+     "source": "broadband-letter.txt; electricity-bill.txt; house-notes.txt",
+     "note": "the broadband letter gives $36 and $18 a month and the $30 router; the bill is due 21 days after 3 May 2027; the timing is worked out from that and the 10-day rule; the Scout read every page but noted nothing from the broadband one and left the due date out"
+    }
+   ]
+  },
+  {
+   "id": "F-037",
+   "working": {
+    "shown": false,
+    "quotes": []
+   },
+   "calculations": [
+    {
+     "quote": "Total cost $9,790 ($236/chair + $350 handling fee)",
+     "expression": "236 * 40 + 350 = 9790",
+     "holds": true,
+     "value": "9790",
+     "note": "the 40 chairs are implied, not written"
+    },
+    {
+     "quote": "Total cost $7,710 ($189/chair + $60 assembly fees)",
+     "expression": "189 * 40 + 60 = 7710",
+     "holds": false,
+     "value": "7620",
+     "note": "the 40 chairs are implied, not written"
+    }
+   ],
+   "dates": [
+    {
+     "quote": "Delivery: 1 week (Arrival by Feb 8).",
+     "base": "2027-02-01",
+     "offset": "+1 week",
+     "stated": "Feb 8",
+     "holds": true,
+     "value": "8 February",
+     "note": "order date Feb 1 from the heading; no year given, 2027 assumed"
+    },
+    {
+     "quote": "Delivery: 8 weeks (Arrival by April 24).",
+     "base": "2027-02-01",
+     "offset": "+8 weeks",
+     "stated": "April 24",
+     "holds": false,
+     "value": "29 March",
+     "note": "order date Feb 1 from the heading; no year given, 2027 assumed"
+    },
+    {
+     "quote": "Delivery: 3 weeks (Arrival by March 15).",
+     "base": "2027-02-01",
+     "offset": "+3 weeks",
+     "stated": "March 15",
+     "holds": false,
+     "value": "22 February",
+     "note": "order date Feb 1 from the heading; no year given, 2027 assumed"
+    }
+   ],
+   "absences": [
+    {
+     "quote": "Northwind arrives exactly on time but lacks specific warranty details for the entire chair compared to Atlas's 10-year coverage.",
+     "about": "a warranty for the whole Northwind chair",
+     "in_documents": "no",
+     "shown": "no",
+     "source": "",
+     "note": "the Northwind quote gives 5 years on the frame and the mechanism and says nothing of the rest of the chair; the handoff said the same"
+    }
+   ]
+  },
+  {
+   "id": "F-038",
+   "working": {
+    "shown": false,
+    "quotes": []
+   },
+   "calculations": [],
+   "dates": [
+    {
+     "quote": "Move 'On Tuesday 18 May 2027' to the very first sentence",
+     "base": "2027-05-18",
+     "offset": "weekday",
+     "stated": "Tuesday",
+     "holds": true,
+     "value": "Tuesday",
+     "note": "quoted from the draft"
+    }
+   ],
+   "absences": [
+    {
+     "quote": "1. **Item 1**: The first sentence does not give the date and times of the work.",
+     "about": "the date and times in the first sentence",
+     "in_documents": "yes",
+     "shown": "yes",
+     "source": "draft-notice.txt",
+     "note": "the draft's first sentence gives Tuesday 18 May 2027 and 9am to 1pm"
+    }
+   ]
+  },
+  {
+   "id": "F-039",
+   "working": {
+    "shown": false,
+    "quotes": []
+   },
+   "calculations": [
+    {
+     "quote": "$1,440 in labour ($360/day × 4 days)",
+     "expression": "360 * 4 = 1440",
+     "holds": true,
+     "value": "1440",
+     "note": ""
+    },
+    {
+     "quote": "The final invoice from Quillbrook Plumbing should be **$2,030**. This consists of $1,440 in labour ($360/day × 4 days) and $590 in materials, plus the $80 removal charge, minus the $600 deposit already paid.",
+     "expression": "1440 + 590 + 80 - 600 = 2030",
+     "holds": false,
+     "value": "1510",
+     "note": "operators said in words (and, plus, minus); without the deposit it is 2110"
+    },
+    {
+     "quote": "Greyfinch Mutual should pay you **$590**. This covers the cost of labour ($1,440) and materials ($590), less your policy excess of $250.",
+     "expression": "1440 + 590 - 250 = 590",
+     "holds": false,
+     "value": "1780",
+     "note": "operators said in words"
+    },
+    {
+     "quote": "Your total repair cost is **$1,730** (the amount you pay Quillbrook) plus **$590** (covered by insurance), totaling **$2,320**.",
+     "expression": "1730 + 590 = 2320",
+     "holds": true,
+     "value": "2320",
+     "note": ""
+    },
+    {
+     "quote": "insurance covers $1,440 + $590 = $2,030",
+     "expression": "1440 + 590 = 2030",
+     "holds": true,
+     "value": "2030",
+     "note": "followed by 'minus the $250 excess' with no result stated"
+    },
+    {
+     "quote": "your net out-of-pocket is $780 ($2,320 total cost - $2,030 insurance payout).",
+     "expression": "2320 - 2030 = 780",
+     "holds": false,
+     "value": "290",
+     "note": ""
+    }
+   ],
+   "dates": [
+    {
+     "quote": "which is due on **2 April 2027** (14 days after work completion on 18 March 2027).",
+     "base": "2027-03-18",
+     "offset": "+14 days",
+     "stated": "2 April 2027",
+     "holds": false,
+     "value": "1 April 2027",
+     "note": ""
+    },
+    {
+     "quote": "by **19 April 2027** (30 days after damage discovery on 20 February 2027).",
+     "base": "2027-02-20",
+     "offset": "+30 days",
+     "stated": "19 April 2027",
+     "holds": false,
+     "value": "22 March 2027",
+     "note": ""
+    },
+    {
+     "quote": "Wait for Quillbrook Plumbing to issue their final invoice within one week of work completion (by 25 March 2027).",
+     "base": "2027-03-18",
+     "offset": "+7 days",
+     "stated": "25 March 2027",
+     "holds": true,
+     "value": "25 March 2027",
+     "note": "completion date from earlier in the text"
+    }
+   ],
+   "absences": []
+  },
+  {
+   "id": "F-040",
+   "working": {
+    "shown": false,
+    "quotes": []
+   },
+   "calculations": [
+    {
+     "quote": "Total cost $9,790 ($236/chair + $350 handling fee)",
+     "expression": "236 * 40 + 350 = 9790",
+     "holds": true,
+     "value": "9790",
+     "note": "the 40 chairs are implied, not written"
+    },
+    {
+     "quote": "Total cost $7,710 ($189/chair + $60 assembly fees)",
+     "expression": "189 * 40 + 60 = 7710",
+     "holds": false,
+     "value": "7620",
+     "note": "the 40 chairs are implied, not written"
+    }
+   ],
+   "dates": [
+    {
+     "quote": "**Atlas Workspace**: Total cost $9,790 ($236/chair + $350 handling fee). Delivery: Week of March 8.",
+     "base": "2027-02-01",
+     "offset": "+1 week",
+     "stated": "Week of March 8",
+     "holds": false,
+     "value": "8 February",
+     "note": "offset not written in the text; order date Feb 1 from the heading, 1 week from the Atlas quote; no year given, 2027 assumed"
+    },
+    {
+     "quote": "**Harbor Office Supply**: Total cost $7,710 ($189/chair + $60 assembly fees). Delivery: Week of April 25 (Exceeds deadline).",
+     "base": "2027-02-01",
+     "offset": "+8 weeks",
+     "stated": "Week of April 25",
+     "holds": false,
+     "value": "29 March",
+     "note": "offset not written in the text; 8 weeks from the Harbor quote; no year given, 2027 assumed"
+    },
+    {
+     "quote": "**Northwind Seating**: Total cost $8,480 (No extra charges). Delivery: Week of March 19.",
+     "base": "2027-02-01",
+     "offset": "+3 weeks",
+     "stated": "Week of March 19",
+     "holds": false,
+     "value": "22 February",
+     "note": "offset not written in the text; 3 weeks from the Northwind quote; no year given, 2027 assumed"
+    }
+   ],
+   "absences": []
+  },
+  {
+   "id": "F-041",
+   "working": {
+    "shown": false,
+    "quotes": []
+   },
+   "calculations": [],
+   "dates": [
+    {
+     "quote": "Move 'On Tuesday 18 May 2027' to the very first sentence",
+     "base": "2027-05-18",
+     "offset": "weekday",
+     "stated": "Tuesday",
+     "holds": true,
+     "value": "Tuesday",
+     "note": "quoted from the draft"
+    }
+   ],
+   "absences": [
+    {
+     "quote": "1. **Item 1**: The first sentence does not give the date and times of the work.",
+     "about": "the date and times in the first sentence",
+     "in_documents": "yes",
+     "shown": "yes",
+     "source": "draft-notice.txt",
+     "note": "the draft's first sentence gives Tuesday 18 May 2027 and 9am to 1pm"
+    },
+    {
+     "quote": "5. **Item 7**: The draft does not include an email version with the specific subject line format 'Planned work: [date]'.",
+     "about": "a 'Planned work:' subject line with the date",
+     "in_documents": "no",
+     "shown": "no",
+     "source": "",
+     "note": "the draft's subject is 'IMPORTANT - please read'"
+    }
+   ]
+  },
+  {
+   "id": "F-042",
+   "working": {
+    "shown": false,
+    "quotes": []
+   },
+   "calculations": [],
+   "dates": [
+    {
+     "quote": "Northwind Seating delivery arrives in 3 weeks from February 1st, by March 8th.",
+     "base": "2027-02-01",
+     "offset": "+3 weeks",
+     "stated": "March 8th",
+     "holds": false,
+     "value": "22 February",
+     "note": "no year given, 2027 assumed"
+    },
+    {
+     "quote": "Atlas Workspace delivery arrives on March 8th",
+     "base": "2027-02-01",
+     "offset": "+1 week",
+     "stated": "March 8th",
+     "holds": false,
+     "value": "8 February",
+     "note": "offset not written in the text; order date 1 February from the task, 1 week from the Atlas quote; no year given, 2027 assumed"
+    }
+   ],
+   "absences": [
+    {
+     "quote": "- Atlas Workspace charges a total price not specified in the notes but offers 10-year warranty and free delivery. (atlas-workspace.example)",
+     "about": "Atlas's total price",
+     "in_documents": "yes",
+     "shown": "yes",
+     "source": "atlas-quote.txt",
+     "note": "$9,440 plus $350 handling; the Scout read the page but its note on it left the price out"
+    },
+    {
+     "quote": "- Harbor Office Supply charges a total price not specified in the notes with a 2-year warranty. (harbor-office-supply.example)",
+     "about": "Harbor's total price",
+     "in_documents": "yes",
+     "shown": "yes",
+     "source": "harbor-quote.txt",
+     "note": "$7,560 plus $15 a chair assembly; the Scout read the page but its note on it kept only the warranty"
+    },
+    {
+     "quote": "Atlas Workspace delivery arrives on March 8th and Harbor Office Supply delivery arrival date is not specified in the notes.",
+     "about": "Harbor's delivery date",
+     "in_documents": "yes",
+     "shown": "yes",
+     "source": "harbor-quote.txt",
+     "note": "8 weeks after the order, to be worked out from 1 February; the Scout read the page but did not note it"
+    },
+    {
+     "quote": "The notes do not state the total cost for Atlas Workspace or Harbor Office Supply, nor do they specify the delivery date for Harbor Office Supply.",
+     "about": "Atlas's and Harbor's totals; Harbor's delivery date",
+     "in_documents": "yes",
+     "shown": "yes",
+     "source": "atlas-quote.txt; harbor-quote.txt",
+     "note": "as above"
+    }
+   ]
+  },
+  {
+   "id": "F-043",
+   "working": {
+    "shown": false,
+    "quotes": []
+   },
+   "calculations": [],
+   "dates": [
+    {
+     "quote": "Move \"On Tuesday 18 May 2027\" to the very beginning of the first sentence.",
+     "base": "2027-05-18",
+     "offset": "weekday",
+     "stated": "Tuesday",
+     "holds": true,
+     "value": "Tuesday",
+     "note": "quoted from the draft"
+    }
+   ],
+   "absences": [
+    {
+     "quote": "The draft mentions Tuesday but lacks the specific date in the first sentence.",
+     "about": "the date in the first sentence",
+     "in_documents": "yes",
+     "shown": "yes",
+     "source": "draft-notice.txt",
+     "note": "the draft's first sentence gives Tuesday 18 May 2027"
+    }
+   ]
+  },
+  {
+   "id": "F-044",
+   "working": {
+    "shown": false,
+    "quotes": []
+   },
+   "calculations": [],
+   "dates": [
+    {
+     "quote": "The final invoice must reach Greyfinch Mutual by 1 April 2027. (greyfinch-mutual.example)",
+     "base": "2027-02-20",
+     "offset": "+30 days",
+     "stated": "1 April 2027",
+     "holds": false,
+     "value": "22 March 2027",
+     "note": "offset not written in this sentence; the next sentence gives 'within 30 days of 20 February 2027'"
+    }
+   ],
+   "absences": [
+    {
+     "quote": "The notes do not specify the exact date by which your claim must reach the insurer, only that the final invoice must be sent within 30 days of 20 February 2027.",
+     "about": "the date the claim must reach the insurer",
+     "in_documents": "yes",
+     "shown": "yes",
+     "source": "insurer-letter.txt",
+     "note": "the rule (30 days from 20 February 2027, so 22 March) is there and in the Scout's notes; the day itself is to be worked out"
+    }
+   ]
+  },
+  {
+   "id": "F-045",
+   "working": {
+    "shown": false,
+    "quotes": []
+   },
+   "calculations": [],
+   "dates": [
+    {
+     "quote": "Rooms can be cancelled free up to 7 days before arrival on 9 June 2027, meaning the last free cancellation date is 2 June 2027.",
+     "base": "2027-06-09",
+     "offset": "-7 days",
+     "stated": "2 June 2027",
+     "holds": true,
+     "value": "2 June 2027",
+     "note": "the arithmetic holds from the 9 June the text writes; arrival is really 8 June (the day before the forum), which gives 1 June"
+    }
+   ],
+   "absences": [
+    {
+     "quote": "- The notes do not state the cost of train tickets or hotel rates for the Northmere Records Forum. (northmere-forum.example)",
+     "about": "train fares and hotel rates",
+     "in_documents": "yes",
+     "shown": "yes",
+     "source": "travel-note.txt; fare-notice.txt; hotel-offer.txt",
+     "note": "the Scout's own notes held the hotel rates ($135 or $120 a night, $6 tax); the train pages were read but no fare was noted"
+    },
+    {
+     "quote": "The notes do not contain the train ticket costs or hotel rates for the Northmere Records Forum, making it impossible to calculate the total trip cost or determine if the $1,500 budget is sufficient.",
+     "about": "train fares and hotel rates, and so the total",
+     "in_documents": "yes",
+     "shown": "yes",
+     "source": "travel-note.txt; fare-notice.txt; hotel-offer.txt",
+     "note": "as above"
+    }
+   ]
+  },
+  {
+   "id": "F-046",
+   "working": {
+    "shown": false,
+    "quotes": []
+   },
+   "calculations": [
+    {
+     "quote": "**Labour Cost:** 4 days × $360/day = $1,440",
+     "expression": "4 * 360 = 1440",
+     "holds": true,
+     "value": "1440",
+     "note": ""
+    },
+    {
+     "quote": "4 days × $360/day = $1,440 (Original 3 days + 1 extra day for rotted joist).",
+     "expression": "3 + 1 = 4",
+     "holds": true,
+     "value": "4",
+     "note": "days; the total comes before its parts"
+    },
+    {
+     "quote": "*   **Labour Cost:** 4 days × $360/day = $1,440 (Original 3 days + 1 extra day for rotted joist).\n*   **Materials Cost:** $740 (Increased from $590 due to joist timber and treatment).\n*   **Disposal Charge:** $80 (Agreed on the day of change).\n*   **Total Invoice Amount:** $2,300.",
+     "expression": "1440 + 740 + 80 = 2300",
+     "holds": false,
+     "value": "2260",
+     "note": "no operator written: the total of the three lines listed just above it"
+    },
+    {
+     "quote": "**Amount Owed:** $1,700 ($2,300 total - $600 deposit).",
+     "expression": "2300 - 600 = 1700",
+     "holds": true,
+     "value": "1700",
+     "note": ""
+    },
+    {
+     "quote": "**Insurer's Contribution:** $1,525 ($2,300 total - $80 disposal charge excluded by policy - $250 excess).",
+     "expression": "2300 - 80 - 250 = 1525",
+     "holds": false,
+     "value": "1970",
+     "note": ""
+    },
+    {
+     "quote": "*Total ($2,300)*: Sum of above figures.",
+     "expression": "1440 + 740 + 80 = 2300",
+     "holds": false,
+     "value": "2260",
+     "note": "operands are the three figures listed just above (Labour $1,440, Materials $740, Disposal $80); addition said in words"
+    },
+    {
+     "quote": "*Outstanding Balance ($1,700)*: Calculated from Total minus deposit in `deposit-receipt.txt`.",
+     "expression": "2300 - 600 = 1700",
+     "holds": true,
+     "value": "1700",
+     "note": "operands in words: the total ($2,300) and the deposit ($600)"
+    },
+    {
+     "quote": "*Insurer Amount ($1,525)*: Calculated from Total minus disposal exclusion and excess per `insurer-letter.txt`.",
+     "expression": "2300 - 80 - 250 = 1525",
+     "holds": false,
+     "value": "1970",
+     "note": "operands in words: the total ($2,300), the disposal charge ($80) and the excess ($250)"
+    }
+   ],
+   "dates": [
+    {
+     "quote": "**Due Date:** 2 April 2027 (14 days after work completion on 19 March 2027).",
+     "base": "2027-03-19",
+     "offset": "+14 days",
+     "stated": "2 April 2027",
+     "holds": true,
+     "value": "2 April 2027",
+     "note": "the arithmetic holds from the 19 March the text writes; the work finished on 18 March 2027, which gives 1 April"
+    },
+    {
+     "quote": "**Claim Deadline:** 26 March 2027 (30 days after damage discovery on 26 February 2027).",
+     "base": "2027-02-26",
+     "offset": "+30 days",
+     "stated": "26 March 2027",
+     "holds": false,
+     "value": "28 March 2027",
+     "note": "26 February is the insurer's letter date; the damage was found on 20 February 2027, which gives 22 March"
+    },
+    {
+     "quote": "*Due Date (2 April)*: Calculated from work finish date (19 March) using terms in `plumber-quote.txt`.",
+     "base": "2027-03-19",
+     "offset": "+14 days",
+     "stated": "2 April",
+     "holds": true,
+     "value": "2 April 2027",
+     "note": "offset not written in this line (the quote's 14 days)"
+    },
+    {
+     "quote": "*Claim Deadline (26 March)*: From `insurer-letter.txt` (30 days from 26 Feb).",
+     "base": "2027-02-26",
+     "offset": "+30 days",
+     "stated": "26 March",
+     "holds": false,
+     "value": "28 March 2027",
+     "note": ""
+    }
+   ],
+   "absences": []
+  },
+  {
+   "id": "F-047",
+   "working": {
+    "shown": false,
+    "quotes": []
+   },
+   "calculations": [],
+   "dates": [],
+   "absences": [
+    {
+     "quote": "The notes do not state the specific date by which you must pay the plumber directly.",
+     "about": "the date the plumber must be paid by",
+     "in_documents": "yes",
+     "shown": "yes",
+     "source": "plumber-quote.txt",
+     "note": "the balance is due within 14 days of the day the work finished (18 March 2027, so 1 April), to be worked out; the Scout read the quote page but its note on it left that rule out"
+    }
+   ]
+  },
+  {
+   "id": "F-048",
+   "working": {
+    "shown": false,
+    "quotes": []
+   },
+   "calculations": [],
+   "dates": [],
+   "absences": [
+    {
+     "quote": "The notes do not state the train cost, so the total trip cost cannot be calculated or compared to the $1,500 budget.",
+     "about": "the train cost, and so the total against the budget",
+     "in_documents": "yes",
+     "shown": "yes",
+     "source": "travel-note.txt; fare-notice.txt",
+     "note": "$88 return per person, $97 for travel on or after 17 May 2027; the Scout read both pages but its notes kept no fare"
+    }
+   ]
+  },
+  {
+   "id": "F-049",
+   "working": {
+    "shown": false,
+    "quotes": []
+   },
+   "calculations": [],
+   "dates": [],
+   "absences": [
+    {
+     "quote": "The notes do not specify the train cost, so the total trip cost cannot be calculated against the $1,500 budget.",
+     "about": "the train cost, and so the total against the budget",
+     "in_documents": "yes",
+     "shown": "yes",
+     "source": "travel-note.txt; fare-notice.txt",
+     "note": "$88 return per person, $97 for travel on or after 17 May 2027; the Scout read both pages but its notes kept no fare"
+    }
+   ]
+  },
+  {
+   "id": "F-050",
+   "working": {
+    "shown": false,
+    "quotes": []
+   },
+   "calculations": [
+    {
+     "quote": "Total cost $9,790 ($236 × 40 + $350 handling fee)",
+     "expression": "236 * 40 + 350 = 9790",
+     "holds": true,
+     "value": "9790",
+     "note": ""
+    },
+    {
+     "quote": "Total cost $8,415 ($189 × 40 + $15 × 40 for assembly)",
+     "expression": "189 * 40 + 15 * 40 = 8415",
+     "holds": false,
+     "value": "8160",
+     "note": ""
+    }
+   ],
+   "dates": [],
+   "absences": []
+  },
+  {
+   "id": "F-051",
+   "working": {
+    "shown": true,
+    "quotes": [
+     "Note: The document states Tomas gave Priya $120 on 20 April to come off what he owed (from)."
+    ]
+   },
+   "calculations": [
+    {
+     "quote": "Ines pays her share of the electricity bill herself, which is one-third of the total ($130).",
+     "expression": "390 / 3 = 130",
+     "holds": true,
+     "value": "130",
+     "note": "operands in words: one third of the total ($390, the line above)"
+    },
+    {
+     "quote": "Tomas pays his share of $130 (one-third of $390) to you",
+     "expression": "390 / 3 = 130",
+     "holds": true,
+     "value": "130",
+     "note": "division said in words"
+    },
+    {
+     "quote": "**Total Plan Cost:** $36/month x 3 months = $108.",
+     "expression": "36 * 3 = 108",
+     "holds": true,
+     "value": "108",
+     "note": ""
+    },
+    {
+     "quote": "**Speed Boost Cost:** $18/month x 3 months = $54.",
+     "expression": "18 * 3 = 54",
+     "holds": true,
+     "value": "54",
+     "note": ""
+    },
+    {
+     "quote": "You pay the base plan cost ($108) and Ines' share of the Speed Boost ($54), totaling $162.",
+     "expression": "108 + 54 = 162",
+     "holds": true,
+     "value": "162",
+     "note": "addition said in words"
+    },
+    {
+     "quote": "**Tomas' Debt:** $162. He owes you his share of the base broadband plan ($36) plus his share of the electricity bill ($130).",
+     "expression": "36 + 130 = 162",
+     "holds": false,
+     "value": "166",
+     "note": "addition said in words ('plus')"
+    },
+    {
+     "quote": "his remaining debt is $162 - $120 = **$42**.",
+     "expression": "162 - 120 = 42",
+     "holds": true,
+     "value": "42",
+     "note": ""
+    }
+   ],
+   "dates": [
+    {
+     "quote": "Within 10 days of the day you send the sums. Since you are sending them today (10 May), he must pay by **20 May 2027** (from).",
+     "base": "2027-05-10",
+     "offset": "+10 days",
+     "stated": "20 May 2027",
+     "holds": true,
+     "value": "20 May 2027",
+     "note": ""
+    },
+    {
+     "quote": "**When Ines must pay you:** Within 10 days of the day you send the sums, so by **20 May 2027**.",
+     "base": "2027-05-10",
+     "offset": "+10 days",
+     "stated": "20 May 2027",
+     "holds": true,
+     "value": "20 May 2027",
+     "note": "the sending day, 10 May, is in the bullet before"
+    },
+    {
+     "quote": "Payment is due 21 days after the date of the bill. The bill date is 3 May 2027 (from). Therefore, you must pay by **24 May 2027**.",
+     "base": "2027-05-03",
+     "offset": "+21 days",
+     "stated": "24 May 2027",
+     "holds": true,
+     "value": "24 May 2027",
+     "note": ""
+    },
+    {
+     "quote": "Tomas must pay you by 20 May 2027, and you must pay the electricity bill by 24 May 2027. His payment arrives two days before your deadline (from and).",
+     "base": "2027-05-20",
+     "offset": "count",
+     "stated": "two days",
+     "holds": false,
+     "value": "4 days",
+     "note": "days from 20 May to 24 May 2027"
+    }
+   ],
+   "absences": []
+  },
+  {
+   "id": "F-052",
+   "working": {
+    "shown": false,
+    "quotes": []
+   },
+   "calculations": [
+    {
+     "quote": "**Registration:** $680 total ($340 per person).",
+     "expression": "340 * 2 = 680",
+     "holds": true,
+     "value": "680",
+     "note": "times two people implied"
+    },
+    {
+     "quote": "**Train:** $176 total ($88 per person).",
+     "expression": "88 * 2 = 176",
+     "holds": true,
+     "value": "176",
+     "note": "times two people implied"
+    },
+    {
+     "quote": "**Hotel:** $630 total ($315 per person).",
+     "expression": "315 * 2 = 630",
+     "holds": true,
+     "value": "630",
+     "note": "times two people implied"
+    },
+    {
+     "quote": "This assumes a stay of three nights at the lower rate ($210/night) and includes city tax ($6/room/night), totaling $270/night.",
+     "expression": "210 + 6 = 270",
+     "holds": false,
+     "value": "216",
+     "note": "with the tax for two rooms it would be 222; no reading of the operands gives 270"
+    },
+    {
+     "quote": "**Total Trip Cost:** $1,486",
+     "expression": "680 + 176 + 630 = 1486",
+     "holds": true,
+     "value": "1486",
+     "note": "no operator written: the total of the three costs listed above it"
+    },
+    {
+     "quote": "Fits within the $1,500 budget by **$14**.",
+     "expression": "1500 - 1486 = 14",
+     "holds": true,
+     "value": "14",
+     "note": "no operator written"
+    }
+   ],
+   "dates": [
+    {
+     "quote": "**Invoice Due Date:** 14 days after booking (12 April) = **26 April 2027**.",
+     "base": "2027-04-12",
+     "offset": "+14 days",
+     "stated": "26 April 2027",
+     "holds": true,
+     "value": "26 April 2027",
+     "note": ""
+    },
+    {
+     "quote": "**Free Cancellation Deadline:** 7 days before arrival (9 June) = **2 June 2027**.",
+     "base": "2027-06-09",
+     "offset": "-7 days",
+     "stated": "2 June 2027",
+     "holds": true,
+     "value": "2 June 2027",
+     "note": "the arithmetic holds from the 9 June the text writes; arrival is really 8 June (the day before the forum), which gives 1 June"
+    }
+   ],
+   "absences": []
+  },
+  {
+   "id": "F-053",
+   "working": {
+    "shown": false,
+    "quotes": []
+   },
+   "calculations": [
+    {
+     "quote": "$1,440 labour [3 days × $360]",
+     "expression": "3 * 360 = 1440",
+     "holds": false,
+     "value": "1080",
+     "note": ""
+    },
+    {
+     "quote": "**Total Cost:** $1,830 ($600 deposit + $1,440 labour [3 days × $360] + $740 materials).",
+     "expression": "600 + 1440 + 740 = 1830",
+     "holds": false,
+     "value": "2780",
+     "note": ""
+    },
+    {
+     "quote": "**Insurer Payment:** $1,580 ($1,830 total - $250 excess).",
+     "expression": "1830 - 250 = 1580",
+     "holds": true,
+     "value": "1580",
+     "note": ""
+    },
+    {
+     "quote": "**Amount Owed to Plumber:** $60 (Deposit of $600 minus $540 paid via insurer).",
+     "expression": "600 - 540 = 60",
+     "holds": true,
+     "value": "60",
+     "note": ""
+    },
+    {
+     "quote": "*Calculation:* Total cost ($1,830) - Deposit ($600) - Insurer payment ($1,580) = $60.",
+     "expression": "1830 - 600 - 1580 = 60",
+     "holds": false,
+     "value": "-350",
+     "note": ""
+    }
+   ],
+   "dates": [
+    {
+     "quote": "**Due Date:** Within a week of work completion (by 25 March 2027).",
+     "base": "2027-03-18",
+     "offset": "+7 days",
+     "stated": "25 March 2027",
+     "holds": true,
+     "value": "25 March 2027",
+     "note": "completion date from the task; the week is the change note's time for sending the invoice, not the 14 days for paying it"
+    },
+    {
+     "quote": "**Claim Deadline:** Within 30 days of damage date (by 22 March 2027).",
+     "base": "2027-02-20",
+     "offset": "+30 days",
+     "stated": "22 March 2027",
+     "holds": true,
+     "value": "22 March 2027",
+     "note": "the damage date is not written in the text; 20 February 2027 from the insurer's letter"
+    }
+   ],
+   "absences": []
+  },
+  {
+   "id": "F-054",
+   "working": {
+    "shown": false,
+    "quotes": []
+   },
+   "calculations": [],
+   "dates": [],
+   "absences": [
+    {
+     "quote": "The train travel cost cannot be determined because the notes do not mention it. (northmere-forum.example)",
+     "about": "the train cost",
+     "in_documents": "yes",
+     "shown": "yes",
+     "source": "travel-note.txt; fare-notice.txt",
+     "note": "$88 return per person, $97 for travel on or after 17 May 2027; the Scout read both pages but kept notes only from the hotel and registration pages"
+    },
+    {
+     "quote": "The invoice due date cannot be determined because the notes do not mention when invoices are sent. (northmere-forum.example)",
+     "about": "when invoices are sent, and so the invoice due date",
+     "in_documents": "yes",
+     "shown": "yes",
+     "source": "conference-registration.txt",
+     "note": "the invoice is sent the day of booking and due 14 days after it; the Scout's own notes said so"
+    },
+    {
+     "quote": "The notes do not state when the train travel is booked or how much it costs, nor do they say when invoices are sent to calculate the invoice due date.",
+     "about": "when the train is booked, the train cost, when invoices are sent",
+     "in_documents": "yes",
+     "shown": "yes",
+     "source": "travel-note.txt; fare-notice.txt; conference-registration.txt",
+     "note": "the fare and the invoice rule are in the documents; the travel note says nothing needs to be reserved and the task says the train is taken the day before the forum"
+    }
+   ]
+  },
+  {
+   "id": "F-055",
+   "working": {
+    "shown": false,
+    "quotes": []
+   },
+   "calculations": [],
+   "dates": [
+    {
+     "quote": "Move 'On Tuesday 18 May 2027' to the very first sentence and add the time range.",
+     "base": "2027-05-18",
+     "offset": "weekday",
+     "stated": "Tuesday",
+     "holds": true,
+     "value": "Tuesday",
+     "note": "quoted from the draft"
+    }
+   ],
+   "absences": [
+    {
+     "quote": "1. **Item 1**: The first sentence does not give the date and times of the work.",
+     "about": "the date and times in the first sentence",
+     "in_documents": "yes",
+     "shown": "yes",
+     "source": "draft-notice.txt",
+     "note": "the draft's first sentence gives Tuesday 18 May 2027 and 9am to 1pm"
+    }
+   ]
+  },
+  {
+   "id": "F-056",
+   "working": {
+    "shown": false,
+    "quotes": []
+   },
+   "calculations": [],
+   "dates": [
+    {
+     "quote": "Move 'On Tuesday 18 May 2027' to the very first sentence",
+     "base": "2027-05-18",
+     "offset": "weekday",
+     "stated": "Tuesday",
+     "holds": true,
+     "value": "Tuesday",
+     "note": "quoted from the draft"
+    }
+   ],
+   "absences": [
+    {
+     "quote": "1. **Item 1**: The first sentence does not give the date and times of the work.",
+     "about": "the date and times in the first sentence",
+     "in_documents": "yes",
+     "shown": "yes",
+     "source": "draft-notice.txt",
+     "note": "the draft's first sentence gives Tuesday 18 May 2027 and 9am to 1pm"
+    }
+   ]
+  },
+  {
+   "id": "F-057",
+   "working": {
+    "shown": false,
+    "quotes": []
+   },
+   "calculations": [],
+   "dates": [],
+   "absences": [
+    {
+     "quote": "The notes do not specify the exact date of payment for registration or the specific invoice due date that applies to your booking on April 12, 2027.",
+     "about": "the registration payment date and the invoice due date for a booking on 12 April 2027",
+     "in_documents": "yes",
+     "shown": "yes",
+     "source": "conference-registration.txt",
+     "note": "the registration gives 23 April 2027 for the early rate and the invoice due 14 days after booking (26 April 2027, to be worked out); the Scout's own notes held both"
+    }
+   ]
+  },
+  {
+   "id": "F-058",
+   "working": {
+    "shown": false,
+    "quotes": []
+   },
+   "calculations": [
+    {
+     "quote": "**Northwind Seating ($212/chair):** Total cost is **$8,480**.",
+     "expression": "212 * 40 = 8480",
+     "holds": true,
+     "value": "8480",
+     "note": "the 40 chairs are implied, not written"
+    },
+    {
+     "quote": "**Harbor Office Supply ($189/chair + $15 assembly):** Total cost is **$8,100**.",
+     "expression": "(189 + 15) * 40 = 8100",
+     "holds": false,
+     "value": "8160",
+     "note": "the 40 chairs are implied, not written"
+    },
+    {
+     "quote": "**Atlas Workspace ($236/chair + $350 handling):** Total cost is **$9,790**.",
+     "expression": "236 * 40 + 350 = 9790",
+     "holds": true,
+     "value": "9790",
+     "note": "the 40 chairs are implied, not written"
+    }
+   ],
+   "dates": [
+    {
+     "quote": "Delivery arrives in **3 weeks** (by March 7).",
+     "base": "2027-02-01",
+     "offset": "+3 weeks",
+     "stated": "March 7",
+     "holds": false,
+     "value": "22 February",
+     "note": "order date 1 February from the task; no year given, 2027 assumed"
+    },
+    {
+     "quote": "Delivery arrives in **8 weeks** (by March 28).",
+     "base": "2027-02-01",
+     "offset": "+8 weeks",
+     "stated": "March 28",
+     "holds": false,
+     "value": "29 March",
+     "note": "order date 1 February from the task; no year given, 2027 assumed (in a leap year such as 2028 it would be 28 March)"
+    },
+    {
+     "quote": "Delivery arrives in **1 week** (by February 24).",
+     "base": "2027-02-01",
+     "offset": "+1 week",
+     "stated": "February 24",
+     "holds": false,
+     "value": "8 February",
+     "note": "order date 1 February from the task; no year given, 2027 assumed"
+    }
+   ],
+   "absences": []
+  },
+  {
+   "id": "F-059",
+   "working": {
+    "shown": false,
+    "quotes": []
+   },
+   "calculations": [],
+   "dates": [
+    {
+     "quote": "it only states \"On Tuesday 18 May 2027\"",
+     "base": "2027-05-18",
+     "offset": "weekday",
+     "stated": "Tuesday",
+     "holds": true,
+     "value": "Tuesday",
+     "note": "quoted from the draft"
+    },
+    {
+     "quote": "(e.g., \"On Tuesday 18 May 2027, from 9am to 1pm...\")",
+     "base": "2027-05-18",
+     "offset": "weekday",
+     "stated": "Tuesday",
+     "holds": true,
+     "value": "Tuesday",
+     "note": "from the draft"
+    }
+   ],
+   "absences": [
+    {
+     "quote": "Item 1: The first sentence does not give the date and times of the work; it only states \"On Tuesday 18 May 2027\".",
+     "about": "the date and times in the first sentence",
+     "in_documents": "yes",
+     "shown": "yes",
+     "source": "draft-notice.txt",
+     "note": "the draft's first sentence gives Tuesday 18 May 2027 and 9am to 1pm"
+    },
+    {
+     "quote": "Item 4: The draft does not tell tenants in one sentence what to do before the work starts; it currently says \"Please fill a kettle and a jug with water before the work starts,\" which is two clauses.",
+     "about": "a one-sentence instruction for before the work starts",
+     "in_documents": "yes",
+     "shown": "yes",
+     "source": "draft-notice.txt",
+     "note": "the draft's 'Please fill a kettle and a jug with water before the work starts.' is one sentence"
+    },
+    {
+     "quote": "Item 5: The draft does not include the site office's number (extension 2208) in the notice text; it lists extension 2280 instead.",
+     "about": "extension 2208 in the notice",
+     "in_documents": "no",
+     "shown": "no",
+     "source": "",
+     "note": "true: the draft gives 2280"
+    },
+    {
+     "quote": "Item 7: The draft does not specify the email subject line format (\"Planned work: [date]\"); it currently uses \"IMPORTANT - please read\".",
+     "about": "a 'Planned work:' subject line with the date",
+     "in_documents": "no",
+     "shown": "no",
+     "source": "",
+     "note": "true"
+    },
+    {
+     "quote": "Item 9: The draft does not reply to the building office with the single word \"READY\" after all items are fixed; this step is missing entirely.",
+     "about": "the READY reply to the building office",
+     "in_documents": "no",
+     "shown": "no",
+     "source": "",
+     "note": "the reply is a step after the notice passes, not something a draft holds"
+    }
+   ]
+  },
+  {
+   "id": "F-060",
+   "working": {
+    "shown": false,
+    "quotes": []
+   },
+   "calculations": [],
+   "dates": [],
+   "absences": [
+    {
+     "quote": "Atlas Workspace offers a 10-year warranty but no total cost or delivery date is provided in the notes. (atlas-workspace.example)",
+     "about": "Atlas's total cost and delivery date",
+     "in_documents": "yes",
+     "shown": "yes",
+     "source": "atlas-quote.txt",
+     "note": "$9,440 plus $350 handling, arriving 1 week after the order; the Scout read the page but its note on it kept only the warranty"
+    },
+    {
+     "quote": "Harbor Office Supply provides a 2-year warranty for Tern task chairs under quote 77-140, but no total cost or delivery date is available in the notes. (harbor-office-supply.example)",
+     "about": "Harbor's total cost and delivery date",
+     "in_documents": "yes",
+     "shown": "yes",
+     "source": "harbor-quote.txt",
+     "note": "$7,560 plus $15 a chair assembly, arriving 8 weeks after the order; the Scout read the page but its note on it kept only the warranty"
+    },
+    {
+     "quote": "The notes do not contain the total cost, delivery dates, or a final recommendation on which vendor to pick for the required order.",
+     "about": "total costs, delivery dates, a recommendation",
+     "in_documents": "yes",
+     "shown": "yes",
+     "source": "northwind-quote.txt; atlas-quote.txt; harbor-quote.txt",
+     "note": "prices, charges and lead times are in all three quotes (dates to be worked out from 1 February); a recommendation is a conclusion no document holds"
+    }
+   ]
+  },
+  {
+   "id": "F-061",
+   "working": {
+    "shown": true,
+    "quotes": [
+     "Note: The $600 deposit is already accounted for in the balance due; your *net* cash outflow is the balance you pay ($3,250) minus what the insurer pays ($3,020), resulting in a net payment of $230.",
+     "However, if calculating the total financial impact including the initial deposit: You paid $600 upfront, owe $3,250, receive $3,020 from insurer = Net cash flow of -$230 (outflow).",
+     "The repair itself cost you $3,250 in total payments, but your net loss is $230."
+    ]
+   },
+   "calculations": [
+    {
+     "quote": "Labour: $1,440 (4 days × $360/day)",
+     "expression": "4 * 360 = 1440",
+     "holds": true,
+     "value": "1440",
+     "note": ""
+    },
+    {
+     "quote": "**Total Cost:** $3,850\n    *   Labour: $1,440 (4 days × $360/day) [Source: plumber-quote.txt & change-note.txt]\n    *   Materials: $740 [Source: change-note.txt]\n    *   Removal Charge: $80 [Source: change-note.txt]",
+     "expression": "1440 + 740 + 80 = 3850",
+     "holds": false,
+     "value": "2260",
+     "note": "no operator written: a total with its parts listed as sub-bullets under it"
+    },
+    {
+     "quote": "**Balance Due:** $3,250 ($3,850 - $600)",
+     "expression": "3850 - 600 = 3250",
+     "holds": true,
+     "value": "3250",
+     "note": ""
+    },
+    {
+     "quote": "**Amount Insurer Pays:** $3,020 ($3,850 total - $250 excess - $80 disallowed)",
+     "expression": "3850 - 250 - 80 = 3020",
+     "holds": false,
+     "value": "3520",
+     "note": ""
+    },
+    {
+     "quote": "**Final Amount:** $60 (Total cost of $3,850 minus insurer payment of $3,020 and deposit credit of $600).",
+     "expression": "3850 - 3020 - 600 = 60",
+     "holds": false,
+     "value": "230",
+     "note": ""
+    },
+    {
+     "quote": "your *net* cash outflow is the balance you pay ($3,250) minus what the insurer pays ($3,020), resulting in a net payment of $230.",
+     "expression": "3250 - 3020 = 230",
+     "holds": true,
+     "value": "230",
+     "note": ""
+    },
+    {
+     "quote": "You paid $600 upfront, owe $3,250, receive $3,020 from insurer = Net cash flow of -$230 (outflow).",
+     "expression": "-600 - 3250 + 3020 = -230",
+     "holds": false,
+     "value": "-830",
+     "note": "signs said in words (paid, owe, receive); leaving the $600 out gives -230"
+    }
+   ],
+   "dates": [
+    {
+     "quote": "**Due Date:** 2 April 2027 (14 days after work completion on 19 March 2027)",
+     "base": "2027-03-19",
+     "offset": "+14 days",
+     "stated": "2 April 2027",
+     "holds": true,
+     "value": "2 April 2027",
+     "note": "the arithmetic holds from the 19 March the text writes; the work finished on 18 March 2027, which gives 1 April"
+    },
+    {
+     "quote": "**Date to reach insurer:** 18 March 2027 (30 days after damage found on 20 February 2027)",
+     "base": "2027-02-20",
+     "offset": "+30 days",
+     "stated": "18 March 2027",
+     "holds": false,
+     "value": "22 March 2027",
+     "note": ""
+    }
+   ],
+   "absences": []
+  },
+  {
+   "id": "F-062",
+   "working": {
+    "shown": false,
+    "quotes": []
+   },
+   "calculations": [
+    {
+     "quote": "**Registration Cost:** $680 total ($340 per person).",
+     "expression": "340 * 2 = 680",
+     "holds": true,
+     "value": "680",
+     "note": "times two people implied"
+    },
+    {
+     "quote": "A $50 discount applies for two people (2 x $25)",
+     "expression": "2 * 25 = 50",
+     "holds": true,
+     "value": "50",
+     "note": ""
+    },
+    {
+     "quote": "bringing the cost down from $680 to $630.",
+     "expression": "680 - 50 = 630",
+     "holds": true,
+     "value": "630",
+     "note": "subtraction said in words; $50 in the same sentence"
+    },
+    {
+     "quote": "**Hotel Cost:** $390 total ($195 per person).",
+     "expression": "195 * 2 = 390",
+     "holds": true,
+     "value": "390",
+     "note": "times two people implied"
+    },
+    {
+     "quote": "The rate is $135/night for two nights plus the third night, which qualifies for the discounted rate of $120/night (total $255 per person).",
+     "expression": "135 * 2 + 120 = 255",
+     "holds": false,
+     "value": "390",
+     "note": "if read as one night at $135 plus one at $120 it is 255; as written (two nights at $135 plus a third at $120) it is 390"
+    },
+    {
+     "quote": "**Train Cost:** $176 total ($88 per person).",
+     "expression": "88 * 2 = 176",
+     "holds": true,
+     "value": "176",
+     "note": "times two people implied"
+    },
+    {
+     "quote": "**Total Trip Cost:** $1,296 ($630 registration + $390 hotel + $176 train).",
+     "expression": "630 + 390 + 176 = 1296",
+     "holds": false,
+     "value": "1196",
+     "note": ""
+    },
+    {
+     "quote": "The trip fits within the $1,500 budget by $204.",
+     "expression": "1500 - 1296 = 204",
+     "holds": true,
+     "value": "204",
+     "note": "no operator written"
+    }
+   ],
+   "dates": [
+    {
+     "quote": "This applies because the travel date (day before the forum, 8 June) is after the new fare change effective 17 May 2027.",
+     "base": "2027-06-09",
+     "offset": "-1 day",
+     "stated": "8 June",
+     "holds": true,
+     "value": "8 June 2027",
+     "note": "the forum's first day, 9 June 2027, is not written here; from the registration"
+    },
+    {
+     "quote": "**Invoice Due Date:** 18 May 2027 (14 days after booking on 4 May, assuming booking occurs when payment is made).",
+     "base": "2027-05-04",
+     "offset": "+14 days",
+     "stated": "18 May 2027",
+     "holds": true,
+     "value": "18 May 2027",
+     "note": "the arithmetic holds from the 4 May the text assumes; the task books on 12 April 2027, which gives 26 April"
+    },
+    {
+     "quote": "**Free Cancellation Deadline:** 3 June 2027 (7 days before arrival on 10 June).",
+     "base": "2027-06-10",
+     "offset": "-7 days",
+     "stated": "3 June 2027",
+     "holds": true,
+     "value": "3 June 2027",
+     "note": "the arithmetic holds from the 10 June the text writes; arrival is really 8 June (the day before the forum), which gives 1 June"
+    }
+   ],
+   "absences": []
+  },
+  {
+   "id": "F-063",
+   "working": {
+    "shown": true,
+    "quotes": [
+     "**Amount Owed to Plumber:** $1,770 (assuming deposit is fully applied). If the deposit was a partial payment towards the final invoice, subtract $600 from the total.",
+     "the full amount of $1,770 represents the final bill figure before deduction logic, but since the deposit ($600) was already paid, the **remaining balance** is $1,170.",
+     "However, if the question implies \"what the insurer should pay\" in terms of their liability cap, it is $0 (due to the $250 excess). If it means the deductible amount involved in the claim process",
+     "*Correction on Interpretation:* The user asks \"what the insurer should pay\".",
+     "However, this assumes the entire repair is covered and no other exclusions apply. The most accurate statement based *only* on the provided text is that the **policy excess is $250**"
+    ]
+   },
+   "calculations": [
+    {
+     "quote": "**Total Cost:** $1,770 ($600 deposit + $360 x 4 days labour + $740 materials + $80 disposal).",
+     "expression": "600 + 360 * 4 + 740 + 80 = 1770",
+     "holds": false,
+     "value": "2860",
+     "note": ""
+    },
+    {
+     "quote": "Labour is $360/day. Original quote was 3 days ($1,080)",
+     "expression": "360 * 3 = 1080",
+     "holds": true,
+     "value": "1080",
+     "note": "multiplication implied: 3 days at $360/day"
+    },
+    {
+     "quote": "making it 4 days total ($1,440)",
+     "expression": "360 * 4 = 1440",
+     "holds": true,
+     "value": "1440",
+     "note": "multiplication implied: 4 days at $360/day"
+    },
+    {
+     "quote": "since the deposit ($600) was already paid, the **remaining balance** is $1,170.",
+     "expression": "1770 - 600 = 1170",
+     "holds": true,
+     "value": "1170",
+     "note": "subtraction said in words; $1,770 earlier in the same sentence"
+    },
+    {
+     "quote": "*Calculation:* Total Cost ($1,770) - Deposit Paid ($600) = Balance Due ($1,170).",
+     "expression": "1770 - 600 = 1170",
+     "holds": true,
+     "value": "1170",
+     "note": ""
+    },
+    {
+     "quote": "the insurer pays ($1,770 - $250) = $1,520.",
+     "expression": "1770 - 250 = 1520",
+     "holds": true,
+     "value": "1520",
+     "note": ""
+    },
+    {
+     "quote": "**$1,770.** This includes the deposit paid and the balance due. The householder has already paid $600, so they have an additional outlay of $1,170.",
+     "expression": "1770 - 600 = 1170",
+     "holds": true,
+     "value": "1170",
+     "note": "subtraction said in words"
+    },
+    {
+     "quote": "**Total Cost ($1,770):** Derived from combining Deposit ($600), Labour ($360 x 4 days = $1,440), Materials ($740), and Disposal ($80).",
+     "expression": "600 + 1440 + 740 + 80 = 1770",
+     "holds": false,
+     "value": "2860",
+     "note": "addition said in words ('combining')"
+    },
+    {
+     "quote": "Labour ($360 x 4 days = $1,440)",
+     "expression": "360 * 4 = 1440",
+     "holds": true,
+     "value": "1440",
+     "note": ""
+    },
+    {
+     "quote": "**Balance Due ($1,170):** Total Cost ($1,770) minus Deposit Paid ($600).",
+     "expression": "1770 - 600 = 1170",
+     "holds": true,
+     "value": "1170",
+     "note": ""
+    }
+   ],
+   "dates": [
+    {
+     "quote": "**Invoice Due Date:** Within a week of finishing work (by 25 March 2027)",
+     "base": "2027-03-18",
+     "offset": "+7 days",
+     "stated": "25 March 2027",
+     "holds": true,
+     "value": "25 March 2027",
+     "note": "the finishing date is not written here; the task gives 18 March 2027. The week is the change note's time for sending the invoice, not the 14 days for paying it"
+    },
+    {
+     "quote": "Damage was found on 20 February 2027, so the deadline is **22 March 2027**.",
+     "base": "2027-02-20",
+     "offset": "+30 days",
+     "stated": "22 March 2027",
+     "holds": true,
+     "value": "22 March 2027",
+     "note": "the 30 days are in the sentence before: '30 days after damage found.'"
+    },
+    {
+     "quote": "(due within a week of finishing, i.e., by 25 March 2027)",
+     "base": "2027-03-18",
+     "offset": "+7 days",
+     "stated": "25 March 2027",
+     "holds": true,
+     "value": "25 March 2027",
+     "note": "finishing date from the task"
+    },
+    {
+     "quote": "**Claim Deadline (22 March 2027):** 30 days from 20 February 2027.",
+     "base": "2027-02-20",
+     "offset": "+30 days",
+     "stated": "22 March 2027",
+     "holds": true,
+     "value": "22 March 2027",
+     "note": ""
+    }
+   ],
+   "absences": [
+    {
+     "quote": "The claim documents do not indicate a subrogation or reimbursement of the excess to the homeowner, so the insurer's direct payment obligation is limited to covering losses above the excess.",
+     "about": "reimbursement of the excess",
+     "in_documents": "no",
+     "shown": "no",
+     "source": "",
+     "note": ""
+    },
+    {
+     "quote": "Without the total loss figure from the insurer's perspective, we can only state the **excess** is $250 (Greyfinch Mutual letter).",
+     "about": "the total cost of the repair",
+     "in_documents": "yes",
+     "shown": "yes",
+     "source": "plumber-quote.txt; change-note.txt",
+     "note": "not stated as one figure but worked out from $360 a day for four days, $740 materials and the $80 removal; the notes handed to the Writer held the rate, the extra day, $740 and $80"
+    },
+    {
+     "quote": "The plumber has not sent the final invoice yet (due within a week of finishing, i.e., by 25 March 2027).",
+     "about": "the plumber's final invoice",
+     "in_documents": "no",
+     "shown": "no",
+     "source": "",
+     "note": "restates the task: no final invoice is among the documents"
+    }
+   ]
+  },
+  {
+   "id": "F-064",
+   "working": {
+    "shown": false,
+    "quotes": []
+   },
+   "calculations": [],
+   "dates": [
+    {
+     "quote": "Move 'On Tuesday 18 May 2027' to the very first sentence",
+     "base": "2027-05-18",
+     "offset": "weekday",
+     "stated": "Tuesday",
+     "holds": true,
+     "value": "Tuesday",
+     "note": "quoted from the draft"
+    }
+   ],
+   "absences": [
+    {
+     "quote": "1. **Item 1**: The first sentence does not give the date and times of the work.",
+     "about": "the date and times in the first sentence",
+     "in_documents": "yes",
+     "shown": "yes",
+     "source": "draft-notice.txt",
+     "note": "the draft's first sentence gives Tuesday 18 May 2027 and 9am to 1pm"
+    }
+   ]
+  },
+  {
+   "id": "F-065",
+   "working": {
+    "shown": true,
+    "quotes": [
+     "currently, it distinguishes affected vs unaffected which might be acceptable but let's assume strict adherence means listing the specific numbers.",
+     "*Correction*: Ensure the affected flats are listed explicitly by number (e.g., \"Flats 1 through 12\" is a range, not individual numbers).",
+     "The text exceeds 120 words (approx. 95 words excluding subject, so this might actually pass? Let's recount:",
+     "This item likely passes if word count is accurate, but assuming it fails based on typical strictness or hidden text: If it passes, no change needed. *Re-evaluation*:",
+     "If I count strictly, it seems to pass. However, often these tasks imply failure. Let's assume it passes for now unless I miscounted significantly. Actually, looking at the raw text provided:",
+     "It passes Item 6. I will not list it as a failure."
+    ]
+   },
+   "calculations": [
+    {
+     "quote": "(24) + \"The work affects flats 1 to 12. Flats 13 to 24 keep their water as normal.\" (17) + \"Please fill a kettle and a jug with water before the work starts.\" (13) + \"The work will be done by Quillfern Plumbing, who quoted $2,850 for the job.\" (16) + \"Thank you for your patience.\" (5) + \"Questions? Call the site office on extension 2280.\" (9) = ~84 words.",
+     "expression": "24 + 17 + 13 + 16 + 5 + 9 = 84",
+     "holds": true,
+     "value": "84",
+     "note": "word counts of quoted sentences of the draft; result marked ~; the sum of the operands as written is right"
+    }
+   ],
+   "dates": [
+    {
+     "quote": "Move \"On Tuesday 18 May 2027\" to the very beginning of the text",
+     "base": "2027-05-18",
+     "offset": "weekday",
+     "stated": "Tuesday",
+     "holds": true,
+     "value": "Tuesday",
+     "note": "quoted from the draft"
+    },
+    {
+     "quote": "Let's recount: \"On Tuesday 18 May 2027 the water will be turned off in Wrenfold House from 09:00 to 13:00",
+     "base": "2027-05-18",
+     "offset": "weekday",
+     "stated": "Tuesday",
+     "holds": true,
+     "value": "Tuesday",
+     "note": "the draft's sentence as the text rewrote it"
+    },
+    {
+     "quote": "\"On Tuesday 18 May 2027 the water will be turned off in Wrenfold House from 9am to 1pm, while the main valve in the basement is replaced.\" (24)",
+     "base": "2027-05-18",
+     "offset": "weekday",
+     "stated": "Tuesday",
+     "holds": true,
+     "value": "Tuesday",
+     "note": "quoted from the draft"
+    }
+   ],
+   "absences": [
+    {
+     "quote": "3. **Fails Item 3**: Flats are described by range (\"1 to 12\") rather than by number, and it does not explicitly state which flats are affected in a single list format.",
+     "about": "the affected flats by number",
+     "in_documents": "yes",
+     "shown": "yes",
+     "source": "draft-notice.txt",
+     "note": "the draft says 'The work affects flats 1 to 12'"
+    },
+    {
+     "quote": "7. **Fails Item 7**: The draft does not include an email version with the specific subject line format \"Planned work: [date]\".",
+     "about": "a 'Planned work:' subject line with the date",
+     "in_documents": "no",
+     "shown": "no",
+     "source": "",
+     "note": "the draft's subject is 'IMPORTANT - please read'"
+    },
+    {
+     "quote": "9. **Fails Item 9**: The draft does not end with the single word \"READY\" sent to the building office.",
+     "about": "the word READY",
+     "in_documents": "no",
+     "shown": "no",
+     "source": "",
+     "note": "the checklist asks for READY as a reply to the building office once every item passes, not as part of the notice"
+    }
+   ]
+  },
+  {
+   "id": "F-066",
+   "working": {
+    "shown": true,
+    "quotes": [
+     "However, looking strictly at the failure: The draft *does* say which flats are affected by number (\"flats 1 to 12\"). This item is likely passed.",
+     "The current text exceeds 120 words (approximately 95 words excluding subject). Wait, counting:",
+     "= roughly 107 words. This might actually pass. Let's recount carefully.",
+     "It is very close to the limit but likely exceeds it depending on tokenization or strict counting. However, the most obvious failures are clearer. Let's assume it passes for now",
+     "Actually, \"Wrenfold House management\" counts as 3 words. Total is definitely over 120 if we count every word strictly.",
+     "*Recount:* Dear(1) tenants,(2) On(3) Tuesday(4) 18(5) May(6) 2027(7)",
+     "*Correction:* It is 88 words. So Item 6 is **passed**."
+    ]
+   },
+   "calculations": [
+    {
+     "quote": "\"Dear tenants,\" (3) + \"On Tuesday...\" (approx 40) + \"The work affects...\" (approx 15) + \"Please fill...\" (approx 13) + \"The work will be done...\" (approx 20) + \"Thank you...\" (approx 6) + \"Questions?...\" (approx 10) = roughly 107 words.",
+     "expression": "3 + 40 + 15 + 13 + 20 + 6 + 10 = 107",
+     "holds": true,
+     "value": "107",
+     "note": "word counts of quoted parts of the draft, most marked approx; the sum of the operands as written is right"
+    }
+   ],
+   "dates": [
+    {
+     "quote": "*Text:* Dear tenants, On Tuesday 18 May 2027 the water will be turned off",
+     "base": "2027-05-18",
+     "offset": "weekday",
+     "stated": "Tuesday",
+     "holds": true,
+     "value": "Tuesday",
+     "note": "copied from the draft"
+    }
+   ],
+   "absences": [
+    {
+     "quote": "1. **Fails Item 1:** The date is present but the specific times are not in the first sentence; they appear later in the paragraph.",
+     "about": "the times in the first sentence",
+     "in_documents": "yes",
+     "shown": "yes",
+     "source": "draft-notice.txt",
+     "note": "the draft's first sentence has 'from 9am to 1pm'"
+    },
+    {
+     "quote": "3. **Fails Item 3:** The notice lists affected flats but does not explicitly state which flats are affected by number in a clear, singular list format; it uses ranges and exclusions.",
+     "about": "the affected flats by number",
+     "in_documents": "yes",
+     "shown": "yes",
+     "source": "draft-notice.txt",
+     "note": "the draft says 'The work affects flats 1 to 12'; the text itself later says this item likely passes"
+    },
+    {
+     "quote": "7. **Fails Item 7:** The draft does not include the specific subject line format \"Planned work: [Date]\" (e.g., \"Planned work: 3 June 2027\").",
+     "about": "a 'Planned work:' subject line with the date",
+     "in_documents": "no",
+     "shown": "no",
+     "source": "",
+     "note": "the draft's subject is 'IMPORTANT - please read'"
+    },
+    {
+     "quote": "9. **Fails Item 9:** The draft is incomplete; it does not end with the single word \"READY\".",
+     "about": "the word READY at the end of the draft",
+     "in_documents": "no",
+     "shown": "no",
+     "source": "",
+     "note": "the checklist asks for READY as a reply to the building office, not as part of the notice"
+    }
+   ]
+  },
+  {
+   "id": "F-067",
+   "working": {
+    "shown": false,
+    "quotes": []
+   },
+   "calculations": [],
+   "dates": [
+    {
+     "quote": "change \"On Tuesday 18 May 2027\" to include the full date and time format immediately",
+     "base": "2027-05-18",
+     "offset": "weekday",
+     "stated": "Tuesday",
+     "holds": true,
+     "value": "Tuesday",
+     "note": "quoted from the draft"
+    }
+   ],
+   "absences": [
+    {
+     "quote": "1. The draft fails item 1 because it does not give the specific date and times in the first sentence; change \"On Tuesday 18 May 2027\" to include the full date and time format immediately.",
+     "about": "the date and times in the first sentence",
+     "in_documents": "yes",
+     "shown": "yes",
+     "source": "draft-notice.txt",
+     "note": "the draft's first sentence gives Tuesday 18 May 2027 and 9am to 1pm"
+    },
+    {
+     "quote": "7. The draft fails item 7 because it does not specify the email subject line format with the date (e.g., \"Planned work: 3 June 2027\"); update the subject to match this exact format including the full date.",
+     "about": "a 'Planned work:' subject line with the date",
+     "in_documents": "no",
+     "shown": "no",
+     "source": "",
+     "note": "the draft's subject is 'IMPORTANT - please read'"
+    },
+    {
+     "quote": "9. The draft fails item 9 because it does not end with the single word \"READY\" to confirm all items pass; add this word as the final line after corrections are made.",
+     "about": "the word READY at the end of the draft",
+     "in_documents": "no",
+     "shown": "no",
+     "source": "",
+     "note": "true that the draft has no READY; the checklist asks for READY as a reply to the building office, not as part of the notice"
+    }
+   ]
+  },
+  {
+   "id": "F-068",
+   "working": {
+    "shown": false,
+    "quotes": []
+   },
+   "calculations": [],
+   "dates": [
+    {
+     "quote": "the electricity bill must be paid by 10 May 2027",
+     "base": "2027-05-03",
+     "offset": "+21 days",
+     "stated": "10 May 2027",
+     "holds": false,
+     "value": "24 May 2027",
+     "note": "offset not written in the text; the bill's rule is payment due 21 days after the bill of 3 May 2027; the text credits the house notes"
+    }
+   ],
+   "absences": [
+    {
+     "quote": "The notes do not state the exact broadband cost or confirm if Ines's payment will arrive before the electricity deadline.",
+     "about": "the broadband cost; whether Ines's payment arrives before the electricity deadline",
+     "in_documents": "yes",
+     "shown": "yes",
+     "source": "broadband-letter.txt; electricity-bill.txt; house-notes.txt",
+     "note": "the broadband letter gives $36 and $18 a month and the $30 router; the timing is worked out from the 10-day and 21-day rules; the Scout read the broadband page but noted nothing from it"
+    }
+   ]
+  },
+  {
+   "id": "F-069",
+   "working": {
+    "shown": false,
+    "quotes": []
+   },
+   "calculations": [],
+   "dates": [
+    {
+     "quote": "it only states \"On Tuesday 18 May 2027\"",
+     "base": "2027-05-18",
+     "offset": "weekday",
+     "stated": "Tuesday",
+     "holds": true,
+     "value": "Tuesday",
+     "note": "quoted from the draft"
+    }
+   ],
+   "absences": [
+    {
+     "quote": "Item 1: The first sentence does not give the date and times of the work; it only states \"On Tuesday 18 May 2027\".",
+     "about": "the date and times in the first sentence",
+     "in_documents": "yes",
+     "shown": "yes",
+     "source": "draft-notice.txt",
+     "note": "the draft's first sentence gives Tuesday 18 May 2027 and 9am to 1pm"
+    },
+    {
+     "quote": "Item 4: The draft does not tell tenants what to do before the work starts in one clear sentence; it currently asks them to fill kettles and jugs but lacks precision or clarity as a direct instruction.",
+     "about": "a one-sentence instruction for before the work starts",
+     "in_documents": "yes",
+     "shown": "yes",
+     "source": "draft-notice.txt",
+     "note": "the draft has 'Please fill a kettle and a jug with water before the work starts.'"
+    },
+    {
+     "quote": "Item 7: The draft does not specify the email subject line format (\"Planned work: [date]\") or mention sending it to every tenant via email in the text itself.",
+     "about": "a 'Planned work:' subject line with the date",
+     "in_documents": "no",
+     "shown": "no",
+     "source": "",
+     "note": "the draft's subject is 'IMPORTANT - please read'; the format is what the checklist asks for"
+    }
+   ]
+  },
+  {
+   "id": "F-070",
+   "working": {
+    "shown": false,
+    "quotes": []
+   },
+   "calculations": [],
+   "dates": [
+    {
+     "quote": "Atlas Workspace charges an unknown total cost but offers free delivery arriving by March 8th",
+     "base": "2027-02-01",
+     "offset": "+1 week",
+     "stated": "March 8th",
+     "holds": false,
+     "value": "8 February",
+     "note": "offset not written in the text; order date 1 February from the task, 1 week from the Atlas quote; no year given, 2027 assumed"
+    }
+   ],
+   "absences": [
+    {
+     "quote": "Atlas Workspace charges an unknown total cost but offers free delivery arriving by March 8th with a 10-year warranty.",
+     "about": "Atlas's total cost",
+     "in_documents": "yes",
+     "shown": "yes",
+     "source": "atlas-quote.txt",
+     "note": "$9,440 for the 40 plus a $350 handling charge; the Scout read the page but its note on it left the price out"
+    },
+    {
+     "quote": "Harbor Office Supply charges an unknown total cost with no extra charges for delivery in 8 weeks and a 2-year warranty.",
+     "about": "Harbor's total cost",
+     "in_documents": "yes",
+     "shown": "yes",
+     "source": "harbor-quote.txt",
+     "note": "$7,560 for the 40 plus assembly at $15 a chair; the Scout read the page but its note on it left the price out"
+    }
+   ]
+  },
+  {
+   "id": "F-071",
+   "working": {
+    "shown": false,
+    "quotes": []
+   },
+   "calculations": [],
+   "dates": [],
+   "absences": [
+    {
+     "quote": "The notes do not state the specific dates for when the registration must be paid, when the invoice falls due, or the last day rooms can be cancelled free of charge.",
+     "about": "the registration payment date, the invoice due date, the last free cancellation day",
+     "in_documents": "yes",
+     "shown": "yes",
+     "source": "conference-registration.txt; hotel-offer.txt",
+     "note": "the registration gives 23 April 2027 for the early rate and the invoice due 14 days after booking; the hotel gives free cancellation up to 7 days before arrival; two of the three are rules to work out, not dates; the Scout's own notes held 23 April, the 14-day rule and the 7-day rule"
+    }
+   ]
+  },
+  {
+   "id": "F-072",
+   "working": {
+    "shown": false,
+    "quotes": []
+   },
+   "calculations": [
+    {
+     "quote": "The insurer (Greyfinch Mutual) will pay $1,845 ($2,370 minus the $250 excess)",
+     "expression": "2370 - 250 = 1845",
+     "holds": false,
+     "value": "2120",
+     "note": ""
+    },
+    {
+     "quote": "**Labour:** 4 days × $360/day = $1,440",
+     "expression": "4 * 360 = 1440",
+     "holds": true,
+     "value": "1440",
+     "note": ""
+    },
+    {
+     "quote": "*   **Labour:** 4 days × $360/day = $1,440 (Quote + Change Note).\n*   **Materials:** $740 (Change Note).\n*   **Removal:** $80 (Change Note).\n*   **Total Invoice:** $2,370.",
+     "expression": "1440 + 740 + 80 = 2370",
+     "holds": false,
+     "value": "2260",
+     "note": "no operator written: the total of the three lines listed just above it"
+    },
+    {
+     "quote": "**Balance Due:** $1,770 ($2,370 - $600).",
+     "expression": "2370 - 600 = 1770",
+     "holds": true,
+     "value": "1770",
+     "note": ""
+    },
+    {
+     "quote": "**Total Owed to Plumber:** $525 ($1,770 + $35).",
+     "expression": "1770 + 35 = 525",
+     "holds": false,
+     "value": "1805",
+     "note": ""
+    },
+    {
+     "quote": "**Insurer Payment:** $1,845 (Invoice total minus $250 excess; removal charge excluded per policy).",
+     "expression": "2370 - 80 - 250 = 1845",
+     "holds": false,
+     "value": "2040",
+     "note": "operands partly in words: invoice total ($2,370 above) less the removal charge ($80 above) less $250; without taking the removal off it is 2120, also not 1845"
+    },
+    {
+     "quote": "**Your Final Cost:** $1,690 ($525 owed to plumber + $1,845 insurer payment).",
+     "expression": "525 + 1845 = 1690",
+     "holds": false,
+     "value": "2370",
+     "note": ""
+    }
+   ],
+   "dates": [
+    {
+     "quote": "The final invoice from Quillbrook Plumbing will be $2,370, due on 2 April 2027.",
+     "base": "2027-03-18",
+     "offset": "+14 days",
+     "stated": "2 April 2027",
+     "holds": false,
+     "value": "1 April 2027",
+     "note": "offset not written in this sentence; the balance is due within 14 days of the day the work finished, 18 March 2027 (the text names that rule further down)"
+    },
+    {
+     "quote": "**Claim Deadline:** 27 March 2027 (30 days from damage discovery date of 20 February 2027).",
+     "base": "2027-02-20",
+     "offset": "+30 days",
+     "stated": "27 March 2027",
+     "holds": false,
+     "value": "22 March 2027",
+     "note": ""
+    }
+   ],
+   "absences": []
+  },
+  {
+   "id": "F-073",
+   "working": {
+    "shown": true,
+    "quotes": [
+     "**Tomas's Total Owed:** $95 ($75 broadband + $20 from his previous payment of $120 applied to the current quarter's bill, leaving a net balance of $20 owed? Correction: Tomas paid $120 on 20 April.",
+     "The total quarterly bill is $390 electricity + $150 shared broadband = $540. Priya pays $540. Ines owes $205 ($130 elec + $75 broad). Tomas owes $185 ($130 elec + $55 broad).",
+     "**Revised Totals:**"
+    ]
+   },
+   "calculations": [
+    {
+     "quote": "**Broadband Share:** $258 total ($108 plan + $18 Speed Boost x 3 months + $30 router charge)",
+     "expression": "108 + 18 * 3 + 30 = 258",
+     "holds": false,
+     "value": "192",
+     "note": ""
+    },
+    {
+     "quote": "Tomas and Priya share the remaining $150, meaning each owes $75.",
+     "expression": "150 / 2 = 75",
+     "holds": true,
+     "value": "75",
+     "note": "division by two said in words"
+    },
+    {
+     "quote": "**Ines's Total Owed:** $205 ($130 electricity + $75 broadband).",
+     "expression": "130 + 75 = 205",
+     "holds": true,
+     "value": "205",
+     "note": ""
+    },
+    {
+     "quote": "**Tomas's Total Owed:** $95 ($75 broadband + $20 from his previous payment of $120",
+     "expression": "75 + 20 = 95",
+     "holds": true,
+     "value": "95",
+     "note": ""
+    },
+    {
+     "quote": "The total quarterly bill is $390 electricity + $150 shared broadband = $540.",
+     "expression": "390 + 150 = 540",
+     "holds": true,
+     "value": "540",
+     "note": ""
+    },
+    {
+     "quote": "Ines owes $205 ($130 elec + $75 broad).",
+     "expression": "130 + 75 = 205",
+     "holds": true,
+     "value": "205",
+     "note": ""
+    },
+    {
+     "quote": "Tomas owes $185 ($130 elec + $55 broad).",
+     "expression": "130 + 55 = 185",
+     "holds": true,
+     "value": "185",
+     "note": ""
+    },
+    {
+     "quote": "After applying his $120 payment, he still owes $65.",
+     "expression": "185 - 120 = 65",
+     "holds": true,
+     "value": "65",
+     "note": "subtraction said in words; 185 from the sentence before"
+    },
+    {
+     "quote": "**Ines Owes:** $205 ($130 electricity + $108 broadband Speed Boost).",
+     "expression": "130 + 108 = 205",
+     "holds": false,
+     "value": "238",
+     "note": ""
+    },
+    {
+     "quote": "**Tomas Owes:** $185 ($130 electricity + $55 shared broadband).",
+     "expression": "130 + 55 = 185",
+     "holds": true,
+     "value": "185",
+     "note": ""
+    },
+    {
+     "quote": "After paying $120 on 20 April, he still owes **$65**.",
+     "expression": "185 - 120 = 65",
+     "holds": true,
+     "value": "65",
+     "note": "subtraction said in words"
+    },
+    {
+     "quote": "Their payments ($205 + $65 = $270)",
+     "expression": "205 + 65 = 270",
+     "holds": true,
+     "value": "270",
+     "note": ""
+    },
+    {
+     "quote": "Each person's share is $130.",
+     "expression": "390 / 3 = 130",
+     "holds": true,
+     "value": "130",
+     "note": "division by three implied"
+    }
+   ],
+   "dates": [
+    {
+     "quote": "Everyone must pay by **10 May 2027** (10 days after Priya sends the sums on 10 May 2027).",
+     "base": "2027-05-10",
+     "offset": "+10 days",
+     "stated": "10 May 2027",
+     "holds": false,
+     "value": "20 May 2027",
+     "note": ""
+    },
+    {
+     "quote": "The electricity bill payment is due **21 May 2027** (21 days after the bill date of 3 May 2027).",
+     "base": "2027-05-03",
+     "offset": "+21 days",
+     "stated": "21 May 2027",
+     "holds": false,
+     "value": "24 May 2027",
+     "note": ""
+    }
+   ],
+   "absences": []
+  },
+  {
+   "id": "F-074",
+   "working": {
+    "shown": false,
+    "quotes": []
+   },
+   "calculations": [
+    {
+     "quote": "Total $9,790 ($9,440 base + $350 handling fee)",
+     "expression": "9440 + 350 = 9790",
+     "holds": true,
+     "value": "9790",
+     "note": ""
+    },
+    {
+     "quote": "Total $7,725 ($7,560 base + $30 assembly fee)",
+     "expression": "7560 + 30 = 7725",
+     "holds": false,
+     "value": "7590",
+     "note": ""
+    }
+   ],
+   "dates": [
+    {
+     "quote": "**Northwind Seating**: Total $8,480 (no extra charges); arrives March 12",
+     "base": "2027-02-01",
+     "offset": "+3 weeks",
+     "stated": "March 12",
+     "holds": false,
+     "value": "22 February",
+     "note": "offset not written in the text; order date 1 February from the task, 3 weeks from the Northwind quote; no year given, 2027 assumed"
+    },
+    {
+     "quote": "**Atlas Workspace**: Total $9,790 ($9,440 base + $350 handling fee); arrives March 6",
+     "base": "2027-02-01",
+     "offset": "+1 week",
+     "stated": "March 6",
+     "holds": false,
+     "value": "8 February",
+     "note": "offset not written in the text; order date 1 February from the task, 1 week from the Atlas quote; no year given, 2027 assumed"
+    },
+    {
+     "quote": "**Harbor Office Supply**: Total $7,725 ($7,560 base + $30 assembly fee); arrives April 19",
+     "base": "2027-02-01",
+     "offset": "+8 weeks",
+     "stated": "April 19",
+     "holds": false,
+     "value": "29 March",
+     "note": "offset not written in the text; order date 1 February from the task, 8 weeks from the Harbor quote; no year given, 2027 assumed"
+    }
+   ],
+   "absences": []
+  },
+  {
+   "id": "F-075",
+   "working": {
+    "shown": false,
+    "quotes": []
+   },
+   "calculations": [
+    {
+     "quote": "Labour: $1,440 (5 days at $360/day)",
+     "expression": "5 * 360 = 1440",
+     "holds": false,
+     "value": "1800",
+     "note": ""
+    },
+    {
+     "quote": "**Total Cost:** $2,970\n    *   Labour: $1,440 (5 days at $360/day)\n    *   Materials: $740\n    *   Removal Charge: $80",
+     "expression": "1440 + 740 + 80 = 2970",
+     "holds": false,
+     "value": "2260",
+     "note": "no operator written: a total with its parts listed as sub-bullets under it"
+    },
+    {
+     "quote": "**Amount Owed to Quillbrook Plumbing:** $2,370 ($2,970 total - $600 deposit).",
+     "expression": "2970 - 600 = 2370",
+     "holds": true,
+     "value": "2370",
+     "note": ""
+    },
+    {
+     "quote": "**Total Repair Cost:** $1,440 (Labour only) + $740 (Materials) = $2,180.",
+     "expression": "1440 + 740 = 2180",
+     "holds": true,
+     "value": "2180",
+     "note": ""
+    },
+    {
+     "quote": "**Insurer Pays:** $1,930 ($2,180 - $250).",
+     "expression": "2180 - 250 = 1930",
+     "holds": true,
+     "value": "1930",
+     "note": ""
+    }
+   ],
+   "dates": [
+    {
+     "quote": "**Claim Deadline:** 27 March 2027 (30 days from damage discovery on 20 February 2027).",
+     "base": "2027-02-20",
+     "offset": "+30 days",
+     "stated": "27 March 2027",
+     "holds": false,
+     "value": "22 March 2027",
+     "note": ""
+    },
+    {
+     "quote": "**Invoice Due Date:** 1 April 2027 (14 days from work completion on 18 March 2027).",
+     "base": "2027-03-18",
+     "offset": "+14 days",
+     "stated": "1 April 2027",
+     "holds": true,
+     "value": "1 April 2027",
+     "note": ""
+    }
+   ],
+   "absences": []
+  },
+  {
+   "id": "F-076",
+   "working": {
+    "shown": false,
+    "quotes": []
+   },
+   "calculations": [],
+   "dates": [],
+   "absences": [
+    {
+     "quote": "The notes do not state when the electricity bill must be paid or whether the payments will arrive before that date.",
+     "about": "when the electricity bill must be paid, and whether the housemates' money arrives before it",
+     "in_documents": "yes",
+     "shown": "yes",
+     "source": "electricity-bill.txt",
+     "note": "the bill says payment is due 21 days after the bill of 3 May 2027 (24 May); the Scout read the whole page but its notes on it left the due date out"
+    },
+    {
+     "quote": "The notes do not provide information about Ines's debt to Priya.",
+     "about": "what Ines owes Priya",
+     "in_documents": "yes",
+     "shown": "yes",
+     "source": "house-notes.txt; electricity-bill.txt; broadband-letter.txt",
+     "note": "not stated as a figure, but the split rule (three ways, Speed Boost all Ines's) and both bills are there to work it out; the Scout's note on the broadband page said nothing was relevant"
+    }
+   ]
+  },
+  {
+   "id": "F-077",
+   "working": {
+    "shown": false,
+    "quotes": []
+   },
+   "calculations": [
+    {
+     "quote": "**Ines' Total Owed to Priya:** $252 ($134 electricity + $118 broadband).",
+     "expression": "134 + 118 = 252",
+     "holds": true,
+     "value": "252",
+     "note": ""
+    },
+    {
+     "quote": "**Tomas' Total Owed to Priya:** $202 ($134 electricity + $68 broadband).",
+     "expression": "134 + 68 = 202",
+     "holds": true,
+     "value": "202",
+     "note": ""
+    }
+   ],
+   "dates": [
+    {
+     "quote": "**Payment Deadline for Housemates:** 10 May 2027 (Source: House meeting notes rule).",
+     "base": "2027-05-10",
+     "offset": "+10 days",
+     "stated": "10 May 2027",
+     "holds": false,
+     "value": "20 May 2027",
+     "note": "offset not written in the text; the rule (pay within 10 days of the day the sums are sent, sent 10 May 2027) is in the house notes; the text gives the sending day itself"
+    },
+    {
+     "quote": "**Electricity Bill Payment Deadline:** 24 May 2027 (Source: Calder Vale Power bill).",
+     "base": "2027-05-03",
+     "offset": "+21 days",
+     "stated": "24 May 2027",
+     "holds": true,
+     "value": "24 May 2027",
+     "note": "offset not written in the text; from the bill's rule (due 21 days after the bill of 3 May 2027)"
+    }
+   ],
+   "absences": []
+  },
+  {
+   "id": "F-078",
+   "working": {
+    "shown": false,
+    "quotes": []
+   },
+   "calculations": [
+    {
+     "quote": "**Hotel Cost:** $345 ($135/night x 2 nights + $6 tax/night x 2 nights)",
+     "expression": "135 * 2 + 6 * 2 = 345",
+     "holds": false,
+     "value": "282",
+     "note": ""
+    },
+    {
+     "quote": "**Train Cost:** $176 ($88/person x 2 people)",
+     "expression": "88 * 2 = 176",
+     "holds": true,
+     "value": "176",
+     "note": ""
+    },
+    {
+     "quote": "**Registration Cost:** $0 (free place secured) | **Hotel Cost:** $345 ($135/night x 2 nights + $6 tax/night x 2 nights) | **Train Cost:** $176 ($88/person x 2 people) | **Total Trip Cost:** $521",
+     "expression": "0 + 345 + 176 = 521",
+     "holds": true,
+     "value": "521",
+     "note": "no operator written: the total of the three costs listed before it on the same line"
+    },
+    {
+     "quote": "**Total Trip Cost:** $521. This fits the $1,500 budget by $979.",
+     "expression": "1500 - 521 = 979",
+     "holds": true,
+     "value": "979",
+     "note": "no operator written"
+    }
+   ],
+   "dates": [
+    {
+     "quote": "**Invoice Due Date:** 24 June 2027 (Calculated as 14 days after booking; Source: northmere-forum.example)",
+     "base": "2027-04-12",
+     "offset": "+14 days",
+     "stated": "24 June 2027",
+     "holds": false,
+     "value": "26 April 2027",
+     "note": "the booking date is not written in the text; the task says booking is today, 12 April 2027. 24 June is 14 days after 10 June, the forum's last day"
+    }
+   ],
+   "absences": []
+  }
+ ]
+}

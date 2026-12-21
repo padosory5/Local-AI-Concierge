@@ -1,0 +1,1027 @@
+{
+ "home": "C:\\Users\\pados\\AppData\\Local\\Temp\\noir-school-step-2-v70fin2w",
+ "first": {
+  "part": "first",
+  "steps": [
+   {
+    "what": "the cards",
+    "seen": [
+     {
+      "name": "Canvas",
+      "status": "Not connected",
+      "facts": {
+       "Leaves this computer": "Requests go to your school's Canvas and nowhere else. Nothing of yours is sent to it, and nothing there is changed."
+      },
+      "said": [
+       "What is due in your courses, from your school's Canvas."
+      ],
+      "buttons": [
+       "Connect Canvas"
+      ]
+     },
+     {
+      "name": "This computer",
+      "status": "Ready",
+      "facts": {
+       "Leaves this computer": "Nothing",
+       "Used by": "Writer, Research Analyst, Web Scout"
+      },
+      "said": [
+       "The built-in model. It also makes every search, reads every page and checks every task, whatever an agent runs on."
+      ],
+      "buttons": []
+     },
+     {
+      "name": "Your ChatGPT plan",
+      "status": "Signed in · off",
+      "facts": {
+       "Through": "Codex, OpenAI's own app",
+       "Leaves this computer": "When an agent runs on it, the task and what goes with the task are sent to OpenAI, through Codex. Search words, page notes and everything else stay on this computer.",
+       "Offers": "GPT-5.6-Luna"
+      },
+      "said": [],
+      "buttons": [
+       "Use it for agents",
+       "Look again"
+      ]
+     },
+     {
+      "name": "Your Claude plan",
+      "status": "Not signed in",
+      "facts": {
+       "Through": "Claude Code, Anthropic's own app",
+       "Leaves this computer": "When an agent runs on it, the task and what goes with the task are sent to Anthropic, through Claude Code. Search words, page notes and everything else stay on this computer."
+      },
+      "said": [
+       "Signing in is done in Claude Code itself, at Anthropic's own page. Noir never sees your sign-in and keeps none."
+      ],
+      "buttons": [
+       "Sign in",
+       "Look again"
+      ]
+     }
+    ]
+   },
+   {
+    "what": "Writer's form, the plan off",
+    "seen": {
+     "title": "Edit Writer",
+     "fields": [
+      "Name",
+      "Role or description",
+      "What it can do",
+      "How it works",
+      "Runs on",
+      ""
+     ],
+     "options": [
+      {
+       "label": "This computer",
+       "about": "The built-in model. Nothing leaves this computer.",
+       "chosen": true
+      }
+     ],
+     "says": "Nothing leaves this computer. To run an agent on a plan you already pay for, switch the plan on under Connections."
+    }
+   },
+   {
+    "what": "Use it for agents",
+    "seen": "pressed"
+   },
+   {
+    "what": "asked first",
+    "seen": {
+     "title": "Use Your ChatGPT plan for agents?",
+     "text": "Nothing changes for any agent yet. An agent runs on it only once you choose it under Runs on, on that agent's form. From then on, when an agent runs on it, the task and what goes with the task are sent to OpenAI, through Codex. Search words, page notes and everything else stay on this computer.",
+     "buttons": [
+      "Cancel",
+      "Use it"
+     ]
+    }
+   },
+   {
+    "what": "Writer's form, the plan's model chosen",
+    "seen": {
+     "title": "Edit Writer",
+     "fields": [
+      "Name",
+      "Role or description",
+      "What it can do",
+      "How it works",
+      "Runs on",
+      ""
+     ],
+     "options": [
+      {
+       "label": "This computer",
+       "about": "The built-in model. Nothing leaves this computer.",
+       "chosen": false
+      },
+      {
+       "label": "GPT-5.6-Luna",
+       "about": "Your ChatGPT plan. Its answers are written at OpenAI.",
+       "chosen": true
+      }
+     ],
+     "says": "Choosing this is your yes for every task of this agent: the task and what goes with it are sent to OpenAI through your ChatGPT plan, with no question each time. Searching, reading pages and checking stay on this computer."
+    }
+   },
+   {
+    "what": "Writer's task, not started",
+    "seen": {
+     "who": "Writer",
+     "buttons": [
+      "Start"
+     ],
+     "says": "Its answer is written at OpenAI, through your ChatGPT plan"
+    }
+   },
+   {
+    "what": "Start",
+    "seen": "pressed"
+   },
+   {
+    "what": "Writer's run",
+    "seen": {
+     "state": "review",
+     "way": "text",
+     "model": "GPT-5.6-Luna",
+     "plan": {
+      "model": "GPT-5.6-Luna",
+      "plan": "your ChatGPT plan",
+      "company": "OpenAI",
+      "app": "Codex",
+      "key": "codex:gpt-5.6-luna",
+      "calls": 1,
+      "read": 13298,
+      "written": 140,
+      "sent": [
+       "the task, and who the agent is",
+       "Sample introduction"
+      ]
+     },
+     "seconds": 7,
+     "cause": "",
+     "error": "",
+     "said": "",
+     "steps": [
+      "Read the note Sample introduction",
+      "Writing the answer at OpenAI: GPT-5.6-Luna, through your ChatGPT plan"
+     ],
+     "sources": [],
+     "words": 44,
+     "text": "Have you ever wondered whether standing desks are worth the hype they’ve received in recent years? Drawing on several studies, this article examines what the available evidence says and considers what it might mean for you and the way you set up your workspace."
+    }
+   },
+   {
+    "what": "the review",
+    "seen": {
+     "title": "Tighten this introduction while keeping my original tone.",
+     "by": "Writer | Version 1 of 1 · 44 words · Sat 19 Dec, 23:44",
+     "bar": [
+      "Personal Workspace",
+      "Copy",
+      "Send back",
+      "Approve"
+     ],
+     "result": "Have you ever wondered whether standing desks are worth the hype they’ve received in recent years? Drawing on several studies, this article examines what the available evidence says and considers what it might mean for you and the way you set up your workspace.",
+     "side": "THE BRIEF | Tighten this introduction while keeping my original tone. | Under 60 words. | WORKED FROM | Sample introduction | Sample | Have you ever stopped to wonder whether or not standing desks are actually really worth all of the considerable hype that they have been getting in recent years? In this article, which draws on a number of different studies, we are going to take a careful and considered look at what the evidence that is currently available to us actually says, and we will also try to work out what it might mean for you and for the way that you choose to set up the place where you work each day. | SENT TO OPENAI | the task, and who the agent is | Sample introduction | Codex read 13,298 tokens and wrote 140, by its own count. Most of what it read is its own instructions. | HOW IT WENT | Read what goes with the task | Read the note Sample introduction | 92 words | Write the answer | Writing the answer at OpenAI: GPT-5.6-Luna, through your ChatGPT plan | 7 s | GPT-5.6-Luna · 7 s · wrote through your ChatGPT plan",
+     "sent": [
+      "the task, and who the agent is",
+      "Sample introduction"
+     ]
+    }
+   },
+   {
+    "what": "Start the studies",
+    "seen": "pressed"
+   },
+   {
+    "what": "Research Analyst's run",
+    "seen": {
+     "state": "review",
+     "way": "documents",
+     "model": "GPT-5.6-Luna",
+     "plan": {
+      "model": "GPT-5.6-Luna",
+      "plan": "your ChatGPT plan",
+      "company": "OpenAI",
+      "app": "Codex",
+      "key": "codex:gpt-5.6-luna",
+      "calls": 1,
+      "read": 13536,
+      "written": 91,
+      "sent": [
+       "the task, and who the agent is",
+       "the passages it answers from, of study-a.txt, study-b.txt"
+      ]
+     },
+     "seconds": 5.9,
+     "cause": "",
+     "error": "",
+     "said": "",
+     "steps": [
+      "Reading the 2 files in Sample studies",
+      "Took all of study-a.txt, study-b.txt: together they are short enough to read whole",
+      "Writing the answer from them at OpenAI: GPT-5.6-Luna, through your ChatGPT plan"
+     ],
+     "sources": [
+      "Sample studies: study-a.txt",
+      "Sample studies: study-b.txt"
+     ],
+     "words": 56,
+     "text": "Study A: People with standing desks sat 64 fewer minutes per workday, reported less afternoon stiffness—especially in the first three months—and finished the same amount of work.\n\nStudy B: Sitting time fell by 38 minutes per day; the effect faded slightly after month nine. Back discomfort was reported less often, but only by a small amount."
+    }
+   },
+   {
+    "what": "the Brief",
+    "seen": {
+     "says": "Writer starts at once. You can watch it work in Personal Workspace. Its answer is written by GPT-5.6-Luna through your ChatGPT plan: the task and what goes with it are sent to OpenAI.",
+     "buttons": [
+      "Cancel",
+      "Save for later",
+      "Start now"
+     ]
+    }
+   },
+   {
+    "what": "Start now",
+    "seen": "pressed"
+   },
+   {
+    "what": "the failed run",
+    "seen": {
+     "state": "failed",
+     "way": "text",
+     "model": "GPT-5.6-Luna",
+     "plan": {
+      "model": "GPT-5.6-Luna",
+      "plan": "your ChatGPT plan",
+      "company": "OpenAI",
+      "app": "Codex",
+      "key": "codex:gpt-5.6-luna"
+     },
+     "seconds": 0,
+     "cause": "plan",
+     "error": "Codex couldn't be started, so your ChatGPT plan can't be used right now. Try again, or set the agent to run on this computer.",
+     "said": "the play made the app impossible to start for this run",
+     "steps": [
+      "Loading the model into memory",
+      "Writing the answer at OpenAI: GPT-5.6-Luna, through your ChatGPT plan"
+     ],
+     "sources": [],
+     "words": 0,
+     "text": ""
+    }
+   },
+   {
+    "what": "its card",
+    "seen": {
+     "top": "Writer | 23:44",
+     "text": "Codex couldn't be started, so your ChatGPT plan can't be used right now. Try again, or set the agent to run on this computer.",
+     "foot": "Failed at “Write the answer”",
+     "buttons": [
+      "Try again",
+      "Run it on this computer"
+     ]
+    }
+   },
+   {
+    "what": "Run it on this computer",
+    "seen": "pressed"
+   },
+   {
+    "what": "asked first",
+    "seen": {
+     "title": "Set Writer to this computer?",
+     "text": "Writer will run on this computer from now on, for every task, until you choose otherwise on its form. Its answers will be the built-in model's, which reads far less at once. Then this task starts again.",
+     "buttons": [
+      "Cancel",
+      "Set it and start"
+     ]
+    }
+   },
+   {
+    "what": "the run on this computer",
+    "seen": {
+     "state": "review",
+     "way": "text",
+     "model": "the built-in model",
+     "plan": null,
+     "seconds": 0.9,
+     "cause": "",
+     "error": "",
+     "said": "",
+     "steps": [
+      "Writing the answer"
+     ],
+     "sources": [],
+     "words": 15,
+     "text": "The Thursday afternoon meeting is now rescheduled to 10 a.m. Friday due to room unavailability."
+    }
+   },
+   {
+    "what": "the plan's card",
+    "seen": {
+     "name": "Your ChatGPT plan",
+     "status": "On",
+     "facts": {
+      "Through": "Codex, OpenAI's own app",
+      "Leaves this computer": "When an agent runs on it, the task and what goes with the task are sent to OpenAI, through Codex. Search words, page notes and everything else stay on this computer.",
+      "Offers": "GPT-5.6-Luna",
+      "Used by": "Research Analyst",
+      "Used today": "27,065 tokens, by Codex's own count"
+     },
+     "said": [],
+     "buttons": [
+      "Look again",
+      "Stop using it"
+     ]
+    }
+   },
+   {
+    "what": "Stop using it",
+    "seen": "pressed"
+   },
+   {
+    "what": "asked first",
+    "seen": {
+     "title": "Stop using Your ChatGPT plan?",
+     "text": "Research Analyst is set to run on it. Its tasks won't start until you set it to something else: nothing is run on another model instead. Nobody is signed out of Codex.",
+     "buttons": [
+      "Cancel",
+      "Stop using it"
+     ]
+    }
+   },
+   {
+    "what": "Research Analyst's form, the plan off",
+    "seen": {
+     "title": "Edit Research Analyst",
+     "fields": [
+      "Name",
+      "Role or description",
+      "What it can do",
+      "How it works",
+      "Runs on",
+      ""
+     ],
+     "options": [
+      {
+       "label": "This computer",
+       "about": "The built-in model. Nothing leaves this computer.",
+       "chosen": false
+      },
+      {
+       "label": "GPT-5.6-Luna",
+       "about": "Can't be used now. Your ChatGPT plan is switched off under Connections.",
+       "chosen": true
+      }
+     ],
+     "says": "Your ChatGPT plan is switched off under Connections. Its tasks won't start until that is put right, or until it is set to this computer. Nothing is run on another model instead."
+    }
+   }
+  ],
+  "pictures": {
+   "1_connections_plans.png": {
+    "drawn by the window": true,
+    "share in the page's own colours": 0.94,
+    "share that is dark": 0.97,
+    "kept": true
+   },
+   "2_use_it_asked.png": {
+    "drawn by the window": true,
+    "share in the page's own colours": 0.08,
+    "share that is dark": 0.98,
+    "kept": true
+   },
+   "3_runs_on_chosen.png": {
+    "drawn by the window": true,
+    "share in the page's own colours": 0.28,
+    "share that is dark": 0.97,
+    "kept": true
+   },
+   "4_operations_beside_start.png": {
+    "drawn by the window": true,
+    "share in the page's own colours": 0.96,
+    "share that is dark": 0.98,
+    "kept": true
+   },
+   "5_operations_writing.png": {
+    "drawn by the window": true,
+    "share in the page's own colours": 0.94,
+    "share that is dark": 0.98,
+    "kept": true
+   },
+   "6_review_sent_to.png": {
+    "drawn by the window": true,
+    "share in the page's own colours": 0.94,
+    "share that is dark": 0.97,
+    "kept": true
+   },
+   "7_review_documents.png": {
+    "drawn by the window": true,
+    "share in the page's own colours": 0.94,
+    "share that is dark": 0.97,
+    "kept": true
+   },
+   "8_brief_says_where.png": {
+    "drawn by the window": true,
+    "share in the page's own colours": 0.28,
+    "share that is dark": 0.98,
+    "kept": false
+   },
+   "9_plan_failed.png": {
+    "drawn by the window": true,
+    "share in the page's own colours": 0.92,
+    "share that is dark": 0.98,
+    "kept": true
+   },
+   "10_this_computer_asked.png": {
+    "drawn by the window": true,
+    "share in the page's own colours": 0.07,
+    "share that is dark": 0.99,
+    "kept": true
+   },
+   "11_connections_used.png": {
+    "drawn by the window": true,
+    "share in the page's own colours": 0.95,
+    "share that is dark": 0.98,
+    "kept": true
+   },
+   "12_runs_on_cant_be_used.png": {
+    "drawn by the window": true,
+    "share in the page's own colours": 0.28,
+    "share that is dark": 0.97,
+    "kept": true
+   }
+  },
+  "checks": {
+   "1. the page": {
+    "groups": [
+     "Where your work lives",
+     "What your agents run on"
+    ],
+    "names": [
+     "Canvas",
+     "This computer",
+     "Your ChatGPT plan",
+     "Your Claude plan"
+    ],
+    "this computer": {
+     "name": "This computer",
+     "status": "Ready",
+     "facts": {
+      "Leaves this computer": "Nothing",
+      "Used by": "Writer, Research Analyst, Web Scout"
+     },
+     "said": [
+      "The built-in model. It also makes every search, reads every page and checks every task, whatever an agent runs on."
+     ],
+     "buttons": []
+    },
+    "ChatGPT plan": {
+     "name": "Your ChatGPT plan",
+     "status": "Signed in · off",
+     "facts": {
+      "Through": "Codex, OpenAI's own app",
+      "Leaves this computer": "When an agent runs on it, the task and what goes with the task are sent to OpenAI, through Codex. Search words, page notes and everything else stay on this computer.",
+      "Offers": "GPT-5.6-Luna"
+     },
+     "said": [],
+     "buttons": [
+      "Use it for agents",
+      "Look again"
+     ]
+    },
+    "Claude plan": {
+     "status": "Not signed in",
+     "buttons": [
+      "Sign in",
+      "Look again"
+     ]
+    },
+    "plans.json": null,
+    "holds": true
+   },
+   "2. the form, plan off": {
+    "edit": "pressed",
+    "form": {
+     "title": "Edit Writer",
+     "fields": [
+      "Name",
+      "Role or description",
+      "What it can do",
+      "How it works",
+      "Runs on",
+      ""
+     ],
+     "options": [
+      {
+       "label": "This computer",
+       "about": "The built-in model. Nothing leaves this computer.",
+       "chosen": true
+      }
+     ],
+     "says": "Nothing leaves this computer. To run an agent on a plan you already pay for, switch the plan on under Connections."
+    },
+    "holds": true
+   },
+   "3. switched on": {
+    "asked": {
+     "title": "Use Your ChatGPT plan for agents?",
+     "text": "Nothing changes for any agent yet. An agent runs on it only once you choose it under Runs on, on that agent's form. From then on, when an agent runs on it, the task and what goes with the task are sent to OpenAI, through Codex. Search words, page notes and everything else stay on this computer.",
+     "buttons": [
+      "Cancel",
+      "Use it"
+     ]
+    },
+    "card": {
+     "name": "Your ChatGPT plan",
+     "status": "On",
+     "facts": {
+      "Through": "Codex, OpenAI's own app",
+      "Leaves this computer": "When an agent runs on it, the task and what goes with the task are sent to OpenAI, through Codex. Search words, page notes and everything else stay on this computer.",
+      "Offers": "GPT-5.6-Luna",
+      "Used by": "No agent yet. Choose it under Runs on, on an agent's form.",
+      "Used today": "Nothing yet"
+     },
+     "said": [],
+     "buttons": [
+      "Look again",
+      "Stop using it"
+     ]
+    },
+    "plans.json": {
+     "used": [
+      "codex"
+     ]
+    },
+    "agents": {
+     "Writer": {
+      "model": "local",
+      "on": null
+     },
+     "Research Analyst": {
+      "model": "local",
+      "on": null
+     },
+     "Web Scout": {
+      "model": "local",
+      "on": null
+     }
+    },
+    "holds": true
+   },
+   "4. runs on": {
+    "offered": [
+     "This computer",
+     "GPT-5.6-Luna"
+    ],
+    "chosen": "chosen",
+    "says": "Choosing this is your yes for every task of this agent: the task and what goes with it are sent to OpenAI through your ChatGPT plan, with no question each time. Searching, reading pages and checking stay on this computer.",
+    "saved": "pressed",
+    "agent": {
+     "id": "3c701l5u",
+     "name": "Writer",
+     "model": "codex:gpt-5.6-luna",
+     "on": {
+      "name": "GPT-5.6-Luna",
+      "plan": "your ChatGPT plan",
+      "company": "OpenAI"
+     },
+     "label": "GPT-5.6-Luna · your ChatGPT plan"
+    },
+    "on disk": {
+     "model": "codex:gpt-5.6-luna",
+     "on": {
+      "name": "GPT-5.6-Luna",
+      "plan": "your ChatGPT plan",
+      "company": "OpenAI"
+     }
+    },
+    "holds": true
+   },
+   "5. beside Start": {
+    "Writer's": {
+     "who": "Writer",
+     "buttons": [
+      "Start"
+     ],
+     "says": "Its answer is written at OpenAI, through your ChatGPT plan"
+    },
+    "Research Analyst's": {
+     "who": "Research Analyst",
+     "buttons": [
+      "Start"
+     ],
+     "says": ""
+    },
+    "holds": true
+   },
+   "6. written through the plan": {
+    "run": {
+     "state": "review",
+     "way": "text",
+     "model": "GPT-5.6-Luna",
+     "plan": {
+      "model": "GPT-5.6-Luna",
+      "plan": "your ChatGPT plan",
+      "company": "OpenAI",
+      "app": "Codex",
+      "key": "codex:gpt-5.6-luna",
+      "calls": 1,
+      "read": 13298,
+      "written": 140,
+      "sent": [
+       "the task, and who the agent is",
+       "Sample introduction"
+      ]
+     },
+     "seconds": 7,
+     "cause": "",
+     "error": "",
+     "said": "",
+     "steps": [
+      "Read the note Sample introduction",
+      "Writing the answer at OpenAI: GPT-5.6-Luna, through your ChatGPT plan"
+     ],
+     "sources": [],
+     "words": 44
+    },
+    "the answer": "Have you ever wondered whether standing desks are worth the hype they’ve received in recent years? Drawing on several studies, this article examines what the available evidence says and considers what it might mean for you and the way you set up your workspace.",
+    "counted before": {},
+    "holds": true
+   },
+   "7. the review": {
+    "review": {
+     "title": "Tighten this introduction while keeping my original tone.",
+     "by": "Writer | Version 1 of 1 · 44 words · Sat 19 Dec, 23:44",
+     "bar": [
+      "Personal Workspace",
+      "Copy",
+      "Send back",
+      "Approve"
+     ],
+     "side": "THE BRIEF | Tighten this introduction while keeping my original tone. | Under 60 words. | WORKED FROM | Sample introduction | Sample | Have you ever stopped to wonder whether or not standing desks are actually really worth all of the considerable hype that they have been getting in recent years? In this article, which draws on a number of different studies, we are going to take a careful and considered look at what the evidence that is currently available to us actually says, and we will also try to work out what it might mean for you and for the way that you choose to set up the place where you work each day. | SENT TO OPENAI | the task, and who the agent is | Sample introduction | Codex read 13,298 tokens and wrote 140, by its own count. Most of what it read is its own instructions. | HOW IT WENT | Read what goes with the task | Read the note Sample introduction | 92 words | Write the answer | Writing the answer at OpenAI: GPT-5.6-Luna, through your ChatGPT plan | 7 s | GPT-5.6-Luna · 7 s · wrote through your ChatGPT plan",
+     "sent": [
+      "the task, and who the agent is",
+      "Sample introduction"
+     ]
+    },
+    "holds": true
+   },
+   "8. documents through the plan": {
+    "run": {
+     "state": "review",
+     "way": "documents",
+     "model": "GPT-5.6-Luna",
+     "plan": {
+      "model": "GPT-5.6-Luna",
+      "plan": "your ChatGPT plan",
+      "company": "OpenAI",
+      "app": "Codex",
+      "key": "codex:gpt-5.6-luna",
+      "calls": 1,
+      "read": 13536,
+      "written": 91,
+      "sent": [
+       "the task, and who the agent is",
+       "the passages it answers from, of study-a.txt, study-b.txt"
+      ]
+     },
+     "seconds": 5.9,
+     "cause": "",
+     "error": "",
+     "said": "",
+     "steps": [
+      "Reading the 2 files in Sample studies",
+      "Took all of study-a.txt, study-b.txt: together they are short enough to read whole",
+      "Writing the answer from them at OpenAI: GPT-5.6-Luna, through your ChatGPT plan"
+     ],
+     "sources": [
+      "Sample studies: study-a.txt",
+      "Sample studies: study-b.txt"
+     ],
+     "words": 56
+    },
+    "the answer": "Study A: People with standing desks sat 64 fewer minutes per workday, reported less afternoon stiffness—especially in the first three months—and finished the same amount of work.\n\nStudy B: Sitting time fell by 38 minutes per day; the effect faded slightly after month nine. Back discomfort was reported less often, but only by a small amount.",
+    "sent, on the review": [
+     "the task, and who the agent is",
+     "the passages it answers from, of study-a.txt, study-b.txt"
+    ],
+    "holds": true
+   },
+   "9. the Brief": {
+    "brief": {
+     "says": "Writer starts at once. You can watch it work in Personal Workspace. Its answer is written by GPT-5.6-Luna through your ChatGPT plan: the task and what goes with it are sent to OpenAI.",
+     "buttons": [
+      "Cancel",
+      "Save for later",
+      "Start now"
+     ]
+    },
+    "holds": true
+   },
+   "10. the plan could not answer": {
+    "brought about by": "the play: Codex made impossible to start for this run",
+    "run": {
+     "state": "failed",
+     "way": "text",
+     "model": "GPT-5.6-Luna",
+     "plan": {
+      "model": "GPT-5.6-Luna",
+      "plan": "your ChatGPT plan",
+      "company": "OpenAI",
+      "app": "Codex",
+      "key": "codex:gpt-5.6-luna"
+     },
+     "seconds": 0,
+     "cause": "plan",
+     "error": "Codex couldn't be started, so your ChatGPT plan can't be used right now. Try again, or set the agent to run on this computer.",
+     "said": "the play made the app impossible to start for this run",
+     "steps": [
+      "Loading the model into memory",
+      "Writing the answer at OpenAI: GPT-5.6-Luna, through your ChatGPT plan"
+     ],
+     "sources": [],
+     "words": 0
+    },
+    "card": {
+     "top": "Writer | 23:44",
+     "text": "Codex couldn't be started, so your ChatGPT plan can't be used right now. Try again, or set the agent to run on this computer.",
+     "foot": "Failed at “Write the answer”",
+     "buttons": [
+      "Try again",
+      "Run it on this computer"
+     ]
+    },
+    "agent": {
+     "id": "3c701l5u",
+     "name": "Writer",
+     "model": "codex:gpt-5.6-luna",
+     "on": {
+      "name": "GPT-5.6-Luna",
+      "plan": "your ChatGPT plan",
+      "company": "OpenAI"
+     },
+     "label": "GPT-5.6-Luna · your ChatGPT plan"
+    },
+    "holds": true
+   },
+   "11. on this computer, by a yes": {
+    "asked": {
+     "title": "Set Writer to this computer?",
+     "text": "Writer will run on this computer from now on, for every task, until you choose otherwise on its form. Its answers will be the built-in model's, which reads far less at once. Then this task starts again.",
+     "buttons": [
+      "Cancel",
+      "Set it and start"
+     ]
+    },
+    "run": {
+     "state": "review",
+     "way": "text",
+     "model": "the built-in model",
+     "plan": null,
+     "seconds": 0.9,
+     "cause": "",
+     "error": "",
+     "said": "",
+     "steps": [
+      "Writing the answer"
+     ],
+     "sources": [],
+     "words": 15
+    },
+    "the answer": "The Thursday afternoon meeting is now rescheduled to 10 a.m. Friday due to room unavailability.",
+    "agent": {
+     "id": "3c701l5u",
+     "name": "Writer",
+     "model": "local",
+     "on": null,
+     "label": "On this computer"
+    },
+    "on disk": {
+     "model": "local",
+     "on": null
+    },
+    "holds": true
+   },
+   "12. used by, used today": {
+    "card": {
+     "name": "Your ChatGPT plan",
+     "status": "On",
+     "facts": {
+      "Through": "Codex, OpenAI's own app",
+      "Leaves this computer": "When an agent runs on it, the task and what goes with the task are sent to OpenAI, through Codex. Search words, page notes and everything else stay on this computer.",
+      "Offers": "GPT-5.6-Luna",
+      "Used by": "Research Analyst",
+      "Used today": "27,065 tokens, by Codex's own count"
+     },
+     "said": [],
+     "buttons": [
+      "Look again",
+      "Stop using it"
+     ]
+    },
+    "counted by the engine": {
+     "read": 26834,
+     "wrote": 231,
+     "answers": 2,
+     "saved": 0
+    },
+    "this computer": {
+     "Leaves this computer": "Nothing",
+     "Used by": "Writer, Web Scout"
+    },
+    "holds": true
+   },
+   "13. stopped": {
+    "asked": {
+     "title": "Stop using Your ChatGPT plan?",
+     "text": "Research Analyst is set to run on it. Its tasks won't start until you set it to something else: nothing is run on another model instead. Nobody is signed out of Codex.",
+     "buttons": [
+      "Cancel",
+      "Stop using it"
+     ]
+    },
+    "card": "Signed in · off",
+    "plans.json": {
+     "used": []
+    },
+    "Research Analyst": {
+     "id": "0u366f6l",
+     "name": "Research Analyst",
+     "model": "codex:gpt-5.6-luna",
+     "on": {
+      "name": "GPT-5.6-Luna",
+      "plan": "your ChatGPT plan",
+      "company": "OpenAI"
+     },
+     "label": "GPT-5.6-Luna · your ChatGPT plan"
+    },
+    "its form": {
+     "title": "Edit Research Analyst",
+     "fields": [
+      "Name",
+      "Role or description",
+      "What it can do",
+      "How it works",
+      "Runs on",
+      ""
+     ],
+     "options": [
+      {
+       "label": "This computer",
+       "about": "The built-in model. Nothing leaves this computer.",
+       "chosen": false
+      },
+      {
+       "label": "GPT-5.6-Luna",
+       "about": "Can't be used now. Your ChatGPT plan is switched off under Connections.",
+       "chosen": true
+      }
+     ],
+     "says": "Your ChatGPT plan is switched off under Connections. Its tasks won't start until that is put right, or until it is set to this computer. Nothing is run on another model instead."
+    },
+    "holds": true
+   },
+   "14. no error on the page": {
+    "errors": [],
+    "holds": true
+   }
+  },
+  "opened on": "home",
+  "the plan's model": "GPT-5.6-Luna",
+  "the plan's tokens, this play": {
+   "read": 26834,
+   "wrote": 231,
+   "answers": 2,
+   "saved": 0
+  },
+  "errors on the page": [],
+  "every check holds": true,
+  "answers asked of the plan's app": 2
+ },
+ "again": {
+  "part": "again",
+  "steps": [
+   {
+    "what": "the review, opened again",
+    "seen": {
+     "title": "Tighten this introduction while keeping my original tone.",
+     "by": "Writer | Version 1 of 1 · 44 words · Sat 19 Dec, 23:44",
+     "bar": [
+      "Personal Workspace",
+      "Copy",
+      "Send back",
+      "Approve"
+     ],
+     "result": "Have you ever wondered whether standing desks are worth the hype they’ve received in recent years? Drawing on several studies, this article examines what the available evidence says and considers what it might mean for you and the way you set up your workspace.",
+     "side": "THE BRIEF | Tighten this introduction while keeping my original tone. | Under 60 words. | WORKED FROM | Sample introduction | Sample | Have you ever stopped to wonder whether or not standing desks are actually really worth all of the considerable hype that they have been getting in recent years? In this article, which draws on a number of different studies, we are going to take a careful and considered look at what the evidence that is currently available to us actually says, and we will also try to work out what it might mean for you and for the way that you choose to set up the place where you work each day. | SENT TO OPENAI | the task, and who the agent is | Sample introduction | Codex read 13,298 tokens and wrote 140, by its own count. Most of what it read is its own instructions. | HOW IT WENT | Read what goes with the task | Read the note Sample introduction | 92 words | Write the answer | Writing the answer at OpenAI: GPT-5.6-Luna, through your ChatGPT plan | 7 s | GPT-5.6-Luna · 7 s · wrote through your ChatGPT plan",
+     "sent": [
+      "the task, and who the agent is",
+      "Sample introduction"
+     ]
+    }
+   }
+  ],
+  "pictures": {
+   "13_opened_again_review.png": {
+    "drawn by the window": true,
+    "share in the page's own colours": 0.94,
+    "share that is dark": 0.97,
+    "kept": true
+   },
+   "14_opened_again_operations.png": {
+    "drawn by the window": true,
+    "share in the page's own colours": 0.91,
+    "share that is dark": 0.97,
+    "kept": true
+   }
+  },
+  "checks": {
+   "1. opened again": {
+    "Writer": {
+     "id": "3c701l5u",
+     "name": "Writer",
+     "model": "local",
+     "on": null,
+     "label": "On this computer"
+    },
+    "Research Analyst": {
+     "id": "0u366f6l",
+     "name": "Research Analyst",
+     "model": "codex:gpt-5.6-luna",
+     "on": {
+      "name": "GPT-5.6-Luna",
+      "plan": "your ChatGPT plan",
+      "company": "OpenAI"
+     },
+     "label": "GPT-5.6-Luna · your ChatGPT plan"
+    },
+    "Writer's first run": {
+     "state": "review",
+     "way": "text",
+     "model": "GPT-5.6-Luna",
+     "plan": {
+      "model": "GPT-5.6-Luna",
+      "plan": "your ChatGPT plan",
+      "company": "OpenAI",
+      "app": "Codex",
+      "key": "codex:gpt-5.6-luna",
+      "calls": 1,
+      "read": 13298,
+      "written": 140,
+      "sent": [
+       "the task, and who the agent is",
+       "Sample introduction"
+      ]
+     },
+     "seconds": 7,
+     "cause": "",
+     "error": "",
+     "said": "",
+     "steps": [
+      "Read the note Sample introduction",
+      "Writing the answer at OpenAI: GPT-5.6-Luna, through your ChatGPT plan"
+     ],
+     "sources": [],
+     "words": 44
+    },
+    "the studies' run": {
+     "model": "GPT-5.6-Luna",
+     "plan": "your ChatGPT plan",
+     "company": "OpenAI",
+     "app": "Codex",
+     "key": "codex:gpt-5.6-luna",
+     "calls": 1,
+     "read": 13536,
+     "written": 91,
+     "sent": [
+      "the task, and who the agent is",
+      "the passages it answers from, of study-a.txt, study-b.txt"
+     ]
+    },
+    "review": [
+     "the task, and who the agent is",
+     "Sample introduction"
+    ],
+    "the plan's card": "Signed in · off",
+    "plans.json": {
+     "used": []
+    },
+    "holds": true
+   },
+   "2. no error on the page, and nothing was asked of the plan": {
+    "errors": [],
+    "started": 0,
+    "holds": true
+   }
+  },
+  "opened on": "home",
+  "errors on the page": [],
+  "every check holds": true,
+  "answers asked of the plan's app": 0
+ }
+}

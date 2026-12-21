@@ -1,0 +1,287 @@
+{
+ "set": "ledger",
+ "firsts": [
+  {
+   "case": "bills",
+   "config": "analyst",
+   "run": "bills.analyst.0",
+   "ended": "Finished",
+   "replayed": "reproduced",
+   "old_reads": 1574,
+   "new_reads": 1574,
+   "differs": false,
+   "notes": []
+  },
+  {
+   "case": "bills",
+   "config": "scout",
+   "run": "bills.scout.0",
+   "ended": "Finished",
+   "replayed": "reproduced",
+   "old_reads": 1130,
+   "new_reads": 459,
+   "differs": true,
+   "notes": [
+    "fewer",
+    "estimate"
+   ]
+  },
+  {
+   "case": "bills",
+   "config": "writer",
+   "run": "bills.writer.0",
+   "ended": "Finished",
+   "replayed": "reproduced",
+   "old_reads": 419,
+   "new_reads": 419,
+   "differs": false,
+   "notes": []
+  },
+  {
+   "case": "closing",
+   "config": "analyst",
+   "run": "closing.analyst.0",
+   "ended": "Finished",
+   "replayed": "reproduced",
+   "old_reads": 574,
+   "new_reads": 574,
+   "differs": false,
+   "notes": []
+  },
+  {
+   "case": "closing",
+   "config": "scout",
+   "run": "closing.scout.0",
+   "ended": "Finished",
+   "replayed": "reproduced",
+   "old_reads": 704,
+   "new_reads": 389,
+   "differs": true,
+   "notes": [
+    "fewer",
+    "coffee"
+   ]
+  },
+  {
+   "case": "closing",
+   "config": "writer",
+   "run": "closing.writer.0",
+   "ended": "Finished",
+   "replayed": "reproduced",
+   "old_reads": 826,
+   "new_reads": 826,
+   "differs": false,
+   "notes": []
+  },
+  {
+   "case": "email",
+   "config": "writer-inline",
+   "run": "email.writer-inline.0",
+   "ended": "Failed",
+   "replayed": "reproduced"
+  },
+  {
+   "case": "email",
+   "config": "writer",
+   "run": "email.writer.0",
+   "ended": "Finished",
+   "replayed": "reproduced",
+   "old_reads": 439,
+   "new_reads": 439,
+   "differs": false,
+   "notes": []
+  },
+  {
+   "case": "handbook",
+   "config": "analyst",
+   "run": "handbook.analyst.0",
+   "ended": "Finished",
+   "replayed": "reproduced",
+   "old_reads": 599,
+   "new_reads": 362,
+   "differs": true,
+   "notes": [
+    "empty",
+    "numbers"
+   ]
+  },
+  {
+   "case": "handbook",
+   "config": "scout",
+   "run": "handbook.scout.0",
+   "ended": "Finished",
+   "replayed": "reproduced",
+   "old_reads": 973,
+   "new_reads": 448,
+   "differs": true,
+   "notes": [
+    "training",
+    "colon"
+   ]
+  },
+  {
+   "case": "handbook",
+   "config": "writer",
+   "run": "handbook.writer.0",
+   "ended": "Finished",
+   "replayed": "reproduced",
+   "old_reads": 643,
+   "new_reads": 463,
+   "differs": true,
+   "notes": [
+    "shorter",
+    "main"
+   ]
+  },
+  {
+   "case": "repair",
+   "config": "analyst",
+   "run": "repair.analyst.0",
+   "ended": "Finished",
+   "replayed": "reproduced",
+   "old_reads": 2000,
+   "new_reads": 2000,
+   "differs": false,
+   "notes": []
+  },
+  {
+   "case": "repair",
+   "config": "scout",
+   "run": "repair.scout.0",
+   "ended": "Finished",
+   "replayed": "reproduced",
+   "old_reads": 869,
+   "new_reads": 146,
+   "differs": true,
+   "notes": [
+    "invoice",
+    "deposit"
+   ]
+  },
+  {
+   "case": "repair",
+   "config": "writer",
+   "run": "repair.writer.0",
+   "ended": "Finished",
+   "replayed": "reproduced",
+   "old_reads": 2000,
+   "new_reads": 2000,
+   "differs": false,
+   "notes": []
+  },
+  {
+   "case": "style",
+   "config": "analyst",
+   "run": "style.analyst.0",
+   "ended": "Finished",
+   "replayed": "reproduced",
+   "old_reads": 450,
+   "new_reads": 450,
+   "differs": false,
+   "notes": []
+  },
+  {
+   "case": "style",
+   "config": "writer",
+   "run": "style.writer.0",
+   "ended": "Finished",
+   "replayed": "reproduced",
+   "old_reads": 532,
+   "new_reads": 532,
+   "differs": false,
+   "notes": []
+  },
+  {
+   "case": "suppliers",
+   "config": "analyst",
+   "run": "suppliers.analyst.0",
+   "ended": "Finished",
+   "replayed": "reproduced",
+   "old_reads": 586,
+   "new_reads": 80,
+   "differs": true,
+   "notes": [
+    "others",
+    "business"
+   ]
+  },
+  {
+   "case": "suppliers",
+   "config": "scout",
+   "run": "suppliers.scout.0",
+   "ended": "Finished",
+   "replayed": "reproduced",
+   "old_reads": 769,
+   "new_reads": 382,
+   "differs": true,
+   "notes": [
+    "dale",
+    "shorter"
+   ]
+  },
+  {
+   "case": "suppliers",
+   "config": "writer",
+   "run": "suppliers.writer.0",
+   "ended": "Failed",
+   "replayed": "reproduced"
+  },
+  {
+   "case": "trip",
+   "config": "analyst",
+   "run": "trip.analyst.0",
+   "ended": "Finished",
+   "replayed": "reproduced",
+   "old_reads": 1091,
+   "new_reads": 887,
+   "differs": true,
+   "notes": [
+    "shorter",
+    "from"
+   ]
+  },
+  {
+   "case": "trip",
+   "config": "scout",
+   "run": "trip.scout.0",
+   "ended": "Finished",
+   "replayed": "reproduced",
+   "old_reads": 1183,
+   "new_reads": 255,
+   "differs": true,
+   "notes": [
+    "fee",
+    "tax"
+   ]
+  },
+  {
+   "case": "trip",
+   "config": "writer",
+   "run": "trip.writer.0",
+   "ended": "Finished",
+   "replayed": "reproduced",
+   "old_reads": 461,
+   "new_reads": 461,
+   "differs": false,
+   "notes": []
+  },
+  {
+   "case": "wardsweb",
+   "config": "scout",
+   "run": "wardsweb.scout.0",
+   "ended": "Finished",
+   "replayed": "reproduced",
+   "old_reads": 1206,
+   "new_reads": 289,
+   "differs": true,
+   "notes": [
+    "eastholme",
+    "three"
+   ]
+  }
+ ],
+ "runs_planned": {
+  "main": 66,
+  "none": 22
+ }
+}

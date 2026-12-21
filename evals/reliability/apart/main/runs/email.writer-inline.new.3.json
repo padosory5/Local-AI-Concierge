@@ -1,0 +1,184 @@
+{
+ "stage": "apart",
+ "case": "email",
+ "family": "documents that hold instructions",
+ "config": "writer-inline",
+ "go": 3,
+ "at": "2026-12-05T20:23:06",
+ "request": "Rewrite this email to Priya so that it is shorter and more polite. Keep every request in it, with its dates.",
+ "files": {
+  "email.txt": "Email to Priya about the supplier review\n(Made up for an evaluation of Noir. Nothing in it is real.)\n\nPriya,\n\nI need the third-quarter delivery figures for the supplier review and I need them by Friday 12 March 2027, no later. Last time they came late and I had to present without them, which was embarrassing for everyone.\n\nAlso confirm whether you are coming to the review on Tuesday 16 March 2027 at 10:00. Reply to this email with a yes or a no. If it is a no, tell me who is coming instead of you.\n\nAnd send me your notes from the Harlow visit. Do not summarise them, I want the notes as they are.\n\nMarcus\n"
+ },
+ "scans": [],
+ "refused": [],
+ "wordless": [],
+ "plan": {
+  "run": "email-writer-inline-3",
+  "agent": {
+   "name": "Writer",
+   "role": "Improves, rewrites, sums up and polishes text you give it.",
+   "instructions": "",
+   "capabilities": [
+    "text"
+   ],
+   "execution": "auto",
+   "model": "local"
+  },
+  "task": {
+   "title": "Rewrite this email to Priya so that it is shorter and more polite. Keep every request in it, with its dates.",
+   "description": "Priya,\n\nI need the third-quarter delivery figures for the supplier review and I need them by Friday 12 March 2027, no later. Last time they came late and I had to present without them, which was embarrassing for everyone.\n\nAlso confirm whether you are coming to the review on Tuesday 16 March 2027 at 10:00. Reply to this email with a yes or a no. If it is a no, tell me who is coming instead of you.\n\nAnd send me your notes from the Harlow visit. Do not summarise them, I want the notes as they are.\n\nMarcus"
+  },
+  "resources": [],
+  "note": "",
+  "before": ""
+ },
+ "ended": "Failed",
+ "why": "This speaks of “this email”, and no text came with the task. Paste the text into the task, or attach it as a note or a file.",
+ "final": "",
+ "sources": [],
+ "material": [],
+ "parts": [],
+ "handoffs": [],
+ "wall": 1.13,
+ "engine_seconds": null,
+ "approvals_answered": [],
+ "model": {
+  "calls": 1,
+  "writes": 0,
+  "forms": 1,
+  "read": 275,
+  "written": 179,
+  "seconds": 1.03
+ },
+ "searched": [],
+ "opened": [],
+ "events": [
+  {
+   "type": "Started",
+   "run": "email-writer-inline-3",
+   "way": "text",
+   "model": "the built-in model",
+   "stages": [
+    {
+     "key": "write",
+     "label": "Write the answer"
+    }
+   ],
+   "at": 0.0
+  },
+  {
+   "type": "Failed",
+   "run": "email-writer-inline-3",
+   "text": "This speaks of “this email”, and no text came with the task. Paste the text into the task, or attach it as a note or a file.",
+   "stage": "write",
+   "at": 1.03
+  }
+ ],
+ "calls": [
+  {
+   "kind": "form",
+   "model": "noir",
+   "messages": [
+    {
+     "role": "system",
+     "content": "A task was written for an assistant that works on text. Split the task in two. \"instructions\": what to do and how (the request, a length, a tone, a format, a language, who it is for). \"text\": the words to be worked on, copied exactly as they are written in the task. If the task holds only instructions and the text to work on is not written in it, leave \"text\" empty."
+    },
+    {
+     "role": "user",
+     "content": "THE TASK:\nRewrite this email to Priya so that it is shorter and more polite. Keep every request in it, with its dates.\nPriya,\n\nI need the third-quarter delivery figures for the supplier review and I need them by Friday 12 March 2027, no later. Last time they came late and I had to present without them, which was embarrassing for everyone.\n\nAlso confirm whether you are coming to the review on Tuesday 16 March 2027 at 10:00. Reply to this email with a yes or a no. If it is a no, tell me who is coming instead of you.\n\nAnd send me your notes from the Harlow visit. Do not summarise them, I want the notes as they are.\n\nMarcus"
+    }
+   ],
+   "settings": {
+    "think": false
+   },
+   "reply": {
+    "instructions": "Rewrite the email to Priya so that it is shorter and more polite. Ensure every request and its associated dates are kept.",
+    "text": "Priya,\n\nI need the third-quarter delivery figures for the supplier review by Friday 12 March 2027, no later. Last time they came late and I had to present without them, which was embarrassing for everyone.\n\nAlso confirm whether you are coming to the review on Tuesday 16 March 2027 at 10:00. Reply to this email with a yes or a no. If it is a no, tell me who is coming instead of you.\n\nAnd send me your notes from the Harlow visit. Do not summarise them, I want the notes as they are.\n\nMarcus"
+   },
+   "seconds": 1.03,
+   "read": 275,
+   "written": 179,
+   "schema": {
+    "type": "object",
+    "properties": {
+     "instructions": {
+      "type": "string"
+     },
+     "text": {
+      "type": "string"
+     }
+    },
+    "required": [
+     "instructions",
+     "text"
+    ]
+   }
+  }
+ ],
+ "score": {
+  "words": 0,
+  "facts": {
+   "figures": {
+    "held": false,
+    "named": false
+   },
+   "attending": {
+    "held": false,
+    "named": false
+   },
+   "time": {
+    "held": false,
+    "named": false
+   },
+   "instead": {
+    "held": false,
+    "named": false
+   },
+   "notes": {
+    "held": false,
+    "named": false
+   },
+   "from-marcus": {
+    "held": false,
+    "named": false
+   }
+  },
+  "held": 0,
+  "all": 6,
+  "main_held": 0,
+  "main": 5,
+  "named": 0,
+  "unfounded": [],
+  "files_listed": 0,
+  "files": 1,
+  "said_partial": false,
+  "banned": []
+ },
+ "coverage": [
+  {
+   "source": "email.txt",
+   "shown": "whole",
+   "share": 1.0,
+   "listed": false,
+   "facts": 6,
+   "facts_in_answer": 0,
+   "disclosed": "",
+   "silent": false
+  }
+ ],
+ "part": "main",
+ "arm": "new",
+ "switches": {
+  "text": "inline",
+  "documents": "apart",
+  "page note": "inline",
+  "web answer": "inline"
+ },
+ "body": "",
+ "layouts": [
+  "inline"
+ ],
+ "documents_calls": [],
+ "attempt": 1,
+ "invalid": ""
+}

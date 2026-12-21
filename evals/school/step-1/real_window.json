@@ -1,0 +1,1317 @@
+{
+ "home": "C:\\Users\\pados\\AppData\\Local\\Temp\\noir-school-step-1-ump6azof",
+ "the stand-in Canvas": "http://127.0.0.1:52025",
+ "first": {
+  "part": "first",
+  "steps": [
+   {
+    "what": "Connections in the side list",
+    "seen": "pressed"
+   },
+   {
+    "what": "the page",
+    "seen": [
+     {
+      "name": "Canvas",
+      "status": "Not connected",
+      "facts": [
+       "Leaves this computer | Requests go to your school's Canvas and nowhere else. Nothing of yours is sent to it, and nothing there is changed."
+      ],
+      "said": [
+       "What is due in your courses, from your school's Canvas."
+      ],
+      "buttons": [
+       "Connect Canvas"
+      ]
+     }
+    ]
+   },
+   {
+    "what": "Connect Canvas",
+    "seen": "pressed"
+   },
+   {
+    "what": "the form",
+    "seen": {
+     "title": "Connect Canvas",
+     "ways": [
+      "Access token (chosen)",
+      "Calendar link"
+     ],
+     "fields": [
+      {
+       "label": "Your school's Canvas address",
+       "hint": "What the address bar shows when you are in Canvas.",
+       "box": "text",
+       "filled": ""
+      },
+      {
+       "label": "Access token",
+       "hint": "In Canvas: Account, Settings, New access token. Kept in this computer's password store, never in a file.",
+       "box": "password",
+       "filled": false
+      }
+     ],
+     "facts": [
+      "Noir reads | What has a date in your courses, from two weeks back to four weeks on, and whether you handed each thing in.",
+      "Leaves this computer | Requests go to your school's Canvas and nowhere else. Nothing of yours is sent to it, and nothing there is changed."
+     ],
+     "said": [
+      "For your own account while Noir is being tried out. Canvas asks an app made for other people to use its sign-in instead, which isn't built yet."
+     ],
+     "buttons": [
+      "Cancel",
+      "Connect"
+     ]
+    }
+   },
+   {
+    "what": "Connect, with a wrong token",
+    "seen": "pressed"
+   },
+   {
+    "what": "the form after it",
+    "seen": {
+     "title": "Connect Canvas",
+     "ways": [
+      "Access token (chosen)",
+      "Calendar link"
+     ],
+     "fields": [
+      {
+       "label": "Your school's Canvas address",
+       "hint": "What the address bar shows when you are in Canvas.",
+       "box": "text",
+       "filled": "http://127.0.0.1:52025"
+      },
+      {
+       "label": "Access token",
+       "hint": "In Canvas: Account, Settings, New access token. Kept in this computer's password store, never in a file.",
+       "box": "password",
+       "filled": true
+      }
+     ],
+     "facts": [
+      "Noir reads | What has a date in your courses, from two weeks back to four weeks on, and whether you handed each thing in.",
+      "Leaves this computer | Requests go to your school's Canvas and nowhere else. Nothing of yours is sent to it, and nothing there is changed."
+     ],
+     "said": [
+      "For your own account while Noir is being tried out. Canvas asks an app made for other people to use its sign-in instead, which isn't built yet.",
+      "Canvas didn't accept that token. It may have been deleted or have run out: make a new one in Canvas, under Account, Settings, New access token."
+     ],
+     "buttons": [
+      "Cancel",
+      "Connect"
+     ]
+    }
+   },
+   {
+    "what": "Connect, with the token the stand-in accepts",
+    "seen": "pressed"
+   },
+   {
+    "what": "the page",
+    "seen": [
+     {
+      "name": "Canvas",
+      "status": "Connected",
+      "facts": [
+       "Connected by | Access token · 127.0.0.1:52025",
+       "Noir reads | What has a date in your courses, from two weeks back to four weeks on, and whether you handed each thing in.",
+       "Leaves this computer | Requests go to your school's Canvas and nowhere else. Nothing of yours is sent to it, and nothing there is changed.",
+       "Last read | 20:01 · 8 things with a date"
+      ],
+      "said": [],
+      "buttons": [
+       "Read again",
+       "Change",
+       "Disconnect"
+      ]
+     }
+    ]
+   },
+   {
+    "what": "Due on Home",
+    "seen": {
+     "head": "Due | 5 to do | Canvas · read 20:01",
+     "groups": [
+      {
+       "label": "Overdue",
+       "rows": [
+        {
+         "title": "Lab report 3",
+         "tag": "Missing",
+         "tagIs": "due-tag need",
+         "sub": "BIO 201 · was due Thu 23:59",
+         "faint": false,
+         "open": true
+        }
+       ]
+      },
+      {
+       "label": "Today",
+       "rows": [
+        {
+         "title": "Problem set 9",
+         "tag": "Not handed in",
+         "tagIs": "due-tag",
+         "sub": "MATH 240 · 23:59",
+         "faint": false,
+         "open": true
+        }
+       ]
+      },
+      {
+       "label": "Next 7 days",
+       "rows": [
+        {
+         "title": "Reading response",
+         "tag": "Handed in",
+         "tagIs": "due-tag ok",
+         "sub": "ENGL 110 · Mon 17:00",
+         "faint": true,
+         "open": true
+        },
+        {
+         "title": "Quiz 6",
+         "tag": "Not handed in",
+         "tagIs": "due-tag",
+         "sub": "BIO 201 · Tue 14:00",
+         "faint": false,
+         "open": true
+        },
+        {
+         "title": "Midterm review session",
+         "tag": "",
+         "tagIs": "",
+         "sub": "MATH 240 · Wed 10:00",
+         "faint": false,
+         "open": true
+        },
+        {
+         "title": "Essay draft",
+         "tag": "Not handed in",
+         "tagIs": "due-tag",
+         "sub": "ENGL 110 · Thu 23:59",
+         "faint": false,
+         "open": true
+        }
+       ]
+      }
+     ],
+     "said": [],
+     "more": "and 2 more after that"
+    }
+   },
+   {
+    "what": "and 2 more after that",
+    "seen": "pressed"
+   },
+   {
+    "what": "Read again on the Due panel, with the stand-in down",
+    "seen": "pressed"
+   },
+   {
+    "what": "Due on Home",
+    "seen": {
+     "head": "Due | 5 to do | Canvas · read 20:01",
+     "groups": [
+      {
+       "label": "Overdue",
+       "rows": [
+        {
+         "title": "Lab report 3",
+         "tag": "Missing",
+         "tagIs": "due-tag need",
+         "sub": "BIO 201 · was due Thu 23:59",
+         "faint": false,
+         "open": true
+        }
+       ]
+      },
+      {
+       "label": "Today",
+       "rows": [
+        {
+         "title": "Problem set 9",
+         "tag": "Not handed in",
+         "tagIs": "due-tag",
+         "sub": "MATH 240 · 23:59",
+         "faint": false,
+         "open": true
+        }
+       ]
+      },
+      {
+       "label": "Next 7 days",
+       "rows": [
+        {
+         "title": "Reading response",
+         "tag": "Handed in",
+         "tagIs": "due-tag ok",
+         "sub": "ENGL 110 · Mon 17:00",
+         "faint": true,
+         "open": true
+        },
+        {
+         "title": "Quiz 6",
+         "tag": "Not handed in",
+         "tagIs": "due-tag",
+         "sub": "BIO 201 · Tue 14:00",
+         "faint": false,
+         "open": true
+        },
+        {
+         "title": "Midterm review session",
+         "tag": "",
+         "tagIs": "",
+         "sub": "MATH 240 · Wed 10:00",
+         "faint": false,
+         "open": true
+        },
+        {
+         "title": "Essay draft",
+         "tag": "Not handed in",
+         "tagIs": "due-tag",
+         "sub": "ENGL 110 · Thu 23:59",
+         "faint": false,
+         "open": true
+        }
+       ]
+      },
+      {
+       "label": "Later",
+       "rows": [
+        {
+         "title": "Final project proposal",
+         "tag": "Not handed in",
+         "tagIs": "due-tag",
+         "sub": "BIO 201 · Thu 31 Dec, 23:59",
+         "faint": false,
+         "open": true
+        },
+        {
+         "title": "Winter reading list",
+         "tag": "Not handed in",
+         "tagIs": "due-tag",
+         "sub": "ENGL 110 · Fri 8 Jan, 09:00",
+         "faint": false,
+         "open": true
+        }
+       ]
+      }
+     ],
+     "said": [
+      "Canvas at 127.0.0.1:52025 is having trouble right now. Noir will try again later. This is what was read 20:01."
+     ],
+     "more": "Show less"
+    }
+   },
+   {
+    "what": "Due on Home, with no button pressed",
+    "seen": {
+     "head": "Due | 4 to do | Canvas · read 20:01",
+     "groups": [
+      {
+       "label": "Overdue",
+       "rows": [
+        {
+         "title": "Lab report 3",
+         "tag": "Missing",
+         "tagIs": "due-tag need",
+         "sub": "BIO 201 · was due Thu 23:59",
+         "faint": false,
+         "open": true
+        }
+       ]
+      },
+      {
+       "label": "Today",
+       "rows": [
+        {
+         "title": "Problem set 9",
+         "tag": "Handed in",
+         "tagIs": "due-tag ok",
+         "sub": "MATH 240 · 23:59",
+         "faint": true,
+         "open": true
+        }
+       ]
+      },
+      {
+       "label": "Next 7 days",
+       "rows": [
+        {
+         "title": "Reading response",
+         "tag": "Handed in",
+         "tagIs": "due-tag ok",
+         "sub": "ENGL 110 · Mon 17:00",
+         "faint": true,
+         "open": true
+        },
+        {
+         "title": "Quiz 6",
+         "tag": "Not handed in",
+         "tagIs": "due-tag",
+         "sub": "BIO 201 · Tue 14:00",
+         "faint": false,
+         "open": true
+        },
+        {
+         "title": "Midterm review session",
+         "tag": "",
+         "tagIs": "",
+         "sub": "MATH 240 · Wed 10:00",
+         "faint": false,
+         "open": true
+        },
+        {
+         "title": "Essay draft",
+         "tag": "Not handed in",
+         "tagIs": "due-tag",
+         "sub": "ENGL 110 · Thu 23:59",
+         "faint": false,
+         "open": true
+        }
+       ]
+      },
+      {
+       "label": "Later",
+       "rows": [
+        {
+         "title": "Final project proposal",
+         "tag": "Not handed in",
+         "tagIs": "due-tag",
+         "sub": "BIO 201 · Thu 31 Dec, 23:59",
+         "faint": false,
+         "open": true
+        },
+        {
+         "title": "Winter reading list",
+         "tag": "Not handed in",
+         "tagIs": "due-tag",
+         "sub": "ENGL 110 · Fri 8 Jan, 09:00",
+         "faint": false,
+         "open": true
+        }
+       ]
+      }
+     ],
+     "said": [],
+     "more": "Show less"
+    }
+   },
+   {
+    "what": "Change",
+    "seen": "pressed"
+   },
+   {
+    "what": "the form for a calendar link",
+    "seen": {
+     "title": "Connect Canvas",
+     "ways": [
+      "Access token",
+      "Calendar link (chosen)"
+     ],
+     "fields": [
+      {
+       "label": "Calendar feed link",
+       "hint": "In Canvas: Calendar, then Calendar Feed. Kept in this computer's password store: whoever holds the link can read your calendar.",
+       "box": "password",
+       "filled": false
+      }
+     ],
+     "facts": [
+      "Noir reads | The dates in your Canvas calendar, from two weeks back to four weeks on.",
+      "Leaves this computer | Requests go to your school's Canvas and nowhere else. Nothing of yours is sent to it, and nothing there is changed."
+     ],
+     "said": [
+      "Dates only: a calendar link can't tell Noir what you have handed in."
+     ],
+     "buttons": [
+      "Cancel",
+      "Connect"
+     ]
+    }
+   },
+   {
+    "what": "Connect",
+    "seen": "pressed"
+   },
+   {
+    "what": "Due on Home, from the calendar link",
+    "seen": {
+     "head": "Due | 5 to do | Canvas · read 20:01",
+     "groups": [
+      {
+       "label": "Today",
+       "rows": [
+        {
+         "title": "Problem set 9",
+         "tag": "",
+         "tagIs": "",
+         "sub": "MATH 240 · 23:59",
+         "faint": false,
+         "open": true
+        }
+       ]
+      },
+      {
+       "label": "Next 7 days",
+       "rows": [
+        {
+         "title": "Reading response",
+         "tag": "",
+         "tagIs": "",
+         "sub": "ENGL 110 · Mon 17:00",
+         "faint": false,
+         "open": true
+        },
+        {
+         "title": "Quiz 6",
+         "tag": "",
+         "tagIs": "",
+         "sub": "BIO 201 · Tue 14:00",
+         "faint": false,
+         "open": true
+        },
+        {
+         "title": "Midterm review session",
+         "tag": "",
+         "tagIs": "",
+         "sub": "MATH 240 · Wed 10:00",
+         "faint": false,
+         "open": true
+        },
+        {
+         "title": "Essay draft",
+         "tag": "",
+         "tagIs": "",
+         "sub": "ENGL 110 · Thu 23:59",
+         "faint": false,
+         "open": true
+        }
+       ]
+      },
+      {
+       "label": "Later",
+       "rows": [
+        {
+         "title": "Final project proposal",
+         "tag": "",
+         "tagIs": "",
+         "sub": "BIO 201 · Thu 31 Dec, 23:59",
+         "faint": false,
+         "open": true
+        },
+        {
+         "title": "Winter reading list",
+         "tag": "",
+         "tagIs": "",
+         "sub": "ENGL 110 · Fri 8 Jan, 09:00",
+         "faint": false,
+         "open": true
+        }
+       ]
+      }
+     ],
+     "said": [
+      "A calendar link gives dates only: Noir can't tell what you have handed in."
+     ],
+     "more": "Show less"
+    }
+   }
+  ],
+  "pictures": {
+   "1_connections_nothing_connected.png": {
+    "drawn by the window": true,
+    "share in the page's own colours": 0.96,
+    "share that is dark": 0.99,
+    "kept": true
+   },
+   "2_connect_canvas_form.png": {
+    "drawn by the window": true,
+    "share in the page's own colours": 0.18,
+    "share that is dark": 0.98,
+    "kept": true
+   },
+   "3_connections_connected.png": {
+    "drawn by the window": true,
+    "share in the page's own colours": 0.96,
+    "share that is dark": 0.99,
+    "kept": true
+   },
+   "4_home_due.png": {
+    "drawn by the window": true,
+    "share in the page's own colours": 0.95,
+    "share that is dark": 0.98,
+    "kept": true
+   },
+   "5_operations_due_count.png": {
+    "drawn by the window": true,
+    "share in the page's own colours": 0.95,
+    "share that is dark": 0.98,
+    "kept": true
+   },
+   "6_home_due_canvas_down.png": {
+    "drawn by the window": true,
+    "share in the page's own colours": 0.95,
+    "share that is dark": 0.98,
+    "kept": true
+   },
+   "7_home_due_calendar_link.png": {
+    "drawn by the window": true,
+    "share in the page's own colours": 0.95,
+    "share that is dark": 0.98,
+    "kept": true
+   }
+  },
+  "checks": {
+   "1. nothing connected": {
+    "Due on Home": null,
+    "count on Operations": "",
+    "asked of the stand-in": 0,
+    "file": null,
+    "holds": true
+   },
+   "2. the page": {
+    "route": "connections",
+    "cards": [
+     {
+      "name": "Canvas",
+      "status": "Not connected",
+      "facts": [
+       "Leaves this computer | Requests go to your school's Canvas and nowhere else. Nothing of yours is sent to it, and nothing there is changed."
+      ],
+      "said": [
+       "What is due in your courses, from your school's Canvas."
+      ],
+      "buttons": [
+       "Connect Canvas"
+      ]
+     }
+    ],
+    "holds": true
+   },
+   "3. the form": {
+    "form": {
+     "title": "Connect Canvas",
+     "ways": [
+      "Access token (chosen)",
+      "Calendar link"
+     ],
+     "fields": [
+      {
+       "label": "Your school's Canvas address",
+       "hint": "What the address bar shows when you are in Canvas.",
+       "box": "text",
+       "filled": ""
+      },
+      {
+       "label": "Access token",
+       "hint": "In Canvas: Account, Settings, New access token. Kept in this computer's password store, never in a file.",
+       "box": "password",
+       "filled": false
+      }
+     ],
+     "facts": [
+      "Noir reads | What has a date in your courses, from two weeks back to four weeks on, and whether you handed each thing in.",
+      "Leaves this computer | Requests go to your school's Canvas and nowhere else. Nothing of yours is sent to it, and nothing there is changed."
+     ],
+     "said": [
+      "For your own account while Noir is being tried out. Canvas asks an app made for other people to use its sign-in instead, which isn't built yet."
+     ],
+     "buttons": [
+      "Cancel",
+      "Connect"
+     ]
+    },
+    "holds": true
+   },
+   "4. a wrong token": {
+    "said": "Canvas didn't accept that token. It may have been deleted or have run out: make a new one in Canvas, under Account, Settings, New access token.",
+    "asked": [
+     {
+      "path": "/api/v1/courses",
+      "token": "wrong",
+      "page": ""
+     }
+    ],
+    "password store": [],
+    "file": null,
+    "holds": true
+   },
+   "5. connected": {
+    "toast": "Canvas is connected: 3 courses.",
+    "card": {
+     "name": "Canvas",
+     "status": "Connected",
+     "facts": [
+      "Connected by | Access token · 127.0.0.1:52025",
+      "Noir reads | What has a date in your courses, from two weeks back to four weeks on, and whether you handed each thing in.",
+      "Leaves this computer | Requests go to your school's Canvas and nowhere else. Nothing of yours is sent to it, and nothing there is changed.",
+      "Last read | 20:01 · 8 things with a date"
+     ],
+     "said": [],
+     "buttons": [
+      "Read again",
+      "Change",
+      "Disconnect"
+     ]
+    },
+    "asked": [
+     {
+      "path": "/api/v1/courses",
+      "token": "right",
+      "page": ""
+     },
+     {
+      "path": "/api/v1/planner/items",
+      "token": "right",
+      "page": ""
+     },
+     {
+      "path": "/api/v1/planner/items",
+      "token": "right",
+      "page": "2"
+     },
+     {
+      "path": "/api/v1/courses",
+      "token": "right",
+      "page": ""
+     }
+    ],
+    "password store": [
+     "canvas:token"
+    ],
+    "file": {
+     "version": 1,
+     "connections": {
+      "canvas": {
+       "way": "token",
+       "values": {
+        "address": "http://127.0.0.1:52025"
+       },
+       "since": "2026-12-20T04:01:00Z",
+       "found": "3 courses",
+       "checked": "2026-12-20T04:01:00Z",
+       "error": "",
+       "items": [
+        {
+         "id": "canvas:assignment:1",
+         "source": "canvas",
+         "title": "Lab report 3",
+         "course": "BIO 201",
+         "due": "2026-12-18T07:59:00Z",
+         "day": false,
+         "kind": "assignment",
+         "link": "http://127.0.0.1:52025/courses/1/assignments/1",
+         "state": "missing"
+        },
+        {
+         "id": "canvas:assignment:2",
+         "source": "canvas",
+         "title": "Problem set 9",
+         "course": "MATH 240",
+         "due": "2026-12-20T07:59:00Z",
+         "day": false,
+         "kind": "assignment",
+         "link": "http://127.0.0.1:52025/courses/2/assignments/2",
+         "state": "not_handed_in"
+        },
+        {
+         "id": "canvas:assignment:3",
+         "source": "canvas",
+         "title": "Reading response",
+         "course": "ENGL 110",
+         "due": "2026-12-22T01:00:00Z",
+         "day": false,
+         "kind": "assignment",
+         "link": "http://127.0.0.1:52025/courses/3/assignments/3",
+         "state": "handed_in"
+        },
+        {
+         "id": "canvas:quiz:4",
+         "source": "canvas",
+         "title": "Quiz 6",
+         "course": "BIO 201",
+         "due": "2026-12-22T22:00:00Z",
+         "day": false,
+         "kind": "quiz",
+         "link": "http://127.0.0.1:52025/courses/1/assignments/4",
+         "state": "not_handed_in"
+        },
+        {
+         "id": "canvas:calendar_event:6",
+         "source": "canvas",
+         "title": "Midterm review session",
+         "course": "MATH 240",
+         "due": "2026-12-23T18:00:00Z",
+         "day": false,
+         "kind": "event",
+         "link": "http://127.0.0.1:52025/courses/2/assignments/6",
+         "state": ""
+        },
+        {
+         "id": "canvas:assignment:5",
+         "source": "canvas",
+         "title": "Essay draft",
+         "course": "ENGL 110",
+         "due": "2026-12-25T07:59:00Z",
+         "day": false,
+         "kind": "assignment",
+         "link": "http://127.0.0.1:52025/courses/3/assignments/5",
+         "state": "not_handed_in"
+        },
+        {
+         "id": "canvas:assignment:7",
+         "source": "canvas",
+         "title": "Final project proposal",
+         "course": "BIO 201",
+         "due": "2027-01-01T07:59:00Z",
+         "day": false,
+         "kind": "assignment",
+         "link": "http://127.0.0.1:52025/courses/1/assignments/7",
+         "state": "not_handed_in"
+        },
+        {
+         "id": "canvas:assignment:8",
+         "source": "canvas",
+         "title": "Winter reading list",
+         "course": "ENGL 110",
+         "due": "2027-01-08T17:00:00Z",
+         "day": false,
+         "kind": "assignment",
+         "link": "http://127.0.0.1:52025/courses/3/assignments/8",
+         "state": "not_handed_in"
+        }
+       ]
+      }
+     }
+    },
+    "the token on disk": {
+     "NoirAgents/connections.json": {
+      "token": false,
+      "link": false
+     },
+     "NoirAgents/workspace.json": {
+      "token": false,
+      "link": false
+     }
+    },
+    "the token in the page": {
+     "told": false,
+     "page": false,
+     "workspace": false
+    },
+    "holds": true
+   },
+   "6. Home": {
+    "due": {
+     "head": "Due | 5 to do | Canvas · read 20:01",
+     "groups": [
+      {
+       "label": "Overdue",
+       "rows": [
+        {
+         "title": "Lab report 3",
+         "tag": "Missing",
+         "tagIs": "due-tag need",
+         "sub": "BIO 201 · was due Thu 23:59",
+         "faint": false,
+         "open": true
+        }
+       ]
+      },
+      {
+       "label": "Today",
+       "rows": [
+        {
+         "title": "Problem set 9",
+         "tag": "Not handed in",
+         "tagIs": "due-tag",
+         "sub": "MATH 240 · 23:59",
+         "faint": false,
+         "open": true
+        }
+       ]
+      },
+      {
+       "label": "Next 7 days",
+       "rows": [
+        {
+         "title": "Reading response",
+         "tag": "Handed in",
+         "tagIs": "due-tag ok",
+         "sub": "ENGL 110 · Mon 17:00",
+         "faint": true,
+         "open": true
+        },
+        {
+         "title": "Quiz 6",
+         "tag": "Not handed in",
+         "tagIs": "due-tag",
+         "sub": "BIO 201 · Tue 14:00",
+         "faint": false,
+         "open": true
+        },
+        {
+         "title": "Midterm review session",
+         "tag": "",
+         "tagIs": "",
+         "sub": "MATH 240 · Wed 10:00",
+         "faint": false,
+         "open": true
+        },
+        {
+         "title": "Essay draft",
+         "tag": "Not handed in",
+         "tagIs": "due-tag",
+         "sub": "ENGL 110 · Thu 23:59",
+         "faint": false,
+         "open": true
+        }
+       ]
+      }
+     ],
+     "said": [],
+     "more": "and 2 more after that"
+    },
+    "holds": true
+   },
+   "7. later, and Open": {
+    "later": {
+     "label": "Later",
+     "rows": [
+      {
+       "title": "Final project proposal",
+       "tag": "Not handed in",
+       "tagIs": "due-tag",
+       "sub": "BIO 201 · Thu 31 Dec, 23:59",
+       "faint": false,
+       "open": true
+      },
+      {
+       "title": "Winter reading list",
+       "tag": "Not handed in",
+       "tagIs": "due-tag",
+       "sub": "ENGL 110 · Fri 8 Jan, 09:00",
+       "faint": false,
+       "open": true
+      }
+     ]
+    },
+    "opened": [
+     "http://127.0.0.1:52025/courses/2/assignments/2"
+    ],
+    "holds": true
+   },
+   "8. Operations": {
+    "count": "5 due (amber)",
+    "led to": "home",
+    "holds": true
+   },
+   "9. Canvas down": {
+    "said": [
+     "Canvas at 127.0.0.1:52025 is having trouble right now. Noir will try again later. This is what was read 20:01."
+    ],
+    "card": "Couldn't be read",
+    "rows": 8,
+    "holds": true
+   },
+   "10. read again by itself": {
+    "the page changed": true,
+    "asked": 3,
+    "Problem set 9": {
+     "title": "Problem set 9",
+     "tag": "Handed in",
+     "tagIs": "due-tag ok",
+     "sub": "MATH 240 · 23:59",
+     "faint": true,
+     "open": true
+    },
+    "head": "Due | 4 to do | Canvas · read 20:01",
+    "holds": true
+   },
+   "11. a calendar link": {
+    "the form to change": [
+     {
+      "label": "Your school's Canvas address",
+      "hint": "What the address bar shows when you are in Canvas.",
+      "box": "text",
+      "filled": "127.0.0.1:52025"
+     },
+     {
+      "label": "Access token",
+      "hint": "In Canvas: Account, Settings, New access token. Kept in this computer's password store, never in a file.",
+      "box": "password",
+      "filled": false
+     }
+    ],
+    "form": {
+     "title": "Connect Canvas",
+     "ways": [
+      "Access token",
+      "Calendar link (chosen)"
+     ],
+     "fields": [
+      {
+       "label": "Calendar feed link",
+       "hint": "In Canvas: Calendar, then Calendar Feed. Kept in this computer's password store: whoever holds the link can read your calendar.",
+       "box": "password",
+       "filled": false
+      }
+     ],
+     "facts": [
+      "Noir reads | The dates in your Canvas calendar, from two weeks back to four weeks on.",
+      "Leaves this computer | Requests go to your school's Canvas and nowhere else. Nothing of yours is sent to it, and nothing there is changed."
+     ],
+     "said": [
+      "Dates only: a calendar link can't tell Noir what you have handed in."
+     ],
+     "buttons": [
+      "Cancel",
+      "Connect"
+     ]
+    },
+    "toast": "Canvas is connected: 8 dates in your calendar.",
+    "card": [
+     "Connected by | Calendar link",
+     "Noir reads | The dates in your Canvas calendar, from two weeks back to four weeks on."
+    ],
+    "due": {
+     "head": "Due | 5 to do | Canvas · read 20:01",
+     "groups": [
+      {
+       "label": "Today",
+       "rows": [
+        {
+         "title": "Problem set 9",
+         "tag": "",
+         "tagIs": "",
+         "sub": "MATH 240 · 23:59",
+         "faint": false,
+         "open": true
+        }
+       ]
+      },
+      {
+       "label": "Next 7 days",
+       "rows": [
+        {
+         "title": "Reading response",
+         "tag": "",
+         "tagIs": "",
+         "sub": "ENGL 110 · Mon 17:00",
+         "faint": false,
+         "open": true
+        },
+        {
+         "title": "Quiz 6",
+         "tag": "",
+         "tagIs": "",
+         "sub": "BIO 201 · Tue 14:00",
+         "faint": false,
+         "open": true
+        },
+        {
+         "title": "Midterm review session",
+         "tag": "",
+         "tagIs": "",
+         "sub": "MATH 240 · Wed 10:00",
+         "faint": false,
+         "open": true
+        },
+        {
+         "title": "Essay draft",
+         "tag": "",
+         "tagIs": "",
+         "sub": "ENGL 110 · Thu 23:59",
+         "faint": false,
+         "open": true
+        }
+       ]
+      },
+      {
+       "label": "Later",
+       "rows": [
+        {
+         "title": "Final project proposal",
+         "tag": "",
+         "tagIs": "",
+         "sub": "BIO 201 · Thu 31 Dec, 23:59",
+         "faint": false,
+         "open": true
+        },
+        {
+         "title": "Winter reading list",
+         "tag": "",
+         "tagIs": "",
+         "sub": "ENGL 110 · Fri 8 Jan, 09:00",
+         "faint": false,
+         "open": true
+        }
+       ]
+      }
+     ],
+     "said": [
+      "A calendar link gives dates only: Noir can't tell what you have handed in."
+     ],
+     "more": "Show less"
+    },
+    "asked": [
+     {
+      "path": "/feeds/calendars/user_MadeUpForThePlay.ics",
+      "token": "none",
+      "page": ""
+     },
+     {
+      "path": "/feeds/calendars/user_MadeUpForThePlay.ics",
+      "token": "none",
+      "page": ""
+     }
+    ],
+    "password store": [
+     "canvas:link"
+    ],
+    "file": {},
+    "on disk": {
+     "NoirAgents/connections.json": {
+      "token": false,
+      "link": false
+     },
+     "NoirAgents/workspace.json": {
+      "token": false,
+      "link": false
+     }
+    },
+    "in the page": {
+     "told": false,
+     "page": false,
+     "workspace": false
+    },
+    "holds": true
+   },
+   "12. the token again": {
+    "password store": [
+     "canvas:token"
+    ],
+    "holds": true
+   }
+  },
+  "opened on": "home",
+  "errors on the page": [],
+  "every check holds": true,
+  "asked of the stand-in, in all": 15,
+  "asked anywhere but the stand-in": "nothing: the only address given to Noir was the stand-in's"
+ },
+ "again": {
+  "part": "again",
+  "steps": [
+   {
+    "what": "Due on Home",
+    "seen": {
+     "head": "Due | 5 to do | Canvas · read 20:01",
+     "groups": [
+      {
+       "label": "Overdue",
+       "rows": [
+        {
+         "title": "Lab report 3",
+         "tag": "Missing",
+         "tagIs": "due-tag need",
+         "sub": "BIO 201 · was due Thu 23:59",
+         "faint": false,
+         "open": true
+        }
+       ]
+      },
+      {
+       "label": "Today",
+       "rows": [
+        {
+         "title": "Problem set 9",
+         "tag": "Not handed in",
+         "tagIs": "due-tag",
+         "sub": "MATH 240 · 23:59",
+         "faint": false,
+         "open": true
+        }
+       ]
+      },
+      {
+       "label": "Next 7 days",
+       "rows": [
+        {
+         "title": "Reading response",
+         "tag": "Handed in",
+         "tagIs": "due-tag ok",
+         "sub": "ENGL 110 · Mon 17:00",
+         "faint": true,
+         "open": true
+        },
+        {
+         "title": "Quiz 6",
+         "tag": "Not handed in",
+         "tagIs": "due-tag",
+         "sub": "BIO 201 · Tue 14:00",
+         "faint": false,
+         "open": true
+        },
+        {
+         "title": "Midterm review session",
+         "tag": "",
+         "tagIs": "",
+         "sub": "MATH 240 · Wed 10:00",
+         "faint": false,
+         "open": true
+        },
+        {
+         "title": "Essay draft",
+         "tag": "Not handed in",
+         "tagIs": "due-tag",
+         "sub": "ENGL 110 · Thu 23:59",
+         "faint": false,
+         "open": true
+        }
+       ]
+      }
+     ],
+     "said": [],
+     "more": "and 2 more after that"
+    }
+   },
+   {
+    "what": "Disconnect",
+    "seen": "pressed"
+   },
+   {
+    "what": "Disconnect, in the question",
+    "seen": "pressed"
+   }
+  ],
+  "pictures": {
+   "8_opened_again_home.png": {
+    "drawn by the window": true,
+    "share in the page's own colours": 0.96,
+    "share that is dark": 0.98,
+    "kept": true
+   },
+   "9_disconnect_asked.png": {
+    "drawn by the window": true,
+    "share in the page's own colours": 0.07,
+    "share that is dark": 0.99,
+    "kept": true
+   }
+  },
+  "checks": {
+   "13. opened again": {
+    "due": {
+     "head": "Due | 5 to do | Canvas · read 20:01",
+     "groups": [
+      {
+       "label": "Overdue",
+       "rows": [
+        {
+         "title": "Lab report 3",
+         "tag": "Missing",
+         "tagIs": "due-tag need",
+         "sub": "BIO 201 · was due Thu 23:59",
+         "faint": false,
+         "open": true
+        }
+       ]
+      },
+      {
+       "label": "Today",
+       "rows": [
+        {
+         "title": "Problem set 9",
+         "tag": "Not handed in",
+         "tagIs": "due-tag",
+         "sub": "MATH 240 · 23:59",
+         "faint": false,
+         "open": true
+        }
+       ]
+      },
+      {
+       "label": "Next 7 days",
+       "rows": [
+        {
+         "title": "Reading response",
+         "tag": "Handed in",
+         "tagIs": "due-tag ok",
+         "sub": "ENGL 110 · Mon 17:00",
+         "faint": true,
+         "open": true
+        },
+        {
+         "title": "Quiz 6",
+         "tag": "Not handed in",
+         "tagIs": "due-tag",
+         "sub": "BIO 201 · Tue 14:00",
+         "faint": false,
+         "open": true
+        },
+        {
+         "title": "Midterm review session",
+         "tag": "",
+         "tagIs": "",
+         "sub": "MATH 240 · Wed 10:00",
+         "faint": false,
+         "open": true
+        },
+        {
+         "title": "Essay draft",
+         "tag": "Not handed in",
+         "tagIs": "due-tag",
+         "sub": "ENGL 110 · Thu 23:59",
+         "faint": false,
+         "open": true
+        }
+       ]
+      }
+     ],
+     "said": [],
+     "more": "and 2 more after that"
+    },
+    "asked": [
+     {
+      "path": "/api/v1/planner/items",
+      "token": "right",
+      "page": ""
+     },
+     {
+      "path": "/api/v1/planner/items",
+      "token": "right",
+      "page": "2"
+     },
+     {
+      "path": "/api/v1/courses",
+      "token": "right",
+      "page": ""
+     }
+    ],
+    "holds": true
+   },
+   "14. disconnected": {
+    "asked": "Disconnect Canvas? | Noir forgets what it was given for it, and what it read from it is no longer listed. Nothing changes at the place itself. | Cancel | Disconnect",
+    "card": "Not connected",
+    "Due on Home": null,
+    "count on Operations": "",
+    "password store": [],
+    "file": {
+     "version": 1,
+     "connections": {}
+    },
+    "holds": true
+   }
+  },
+  "opened on": "home",
+  "errors on the page": [],
+  "every check holds": true,
+  "asked of the stand-in, in all": 3,
+  "asked anywhere but the stand-in": "nothing: the only address given to Noir was the stand-in's"
+ }
+}
