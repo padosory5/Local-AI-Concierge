@@ -4120,6 +4120,33 @@ breaks is fixed. Each break is written here as it comes, with what was done abou
   - The workspace is one window per data folder on Windows only; on a Mac a second window still opens.
   - Code's lines are English. No real mouse or keys were used.
 
+- **Pasting a Gradescope list is too much work for what it is for** (the user, 21 December 2026). In
+  their words: "if people can just copy and paste it into it they would just rather check for
+  themselves", and the purpose is "to make people check the stuffs that they forgot". They asked whether
+  a browser in the background could check it every day, or see when it changes. Nothing is built for
+  that yet. A look the same day at how others do it, from their store listings and not tried:
+  - Several browser extensions made for students read Gradescope with the sign-in the browser already
+    has. One says it checks every 30 minutes, and another that it opens assignment pages in the
+    background.
+  - Unofficial libraries sign in with the account's email and password.
+  - Gradescope itself still has no calendar link, and sends no email when an assignment is posted.
+  So the only way to check it with nobody pasting is to read Gradescope's pages with the user's own
+  sign-in, which its Terms as read on 20 December do not allow. The ways and their costs were put to the
+  user, and the choice is theirs. Pasting stays as the way that needs no sign-in.
+
+- **Committed** (21 December 2026, at the user's word: "lets push it into main"). Everything to here
+  went in as two commits on `feature/orchestration-stage-5`, the code with its tests and then the
+  evidence under `evals/`, so the sections above that say "uncommitted" or "nothing is committed" tell
+  how it stood when they were written. A fresh clone of those commits passed every test (2,432 and the
+  1 strict xfail). A page for whoever works on the UI next was written in Notion the same day ("The
+  workspace · where it stands, for the UI side (Dec 21)"). `runs_index.json` at the top of the
+  repository is an output of `evals/reliability/apart/verification/scripts/verify.py` and was left out.
+  The push was put to the user first: GitHub shows the repository to anyone, signed in or not, where
+  "Sharing agents" above says this project's code is private. What the commits add was looked through
+  before asking: no token, no address of a school, no email address and no computer name; the evidence
+  is made-up material and pictures of the app's own window, and 1,456 of its files hold the path of
+  this computer's user folder.
+
 ## UI technology
 
 The UI technology is the UI developer's choice. A UI not written in Python
