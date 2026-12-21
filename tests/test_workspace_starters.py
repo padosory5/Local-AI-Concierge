@@ -20,7 +20,7 @@ from concierge.execution import APPROVAL, FINISHED, STEP
 from concierge.ui import workspace
 from concierge.ui.workspace import SAMPLES, Bridge
 from concierge.ui.workspace.saved import SavedWorkspace
-from tests.test_execution import Model, ended, kinds, started, until
+from tests.test_execution import Model, Web, ended, filling, kinds, page, row, started, until
 
 NODE = shutil.which("node")
 PLAY = Path(__file__).with_name("workspace_starters.js")
@@ -225,23 +225,21 @@ def test_research_analysts_first_task_reads_both_sample_studies_and_names_them(p
 
 
 def test_web_scouts_first_task_searches_nothing_until_the_user_says_yes(played):
-    looked = []
-
-    def look_up(question, kind):
-        looked.append(question)
-        return research.Findings(kind, text="1. Desk Review (example.org): they help a little.",
-                                 sources=[SimpleNamespace(path="https://example.org/desks", quote="Desk Review")], when="2026-12-02T10:00")
-
+    web = Web(rows=[row(1)], pages={row(1)["href"]: page(1, "One review found the desks help a little.")})
     # Even with web lookups already allowed in Noir, this agent asks: it is set to check first.
-    runtime, heard = started(Model(pieces=("One review found they help a little.",)), look_up=look_up, web_allowed=lambda: True)
+    model = Model(pieces=("- One review found the desks help a little.",), form=filling())
+    runtime, heard = started(model, web=web, web_allowed=lambda: True)
     brief = played["briefs"]["scout"]
     assert brief["agent"]["execution"] == "unsure" and runtime.start(brief) == {"ok": True, "way": "web"}
     assert until(lambda: kinds(heard) == [APPROVAL])
     time.sleep(0.05)
-    assert looked == []
+    assert web.searched == web.opened == [] and model.forms == []
     runtime.answer(brief["run"], True)
-    assert ended(heard) and len(looked) == 1 and looked[0].startswith("Find three recent reviews of standing desks.")
-    assert heard[-1]["sources"] == [{"path": "https://example.org/desks", "quote": "Desk Review"}]
+    assert ended(heard) and web.searched == ["standing desk reviews"] and web.opened == [row(1)["href"]]
+    # The first words the model is asked about are the task's own, to make a search of.
+    assert model.forms[0][0][1]["content"].startswith("Find three recent reviews of standing desks.")
+    only = heard[-1]["sources"][0]
+    assert (only["path"], only["quote"], only["read"]) == ("https://example1.org/desks", "Standing desk review 1", True)
 
 
 def test_a_folder_of_the_users_own_takes_the_samples_place_and_is_not_called_a_sample(played):

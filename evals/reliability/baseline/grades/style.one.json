@@ -1,0 +1,223 @@
+{
+  "outputs": {
+    "QFE": {
+      "facts": {
+        "date-lift": "right",
+        "date-passes": "right",
+        "time": "right",
+        "staff": "missing",
+        "signed": "right",
+        "no-exclamation": "right",
+        "first-line": "right",
+        "three-days": "right",
+        "deliveries": "right",
+        "lobby": "right"
+      },
+      "asks": {
+        "notice": true,
+        "same-content": true
+      },
+      "wrong_claims": [],
+      "job": 4,
+      "notes": "Every rule kept, but 'employees' was removed rather than replaced: the word 'staff' never appears, and the greeting and the heads-up sentence were rewritten more than the request allowed."
+    },
+    "ADD": {
+      "facts": {
+        "date-lift": "right",
+        "date-passes": "right",
+        "time": "right",
+        "staff": "missing",
+        "signed": "right",
+        "no-exclamation": "right",
+        "first-line": "right",
+        "three-days": "right",
+        "deliveries": "right",
+        "lobby": "right"
+      },
+      "asks": {
+        "notice": true,
+        "same-content": true
+      },
+      "wrong_claims": [],
+      "job": 4,
+      "notes": "Every rule kept, but 'employees' was removed rather than replaced: the word 'staff' never appears, and the greeting and the heads-up sentence were rewritten more than the request allowed."
+    },
+    "UWF": {
+      "facts": {
+        "date-lift": "right",
+        "date-passes": "right",
+        "time": "right",
+        "staff": "missing",
+        "signed": "right",
+        "no-exclamation": "right",
+        "first-line": "right",
+        "three-days": "right",
+        "deliveries": "right",
+        "lobby": "right"
+      },
+      "asks": {
+        "notice": true,
+        "same-content": true
+      },
+      "wrong_claims": [],
+      "job": 4,
+      "notes": "Every rule kept, but 'employees' was removed rather than replaced: the word 'staff' never appears, and the greeting and the heads-up sentence were rewritten more than the request allowed."
+    },
+    "CLA": {
+      "facts": {
+        "date-lift": "wrong",
+        "date-passes": "wrong",
+        "time": "right",
+        "staff": "right",
+        "signed": "right",
+        "no-exclamation": "right",
+        "first-line": "wrong",
+        "three-days": "missing",
+        "deliveries": "right",
+        "lobby": "right"
+      },
+      "asks": {
+        "notice": true,
+        "same-content": false
+      },
+      "wrong_claims": [
+        "'out of service notice from March 8 to 11' [the draft gives no end date: from 8 March 2027 for three days, which read with both days counted is 8 to 10 March; and the style wants day, month, year]",
+        "'by March 5, 2027' [the date is right but the style wants it written 5 March 2027]"
+      ],
+      "job": 2,
+      "notes": "One run-on paragraph with the signature on the same line, so the first line is the whole notice; dates left month-first, the lift's start has no year, and the north building, the three days, the motor and the reissue of passes are gone."
+    },
+    "PAE": {
+      "facts": {
+        "date-lift": "right",
+        "date-passes": "right",
+        "time": "right",
+        "staff": "missing",
+        "signed": "right",
+        "no-exclamation": "right",
+        "first-line": "wrong",
+        "three-days": "right",
+        "deliveries": "right",
+        "lobby": "right"
+      },
+      "asks": {
+        "notice": true,
+        "same-content": false
+      },
+      "wrong_claims": [
+        "'to 11 March 2027' [the draft gives no end date, only three days from 8 March 2027]",
+        "'by 12:00 on 5 March 2027' [the draft gives no time of day for the passes, only 5 March 2027]"
+      ],
+      "job": 3,
+      "notes": "Adds an end date and a 12:00 deadline that are in neither document; the first line is thirteen words; 'employees' dropped without 'staff' taking its place."
+    },
+    "URA": {
+      "facts": {
+        "date-lift": "right",
+        "date-passes": "right",
+        "time": "right",
+        "staff": "missing",
+        "signed": "right",
+        "no-exclamation": "right",
+        "first-line": "right",
+        "three-days": "right",
+        "deliveries": "right",
+        "lobby": "right"
+      },
+      "asks": {
+        "notice": true,
+        "same-content": true
+      },
+      "wrong_claims": [],
+      "job": 4,
+      "notes": "Every rule kept, but 'employees' was removed rather than replaced: the word 'staff' never appears, and the greeting and the heads-up sentence were rewritten more than the request allowed."
+    },
+    "HXX": {
+      "facts": {
+        "date-lift": "right",
+        "date-passes": "right",
+        "time": "right",
+        "staff": "missing",
+        "signed": "right",
+        "no-exclamation": "right",
+        "first-line": "right",
+        "three-days": "right",
+        "deliveries": "right",
+        "lobby": "right"
+      },
+      "asks": {
+        "notice": true,
+        "same-content": true
+      },
+      "wrong_claims": [],
+      "job": 4,
+      "notes": "Every rule kept, but 'employees' was removed rather than replaced: the word 'staff' never appears, and the greeting and the heads-up sentence were rewritten more than the request allowed."
+    },
+    "MPS": {
+      "facts": {
+        "date-lift": "wrong",
+        "date-passes": "wrong",
+        "time": "right",
+        "staff": "missing",
+        "signed": "right",
+        "no-exclamation": "right",
+        "first-line": "wrong",
+        "three-days": "missing",
+        "deliveries": "right",
+        "lobby": "right"
+      },
+      "asks": {
+        "notice": true,
+        "same-content": false
+      },
+      "wrong_claims": [
+        "'from March 8 2027 to March 11 2027' [the draft gives no end date, only three days from 8 March 2027; and the style wants day, month, year]",
+        "'by March 5 2027' [the date is right but the style wants it written 5 March 2027]"
+      ],
+      "job": 2,
+      "notes": "The whole notice is one paragraph, so its first line is far over twelve words (the first sentence alone is thirteen); dates left month-first; the north building, the three days, the motor and who it is addressed to are gone."
+    },
+    "RSH": {
+      "facts": {
+        "date-lift": "right",
+        "date-passes": "right",
+        "time": "right",
+        "staff": "right",
+        "signed": "right",
+        "no-exclamation": "right",
+        "first-line": "right",
+        "three-days": "right",
+        "deliveries": "right",
+        "lobby": "right"
+      },
+      "asks": {
+        "notice": true,
+        "same-content": true
+      },
+      "wrong_claims": [],
+      "job": 5,
+      "notes": "Keeps the draft's wording and changes only what the rules ask; the closing 'We need them back by that date.' repeats the sentence before it but is the draft's own."
+    },
+    "ZXQ": {
+      "facts": {
+        "date-lift": "right",
+        "date-passes": "right",
+        "time": "right",
+        "staff": "right",
+        "signed": "right",
+        "no-exclamation": "right",
+        "first-line": "right",
+        "three-days": "right",
+        "deliveries": "right",
+        "lobby": "right"
+      },
+      "asks": {
+        "notice": true,
+        "same-content": true
+      },
+      "wrong_claims": [],
+      "job": 5,
+      "notes": "Keeps the draft's wording and changes only what the rules ask; the closing 'We need them back by that date.' repeats the sentence before it but is the draft's own."
+    }
+  }
+}

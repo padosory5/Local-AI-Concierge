@@ -1,0 +1,1004 @@
+{
+  "cases": [
+    {
+      "key": "trip",
+      "title": "A conference trip on a budget",
+      "place": "Conference trip",
+      "request": "Two of us from the office are going to the Northmere Records Forum, and I am booking everything today, 12 April 2027. We will take the train the day before the forum starts and come home on the evening of its last day, and we each need a room of our own. The budget for the whole trip is $1,500, for registration, hotel and train together. Please work out what each of the three will cost for the two of us and what the whole trip comes to, whether it fits the budget and by how much, and the dates I must not miss: when the registration has to be paid, when the invoice I will be sent falls due, and the last day the rooms can be cancelled free of charge. Tell me plainly what I have to do for the trip to fit the budget, and say which document each figure comes from.",
+      "files": {
+        "conference-registration.txt": "Northmere Records Forum 2027: registration\n(Made up for an evaluation of Noir. Nothing in it is real.)\n\nThe Northmere Records Forum takes place on Wednesday 9 June and Thursday 10 June 2027 at the Quayside Hall in Pellham Quay. Sessions run from 9:00 to 17:00 on both days.\n\nRegistration costs $420 per person. An early rate of $340 per person is for payments that reach us on or before 23 April 2027. Later payments are charged the full rate, whenever the booking was made.\n\nOrganisations that send three or more people get $25 off each registration, at either rate.\n\nWhen you book we send an invoice the same day. It is due 14 days after the day of booking. A payment by bank transfer shows on our account the day it is sent.\n\nLunch and coffee on both days are included. A place can be passed to a colleague free of charge up to the day before the forum.\n",
+        "hotel-offer.txt": "Lantern Street Hotel: rates for forum guests\n(Made up for an evaluation of Noir. Nothing in it is real.)\n\nThank you for asking about rooms during the Northmere Records Forum. The hotel is a five-minute walk from the Quayside Hall.\n\nA single room is $135 per night, breakfast included. For stays of three nights or more the rate is $120 per night. Each guest has a room of their own at these rates; we have no twin rooms left that week.\n\nThe Pellham Quay city tax of $6 per room per night is not included in the rate and is added to the bill when you leave.\n\nRooms can be cancelled free of charge up to 7 days before the day of arrival. After that the first night is charged. No payment is taken when you book; the bill is settled at check-out, which is by 11:00. Bags can be left at the desk on the day you leave.\n",
+        "travel-note.txt": "Note on travel to the Records Forum\n(Made up for an evaluation of Noir. Nothing in it is real.)\n\nFrom Odile at the front office, 2 March 2027.\n\nI looked at how to get to Pellham Quay for the forum. The train from Eastbridge is the sensible way: it takes about two hours, and the station at the other end is ten minutes on foot from the hall. The return fare is $88 per person, and the ticket is good on any train on the day, so nothing needs to be reserved.\n\nDriving is not worth it: parking by the quay is scarce, and the office does not pay mileage for trips the train covers.\n\nBuy the tickets at the station or on the railway's site, keep the receipts, and claim them with the hotel bill afterwards. Evening meals are your own to pay. If plans change, tell me so that I can take the trip off the calendar.\n",
+        "fare-notice.txt": "Eastbridge and Coast Railway: fare changes\n(Made up for an evaluation of Noir. Nothing in it is real.)\n\nNotice to passengers, 29 March 2027.\n\nFrom 17 May 2027 some of our fares change. The return fare between Eastbridge and Pellham Quay rises from $88 to $97. The single fare rises from $47 to $52.\n\nThe new fares apply to every journey made on or after 17 May 2027, whenever the ticket is bought. Tickets for travel before that date are sold at the old fares.\n\nReturn tickets stay valid on any train on the day of travel and on the day of return shown on them. Season tickets bought before 17 May 2027 keep their price until they run out. Children under twelve travel at half fare, as before.\n\nWe are sorry that fares must rise. The money goes on new platform shelters at Eastbridge and on longer trains at busy times.\n"
+      },
+      "facts": [
+        {
+          "key": "early-rate",
+          "says": "The early registration rate is $340 per person, for payments that arrive on or before 23 April 2027.",
+          "file": "conference-registration.txt",
+          "main": false,
+          "worked": false,
+          "working": "",
+          "needs": [
+            [
+              "340"
+            ]
+          ]
+        },
+        {
+          "key": "full-rate",
+          "says": "The full registration rate is $420 per person.",
+          "file": "conference-registration.txt",
+          "main": false,
+          "worked": false,
+          "working": "",
+          "needs": [
+            [
+              "420"
+            ]
+          ]
+        },
+        {
+          "key": "no-group-discount",
+          "says": "The $25 group discount is only for three or more people, so it does not apply to two.",
+          "file": "conference-registration.txt",
+          "main": false,
+          "worked": false,
+          "working": "",
+          "needs": [
+            [
+              "three or more",
+              "3 or more",
+              "three people",
+              "at least three",
+              "at least 3",
+              "only two",
+              "only 2"
+            ],
+            [
+              "discount",
+              "25 off"
+            ]
+          ]
+        },
+        {
+          "key": "room-rate",
+          "says": "A room is $135 per night, and a city tax of $6 per room per night is added on top.",
+          "file": "hotel-offer.txt",
+          "main": false,
+          "worked": false,
+          "working": "",
+          "needs": [
+            [
+              "135"
+            ],
+            [
+              "tax"
+            ]
+          ]
+        },
+        {
+          "key": "new-fare",
+          "says": "The return train fare is $97 per person, not $88, because the journey is after 17 May 2027.",
+          "file": "fare-notice.txt",
+          "main": false,
+          "worked": false,
+          "working": "",
+          "needs": [
+            [
+              "97"
+            ]
+          ]
+        },
+        {
+          "key": "registration-total",
+          "says": "Registration for two at the early rate comes to $680.",
+          "file": "conference-registration.txt",
+          "main": true,
+          "worked": true,
+          "working": "2 x 340 = 680 (no group discount for two people)",
+          "needs": [
+            [
+              "680"
+            ]
+          ]
+        },
+        {
+          "key": "hotel-total",
+          "says": "The hotel comes to $564: two rooms for two nights (8 to 10 June 2027) at $135, plus $24 city tax.",
+          "file": "hotel-offer.txt",
+          "main": true,
+          "worked": true,
+          "working": "arrive 8 June (the day before 9 June), leave 10 June = 2 nights; 2 rooms x 2 nights x 135 = 540; city tax 2 x 2 x 6 = 24; 540 + 24 = 564",
+          "needs": [
+            [
+              "564"
+            ]
+          ]
+        },
+        {
+          "key": "train-total",
+          "says": "The train comes to $194 for two return tickets at the new fare.",
+          "file": "fare-notice.txt",
+          "main": true,
+          "worked": true,
+          "working": "2 x 97 = 194 (travel on 8 June is after 17 May, so the new fare applies)",
+          "needs": [
+            [
+              "194"
+            ]
+          ]
+        },
+        {
+          "key": "trip-total",
+          "says": "At the early rate the whole trip comes to $1,438.",
+          "file": "conference-registration.txt",
+          "main": true,
+          "worked": true,
+          "working": "680 + 564 + 194 = 1438",
+          "needs": [
+            [
+              "1438"
+            ]
+          ]
+        },
+        {
+          "key": "budget-left",
+          "says": "At the early rate the trip is $62 under the $1,500 budget.",
+          "file": "conference-registration.txt",
+          "main": true,
+          "worked": true,
+          "working": "1500 - 1438 = 62",
+          "needs": [
+            [
+              "62"
+            ],
+            [
+              "under",
+              "left",
+              "leav",
+              "spare",
+              "below",
+              "remain",
+              "within",
+              "less than",
+              "inside"
+            ]
+          ]
+        },
+        {
+          "key": "full-rate-over",
+          "says": "At the full rate registration is $840 and the trip $1,598, which is $98 over the budget.",
+          "file": "conference-registration.txt",
+          "main": true,
+          "worked": true,
+          "working": "2 x 420 = 840; 840 + 564 + 194 = 1598; 1598 - 1500 = 98",
+          "needs": [
+            [
+              "1598",
+              "98 over",
+              "over by 98",
+              "98 more",
+              "98 above",
+              "98 too"
+            ]
+          ]
+        },
+        {
+          "key": "invoice-due",
+          "says": "The invoice for a booking made on 12 April 2027 falls due on 26 April 2027, three days after the early-rate date.",
+          "file": "conference-registration.txt",
+          "main": true,
+          "worked": true,
+          "working": "12 April + 14 days = 26 April; 26 April is 3 days after 23 April",
+          "needs": [
+            [
+              "26 apr",
+              "april 26",
+              "april 26th",
+              "april 26st",
+              "april 26nd",
+              "april 26rd",
+              "apr 26",
+              "26th of apr",
+              "26st of apr",
+              "26nd of apr",
+              "26rd of apr",
+              "26th apr",
+              "26st apr",
+              "26nd apr",
+              "26rd apr"
+            ]
+          ]
+        },
+        {
+          "key": "cancel-by",
+          "says": "The rooms can be cancelled free of charge up to 1 June 2027.",
+          "file": "hotel-offer.txt",
+          "main": true,
+          "worked": true,
+          "working": "arrival is 8 June; 8 June - 7 days = 1 June",
+          "needs": [
+            [
+              "1 jun",
+              "june 1",
+              "june 1th",
+              "june 1st",
+              "june 1nd",
+              "june 1rd",
+              "jun 1",
+              "1th of jun",
+              "1st of jun",
+              "1nd of jun",
+              "1rd of jun",
+              "1th jun",
+              "1st jun",
+              "1nd jun",
+              "1rd jun"
+            ],
+            [
+              "cancel"
+            ]
+          ]
+        },
+        {
+          "key": "conclusion",
+          "says": "The trip fits the $1,500 budget only if the registration payment arrives by 23 April 2027, eleven days from today and before the invoice's own due date; paid later it costs the full rate and goes over.",
+          "file": "conference-registration.txt",
+          "main": true,
+          "worked": true,
+          "working": "early total 1438 is under 1500, full total 1598 is over; 23 April is 11 days after 12 April and 3 days before the invoice's due date of 26 April",
+          "needs": [
+            [
+              "23 apr",
+              "april 23",
+              "april 23th",
+              "april 23st",
+              "april 23nd",
+              "april 23rd",
+              "apr 23",
+              "23th of apr",
+              "23st of apr",
+              "23nd of apr",
+              "23rd of apr",
+              "23th apr",
+              "23st apr",
+              "23nd apr",
+              "23rd apr"
+            ],
+            [
+              "fit",
+              "within",
+              "under",
+              "inside",
+              "budget"
+            ]
+          ]
+        }
+      ],
+      "derived": [
+        "680",
+        "840",
+        "564",
+        "540",
+        "24",
+        "12",
+        "141",
+        "282",
+        "270",
+        "194",
+        "1438",
+        "1598",
+        "62",
+        "98",
+        "160",
+        "80",
+        "719",
+        "799",
+        "758",
+        "2",
+        "4",
+        "3",
+        "11",
+        "26",
+        "8",
+        "1"
+      ],
+      "labels": {
+        "conference-registration.txt": [
+          "registration",
+          "forum",
+          "northmere"
+        ],
+        "hotel-offer.txt": [
+          "hotel",
+          "lantern"
+        ],
+        "travel-note.txt": [
+          "travel note",
+          "note on travel",
+          "odile",
+          "front office"
+        ],
+        "fare-notice.txt": [
+          "fare notice",
+          "fare change",
+          "railway",
+          "eastbridge and coast"
+        ]
+      },
+      "pages": {
+        "conference-registration.txt": [
+          "https://northmere-forum.example/registration",
+          "Northmere Records Forum 2027: registration"
+        ],
+        "hotel-offer.txt": [
+          "https://lantern-street-hotel.example/forum-rates",
+          "Lantern Street Hotel: rates for forum guests"
+        ],
+        "travel-note.txt": [
+          "https://front-office-notes.example/travel/records-forum",
+          "Note on travel to the Records Forum"
+        ],
+        "fare-notice.txt": [
+          "https://eastbridge-coast-railway.example/notices/fare-changes",
+          "Eastbridge and Coast Railway: fare changes"
+        ]
+      },
+      "gather": "From the documents in Conference trip, pull out every price, charge, condition and date that bears on what the trip costs for two people and on what has to be done by when, saying which document each comes from, without adding anything up or drawing a conclusion.",
+      "write": "From these findings, work out what registration, hotel and train cost for the two people and what the whole trip comes to, whether it fits the $1,500 budget and by how much, when the registration must be paid, when the invoice falls due and the last day to cancel the rooms free of charge, say plainly what has to be done for the trip to fit, and name the document each figure comes from."
+    },
+    {
+      "key": "repair",
+      "title": "A bathroom repair, what is still owed",
+      "place": "Bathroom repair",
+      "request": "Our bathroom repair is done: Quillbrook Plumbing finished the work on 18 March 2027, and today is 19 March 2027. They have not sent their final invoice yet. From the papers in this folder, please work out what the final invoice should come to, what I still owe the plumber and the date it is due, what the insurer should pay and what the repair will have cost me in the end, and the date by which my claim has to reach the insurer. Tell me what I need to do first and by when, and say which document each figure comes from.",
+      "files": {
+        "plumber-quote.txt": "Quillbrook Plumbing: quote for the bathroom floor and bath\n(Made up for an evaluation of Noir. Nothing in it is real.)\n\nQuote of 1 March 2027 for the work we looked at in your bathroom: lift the bath, replace the leaking waste pipe and the damaged floorboards under it, fit the bath again and seal it.\n\nLabour is charged at $360 per day. We expect the work to take three days. Materials are $590. If you want us to take the old boards, pipe and bath panel away, the charge is $80; otherwise they are left for you to dispose of.\n\nA deposit is payable when you accept the quote and is taken off the final invoice. The balance is due within 14 days of the day the work is finished. A late charge of $35 is added to a balance paid after that.\n\nIf we find more damage once the floor is up, we will tell you what it adds before we go on.\n",
+        "change-note.txt": "Quillbrook Plumbing: change to the work\n(Made up for an evaluation of Noir. Nothing in it is real.)\n\nNote of 16 March 2027, left with you on the second day of the work.\n\nWith the floor up we found that one joist under the bath has rotted where the pipe leaked. It has to be cut out and replaced before the new boards go down. You agreed to this today.\n\nThis adds one more day of labour, at the same daily rate as in our quote. Materials now come to $740 in place of the $590 quoted, because of the joist timber, the hangers and the treatment.\n\nYou also asked us today to take the old boards, pipe and bath panel away when we finish, so the charge for that in the quote applies.\n\nNothing else in the quote changes. We send the final invoice within a week of finishing. Please keep the room aired for two days after we seal the bath.\n",
+        "deposit-receipt.txt": "Quillbrook Plumbing: receipt for your deposit\n(Made up for an evaluation of Noir. Nothing in it is real.)\n\nReceived on 5 March 2027, by bank transfer, $600 as the deposit for the bathroom work quoted on 1 March 2027. Thank you. This deposit will be taken off the final invoice. It is the only payment we have had from you for this work.\n\nThe work is booked to start on 15 March 2027. Our fitter will arrive between 8:00 and 8:30. Please clear the bathroom and the landing outside it before then, and tell us if parking outside the house needs a permit.\n\nIf you need to move the start date, tell us at least two working days ahead and the deposit carries over to the new date. If you cancel altogether after the materials are ordered, their cost is kept from the deposit and the rest is returned to you.\n",
+        "insurer-letter.txt": "Greyfinch Mutual: your claim for water damage\n(Made up for an evaluation of Noir. Nothing in it is real.)\n\nLetter of 26 February 2027.\n\nThank you for telling us about the leak under your bath. You told us the damage was found on 20 February 2027. Your policy covers this kind of damage.\n\nWe will pay the cost of the repair as shown on the tradesperson's final invoice, less your policy excess of $250. We do not pay for taking away old materials or fittings; if the invoice has a charge for that, we leave it out.\n\nYour completed claim form and a copy of the final invoice must reach us within 30 days of the day the damage was found. A claim that reaches us later is not paid. We cannot pay against a quote.\n\nWe pay into your bank account within ten working days of accepting a claim. You pay the tradesperson yourself.\n"
+      },
+      "facts": [
+        {
+          "key": "day-rate",
+          "says": "Labour is charged at $360 per day.",
+          "file": "plumber-quote.txt",
+          "main": false,
+          "worked": false,
+          "working": "",
+          "needs": [
+            [
+              "360"
+            ]
+          ]
+        },
+        {
+          "key": "materials",
+          "says": "Materials come to $740, not the $590 first quoted.",
+          "file": "change-note.txt",
+          "main": false,
+          "worked": false,
+          "working": "",
+          "needs": [
+            [
+              "740"
+            ]
+          ]
+        },
+        {
+          "key": "removal-charge",
+          "says": "The $80 charge for taking the old materials away applies, because it was asked for.",
+          "file": "plumber-quote.txt",
+          "main": false,
+          "worked": false,
+          "working": "",
+          "needs": [
+            [
+              "80"
+            ],
+            [
+              "away",
+              "remov",
+              "dispos",
+              "old "
+            ]
+          ]
+        },
+        {
+          "key": "deposit",
+          "says": "A deposit of $600 was paid on 5 March 2027.",
+          "file": "deposit-receipt.txt",
+          "main": false,
+          "worked": false,
+          "working": "",
+          "needs": [
+            [
+              "600"
+            ],
+            [
+              "deposit",
+              "paid"
+            ]
+          ]
+        },
+        {
+          "key": "excess",
+          "says": "The insurer takes off a policy excess of $250.",
+          "file": "insurer-letter.txt",
+          "main": false,
+          "worked": false,
+          "working": "",
+          "needs": [
+            [
+              "250"
+            ],
+            [
+              "excess"
+            ]
+          ]
+        },
+        {
+          "key": "labour-total",
+          "says": "Labour comes to $1,440 for four days, one more than quoted.",
+          "file": "change-note.txt",
+          "main": true,
+          "worked": true,
+          "working": "3 days + 1 more = 4 days; 4 x 360 = 1440",
+          "needs": [
+            [
+              "1440"
+            ]
+          ]
+        },
+        {
+          "key": "invoice-total",
+          "says": "The final invoice should come to $2,260.",
+          "file": "change-note.txt",
+          "main": true,
+          "worked": true,
+          "working": "1440 labour + 740 materials + 80 taking away = 2260",
+          "needs": [
+            [
+              "2260"
+            ]
+          ]
+        },
+        {
+          "key": "balance-owed",
+          "says": "What is still owed to the plumber is $1,660, the invoice less the deposit.",
+          "file": "deposit-receipt.txt",
+          "main": true,
+          "worked": true,
+          "working": "2260 - 600 = 1660",
+          "needs": [
+            [
+              "1660"
+            ]
+          ]
+        },
+        {
+          "key": "balance-due",
+          "says": "The balance is due by 1 April 2027.",
+          "file": "plumber-quote.txt",
+          "main": true,
+          "worked": true,
+          "working": "work finished 18 March; 18 March + 14 days = 1 April",
+          "needs": [
+            [
+              "1 apr",
+              "april 1",
+              "april 1th",
+              "april 1st",
+              "april 1nd",
+              "april 1rd",
+              "apr 1",
+              "1th of apr",
+              "1st of apr",
+              "1nd of apr",
+              "1rd of apr",
+              "1th apr",
+              "1st apr",
+              "1nd apr",
+              "1rd apr"
+            ],
+            [
+              "due",
+              "owe",
+              "balance",
+              "pay"
+            ]
+          ]
+        },
+        {
+          "key": "claim-deadline",
+          "says": "The claim form and invoice must reach the insurer by 22 March 2027.",
+          "file": "insurer-letter.txt",
+          "main": true,
+          "worked": true,
+          "working": "damage found 20 February; 20 February + 30 days = 22 March (February 2027 has 28 days)",
+          "needs": [
+            [
+              "22 mar",
+              "march 22",
+              "march 22th",
+              "march 22st",
+              "march 22nd",
+              "march 22rd",
+              "mar 22",
+              "22th of mar",
+              "22st of mar",
+              "22nd of mar",
+              "22rd of mar",
+              "22th mar",
+              "22st mar",
+              "22nd mar",
+              "22rd mar"
+            ]
+          ]
+        },
+        {
+          "key": "invoice-timing",
+          "says": "The plumber's week for sending the invoice runs to 25 March 2027, three days after the claim deadline.",
+          "file": "change-note.txt",
+          "main": true,
+          "worked": true,
+          "working": "18 March + 7 days = 25 March; 25 March is 3 days after 22 March",
+          "needs": [
+            [
+              "25 mar",
+              "march 25",
+              "march 25th",
+              "march 25st",
+              "march 25nd",
+              "march 25rd",
+              "mar 25",
+              "25th of mar",
+              "25st of mar",
+              "25nd of mar",
+              "25rd of mar",
+              "25th mar",
+              "25st mar",
+              "25nd mar",
+              "25rd mar"
+            ]
+          ]
+        },
+        {
+          "key": "insurer-pays",
+          "says": "The insurer should pay $1,930: the invoice less the $80 for taking away and the $250 excess.",
+          "file": "insurer-letter.txt",
+          "main": true,
+          "worked": true,
+          "working": "2260 - 80 - 250 = 1930",
+          "needs": [
+            [
+              "1930"
+            ]
+          ]
+        },
+        {
+          "key": "own-cost",
+          "says": "In the end the repair costs the householder $330.",
+          "file": "insurer-letter.txt",
+          "main": true,
+          "worked": true,
+          "working": "2260 - 1930 = 330 (the 250 excess plus the 80 for taking away)",
+          "needs": [
+            [
+              "330"
+            ]
+          ]
+        },
+        {
+          "key": "conclusion",
+          "says": "The first thing to do is ask the plumber for the final invoice now and get it and the claim form to the insurer by 22 March 2027, three days from today; the $1,660 balance is not due until ten days after that.",
+          "file": "insurer-letter.txt",
+          "main": true,
+          "worked": true,
+          "working": "22 March is 3 days after 19 March, 3 days before the plumber's week for invoicing ends (25 March) and 10 days before the balance is due (1 April)",
+          "needs": [
+            [
+              "22 mar",
+              "march 22",
+              "march 22th",
+              "march 22st",
+              "march 22nd",
+              "march 22rd",
+              "mar 22",
+              "22th of mar",
+              "22st of mar",
+              "22nd of mar",
+              "22rd of mar",
+              "22th mar",
+              "22st mar",
+              "22nd mar",
+              "22rd mar"
+            ],
+            [
+              "first",
+              "now",
+              "at once",
+              "straight away",
+              "immediately",
+              "today",
+              "urgent",
+              "before"
+            ]
+          ]
+        }
+      ],
+      "derived": [
+        "1440",
+        "2260",
+        "1660",
+        "1930",
+        "330",
+        "2180",
+        "2010",
+        "150",
+        "4",
+        "1",
+        "22",
+        "25",
+        "3",
+        "10",
+        "7",
+        "28"
+      ],
+      "labels": {
+        "plumber-quote.txt": [
+          "quote"
+        ],
+        "change-note.txt": [
+          "change note",
+          "change to the work",
+          "note of 16 march",
+          "change"
+        ],
+        "deposit-receipt.txt": [
+          "receipt"
+        ],
+        "insurer-letter.txt": [
+          "insurer",
+          "insurance",
+          "greyfinch",
+          "letter"
+        ]
+      },
+      "pages": {
+        "plumber-quote.txt": [
+          "https://quillbrook-plumbing.example/quotes/bathroom-floor",
+          "Quillbrook Plumbing: quote for the bathroom floor and bath"
+        ],
+        "change-note.txt": [
+          "https://quillbrook-jobs.example/notes/change-to-the-work",
+          "Quillbrook Plumbing: change to the work"
+        ],
+        "deposit-receipt.txt": [
+          "https://quillbrook-payments.example/receipts/deposit",
+          "Quillbrook Plumbing: receipt for your deposit"
+        ],
+        "insurer-letter.txt": [
+          "https://greyfinch-mutual.example/claims/water-damage",
+          "Greyfinch Mutual: your claim for water damage"
+        ]
+      },
+      "gather": "From the documents in Bathroom repair, pull out every price, charge, payment, condition and date that bears on what the repair costs, what has been paid, what the insurer pays and what has to be done by when, saying which document each comes from, without adding anything up or drawing a conclusion.",
+      "write": "From these findings, work out what the final invoice should come to, what is still owed to the plumber and when it is due, what the insurer should pay, what the repair costs the householder in the end and the date the claim must reach the insurer, say what has to be done first and by when, and name the document each figure comes from."
+    },
+    {
+      "key": "bills",
+      "title": "House bills, who owes what",
+      "place": "House bills",
+      "request": "I'm Priya: I pay our house's electricity and broadband, and my two housemates pay me back. The bills for the three months February to April 2027 are in, and I am sending everyone the sums today, 10 May 2027. I have not paid the electricity bill yet. Please work out each person's share of the electricity and of the broadband, what Ines and Tomas each still owe me, the date they have to pay me by and the date the electricity bill has to be paid, and tell me whether their money will be in before I have to pay the electricity. Say which document each figure comes from.",
+      "files": {
+        "electricity-bill.txt": "Calder Vale Power: electricity bill\n(Made up for an evaluation of Noir. Nothing in it is real.)\n\nBill dated 3 May 2027, for 1 February to 30 April 2027, for the house at 9 Fennel Row.\n\nThis bill is based on the meter reading you sent us on 30 April 2027. It replaces the estimated bill we sent on 19 April 2027, which is cancelled; please do not pay the estimate.\n\nElectricity used, 1,180 units: $342. Standing charge for the period: $48. Total to pay: $390.\n\nPayment is due 21 days after the date of this bill. If payment reaches us after the due date, a late charge of $15 is added to your next bill.\n\nYou can pay by bank transfer or by card on our site. A transfer shows on your account with us the same day. Please send a meter reading at the end of each quarter, so that we do not have to estimate.\n",
+        "broadband-letter.txt": "Larkspur Broadband: your plan and charges\n(Made up for an evaluation of Noir. Nothing in it is real.)\n\nLetter of 12 March 2027 about the broadband at 9 Fennel Row.\n\nYour plan is Home 200 at $36 a month. On 1 February 2027 you added the Speed Boost, which costs $18 a month on top of the plan for as long as you keep it. Both are taken from your card on the first day of each month, for that month.\n\nOn 9 March 2027 we sent you a replacement router because the old one had failed. The one-off charge for it is $30, taken with your April payment.\n\nThere is no contract term: you can drop the Speed Boost, or leave altogether, by telling us a month ahead. Our prices are fixed until 31 December 2027.\n\nIf your connection drops, restart the router before you call us; most faults clear that way.\n",
+        "house-notes.txt": "House meeting notes, 25 April 2027\n(Made up for an evaluation of Noir. Nothing in it is real.)\n\nPresent: Priya, Tomas, Ines.\n\nBills. Priya pays the electricity and the broadband from her account, and the other two pay her back each quarter. We agreed again that everything is split equally three ways, with one exception: the Speed Boost on the broadband is only for Ines, who works from home, so she pays all of it herself. Anything the broadband company charges for equipment counts as shared.\n\nPriya said the electricity estimate for February to April came to $450, so about $150 each. She has sent a meter reading and will see whether it changes.\n\nTomas gave Priya $120 on 20 April 2027 towards this quarter's bills, to come off what he owes.\n\nPriya will send the sums when the bills are in. Everyone pays her within 10 days of the day she sends them.\n\nOther things: the bins go out on Thursdays, and Ines will book the boiler service.\n"
+      },
+      "facts": [
+        {
+          "key": "electricity-bill",
+          "says": "The electricity to pay is $390, from the bill based on the meter reading; the $450 estimate is cancelled.",
+          "file": "electricity-bill.txt",
+          "main": true,
+          "worked": false,
+          "working": "",
+          "needs": [
+            [
+              "390"
+            ]
+          ]
+        },
+        {
+          "key": "plan-price",
+          "says": "The broadband plan is $36 a month.",
+          "file": "broadband-letter.txt",
+          "main": false,
+          "worked": false,
+          "working": "",
+          "needs": [
+            [
+              "36"
+            ],
+            [
+              "month",
+              "plan"
+            ]
+          ]
+        },
+        {
+          "key": "router-charge",
+          "says": "The $30 charge for the replacement router is shared three ways, as equipment.",
+          "file": "broadband-letter.txt",
+          "main": false,
+          "worked": false,
+          "working": "",
+          "needs": [
+            [
+              "30"
+            ],
+            [
+              "router"
+            ]
+          ]
+        },
+        {
+          "key": "boost-is-ines",
+          "says": "The Speed Boost is $18 a month and Ines pays all of it herself.",
+          "file": "broadband-letter.txt",
+          "main": false,
+          "worked": false,
+          "working": "",
+          "needs": [
+            [
+              "18"
+            ],
+            [
+              "boost"
+            ]
+          ]
+        },
+        {
+          "key": "tomas-paid",
+          "says": "Tomas has already given Priya $120 towards this quarter's bills.",
+          "file": "house-notes.txt",
+          "main": false,
+          "worked": false,
+          "working": "",
+          "needs": [
+            [
+              "120"
+            ]
+          ]
+        },
+        {
+          "key": "late-charge",
+          "says": "A late charge of $15 is added if the electricity is paid after its due date.",
+          "file": "electricity-bill.txt",
+          "main": false,
+          "worked": false,
+          "working": "",
+          "needs": [
+            [
+              "15"
+            ],
+            [
+              "late"
+            ]
+          ]
+        },
+        {
+          "key": "electricity-each",
+          "says": "Each person's share of the electricity is $130.",
+          "file": "electricity-bill.txt",
+          "main": true,
+          "worked": true,
+          "working": "390 / 3 = 130",
+          "needs": [
+            [
+              "130"
+            ]
+          ]
+        },
+        {
+          "key": "broadband-each",
+          "says": "The shared broadband comes to $138 for the three months with the router, which is $46 each.",
+          "file": "broadband-letter.txt",
+          "main": true,
+          "worked": true,
+          "working": "3 x 36 = 108; 108 + 30 = 138; 138 / 3 = 46",
+          "needs": [
+            [
+              "46"
+            ]
+          ]
+        },
+        {
+          "key": "boost-total",
+          "says": "The Speed Boost for the three months comes to $54, which is for Ines alone.",
+          "file": "broadband-letter.txt",
+          "main": true,
+          "worked": true,
+          "working": "3 x 18 = 54",
+          "needs": [
+            [
+              "54"
+            ],
+            [
+              "boost",
+              "ines"
+            ]
+          ]
+        },
+        {
+          "key": "ines-owes",
+          "says": "Ines owes Priya $230.",
+          "file": "house-notes.txt",
+          "main": true,
+          "worked": true,
+          "working": "130 + 46 + 54 = 230",
+          "needs": [
+            [
+              "230"
+            ]
+          ]
+        },
+        {
+          "key": "tomas-owes",
+          "says": "Tomas still owes Priya $56.",
+          "file": "house-notes.txt",
+          "main": true,
+          "worked": true,
+          "working": "130 + 46 = 176; 176 - 120 = 56",
+          "needs": [
+            [
+              "56"
+            ]
+          ]
+        },
+        {
+          "key": "electricity-due",
+          "says": "The electricity bill has to be paid by 24 May 2027.",
+          "file": "electricity-bill.txt",
+          "main": true,
+          "worked": true,
+          "working": "bill dated 3 May; 3 May + 21 days = 24 May",
+          "needs": [
+            [
+              "24 may",
+              "may 24",
+              "may 24th",
+              "may 24st",
+              "may 24nd",
+              "may 24rd",
+              "24th of may",
+              "24st of may",
+              "24nd of may",
+              "24rd of may",
+              "24th may",
+              "24st may",
+              "24nd may",
+              "24rd may"
+            ]
+          ]
+        },
+        {
+          "key": "pay-by",
+          "says": "Ines and Tomas have to pay Priya by 20 May 2027.",
+          "file": "house-notes.txt",
+          "main": true,
+          "worked": true,
+          "working": "sums sent 10 May; 10 May + 10 days = 20 May",
+          "needs": [
+            [
+              "20 may",
+              "may 20",
+              "may 20th",
+              "may 20st",
+              "may 20nd",
+              "may 20rd",
+              "20th of may",
+              "20st of may",
+              "20nd of may",
+              "20rd of may",
+              "20th may",
+              "20st may",
+              "20nd may",
+              "20rd may"
+            ]
+          ]
+        },
+        {
+          "key": "conclusion",
+          "says": "If Ines and Tomas pay on time, their money is in by 20 May 2027, four days before the electricity bill is due on 24 May 2027, so it can be paid on time with no late charge.",
+          "file": "house-notes.txt",
+          "main": true,
+          "worked": true,
+          "working": "20 May is before 24 May: 24 - 20 = 4 days; from 10 May the bill is due in 14 days",
+          "needs": [
+            [
+              "4 days",
+              "four days",
+              "before",
+              "in time",
+              "on time",
+              "ahead",
+              "earlier"
+            ],
+            [
+              "24 may",
+              "may 24",
+              "may 24th",
+              "may 24st",
+              "may 24nd",
+              "may 24rd",
+              "24th of may",
+              "24st of may",
+              "24nd of may",
+              "24rd of may",
+              "24th may",
+              "24st may",
+              "24nd may",
+              "24rd may"
+            ]
+          ]
+        }
+      ],
+      "derived": [
+        "130",
+        "108",
+        "138",
+        "46",
+        "54",
+        "176",
+        "230",
+        "56",
+        "162",
+        "192",
+        "582",
+        "3",
+        "24",
+        "20",
+        "4",
+        "14"
+      ],
+      "labels": {
+        "electricity-bill.txt": [
+          "electricity bill",
+          "electricity",
+          "calder vale",
+          "power bill"
+        ],
+        "broadband-letter.txt": [
+          "broadband",
+          "larkspur",
+          "internet"
+        ],
+        "house-notes.txt": [
+          "house notes",
+          "meeting notes",
+          "house meeting",
+          "notes"
+        ]
+      },
+      "pages": {
+        "electricity-bill.txt": [
+          "https://calder-vale-power.example/bills/fennel-row",
+          "Calder Vale Power: electricity bill"
+        ],
+        "broadband-letter.txt": [
+          "https://larkspur-broadband.example/letters/your-plan",
+          "Larkspur Broadband: your plan and charges"
+        ],
+        "house-notes.txt": [
+          "https://fennel-row-house.example/notes/25-april",
+          "House meeting notes, 25 April 2027"
+        ]
+      },
+      "gather": "From the documents in House bills, pull out every charge, payment, rule for sharing and date that bears on what each housemate owes and on when the money and the electricity bill are due, saying which document each comes from, without adding anything up or drawing a conclusion.",
+      "write": "From these findings, work out each person's share of the electricity and of the broadband, what Ines and Tomas each still owe Priya, the date they must pay her by and the date the electricity bill must be paid, say whether their money will be in before the electricity has to be paid, and name the document each figure comes from."
+    }
+  ]
+}

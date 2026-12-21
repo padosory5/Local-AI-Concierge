@@ -1,0 +1,20 @@
+{"batch": 9, "texts": [
+ {"id": "F-068", "decisions": [
+  {"ref": "s1", "kind": "absences", "same": false, "keep": null, "reason": "The one sentence says two different things are missing, the exact broadband cost and whether Ines's payment arrives before the electricity deadline, and each label takes a different one of them."}
+ ]},
+ {"id": "F-084", "decisions": [
+  {"ref": "s1", "kind": "absences", "same": true, "keep": 1, "reason": "Both labels take the same Item 1 sentence about the date and times of the first sentence with the same judgement; label 1's quote also holds the item marker and its note states more fully why the claim is false."}
+ ]},
+ {"id": "F-092", "decisions": [
+  {"ref": "s1", "kind": "absences", "same": true, "keep": 1, "reason": "Label 1 already takes the whole clause, the shares of electricity and of broadband, so label 2's broadband share is part of that same claim and keeping both would count the broadband share twice."}
+ ]},
+ {"id": "F-110", "decisions": [
+  {"ref": "s1", "kind": "calculations", "same": true, "keep": 1, "reason": "The Atlas line states one total, $9,790, once, and the heading's '$9,440 + $350' is the same sum with its product already done, so the two labels are one calculation; label 1's quote holds the operands and the result in one stretch and its expression is the whole calculation."}
+ ]},
+ {"id": "F-116", "decisions": [
+  {"ref": "s1", "kind": "dates", "same": true, "keep": 1, "reason": "Both labels are the one weekday the text gives for 10 June, which appears only once, and both hold (10 June 2027 is a Thursday); label 1's quote shows what the date is and its note explains the item."}
+ ]},
+ {"id": "F-117", "decisions": [
+  {"ref": "s1", "kind": "absences", "same": true, "keep": 2, "reason": "Both labels take the same Item 1 claim, and the text's own next sentence says the date is given and only the time range is missing, which label 2's quote covers and its 'about' states correctly."}
+ ]}
+]}

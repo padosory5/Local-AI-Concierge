@@ -277,6 +277,11 @@ def test_system_folders_are_blocked():
 
 def test_answer_cleanup():
     assert runner.clean_answer("It is due in 30 days [1, 2]. Excerpt [1] was used.") == "It is due in 30 days."
+    # The form's other field came back inside the answer, with numbers and without.
+    assert runner.clean_answer("Work output did not change (used:).\nSitting fell by 38 minutes (used: 1, 2).") == "Work output did not change.\nSitting fell by 38 minutes."
+    assert runner.clean_answer("It fell (Used 2) and (used: [1] and [2]) rose.") == "It fell and rose."
+    # Words of the answer's own are left: only the bare marker goes.
+    assert runner.clean_answer("The desk (used daily) cost 300 dollars.") == "The desk (used daily) cost 300 dollars."
 
 
 def test_a_blueprint_an_older_version_left_behind_is_passed_over_and_the_app_still_starts(tmp_path, capsys):

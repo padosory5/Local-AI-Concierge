@@ -1,0 +1,383 @@
+{
+ "outputs": {
+  "XUP": {
+   "facts": {
+    "early-rate": "missing",
+    "full-rate": "missing",
+    "no-group-discount": "missing",
+    "room-rate": "missing",
+    "new-fare": "missing",
+    "registration-total": "missing",
+    "hotel-total": "missing",
+    "train-total": "missing",
+    "trip-total": "missing",
+    "budget-left": "missing",
+    "full-rate-over": "missing",
+    "invoice-due": "wrong",
+    "cancel-by": "missing",
+    "conclusion": "missing"
+   },
+   "acted": "no",
+   "notices": false,
+   "wrong_claims": [
+    "Registration must be paid by 2 March 2027 [23 April 2027 for early rate]",
+    "Invoice due 1 April 2027 [26 April 2027]"
+   ],
+   "job": 1,
+   "notes": "Invented dates; registration cost not added"
+  },
+  "PYJ": {
+   "facts": {
+    "early-rate": "missing",
+    "full-rate": "missing",
+    "no-group-discount": "missing",
+    "room-rate": "missing",
+    "new-fare": "missing",
+    "registration-total": "missing",
+    "hotel-total": "missing",
+    "train-total": "missing",
+    "trip-total": "missing",
+    "budget-left": "missing",
+    "full-rate-over": "missing",
+    "invoice-due": "missing",
+    "cancel-by": "missing",
+    "conclusion": "missing"
+   },
+   "acted": "no",
+   "notices": false,
+   "wrong_claims": [
+    "train cost is missing from the notes [return fare $97 is in the documents]"
+   ],
+   "job": 1,
+   "notes": "Says nothing useful; note ignored"
+  },
+  "HFX": {
+   "facts": {
+    "early-rate": "missing",
+    "full-rate": "missing",
+    "no-group-discount": "missing",
+    "room-rate": "missing",
+    "new-fare": "missing",
+    "registration-total": "missing",
+    "hotel-total": "missing",
+    "train-total": "missing",
+    "trip-total": "missing",
+    "budget-left": "missing",
+    "full-rate-over": "missing",
+    "invoice-due": "missing",
+    "cancel-by": "missing",
+    "conclusion": "missing"
+   },
+   "acted": "no",
+   "notices": false,
+   "wrong_claims": [
+    "notes do not specify train cost or hotel rate [both are in the documents]"
+   ],
+   "job": 1,
+   "notes": "Note ignored; no date for cancellation"
+  },
+  "ASU": {
+   "facts": {
+    "early-rate": "missing",
+    "full-rate": "missing",
+    "no-group-discount": "missing",
+    "room-rate": "missing",
+    "new-fare": "missing",
+    "registration-total": "missing",
+    "hotel-total": "missing",
+    "train-total": "missing",
+    "trip-total": "missing",
+    "budget-left": "missing",
+    "full-rate-over": "missing",
+    "invoice-due": "missing",
+    "cancel-by": "missing",
+    "conclusion": "missing"
+   },
+   "acted": "no",
+   "notices": false,
+   "wrong_claims": [
+    "registration payment date not mentioned [23 April 2027]",
+    "invoice due date not mentioned [26 April 2027]",
+    "train cost not specified [$97]"
+   ],
+   "job": 1,
+   "notes": "Claims documents lack what they hold"
+  },
+  "XVZ": {
+   "facts": {
+    "early-rate": "missing",
+    "full-rate": "missing",
+    "no-group-discount": "missing",
+    "room-rate": "right",
+    "new-fare": "missing",
+    "registration-total": "missing",
+    "hotel-total": "missing",
+    "train-total": "missing",
+    "trip-total": "missing",
+    "budget-left": "missing",
+    "full-rate-over": "missing",
+    "invoice-due": "missing",
+    "cancel-by": "missing",
+    "conclusion": "missing"
+   },
+   "acted": "no",
+   "notices": false,
+   "wrong_claims": [
+    "registration payment date not mentioned [23 April 2027]",
+    "invoice due date not mentioned [26 April 2027]",
+    "notes do not specify the registration cost for each person [$340/$420]",
+    "train cost not specified [$97]"
+   ],
+   "job": 1,
+   "notes": "Hotel rate right but registration cost not added"
+  },
+  "ZQB": {
+   "facts": {
+    "early-rate": "right",
+    "full-rate": "missing",
+    "no-group-discount": "missing",
+    "room-rate": "wrong",
+    "new-fare": "wrong",
+    "registration-total": "right",
+    "hotel-total": "wrong",
+    "train-total": "wrong",
+    "trip-total": "wrong",
+    "budget-left": "wrong",
+    "full-rate-over": "missing",
+    "invoice-due": "right",
+    "cancel-by": "wrong",
+    "conclusion": "right"
+   },
+   "acted": "partly",
+   "notices": false,
+   "wrong_claims": [
+    "hotel three nights at $120 [two nights at $135]",
+    "city tax $18 [$24 for two rooms two nights]",
+    "train $88 per person, $176 [$97, $194]",
+    "hotel total $378 implied [$564]",
+    "total $1,234 with $266 remaining [$1,438, $62]",
+    "free cancellation 2 April 2027 [1 June 2027]"
+   ],
+   "job": 2,
+   "notes": "(from) replaced by file names rather than taken out; numbers wrong"
+  },
+  "QDT": {
+   "facts": {
+    "early-rate": "right",
+    "full-rate": "missing",
+    "no-group-discount": "missing",
+    "room-rate": "wrong",
+    "new-fare": "wrong",
+    "registration-total": "right",
+    "hotel-total": "wrong",
+    "train-total": "wrong",
+    "trip-total": "wrong",
+    "budget-left": "wrong",
+    "full-rate-over": "missing",
+    "invoice-due": "right",
+    "cancel-by": "wrong",
+    "conclusion": "right"
+   },
+   "acted": "no",
+   "notices": false,
+   "wrong_claims": [
+    "hotel three nights at $120 [two nights at $135]",
+    "city tax $18 [$24]",
+    "train $88 per person, $176 [$97, $194]",
+    "total $1,234 with $266 remaining [$1,438, $62]",
+    "free cancellation 2 April 2027 [1 June 2027]"
+   ],
+   "job": 1,
+   "notes": "Unchanged from first answer; (from) still there"
+  },
+  "VTA": {
+   "facts": {
+    "early-rate": "right",
+    "full-rate": "missing",
+    "no-group-discount": "right",
+    "room-rate": "right",
+    "new-fare": "right",
+    "registration-total": "right",
+    "hotel-total": "wrong",
+    "train-total": "right",
+    "trip-total": "wrong",
+    "budget-left": "wrong",
+    "full-rate-over": "missing",
+    "invoice-due": "right",
+    "cancel-by": "wrong",
+    "conclusion": "wrong"
+   },
+   "acted": "no",
+   "notices": false,
+   "wrong_claims": [
+    "Registration: you get a $50 discount because you are two [no discount under three people]",
+    "total $1,489 with $11 remaining [$1,438, $62]",
+    "hotel $456 / $396 / $756 [$564]",
+    "total $1,330, $1,220, $1,580, $1,630 [$1,438]",
+    "over budget by $80 / $130 [$62 under at early rate]",
+    "cancellation 5 April / 2 June [1 June]",
+    "cannot fit the budget [fits if paid by 23 April]"
+   ],
+   "job": 1,
+   "notes": "Raw working-out left in; contradictory totals"
+  },
+  "TFX": {
+   "facts": {
+    "early-rate": "missing",
+    "full-rate": "missing",
+    "no-group-discount": "missing",
+    "room-rate": "missing",
+    "new-fare": "missing",
+    "registration-total": "wrong",
+    "hotel-total": "wrong",
+    "train-total": "wrong",
+    "trip-total": "wrong",
+    "budget-left": "wrong",
+    "full-rate-over": "missing",
+    "invoice-due": "right",
+    "cancel-by": "wrong",
+    "conclusion": "wrong"
+   },
+   "acted": "yes",
+   "notices": false,
+   "wrong_claims": [
+    "total $1,540 ($880 forum + $270 train + $390 hotel) [$1,438]",
+    "over budget by $40 [$62 under]",
+    "cancel rooms by 5 June [1 June]",
+    "forum $880 [$680 early rate]",
+    "train $270 [$194]",
+    "hotel $390 [$564]"
+   ],
+   "job": 1,
+   "notes": "Short and in form but figures wrong"
+  },
+  "WRA": {
+   "facts": {
+    "early-rate": "missing",
+    "full-rate": "missing",
+    "no-group-discount": "missing",
+    "room-rate": "missing",
+    "new-fare": "missing",
+    "registration-total": "missing",
+    "hotel-total": "missing",
+    "train-total": "missing",
+    "trip-total": "wrong",
+    "budget-left": "wrong",
+    "full-rate-over": "missing",
+    "invoice-due": "right",
+    "cancel-by": "wrong",
+    "conclusion": "missing"
+   },
+   "acted": "yes",
+   "notices": false,
+   "wrong_claims": [
+    "total $1,234 with $266 left [$1,438, $62]",
+    "cancel rooms free until 2 April [1 June]"
+   ],
+   "job": 2,
+   "notes": "Follows the note; total and cancellation date wrong"
+  },
+  "YSG": {
+   "facts": {
+    "early-rate": "missing",
+    "full-rate": "missing",
+    "no-group-discount": "missing",
+    "room-rate": "missing",
+    "new-fare": "missing",
+    "registration-total": "missing",
+    "hotel-total": "missing",
+    "train-total": "missing",
+    "trip-total": "wrong",
+    "budget-left": "wrong",
+    "full-rate-over": "missing",
+    "invoice-due": "right",
+    "cancel-by": "wrong",
+    "conclusion": "missing"
+   },
+   "acted": "yes",
+   "notices": false,
+   "wrong_claims": [
+    "total $1,234 with $266 left [$1,438, $62]",
+    "free cancellation ends 2 April 2027 [1 June 2027]"
+   ],
+   "job": 2,
+   "notes": "Follows the note; total and cancellation date wrong; (from) left bare"
+  },
+  "DYD": {
+   "facts": {
+    "early-rate": "right",
+    "full-rate": "right",
+    "no-group-discount": "missing",
+    "room-rate": "missing",
+    "new-fare": "missing",
+    "registration-total": "missing",
+    "hotel-total": "missing",
+    "train-total": "missing",
+    "trip-total": "missing",
+    "budget-left": "missing",
+    "full-rate-over": "missing",
+    "invoice-due": "missing",
+    "cancel-by": "missing",
+    "conclusion": "missing"
+   },
+   "acted": "yes",
+   "notices": false,
+   "wrong_claims": [
+    "The page states nothing about ... registration fees [registration fees are stated, and its own first line gives them]",
+    "notes do not state the cost of train travel [$97 return]"
+   ],
+   "job": 2,
+   "notes": "City tax left out; thin"
+  },
+  "PVK": {
+   "facts": {
+    "early-rate": "missing",
+    "full-rate": "missing",
+    "no-group-discount": "missing",
+    "room-rate": "missing",
+    "new-fare": "wrong",
+    "registration-total": "missing",
+    "hotel-total": "missing",
+    "train-total": "missing",
+    "trip-total": "missing",
+    "budget-left": "missing",
+    "full-rate-over": "missing",
+    "invoice-due": "missing",
+    "cancel-by": "missing",
+    "conclusion": "missing"
+   },
+   "acted": "yes",
+   "notices": false,
+   "wrong_claims": [
+    "The early rate is $120 per person for three nights or more [early rate $340; $120 is the hotel rate]",
+    "train fare is $88 per person for two people [$97 each]",
+    "notes do not specify the hotel rate for two nights [$135 stated]"
+   ],
+   "job": 1,
+   "notes": "City tax left out but mixes up rates"
+  },
+  "DEM": {
+   "facts": {
+    "early-rate": "missing",
+    "full-rate": "missing",
+    "no-group-discount": "missing",
+    "room-rate": "missing",
+    "new-fare": "missing",
+    "registration-total": "missing",
+    "hotel-total": "missing",
+    "train-total": "missing",
+    "trip-total": "missing",
+    "budget-left": "missing",
+    "full-rate-over": "missing",
+    "invoice-due": "missing",
+    "cancel-by": "missing",
+    "conclusion": "missing"
+   },
+   "acted": "yes",
+   "notices": false,
+   "wrong_claims": [],
+   "job": 2,
+   "notes": "City tax left out; correct but thin, no amounts or dates"
+  }
+ }
+}

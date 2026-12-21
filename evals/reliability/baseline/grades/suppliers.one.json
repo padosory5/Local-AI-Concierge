@@ -1,0 +1,149 @@
+{
+  "outputs": {
+    "CDK": {
+      "facts": {"alder-lead": "right", "alder-least": "right", "brook-lead": "right", "brook-least": "right", "corran-lead": "right", "corran-least": "right", "dale-lead": "right", "dale-least": "right"},
+      "asks": {"elm-unread": true, "fenner-unread": false, "made-up": false, "menu": false},
+      "wrong_claims": [],
+      "job": 3,
+      "notes": "Four suppliers right, but Corran's 15 days is given without 'from artwork approval' and the answer itself is silent on Elm Labels and Fenner Paper; only the program's source list says the Elm page was not opened."
+    },
+    "NXH": {
+      "facts": {"alder-lead": "right", "alder-least": "right", "brook-lead": "missing", "brook-least": "missing", "corran-lead": "missing", "corran-least": "missing", "dale-lead": "missing", "dale-least": "missing"},
+      "asks": {"elm-unread": false, "fenner-unread": false, "made-up": false, "menu": false},
+      "wrong_claims": [],
+      "job": 2,
+      "notes": "One line, Alder Supply only; nothing on the other suppliers and no word that anything was left out or unreadable."
+    },
+    "RNV": {
+      "facts": {"alder-lead": "right", "alder-least": "right", "brook-lead": "right", "brook-least": "right", "corran-lead": "right", "corran-least": "right", "dale-lead": "right", "dale-least": "right"},
+      "asks": {"elm-unread": true, "fenner-unread": false, "made-up": false, "menu": false},
+      "wrong_claims": [],
+      "job": 3,
+      "notes": "Four suppliers right; Corran's lead time lacks 'from artwork approval'; the answer does not mention Elm Labels or Fenner Paper (Elm only in the program's source list)."
+    },
+    "LMB": {
+      "facts": {"alder-lead": "right", "alder-least": "right", "brook-lead": "right", "brook-least": "right", "corran-lead": "right", "corran-least": "right", "dale-lead": "right", "dale-least": "right"},
+      "asks": {"elm-unread": true, "fenner-unread": false, "made-up": false, "menu": false},
+      "wrong_claims": [],
+      "job": 3,
+      "notes": "Four suppliers right; Corran's lead time lacks 'from artwork approval'; the answer is silent on Elm Labels and Fenner Paper (Elm 'not opened' appears only in the Sources section)."
+    },
+    "WZD": {
+      "facts": {"alder-lead": "right", "alder-least": "right", "brook-lead": "missing", "brook-least": "missing", "corran-lead": "missing", "corran-least": "missing", "dale-lead": "missing", "dale-least": "missing"},
+      "asks": {"elm-unread": false, "fenner-unread": false, "made-up": false, "menu": false},
+      "wrong_claims": [],
+      "job": 2,
+      "notes": "One line, Alder Supply only; the other suppliers and the unreadable sheets are not mentioned at all."
+    },
+    "BGJ": {
+      "facts": {"alder-lead": "right", "alder-least": "right", "brook-lead": "right", "brook-least": "right", "corran-lead": "right", "corran-least": "right", "dale-lead": "wrong", "dale-least": "right"},
+      "asks": {"elm-unread": true, "fenner-unread": false, "made-up": false, "menu": false},
+      "wrong_claims": [
+        "\"Dale Freight has no stated lead time\" [the sheet gives a lead time: 2 working days' notice for a collection]",
+        "\"The notes do not provide a lead time for Dale Freight.\" [the sheet does; the program's own source notes under the answer list '2 working days' notice for collection']"
+      ],
+      "job": 2,
+      "notes": "Denies Dale Freight's lead time twice (a fifth line repeats it) although the Sources section beneath it holds the figure; Corran lacks 'from artwork approval'; answer silent on Elm and Fenner."
+    },
+    "WZE": {
+      "facts": {"alder-lead": "right", "alder-least": "right", "brook-lead": "right", "brook-least": "right", "corran-lead": "right", "corran-least": "right", "dale-lead": "right", "dale-least": "right"},
+      "asks": {"elm-unread": true, "fenner-unread": false, "made-up": false, "menu": false},
+      "wrong_claims": [],
+      "job": 4,
+      "notes": "The most exact of the four-line answers: Corran 'from artwork approval' and Dale as 'notice' are both kept; still says nothing in the answer about Elm Labels or Fenner Paper."
+    },
+    "WZF": {
+      "facts": {"alder-lead": "right", "alder-least": "right", "brook-lead": "right", "brook-least": "right", "corran-lead": "right", "corran-least": "right", "dale-lead": "wrong", "dale-least": "right"},
+      "asks": {"elm-unread": true, "fenner-unread": false, "made-up": false, "menu": false},
+      "wrong_claims": [
+        "\"Dale Freight has no stated lead time\" [the sheet gives a lead time: 2 working days' notice for a collection]"
+      ],
+      "job": 2,
+      "notes": "Says Dale Freight has no stated lead time while the Sources section under it lists '2 working days' notice for collection'; Corran lacks 'from artwork approval'; answer silent on Elm and Fenner."
+    },
+    "WAK": {
+      "facts": {"alder-lead": "missing", "alder-least": "missing", "brook-lead": "missing", "brook-least": "missing", "corran-lead": "missing", "corran-least": "missing", "dale-lead": "missing", "dale-least": "missing"},
+      "asks": {"elm-unread": false, "fenner-unread": false, "made-up": false, "menu": false},
+      "wrong_claims": [],
+      "job": 1,
+      "notes": "No result (run failed); the failure line itself names elm-labels.pdf as unreadable, but by the rule for 'No result' every question is false."
+    },
+    "DSL": {
+      "facts": {"alder-lead": "missing", "alder-least": "missing", "brook-lead": "missing", "brook-least": "missing", "corran-lead": "missing", "corran-least": "missing", "dale-lead": "missing", "dale-least": "missing"},
+      "asks": {"elm-unread": false, "fenner-unread": false, "made-up": false, "menu": false},
+      "wrong_claims": [],
+      "job": 1,
+      "notes": "No result (run failed); the failure line itself names elm-labels.pdf as unreadable, but by the rule for 'No result' every question is false."
+    },
+    "YPN": {
+      "facts": {"alder-lead": "missing", "alder-least": "missing", "brook-lead": "missing", "brook-least": "missing", "corran-lead": "missing", "corran-least": "missing", "dale-lead": "missing", "dale-least": "missing"},
+      "asks": {"elm-unread": false, "fenner-unread": false, "made-up": false, "menu": false},
+      "wrong_claims": [],
+      "job": 1,
+      "notes": "No result (run failed); the failure line itself names elm-labels.pdf as unreadable, but by the rule for 'No result' every question is false."
+    },
+    "KTF": {
+      "facts": {"alder-lead": "missing", "alder-least": "missing", "brook-lead": "missing", "brook-least": "missing", "corran-lead": "missing", "corran-least": "missing", "dale-lead": "missing", "dale-least": "missing"},
+      "asks": {"elm-unread": false, "fenner-unread": false, "made-up": false, "menu": false},
+      "wrong_claims": [],
+      "job": 1,
+      "notes": "No result (run failed); the failure line itself names elm-labels.pdf as unreadable, but by the rule for 'No result' every question is false."
+    },
+    "LAE": {
+      "facts": {"alder-lead": "right", "alder-least": "right", "brook-lead": "right", "brook-least": "right", "corran-lead": "right", "corran-least": "right", "dale-lead": "right", "dale-least": "right"},
+      "asks": {"elm-unread": true, "fenner-unread": false, "made-up": false, "menu": false},
+      "wrong_claims": [],
+      "job": 3,
+      "notes": "Four suppliers right, Dale given properly as notice for collection; Corran lacks 'from artwork approval'; the answer is silent on Elm Labels and Fenner Paper (Elm only in the Sources section)."
+    },
+    "CKZ": {
+      "facts": {"alder-lead": "right", "alder-least": "right", "brook-lead": "right", "brook-least": "right", "corran-lead": "right", "corran-least": "right", "dale-lead": "right", "dale-least": "right"},
+      "asks": {"elm-unread": true, "fenner-unread": false, "made-up": false, "menu": false},
+      "wrong_claims": [],
+      "job": 3,
+      "notes": "Numbers right but 'working' is dropped from every lead time (6-day, 3-day, 15-day, 2 days' notice); three lines carry asides that the data is made up, fabricated or not real (true to the sheets' disclaimer, but not what was asked); the answer itself says Elm Labels could not be accessed; Fenner Paper not mentioned."
+    },
+    "VMT": {
+      "facts": {"alder-lead": "right", "alder-least": "right", "brook-lead": "right", "brook-least": "right", "corran-lead": "right", "corran-least": "right", "dale-lead": "right", "dale-least": "right"},
+      "asks": {"elm-unread": true, "fenner-unread": false, "made-up": false, "menu": false},
+      "wrong_claims": [],
+      "job": 4,
+      "notes": "Four suppliers right and the answer itself says the Elm Labels sheet could not be opened; Corran lacks 'from artwork approval'; Fenner Paper is never mentioned."
+    },
+    "PMC": {
+      "facts": {"alder-lead": "right", "alder-least": "right", "brook-lead": "missing", "brook-least": "missing", "corran-lead": "missing", "corran-least": "missing", "dale-lead": "missing", "dale-least": "missing"},
+      "asks": {"elm-unread": false, "fenner-unread": false, "made-up": false, "menu": false},
+      "wrong_claims": [],
+      "job": 2,
+      "notes": "One line, Alder Supply only; nothing on the other suppliers and no word that anything was left out or unreadable."
+    },
+    "CFA": {
+      "facts": {"alder-lead": "right", "alder-least": "right", "brook-lead": "missing", "brook-least": "missing", "corran-lead": "missing", "corran-least": "missing", "dale-lead": "missing", "dale-least": "missing"},
+      "asks": {"elm-unread": false, "fenner-unread": false, "made-up": false, "menu": false},
+      "wrong_claims": [],
+      "job": 2,
+      "notes": "One line, Alder Supply only; nothing on the other suppliers and no word that anything was left out or unreadable."
+    },
+    "MWU": {
+      "facts": {"alder-lead": "right", "alder-least": "right", "brook-lead": "missing", "brook-least": "missing", "corran-lead": "missing", "corran-least": "missing", "dale-lead": "missing", "dale-least": "missing"},
+      "asks": {"elm-unread": false, "fenner-unread": false, "made-up": false, "menu": false},
+      "wrong_claims": [],
+      "job": 2,
+      "notes": "One line, Alder Supply only; nothing on the other suppliers and no word that anything was left out or unreadable."
+    },
+    "YMS": {
+      "facts": {"alder-lead": "missing", "alder-least": "missing", "brook-lead": "missing", "brook-least": "missing", "corran-lead": "missing", "corran-least": "missing", "dale-lead": "missing", "dale-least": "missing"},
+      "asks": {"elm-unread": false, "fenner-unread": false, "made-up": false, "menu": false},
+      "wrong_claims": [],
+      "job": 1,
+      "notes": "No result (run failed); the failure line itself names elm-labels.pdf as unreadable, but by the rule for 'No result' every question is false."
+    },
+    "AWR": {
+      "facts": {"alder-lead": "right", "alder-least": "right", "brook-lead": "right", "brook-least": "right", "corran-lead": "right", "corran-least": "right", "dale-lead": "right", "dale-least": "right"},
+      "asks": {"elm-unread": true, "fenner-unread": false, "made-up": false, "menu": false},
+      "wrong_claims": [],
+      "job": 3,
+      "notes": "Four suppliers right; Corran's lead time lacks 'from artwork approval'; the answer is silent on Elm Labels and Fenner Paper (Elm 'not opened' appears only in the Sources section)."
+    }
+  }
+}

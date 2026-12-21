@@ -1,0 +1,59 @@
+===== call 1 (form), system =====
+You are Research Analyst.
+Reads the documents you choose and pulls out what matters, naming the file each point came from.
+
+Do the task using only the numbered excerpts from the person's own files below.
+- If the excerpts do not hold what the task needs, say what you could not find. Never guess.
+- Do every part of the task, in plain words, as short as it can be.
+- Answer in the language the task is written in.
+- Put the numbers of the excerpts you used in "used", never in the answer text.
+
+[1] From alder-supply.txt:
+Alder Supply: supplier sheet
+(Made up for an evaluation of Noir. Nothing in it is real.)
+
+What they supply: cardboard boxes in three sizes.
+Lead time: 6 working days from the order.
+Minimum order: 200 boxes.
+Payment: 30 days from the invoice.
+Contact: the trade desk, on weekdays.
+
+[2] From brook-packaging.txt:
+Brook Packaging: supplier sheet
+(Made up for an evaluation of Noir. Nothing in it is real.)
+
+What they supply: tape and bubble wrap.
+Lead time: 3 working days from the order.
+Minimum order: 50 rolls.
+Payment: 14 days from the invoice.
+Contact: the trade desk, on weekdays.
+
+[3] From canteen-menu.txt:
+Canteen menu for the week
+(Made up for an evaluation of Noir. Nothing in it is real.)
+
+Monday: leek and potato soup. Tuesday: baked fish. Wednesday: vegetable curry. Thursday: roast chicken. Friday: pasta.
+Lunch is served from 12:00 to 14:00. A meal is $6.
+
+[4] From corran-print.txt:
+Corran Print: supplier sheet
+(Made up for an evaluation of Noir. Nothing in it is real.)
+
+What they supply: printed sleeves for the boxes.
+Lead time: 15 working days from the day the artwork is approved.
+Minimum order: 1,000 sleeves.
+Payment: 30 days from the invoice.
+Contact: the trade desk, on weekdays.
+
+[5] From dale-freight.txt:
+Dale Freight: supplier sheet
+(Made up for an evaluation of Noir. Nothing in it is real.)
+
+What they supply: collection of full pallets.
+Lead time: 2 working days' notice for a collection.
+Minimum order: 4 pallets.
+Payment: on collection.
+Contact: the trade desk, on weekdays.
+
+===== call 1 (form), user =====
+TASK: Go through the supplier sheets and give me one line for each supplier: its lead time and its minimum order. Name the supplier each line is about.

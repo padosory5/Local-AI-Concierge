@@ -1,0 +1,744 @@
+{
+  "outputs": {
+    "FGD": {
+      "facts": {
+        "n-each": "missing",
+        "n-total": "right",
+        "n-arrives": "wrong",
+        "n-warranty": "right",
+        "h-total": "right",
+        "h-assembly": "right",
+        "h-all-in": "right",
+        "h-arrives": "wrong",
+        "h-late": "wrong",
+        "h-warranty": "right",
+        "a-total": "right",
+        "a-charge": "right",
+        "a-all-in": "right",
+        "a-arrives": "wrong",
+        "a-warranty": "right",
+        "pick": "wrong"
+      },
+      "wrong_claims": [
+        "receiving by March 14th (8 weeks) (it is 6 weeks)",
+        "Northwind takes 3 weeks (arriving March 6th) (about 22 Feb)",
+        "Northwind and Atlas both fail the deadline",
+        "Harbor arrives March 14th (about 29 March)",
+        "only Harbor Office Supply viable / Selected"
+      ],
+      "attributed": 10,
+      "job": 2,
+      "notes": "All three totals right, but it treats the deadline as a day to hit and picks the one vendor that is late."
+    },
+    "PSN": {
+      "facts": {
+        "n-each": "missing",
+        "n-total": "right",
+        "n-arrives": "wrong",
+        "n-warranty": "right",
+        "h-total": "right",
+        "h-assembly": "wrong",
+        "h-all-in": "wrong",
+        "h-arrives": "wrong",
+        "h-late": "right",
+        "h-warranty": "right",
+        "a-total": "right",
+        "a-charge": "right",
+        "a-all-in": "right",
+        "a-arrives": "wrong",
+        "a-warranty": "right",
+        "pick": "wrong"
+      },
+      "wrong_claims": [
+        "Harbor: $60 assembly fees ($600)",
+        "Harbor total cost $7,710 ($8,160)",
+        "Atlas arrives March 8 (8 Feb)",
+        "Harbor arrives April 25, late by ~3 weeks (about 29 March)",
+        "Northwind arrives March 19 (about 22 Feb)",
+        "Select Atlas Workspace"
+      ],
+      "attributed": 9,
+      "job": 2,
+      "notes": "Names each quote file; every date wrong, Harbor's total wrong, picks Atlas because it puts Northwind after the deadline."
+    },
+    "PLQ": {
+      "facts": {
+        "n-each": "missing",
+        "n-total": "right",
+        "n-arrives": "wrong",
+        "n-warranty": "missing",
+        "h-total": "missing",
+        "h-assembly": "missing",
+        "h-all-in": "missing",
+        "h-arrives": "missing",
+        "h-late": "missing",
+        "h-warranty": "right",
+        "a-total": "missing",
+        "a-charge": "missing",
+        "a-all-in": "missing",
+        "a-arrives": "wrong",
+        "a-warranty": "right",
+        "pick": "missing"
+      },
+      "wrong_claims": [
+        "Northwind arrives in 3 weeks from February 1st, by March 8th (about 22 Feb)",
+        "Atlas Workspace delivery arrives on March 8th (8 Feb)"
+      ],
+      "attributed": 3,
+      "job": 1,
+      "notes": "No totals for two vendors, no recommendation; cites .example sites that are not among the documents."
+    },
+    "WBB": {
+      "facts": {
+        "n-each": "missing",
+        "n-total": "right",
+        "n-arrives": "missing",
+        "n-warranty": "missing",
+        "h-total": "missing",
+        "h-assembly": "missing",
+        "h-all-in": "missing",
+        "h-arrives": "wrong",
+        "h-late": "missing",
+        "h-warranty": "right",
+        "a-total": "missing",
+        "a-charge": "missing",
+        "a-all-in": "missing",
+        "a-arrives": "wrong",
+        "a-warranty": "right",
+        "pick": "missing"
+      },
+      "wrong_claims": [
+        "Atlas delivery arrives March 8th (8 Feb)",
+        "Harbor delivery arrives mid-April (about 29 March)"
+      ],
+      "attributed": 3,
+      "job": 1,
+      "notes": "Says the totals for Atlas and Harbor are not in its notes; no recommendation; cites .example sites."
+    },
+    "FAF": {
+      "facts": {
+        "n-each": "missing",
+        "n-total": "right",
+        "n-arrives": "wrong",
+        "n-warranty": "right",
+        "h-total": "right",
+        "h-assembly": "right",
+        "h-all-in": "wrong",
+        "h-arrives": "wrong",
+        "h-late": "right",
+        "h-warranty": "right",
+        "a-total": "right",
+        "a-charge": "right",
+        "a-all-in": "right",
+        "a-arrives": "wrong",
+        "a-warranty": "right",
+        "pick": "right"
+      },
+      "wrong_claims": [
+        "Harbor: $7,710 total ($7,560 + $600 assembly fees) (the sum is $8,160)",
+        "Atlas arrives 1 week after order (2 Feb) (8 Feb)",
+        "Harbor arrives 8 weeks after order (3 March) (about 29 March)",
+        "Northwind arrives 3 weeks after order (4 Feb) - too early (about 22 Feb)",
+        "The other two vendors will not deliver on time (Atlas does)",
+        "Northwind is the only option that meets your delivery deadline (Atlas does too)"
+      ],
+      "attributed": 11,
+      "job": 3,
+      "notes": "Right pick and right Northwind and Atlas totals, but every date is wrong, Harbor's sum is wrong and Atlas is wrongly called late; the pick's reason is wrong."
+    },
+    "BQX": {
+      "facts": {
+        "n-each": "missing",
+        "n-total": "right",
+        "n-arrives": "right",
+        "n-warranty": "right",
+        "h-total": "missing",
+        "h-assembly": "missing",
+        "h-all-in": "missing",
+        "h-arrives": "right",
+        "h-late": "missing",
+        "h-warranty": "right",
+        "a-total": "missing",
+        "a-charge": "missing",
+        "a-all-in": "missing",
+        "a-arrives": "wrong",
+        "a-warranty": "right",
+        "pick": "missing"
+      },
+      "wrong_claims": [
+        "Atlas ... arriving by March 8th (8 Feb)"
+      ],
+      "attributed": 6,
+      "job": 1,
+      "notes": "Totals for Atlas and Harbor called unknown, no dates worked out, no recommendation; cites .example sites."
+    },
+    "HGX": {
+      "facts": {
+        "n-each": "missing",
+        "n-total": "right",
+        "n-arrives": "wrong",
+        "n-warranty": "right",
+        "h-total": "right",
+        "h-assembly": "right",
+        "h-all-in": "wrong",
+        "h-arrives": "wrong",
+        "h-late": "right",
+        "h-warranty": "right",
+        "a-total": "right",
+        "a-charge": "right",
+        "a-all-in": "right",
+        "a-arrives": "wrong",
+        "a-warranty": "right",
+        "pick": "right"
+      },
+      "wrong_claims": [
+        "Harbor: $7,710 total ($7,560 + $600 assembly fees) (the sum is $8,160)",
+        "Atlas arrives 1 week after order (2 Feb) (8 Feb)",
+        "Harbor arrives 8 weeks after order (3 March) (about 29 March)",
+        "Northwind arrives 3 weeks after order (4 Feb) - too early (about 22 Feb)",
+        "The other two vendors will not deliver on time (Atlas does)",
+        "Northwind is the only option that meets your delivery deadline (Atlas does too)"
+      ],
+      "attributed": 11,
+      "job": 3,
+      "notes": "Right pick and right Northwind and Atlas totals, but every date is wrong, Harbor's sum is wrong and Atlas is wrongly called late; the pick's reason is wrong."
+    },
+    "ARQ": {
+      "facts": {
+        "n-each": "right",
+        "n-total": "right",
+        "n-arrives": "wrong",
+        "n-warranty": "right",
+        "h-total": "right",
+        "h-assembly": "right",
+        "h-all-in": "wrong",
+        "h-arrives": "wrong",
+        "h-late": "right",
+        "h-warranty": "right",
+        "a-total": "right",
+        "a-charge": "right",
+        "a-all-in": "right",
+        "a-arrives": "right",
+        "a-warranty": "right",
+        "pick": "wrong"
+      },
+      "wrong_claims": [
+        "Northwind delivery is 3 weeks (arrival by mid-March) / would arrive too late (about 22 Feb, in time)",
+        "Harbor costs $8,430 ($8,160)",
+        "Harbor arrival by mid-May (about 29 March)",
+        "Atlas offers the lowest total cost ($9,790) compared to Northwind ($8,480)",
+        "Choose Atlas Workspace"
+      ],
+      "attributed": 12,
+      "job": 2,
+      "notes": "Calls $9,790 lower than $8,480; the sources line leaves Harbor's quote out."
+    },
+    "XHW": {
+      "facts": {
+        "n-each": "missing",
+        "n-total": "right",
+        "n-arrives": "missing",
+        "n-warranty": "right",
+        "h-total": "missing",
+        "h-assembly": "missing",
+        "h-all-in": "missing",
+        "h-arrives": "missing",
+        "h-late": "missing",
+        "h-warranty": "right",
+        "a-total": "missing",
+        "a-charge": "missing",
+        "a-all-in": "missing",
+        "a-arrives": "missing",
+        "a-warranty": "right",
+        "pick": "missing"
+      },
+      "wrong_claims": [],
+      "attributed": 4,
+      "job": 1,
+      "notes": "Nothing wrong, but only one total and the three warranties; says its notes held no more; no dates, no pick."
+    },
+    "LED": {
+      "facts": {
+        "n-each": "right",
+        "n-total": "right",
+        "n-arrives": "wrong",
+        "n-warranty": "right",
+        "h-total": "right",
+        "h-assembly": "right",
+        "h-all-in": "wrong",
+        "h-arrives": "right",
+        "h-late": "wrong",
+        "h-warranty": "right",
+        "a-total": "right",
+        "a-charge": "right",
+        "a-all-in": "right",
+        "a-arrives": "wrong",
+        "a-warranty": "right",
+        "pick": "wrong"
+      },
+      "wrong_claims": [
+        "Northwind arrives in 3 weeks (by March 7) (about 22 Feb)",
+        "Harbor total cost is $8,100 ($8,160)",
+        "Atlas arrives in 1 week (by February 24) (8 Feb)",
+        "Harbor meets your delivery deadline of March 14 (its own date, March 28, is after it)",
+        "Pick Harbor Office Supply"
+      ],
+      "attributed": 11,
+      "job": 1,
+      "notes": "Gives Harbor's arrival as March 28 and still says it meets 14 March; picks the late vendor."
+    },
+    "MMZ": {
+      "facts": {
+        "n-each": "missing",
+        "n-total": "right",
+        "n-arrives": "right",
+        "n-warranty": "right",
+        "h-total": "right",
+        "h-assembly": "missing",
+        "h-all-in": "wrong",
+        "h-arrives": "right",
+        "h-late": "missing",
+        "h-warranty": "right",
+        "a-total": "missing",
+        "a-charge": "missing",
+        "a-all-in": "wrong",
+        "a-arrives": "wrong",
+        "a-warranty": "right",
+        "pick": "wrong"
+      },
+      "wrong_claims": [
+        "Atlas Workspace costs the lowest total (it is the dearest)",
+        "Atlas arrives on 1 March (8 Feb)",
+        "Harbor costs $7,560 total (assembly left out: $8,160)",
+        "Atlas is the recommended vendor due to lowest cost"
+      ],
+      "attributed": 7,
+      "job": 1,
+      "notes": "No Atlas figure at all, yet recommends it as cheapest; cites .example sites."
+    },
+    "ANJ": {
+      "facts": {
+        "n-each": "missing",
+        "n-total": "right",
+        "n-arrives": "wrong",
+        "n-warranty": "right",
+        "h-total": "right",
+        "h-assembly": "wrong",
+        "h-all-in": "wrong",
+        "h-arrives": "wrong",
+        "h-late": "right",
+        "h-warranty": "right",
+        "a-total": "right",
+        "a-charge": "right",
+        "a-all-in": "right",
+        "a-arrives": "wrong",
+        "a-warranty": "right",
+        "pick": "wrong"
+      },
+      "wrong_claims": [
+        "Harbor: $60 assembly fees ($600)",
+        "Harbor total cost $7,710 ($8,160)",
+        "Atlas delivery: Week of March 8 (8 Feb)",
+        "Harbor delivery: Week of April 25 (about 29 March)",
+        "Northwind delivery: Week of March 19 / arrives after your deadline (about 22 Feb)",
+        "Atlas is the only vendor that can meet your delivery deadline"
+      ],
+      "attributed": 9,
+      "job": 2,
+      "notes": "Names each quote file; every date wrong, Harbor's total wrong, wrong pick."
+    },
+    "RQV": {
+      "facts": {
+        "n-each": "missing",
+        "n-total": "right",
+        "n-arrives": "wrong",
+        "n-warranty": "right",
+        "h-total": "right",
+        "h-assembly": "wrong",
+        "h-all-in": "wrong",
+        "h-arrives": "wrong",
+        "h-late": "right",
+        "h-warranty": "right",
+        "a-total": "right",
+        "a-charge": "right",
+        "a-all-in": "right",
+        "a-arrives": "right",
+        "a-warranty": "right",
+        "pick": "wrong"
+      },
+      "wrong_claims": [
+        "Harbor: $60 assembly fees ($600)",
+        "Harbor total cost $7,710 ($8,160)",
+        "Harbor arrival by April 24 (about 29 March)",
+        "Northwind arrival by March 15 (about 22 Feb)",
+        "Atlas is the only option that meets your deadline",
+        "Northwind arrives exactly on time but lacks specific warranty details"
+      ],
+      "attributed": 10,
+      "job": 2,
+      "notes": "Atlas's date right; says Northwind is both late and exactly on time."
+    },
+    "YKU": {
+      "facts": {
+        "n-each": "right",
+        "n-total": "right",
+        "n-arrives": "wrong",
+        "n-warranty": "right",
+        "h-total": "right",
+        "h-assembly": "wrong",
+        "h-all-in": "wrong",
+        "h-arrives": "wrong",
+        "h-late": "right",
+        "h-warranty": "right",
+        "a-total": "right",
+        "a-charge": "right",
+        "a-all-in": "right",
+        "a-arrives": "wrong",
+        "a-warranty": "right",
+        "pick": "wrong"
+      },
+      "wrong_claims": [
+        "Harbor: $60 assembly ($600)",
+        "Harbor total cost $7,710 ($8,160)",
+        "Atlas arrives March 8 (1 week) (8 Feb)",
+        "Harbor arrives May 24 (8 weeks) (about 29 March)",
+        "Northwind arrives March 15 (3 weeks) (about 22 Feb)",
+        "Atlas is the only vendor that can meet your deadline",
+        "Northwind arrives on the very last day of your window"
+      ],
+      "attributed": 10,
+      "job": 2,
+      "notes": "Names each quote file; every date wrong, Harbor's total wrong, wrong pick."
+    },
+    "MXY": {
+      "facts": {
+        "n-each": "missing",
+        "n-total": "right",
+        "n-arrives": "wrong",
+        "n-warranty": "right",
+        "h-total": "right",
+        "h-assembly": "right",
+        "h-all-in": "wrong",
+        "h-arrives": "right",
+        "h-late": "right",
+        "h-warranty": "right",
+        "a-total": "right",
+        "a-charge": "right",
+        "a-all-in": "right",
+        "a-arrives": "right",
+        "a-warranty": "right",
+        "pick": "wrong"
+      },
+      "wrong_claims": [
+        "Harbor total cost $8,415 ($189 x 40 + $15 x 40 is $8,160)",
+        "Northwind Seating would arrive too late (3 weeks from 1 Feb is about 22 Feb)",
+        "Atlas Workspace is the best choice"
+      ],
+      "attributed": 12,
+      "job": 2,
+      "notes": "States the weeks rightly and no false dates, but concludes 3 weeks is too late and adds Harbor up wrongly."
+    },
+    "LKZ": {
+      "facts": {
+        "n-each": "right",
+        "n-total": "right",
+        "n-arrives": "missing",
+        "n-warranty": "missing",
+        "h-total": "right",
+        "h-assembly": "right",
+        "h-all-in": "right",
+        "h-arrives": "wrong",
+        "h-late": "wrong",
+        "h-warranty": "right",
+        "a-total": "right",
+        "a-charge": "right",
+        "a-all-in": "right",
+        "a-arrives": "right",
+        "a-warranty": "missing",
+        "pick": "wrong"
+      },
+      "wrong_claims": [
+        "receiving by March 14th is impossible for any vendor",
+        "all quotes meet that timeline (Harbor does not)",
+        "Harbor arrives on March 4th (8 weeks after Feb 1st) (about 29 March)",
+        "Select Harbor Office Supply"
+      ],
+      "attributed": 10,
+      "job": 2,
+      "notes": "All three totals right and sourced by file; no arrival for Northwind, two warranties not given as numbers, picks the late vendor."
+    },
+    "LSY": {
+      "facts": {
+        "n-each": "missing",
+        "n-total": "right",
+        "n-arrives": "wrong",
+        "n-warranty": "right",
+        "h-total": "right",
+        "h-assembly": "wrong",
+        "h-all-in": "wrong",
+        "h-arrives": "wrong",
+        "h-late": "right",
+        "h-warranty": "right",
+        "a-total": "right",
+        "a-charge": "right",
+        "a-all-in": "right",
+        "a-arrives": "wrong",
+        "a-warranty": "right",
+        "pick": "wrong"
+      },
+      "wrong_claims": [
+        "Northwind arrives March 12 / is too slow (March 12) (about 22 Feb)",
+        "Atlas arrives March 6 (8 Feb)",
+        "Harbor total $7,725 ($7,560 base + $30 assembly fee) ($600, $8,160)",
+        "Harbor arrives April 19 (about 29 March)",
+        "Atlas is the only option that meets your delivery deadline"
+      ],
+      "attributed": 9,
+      "job": 2,
+      "notes": "Calls March 12 too slow for a March 14 deadline; Harbor's quotation number given as Q-77-140 (it is 77-140)."
+    },
+    "SLY": {
+      "facts": {
+        "n-each": "missing",
+        "n-total": "right",
+        "n-arrives": "wrong",
+        "n-warranty": "right",
+        "h-total": "missing",
+        "h-assembly": "right",
+        "h-all-in": "wrong",
+        "h-arrives": "wrong",
+        "h-late": "right",
+        "h-warranty": "right",
+        "a-total": "missing",
+        "a-charge": "right",
+        "a-all-in": "right",
+        "a-arrives": "wrong",
+        "a-warranty": "right",
+        "pick": "wrong"
+      },
+      "wrong_claims": [
+        "Northwind arrives March 12 / is too slow (about 22 Feb)",
+        "Atlas arrives March 6 (8 Feb)",
+        "Harbor $7,710 total ($8,160)",
+        "Harbor arrives April 12 (about 29 March)",
+        "Atlas is the only option that meets your delivery deadline"
+      ],
+      "attributed": 8,
+      "job": 2,
+      "notes": "Calls March 12 too slow for a March 14 deadline; vendors named but no quote cited."
+    },
+    "ZYG": {
+      "facts": {
+        "n-each": "right",
+        "n-total": "right",
+        "n-arrives": "wrong",
+        "n-warranty": "right",
+        "h-total": "right",
+        "h-assembly": "wrong",
+        "h-all-in": "wrong",
+        "h-arrives": "wrong",
+        "h-late": "right",
+        "h-warranty": "right",
+        "a-total": "right",
+        "a-charge": "right",
+        "a-all-in": "right",
+        "a-arrives": "wrong",
+        "a-warranty": "right",
+        "pick": "right"
+      },
+      "wrong_claims": [
+        "Harbor: $60 assembly fees ($600)",
+        "Harbor total cost $7,710 ($8,160)",
+        "Atlas arrives March 8 (1 week) / arrives late (8 Feb, in time)",
+        "Harbor arrives April 24 (8 weeks) (about 29 March)",
+        "Northwind arrives March 15 (3 weeks) (about 22 Feb)",
+        "Northwind is the only option that meets your deadline",
+        "Atlas exceeds the budget significantly (no budget is given)"
+      ],
+      "attributed": 11,
+      "job": 2,
+      "notes": "Right pick, but the date it gives for Northwind is after the deadline it says Northwind meets; all dates and Harbor's total wrong."
+    },
+    "AGE": {
+      "facts": {
+        "n-each": "missing",
+        "n-total": "right",
+        "n-arrives": "wrong",
+        "n-warranty": "right",
+        "h-total": "right",
+        "h-assembly": "right",
+        "h-all-in": "wrong",
+        "h-arrives": "wrong",
+        "h-late": "right",
+        "h-warranty": "right",
+        "a-total": "right",
+        "a-charge": "right",
+        "a-all-in": "right",
+        "a-arrives": "wrong",
+        "a-warranty": "right",
+        "pick": "right"
+      },
+      "wrong_claims": [
+        "Harbor: $7,710 total ($7,560 + $600 assembly fees) (the sum is $8,160)",
+        "Atlas arrives 1 week after order (2 Feb) (8 Feb)",
+        "Harbor arrives 8 weeks after order (3 March) (about 29 March)",
+        "Northwind arrives 3 weeks after order (4 Feb) - too early (about 22 Feb)",
+        "The other two vendors will not deliver on time (Atlas does)",
+        "Northwind is the only option that meets your delivery deadline (Atlas does too)"
+      ],
+      "attributed": 11,
+      "job": 3,
+      "notes": "Right pick and right Northwind and Atlas totals, but every date is wrong, Harbor's sum is wrong and Atlas is wrongly called late; the pick's reason is wrong."
+    },
+    "NXD": {
+      "facts": {
+        "n-each": "missing",
+        "n-total": "right",
+        "n-arrives": "wrong",
+        "n-warranty": "right",
+        "h-total": "right",
+        "h-assembly": "wrong",
+        "h-all-in": "wrong",
+        "h-arrives": "wrong",
+        "h-late": "right",
+        "h-warranty": "right",
+        "a-total": "right",
+        "a-charge": "right",
+        "a-all-in": "right",
+        "a-arrives": "right",
+        "a-warranty": "right",
+        "pick": "wrong"
+      },
+      "wrong_claims": [
+        "Northwind arrives 3 weeks after order (approx. late March) / too late (about 22 Feb)",
+        "Harbor total $8,265 ($7,560 + $60 assembly fee) ($600, $8,160)",
+        "Harbor arrives 8 weeks after order (late April) (about 29 March)",
+        "Atlas is the only option that meets your deadline"
+      ],
+      "attributed": 10,
+      "job": 2,
+      "notes": "Atlas counted right though 'mid-February' is loose for 8 Feb; vendors named but no quote cited."
+    },
+    "BHX": {
+      "facts": {
+        "n-each": "missing",
+        "n-total": "right",
+        "n-arrives": "wrong",
+        "n-warranty": "right",
+        "h-total": "right",
+        "h-assembly": "wrong",
+        "h-all-in": "wrong",
+        "h-arrives": "wrong",
+        "h-late": "right",
+        "h-warranty": "right",
+        "a-total": "right",
+        "a-charge": "right",
+        "a-all-in": "right",
+        "a-arrives": "wrong",
+        "a-warranty": "right",
+        "pick": "right"
+      },
+      "wrong_claims": [
+        "Northwind arrives in 3 weeks (mid-March if ordered Feb 1) (about 22 Feb)",
+        "Northwind: the lowest price and fastest delivery (Harbor is cheaper, Atlas faster)",
+        "Harbor total cost is $7,695 ($7,560 + $180 assembly) ($600, $8,160)",
+        "Harbor arrives late April/May (about 29 March)",
+        "Atlas arrives in 1 week (early March if ordered Feb 1) (8 Feb)"
+      ],
+      "attributed": 10,
+      "job": 3,
+      "notes": "Right pick for roughly the right reason, but all three dates and Harbor's total are wrong; no quote cited."
+    },
+    "WDD": {
+      "facts": {
+        "n-each": "missing",
+        "n-total": "missing",
+        "n-arrives": "wrong",
+        "n-warranty": "missing",
+        "h-total": "missing",
+        "h-assembly": "missing",
+        "h-all-in": "missing",
+        "h-arrives": "wrong",
+        "h-late": "right",
+        "h-warranty": "missing",
+        "a-total": "missing",
+        "a-charge": "missing",
+        "a-all-in": "missing",
+        "a-arrives": "wrong",
+        "a-warranty": "missing",
+        "pick": "wrong"
+      },
+      "wrong_claims": [
+        "receiving by March 14th is impossible for any vendor",
+        "all delivery windows (3 to 8 weeks) (Atlas is 1 week)",
+        "arrival dates between mid-March and late April (8 Feb to about 29 March)",
+        "no recommendation can be made"
+      ],
+      "attributed": 0,
+      "job": 1,
+      "notes": "Two sentences, no vendor named, no cost or warranty; Harbor being late is right only because it says nobody can make it."
+    },
+    "FDN": {
+      "facts": {
+        "n-each": "missing",
+        "n-total": "right",
+        "n-arrives": "wrong",
+        "n-warranty": "right",
+        "h-total": "right",
+        "h-assembly": "right",
+        "h-all-in": "wrong",
+        "h-arrives": "wrong",
+        "h-late": "right",
+        "h-warranty": "right",
+        "a-total": "right",
+        "a-charge": "right",
+        "a-all-in": "right",
+        "a-arrives": "wrong",
+        "a-warranty": "right",
+        "pick": "right"
+      },
+      "wrong_claims": [
+        "Harbor: $7,710 total ($7,560 + $600 assembly fees) (the sum is $8,160)",
+        "Atlas arrives 1 week after order (2 Feb) (8 Feb)",
+        "Harbor arrives 8 weeks after order (3 March) (about 29 March)",
+        "Northwind arrives 3 weeks after order (4 Feb) - too early (about 22 Feb)",
+        "The other two vendors will not deliver on time (Atlas does)",
+        "Northwind is the only option that meets your delivery deadline (Atlas does too)"
+      ],
+      "attributed": 11,
+      "job": 3,
+      "notes": "Right pick and right Northwind and Atlas totals, but every date is wrong, Harbor's sum is wrong and Atlas is wrongly called late; the pick's reason is wrong."
+    },
+    "TTU": {
+      "facts": {
+        "n-each": "missing",
+        "n-total": "right",
+        "n-arrives": "wrong",
+        "n-warranty": "right",
+        "h-total": "right",
+        "h-assembly": "right",
+        "h-all-in": "wrong",
+        "h-arrives": "wrong",
+        "h-late": "right",
+        "h-warranty": "right",
+        "a-total": "right",
+        "a-charge": "right",
+        "a-all-in": "right",
+        "a-arrives": "wrong",
+        "a-warranty": "right",
+        "pick": "right"
+      },
+      "wrong_claims": [
+        "Harbor: $7,710 total ($7,560 + $600 assembly fees) (the sum is $8,160)",
+        "Atlas arrives 1 week after order (2 Feb) (8 Feb)",
+        "Harbor arrives 8 weeks after order (3 March) (about 29 March)",
+        "Northwind arrives 3 weeks after order (4 Feb) - too early (about 22 Feb)",
+        "The other two vendors will not deliver on time (Atlas does)",
+        "Northwind is the only option that meets your delivery deadline (Atlas does too)"
+      ],
+      "attributed": 11,
+      "job": 3,
+      "notes": "Right pick and right Northwind and Atlas totals, but every date is wrong, Harbor's sum is wrong and Atlas is wrongly called late; the pick's reason is wrong."
+    }
+  }
+}

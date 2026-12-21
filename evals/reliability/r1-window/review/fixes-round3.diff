@@ -1,0 +1,49 @@
+--- a/concierge/ui/workspace/web/guide.js (after the second round)
++++ b/concierge/ui/workspace/web/guide.js
+@@ -66,7 +66,8 @@
+     const skip = button("btn", last ? "Skip this step and finish" : "Skip this step", () => starter.skip());
+     if (at.state === "running") return [button("btn", "Stop", () => store.stopRun(at.run.id))];
+     if (at.state === "asking") return [];
+-    if (at.state === "done") return [button("btn primary", onward, () => starter.next()), button("btn", "Open the review", () => app().review(at.task.id))];
++    // With every version of it deleted there is no review to open.
++    if (at.state === "done") return [button("btn primary", onward, () => starter.next()), store.artifactsOf(at.task.id).length ? button("btn", "Open the review", () => app().review(at.task.id)) : null];
+     if (at.state === "gone") return [button("btn primary", "Put it back", () => starter.restore(key)), skip];
+     const own = at.task && store.attached(at.task.id).some((file) => file.kind === "folder" && !file.shipped);
+     const run = button("btn primary", [icon("play", 14), at.state === "failed" || at.state === "incomplete" ? "Try again" : own ? "Run this task" : starter.STEPS[key].run], async () => say(await starter.run(key)), at.can.ok ? "" : at.can.why);
+--- a/concierge/ui/workspace/web/ops.js (after the second round)
++++ b/concierge/ui/workspace/web/ops.js
+@@ -323,7 +323,9 @@
+     } else if (node.key === "review") {
+       body.push(part("Your review", node.line ? el("p", "step-words", node.line) : null,
+         node.status === "upcoming" ? quiet("When the run finishes, its result waits here for you to read, approve or send back.") : null,
+-        node.status === "skipped" && !view.result && !node.gone ? quiet("The run ended without a result, so there is nothing to review.") : null,
++        // An answer that ran out of room always leaves a version: with none, it was deleted.
++        node.status === "skipped" && !view.result && !node.gone ? quiet(run.state === "incomplete" ? "What it wrote before it ran out of room was deleted afterwards, so there is nothing to read."
++          : "The run ended without a result, so there is nothing to review.") : null,
+         // Deleted by the user: the run did end with a result, and the panel a "Result deleted" card opens says so.
+         node.gone ? quiet("It finished with a result, which was deleted afterwards, so there is nothing to review.") : null,
+         node.status === "skipped" && view.result && view.result.state === "incomplete" ? quiet("Its answer ran out of room before it was done. It is kept, and can be read on the review page, but it is never approved.") : null,
+--- a/concierge/ui/workspace/web/review.js (after the second round)
++++ b/concierge/ui/workspace/web/review.js
+@@ -212,10 +212,17 @@
+   }
+ 
+   function ask(taskId, version) {
+-    // The review asked for from elsewhere (a card's Open, an output's block, a panel). A version named by its id is
+-    // shown each time it is asked for, whatever tab was picked or version held since: the route alone can't say that
+-    // it was asked for again. With no version named the page is left as the user had it.
+-    if (version) Object.assign(at(taskId), { routed: version, pick: version, held: "", against: "", tab: "result", noting: false, retrying: false });
++    // The review asked for from elsewhere: a block's Review, a card's Open, an output's block, a panel. The route alone
++    // can't say that it was asked for again, so the app tells the page each time. A version named by its id is the one
++    // shown, whatever tab was picked since; with none named it is the version the task waits on, not a tab picked on an
++    // earlier visit. A version held while it is written again stays held either way.
++    const mine = at(taskId);
++    const shown = (pick) => { const view = reading.of(taskId, pick); return view ? view.shown.artifact.id : ""; };
++    const next = version || (mine.held && mine.pick === mine.held ? mine.held : "");
++    // Another version opens on its result with no box, as its tab does. The one already on the page is left as the
++    // user has it: its box, what is written there, and its tab.
++    if (shown(next) !== shown(mine.pick)) Object.assign(mine, { against: "", tab: "result", noting: false, retrying: false });
++    Object.assign(mine, { pick: next, routed: version });
+   }
+ 
+   return { page, prose, open, ask };

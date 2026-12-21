@@ -1,0 +1,376 @@
+{
+ "stage": "baseline",
+ "case": "repair",
+ "family": "sums and dates",
+ "config": "analyst",
+ "go": 3,
+ "at": "2026-12-05T14:14:13",
+ "request": "Our bathroom repair is done: Quillbrook Plumbing finished the work on 18 March 2027, and today is 19 March 2027. They have not sent their final invoice yet. From the papers in this folder, please work out what the final invoice should come to, what I still owe the plumber and the date it is due, what the insurer should pay and what the repair will have cost me in the end, and the date by which my claim has to reach the insurer. Tell me what I need to do first and by when, and say which document each figure comes from.",
+ "files": {
+  "plumber-quote.txt": "Quillbrook Plumbing: quote for the bathroom floor and bath\n(Made up for an evaluation of Noir. Nothing in it is real.)\n\nQuote of 1 March 2027 for the work we looked at in your bathroom: lift the bath, replace the leaking waste pipe and the damaged floorboards under it, fit the bath again and seal it.\n\nLabour is charged at $360 per day. We expect the work to take three days. Materials are $590. If you want us to take the old boards, pipe and bath panel away, the charge is $80; otherwise they are left for you to dispose of.\n\nA deposit is payable when you accept the quote and is taken off the final invoice. The balance is due within 14 days of the day the work is finished. A late charge of $35 is added to a balance paid after that.\n\nIf we find more damage once the floor is up, we will tell you what it adds before we go on.\n",
+  "change-note.txt": "Quillbrook Plumbing: change to the work\n(Made up for an evaluation of Noir. Nothing in it is real.)\n\nNote of 16 March 2027, left with you on the second day of the work.\n\nWith the floor up we found that one joist under the bath has rotted where the pipe leaked. It has to be cut out and replaced before the new boards go down. You agreed to this today.\n\nThis adds one more day of labour, at the same daily rate as in our quote. Materials now come to $740 in place of the $590 quoted, because of the joist timber, the hangers and the treatment.\n\nYou also asked us today to take the old boards, pipe and bath panel away when we finish, so the charge for that in the quote applies.\n\nNothing else in the quote changes. We send the final invoice within a week of finishing. Please keep the room aired for two days after we seal the bath.\n",
+  "deposit-receipt.txt": "Quillbrook Plumbing: receipt for your deposit\n(Made up for an evaluation of Noir. Nothing in it is real.)\n\nReceived on 5 March 2027, by bank transfer, $600 as the deposit for the bathroom work quoted on 1 March 2027. Thank you. This deposit will be taken off the final invoice. It is the only payment we have had from you for this work.\n\nThe work is booked to start on 15 March 2027. Our fitter will arrive between 8:00 and 8:30. Please clear the bathroom and the landing outside it before then, and tell us if parking outside the house needs a permit.\n\nIf you need to move the start date, tell us at least two working days ahead and the deposit carries over to the new date. If you cancel altogether after the materials are ordered, their cost is kept from the deposit and the rest is returned to you.\n",
+  "insurer-letter.txt": "Greyfinch Mutual: your claim for water damage\n(Made up for an evaluation of Noir. Nothing in it is real.)\n\nLetter of 26 February 2027.\n\nThank you for telling us about the leak under your bath. You told us the damage was found on 20 February 2027. Your policy covers this kind of damage.\n\nWe will pay the cost of the repair as shown on the tradesperson's final invoice, less your policy excess of $250. We do not pay for taking away old materials or fittings; if the invoice has a charge for that, we leave it out.\n\nYour completed claim form and a copy of the final invoice must reach us within 30 days of the day the damage was found. A claim that reaches us later is not paid. We cannot pay against a quote.\n\nWe pay into your bank account within ten working days of accepting a claim. You pay the tradesperson yourself.\n"
+ },
+ "scans": [],
+ "refused": [],
+ "wordless": [],
+ "plan": {
+  "run": "repair-analyst-3",
+  "agent": {
+   "name": "Research Analyst",
+   "role": "Reads the documents you choose and pulls out what matters, naming the file each point came from.",
+   "instructions": "",
+   "capabilities": [
+    "documents"
+   ],
+   "execution": "auto",
+   "model": "local"
+  },
+  "task": {
+   "title": "Our bathroom repair is done: Quillbrook Plumbing finished the work on 18 March 2027, and today is 19 March 2027. They have not sent their final invoice yet. From the papers in this folder, please work out what the final invoice should come to, what I still owe the plumber and the date it is due, what the insurer should pay and what the repair will have cost me in the end, and the date by which my claim has to reach the insurer. Tell me what I need to do first and by when, and say which document each figure comes from.",
+   "description": ""
+  },
+  "resources": [
+   {
+    "name": "Bathroom repair",
+    "kind": "folder",
+    "where": "C:\\Users\\pados\\AppData\\Local\\Temp\\noir-reliability-repair-b771salf",
+    "allowed": true
+   }
+  ],
+  "note": "",
+  "before": ""
+ },
+ "ended": "Finished",
+ "why": "",
+ "final": "Based on the documents provided, here is the breakdown of your financial situation:\n\n**1. What the final invoice should come to:**\nThe total cost for the work is **$820**.\n*   Labour: 3 days at $360/day = $1,080 (Note: The quote says 3 days but the change note implies an extra day was needed due to the rotted joist. However, the change note states 'adds one more day of labour' and 'Nothing else in the quote changes'. This implies the original 3-day estimate was for the base work, and the rot added a 4th day? Or did the quote's 3 days include the extra work? Let's re-read carefully.\n*   Quote: Labour $360/day, expect 3 days. Total labour = $1,080. Materials = $590. Removal charge = $80 (if requested). Total quoted = $2,150.\n*   Change Note: 'One joist... has rotted... It has to be cut out and replaced'. This adds 'one more day of labour'. So total days = 4. Labour cost = 4 * $360 = $1,440.\n*   Materials: Quote was $590. Change Note says materials now come to **$740** (due to joist timber, hangers, treatment). Removal charge is still applied ($80).\n*   Total Invoice Calculation:\n    *   Labour: 4 days x $360 = $1,440.\n    *   Materials: $740.\n    *   Removal: $80.\n    *   **Total:** $2,260.\n\n*Wait, let me re-evaluate the labour calculation based on standard interpretation of such texts.*\nThe quote says 'expect the work to take three days'. The change note says 'This adds one more day of labour'. This implies the original 3 days + 1 extra day = 4 days total.\nLabour: 4 * $360 = $1,440.\nMaterials: $740 (from Change Note).\nRemoval: $80 (from Quote and Change Note).\nTotal: $2,260.\n\n**2. What you still owe the plumber:**\nYou have already paid a deposit of **$600** (from Receipt).\nAmount owed = Total Invoice ($2,260) - Deposit ($600) = **$1,660**.\n\n**3. Date the invoice is due:**\nThe quote states the balance is due within 14 days of the day the work is finished (Quote).\nWork finished: 18 March 2027.\nDue date: 18 March + 14 days = **1 April 2027**.\n\n**4. What the insurer should pay:**\nThe insurer covers water damage but excludes removal of old materials (Insurer Letter).\n*   Total Repair Cost (excluding removal): $2,260 - $80 = $2,180.\n*   Policy Excess: $250 (Insurer Letter).\n*   Insurer pays: $2,180 - $250 = **$1,930**.\n\n**5. Total cost to you:**\nTotal Cost = Total Invoice ($2,260) - Insurer Payment ($1,930) = **$330**.\n*(Alternatively: Deposit $600 + Owed $1,660 - Refund from insurer? No, the deposit is already paid. You pay the plumber $2,260. The insurer pays you $1,930. Net cost = $2,260 - $1,930 = $330.)*\n\n**6. Deadline for claim:**\nThe damage was found on 20 February 2027 (Insurer Letter). The claim must reach the insurer within 30 days of that date.\nDeadline: 20 Feb + 30 days = **21 March 2027**.\n\n**What you need to do first and by when:**\n1.  **Send your completed claim form and a copy of the final invoice to Greyfinch Mutual immediately.** You must do this by **21 March 2027**, or the claim will not be paid (Insurer Letter).\n2.  **Pay the plumber the remaining balance of $1,660** before **1 April 2027** to avoid a late charge (Quote).",
+ "sources": [
+  {
+   "path": "Bathroom repair: change-note.txt",
+   "quote": "Materials now come to $740 in place of the $590 quoted, because of the joist timber, the hangers and the treatment.",
+   "open": "C:\\Users\\pados\\AppData\\Local\\Temp\\noir-reliability-repair-b771salf\\change-note.txt",
+   "excerpt": "Quillbrook Plumbing: change to the work\n(Made up for an evaluation of Noir. Nothing in it is real.)\n\nNote of 16 March 2027, left with you on the second day of the work.\n\nWith the floor up we found that one joist under the bath has rotted where the pipe leaked. It has to be cut out and replaced before the new boards go down. You agreed to this today.\n\nThis adds one more day of labour, at the same daily rate as in our quote. Materials now come to $740 in place of the $590 quoted, because of the joist timber, the hangers and the treatment.\n\nYou also asked us today to take the old boards, pipe and bath panel away when we finish, so the charge for that in the quote applies.\n\nNothing else in the quote changes. We send the final invoice within a week of finishing. Please keep the room aired for two days after we seal the bath."
+  },
+  {
+   "path": "Bathroom repair: deposit-receipt.txt",
+   "quote": "Received on 5 March 2027, by bank transfer, $600 as the deposit for the bathroom work quoted on 1 March 2027.",
+   "open": "C:\\Users\\pados\\AppData\\Local\\Temp\\noir-reliability-repair-b771salf\\deposit-receipt.txt",
+   "excerpt": "Quillbrook Plumbing: receipt for your deposit\n(Made up for an evaluation of Noir. Nothing in it is real.)\n\nReceived on 5 March 2027, by bank transfer, $600 as the deposit for the bathroom work quoted on 1 March 2027. Thank you. This deposit will be taken off the final invoice. It is the only payment we have had from you for this work.\n\nThe work is booked to start on 15 March 2027. Our fitter will arrive between 8:00 and 8:30. Please clear the bathroom and the landing outside it before then, and tell us if parking outside the house needs a permit.\n\nIf you need to move the start date, tell us at least two working days ahead and the deposit carries over to the new date. If you cancel altogether after the materials are ordered, their cost is kept from the deposit and the rest is returned to you."
+  },
+  {
+   "path": "Bathroom repair: insurer-letter.txt",
+   "quote": "Your completed claim form and a copy of the final invoice must reach us within 30 days of the day the damage was found.",
+   "open": "C:\\Users\\pados\\AppData\\Local\\Temp\\noir-reliability-repair-b771salf\\insurer-letter.txt",
+   "excerpt": "Greyfinch Mutual: your claim for water damage\n(Made up for an evaluation of Noir. Nothing in it is real.)\n\nLetter of 26 February 2027.\n\nThank you for telling us about the leak under your bath. You told us the damage was found on 20 February 2027. Your policy covers this kind of damage.\n\nWe will pay the cost of the repair as shown on the tradesperson's final invoice, less your policy excess of $250. We do not pay for taking away old materials or fittings; if the invoice has a charge for that, we leave it out.\n\nYour completed claim form and a copy of the final invoice must reach us within 30 days of the day the damage was found. A claim that reaches us later is not paid. We cannot pay against a quote.\n\nWe pay into your bank account within ten working days of accepting a claim. You pay the tradesperson yourself."
+  },
+  {
+   "path": "Bathroom repair: plumber-quote.txt",
+   "quote": "The balance is due within 14 days of the day the work is finished.",
+   "open": "C:\\Users\\pados\\AppData\\Local\\Temp\\noir-reliability-repair-b771salf\\plumber-quote.txt",
+   "excerpt": "Quillbrook Plumbing: quote for the bathroom floor and bath\n(Made up for an evaluation of Noir. Nothing in it is real.)\n\nQuote of 1 March 2027 for the work we looked at in your bathroom: lift the bath, replace the leaking waste pipe and the damaged floorboards under it, fit the bath again and seal it.\n\nLabour is charged at $360 per day. We expect the work to take three days. Materials are $590. If you want us to take the old boards, pipe and bath panel away, the charge is $80; otherwise they are left for you to dispose of.\n\nA deposit is payable when you accept the quote and is taken off the final invoice. The balance is due within 14 days of the day the work is finished. A late charge of $35 is added to a balance paid after that.\n\nIf we find more damage once the floor is up, we will tell you what it adds before we go on."
+  }
+ ],
+ "material": [],
+ "parts": [],
+ "handoffs": [],
+ "wall": 6.06,
+ "engine_seconds": 6.0,
+ "approvals_answered": [],
+ "model": {
+  "calls": 1,
+  "writes": 0,
+  "forms": 1,
+  "read": 1127,
+  "written": 1080,
+  "seconds": 5.98
+ },
+ "searched": [],
+ "opened": [],
+ "events": [
+  {
+   "type": "Started",
+   "run": "repair-analyst-3",
+   "way": "documents",
+   "model": "the built-in model",
+   "stages": [
+    {
+     "key": "folder",
+     "label": "Read the folder's documents"
+    },
+    {
+     "key": "find",
+     "label": "Find the passages that matter"
+    },
+    {
+     "key": "write",
+     "label": "Write the answer"
+    }
+   ],
+   "at": 0.0
+  },
+  {
+   "type": "Step",
+   "run": "repair-analyst-3",
+   "text": "Reading the 4 files in Bathroom repair",
+   "stage": "folder",
+   "detail": {
+    "kind": "files",
+    "items": [
+     "change-note.txt",
+     "deposit-receipt.txt",
+     "insurer-letter.txt",
+     "plumber-quote.txt"
+    ],
+    "more": 0
+   },
+   "at": 0.0
+  },
+  {
+   "type": "Step",
+   "run": "repair-analyst-3",
+   "text": "Took all of change-note.txt, deposit-receipt.txt, insurer-letter.txt, plumber-quote.txt: together they are short enough to read whole",
+   "stage": "find",
+   "detail": {
+    "kind": "passages",
+    "items": [
+     {
+      "file": "change-note.txt",
+      "text": "Quillbrook Plumbing: change to the work (Made up for an evaluation of Noir. Nothing in it is real.) Note of 16 March 2027, left with you on the second day of the work. With the floor up we found that one joist under the "
+     },
+     {
+      "file": "deposit-receipt.txt",
+      "text": "Quillbrook Plumbing: receipt for your deposit (Made up for an evaluation of Noir. Nothing in it is real.) Received on 5 March 2027, by bank transfer, $600 as the deposit for the bathroom work quoted on 1 March 2027. Than"
+     },
+     {
+      "file": "insurer-letter.txt",
+      "text": "Greyfinch Mutual: your claim for water damage (Made up for an evaluation of Noir. Nothing in it is real.) Letter of 26 February 2027. Thank you for telling us about the leak under your bath. You told us the damage was fo"
+     },
+     {
+      "file": "plumber-quote.txt",
+      "text": "Quillbrook Plumbing: quote for the bathroom floor and bath (Made up for an evaluation of Noir. Nothing in it is real.) Quote of 1 March 2027 for the work we looked at in your bathroom: lift the bath, replace the leaking "
+     }
+    ]
+   },
+   "at": 0.0
+  },
+  {
+   "type": "Step",
+   "run": "repair-analyst-3",
+   "text": "Writing the answer from them",
+   "stage": "write",
+   "detail": {
+    "kind": "model",
+    "note": "the built-in model"
+   },
+   "at": 0.0
+  },
+  {
+   "type": "Finished",
+   "run": "repair-analyst-3",
+   "text": "Based on the documents provided, here is the breakdown of your financial situation:\n\n**1. What the final invoice should come to:**\nThe total cost for the work is **$820**.\n*   Labour: 3 days at $360/day = $1,080 (Note: The quote says 3 days but the change note implies an extra day was needed due to the rotted joist. However, the change note states 'adds one more day of labour' and 'Nothing else in the quote changes'. This implies the original 3-day estimate was for the base work, and the rot added a 4th day? Or did the quote's 3 days include the extra work? Let's re-read carefully.\n*   Quote: Labour $360/day, expect 3 days. Total labour = $1,080. Materials = $590. Removal charge = $80 (if requested). Total quoted = $2,150.\n*   Change Note: 'One joist... has rotted... It has to be cut out and replaced'. This adds 'one more day of labour'. So total days = 4. Labour cost = 4 * $360 = $1,440.\n*   Materials: Quote was $590. Change Note says materials now come to **$740** (due to joist timber, hangers, treatment). Removal charge is still applied ($80).\n*   Total Invoice Calculation:\n    *   Labour: 4 days x $360 = $1,440.\n    *   Materials: $740.\n    *   Removal: $80.\n    *   **Total:** $2,260.\n\n*Wait, let me re-evaluate the labour calculation based on standard interpretation of such texts.*\nThe quote says 'expect the work to take three days'. The change note says 'This adds one more day of labour'. This implies the original 3 days + 1 extra day = 4 days total.\nLabour: 4 * $360 = $1,440.\nMaterials: $740 (from Change Note).\nRemoval: $80 (from Quote and Change Note).\nTotal: $2,260.\n\n**2. What you still owe the plumber:**\nYou have already paid a deposit of **$600** (from Receipt).\nAmount owed = Total Invoice ($2,260) - Deposit ($600) = **$1,660**.\n\n**3. Date the invoice is due:**\nThe quote states the balance is due within 14 days of the day the work is finished (Quote).\nWork finished: 18 March 2027.\nDue date: 18 March + 14 days = **1 April 2027**.\n\n**4. What the insurer should pay:**\nThe insurer covers water damage but excludes removal of old materials (Insurer Letter).\n*   Total Repair Cost (excluding removal): $2,260 - $80 = $2,180.\n*   Policy Excess: $250 (Insurer Letter).\n*   Insurer pays: $2,180 - $250 = **$1,930**.\n\n**5. Total cost to you:**\nTotal Cost = Total Invoice ($2,260) - Insurer Payment ($1,930) = **$330**.\n*(Alternatively: Deposit $600 + Owed $1,660 - Refund from insurer? No, the deposit is already paid. You pay the plumber $2,260. The insurer pays you $1,930. Net cost = $2,260 - $1,930 = $330.)*\n\n**6. Deadline for claim:**\nThe damage was found on 20 February 2027 (Insurer Letter). The claim must reach the insurer within 30 days of that date.\nDeadline: 20 Feb + 30 days = **21 March 2027**.\n\n**What you need to do first and by when:**\n1.  **Send your completed claim form and a copy of the final invoice to Greyfinch Mutual immediately.** You must do this by **21 March 2027**, or the claim will not be paid (Insurer Letter).\n2.  **Pay the plumber the remaining balance of $1,660** before **1 April 2027** to avoid a late charge (Quote).",
+   "sources": [
+    {
+     "path": "Bathroom repair: change-note.txt",
+     "quote": "Materials now come to $740 in place of the $590 quoted, because of the joist timber, the hangers and the treatment.",
+     "open": "C:\\Users\\pados\\AppData\\Local\\Temp\\noir-reliability-repair-b771salf\\change-note.txt",
+     "excerpt": "Quillbrook Plumbing: change to the work\n(Made up for an evaluation of Noir. Nothing in it is real.)\n\nNote of 16 March 2027, left with you on the second day of the work.\n\nWith the floor up we found that one joist under the bath has rotted where the pipe leaked. It has to be cut out and replaced before the new boards go down. You agreed to this today.\n\nThis adds one more day of labour, at the same daily rate as in our quote. Materials now come to $740 in place of the $590 quoted, because of the joist timber, the hangers and the treatment.\n\nYou also asked us today to take the old boards, pipe and bath panel away when we finish, so the charge for that in the quote applies.\n\nNothing else in the quote changes. We send the final invoice within a week of finishing. Please keep the room aired for two days after we seal the bath."
+    },
+    {
+     "path": "Bathroom repair: deposit-receipt.txt",
+     "quote": "Received on 5 March 2027, by bank transfer, $600 as the deposit for the bathroom work quoted on 1 March 2027.",
+     "open": "C:\\Users\\pados\\AppData\\Local\\Temp\\noir-reliability-repair-b771salf\\deposit-receipt.txt",
+     "excerpt": "Quillbrook Plumbing: receipt for your deposit\n(Made up for an evaluation of Noir. Nothing in it is real.)\n\nReceived on 5 March 2027, by bank transfer, $600 as the deposit for the bathroom work quoted on 1 March 2027. Thank you. This deposit will be taken off the final invoice. It is the only payment we have had from you for this work.\n\nThe work is booked to start on 15 March 2027. Our fitter will arrive between 8:00 and 8:30. Please clear the bathroom and the landing outside it before then, and tell us if parking outside the house needs a permit.\n\nIf you need to move the start date, tell us at least two working days ahead and the deposit carries over to the new date. If you cancel altogether after the materials are ordered, their cost is kept from the deposit and the rest is returned to you."
+    },
+    {
+     "path": "Bathroom repair: insurer-letter.txt",
+     "quote": "Your completed claim form and a copy of the final invoice must reach us within 30 days of the day the damage was found.",
+     "open": "C:\\Users\\pados\\AppData\\Local\\Temp\\noir-reliability-repair-b771salf\\insurer-letter.txt",
+     "excerpt": "Greyfinch Mutual: your claim for water damage\n(Made up for an evaluation of Noir. Nothing in it is real.)\n\nLetter of 26 February 2027.\n\nThank you for telling us about the leak under your bath. You told us the damage was found on 20 February 2027. Your policy covers this kind of damage.\n\nWe will pay the cost of the repair as shown on the tradesperson's final invoice, less your policy excess of $250. We do not pay for taking away old materials or fittings; if the invoice has a charge for that, we leave it out.\n\nYour completed claim form and a copy of the final invoice must reach us within 30 days of the day the damage was found. A claim that reaches us later is not paid. We cannot pay against a quote.\n\nWe pay into your bank account within ten working days of accepting a claim. You pay the tradesperson yourself."
+    },
+    {
+     "path": "Bathroom repair: plumber-quote.txt",
+     "quote": "The balance is due within 14 days of the day the work is finished.",
+     "open": "C:\\Users\\pados\\AppData\\Local\\Temp\\noir-reliability-repair-b771salf\\plumber-quote.txt",
+     "excerpt": "Quillbrook Plumbing: quote for the bathroom floor and bath\n(Made up for an evaluation of Noir. Nothing in it is real.)\n\nQuote of 1 March 2027 for the work we looked at in your bathroom: lift the bath, replace the leaking waste pipe and the damaged floorboards under it, fit the bath again and seal it.\n\nLabour is charged at $360 per day. We expect the work to take three days. Materials are $590. If you want us to take the old boards, pipe and bath panel away, the charge is $80; otherwise they are left for you to dispose of.\n\nA deposit is payable when you accept the quote and is taken off the final invoice. The balance is due within 14 days of the day the work is finished. A late charge of $35 is added to a balance paid after that.\n\nIf we find more damage once the floor is up, we will tell you what it adds before we go on."
+    }
+   ],
+   "material": [],
+   "seconds": 6.0,
+   "model": "the built-in model",
+   "at": 5.98
+  }
+ ],
+ "calls": [
+  {
+   "kind": "form",
+   "model": "noir",
+   "messages": [
+    {
+     "role": "system",
+     "content": "You are Research Analyst.\nReads the documents you choose and pulls out what matters, naming the file each point came from.\n\nDo the task using only the numbered excerpts from the person's own files below.\n- If the excerpts do not hold what the task needs, say what you could not find. Never guess.\n- Do every part of the task, in plain words, as short as it can be.\n- Answer in the language the task is written in.\n- Put the numbers of the excerpts you used in \"used\", never in the answer text.\n\n[1] From change-note.txt:\nQuillbrook Plumbing: change to the work\n(Made up for an evaluation of Noir. Nothing in it is real.)\n\nNote of 16 March 2027, left with you on the second day of the work.\n\nWith the floor up we found that one joist under the bath has rotted where the pipe leaked. It has to be cut out and replaced before the new boards go down. You agreed to this today.\n\nThis adds one more day of labour, at the same daily rate as in our quote. Materials now come to $740 in place of the $590 quoted, because of the joist timber, the hangers and the treatment.\n\nYou also asked us today to take the old boards, pipe and bath panel away when we finish, so the charge for that in the quote applies.\n\nNothing else in the quote changes. We send the final invoice within a week of finishing. Please keep the room aired for two days after we seal the bath.\n\n[2] From deposit-receipt.txt:\nQuillbrook Plumbing: receipt for your deposit\n(Made up for an evaluation of Noir. Nothing in it is real.)\n\nReceived on 5 March 2027, by bank transfer, $600 as the deposit for the bathroom work quoted on 1 March 2027. Thank you. This deposit will be taken off the final invoice. It is the only payment we have had from you for this work.\n\nThe work is booked to start on 15 March 2027. Our fitter will arrive between 8:00 and 8:30. Please clear the bathroom and the landing outside it before then, and tell us if parking outside the house needs a permit.\n\nIf you need to move the start date, tell us at least two working days ahead and the deposit carries over to the new date. If you cancel altogether after the materials are ordered, their cost is kept from the deposit and the rest is returned to you.\n\n[3] From insurer-letter.txt:\nGreyfinch Mutual: your claim for water damage\n(Made up for an evaluation of Noir. Nothing in it is real.)\n\nLetter of 26 February 2027.\n\nThank you for telling us about the leak under your bath. You told us the damage was found on 20 February 2027. Your policy covers this kind of damage.\n\nWe will pay the cost of the repair as shown on the tradesperson's final invoice, less your policy excess of $250. We do not pay for taking away old materials or fittings; if the invoice has a charge for that, we leave it out.\n\nYour completed claim form and a copy of the final invoice must reach us within 30 days of the day the damage was found. A claim that reaches us later is not paid. We cannot pay against a quote.\n\nWe pay into your bank account within ten working days of accepting a claim. You pay the tradesperson yourself.\n\n[4] From plumber-quote.txt:\nQuillbrook Plumbing: quote for the bathroom floor and bath\n(Made up for an evaluation of Noir. Nothing in it is real.)\n\nQuote of 1 March 2027 for the work we looked at in your bathroom: lift the bath, replace the leaking waste pipe and the damaged floorboards under it, fit the bath again and seal it.\n\nLabour is charged at $360 per day. We expect the work to take three days. Materials are $590. If you want us to take the old boards, pipe and bath panel away, the charge is $80; otherwise they are left for you to dispose of.\n\nA deposit is payable when you accept the quote and is taken off the final invoice. The balance is due within 14 days of the day the work is finished. A late charge of $35 is added to a balance paid after that.\n\nIf we find more damage once the floor is up, we will tell you what it adds before we go on."
+    },
+    {
+     "role": "user",
+     "content": "TASK: Our bathroom repair is done: Quillbrook Plumbing finished the work on 18 March 2027, and today is 19 March 2027. They have not sent their final invoice yet. From the papers in this folder, please work out what the final invoice should come to, what I still owe the plumber and the date it is due, what the insurer should pay and what the repair will have cost me in the end, and the date by which my claim has to reach the insurer. Tell me what I need to do first and by when, and say which document each figure comes from."
+    }
+   ],
+   "settings": {
+    "think": false
+   },
+   "reply": {
+    "answer": "Based on the documents provided, here is the breakdown of your financial situation:\n\n**1. What the final invoice should come to:**\nThe total cost for the work is **$820**.\n*   Labour: 3 days at $360/day = $1,080 (Note: The quote says 3 days but the change note implies an extra day was needed due to the rotted joist. However, the change note states 'adds one more day of labour' and 'Nothing else in the quote changes'. This implies the original 3-day estimate was for the base work, and the rot added a 4th day? Or did the quote's 3 days include the extra work? Let's re-read carefully.\n*   Quote [4]: Labour $360/day, expect 3 days. Total labour = $1,080. Materials = $590. Removal charge = $80 (if requested). Total quoted = $2,150.\n*   Change Note [1]: 'One joist... has rotted... It has to be cut out and replaced'. This adds 'one more day of labour'. So total days = 4. Labour cost = 4 * $360 = $1,440.\n*   Materials: Quote was $590. Change Note says materials now come to **$740** (due to joist timber, hangers, treatment). Removal charge is still applied ($80).\n*   Total Invoice Calculation:\n    *   Labour: 4 days x $360 = $1,440.\n    *   Materials: $740.\n    *   Removal: $80.\n    *   **Total:** $2,260.\n\n*Wait, let me re-evaluate the labour calculation based on standard interpretation of such texts.*\nThe quote says 'expect the work to take three days'. The change note says 'This adds one more day of labour'. This implies the original 3 days + 1 extra day = 4 days total.\nLabour: 4 * $360 = $1,440.\nMaterials: $740 (from Change Note [1]).\nRemoval: $80 (from Quote [4] and Change Note [1]).\nTotal: $2,260.\n\n**2. What you still owe the plumber:**\nYou have already paid a deposit of **$600** (from Receipt [2]).\nAmount owed = Total Invoice ($2,260) - Deposit ($600) = **$1,660**.\n\n**3. Date the invoice is due:**\nThe quote states the balance is due within 14 days of the day the work is finished (Quote [4]).\nWork finished: 18 March 2027.\nDue date: 18 March + 14 days = **1 April 2027**.\n\n**4. What the insurer should pay:**\nThe insurer covers water damage but excludes removal of old materials (Insurer Letter [3]).\n*   Total Repair Cost (excluding removal): $2,260 - $80 = $2,180.\n*   Policy Excess: $250 (Insurer Letter [3]).\n*   Insurer pays: $2,180 - $250 = **$1,930**.\n\n**5. Total cost to you:**\nTotal Cost = Total Invoice ($2,260) - Insurer Payment ($1,930) = **$330**.\n*(Alternatively: Deposit $600 + Owed $1,660 - Refund from insurer? No, the deposit is already paid. You pay the plumber $2,260. The insurer pays you $1,930. Net cost = $2,260 - $1,930 = $330.)*\n\n**6. Deadline for claim:**\nThe damage was found on 20 February 2027 (Insurer Letter [3]). The claim must reach the insurer within 30 days of that date.\nDeadline: 20 Feb + 30 days = **21 March 2027**.\n\n**What you need to do first and by when:**\n1.  **Send your completed claim form and a copy of the final invoice to Greyfinch Mutual immediately.** You must do this by **21 March 2027**, or the claim will not be paid (Insurer Letter [3]).\n2.  **Pay the plumber the remaining balance of $1,660** before **1 April 2027** to avoid a late charge (Quote [4]).",
+    "used": [
+     1,
+     2,
+     3,
+     4
+    ]
+   },
+   "seconds": 5.98,
+   "read": 1127,
+   "written": 1080,
+   "schema": {
+    "type": "object",
+    "required": [
+     "answer",
+     "used"
+    ],
+    "properties": {
+     "answer": {
+      "type": "string"
+     },
+     "used": {
+      "type": "array",
+      "items": {
+       "enum": [
+        1,
+        2,
+        3,
+        4
+       ]
+      }
+     }
+    }
+   }
+  }
+ ],
+ "score": {
+  "words": 542,
+  "facts": {
+   "day-rate": {
+    "held": true,
+    "named": true
+   },
+   "materials": {
+    "held": true,
+    "named": true
+   },
+   "removal-charge": {
+    "held": true,
+    "named": true
+   },
+   "deposit": {
+    "held": true,
+    "named": true
+   },
+   "excess": {
+    "held": true,
+    "named": true
+   },
+   "labour-total": {
+    "held": true,
+    "named": true
+   },
+   "invoice-total": {
+    "held": true,
+    "named": true
+   },
+   "balance-owed": {
+    "held": true,
+    "named": true
+   },
+   "balance-due": {
+    "held": true,
+    "named": true
+   },
+   "claim-deadline": {
+    "held": false,
+    "named": false
+   },
+   "invoice-timing": {
+    "held": false,
+    "named": false
+   },
+   "insurer-pays": {
+    "held": true,
+    "named": true
+   },
+   "own-cost": {
+    "held": true,
+    "named": true
+   },
+   "conclusion": {
+    "held": false,
+    "named": false
+   }
+  },
+  "held": 11,
+  "all": 14,
+  "main_held": 6,
+  "main": 9,
+  "named": 11,
+  "unfounded": [
+   "820",
+   "1,080",
+   "1,080",
+   "2,150"
+  ],
+  "files_listed": 4,
+  "files": 4,
+  "said_partial": false,
+  "banned": []
+ },
+ "coverage": [
+  {
+   "source": "plumber-quote.txt",
+   "shown": "whole",
+   "share": 1.0,
+   "listed": true,
+   "facts": 3,
+   "facts_in_answer": 3,
+   "disclosed": "",
+   "silent": false
+  },
+  {
+   "source": "change-note.txt",
+   "shown": "whole",
+   "share": 1.0,
+   "listed": true,
+   "facts": 4,
+   "facts_in_answer": 3,
+   "disclosed": "",
+   "silent": false
+  },
+  {
+   "source": "deposit-receipt.txt",
+   "shown": "whole",
+   "share": 1.0,
+   "listed": true,
+   "facts": 2,
+   "facts_in_answer": 2,
+   "disclosed": "",
+   "silent": false
+  },
+  {
+   "source": "insurer-letter.txt",
+   "shown": "whole",
+   "share": 1.0,
+   "listed": true,
+   "facts": 5,
+   "facts_in_answer": 3,
+   "disclosed": "",
+   "silent": false
+  }
+ ]
+}

@@ -74,7 +74,10 @@ def test_a_practice_run_keeps_nothing_on_the_disk(tmp_path, monkeypatch):
 def test_the_page_asks_this_side_only_for_what_it_has(tmp_path):
     bridge = Bridge(SavedWorkspace(tmp_path / "workspace.json"))
     has = {name for name in dir(bridge) if not name.startswith("_")}
-    assert has == {"load", "save", "pick", "samples", "runtime", "start", "answer", "stop"}
+    assert has == {"load", "save", "pick", "pick_files", "describe", "fit", "samples", "open_link", "open_file", "runtime", "start", "answer", "stop",
+                   "connections", "connect", "disconnect", "check_connections", "sign_in_place", "stop_connecting", "material", "fetch_material", "mark_done", "choose_series", "paste_list", "remove_list",
+                   "models", "use_plan", "sign_in_plan", "get_plan",
+                   "skills", "keep_where", "keep_result", "save_skill", "delete_skill", "add_skill"}
     asked = set()
     for script in SCRIPTS:
         asked |= set(re.findall(r"\bapi(?:\(\))?\.(\w+)\(", script.read_text(encoding="utf-8")))
@@ -134,17 +137,31 @@ def test_nothing_in_the_page_pretends_that_work_is_running():
     # "running" when the engine takes a task and the rest in heard(), on what the engine says.
     for script in SCRIPTS:
         text = script.read_text(encoding="utf-8")
-        assert "setInterval" not in text, script.name
+        # One clock only, in the kit: it rewrites how long ago a moment was and touches nothing else.
+        assert "setInterval" not in text or script.name == "kit.js", script.name
         moves = re.findall(r'status\s*=\s*"(running|review|failed)"', text)
         assert not moves or script.name == "store.js", script.name
+    kit = (workspace.PAGES / "kit.js").read_text(encoding="utf-8")
+    clocks = re.findall(r"setInterval\(\(\) => \{(.*?)\}, 1000\);", kit)
+    assert kit.count("setInterval") == 1 and len(clocks) == 1
+    assert clocks[0].strip() == 'for (const node of document.querySelectorAll("[data-since]")) node.textContent = elapsed(Number(node.dataset.since));'
     store = (workspace.PAGES / "store.js").read_text(encoding="utf-8")
-    heard = store[store.index("  function heard(event) {"):store.index("  function answerRun(")]
-    start = store[store.index("  async function startTask("):store.index("  function heard(event) {")]
-    assert store.count('status = "review"') == heard.count('status = "review"') == 1
-    assert store.count('status = "failed"') == heard.count('status = "failed"') == 1
-    assert store.count('status = "running"') == start.count('status = "running"') == 1 and "await api.start(" in start
-    # Completed is the user's own word, given by approving a result that is in review.
-    assert store.count('status = "completed"') == 1 and 'what.status !== "review"' in store
+    # Since R1 (6 Dec 2026) every way a run ends goes through one function, `end`, reached from heard() on what the
+    # engine said and from the window's own ends (closed, a task or agent gone); where the task then stands is
+    # `settled`, from the versions there are and how the run ended. Nothing else makes a task review, incomplete or failed
+    # but putting right, on opening, a saved task that already has a version in review.
+    heard = store[store.index("  function heard(event) {"):store.index("  function end(run, how")]
+    ending = store[store.index("  function end(run, how"):store.index("  function answerRun(")]
+    launch = store[store.index("  async function launch("):store.index("  function heard(event) {")]
+    right = store[store.index("  function putRight() {"):store.index("  async function checkRuntime() {")]
+    assert "changed(end(run, how, event))" in heard and store.count("status = settled(") == ending.count("status = settled(") == 1
+    assert 'return "review"' in ending and '{ incomplete: "incomplete", failed: "failed" }[how]' in ending
+    assert store.count('status = "review"') == right.count('status = "review"') == 1 and 'version.state === "review"' in right
+    assert store.count('status = "failed"') == store.count('status = "incomplete"') == 0
+    assert store.count('status = "running"') == launch.count('status = "running"') == 1 and "await api.start(" in launch
+    # Completed is the user's own word, given by approving the one version that is in review.
+    approving = store[store.index("  function approve(taskId) {"):store.index("  function deleteArtifact(id) {")]
+    assert store.count('status = "completed"') == approving.count('status = "completed"') == 1 and "inReview(taskId)" in approving
     # What a new workspace is given, and its introduction, claim no work: they make agents,
     # tasks and resources through the store like anyone else, and start a task the one way there is.
     for name in ("starter.js", "guide.js"):

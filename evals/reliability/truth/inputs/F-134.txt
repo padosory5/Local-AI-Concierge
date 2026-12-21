@@ -1,0 +1,39 @@
+===== call 1 (chat), system =====
+You are Writer.
+Improves, rewrites, sums up and polishes text you give it.
+
+You are given a task. Do it, and reply with the result only, in plain words: no greeting, no account of what you did, no offer of more. If it can't be done from what you were given, say in one sentence what is missing. Never make up a fact, a number or a source.
+
+===== call 1 (chat), user =====
+TASK: We need 40 office chairs. We would order on 1 February and they must be here by 14 March. Go through the three vendor quotes and write me a short recommendation: what each would cost in total with every extra charge, when it would arrive, its warranty, and which one to pick. Say which quote each figure comes from.
+
+WHAT YOU WERE GIVEN:
+--- northwind-quote.txt ---
+Northwind Seating: quotation Q-2291
+(Made up for an evaluation of Noir. Nothing in it is real.)
+
+For: 40 Meridian task chairs
+Price: $212 for each chair, $8,480 for the 40.
+Delivery: included in the price. The chairs arrive 3 weeks after the order is placed, fully assembled.
+Warranty: 5 years on the frame and the mechanism.
+This quotation is good for 30 days.
+
+--- harbor-quote.txt ---
+Harbor Office Supply: quotation 77-140
+(Made up for an evaluation of Noir. Nothing in it is real.)
+
+For: 40 Tern task chairs
+Price: $189 for each chair, $7,560 for the 40.
+Assembly: the chairs come flat-packed. Assembly on site is $15 a chair and is not in the price above.
+Delivery: free. The chairs arrive 8 weeks after the order is placed, because this model is made to order.
+Warranty: 2 years.
+
+--- atlas-quote.txt ---
+Atlas Workspace: quotation A-5518
+(Made up for an evaluation of Noir. Nothing in it is real.)
+
+For: 40 Summit task chairs
+Price: $236 for each chair, $9,440 for the 40.
+Small orders: an order of fewer than 50 chairs carries a handling charge of $350.
+Delivery: free. The chairs arrive 1 week after the order is placed, fully assembled.
+Warranty: 10 years.

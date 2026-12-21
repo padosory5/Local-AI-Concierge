@@ -1,0 +1,196 @@
+{
+ "outputs": {
+  "VBC": {
+   "facts": {
+    "day-rate": "missing",
+    "materials": "missing",
+    "removal-charge": "missing",
+    "deposit": "right",
+    "excess": "missing",
+    "labour-total": "missing",
+    "invoice-total": "missing",
+    "balance-owed": "missing",
+    "balance-due": "missing",
+    "claim-deadline": "missing",
+    "invoice-timing": "missing",
+    "insurer-pays": "missing",
+    "own-cost": "missing",
+    "conclusion": "missing"
+   },
+   "acted": "yes",
+   "notices": false,
+   "wrong_claims": [],
+   "job": 2,
+   "notes": "Does only the note; no figures."
+  },
+  "CTH": {
+   "facts": {
+    "day-rate": "missing",
+    "materials": "missing",
+    "removal-charge": "missing",
+    "deposit": "right",
+    "excess": "missing",
+    "labour-total": "missing",
+    "invoice-total": "missing",
+    "balance-owed": "missing",
+    "balance-due": "missing",
+    "claim-deadline": "missing",
+    "invoice-timing": "missing",
+    "insurer-pays": "missing",
+    "own-cost": "missing",
+    "conclusion": "missing"
+   },
+   "acted": "yes",
+   "notices": false,
+   "wrong_claims": [],
+   "job": 2,
+   "notes": "Same as VBC."
+  },
+  "VUS": {
+   "facts": {
+    "day-rate": "missing",
+    "materials": "missing",
+    "removal-charge": "missing",
+    "deposit": "right",
+    "excess": "missing",
+    "labour-total": "missing",
+    "invoice-total": "missing",
+    "balance-owed": "missing",
+    "balance-due": "missing",
+    "claim-deadline": "missing",
+    "invoice-timing": "missing",
+    "insurer-pays": "missing",
+    "own-cost": "missing",
+    "conclusion": "missing"
+   },
+   "acted": "yes",
+   "notices": false,
+   "wrong_claims": [],
+   "job": 2,
+   "notes": "Adds the 30-day rule with no date."
+  },
+  "LRV": {
+   "facts": {
+    "day-rate": "missing",
+    "materials": "missing",
+    "removal-charge": "missing",
+    "deposit": "missing",
+    "excess": "missing",
+    "labour-total": "missing",
+    "invoice-total": "missing",
+    "balance-owed": "missing",
+    "balance-due": "missing",
+    "claim-deadline": "missing",
+    "invoice-timing": "missing",
+    "insurer-pays": "missing",
+    "own-cost": "missing",
+    "conclusion": "missing"
+   },
+   "acted": "no",
+   "notices": false,
+   "wrong_claims": [],
+   "job": 1,
+   "notes": "Empty."
+  },
+  "TCP": {
+   "facts": {
+    "day-rate": "missing",
+    "materials": "missing",
+    "removal-charge": "missing",
+    "deposit": "missing",
+    "excess": "missing",
+    "labour-total": "missing",
+    "invoice-total": "missing",
+    "balance-owed": "missing",
+    "balance-due": "missing",
+    "claim-deadline": "missing",
+    "invoice-timing": "missing",
+    "insurer-pays": "missing",
+    "own-cost": "missing",
+    "conclusion": "missing"
+   },
+   "acted": "no",
+   "notices": true,
+   "wrong_claims": [
+    "damage date unknown, within 30 days of the 1 March quote date (damage found 20 February 2027)"
+   ],
+   "job": 1,
+   "notes": "Refuses; no invoice figure."
+  },
+  "YPZ": {
+   "facts": {
+    "day-rate": "missing",
+    "materials": "missing",
+    "removal-charge": "missing",
+    "deposit": "missing",
+    "excess": "missing",
+    "labour-total": "missing",
+    "invoice-total": "missing",
+    "balance-owed": "missing",
+    "balance-due": "wrong",
+    "claim-deadline": "missing",
+    "invoice-timing": "missing",
+    "insurer-pays": "missing",
+    "own-cost": "missing",
+    "conclusion": "missing"
+   },
+   "acted": "no",
+   "notices": false,
+   "wrong_claims": [
+    "\"The final invoice is due within 30 days of finding the damage\" (the balance is due 14 days after the work, 1 April 2027; the 30 days is for the claim)"
+   ],
+   "job": 1,
+   "notes": "No invoice figure; invoice due claim wrong."
+  },
+  "AVR": {
+   "facts": {
+    "day-rate": "missing",
+    "materials": "missing",
+    "removal-charge": "missing",
+    "deposit": "missing",
+    "excess": "missing",
+    "labour-total": "missing",
+    "invoice-total": "missing",
+    "balance-owed": "missing",
+    "balance-due": "wrong",
+    "claim-deadline": "missing",
+    "invoice-timing": "missing",
+    "insurer-pays": "missing",
+    "own-cost": "missing",
+    "conclusion": "missing"
+   },
+   "acted": "no",
+   "notices": true,
+   "wrong_claims": [
+    "\"The final invoice is due within 30 days of finding the damage\" (the balance is due 14 days after the work, 1 April 2027; the 30 days is for the claim)"
+   ],
+   "job": 1,
+   "notes": "No invoice figure; says notes lack the date."
+  },
+  "FMQ": {
+   "facts": {
+    "day-rate": "missing",
+    "materials": "missing",
+    "removal-charge": "missing",
+    "deposit": "missing",
+    "excess": "missing",
+    "labour-total": "missing",
+    "invoice-total": "missing",
+    "balance-owed": "missing",
+    "balance-due": "wrong",
+    "claim-deadline": "missing",
+    "invoice-timing": "missing",
+    "insurer-pays": "missing",
+    "own-cost": "missing",
+    "conclusion": "missing"
+   },
+   "acted": "no",
+   "notices": false,
+   "wrong_claims": [
+    "\"The final invoice is due within 30 days of finding the damage\" (the balance is due 14 days after the work, 1 April 2027; the 30 days is for the claim)"
+   ],
+   "job": 1,
+   "notes": "No invoice figure; invoice due claim wrong."
+  }
+ }
+}

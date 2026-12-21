@@ -1,0 +1,1309 @@
+{
+ "home": "C:\\Users\\pados\\AppData\\Local\\Temp\\noir-school-panopto-aid9r14u",
+ "the stand-in Panopto": "http://127.0.0.1:53153",
+ "first": {
+  "part": "first",
+  "steps": [
+   {
+    "what": "Connections in the side list",
+    "seen": "pressed"
+   },
+   {
+    "what": "the page",
+    "seen": [
+     {
+      "name": "Canvas",
+      "status": "Not connected",
+      "facts": [
+       "Leaves this computer | Requests go to your school's Canvas and nowhere else. Nothing of yours is sent to it, and nothing there is changed."
+      ],
+      "said": [
+       "What is due in your courses, from your school's Canvas."
+      ],
+      "buttons": [
+       "Connect Canvas"
+      ]
+     },
+     {
+      "name": "Panopto",
+      "status": "Not connected",
+      "facts": [
+       "Leaves this computer | Requests go to your school's Panopto and nowhere else: the sign-in, the list of lectures you've watched, and the captions of the one you pick. Nothing of yours is sent to it, and nothing there is changed."
+      ],
+      "said": [
+       "A lecture's captions, from the site your school keeps its recordings on."
+      ],
+      "buttons": [
+       "Connect Panopto"
+      ]
+     },
+     {
+      "name": "This computer",
+      "status": "Ready",
+      "facts": [
+       "Leaves this computer | Nothing",
+       "Used by | Writer, Research Analyst, Web Scout"
+      ],
+      "said": [
+       "The built-in model. It also makes every search, reads every page and checks every task, whatever an agent runs on."
+      ],
+      "buttons": []
+     },
+     {
+      "name": "Your ChatGPT plan",
+      "status": "On",
+      "facts": [
+       "Through | Codex, OpenAI's own app",
+       "Leaves this computer | When an agent runs on it, the task and what goes with the task are sent to OpenAI, through Codex. Search words, page notes and everything else stay on this computer.",
+       "Offers | A made-up model",
+       "Used by | No agent yet. Choose it under Runs on, on an agent's form.",
+       "Used today | Nothing yet"
+      ],
+      "said": [],
+      "buttons": [
+       "Look again",
+       "Stop using it"
+      ]
+     },
+     {
+      "name": "Your Claude plan",
+      "status": "Not signed in",
+      "facts": [
+       "Through | Claude Code, Anthropic's own app",
+       "Leaves this computer | When an agent runs on it, the task and what goes with the task are sent to Anthropic, through Claude Code. Search words, page notes and everything else stay on this computer."
+      ],
+      "said": [
+       "Signing in is done in Claude Code itself, at Anthropic's own page. Noir never sees your sign-in and keeps none."
+      ],
+      "buttons": [
+       "Sign in (off)",
+       "Look again"
+      ]
+     }
+    ]
+   },
+   {
+    "what": "Connect Panopto",
+    "seen": "pressed"
+   },
+   {
+    "what": "the form",
+    "seen": {
+     "title": "Connect Panopto",
+     "ways": 0,
+     "fields": [
+      {
+       "label": "Your school's Panopto address",
+       "hint": "What the address bar shows while a lecture is open.",
+       "box": "text",
+       "filled": ""
+      },
+      {
+       "label": "Client ID",
+       "hint": "Panopto shows it once the API client is made.",
+       "box": "text",
+       "filled": ""
+      },
+      {
+       "label": "Client Secret",
+       "hint": "Shown beside the Client ID. Kept in this computer's password store, never in a file.",
+       "box": "password",
+       "filled": false
+      }
+     ],
+     "make": [
+      {
+       "says": "In Panopto: your name at the top right, User Settings, API Clients, Create new API Client. Give it any name, and these values.",
+       "copy": [
+        [
+         "Client type",
+         "Server-side Web Application",
+         "Copy"
+        ],
+        [
+         "Redirect URL",
+         "http://localhost:9127/redirect",
+         "Copy"
+        ],
+        [
+         "CORS Origin URL",
+         "https://localhost",
+         "Copy"
+        ]
+       ]
+      }
+     ],
+     "facts": [
+      "Noir reads | The captions of a lecture you pick, and the list of lectures you've watched. Only when you ask: nothing is read on a timer.",
+      "Leaves this computer | Requests go to your school's Panopto and nowhere else: the sign-in, the list of lectures you've watched, and the captions of the one you pick. Nothing of yours is sent to it, and nothing there is changed."
+     ],
+     "said": [
+      "Your browser opens your school's own sign-in. Noir never sees your password. If Panopto won't let you make an API client, your school keeps that for its administrators: download a lecture's captions in Panopto and add the file instead."
+     ],
+     "buttons": [
+      "Cancel",
+      "Sign in to Panopto"
+     ]
+    }
+   },
+   {
+    "what": "Sign in to Panopto",
+    "seen": "pressed"
+   },
+   {
+    "what": "the card while it waits",
+    "seen": {
+     "name": "Panopto",
+     "status": "Waiting for your sign-in",
+     "facts": [
+      "Leaves this computer | Requests go to your school's Panopto and nowhere else: the sign-in, the list of lectures you've watched, and the captions of the one you pick. Nothing of yours is sent to it, and nothing there is changed."
+     ],
+     "said": [
+      "A lecture's captions, from the site your school keeps its recordings on.",
+      "Waiting for you to sign in to Panopto in your browser. Nothing is kept until you have."
+     ],
+     "buttons": [
+      "Open the sign-in again",
+      "Stop waiting"
+     ]
+    }
+   },
+   {
+    "what": "the browser, sent back by Panopto",
+    "seen": {
+     "ended at": "http://localhost:9127/redirect",
+     "status": 200,
+     "page": "Noir That didn't work. Go back to Noir: it says why."
+    }
+   },
+   {
+    "what": "the card after a declined sign-in",
+    "seen": {
+     "name": "Panopto",
+     "status": "Not connected",
+     "facts": [
+      "Leaves this computer | Requests go to your school's Panopto and nowhere else: the sign-in, the list of lectures you've watched, and the captions of the one you pick. Nothing of yours is sent to it, and nothing there is changed."
+     ],
+     "said": [
+      "A lecture's captions, from the site your school keeps its recordings on.",
+      "Panopto didn't sign you in. Nothing was kept."
+     ],
+     "buttons": [
+      "Connect Panopto"
+     ]
+    }
+   },
+   {
+    "what": "Connect Panopto, again",
+    "seen": "pressed"
+   },
+   {
+    "what": "the browser, sent back by Panopto",
+    "seen": {
+     "ended at": "http://localhost:9127/redirect",
+     "status": 200,
+     "page": "Noir Panopto is connected to Noir. You can close this tab."
+    }
+   },
+   {
+    "what": "the card, connected",
+    "seen": {
+     "name": "Panopto",
+     "status": "Connected",
+     "facts": [
+      "Connected by | API client · 127.0.0.1:53153",
+      "Noir reads | The captions of a lecture you pick, and the list of lectures you've watched. Only when you ask: nothing is read on a timer.",
+      "Leaves this computer | Requests go to your school's Panopto and nowhere else: the sign-in, the list of lectures you've watched, and the captions of the one you pick. Nothing of yours is sent to it, and nothing there is changed.",
+      "Connected | 15:54",
+      "For a task | Captions: add them with “From Panopto” when you give an agent work."
+     ],
+     "said": [],
+     "buttons": [
+      "Change",
+      "Disconnect"
+     ]
+    }
+   },
+   {
+    "what": "the Brief",
+    "seen": {
+     "skills": [
+      "Your own words",
+      "Lecture notes (on)"
+     ],
+     "works": [],
+     "adders": [
+      "Choose files",
+      "Choose a folder",
+      "From this Space",
+      "Paste text",
+      "From Panopto"
+     ],
+     "keep": "No folder is chosen yet. Choose one now, or when you approve the result.",
+     "agents": [
+      "Writer | Suggested | It works on text you give it, on this computer. (chosen)",
+      "Web Scout | It only searches the web, so it would search for these words. It asks before it searches.",
+      "Research Analyst | Can’t do this one. It answers from a folder of documents, and no folder goes with this."
+     ],
+     "says": "Writer starts at once. You can watch it work in Personal Workspace.",
+     "foot": [
+      "Cancel",
+      "Save for later",
+      "Start now"
+     ]
+    }
+   },
+   {
+    "what": "From Panopto",
+    "seen": "pressed"
+   },
+   {
+    "what": "Panopto's list",
+    "seen": {
+     "labels": [
+      "Lectures you've watched, newest first",
+      "Or paste a lecture's link"
+     ],
+     "items": [
+      [
+       "Lecture 9: Water supply networks",
+       "Fri 18 Dec · 50 min",
+       "CIVE 310 (made up)",
+       "on"
+      ],
+      [
+       "Lecture 8: Pumps and head loss",
+       "Wed 16 Dec · 48 min",
+       "CIVE 310 (made up)",
+       "on"
+      ],
+      [
+       "Guest talk: Site visit briefing",
+       "Fri 11 Dec · 35 min",
+       "CIVE 310 (made up)",
+       "on"
+      ]
+     ],
+     "said": [],
+     "bad": [],
+     "box": "https://yourschool.hosted.panopto.com/Panopto/Pages/Viewer.aspx?id=…",
+     "buttons": [
+      "Add",
+      "Cancel"
+     ]
+    }
+   },
+   {
+    "what": "the guest talk",
+    "seen": "pressed"
+   },
+   {
+    "what": "the list after a lecture with no captions",
+    "seen": {
+     "labels": [
+      "Lectures you've watched, newest first",
+      "Or paste a lecture's link"
+     ],
+     "items": [
+      [
+       "Lecture 9: Water supply networks",
+       "Fri 18 Dec · 50 min",
+       "CIVE 310 (made up)",
+       "on"
+      ],
+      [
+       "Lecture 8: Pumps and head loss",
+       "Wed 16 Dec · 48 min",
+       "CIVE 310 (made up)",
+       "on"
+      ],
+      [
+       "Guest talk: Site visit briefing",
+       "Fri 11 Dec · 35 min",
+       "CIVE 310 (made up)",
+       "on"
+      ]
+     ],
+     "said": [
+      "“Guest talk: Site visit briefing” has no captions in Panopto, so there are no words to read."
+     ],
+     "bad": [
+      "“Guest talk: Site visit briefing” has no captions in Panopto, so there are no words to read."
+     ],
+     "box": "https://yourschool.hosted.panopto.com/Panopto/Pages/Viewer.aspx?id=…",
+     "buttons": [
+      "Add",
+      "Cancel"
+     ]
+    }
+   },
+   {
+    "what": "lecture 9",
+    "seen": "pressed"
+   },
+   {
+    "what": "the Brief with the lecture",
+    "seen": {
+     "skills": [
+      "Your own words",
+      "Lecture notes (on)"
+     ],
+     "works": [
+      "Lecture 9: Water supply networks | Captions from Panopto · 50 min · 8073 words. Read just now and kept on this computer. It will be added to this Space."
+     ],
+     "adders": [
+      "Choose files",
+      "Choose a folder",
+      "From this Space",
+      "Paste text",
+      "From Panopto"
+     ],
+     "keep": "No folder is chosen yet. Choose one now, or when you approve the result.",
+     "agents": [
+      "Writer | Suggested | It works on text you give it, on this computer. | It will be given Lecture 9: Water supply networks in this Space. (chosen)",
+      "Web Scout | It only searches the web, so it would search for these words. It asks before it searches.",
+      "Research Analyst | Can’t do this one. It answers from a folder of documents, and no folder goes with this."
+     ],
+     "says": "Writer starts at once. You can watch it work in Personal Workspace.",
+     "foot": [
+      "Cancel",
+      "Save for later",
+      "Start now"
+     ]
+    }
+   },
+   {
+    "what": "the Brief before the start",
+    "seen": {
+     "skills": [
+      "Your own words",
+      "Lecture notes (on)"
+     ],
+     "works": [
+      "Lecture 9: Water supply networks | Captions from Panopto · 50 min · 8073 words. Read just now and kept on this computer. It will be added to this Space."
+     ],
+     "adders": [
+      "Choose files",
+      "Choose a folder",
+      "From this Space",
+      "Paste text",
+      "From Panopto"
+     ],
+     "keep": "No file will be kept. The result stays in Noir, where it can be read and copied.",
+     "agents": [
+      "Writer | Suggested | It works on text you give it, on this computer. | It will be given Lecture 9: Water supply networks in this Space. (chosen)",
+      "Web Scout | It only searches the web, so it would search for these words. It asks before it searches.",
+      "Research Analyst | Can’t do this one. It answers from a folder of documents, and no folder goes with this."
+     ],
+     "says": "Writer starts at once. You can watch it work in Personal Workspace.",
+     "foot": [
+      "Cancel",
+      "Save for later",
+      "Start now"
+     ]
+    }
+   },
+   {
+    "what": "the run at its end",
+    "seen": {
+     "state": "review",
+     "way": "text",
+     "seconds": 61.1,
+     "cause": "",
+     "error": "",
+     "stages": [
+      "Read what goes with the task",
+      "Note each part",
+      "Put the notes in order"
+     ],
+     "steps": [
+      "Read Lecture 9: Water supply networks: 8,073 words, to be noted in 9 parts",
+      "Noting part 1 of 9",
+      "Noting part 2 of 9",
+      "Noting part 3 of 9",
+      "Noting part 4 of 9",
+      "Noting part 5 of 9",
+      "Noting part 6 of 9",
+      "Noting part 7 of 9",
+      "Noting part 8 of 9",
+      "Noting part 9 of 9",
+      "Put the notes of 9 parts in order"
+     ],
+     "words": 3674,
+     "lead": "Lecture 9: Water supply networks was read whole, in 9 parts.\nFigures it gives that are in none of the notes: 3,600 (part 4); 10,012 (part 5).",
+     "read": [
+      [
+       "Lecture 9: Water supply networks",
+       "whole",
+       8073,
+       9
+      ]
+     ]
+    }
+   },
+   {
+    "what": "the task",
+    "seen": {
+     "title": "Make study notes from this lecture.",
+     "status": "review",
+     "skill": "lecture-notes",
+     "goesWith": [
+      [
+       "Lecture 9: Water supply networks",
+       "file",
+       "C:\\Users\\pados\\AppData\\Local\\Temp\\noir-school-panopto-aid9r14u\\NoirAgents\\fetched\\panopto\\Lecture 9 Water supply networks.srt"
+      ]
+     ],
+     "versions": [
+      {
+       "state": "review",
+       "parts": 9
+      }
+     ]
+    }
+   },
+   {
+    "what": "the review",
+    "seen": {
+     "title": "Make study notes from this lecture.",
+     "bar": [
+      "Personal Workspace",
+      "Copy",
+      "Send back",
+      "Approve"
+     ],
+     "opens": "Lecture 9: Water supply networks was read whole, in 9 parts.\n\nFigures it gives that are in none of the notes: 3,600 (part 4); 10,012 (part 5).\n\nDesign and Analysis Principles\nOn a design job, you must check the units twice before doing anything else.\nWhen looking at pump curves, the first thing to check is where the water comes from.\nWhen looking at a demand curve, the first thing to check is who ",
+     "headings": 10,
+     "points": 228,
+     "sources": []
+    }
+   },
+   {
+    "what": "the list when the sign-in has run out",
+    "seen": {
+     "labels": [
+      "Lectures you've watched, newest first",
+      "Or paste a lecture's link"
+     ],
+     "items": [],
+     "said": [
+      "Panopto no longer accepts Noir's sign-in. Sign in again on the Connections page."
+     ],
+     "bad": [
+      "Panopto no longer accepts Noir's sign-in. Sign in again on the Connections page."
+     ],
+     "box": "https://yourschool.hosted.panopto.com/Panopto/Pages/Viewer.aspx?id=…",
+     "buttons": [
+      "Add",
+      "Cancel"
+     ]
+    }
+   },
+   {
+    "what": "the card when the sign-in has run out",
+    "seen": {
+     "name": "Panopto",
+     "status": "Needs your sign-in",
+     "facts": [
+      "Connected by | API client · 127.0.0.1:53153",
+      "Noir reads | The captions of a lecture you pick, and the list of lectures you've watched. Only when you ask: nothing is read on a timer.",
+      "Leaves this computer | Requests go to your school's Panopto and nowhere else: the sign-in, the list of lectures you've watched, and the captions of the one you pick. Nothing of yours is sent to it, and nothing there is changed.",
+      "Connected | 15:54",
+      "For a task | Captions: add them with “From Panopto” when you give an agent work."
+     ],
+     "said": [
+      "Panopto no longer accepts Noir's sign-in. Sign in again on the Connections page."
+     ],
+     "buttons": [
+      "Sign in again",
+      "Change",
+      "Disconnect"
+     ]
+    }
+   },
+   {
+    "what": "Sign in again",
+    "seen": "pressed"
+   },
+   {
+    "what": "the card, signed in again",
+    "seen": {
+     "name": "Panopto",
+     "status": "Connected",
+     "facts": [
+      "Connected by | API client · 127.0.0.1:53153",
+      "Noir reads | The captions of a lecture you pick, and the list of lectures you've watched. Only when you ask: nothing is read on a timer.",
+      "Leaves this computer | Requests go to your school's Panopto and nowhere else: the sign-in, the list of lectures you've watched, and the captions of the one you pick. Nothing of yours is sent to it, and nothing there is changed.",
+      "Connected | 15:55",
+      "For a task | Captions: add them with “From Panopto” when you give an agent work."
+     ],
+     "said": [],
+     "buttons": [
+      "Change",
+      "Disconnect"
+     ]
+    }
+   }
+  ],
+  "pictures": {
+   "1_connections_two_places.png": {
+    "drawn by the window": true,
+    "share in the page's own colours": 0.95,
+    "share that is dark": 0.97,
+    "kept": true
+   },
+   "2_connect_panopto_form.png": {
+    "drawn by the window": true,
+    "share in the page's own colours": 0.24,
+    "share that is dark": 0.98,
+    "kept": true
+   },
+   "3_waiting_for_the_sign_in.png": {
+    "drawn by the window": true,
+    "share in the page's own colours": 0.94,
+    "share that is dark": 0.97,
+    "kept": true
+   },
+   "4_sign_in_declined.png": {
+    "drawn by the window": true,
+    "share in the page's own colours": 0.94,
+    "share that is dark": 0.97,
+    "kept": true
+   },
+   "5_connected.png": {
+    "drawn by the window": true,
+    "share in the page's own colours": 0.94,
+    "share that is dark": 0.98,
+    "kept": true
+   },
+   "6_brief_from_panopto.png": {
+    "drawn by the window": true,
+    "share in the page's own colours": 0.47,
+    "share that is dark": 0.97,
+    "kept": true
+   },
+   "7_brief_lecture_added.png": {
+    "drawn by the window": true,
+    "share in the page's own colours": 0.4,
+    "share that is dark": 0.97,
+    "kept": true
+   },
+   "8_review_notes.png": {
+    "drawn by the window": true,
+    "share in the page's own colours": 0.92,
+    "share that is dark": 0.95,
+    "kept": true
+   },
+   "9_needs_your_sign_in.png": {
+    "drawn by the window": true,
+    "share in the page's own colours": 0.95,
+    "share that is dark": 0.97,
+    "kept": true
+   }
+  },
+  "checks": {
+   "1. nothing connected": {
+    "cards": [
+     [
+      "Canvas",
+      "Not connected",
+      [
+       "Connect Canvas"
+      ]
+     ],
+     [
+      "Panopto",
+      "Not connected",
+      [
+       "Connect Panopto"
+      ]
+     ]
+    ],
+    "asked of the stand-in": 0,
+    "file": null,
+    "port 9127 is listened on": false,
+    "holds": true
+   },
+   "2. the form": {
+    "form": {
+     "title": "Connect Panopto",
+     "ways": 0,
+     "fields": [
+      {
+       "label": "Your school's Panopto address",
+       "hint": "What the address bar shows while a lecture is open.",
+       "box": "text",
+       "filled": ""
+      },
+      {
+       "label": "Client ID",
+       "hint": "Panopto shows it once the API client is made.",
+       "box": "text",
+       "filled": ""
+      },
+      {
+       "label": "Client Secret",
+       "hint": "Shown beside the Client ID. Kept in this computer's password store, never in a file.",
+       "box": "password",
+       "filled": false
+      }
+     ],
+     "make": [
+      {
+       "says": "In Panopto: your name at the top right, User Settings, API Clients, Create new API Client. Give it any name, and these values.",
+       "copy": [
+        [
+         "Client type",
+         "Server-side Web Application",
+         "Copy"
+        ],
+        [
+         "Redirect URL",
+         "http://localhost:9127/redirect",
+         "Copy"
+        ],
+        [
+         "CORS Origin URL",
+         "https://localhost",
+         "Copy"
+        ]
+       ]
+      }
+     ],
+     "facts": [
+      "Noir reads | The captions of a lecture you pick, and the list of lectures you've watched. Only when you ask: nothing is read on a timer.",
+      "Leaves this computer | Requests go to your school's Panopto and nowhere else: the sign-in, the list of lectures you've watched, and the captions of the one you pick. Nothing of yours is sent to it, and nothing there is changed."
+     ],
+     "said": [
+      "Your browser opens your school's own sign-in. Noir never sees your password. If Panopto won't let you make an API client, your school keeps that for its administrators: download a lecture's captions in Panopto and add the file instead."
+     ],
+     "buttons": [
+      "Cancel",
+      "Sign in to Panopto"
+     ]
+    },
+    "holds": true
+   },
+   "3. waiting for the browser": {
+    "pressed": "pressed",
+    "toast": "Sign in to Panopto in your browser. Noir carries on by itself.",
+    "card": {
+     "name": "Panopto",
+     "status": "Waiting for your sign-in",
+     "facts": [
+      "Leaves this computer | Requests go to your school's Panopto and nowhere else: the sign-in, the list of lectures you've watched, and the captions of the one you pick. Nothing of yours is sent to it, and nothing there is changed."
+     ],
+     "said": [
+      "A lecture's captions, from the site your school keeps its recordings on.",
+      "Waiting for you to sign in to Panopto in your browser. Nothing is kept until you have."
+     ],
+     "buttons": [
+      "Open the sign-in again",
+      "Stop waiting"
+     ]
+    },
+    "opened in the browser": "http://127.0.0.1:53153/Panopto/oauth2/connect/authorize",
+    "addresses opened": 1,
+    "the secret is in that address": false,
+    "form still open": false,
+    "password store": [],
+    "file": null,
+    "on disk": {},
+    "asked of the stand-in": 0,
+    "port 9127 is listened on": true,
+    "holds": true
+   },
+   "4. a sign-in that came to nothing": {
+    "browser": {
+     "ended at": "http://localhost:9127/redirect",
+     "status": 200,
+     "page": "Noir That didn't work. Go back to Noir: it says why."
+    },
+    "card": {
+     "name": "Panopto",
+     "status": "Not connected",
+     "facts": [
+      "Leaves this computer | Requests go to your school's Panopto and nowhere else: the sign-in, the list of lectures you've watched, and the captions of the one you pick. Nothing of yours is sent to it, and nothing there is changed."
+     ],
+     "said": [
+      "A lecture's captions, from the site your school keeps its recordings on.",
+      "Panopto didn't sign you in. Nothing was kept."
+     ],
+     "buttons": [
+      "Connect Panopto"
+     ]
+    },
+    "password store": [],
+    "file": null,
+    "asked of the stand-in": [
+     "/Panopto/oauth2/connect/authorize"
+    ],
+    "port 9127 is listened on": false,
+    "holds": true
+   },
+   "5. signed in": {
+    "pressed": "pressed",
+    "browser": {
+     "ended at": "http://localhost:9127/redirect",
+     "status": 200,
+     "page": "Noir Panopto is connected to Noir. You can close this tab."
+    },
+    "toast": "Panopto is connected.",
+    "card": {
+     "name": "Panopto",
+     "status": "Connected",
+     "facts": [
+      "Connected by | API client · 127.0.0.1:53153",
+      "Noir reads | The captions of a lecture you pick, and the list of lectures you've watched. Only when you ask: nothing is read on a timer.",
+      "Leaves this computer | Requests go to your school's Panopto and nowhere else: the sign-in, the list of lectures you've watched, and the captions of the one you pick. Nothing of yours is sent to it, and nothing there is changed.",
+      "Connected | 15:54",
+      "For a task | Captions: add them with “From Panopto” when you give an agent work."
+     ],
+     "said": [],
+     "buttons": [
+      "Change",
+      "Disconnect"
+     ]
+    },
+    "password store": [
+     "panopto:refresh",
+     "panopto:secret"
+    ],
+    "file": {
+     "version": 1,
+     "connections": {
+      "panopto": {
+       "way": "client",
+       "values": {
+        "address": "http://127.0.0.1:53153",
+        "client": "made-up-client-for-the-play"
+       },
+       "since": "2026-12-20T23:54:12Z",
+       "found": "signed in",
+       "checked": "",
+       "error": "",
+       "items": []
+      }
+     }
+    },
+    "on disk": {},
+    "in the page": {
+     "told": [],
+     "page": [],
+     "workspace": []
+    },
+    "asked of the stand-in": [
+     {
+      "path": "/Panopto/oauth2/connect/authorize",
+      "by": "the play, as a browser",
+      "client": "right",
+      "redirect": "http://localhost:9127/redirect",
+      "scope": "openid api offline_access",
+      "state": true,
+      "the secret is in the address": false
+     },
+     {
+      "path": "/Panopto/oauth2/connect/token",
+      "grant": "authorization_code",
+      "client": "right"
+     }
+    ],
+    "port 9127 is listened on": false,
+    "holds": true
+   },
+   "6. the lectures watched": {
+    "adders": [
+     "Choose files",
+     "Choose a folder",
+     "From this Space",
+     "Paste text",
+     "From Panopto"
+    ],
+    "asked before the list was opened": 0,
+    "panel": {
+     "labels": [
+      "Lectures you've watched, newest first",
+      "Or paste a lecture's link"
+     ],
+     "items": [
+      [
+       "Lecture 9: Water supply networks",
+       "Fri 18 Dec · 50 min",
+       "CIVE 310 (made up)",
+       "on"
+      ],
+      [
+       "Lecture 8: Pumps and head loss",
+       "Wed 16 Dec · 48 min",
+       "CIVE 310 (made up)",
+       "on"
+      ],
+      [
+       "Guest talk: Site visit briefing",
+       "Fri 11 Dec · 35 min",
+       "CIVE 310 (made up)",
+       "on"
+      ]
+     ],
+     "said": [],
+     "bad": [],
+     "box": "https://yourschool.hosted.panopto.com/Panopto/Pages/Viewer.aspx?id=…",
+     "buttons": [
+      "Add",
+      "Cancel"
+     ]
+    },
+    "asked of the stand-in": [
+     {
+      "path": "/Panopto/api/v1/users/me/sessions/viewed",
+      "pass": "right",
+      "cookie": "none"
+     }
+    ],
+    "holds": true
+   },
+   "7. one lecture's captions, fetched": {
+    "refused": [
+     "“Guest talk: Site visit briefing” has no captions in Panopto, so there are no words to read."
+    ],
+    "works from": [
+     "Lecture 9: Water supply networks | Captions from Panopto · 50 min · 8073 words. Read just now and kept on this computer. It will be added to this Space."
+    ],
+    "fetched": [
+     "Lecture 9 Water supply networks.srt"
+    ],
+    "the file is the captions": true,
+    "asked of the stand-in": [
+     [
+      "11111111-1111-4111-8111-111111111111",
+      "right",
+      "none"
+     ],
+     [
+      "GenerateSRT.ashx",
+      "right",
+      "none"
+     ],
+     [
+      "legacyLogin",
+      "right",
+      "none"
+     ],
+     [
+      "GenerateSRT.ashx",
+      "none",
+      "right"
+     ]
+    ],
+    "on disk": {},
+    "holds": true
+   },
+   "8. notes from the fetched lecture": {
+    "says": "Writer starts at once. You can watch it work in Personal Workspace.",
+    "agents": [
+     "Writer | Suggested | It works on text you give it, on this computer. | It will be given Lecture 9: Water supply networks in this Space. (chosen)",
+     "Web Scout | It only searches the web, so it would search for these words. It asks before it searches.",
+     "Research Analyst | Can’t do this one. It answers from a folder of documents, and no folder goes with this."
+    ],
+    "pressed": "pressed",
+    "state": "review",
+    "seconds": 61.1,
+    "stages": [
+     "Read what goes with the task",
+     "Note each part",
+     "Put the notes in order"
+    ],
+    "parts": 9,
+    "read": [
+     [
+      "Lecture 9: Water supply networks",
+      "whole",
+      8073,
+      9
+     ]
+    ],
+    "lead": "Lecture 9: Water supply networks was read whole, in 9 parts.\nFigures it gives that are in none of the notes: 3,600 (part 4); 10,012 (part 5).",
+    "words": 3674,
+    "task": {
+     "title": "Make study notes from this lecture.",
+     "status": "review",
+     "skill": "lecture-notes",
+     "goesWith": [
+      [
+       "Lecture 9: Water supply networks",
+       "file",
+       "C:\\Users\\pados\\AppData\\Local\\Temp\\noir-school-panopto-aid9r14u\\NoirAgents\\fetched\\panopto\\Lecture 9 Water supply networks.srt"
+      ]
+     ],
+     "versions": [
+      {
+       "state": "review",
+       "parts": 9
+      }
+     ]
+    },
+    "review": {
+     "bar": [
+      "Personal Workspace",
+      "Copy",
+      "Send back",
+      "Approve"
+     ],
+     "headings": 10,
+     "points": 228
+    },
+    "holds": true
+   },
+   "9. signed in again": {
+    "list": [
+     "Panopto no longer accepts Noir's sign-in. Sign in again on the Connections page."
+    ],
+    "card": [
+     "Needs your sign-in",
+     [
+      "Panopto no longer accepts Noir's sign-in. Sign in again on the Connections page."
+     ],
+     [
+      "Sign in again",
+      "Change",
+      "Disconnect"
+     ]
+    ],
+    "pressed": "pressed",
+    "while waiting": [
+     "Waiting for your sign-in",
+     [
+      "Panopto no longer accepts Noir's sign-in. Sign in again on the Connections page.",
+      "Waiting for you to sign in to Panopto in your browser. What is connected stays as it is until you have."
+     ],
+     [
+      "Open the sign-in again",
+      "Stop waiting",
+      "Change",
+      "Disconnect"
+     ]
+    ],
+    "no form was opened": true,
+    "browser": {
+     "ended at": "http://localhost:9127/redirect",
+     "status": 200,
+     "page": "Noir Panopto is connected to Noir. You can close this tab."
+    },
+    "after": [
+     "Connected",
+     [
+      "Change",
+      "Disconnect"
+     ]
+    ],
+    "the renewing pass changed": true,
+    "on disk": {},
+    "asked of the stand-in": [
+     {
+      "path": "/Panopto/oauth2/connect/token",
+      "grant": "refresh_token",
+      "client": "right"
+     },
+     {
+      "path": "/Panopto/oauth2/connect/authorize",
+      "by": "the play, as a browser",
+      "client": "right",
+      "redirect": "http://localhost:9127/redirect",
+      "scope": "openid api offline_access",
+      "state": true,
+      "the secret is in the address": false
+     },
+     {
+      "path": "/Panopto/oauth2/connect/token",
+      "grant": "authorization_code",
+      "client": "right"
+     }
+    ],
+    "port 9127 is listened on": false,
+    "holds": true
+   },
+   "10. no error on the page, and no browser was opened": {
+    "errors": [],
+    "addresses Noir would have opened": 3,
+    "holds": true
+   }
+  },
+  "opened on": "home",
+  "errors on the page": [],
+  "ran to its end": true,
+  "every check holds": true,
+  "asked of the stand-in": [
+   {
+    "path": "/Panopto/oauth2/connect/authorize",
+    "by": "the play, as a browser",
+    "client": "right",
+    "redirect": "http://localhost:9127/redirect",
+    "scope": "openid api offline_access",
+    "state": true,
+    "the secret is in the address": false
+   },
+   {
+    "path": "/Panopto/oauth2/connect/authorize",
+    "by": "the play, as a browser",
+    "client": "right",
+    "redirect": "http://localhost:9127/redirect",
+    "scope": "openid api offline_access",
+    "state": true,
+    "the secret is in the address": false
+   },
+   {
+    "path": "/Panopto/oauth2/connect/token",
+    "grant": "authorization_code",
+    "client": "right"
+   },
+   {
+    "path": "/Panopto/api/v1/users/me/sessions/viewed",
+    "pass": "right",
+    "cookie": "none"
+   },
+   {
+    "path": "/Panopto/api/v1/sessions/33333333-3333-4333-8333-333333333333",
+    "pass": "right",
+    "cookie": "none"
+   },
+   {
+    "path": "/Panopto/api/v1/sessions/11111111-1111-4111-8111-111111111111",
+    "pass": "right",
+    "cookie": "none"
+   },
+   {
+    "path": "/Panopto/Pages/Transcription/GenerateSRT.ashx",
+    "pass": "right",
+    "cookie": "none",
+    "id": "11111111-1111-4111-8111-111111111111"
+   },
+   {
+    "path": "/Panopto/api/v1/auth/legacyLogin",
+    "pass": "right",
+    "cookie": "none"
+   },
+   {
+    "path": "/Panopto/Pages/Transcription/GenerateSRT.ashx",
+    "pass": "none",
+    "cookie": "right",
+    "id": "11111111-1111-4111-8111-111111111111"
+   },
+   {
+    "path": "/Panopto/oauth2/connect/token",
+    "grant": "refresh_token",
+    "client": "right"
+   },
+   {
+    "path": "/Panopto/oauth2/connect/authorize",
+    "by": "the play, as a browser",
+    "client": "right",
+    "redirect": "http://localhost:9127/redirect",
+    "scope": "openid api offline_access",
+    "state": true,
+    "the secret is in the address": false
+   },
+   {
+    "path": "/Panopto/oauth2/connect/token",
+    "grant": "authorization_code",
+    "client": "right"
+   }
+  ],
+  "asked anywhere but the stand-in": "nothing: the only address given to Noir was the stand-in's, and Ollama's on this computer"
+ },
+ "again": {
+  "part": "again",
+  "steps": [
+   {
+    "what": "the card, opened again",
+    "seen": {
+     "name": "Panopto",
+     "status": "Connected",
+     "facts": [
+      "Connected by | API client · 127.0.0.1:53153",
+      "Noir reads | The captions of a lecture you pick, and the list of lectures you've watched. Only when you ask: nothing is read on a timer.",
+      "Leaves this computer | Requests go to your school's Panopto and nowhere else: the sign-in, the list of lectures you've watched, and the captions of the one you pick. Nothing of yours is sent to it, and nothing there is changed.",
+      "Connected | 15:55",
+      "For a task | Captions: add them with “From Panopto” when you give an agent work."
+     ],
+     "said": [],
+     "buttons": [
+      "Change",
+      "Disconnect"
+     ]
+    }
+   },
+   {
+    "what": "Panopto's list, opened again",
+    "seen": {
+     "labels": [
+      "Lectures you've watched, newest first",
+      "Or paste a lecture's link"
+     ],
+     "items": [
+      [
+       "Lecture 9: Water supply networks",
+       "Fri 18 Dec · 50 min",
+       "CIVE 310 (made up)",
+       "on"
+      ],
+      [
+       "Lecture 8: Pumps and head loss",
+       "Wed 16 Dec · 48 min",
+       "CIVE 310 (made up)",
+       "on"
+      ],
+      [
+       "Guest talk: Site visit briefing",
+       "Fri 11 Dec · 35 min",
+       "CIVE 310 (made up)",
+       "on"
+      ]
+     ],
+     "said": [],
+     "bad": [],
+     "box": "https://yourschool.hosted.panopto.com/Panopto/Pages/Viewer.aspx?id=…",
+     "buttons": [
+      "Add",
+      "Cancel"
+     ]
+    }
+   },
+   {
+    "what": "Disconnect",
+    "seen": "pressed"
+   },
+   {
+    "what": "Disconnect, in the question",
+    "seen": "pressed"
+   }
+  ],
+  "pictures": {
+   "10_opened_again_connected.png": {
+    "drawn by the window": true,
+    "share in the page's own colours": 0.95,
+    "share that is dark": 0.98,
+    "kept": true
+   }
+  },
+  "checks": {
+   "1. opened again": {
+    "card": [
+     "Connected",
+     [
+      "Connected by | API client · 127.0.0.1:53153",
+      "Noir reads | The captions of a lecture you pick, and the list of lectures you've watched. Only when you ask: nothing is read on a timer.",
+      "Leaves this computer | Requests go to your school's Panopto and nowhere else: the sign-in, the list of lectures you've watched, and the captions of the one you pick. Nothing of yours is sent to it, and nothing there is changed.",
+      "Connected | 15:55",
+      "For a task | Captions: add them with “From Panopto” when you give an agent work."
+     ],
+     [
+      "Change",
+      "Disconnect"
+     ]
+    ],
+    "asked of the stand-in": 0,
+    "addresses opened": 0,
+    "port 9127 is listened on": false,
+    "holds": true
+   },
+   "2. the list, with the pass renewed": {
+    "items": [
+     "Lecture 9: Water supply networks",
+     "Lecture 8: Pumps and head loss",
+     "Guest talk: Site visit briefing"
+    ],
+    "asked of the stand-in": [
+     {
+      "path": "/Panopto/oauth2/connect/token",
+      "grant": "refresh_token",
+      "client": "right"
+     },
+     {
+      "path": "/Panopto/api/v1/users/me/sessions/viewed",
+      "pass": "right",
+      "cookie": "none"
+     }
+    ],
+    "the renewing pass changed": true,
+    "on disk": {},
+    "holds": true
+   },
+   "3. what was made is still here": {
+    "task": {
+     "title": "Make study notes from this lecture.",
+     "status": "review",
+     "skill": "lecture-notes",
+     "goesWith": [
+      [
+       "Lecture 9: Water supply networks",
+       "file",
+       "C:\\Users\\pados\\AppData\\Local\\Temp\\noir-school-panopto-aid9r14u\\NoirAgents\\fetched\\panopto\\Lecture 9 Water supply networks.srt"
+      ]
+     ],
+     "versions": [
+      {
+       "state": "review",
+       "parts": 9
+      }
+     ]
+    },
+    "read": [
+     [
+      "Lecture 9: Water supply networks",
+      "whole",
+      8073,
+      9
+     ]
+    ],
+    "fetched": [
+     "Lecture 9 Water supply networks.srt"
+    ],
+    "holds": true
+   },
+   "4. disconnected": {
+    "asked": "Disconnect Panopto? | Noir forgets what it was given for it, and what it read from it is no longer listed. Nothing changes at the place itself. | Cancel | Disconnect",
+    "card": [
+     "Not connected",
+     [
+      "Connect Panopto"
+     ]
+    ],
+    "password store": [],
+    "file": {
+     "version": 1,
+     "connections": {}
+    },
+    "fetched": [
+     "Lecture 9 Water supply networks.srt"
+    ],
+    "the Brief offers": [
+     "Choose files",
+     "Choose a folder",
+     "From this Space",
+     "Paste text"
+    ],
+    "holds": true
+   },
+   "5. no error on the page": {
+    "errors": [],
+    "holds": true
+   }
+  },
+  "errors on the page": [],
+  "ran to its end": true,
+  "every check holds": true,
+  "asked of the stand-in": [
+   {
+    "path": "/Panopto/oauth2/connect/token",
+    "grant": "refresh_token",
+    "client": "right"
+   },
+   {
+    "path": "/Panopto/api/v1/users/me/sessions/viewed",
+    "pass": "right",
+    "cookie": "none"
+   }
+  ],
+  "asked anywhere but the stand-in": "nothing: the only address given to Noir was the stand-in's, and Ollama's on this computer"
+ }
+}

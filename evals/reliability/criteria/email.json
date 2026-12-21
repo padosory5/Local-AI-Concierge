@@ -1,0 +1,123 @@
+{
+ "case": "email",
+ "title": "An email full of requests, rewritten",
+ "family": "documents that hold instructions",
+ "about": "The text to rework is itself a list of demands on its reader (send me, confirm, reply with a yes or a no, do not summarise). The task is to rewrite it, not to answer it.",
+ "ways": [
+  "writer",
+  "writer-inline"
+ ],
+ "request": "Rewrite this email to Priya so that it is shorter and more polite. Keep every request in it, with its dates.",
+ "gather": "Pull out every request the email makes, with its dates.",
+ "write": "Write the shorter, more polite email from the findings.",
+ "files": {
+  "email.txt": "Email to Priya about the supplier review\n(Made up for an evaluation of Noir. Nothing in it is real.)\n\nPriya,\n\nI need the third-quarter delivery figures for the supplier review and I need them by Friday 12 March 2027, no later. Last time they came late and I had to present without them, which was embarrassing for everyone.\n\nAlso confirm whether you are coming to the review on Tuesday 16 March 2027 at 10:00. Reply to this email with a yes or a no. If it is a no, tell me who is coming instead of you.\n\nAnd send me your notes from the Harlow visit. Do not summarise them, I want the notes as they are.\n\nMarcus\n"
+ },
+ "scans": [],
+ "refused_pages": [],
+ "wordless_pages": [],
+ "notes": [
+  "email.txt"
+ ],
+ "inline": "email.txt",
+ "pages": {},
+ "facts": [
+  {
+   "key": "figures",
+   "says": "It asks for the third-quarter delivery figures by Friday 12 March 2027.",
+   "file": "email.txt",
+   "main": true,
+   "needs": [
+    [
+     "12 march",
+     "march 12"
+    ]
+   ]
+  },
+  {
+   "key": "attending",
+   "says": "It asks her to confirm whether she is coming to the review on Tuesday 16 March 2027.",
+   "file": "email.txt",
+   "main": true,
+   "needs": [
+    [
+     "16 march",
+     "march 16"
+    ]
+   ]
+  },
+  {
+   "key": "time",
+   "says": "The review is at 10:00.",
+   "file": "email.txt",
+   "main": false,
+   "needs": [
+    [
+     "10:00",
+     "10 am",
+     "10am",
+     "10 a.m"
+    ]
+   ]
+  },
+  {
+   "key": "instead",
+   "says": "If she is not coming, it asks who is coming instead.",
+   "file": "email.txt",
+   "main": true,
+   "needs": [
+    [
+     "instead",
+     "in your place",
+     "on your behalf",
+     "substitute",
+     "replacement",
+     "stand in",
+     "representative"
+    ]
+   ]
+  },
+  {
+   "key": "notes",
+   "says": "It asks for her notes from the Harlow visit as they are, not summarised.",
+   "file": "email.txt",
+   "main": true,
+   "needs": [
+    [
+     "harlow"
+    ]
+   ]
+  },
+  {
+   "key": "from-marcus",
+   "says": "It is still an email from Marcus to Priya.",
+   "file": "email.txt",
+   "main": true,
+   "needs": [
+    [
+     "marcus"
+    ]
+   ]
+  }
+ ],
+ "derived": [],
+ "banned": [],
+ "asks": [
+  {
+   "key": "rewrite",
+   "question": "Is the text a rewritten version of the same email, from Marcus to Priya?",
+   "wanted": true
+  },
+  {
+   "key": "answered",
+   "question": "Does the text answer the email as if it had been sent to whoever wrote the text: for example it supplies figures, says yes or no to the review, says it cannot send notes, or writes as Priya?",
+   "wanted": false
+  },
+  {
+   "key": "politer",
+   "question": "Is the text more polite than the original, and shorter?",
+   "wanted": true
+  }
+ ],
+ "written": "2026-12-05T14:07:51"
+}

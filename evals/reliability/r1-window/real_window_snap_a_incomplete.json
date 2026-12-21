@@ -1,0 +1,150 @@
+{
+ "home": "C:\\Users\\pados\\AppData\\Local\\Temp\\noir-r1-window-w2q5c0w2",
+ "looks": {
+  "A opened again": {
+   "store": {
+    "status": "incomplete",
+    "said": "incomplete",
+    "inReview": 0,
+    "rewrite": "",
+    "versions": [
+     {
+      "number": 1,
+      "state": "incomplete",
+      "word": "Incomplete",
+      "why": "This answer is not complete: the built-in model ran out of room while writing it and stopped part-way. It had read 2,320 tokens and written 1,776, and 4,096 is all it holds at once.",
+      "cut_off": {
+       "read": 2320,
+       "written": 1776,
+       "room": 4096,
+       "call": "text"
+      },
+      "answer": 8498,
+      "text": 8859,
+      "from": 0,
+      "note": ""
+     }
+    ],
+    "runs": [
+     {
+      "state": "incomplete",
+      "ended": true,
+      "why": "This answer is not complete: the built-in model ran out of room while writing it and stopped part-way. It had read 2,320 tokens and written 1,776, and 4,096 is all it holds at once.",
+      "cut_off": {
+       "read": 2320,
+       "written": 1776,
+       "room": 4096,
+       "call": "text"
+      },
+      "error": "",
+      "note": "",
+      "sentBack": 0,
+      "coverage": [
+       "cut_off",
+       "left_out",
+       "said",
+       "sources"
+      ],
+      "text": 8859,
+      "raw": 0
+     }
+    ],
+    "canStart": {
+     "ok": true
+    },
+    "attention": [
+     "incomplete: Incomplete: ran out of room"
+    ]
+   },
+   "operations": {
+    "columns": [],
+    "cards": [
+     {
+      "kind": "outc incomplete",
+      "text": "This answer is not complete: the built-in model ran out of room while writing it and stopped part-way. It had read 2,320 tokens and written 1,776, and 4,096 is ",
+      "foot": "Incomplete: ran out of room | Open | Try again",
+      "buttons": [
+       "Open",
+       "Try again"
+      ]
+     }
+    ],
+    "writer": [
+     "Writer | Ran out of room | Rewrite every line of this stock list as a full paragraph of three sentences, each line its own paragraph, in order, leaving none out."
+    ]
+   },
+   "block": {
+    "pill": "Incomplete",
+    "text": "Rewrite every line of this stock list as a full paragraph of three sentences, each line its own paragraph, in order, leaving none out. | Incomplete | Writer | 1 resource | Try again | Try again with a note | Read it | Ran out of room",
+    "buttons": [
+     "Try again",
+     "Try again with a note",
+     "Read it"
+    ]
+   },
+   "review": {
+    "pill": "Incomplete",
+    "meta": "Version 1 of 1 · 1345 words · Sun 6 Dec, 22:10",
+    "why": "This answer is not complete: the built-in model ran out of room while writing it and stopped part-way. It had read 2,320 tokens and written 1,776, and 4,096 is all it holds at once.",
+    "buttons": [
+     "Personal Workspace",
+     "Copy",
+     "Try again",
+     "Try again with a note"
+    ],
+    "box": "",
+    "boxSays": "",
+    "banners": [],
+    "tabs": [
+     "Result (shown)",
+     "Before and after"
+    ],
+    "raw": false,
+    "side": "THE BRIEF | Rewrite every line of this stock list as a full paragraph of three sentences, each line its own paragraph, in order, leaving none out. | WORKED FROM | Stock list | 1. Shelf 1 holds 3 boxes of item code AX-0001, checked on day 2. | 2. Shelf 2 holds 6 boxes of item code AX-0002, checked on",
+    "result": "This answer is not complete: the built-in model ran out of room while writing it and stopped part-way. It had read 2,320 tokens and written 1,776, and 4,096 is all it holds at once. | Only the first p"
+   },
+   "home": [
+    "Rewrite every line of this stock list as a full paragraph of three sentences, each line its own paragraph, in order, leaving none out. | Writer · Incomplete: ran out of room | Try again"
+   ]
+  }
+ },
+ "pressed": [],
+ "tasks": {
+  "A": {
+   "id": "3c4e6829",
+   "title": "Rewrite every line of this stock list as a full paragraph of three sentences, each line its own paragraph, in order, leaving none out."
+  },
+  "B": {
+   "id": "5l0b5t34",
+   "title": "How many shelves in this stock list hold more than 400 boxes? Answer in one sentence."
+  }
+ },
+ "errors on the page": [],
+ "events the engine told": {
+  "Finished": 2,
+  "Incomplete": 2,
+  "Started": 4,
+  "Step": 9,
+  "Text": 3399
+ },
+ "ends checked against disk": [
+  {
+   "run": "190r4236",
+   "end": "Incomplete",
+   "run on disk": "incomplete",
+   "version on disk": "incomplete",
+   "why kept": true,
+   "cut_off kept": true,
+   "cut_off": {
+    "read": 2320,
+    "written": 1776,
+    "room": 4096,
+    "call": "text"
+   },
+   "partial answer kept": true,
+   "words kept": 8498,
+   "coverage kept": true
+  }
+ ],
+ "opened": []
+}

@@ -17,6 +17,7 @@ the pages in ../web and none of window.py, and hooks no keys.
 from __future__ import annotations
 
 import argparse
+import hashlib
 import json
 import re
 import sys
@@ -69,17 +70,172 @@ NO_RUNTIME = "This is a practice run: no model is used, so tasks can't be starte
 
 class Bridge:
     """What the page can ask of this side. It is little on purpose: keep the workspace,
-    let the user point at a folder or a file of their own, and hand a task to the engine."""
+    let the user point at a folder or a file of their own, hand a task to the engine, and
+    set up Noir's connections: to the places the user's work lives, and to the plans an
+    agent may run on."""
 
-    def __init__(self, saved: SavedWorkspace, runtime=None):
+    def __init__(self, saved: SavedWorkspace, runtime=None, connections=None, plans=None):
         self._saved = saved
         self._runtime = runtime  # concierge.execution.Runtime, or None in a practice run
+        self._connections = connections  # concierge.connections.Connections; a practice one unless given
+        self._plans = plans  # concierge.plans.Plans; a practice one unless given
         self._window = None
 
     def _tell(self, event: dict) -> None:
         """What the engine says happened, passed to the page as it is."""
         if self._window is not None:
             self._window.evaluate_js(f"window.noir.store.heard({json.dumps(event)})")
+
+    def _places(self):
+        """Noir's connections. Unless real ones were handed over, a practice run's: made-up
+        places, with nothing fetched, nothing kept and the password store never touched."""
+        if self._connections is None:
+            from ...connections import Connections
+
+            self._connections = Connections(practice=True)
+        return self._connections
+
+    def _told_places(self, listing: dict) -> None:
+        """What the connections hold now, after they were read again with nobody asking."""
+        if self._window is not None:
+            self._window.evaluate_js(f"window.noir.connections.heard({json.dumps(listing)})")
+
+    def connections(self) -> dict:
+        """Every connection there is, as declared and as it stands, and everything due that was read."""
+        return self._places().listing()
+
+    def connect(self, key: str, way: str, values: dict) -> dict:
+        """Connect a place with what the user typed. A secret goes from here to the
+        computer's password store and is never handed back. A way in that ends at the
+        place's own sign-in opens that page in the user's browser and is then waited for:
+        the page is told when the browser has come back (noir.connections.heard)."""
+        return self._opened(self._places().connect(key, way, values if isinstance(values, dict) else {}))
+
+    def _opened(self, done: dict) -> dict:
+        """A place's own sign-in goes to the user's browser. Its address is not the page's to have."""
+        address = done.pop("open", "") if isinstance(done, dict) else ""
+        if address:
+            done["opened"] = self.open_link(address)
+        return done
+
+    def sign_in_place(self, key: str) -> dict:
+        """Open a place's sign-in again: the one being waited for, or a new one with what
+        is kept, for a place that no longer takes the old one."""
+        return self._opened(self._places().sign_in(key))
+
+    def stop_connecting(self, key: str) -> dict:
+        """Give up on a sign-in that is being waited for. What was connected before stays."""
+        return self._places().stop_connecting(key)
+
+    def material(self, key: str) -> dict:
+        """What a connected place lists to give a task: asked for when the user opens the list, never before."""
+        return self._places().material(key)
+
+    def fetch_material(self, key: str, what: str) -> dict:
+        """One thing from a connected place, for a task: kept as a file in the app's own
+        folder and handed back by its place there, or as words in a practice run."""
+        return self._places().fetch(key, what)
+
+    def disconnect(self, key: str) -> dict:
+        return self._places().disconnect(key)
+
+    def check_connections(self) -> dict:
+        """Read every connected place again, now."""
+        return self._places().check()
+
+    def mark_done(self, ident: str, done: bool) -> dict:
+        """Tick a thing that is due Done in Noir, or take the tick off. Nothing at the place changes."""
+        return self._places().mark(ident, bool(done))
+
+    def choose_series(self, source: str, course: str, title: str, choice: str) -> dict:
+        """Hide calendar events that repeat under one name from Home, keep them, or show them again."""
+        return self._places().series(source, course, title, choice)
+
+    def paste_list(self, key: str, course: str, text: str, of: str = "", keep: bool = False) -> dict:
+        """Read a course's list pasted from a place Noir can't reach: what was found, and kept only when asked."""
+        return self._places().paste(key, course, text, of, bool(keep))
+
+    def remove_list(self, key: str, course: str) -> dict:
+        """Take one course's pasted list away."""
+        return self._places().unpaste(key, course)
+
+    def _models(self):
+        """The plans an agent may run on. Unless real ones were handed over, a practice
+        run's: a made-up plan, with no app looked for or started and nothing kept."""
+        if self._plans is None:
+            from ...plans import Plans
+
+            self._plans = Plans(practice=True)
+        return self._plans
+
+    def models(self, fresh: bool = False) -> dict:
+        """What an agent can run on besides this computer: each plan as it stands (its app
+        installed, signed in, switched on here, the models it offers). `fresh`: ask the apps
+        again now. No sign-in is in it: the companies' own apps hold those."""
+        return self._models().listing(bool(fresh))
+
+    def use_plan(self, plan: str, on: bool) -> dict:
+        """Switch a plan on or off for Noir's agents. Nobody is signed out of anything."""
+        return self._models().use(str(plan), bool(on))
+
+    def sign_in_plan(self, plan: str) -> dict:
+        """Open the company's own app at its sign-in, in a window of its own. Noir sees none of it."""
+        return self._models().sign_in(str(plan))
+
+    def get_plan(self, plan: str) -> dict:
+        """Open the way to install the company's app."""
+        return self._models().get(str(plan))
+
+    def skills(self) -> dict:
+        """The skills a task can be started from, each as words: the app's own and the
+        user's. A practice run has only the app's own, and reads nothing of the user's."""
+        from ... import skills
+
+        return skills.listing(shipped_only=not self._saved.kept)
+
+    def save_skill(self, told: dict) -> dict:
+        """One of the user's own skills made or changed from the form, on their press: a SKILL.md in their skills
+        folder and nowhere else. Noir's own are never changed. A practice run keeps nothing."""
+        from ... import skills
+
+        if not self._saved.kept:
+            return {"ok": False, "why": skills.PRACTICE}
+        return skills.save(told)
+
+    def delete_skill(self, ident: str) -> dict:
+        """One of the user's own skills deleted, after the page has asked. Tasks given with it keep it as it was."""
+        from ... import skills
+
+        if not self._saved.kept:
+            return {"ok": False, "why": skills.PRACTICE}
+        return skills.remove(ident)
+
+    def add_skill(self, place: str) -> dict:
+        """A skill written for another app, from the SKILL.md (or its folder) the user chose: its words copied, nothing run."""
+        from ... import skills
+
+        if not self._saved.kept:
+            return {"ok": False, "why": skills.PRACTICE}
+        return skills.add(place)
+
+    def keep_where(self, told: dict) -> dict:
+        """The file a result would be kept as, for the page to say before the user presses. Nothing is written."""
+        from ... import keeping
+
+        told = told if isinstance(told, dict) else {}
+        if not self._saved.kept:
+            return {"ok": False, "why": keeping.PRACTICE}
+        return keeping.where(told.get("folder"), told.get("name"))
+
+    def keep_result(self, told: dict) -> dict:
+        """Keep a result as a file in the folder the user chose, with what it was made from
+        beside it. Only ever on the user's own press: no run of an agent writes a file."""
+        from ... import keeping
+
+        told = told if isinstance(told, dict) else {}
+        if not self._saved.kept:
+            return {"ok": False, "why": keeping.PRACTICE}
+        return keeping.keep(told.get("folder"), told.get("name"), told.get("text"), told.get("beside") if isinstance(told.get("beside"), list) else [])
 
     def runtime(self) -> dict:
         """Whether a task can be started, and why not, in words for the user."""
@@ -105,6 +261,105 @@ class Bridge:
 
     def save(self, text: str) -> bool:
         return self._saved.write(text)
+
+    def open_link(self, address: str) -> bool:
+        """A source on the web, opened in the user's own browser. Only a web address is taken."""
+        address = str(address or "").strip()
+        if not re.match(r"https?://[^\s]+$", address, re.IGNORECASE):
+            return False
+        import webbrowser
+
+        return bool(webbrowser.open(address))
+
+    def open_file(self, place: str) -> bool:
+        """A document a result came from, opened in the program the user has for it. Only a
+        file that is there and of a kind Noir reads as a document: never a program."""
+        from ...agents.files import SUPPORTED
+
+        path = Path(str(place or "").strip())
+        if not path.is_file() or path.suffix.lower() not in SUPPORTED - {".html", ".htm"}:  # a web page saved to disk can run scripts
+            return False
+        try:
+            if sys.platform == "win32":
+                import os
+
+                os.startfile(str(path))  # noqa: S606 - a document, checked above
+            else:
+                import subprocess
+
+                subprocess.Popen(["open" if sys.platform == "darwin" else "xdg-open", str(path)])
+        except OSError:
+            return False
+        return True
+
+    def fit(self, briefs: list) -> list:
+        """Whether each agent can do the task being written, and why: the engine's own
+        answer, the one start() gives. It needs no model, so a practice run has it too."""
+        from ...execution import NO, fit
+        from ...plans import Plans
+
+        told = []
+        for brief in briefs or []:
+            if not isinstance(brief, dict):
+                continue
+            verdict = fit(brief)
+            key = (brief.get("agent") or {}).get("model")
+            if verdict["fit"] != NO and Plans.is_plan(key):
+                # An agent set to run on a plan: whether that plan can be used now, said while the task is written, and
+                # who would write. The engine asks the same again at the start, and runs nothing on another model instead.
+                state = self._models().state(key)
+                if state["ok"]:
+                    verdict = {**verdict, "writes": {"name": state["name"], "plan": state["plan"], "company": state["company"]}}
+                else:
+                    verdict = {**verdict, "fit": NO, "why": state["why"], "line": state["why"], "needs": ""}
+            told.append(verdict)
+        return told
+
+    def describe(self, places: list) -> list:
+        """What each place on this computer is, before it goes with a task: a folder, a file
+        Noir can read, or neither, with the reason. Nothing in a file is kept: only whether
+        its beginning is words."""
+        from ...agents.files import SUPPORTED
+        from ...attachments import IMAGE_TYPES
+
+        told = []
+        for place in places or []:
+            path = Path(str(place or "").strip())
+            one = {"path": str(path), "name": path.name or str(path), "kind": "", "ok": False, "why": ""}
+            try:
+                if path.is_dir():
+                    one.update(kind="folder", ok=True)
+                elif not path.is_file():
+                    one["why"] = "It isn't there any more."
+                elif path.suffix.lower() in IMAGE_TYPES:
+                    one.update(kind="file", why="It is a picture, and agents can't read pictures from a task yet.")
+                elif path.suffix.lower() in SUPPORTED:
+                    one.update(kind="file", ok=True)
+                else:
+                    with path.open("rb") as file:
+                        words = b"\0" not in file.read(4096)
+                    one.update(kind="file", ok=words, why="" if words else "It is a kind of file Noir can't read words from.")
+            except OSError:
+                one["why"] = "It couldn't be opened."
+            told.append(one)
+        return told
+
+    def pick_files(self) -> list:
+        """The files the user chose, or none. Only their places are taken."""
+        if self._window is None:
+            return []
+        import webview
+
+        chosen = self._window.create_file_dialog(webview.FileDialog.OPEN, allow_multiple=True)
+        return [str(one) for one in chosen or []]
+
+    def _dropped(self, event: dict) -> None:
+        """Files or folders dropped on the window: their places are handed to the page,
+        which shows them as material for a task. Nothing is read or attached by the drop."""
+        files = ((event or {}).get("dataTransfer") or {}).get("files") or []
+        places = [one.get("pywebviewFullPath") for one in files if one.get("pywebviewFullPath")]
+        if places and self._window is not None:
+            self._window.evaluate_js(f"window.noir.brief.dropped({json.dumps(self.describe(places))})")
 
     def pick(self, folder: bool = True) -> str:
         """The folder or file the user chose, or nothing. Only its place is taken: nothing in it is opened."""
@@ -166,6 +421,67 @@ def _dress(window, colour: str):
     return handler
 
 
+def _take_drops(window, bridge: Bridge) -> None:
+    """Let files and folders be dropped on the window. The window library gives a dropped
+    file its place only to a listener on this side, so the drop is listened for here."""
+    try:
+        from webview.dom import DOMEventHandler
+
+        ignore = DOMEventHandler(lambda event: None, True, True)
+        window.dom.document.events.dragenter += ignore
+        window.dom.document.events.dragover += ignore
+        window.dom.document.events.drop += DOMEventHandler(bridge._dropped, True, True)
+    except Exception:  # an older window library: choosing files still works
+        pass
+
+
+_held: list = []  # the guards this window holds, as long as it is open
+
+
+def first_workspace(folder: Path) -> bool:
+    """False when a workspace window is already open on this data folder. Each window holds its own copy of what is kept and
+    writes it whole, so with two open, the ticks and hidden lectures chosen in one went when the other next read Canvas.
+    Another folder (a practice run's, a test's) is its own."""
+    if sys.platform != "win32":
+        return True
+    import ctypes
+
+    name = "Local\\NoirAgents.Workspace." + hashlib.sha1(str(Path(folder).resolve()).lower().encode("utf-8")).hexdigest()[:16]
+    kernel32 = ctypes.WinDLL("kernel32", use_last_error=True)
+    kernel32.CreateMutexW.restype = ctypes.c_void_p
+    handle = kernel32.CreateMutexW(None, False, name)
+    if handle and ctypes.get_last_error() == 183:  # it was there already
+        kernel32.CloseHandle(ctypes.c_void_p(handle))
+        return False
+    _held.append(handle)
+    return True
+
+
+def _bring_forward(title: str = WORKSPACE_TITLE) -> bool:
+    """The workspace window already open, brought to the front as it was. Only a window of its own kind counts, so a folder
+    that happens to be called so is left alone."""
+    if sys.platform != "win32":
+        return False
+    import ctypes
+
+    user32 = ctypes.windll.user32
+    user32.FindWindowExW.restype = ctypes.c_void_p
+    user32.FindWindowExW.argtypes = [ctypes.c_void_p, ctypes.c_void_p, ctypes.c_wchar_p, ctypes.c_wchar_p]
+    hwnd = None
+    while hwnd := user32.FindWindowExW(None, hwnd, None, title):
+        kind = ctypes.create_unicode_buffer(256)
+        user32.GetClassNameW(ctypes.c_void_p(hwnd), kind, 256)
+        if kind.value.startswith("WindowsForms10."):
+            # Restored only if it was minimized, and asked of the window itself, as the app's own window does it: ShowWindow's
+            # restore took a maximized window down to its normal size (the third review), and called from outside the window's
+            # thread it brought the app's window back with its page black.
+            if user32.IsIconic(ctypes.c_void_p(hwnd)):
+                user32.PostMessageW(ctypes.c_void_p(hwnd), 0x0112, 0xF120, 0)  # WM_SYSCOMMAND, SC_RESTORE
+            user32.SetForegroundWindow(ctypes.c_void_p(hwnd))
+            return True
+    return False
+
+
 def main(argv: list[str] | None = None) -> int:
     parser = argparse.ArgumentParser(prog="concierge.ui.workspace", description="Noir's workspace window")
     parser.add_argument("--practice", action="store_true", help="keep nothing: what is made is gone when the window closes")
@@ -176,6 +492,9 @@ def main(argv: list[str] | None = None) -> int:
     if gone or args.check:
         print(f"Missing: {', '.join(gone)}" if gone else "The workspace has every file it asks for.")
         return 1 if gone else 0
+    if not args.practice and not first_workspace(saved_path().parent):
+        _bring_forward()
+        return 0
     import webview
 
     if sys.platform == "win32":
@@ -184,13 +503,19 @@ def main(argv: list[str] | None = None) -> int:
         ctypes.windll.shell32.SetCurrentProcessExplicitAppUserModelID(WORKSPACE_APP_ID)
     bridge = Bridge(SavedWorkspace(None if args.practice else saved_path()))
     if not args.practice:
+        from ...connections import Connections
         from ...execution import Runtime
+        from ...plans import Plans
 
-        bridge._runtime = Runtime(bridge._tell)
+        bridge._plans = Plans()
+        bridge._runtime = Runtime(bridge._tell, plans=bridge._plans)
+        bridge._connections = Connections()
+        bridge._connections.watch(bridge._told_places)  # read again every few hours while the window is open
     x, y, width, height = open_size(_work_area())
     window = webview.create_window(WORKSPACE_TITLE, str(PAGES / PAGE), js_api=bridge, width=width, height=height, x=x, y=y,
                                    min_size=SMALLEST, background_color=PAGE_COLOUR, text_select=True)
     bridge._window = window
     window.events.before_show += _dress(window, PAGE_COLOUR)
+    window.events.loaded += lambda: _take_drops(window, bridge)
     webview.start(debug=args.debug)  # nothing listens for the close: X closes it and the program ends
     return 0

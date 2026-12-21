@@ -18,12 +18,18 @@ from dataclasses import asdict, dataclass
 from pathlib import Path
 
 TEXT_TYPES = {".txt", ".md", ".markdown", ".csv", ".log", ".rst", ".json", ".html", ".htm"}
-SUPPORTED = TEXT_TYPES | {".pdf", ".docx"}
+SUPPORTED = TEXT_TYPES | {".pdf", ".docx", ".vtt", ".srt", ".sbv"}
 # Office and OpenDocument files are zips of XML: the words are read straight out of the
 # parts named here, with no spreadsheet or slides library needed.
 OFFICE_PARTS = {".xlsx": ("xl/sharedStrings.xml", "xl/worksheets/"), ".xlsm": ("xl/sharedStrings.xml", "xl/worksheets/"),
                 ".pptx": ("ppt/slides/slide",), ".odt": ("content.xml",), ".ods": ("content.xml",), ".odp": ("content.xml",)}
 ARCHIVES = {".zip", ".jar", ".tar", ".tgz", ".gz"}  # read by the names of the files inside
+# A recording's captions as a file (the school pilot, step 3): the words are read, and the
+# numbering and the times between them are not words. Read as any other text they came to
+# their first 16 KB, about ten minutes of a lecture.
+CAPTIONS = {".vtt", ".srt", ".sbv"}
+CAPTION_TIME = re.compile(r"^\s*(?:\d+:)?\d{1,2}:\d{2}[.,]\d{1,3}\s*(?:-->|,)\s*(?:\d+:)?\d{1,2}:\d{2}[.,]\d{1,3}.*$")
+CAPTION_TAG = re.compile(r"</?[a-zA-Z][^>]*>|<\d[\d:.]*>")
 MARKUP = {".html", ".htm", ".xhtml", ".xml", ".svg"}
 TEXT_SAMPLE = 16384  # bytes looked at to tell text (code, settings, a log) from a program or a picture
 OFFICE_CHARS = 20000
@@ -101,11 +107,38 @@ def read_pages(path: Path) -> list[tuple[int | None, str]]:
         return [(None, office_text(path, OFFICE_PARTS[suffix]))]
     if suffix in ARCHIVES:
         return [(None, archive_listing(path))]
+    if suffix in CAPTIONS:
+        return [(None, captions_text(path.read_text(encoding="utf-8-sig", errors="replace")))]
     if suffix in MARKUP:
         return [(None, without_tags(path.read_text(encoding="utf-8", errors="replace")))]
     if suffix in TEXT_TYPES:
         return [(None, path.read_text(encoding="utf-8", errors="replace"))]
     return [(None, text_of(path))]
+
+
+def captions_text(text: str) -> str:
+    """What a captions file says, a caption a line: no header, numbering, times, notes or
+    tags, and a line shown twice in a row (captions that roll) said once."""
+    lines, block = [], ""
+    rows = text.replace("\r\n", "\n").split("\n")
+    for at, raw in enumerate(rows):
+        line = raw.strip()
+        if not line:
+            block = ""
+            continue
+        head = line.split()[0]
+        if not block and head in ("WEBVTT", "NOTE", "STYLE", "REGION"):
+            block = "skip"  # a header or a note: everything up to the next empty line
+        if block == "skip":
+            continue
+        block = "cue"
+        # A caption's number is a line of digits with its times on the next line; a caption that is only a number is words.
+        if CAPTION_TIME.match(line) or (line.isdigit() and at + 1 < len(rows) and CAPTION_TIME.match(rows[at + 1])):
+            continue
+        said = " ".join(CAPTION_TAG.sub("", line).split())
+        if said and (not lines or lines[-1] != said):
+            lines.append(said)
+    return "\n".join(lines)
 
 
 def text_of(path: Path, sample: int = TEXT_SAMPLE) -> str:

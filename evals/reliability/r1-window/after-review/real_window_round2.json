@@ -1,0 +1,222 @@
+{
+ "opened a copy of": "C:\\Users\\pados\\AppData\\Local\\Temp\\noir-r1-window-dpmhanfl",
+ "home": "C:\\Users\\pados\\AppData\\Local\\Temp\\noir-r1-window-r2-mo1k2fou",
+ "steps": [
+  {
+   "what": "Open on the incomplete run's card",
+   "did": "pressed Incomplete: ran out of roomOpen",
+   "review": {
+    "route": 3,
+    "pill": "Incomplete",
+    "meta": "Version 1 of 2",
+    "buttons": [
+     "Personal Workspace",
+     "Copy",
+     "Version 2 waits for your review."
+    ],
+    "tabs": [
+     "Result (shown)",
+     "Before and after",
+     "Version 1 · incomplete (shown)",
+     "Version 2 · latest"
+    ]
+   }
+  },
+  {
+   "what": "the tab of version 2",
+   "did": "pressed",
+   "review": {
+    "route": 3,
+    "pill": "To review",
+    "meta": "Version 2 of 2",
+    "buttons": [
+     "Personal Workspace",
+     "Copy",
+     "Send back (off)",
+     "Approve"
+    ],
+    "tabs": [
+     "Result (shown)",
+     "Before and after",
+     "Version 1 · incomplete",
+     "Version 2 · latest (shown)"
+    ]
+   }
+  },
+  {
+   "what": "Open on the same card again",
+   "did": "pressed Incomplete: ran out of roomOpen",
+   "review": {
+    "route": 3,
+    "pill": "Incomplete",
+    "meta": "Version 1 of 2",
+    "buttons": [
+     "Personal Workspace",
+     "Copy",
+     "Version 2 waits for your review."
+    ],
+    "tabs": [
+     "Result (shown)",
+     "Before and after",
+     "Version 1 · incomplete (shown)",
+     "Version 2 · latest"
+    ]
+   }
+  },
+  {
+   "what": "the tab of version 2 again",
+   "did": "pressed",
+   "review": {
+    "route": 3,
+    "pill": "To review",
+    "meta": "Version 2 of 2",
+    "buttons": [
+     "Personal Workspace",
+     "Copy",
+     "Send back (off)",
+     "Approve"
+    ],
+    "tabs": [
+     "Result (shown)",
+     "Before and after",
+     "Version 1 · incomplete",
+     "Version 2 · latest (shown)"
+    ]
+   }
+  },
+  {
+   "what": "the same version asked for without leaving the page",
+   "did": "window.noir.app.review(task, version)",
+   "review": {
+    "route": 3,
+    "pill": "Incomplete",
+    "meta": "Version 1 of 2",
+    "buttons": [
+     "Personal Workspace",
+     "Copy",
+     "Version 2 waits for your review."
+    ],
+    "tabs": [
+     "Result (shown)",
+     "Before and after",
+     "Version 1 · incomplete (shown)",
+     "Version 2 · latest"
+    ]
+   }
+  },
+  {
+   "what": "the tab of version 1, the incomplete one",
+   "did": "pressed",
+   "review": {
+    "route": 3,
+    "pill": "Incomplete",
+    "meta": "Version 1 of 2",
+    "buttons": [
+     "Personal Workspace",
+     "Copy",
+     "Version 2 waits for your review."
+    ],
+    "tabs": [
+     "Result (shown)",
+     "Before and after",
+     "Version 1 · incomplete (shown)",
+     "Version 2 · latest"
+    ]
+   }
+  },
+  {
+   "what": "the review asked for with no version named, from Home",
+   "did": "window.noir.app.review(task)",
+   "review": {
+    "route": 2,
+    "pill": "To review",
+    "meta": "Version 2 of 2",
+    "buttons": [
+     "Personal Workspace",
+     "Copy",
+     "Send back (off)",
+     "Approve"
+    ],
+    "tabs": [
+     "Result (shown)",
+     "Before and after",
+     "Version 1 · incomplete",
+     "Version 2 · latest (shown)"
+    ]
+   }
+  },
+  {
+   "what": "the same without leaving the page",
+   "did": "window.noir.app.review(task)",
+   "review": {
+    "route": 2,
+    "pill": "To review",
+    "meta": "Version 2 of 2",
+    "buttons": [
+     "Personal Workspace",
+     "Copy",
+     "Send back (off)",
+     "Approve"
+    ],
+    "tabs": [
+     "Result (shown)",
+     "Before and after",
+     "Version 1 · incomplete",
+     "Version 2 · latest (shown)"
+    ]
+   }
+  }
+ ],
+ "pictures": {
+  "round2_1_asked_for_again.png": {
+   "drawn by the window": true,
+   "share in the page's own colours": 0.91
+  },
+  "round2_2_result_deleted_panel.png": {
+   "drawn by the window": true,
+   "share in the page's own colours": 0.92
+  },
+  "round2_3_after_cancel_panel.png": {
+   "drawn by the window": true,
+   "share in the page's own colours": 0.92
+  }
+ },
+ "task A's versions": [
+  {
+   "number": 1,
+   "id": "023h425c",
+   "state": "incomplete"
+  },
+  {
+   "number": 2,
+   "id": "1y683h3o",
+   "state": "review"
+  }
+ ],
+ "1. a version asked for by its id": {
+  "first": "Version 1 of 2",
+  "after the tab": "Version 2 of 2",
+  "asked for again": "Version 1 of 2",
+  "asked for on the page": "Version 1 of 2",
+  "holds": true
+ },
+ "4. no version named": {
+  "picked before": "Version 1 of 2",
+  "from Home": "Version 2 of 2",
+  "on the page": "Version 2 of 2",
+  "pill": "To review",
+  "holds": true
+ },
+ "2. result deleted": {
+  "card": "clicked Result deletedTry again",
+  "panel": "YOUR STEP | Your review | Writer · How many shelves in this stock list hold fewer than 30 boxes? Answer in one sentence. | Result deleted | YOUR REVIEW | Result deleted | It finished with a result, which was deleted afterwards, so there is nothing to review. | Open the task",
+  "holds": true
+ },
+ "3. ended after cancel": {
+  "card": "clicked Cancelled",
+  "panel": "STEP | It ended after the task was cancelled. | Writer · Rewrite every line of this stock list as two full sentences, each line its own paragraph, in order. | Stopped | WHAT HAPPENED | 23:02 | It ended after the task was cancelled. | Open the task",
+  "holds": true
+ },
+ "errors on the page": [],
+ "events the engine told": []
+}

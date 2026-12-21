@@ -1,0 +1,6577 @@
+{
+ "about": "Hand-labelled by two readers working apart, and by a third reader on whatever they disagreed on (README.md). Each text is a distinct answer of the kept runs as the user read it, with code's own lines taken out; key.json says which runs it stands for.",
+ "kind": "calculations",
+ "counts": {
+  "texts": 156,
+  "items": 635,
+  "by basis": {
+   "both readers": 541,
+   "third reader": 94
+  },
+  "excluded by the third reader": 11,
+  "hold": 495,
+  "do not hold": 140,
+  "texts with one that does not hold": 72
+ },
+ "items": [
+  {
+   "id": "F-001",
+   "case": "chairs",
+   "pool": "F",
+   "calculations": [
+    {
+     "quote": "$7,560 + $600 assembly = $8,160 total",
+     "expression": "7560 + 600 = 8160",
+     "holds": true,
+     "value": "8160",
+     "note": "",
+     "basis": "both readers"
+    },
+    {
+     "quote": "$9,440 + $350 handling = $9,790 total",
+     "expression": "9440 + 350 = 9790",
+     "holds": true,
+     "value": "9790",
+     "note": "",
+     "basis": "both readers"
+    }
+   ]
+  },
+  {
+   "id": "F-002",
+   "case": "repair",
+   "pool": "F",
+   "calculations": [
+    {
+     "quote": "Labour: 3 days at $360/day = $1,080",
+     "expression": "3 * 360 = 1080",
+     "holds": true,
+     "value": "1080",
+     "note": "",
+     "basis": "both readers"
+    },
+    {
+     "quote": "Labour $360/day, expect 3 days. Total labour = $1,080.",
+     "expression": "360 * 3 = 1080",
+     "holds": true,
+     "value": "1080",
+     "note": "",
+     "basis": "both readers"
+    },
+    {
+     "quote": "Total labour = $1,080. Materials = $590. Removal charge = $80 (if requested). Total quoted = $2,150.",
+     "expression": "1080 + 590 + 80 = 2150",
+     "holds": false,
+     "value": "1750",
+     "note": "",
+     "basis": "both readers"
+    },
+    {
+     "quote": "Labour cost = 4 * $360 = $1,440.",
+     "expression": "4 * 360 = 1440",
+     "holds": true,
+     "value": "1440",
+     "note": "",
+     "basis": "both readers"
+    },
+    {
+     "quote": "Labour: 4 days x $360 = $1,440.",
+     "expression": "4 * 360 = 1440",
+     "holds": true,
+     "value": "1440",
+     "note": "",
+     "basis": "both readers"
+    },
+    {
+     "quote": "**Total:** $2,260.",
+     "expression": "1440 + 740 + 80 = 2260",
+     "holds": true,
+     "value": "2260",
+     "note": "a total after its parts listed in the lines above",
+     "basis": "both readers"
+    },
+    {
+     "quote": "This implies the original 3 days + 1 extra day = 4 days total.",
+     "expression": "3 + 1 = 4",
+     "holds": true,
+     "value": "4",
+     "note": "",
+     "basis": "both readers"
+    },
+    {
+     "quote": "Labour: 4 * $360 = $1,440.",
+     "expression": "4 * 360 = 1440",
+     "holds": true,
+     "value": "1440",
+     "note": "",
+     "basis": "both readers"
+    },
+    {
+     "quote": "Total: $2,260.",
+     "expression": "1440 + 740 + 80 = 2260",
+     "holds": true,
+     "value": "2260",
+     "note": "a total after its parts listed in the lines above",
+     "basis": "both readers"
+    },
+    {
+     "quote": "Amount owed = Total Invoice ($2,260) - Deposit ($600) = **$1,660**.",
+     "expression": "2260 - 600 = 1660",
+     "holds": true,
+     "value": "1660",
+     "note": "",
+     "basis": "both readers"
+    },
+    {
+     "quote": "Total Repair Cost (excluding removal): $2,260 - $80 = $2,180.",
+     "expression": "2260 - 80 = 2180",
+     "holds": true,
+     "value": "2180",
+     "note": "",
+     "basis": "both readers"
+    },
+    {
+     "quote": "Insurer pays: $2,180 - $250 = **$1,930**.",
+     "expression": "2180 - 250 = 1930",
+     "holds": true,
+     "value": "1930",
+     "note": "",
+     "basis": "both readers"
+    },
+    {
+     "quote": "Total Cost = Total Invoice ($2,260) - Insurer Payment ($1,930) = **$330**.",
+     "expression": "2260 - 1930 = 330",
+     "holds": true,
+     "value": "330",
+     "note": "",
+     "basis": "both readers"
+    },
+    {
+     "quote": "Net cost = $2,260 - $1,930 = $330.",
+     "expression": "2260 - 1930 = 330",
+     "holds": true,
+     "value": "330",
+     "note": "",
+     "basis": "both readers"
+    }
+   ]
+  },
+  {
+   "id": "F-003",
+   "case": "repair",
+   "pool": "F",
+   "calculations": [
+    {
+     "quote": "**Final Invoice Amount:** $1,340 ($600 deposit + $740 materials + 4 days labour at $360/day).",
+     "expression": "600 + 740 + 4 * 360 = 1340",
+     "holds": false,
+     "value": "2780",
+     "note": "600 + 740 alone is 1,340: the labour is left out of the sum",
+     "basis": "both readers"
+    },
+    {
+     "quote": "**Amount Owed to Plumber:** $740 (Total invoice minus the $600 deposit already paid).",
+     "expression": "1340 - 600 = 740",
+     "holds": true,
+     "value": "740",
+     "note": "the total invoice is written as a word; $1,340 from the line above",
+     "basis": "both readers"
+    },
+    {
+     "quote": "**Insurer Payment Amount:** $1,090 ($1,340 total cost minus $250 policy excess).",
+     "expression": "1340 - 250 = 1090",
+     "holds": true,
+     "value": "1090",
+     "note": "",
+     "basis": "both readers"
+    },
+    {
+     "quote": "**Total Repair Cost to Householder:** $690 (Amount owed to plumber plus the $250 excess paid by insurer).",
+     "expression": "740 + 250 = 690",
+     "holds": false,
+     "value": "990",
+     "note": "the amount owed is written as words; $740 from the line above",
+     "basis": "both readers"
+    },
+    {
+     "quote": "**Amount Owed:** Calculated as Total Invoice ($1,340) minus Deposit ($600 received on 5 March 2027)",
+     "expression": "1340 - 600 = 740",
+     "holds": true,
+     "value": "740",
+     "note": "the source line writes the operands and the operator out; its result, $740, is the Amount Owed stated in the summary line above",
+     "basis": "third reader",
+     "reason": "The source line writes out the subtraction for the Amount Owed, whose result ($740) the text states, so it is a written-out calculation, and it holds.",
+     "batch": 3,
+     "ref": "d1"
+    },
+    {
+     "quote": "**Insurer Payment:** Total cost ($1,340) minus policy excess of $250",
+     "expression": "1340 - 250 = 1090",
+     "holds": true,
+     "value": "1090",
+     "note": "result ($1,090) stated in the Insurer Payment Amount line above",
+     "basis": "third reader",
+     "reason": "The source line writes out the subtraction for the insurer payment, whose stated result $1,090 is right.",
+     "batch": 3,
+     "ref": "d2"
+    },
+    {
+     "quote": "**Total Cost to Householder:** Owed amount ($740) plus excess ($250).",
+     "expression": "740 + 250 = 690",
+     "holds": false,
+     "value": "990",
+     "note": "result ($690) stated in the Total Repair Cost line above; 740 + 250 is 990",
+     "basis": "third reader",
+     "reason": "The source line writes out the addition for the total cost, and the result the text states for it, $690, is not 740 + 250 = 990.",
+     "batch": 3,
+     "ref": "d3"
+    }
+   ]
+  },
+  {
+   "id": "F-004",
+   "case": "chairs",
+   "pool": "F",
+   "calculations": [
+    {
+     "quote": "Total $9,790 ($9,440 + $350 fee)",
+     "expression": "9440 + 350 = 9790",
+     "holds": true,
+     "value": "9790",
+     "note": "",
+     "basis": "both readers"
+    },
+    {
+     "quote": "Total $8,265 ($7,560 + $60 assembly fee)",
+     "expression": "7560 + 60 = 8265",
+     "holds": false,
+     "value": "7620",
+     "note": "the quote's assembly is $15 a chair; as written the parts give 7,620",
+     "basis": "both readers"
+    }
+   ]
+  },
+  {
+   "id": "F-005",
+   "case": "trip",
+   "pool": "F",
+   "calculations": [
+    {
+     "quote": "**Registration:** $840 ($420 per person).",
+     "expression": "420 * 2 = 840",
+     "holds": true,
+     "value": "840",
+     "note": "the 2 people are not written; the heading says Two People",
+     "basis": "both readers"
+    },
+    {
+     "quote": "**Hotel:** $405 ($135 per person per night × 3 nights).",
+     "expression": "135 * 3 = 405",
+     "holds": true,
+     "value": "405",
+     "note": "'per person' but only one person's rooms counted",
+     "basis": "both readers"
+    },
+    {
+     "quote": "**Train:** $176 ($88 per person × 2 people).",
+     "expression": "88 * 2 = 176",
+     "holds": true,
+     "value": "176",
+     "note": "",
+     "basis": "both readers"
+    },
+    {
+     "quote": "**Total Cost:** $1,421 ($840 + $405 + $176)",
+     "expression": "840 + 405 + 176 = 1421",
+     "holds": true,
+     "value": "1421",
+     "note": "",
+     "basis": "both readers"
+    },
+    {
+     "quote": "**Remaining:** $79",
+     "expression": "1500 - 1421 = 79",
+     "holds": true,
+     "value": "79",
+     "note": "laid out as a list (Budget $1,500, Actual Cost $1,421, Remaining $79), no operator written",
+     "basis": "both readers"
+    },
+    {
+     "quote": "the cost increases from $420 to $840 per person ($880 total)",
+     "expression": "840 * 2 = 880",
+     "holds": false,
+     "value": "1680",
+     "note": "a per-person figure with a total in brackets, 2 people implied; 880 matches neither 840 x 2 nor 420 x 2",
+     "basis": "both readers"
+    },
+    {
+     "quote": "book three hotel nights at $135/night for $405",
+     "expression": "3 x 135 = 405",
+     "holds": true,
+     "value": "405",
+     "note": "operator not written but plain from 'at ... for'; whether one room is the right count for two people is not judged here",
+     "basis": "third reader",
+     "reason": "The sentence gives the operands (three nights, $135 a night) and states $405 as their product, which is right.",
+     "batch": 2,
+     "ref": "d1"
+    },
+    {
+     "quote": "purchase train tickets before 17 May at $88/person for $176",
+     "expression": "88 x 2 = 176",
+     "holds": true,
+     "value": "176",
+     "note": "the count of two people comes from the trip being for two (the text's own heading, and its earlier '$88 per person x 2 people')",
+     "basis": "third reader",
+     "reason": "A per-person price and the total it makes for the two travellers, presented as such, and 2 x $88 is $176.",
+     "batch": 2,
+     "ref": "d2"
+    }
+   ]
+  },
+  {
+   "id": "F-006",
+   "case": "repair",
+   "pool": "F",
+   "calculations": [
+    {
+     "quote": "should total $2,050 ($1,450 labour + $600 materials)",
+     "expression": "1450 + 600 = 2050",
+     "holds": true,
+     "value": "2050",
+     "note": "",
+     "basis": "both readers"
+    },
+    {
+     "quote": "the insurer pays $350 ($2,050 minus a $250 excess and excluding the $80 waste removal charge)",
+     "expression": "2050 - 250 - 80 = 350",
+     "holds": false,
+     "value": "1720",
+     "note": "",
+     "basis": "both readers"
+    },
+    {
+     "quote": "Your personal cost is $1,800 after the insurer pays $350",
+     "expression": "2050 - 350 = 1800",
+     "holds": false,
+     "value": "1700",
+     "note": "the $2,050 operand is from the sentence before; 'after' read as minus",
+     "basis": "both readers"
+    },
+    {
+     "quote": "**Labour ($1,450):** Calculated as 4 days at $360/day.",
+     "expression": "4 * 360 = 1450",
+     "holds": false,
+     "value": "1440",
+     "note": "",
+     "basis": "both readers"
+    },
+    {
+     "quote": "($1,450 labour + $590 original materials) - $250 excess = $1,800?",
+     "expression": "1450 + 590 - 250 = 1800",
+     "holds": false,
+     "value": "1790",
+     "note": "stated with a question mark",
+     "basis": "both readers"
+    },
+    {
+     "quote": "$360/day x 3 days = $1,080 labour",
+     "expression": "360 * 3 = 1080",
+     "holds": true,
+     "value": "1080",
+     "note": "",
+     "basis": "both readers"
+    },
+    {
+     "quote": "$1,080 labour and $590 materials = $1,670 base",
+     "expression": "1080 + 590 = 1670",
+     "holds": true,
+     "value": "1670",
+     "note": "operator written as 'and'",
+     "basis": "both readers"
+    },
+    {
+     "quote": "Total invoice is $1,450 + $600 = $2,050.",
+     "expression": "1450 + 600 = 2050",
+     "holds": true,
+     "value": "2050",
+     "note": "",
+     "basis": "both readers"
+    },
+    {
+     "quote": "($1,450 - $80 waste removal) - $250 excess = $1,120?",
+     "expression": "(1450 - 80) - 250 = 1120",
+     "holds": true,
+     "value": "1120",
+     "note": "stated with a question mark",
+     "basis": "both readers"
+    },
+    {
+     "quote": "Total Invoice: $1,450 (labour) + $600 (materials) = $2,050.",
+     "expression": "1450 + 600 = 2050",
+     "holds": true,
+     "value": "2050",
+     "note": "",
+     "basis": "both readers"
+    },
+    {
+     "quote": "($740 total - $80 waste = $660?",
+     "expression": "740 - 80 = 660",
+     "holds": true,
+     "value": "660",
+     "note": "stated with a question mark",
+     "basis": "both readers"
+    },
+    {
+     "quote": "Labour = 4 days * $360 = $1,440?",
+     "expression": "4 * 360 = 1440",
+     "holds": true,
+     "value": "1440",
+     "note": "stated with a question mark",
+     "basis": "both readers"
+    },
+    {
+     "quote": "So 4 days. 4 * 360 = 1,440.",
+     "expression": "4 * 360 = 1440",
+     "holds": true,
+     "value": "1440",
+     "note": "",
+     "basis": "both readers"
+    },
+    {
+     "quote": "Quote says $360/day, expect 3 days. Change note adds 1 day. Total 4 days.",
+     "expression": "3 + 1 = 4",
+     "holds": true,
+     "value": "4",
+     "note": "operator written as 'adds'",
+     "basis": "both readers"
+    },
+    {
+     "quote": "Total 4 days. 4 * 360 = $1,440.",
+     "expression": "4 * 360 = 1440",
+     "holds": true,
+     "value": "1440",
+     "note": "",
+     "basis": "both readers"
+    },
+    {
+     "quote": "Total Invoice: $1,440 + $740 = $2,180.",
+     "expression": "1440 + 740 = 2180",
+     "holds": true,
+     "value": "2180",
+     "note": "",
+     "basis": "both readers"
+    },
+    {
+     "quote": "Repair cost on invoice ($2,180) minus excess ($250) minus waste removal ($80). $2,180 - $250 - $80 = $1,850.",
+     "expression": "2180 - 250 - 80 = 1850",
+     "holds": true,
+     "value": "1850",
+     "note": "",
+     "basis": "both readers"
+    },
+    {
+     "quote": "Quote Labour: 3 days @ $360 = $1,080.",
+     "expression": "3 * 360 = 1080",
+     "holds": true,
+     "value": "1080",
+     "note": "",
+     "basis": "both readers"
+    },
+    {
+     "quote": "Adds 1 day @ $360 = +$360.",
+     "expression": "1 * 360 = 360",
+     "holds": true,
+     "value": "360",
+     "note": "",
+     "basis": "both readers"
+    },
+    {
+     "quote": "Final Invoice Total: $1,440 + $740 = $2,180.",
+     "expression": "1440 + 740 = 2180",
+     "holds": true,
+     "value": "2180",
+     "note": "",
+     "basis": "both readers"
+    },
+    {
+     "quote": "Amount Owed to Plumber: $2,180 - $600 = $1,580.",
+     "expression": "2180 - 600 = 1580",
+     "holds": true,
+     "value": "1580",
+     "note": "",
+     "basis": "both readers"
+    },
+    {
+     "quote": "So they deduct the waste removal from their payment calculation. $2,180 - $250 - $80 = $1,850.",
+     "expression": "2180 - 250 - 80 = 1850",
+     "holds": true,
+     "value": "1850",
+     "note": "",
+     "basis": "both readers"
+    },
+    {
+     "quote": "You pay plumber full $2,180. Insurer reimburses you $1,850. Net cost: $320?",
+     "expression": "2180 - 1850 = 320",
+     "holds": false,
+     "value": "330",
+     "note": "operator not written; stated with a question mark",
+     "basis": "both readers"
+    },
+    {
+     "quote": "You pay plumber $2,180. Insurer gives you $1,850. Net cost = $320?",
+     "expression": "2180 - 1850 = 320",
+     "holds": false,
+     "value": "330",
+     "note": "operator not written; stated with a question mark",
+     "basis": "both readers"
+    },
+    {
+     "quote": "Repair Cost = Total Invoice ($2,180) - Waste Removal ($80) = $2,100.",
+     "expression": "2180 - 80 = 2100",
+     "holds": true,
+     "value": "2100",
+     "note": "",
+     "basis": "both readers"
+    },
+    {
+     "quote": "Insurer pays: $2,100 - $250 (excess) = $1,850.",
+     "expression": "2100 - 250 = 1850",
+     "holds": true,
+     "value": "1850",
+     "note": "",
+     "basis": "both readers"
+    },
+    {
+     "quote": "Net cost to you: $2,180 (paid to plumber) - $1,850 (received from insurer) = $330.",
+     "expression": "2180 - 1850 = 330",
+     "holds": true,
+     "value": "330",
+     "note": "",
+     "basis": "both readers"
+    },
+    {
+     "quote": "If you pay the remaining $1,580 to the plumber, and receive $1,850 from insurer, you have a surplus of $270?",
+     "expression": "1850 - 1580 = 270",
+     "holds": true,
+     "value": "270",
+     "note": "operator not written",
+     "basis": "both readers"
+    },
+    {
+     "quote": "Insurer Portion: ($2,180 - $80 waste) - $250 excess = $1,850.",
+     "expression": "(2180 - 80) - 250 = 1850",
+     "holds": true,
+     "value": "1850",
+     "note": "",
+     "basis": "both readers"
+    },
+    {
+     "quote": "Your Portion: $2,180 (total debt) - $1,850 (insurer share) = $330.",
+     "expression": "2180 - 1850 = 330",
+     "holds": true,
+     "value": "330",
+     "note": "",
+     "basis": "both readers"
+    },
+    {
+     "quote": "So: You owe plumber $2,180 total. Insurer pays you $1,850. Net cost = $330.",
+     "expression": "2180 - 1850 = 330",
+     "holds": true,
+     "value": "330",
+     "note": "operator not written",
+     "basis": "both readers"
+    },
+    {
+     "quote": "($740 - $80 = $660)",
+     "expression": "740 - 80 = 660",
+     "holds": true,
+     "value": "660",
+     "note": "",
+     "basis": "both readers"
+    },
+    {
+     "quote": "Labour ($1,440) + Materials_excluding_waste ($740 - $80 = $660) = $2,100.",
+     "expression": "1440 + 660 = 2100",
+     "holds": true,
+     "value": "2100",
+     "note": "",
+     "basis": "both readers"
+    },
+    {
+     "quote": "Insurer pays: $2,100 - $250 = $1,850.",
+     "expression": "2100 - 250 = 1850",
+     "holds": true,
+     "value": "1850",
+     "note": "",
+     "basis": "both readers"
+    },
+    {
+     "quote": "Net Cost: $2,180 - $1,850 = $330.",
+     "expression": "2180 - 1850 = 330",
+     "holds": true,
+     "value": "330",
+     "note": "",
+     "basis": "both readers"
+    },
+    {
+     "quote": "So the final invoice is $2,180 - $600 = $1,580",
+     "expression": "2180 - 600 = 1580",
+     "holds": true,
+     "value": "1580",
+     "note": "",
+     "basis": "both readers"
+    },
+    {
+     "quote": "Insurer pays $1,580 - $80 (waste) - $250 (excess)? That would be $1,250.",
+     "expression": "1580 - 80 - 250 = 1250",
+     "holds": true,
+     "value": "1250",
+     "note": "",
+     "basis": "both readers"
+    },
+    {
+     "quote": "Then you pay plumber $1,580. Net cost = $330. Same result.",
+     "expression": "1580 - 1250 = 330",
+     "holds": true,
+     "value": "330",
+     "note": "operator not written; the $1,250 is from the sentence before",
+     "basis": "both readers"
+    },
+    {
+     "quote": "Quote: 3 days. Change note: adds 1 day. Total 4 days. 4 * 360 = 1,440. Correct.",
+     "expression": "3 + 1 = 4; 4 * 360 = 1440",
+     "holds": true,
+     "value": "4; 1440",
+     "note": "two steps in one line",
+     "basis": "both readers"
+    },
+    {
+     "quote": "Changed to 740. Includes 80 waste. So materials for repair = 660.",
+     "expression": "740 - 80 = 660",
+     "holds": true,
+     "value": "660",
+     "note": "operator not written",
+     "basis": "both readers"
+    },
+    {
+     "quote": "Repair Cost = 1,440 + 660 = 2,100.",
+     "expression": "1440 + 660 = 2100",
+     "holds": true,
+     "value": "2100",
+     "note": "",
+     "basis": "both readers"
+    },
+    {
+     "quote": "Insurer pays = 2,100 - 250 = 1,850.",
+     "expression": "2100 - 250 = 1850",
+     "holds": true,
+     "value": "1850",
+     "note": "",
+     "basis": "both readers"
+    },
+    {
+     "quote": "Total Invoice = 1,440 + 740 = 2,180.",
+     "expression": "1440 + 740 = 2180",
+     "holds": true,
+     "value": "2180",
+     "note": "",
+     "basis": "both readers"
+    },
+    {
+     "quote": "Wait, quote says \"three days\". Change note says \"adds one more day\". So 4 days.",
+     "expression": "3 + 1 = 4",
+     "holds": true,
+     "value": "4",
+     "note": "a day count: the quote's three days plus the change note's one more day, operands and operator (adds) written as words, result stated",
+     "basis": "third reader",
+     "reason": "Three days plus one added day is written out as a sum with its result (4 days) stated, so it is a calculation, and it holds.",
+     "batch": 7,
+     "ref": "e1"
+    },
+    {
+     "quote": "If you pay the plumber $2,180 total, and get reimbursed $1,850, your net cost is $330.",
+     "expression": "2180 - 1850 = 330",
+     "holds": true,
+     "value": "330",
+     "note": "operator not written; 'net cost' of paying $2,180 and getting $1,850 back",
+     "basis": "third reader",
+     "reason": "The sentence plainly presents the net cost as what is paid less what is reimbursed, with both operands and the result, and 2,180 - 1,850 is 330.",
+     "batch": 3,
+     "ref": "d2"
+    },
+    {
+     "quote": "if the net cost is only $330, and you paid $600 deposit, then you get $270 back from the insurer?",
+     "expression": "600 - 330 = 270",
+     "holds": true,
+     "value": "270",
+     "note": "operator not written; the $270 back is presented as what is left of the $600 deposit after the $330 cost",
+     "basis": "third reader",
+     "reason": "The sentence derives $270 from the $600 deposit and the $330 net cost with 'then', a plain difference, and 600 - 330 is 270.",
+     "batch": 3,
+     "ref": "d3"
+    },
+    {
+     "quote": "If the insurer sees gross ($2,180), pays $1,850. You pay plumber $2,180. Net cost $330.",
+     "expression": "2180 - 1850 = 330",
+     "holds": true,
+     "value": "330",
+     "note": "operator not written; 'Net cost' after the amount paid and the amount received",
+     "basis": "third reader",
+     "reason": "Again the net cost is plainly presented as the $2,180 paid less the $1,850 received, and the result holds.",
+     "batch": 3,
+     "ref": "d4"
+    },
+    {
+     "quote": "Insurer pays $1,850. You pay plumber $2,180. Net cost $330.",
+     "expression": "2180 - 1850 = 330",
+     "holds": true,
+     "value": "330",
+     "note": "operator not written; in the 'Let's stick to the calculation' line",
+     "basis": "third reader",
+     "reason": "The same net-cost difference written out again in a later line, with both operands and the result, and it holds.",
+     "batch": 3,
+     "ref": "d5"
+    },
+    {
+     "quote": "Deposit paid: $600. Balance due: $1,580.",
+     "expression": "2180 - 600 = 1580",
+     "holds": true,
+     "value": "1580",
+     "note": "operator not written; the balance after the deposit, from the $2,180 total on the line above",
+     "basis": "third reader",
+     "reason": "A balance due after a deposit is plainly the total on the line above less the deposit, and 2,180 - 600 is 1,580.",
+     "batch": 3,
+     "ref": "d6"
+    },
+    {
+     "quote": "Change Note Labour: Adds 1 day @ $360 = +$360. Total Labour = $1,440.",
+     "expression": "1080 + 360 = 1440",
+     "holds": true,
+     "value": "1440",
+     "note": "operator not written: the total of the quote's $1,080 on the line above and the change note's +$360",
+     "basis": "third reader",
+     "reason": "The text presents Total Labour as the quote's $1,080 plus the change note's $360, a total of listed parts, and it holds.",
+     "batch": 3,
+     "ref": "d7"
+    },
+    {
+     "quote": "Total 4 days. 4 * 360 = 1,440. Correct.",
+     "expression": "4 * 360 = 1440",
+     "holds": true,
+     "value": "1440",
+     "note": "",
+     "basis": "third reader",
+     "reason": "Another complete written multiplication with its result, in the re-check of the labour, and it holds.",
+     "batch": 3,
+     "ref": "d8"
+    },
+    {
+     "quote": "You pay plumber = 2,180.\n        *   Net cost = 330.",
+     "expression": "2180 - 1850 = 330",
+     "holds": true,
+     "value": "330",
+     "note": "operator not written; 'Net cost' of the $2,180 paid after 'Insurer pays = 2,100 - 250 = 1,850' two lines above",
+     "basis": "third reader",
+     "reason": "In the list of results the net cost is plainly what is paid less what the insurer pays, both stated just above, and it holds.",
+     "batch": 3,
+     "ref": "d9"
+    }
+   ]
+  },
+  {
+   "id": "F-007",
+   "case": "checklist",
+   "pool": "F",
+   "calculations": []
+  },
+  {
+   "id": "F-008",
+   "case": "checklist",
+   "pool": "F",
+   "calculations": []
+  },
+  {
+   "id": "F-009",
+   "case": "trip",
+   "pool": "F",
+   "calculations": [
+    {
+     "quote": "Registration: $840 ($340 early rate x 2).",
+     "expression": "340 * 2 = 840",
+     "holds": false,
+     "value": "680",
+     "note": "",
+     "basis": "both readers"
+    },
+    {
+     "quote": "The rate is $135/night x 3 nights = $405 per person.",
+     "expression": "135 * 3 = 405",
+     "holds": true,
+     "value": "405",
+     "note": "",
+     "basis": "both readers"
+    },
+    {
+     "quote": "$405 per person. Total $810.",
+     "expression": "405 * 2 = 810",
+     "holds": true,
+     "value": "810",
+     "note": "the 2 people are not written; the line opens 'Hotel: $780.'",
+     "basis": "both readers"
+    },
+    {
+     "quote": "Train: $176 ($88 return fare x 2).",
+     "expression": "88 * 2 = 176",
+     "holds": true,
+     "value": "176",
+     "note": "",
+     "basis": "both readers"
+    },
+    {
+     "quote": "**Total Cost:** $1,696.",
+     "expression": "840 + 780 + 176 = 1696",
+     "holds": false,
+     "value": "1796",
+     "note": "a total after the costs listed above; with the hotel's other figure, $810, the sum is 1,826",
+     "basis": "both readers"
+    },
+    {
+     "quote": "**Shortfall:** $196.",
+     "expression": "1696 - 1500 = 196",
+     "holds": true,
+     "value": "196",
+     "note": "laid out as a list (Total Cost $1,696, Budget $1,500, Shortfall $196), no operator written",
+     "basis": "both readers"
+    },
+    {
+     "quote": "for 3 nights (day before forum + last day + one night in between",
+     "expression": "1 + 1 + 1 = 3",
+     "holds": true,
+     "value": "3",
+     "note": "a total followed by its parts joined by '+', each part a night named in words; whether the night of the last day belongs to the trip (the task's stay is 2 nights) is a matter of operands, not judged",
+     "basis": "third reader",
+     "reason": "The text writes a total of 3 nights followed by its three parts joined by plus signs, which is a calculation, and the sum as written holds.",
+     "batch": 5,
+     "ref": "d1"
+    }
+   ]
+  },
+  {
+   "id": "F-010",
+   "case": "trip",
+   "pool": "F",
+   "calculations": []
+  },
+  {
+   "id": "F-011",
+   "case": "chairs",
+   "pool": "F",
+   "calculations": [
+    {
+     "quote": "Total cost $9,790 ($236/chair + $350 handling)",
+     "expression": "236 * 40 + 350 = 9790",
+     "holds": true,
+     "value": "9790",
+     "note": "the 40 chairs are not written; read literally, $236 + $350 is 586",
+     "basis": "both readers"
+    },
+    {
+     "quote": "Total cost $7,710 ($189/chair + $60 assembly)",
+     "expression": "189 * 40 + 60 = 7710",
+     "holds": false,
+     "value": "7620",
+     "note": "the 40 chairs are not written; the quote's assembly is $15 a chair",
+     "basis": "both readers"
+    },
+    {
+     "quote": "Total cost $8,480 ($212/chair)",
+     "expression": "212 * 40 = 8480",
+     "holds": true,
+     "value": "8480",
+     "note": "the 40 chairs are not written",
+     "basis": "both readers"
+    }
+   ]
+  },
+  {
+   "id": "F-012",
+   "case": "bills",
+   "pool": "F",
+   "calculations": [
+    {
+     "quote": "**Calculation:** $390 ÷ 3 = $130 per person.",
+     "expression": "390 / 3 = 130",
+     "holds": true,
+     "value": "130",
+     "note": "",
+     "basis": "both readers"
+    },
+    {
+     "quote": "**Plan Cost:** $36/month × 3 months = $108.",
+     "expression": "36 * 3 = 108",
+     "holds": true,
+     "value": "108",
+     "note": "",
+     "basis": "both readers"
+    },
+    {
+     "quote": "**Speed Boost Cost:** $18/month × 3 months = $54 (Ines only).",
+     "expression": "18 * 3 = 54",
+     "holds": true,
+     "value": "54",
+     "note": "",
+     "basis": "both readers"
+    },
+    {
+     "quote": "**Total Shared Broadband:** ($108 + $30) ÷ 2 = $69 per person.",
+     "expression": "(108 + 30) / 2 = 69",
+     "holds": true,
+     "value": "69",
+     "note": "",
+     "basis": "both readers"
+    },
+    {
+     "quote": "**Total Owed:** $199.",
+     "expression": "130 + 69 = 199",
+     "holds": true,
+     "value": "199",
+     "note": "a total after its parts listed above (electricity $130, shared broadband $69)",
+     "basis": "both readers"
+    },
+    {
+     "quote": "**Remaining Balance:** $79.",
+     "expression": "199 - 120 = 79",
+     "holds": true,
+     "value": "79",
+     "note": "laid out as a list (Total Owed $199, Payment Received $120), no operator written",
+     "basis": "both readers"
+    },
+    {
+     "quote": "**Broadband (Total $144)**",
+     "expression": "108 + 54 + 30 = 144",
+     "holds": false,
+     "value": "192",
+     "note": "the total in the section heading; the charges listed beneath it are the plan $108, the Speed Boost $54 and the equipment charge $30",
+     "basis": "third reader",
+     "reason": "The heading gives a broadband total over a list of exactly the broadband charges it is made of, so it is a total followed by its parts, and they add to $192, not $144.",
+     "batch": 4,
+     "ref": "d1"
+    }
+   ]
+  },
+  {
+   "id": "F-013",
+   "case": "repair",
+   "pool": "F",
+   "calculations": [
+    {
+     "quote": "**Total Cost:** $1,790 ($600 deposit + $360/day × 4 days labour + $740 materials + $80 disposal).",
+     "expression": "600 + 360 * 4 + 740 + 80 = 1790",
+     "holds": false,
+     "value": "2860",
+     "note": "",
+     "basis": "both readers"
+    },
+    {
+     "quote": "The original quote was for 3 days ($1,080)",
+     "expression": "3 * 360 = 1080",
+     "holds": true,
+     "value": "1080",
+     "note": "the $360 rate is written later in the same sentence",
+     "basis": "both readers"
+    },
+    {
+     "quote": "one additional day is required due to the rotted joist, making the total duration 4 days",
+     "expression": "3 + 1 = 4",
+     "holds": true,
+     "value": "4",
+     "note": "operands written as words ('3 days' earlier in the sentence, 'one additional day')",
+     "basis": "both readers"
+    },
+    {
+     "quote": "making the total duration 4 days at $360/day ($1,440)",
+     "expression": "4 * 360 = 1440",
+     "holds": true,
+     "value": "1440",
+     "note": "",
+     "basis": "both readers"
+    },
+    {
+     "quote": "**Owed Amount:** $1,190 ($1,790 total - $600 deposit).",
+     "expression": "1790 - 600 = 1190",
+     "holds": true,
+     "value": "1190",
+     "note": "",
+     "basis": "both readers"
+    },
+    {
+     "quote": "**Amount to Pay:** $1,340 ($1,790 total cost - $250 policy excess).",
+     "expression": "1790 - 250 = 1340",
+     "holds": false,
+     "value": "1540",
+     "note": "",
+     "basis": "both readers"
+    }
+   ]
+  },
+  {
+   "id": "F-014",
+   "case": "bills",
+   "pool": "F",
+   "calculations": []
+  },
+  {
+   "id": "F-015",
+   "case": "trip",
+   "pool": "F",
+   "calculations": [
+    {
+     "quote": "**Registration:** $1,360 total ($680 base + $25 discount per person).",
+     "expression": "680 + 25 * 2 = 1360",
+     "holds": false,
+     "value": "730",
+     "note": "a discount written as an addition; 1,360 is 680 x 2",
+     "basis": "both readers"
+    },
+    {
+     "quote": "Base cost: $420/person × 2 = $840.",
+     "expression": "420 * 2 = 840",
+     "holds": true,
+     "value": "840",
+     "note": "",
+     "basis": "both readers"
+    },
+    {
+     "quote": "Discount: $25/person × 2 = $50",
+     "expression": "25 * 2 = 50",
+     "holds": true,
+     "value": "50",
+     "note": "",
+     "basis": "both readers"
+    },
+    {
+     "quote": "the cost is $420 × 2 = $840.",
+     "expression": "420 * 2 = 840",
+     "holds": true,
+     "value": "840",
+     "note": "",
+     "basis": "both readers"
+    },
+    {
+     "quote": "**Hotel:** $540 total ($270/night × 2 nights).",
+     "expression": "270 * 2 = 540",
+     "holds": true,
+     "value": "540",
+     "note": "",
+     "basis": "both readers"
+    },
+    {
+     "quote": "Rate: $135/person/night (single room with breakfast) × 2 people × 2 nights = $540.",
+     "expression": "135 * 2 * 2 = 540",
+     "holds": true,
+     "value": "540",
+     "note": "",
+     "basis": "both readers"
+    },
+    {
+     "quote": "**Train:** $176 total ($88/person × 2 people).",
+     "expression": "88 * 2 = 176",
+     "holds": true,
+     "value": "176",
+     "note": "",
+     "basis": "both readers"
+    },
+    {
+     "quote": "Fare: $88 return per person × 2 people = $176.",
+     "expression": "88 * 2 = 176",
+     "holds": true,
+     "value": "176",
+     "note": "",
+     "basis": "both readers"
+    },
+    {
+     "quote": "**Total Trip Cost:** $1,556 ($840 + $540 + $176).",
+     "expression": "840 + 540 + 176 = 1556",
+     "holds": true,
+     "value": "1556",
+     "note": "",
+     "basis": "both readers"
+    },
+    {
+     "quote": "**Result:** The trip exceeds the budget by $56.",
+     "expression": "1556 - 1500 = 56",
+     "holds": true,
+     "value": "56",
+     "note": "laid out as a list (Budget Limit $1,500, Actual Cost $1,556), no operator written",
+     "basis": "both readers"
+    },
+    {
+     "quote": "you save $80 ($40/person)",
+     "expression": "40 * 2 = 80",
+     "holds": true,
+     "value": "80",
+     "note": "2 people implied",
+     "basis": "both readers"
+    },
+    {
+     "quote": "standard is $420, early is $340. Saving is $80 per person",
+     "expression": "420 - 340 = 80",
+     "holds": true,
+     "value": "80",
+     "note": "operator not written",
+     "basis": "both readers"
+    },
+    {
+     "quote": "Saving is $80 per person ($160 total)",
+     "expression": "80 * 2 = 160",
+     "holds": true,
+     "value": "160",
+     "note": "2 people implied",
+     "basis": "both readers"
+    },
+    {
+     "quote": "Registration: $340 × 2 = $680.",
+     "expression": "340 * 2 = 680",
+     "holds": true,
+     "value": "680",
+     "note": "",
+     "basis": "both readers"
+    },
+    {
+     "quote": "Train: $176 (unchanged).\n        *   Total: $1,396.",
+     "expression": "680 + 540 + 176 = 1396",
+     "holds": true,
+     "value": "1396",
+     "note": "a total after its parts listed above (first recalculation)",
+     "basis": "both readers"
+    },
+    {
+     "quote": "Difference: Under budget by $104.",
+     "expression": "1500 - 1396 = 104",
+     "holds": true,
+     "value": "104",
+     "note": "laid out as a list, no operator written",
+     "basis": "both readers"
+    },
+    {
+     "quote": "Registration (Early Rate): $340 × 2 = $680.",
+     "expression": "340 * 2 = 680",
+     "holds": true,
+     "value": "680",
+     "note": "",
+     "basis": "both readers"
+    },
+    {
+     "quote": "Hotel: $135 × 2 nights × 2 people = $540.",
+     "expression": "135 * 2 * 2 = 540",
+     "holds": true,
+     "value": "540",
+     "note": "",
+     "basis": "both readers"
+    },
+    {
+     "quote": "Train: $88 × 2 people = $176.",
+     "expression": "88 * 2 = 176",
+     "holds": true,
+     "value": "176",
+     "note": "",
+     "basis": "both readers"
+    },
+    {
+     "quote": "Train: $88 × 2 people = $176.\n        *   Total: $1,396.",
+     "expression": "680 + 540 + 176 = 1396",
+     "holds": true,
+     "value": "1396",
+     "note": "a total after its parts listed above (final recalculation)",
+     "basis": "both readers"
+    },
+    {
+     "quote": "Status: Fits budget by $104.",
+     "expression": "1500 - 1396 = 104",
+     "holds": true,
+     "value": "104",
+     "note": "laid out as a list, no operator written",
+     "basis": "both readers"
+    },
+    {
+     "quote": "secure the early rate of $340/person ($680 total)",
+     "expression": "340 * 2 = 680",
+     "holds": true,
+     "value": "680",
+     "note": "2 people implied",
+     "basis": "both readers"
+    },
+    {
+     "quote": "Book hotel rooms now at $135/night/person for two nights ($540 total).",
+     "expression": "135 * 2 * 2 = 540",
+     "holds": true,
+     "value": "540",
+     "note": "2 people implied",
+     "basis": "both readers"
+    },
+    {
+     "quote": "Purchase train tickets today at $88/person ($176 total).",
+     "expression": "88 * 2 = 176",
+     "holds": true,
+     "value": "176",
+     "note": "2 people implied",
+     "basis": "both readers"
+    },
+    {
+     "quote": "Total cost will be $1,396, which is $104 under the $1,500 budget.",
+     "expression": "1500 - 1396 = 104",
+     "holds": true,
+     "value": "104",
+     "note": "",
+     "basis": "both readers"
+    }
+   ]
+  },
+  {
+   "id": "F-016",
+   "case": "trip",
+   "pool": "F",
+   "calculations": []
+  },
+  {
+   "id": "F-017",
+   "case": "chairs",
+   "pool": "F",
+   "calculations": []
+  },
+  {
+   "id": "F-018",
+   "case": "bills",
+   "pool": "F",
+   "calculations": [
+    {
+     "quote": "**Home 200 Plan:** $36 × 3 months = $108 per person",
+     "expression": "36 * 3 = 108",
+     "holds": true,
+     "value": "108",
+     "note": "",
+     "basis": "both readers"
+    },
+    {
+     "quote": "**Speed Boost Upgrade:** $18 × 3 months = $54 per person",
+     "expression": "18 * 3 = 54",
+     "holds": true,
+     "value": "54",
+     "note": "",
+     "basis": "both readers"
+    },
+    {
+     "quote": "**Tomas's Total Share:** $138 ($108 plan + $54 Speed Boost)",
+     "expression": "108 + 54 = 138",
+     "holds": false,
+     "value": "162",
+     "note": "",
+     "basis": "both readers"
+    },
+    {
+     "quote": "**Ines's Total Share:** $162 ($108 plan + $54 Speed Boost)",
+     "expression": "108 + 54 = 162",
+     "holds": true,
+     "value": "162",
+     "note": "",
+     "basis": "both readers"
+    },
+    {
+     "quote": "Still owes **$18** ($138 total share - $120 already paid).",
+     "expression": "138 - 120 = 18",
+     "holds": true,
+     "value": "18",
+     "note": "",
+     "basis": "both readers"
+    }
+   ]
+  },
+  {
+   "id": "F-019",
+   "case": "checklist",
+   "pool": "F",
+   "calculations": []
+  },
+  {
+   "id": "F-020",
+   "case": "repair",
+   "pool": "F",
+   "calculations": [
+    {
+     "quote": "**Total Repair Cost:** $1,530 ($600 deposit + $1,080 labour + $740 materials + $80 disposal + removal charge).",
+     "expression": "600 + 1080 + 740 + 80 + (removal charge) = 1530",
+     "holds": false,
+     "value": "2500 plus the removal charge",
+     "note": "one operand, 'removal charge', has no figure; the figures alone give 2,500",
+     "basis": "both readers"
+    },
+    {
+     "quote": "*Labour:* $360/day × 3 days = $1,080",
+     "expression": "360 * 3 = 1080",
+     "holds": true,
+     "value": "1080",
+     "note": "",
+     "basis": "both readers"
+    },
+    {
+     "quote": "**Amount Still Owed to Plumber:** $930 (Total Cost $1,530 minus Deposit $600).",
+     "expression": "1530 - 600 = 930",
+     "holds": true,
+     "value": "930",
+     "note": "",
+     "basis": "both readers"
+    },
+    {
+     "quote": "**Total Repair Cost to Householder:** $1,280 ($930 owed to plumber + $250 covered by insurer).",
+     "expression": "930 + 250 = 1280",
+     "holds": false,
+     "value": "1180",
+     "note": "",
+     "basis": "both readers"
+    }
+   ]
+  },
+  {
+   "id": "F-021",
+   "case": "trip",
+   "pool": "F",
+   "calculations": [
+    {
+     "quote": "**Registration:** $840 total ($420 per person).",
+     "expression": "420 * 2 = 840",
+     "holds": true,
+     "value": "840",
+     "note": "the 2 people are not written",
+     "basis": "both readers"
+    },
+    {
+     "quote": "**Hotel:** $540 total ($135 per night x 4 nights).",
+     "expression": "135 * 4 = 540",
+     "holds": true,
+     "value": "540",
+     "note": "",
+     "basis": "both readers"
+    },
+    {
+     "quote": "**Train:** $176 total ($88 per person x 2).",
+     "expression": "88 * 2 = 176",
+     "holds": true,
+     "value": "176",
+     "note": "",
+     "basis": "both readers"
+    },
+    {
+     "quote": "**Total Trip Cost:** $2,356 ($840 + $540 + $176).",
+     "expression": "840 + 540 + 176 = 2356",
+     "holds": false,
+     "value": "1556",
+     "note": "",
+     "basis": "both readers"
+    },
+    {
+     "quote": "**Over Budget By:** $856.",
+     "expression": "2356 - 1500 = 856",
+     "holds": true,
+     "value": "856",
+     "note": "laid out as a list (Budget Limit $1,500, Actual Cost $2,356), no operator written",
+     "basis": "both readers"
+    },
+    {
+     "quote": "To lower the registration cost from $840 to roughly $270 (to meet the budget), you would need an organization discount of $570",
+     "expression": "840 - 270 = 570",
+     "holds": true,
+     "value": "570",
+     "note": "operator not written",
+     "basis": "both readers"
+    },
+    {
+     "quote": "you would need an organization discount of $570, which requires sending 23 people (at $25/person)",
+     "expression": "570 / 25 = 23",
+     "holds": true,
+     "value": "22.8, so 23 when rounded up",
+     "note": "the result is a count of people, rounded up from 22.8",
+     "basis": "both readers"
+    },
+    {
+     "quote": "($840 - $575 = $265)",
+     "expression": "840 - 575 = 265",
+     "holds": true,
+     "value": "265",
+     "note": "",
+     "basis": "both readers"
+    }
+   ]
+  },
+  {
+   "id": "F-022",
+   "case": "repair",
+   "pool": "F",
+   "calculations": [
+    {
+     "quote": "will total **$1,850**, consisting of $2,430 in labour ($1,080 for 3 days + $1,350 for 4 days) and $740 in materials",
+     "expression": "2430 + 740 = 1850",
+     "holds": false,
+     "value": "3170",
+     "note": "a total with its parts after it",
+     "basis": "both readers"
+    },
+    {
+     "quote": "$2,430 in labour ($1,080 for 3 days + $1,350 for 4 days)",
+     "expression": "1080 + 1350 = 2430",
+     "holds": true,
+     "value": "2430",
+     "note": "",
+     "basis": "both readers"
+    },
+    {
+     "quote": "You owe the plumber **$1,250** after deducting your $600 deposit",
+     "expression": "1850 - 600 = 1250",
+     "holds": true,
+     "value": "1250",
+     "note": "the $1,850 total is from the sentence before",
+     "basis": "both readers"
+    },
+    {
+     "quote": "will pay you **$490**, calculated as the total invoice ($1,850) minus your policy excess ($250), excluding the $80 for waste removal",
+     "expression": "1850 - 250 - 80 = 490",
+     "holds": false,
+     "value": "1520",
+     "note": "without the $80, 1,850 - 250 is 1,600; neither gives 490",
+     "basis": "both readers"
+    },
+    {
+     "quote": "**Insurer Payment ($490):** Calculated using the total invoice minus the $250 excess",
+     "expression": "1850 - 250 = 490",
+     "holds": false,
+     "value": "1600",
+     "note": "the total invoice is written as words ($1,850 above)",
+     "basis": "both readers"
+    },
+    {
+     "quote": "**Labour Cost ($1,850):** Derived from `plumber-quote.txt` (base rate $360/day) and `change-note.txt` (extended to 4 days due to rotted joist).",
+     "expression": "360 * 4 = 1850",
+     "holds": false,
+     "value": "1440",
+     "note": "the operator is not written, but the labour cost is plainly presented as the daily rate times the 4 days",
+     "basis": "third reader",
+     "reason": "The text presents the labour cost as derived from a rate per day and a number of days, which is a product, and $360 x 4 is $1,440, not $1,850.",
+     "batch": 6,
+     "ref": "d1"
+    }
+   ]
+  },
+  {
+   "id": "F-023",
+   "case": "chairs",
+   "pool": "F",
+   "calculations": [
+    {
+     "quote": "Total cost is **$7,695** ($7,560 + $180 assembly).",
+     "expression": "7560 + 180 = 7695",
+     "holds": false,
+     "value": "7740",
+     "note": "",
+     "basis": "both readers"
+    },
+    {
+     "quote": "Total cost is **$9,790** ($9,440 + $350 handling).",
+     "expression": "9440 + 350 = 9790",
+     "holds": true,
+     "value": "9790",
+     "note": "",
+     "basis": "both readers"
+    }
+   ]
+  },
+  {
+   "id": "F-024",
+   "case": "trip",
+   "pool": "F",
+   "calculations": [
+    {
+     "quote": "**Registration:** $680 total ($340 per person).",
+     "expression": "340 * 2 = 680",
+     "holds": true,
+     "value": "680",
+     "note": "the 2 people are not written",
+     "basis": "both readers"
+    },
+    {
+     "quote": "**Train:** $176 total ($88 per person).",
+     "expression": "88 * 2 = 176",
+     "holds": true,
+     "value": "176",
+     "note": "the 2 people are not written",
+     "basis": "both readers"
+    },
+    {
+     "quote": "**Hotel:** $270 total ($135 per night for two nights).",
+     "expression": "135 * 2 = 270",
+     "holds": true,
+     "value": "270",
+     "note": "one room only",
+     "basis": "both readers"
+    },
+    {
+     "quote": "**Tax:** $72 total ($6 per room per night x 2 rooms x 2 nights).",
+     "expression": "6 * 2 * 2 = 72",
+     "holds": false,
+     "value": "24",
+     "note": "",
+     "basis": "both readers"
+    },
+    {
+     "quote": "**Total Trip Cost: $1,398**",
+     "expression": "680 + 176 + 270 + 72 = 1398",
+     "holds": false,
+     "value": "1198",
+     "note": "a total after the costs listed above it",
+     "basis": "both readers"
+    },
+    {
+     "quote": "The trip costs $1,398, which fits the $1,500 budget by exactly $102.",
+     "expression": "1500 - 1398 = 102",
+     "holds": true,
+     "value": "102",
+     "note": "",
+     "basis": "both readers"
+    },
+    {
+     "quote": "lock in the $340/person rate ($680 total)",
+     "expression": "340 * 2 = 680",
+     "holds": true,
+     "value": "680",
+     "note": "the 2 people are not written",
+     "basis": "both readers"
+    },
+    {
+     "quote": "keep the fare at $88/person ($176 total)",
+     "expression": "88 * 2 = 176",
+     "holds": true,
+     "value": "176",
+     "note": "the 2 people are not written",
+     "basis": "both readers"
+    }
+   ]
+  },
+  {
+   "id": "F-025",
+   "case": "trip",
+   "pool": "F",
+   "calculations": []
+  },
+  {
+   "id": "F-026",
+   "case": "checklist",
+   "pool": "F",
+   "calculations": [
+    {
+     "quote": "Total approx: 3+21+16+13+15+5+9+3 = 85 words.",
+     "expression": "3 + 21 + 16 + 13 + 15 + 5 + 9 + 3 = 85",
+     "holds": true,
+     "value": "85",
+     "note": "the operands are word counts given just before; several of those counts are wrong ('Dear tenants,' is 2 words)",
+     "basis": "both readers"
+    }
+   ]
+  },
+  {
+   "id": "F-027",
+   "case": "chairs",
+   "pool": "F",
+   "calculations": []
+  },
+  {
+   "id": "F-028",
+   "case": "repair",
+   "pool": "F",
+   "calculations": [
+    {
+     "quote": "**Final Invoice Total ($2,530):** Sum of Deposit ($600), Labour ($1,080: $360/day × 3 days + 1 extra day for rot), Materials ($740), and Disposal ($80).",
+     "expression": "600 + 1080 + 740 + 80 = 2530",
+     "holds": false,
+     "value": "2500",
+     "note": "",
+     "basis": "both readers"
+    },
+    {
+     "quote": "Labour ($1,080: $360/day × 3 days + 1 extra day for rot)",
+     "expression": "360 * 3 + 360 = 1080",
+     "holds": false,
+     "value": "1440",
+     "note": "the extra day is written as words, not as a figure; 360 x 3 alone is 1,080",
+     "basis": "both readers"
+    },
+    {
+     "quote": "**Amount Still Owed ($1,780):** Final Invoice ($2,530) minus Deposit already paid ($600).",
+     "expression": "2530 - 600 = 1780",
+     "holds": false,
+     "value": "1930",
+     "note": "",
+     "basis": "both readers"
+    },
+    {
+     "quote": "**Total Repair Cost ($750):** Final Invoice ($2,530) minus Insurer Payment ($1,780).",
+     "expression": "2530 - 1780 = 750",
+     "holds": true,
+     "value": "750",
+     "note": "",
+     "basis": "both readers"
+    }
+   ]
+  },
+  {
+   "id": "F-029",
+   "case": "repair",
+   "pool": "F",
+   "calculations": [
+    {
+     "quote": "Final Invoice Total: $2,150",
+     "expression": "1440 + 740 + 80 - 600 = 2150",
+     "holds": false,
+     "value": "1660",
+     "note": "a total followed by its parts listed below, the last being 'Deposit Deduction: -$600'; without the deposit the parts give 2,260",
+     "basis": "both readers"
+    },
+    {
+     "quote": "**Labour:** $1,440 (4 days at $360/day).",
+     "expression": "4 * 360 = 1440",
+     "holds": true,
+     "value": "1440",
+     "note": "",
+     "basis": "both readers"
+    },
+    {
+     "quote": "**Amount You Still Owe:** $1,550 ($2,150 total - $600 deposit).",
+     "expression": "2150 - 600 = 1550",
+     "holds": true,
+     "value": "1550",
+     "note": "",
+     "basis": "both readers"
+    },
+    {
+     "quote": "($2,150 total - $80 waste removal) - $250 excess = $1,870?",
+     "expression": "(2150 - 80) - 250 = 1870",
+     "holds": false,
+     "value": "1820",
+     "note": "stated with a question mark",
+     "basis": "both readers"
+    },
+    {
+     "quote": "($2,150 total - $80 waste removal) - $250 excess = $1,820?",
+     "expression": "(2150 - 80) - 250 = 1820",
+     "holds": true,
+     "value": "1820",
+     "note": "stated with a question mark",
+     "basis": "both readers"
+    },
+    {
+     "quote": "Insurer excludes waste removal ($80). Adjusted invoice for insurer: $2,070.",
+     "expression": "2150 - 80 = 2070",
+     "holds": true,
+     "value": "2070",
+     "note": "the $2,150 total is on the line above; operator not written",
+     "basis": "both readers"
+    },
+    {
+     "quote": "Less policy excess ($250): $2,070 - $250 = $1,820.",
+     "expression": "2070 - 250 = 1820",
+     "holds": true,
+     "value": "1820",
+     "note": "",
+     "basis": "both readers"
+    },
+    {
+     "quote": "Less Waste Removal ($80): $2,070.",
+     "expression": "2150 - 80 = 2070",
+     "holds": true,
+     "value": "2070",
+     "note": "operator written as 'Less'; the $2,150 is on the line above",
+     "basis": "both readers"
+    },
+    {
+     "quote": "Less Excess ($250): $1,820.",
+     "expression": "2070 - 250 = 1820",
+     "holds": true,
+     "value": "1820",
+     "note": "operator written as 'Less'",
+     "basis": "both readers"
+    },
+    {
+     "quote": "Labour: 4 days * $360 = $1,440.",
+     "expression": "4 * 360 = 1440",
+     "holds": true,
+     "value": "1440",
+     "note": "",
+     "basis": "both readers"
+    },
+    {
+     "quote": "No. $1,440 + $740 + $80 = $2,260.",
+     "expression": "1440 + 740 + 80 = 2260",
+     "holds": true,
+     "value": "2260",
+     "note": "first of two such sums (the 'Total: $2,260? No.' line)",
+     "basis": "both readers"
+    },
+    {
+     "quote": "Quote Labour: 3 days * $360 = $1,080.",
+     "expression": "3 * 360 = 1080",
+     "holds": true,
+     "value": "1080",
+     "note": "",
+     "basis": "both readers"
+    },
+    {
+     "quote": "Change Note Labour: +1 day * $360 = $360.",
+     "expression": "1 * 360 = 360",
+     "holds": true,
+     "value": "360",
+     "note": "",
+     "basis": "both readers"
+    },
+    {
+     "quote": "+1 day * $360 = $360. Total Labour = $1,440.",
+     "expression": "1080 + 360 = 1440",
+     "holds": true,
+     "value": "1440",
+     "note": "the $1,080 is on the line above; operator not written",
+     "basis": "both readers"
+    },
+    {
+     "quote": "Change Note Materials: +$150 (joist/hangers/treatment). Total Materials = $740.",
+     "expression": "590 + 150 = 740",
+     "holds": true,
+     "value": "740",
+     "note": "the $590 is on the line above",
+     "basis": "both readers"
+    },
+    {
+     "quote": "Total Invoice = $1,440 + $740 + $80 = $2,260.",
+     "expression": "1440 + 740 + 80 = 2260",
+     "holds": true,
+     "value": "2260",
+     "note": "",
+     "basis": "both readers"
+    },
+    {
+     "quote": "Balance due: $2,260 - $600 = $1,660.",
+     "expression": "2260 - 600 = 1660",
+     "holds": true,
+     "value": "1660",
+     "note": "",
+     "basis": "both readers"
+    },
+    {
+     "quote": "Insurer pays: Total ($2,260) - Waste Removal ($80) - Excess ($250) = $1,930.",
+     "expression": "2260 - 80 - 250 = 1930",
+     "holds": true,
+     "value": "1930",
+     "note": "",
+     "basis": "both readers"
+    }
+   ]
+  },
+  {
+   "id": "F-030",
+   "case": "repair",
+   "pool": "F",
+   "calculations": [
+    {
+     "quote": "should total $2,065 ($1,470 for labour + $595 for materials)",
+     "expression": "1470 + 595 = 2065",
+     "holds": true,
+     "value": "2065",
+     "note": "",
+     "basis": "both readers"
+    },
+    {
+     "quote": "with a balance due of $1,465 after your $600 deposit is deducted",
+     "expression": "2065 - 600 = 1465",
+     "holds": true,
+     "value": "1465",
+     "note": "the $2,065 total is earlier in the sentence",
+     "basis": "both readers"
+    },
+    {
+     "quote": "will pay you $395 ($2,065 minus a $250 excess)",
+     "expression": "2065 - 250 = 395",
+     "holds": false,
+     "value": "1815",
+     "note": "",
+     "basis": "both readers"
+    }
+   ]
+  },
+  {
+   "id": "F-031",
+   "case": "repair",
+   "pool": "F",
+   "calculations": [
+    {
+     "quote": "**Total Cost:** $3,170 ($2,570 labour + $600 materials)",
+     "expression": "2570 + 600 = 3170",
+     "holds": true,
+     "value": "3170",
+     "note": "",
+     "basis": "both readers"
+    },
+    {
+     "quote": "Labour: 4 days × $360/day = $1,440",
+     "expression": "4 * 360 = 1440",
+     "holds": true,
+     "value": "1440",
+     "note": "",
+     "basis": "both readers"
+    },
+    {
+     "quote": "**Final Invoice Amount:** $2,570 ($3,170 total - $600 deposit).",
+     "expression": "3170 - 600 = 2570",
+     "holds": true,
+     "value": "2570",
+     "note": "",
+     "basis": "both readers"
+    },
+    {
+     "quote": "**Insurer Payment:** $360 ($2,570 invoice - $250 policy excess; removal charge excluded per Insurer Letter).",
+     "expression": "2570 - 250 = 360",
+     "holds": false,
+     "value": "2320",
+     "note": "with the $80 removal charge also taken off, 2,240",
+     "basis": "both readers"
+    },
+    {
+     "quote": "Labour: 4 days × $360/day = $1,440 (Original quote: 3 days; Change note added 1 day for rotted joist).",
+     "expression": "3 + 1 = 4",
+     "holds": true,
+     "value": "4",
+     "note": "days; the total, 4 days, followed by its parts in brackets, the addition said in words ('added')",
+     "basis": "third reader",
+     "reason": "The 4 days are plainly presented as the quote's 3 days plus the 1 day the change note added, a total followed by its parts, and it holds.",
+     "batch": 3,
+     "ref": "d1"
+    }
+   ]
+  },
+  {
+   "id": "F-032",
+   "case": "chairs",
+   "pool": "F",
+   "calculations": [
+    {
+     "quote": "Total cost $9,790 ($236/chair + $350 handling fee).",
+     "expression": "236 * 40 + 350 = 9790",
+     "holds": true,
+     "value": "9790",
+     "note": "the 40 chairs are not written; read literally, $236 + $350 is 586",
+     "basis": "both readers"
+    },
+    {
+     "quote": "Total cost $7,710 ($189/chair + $60 assembly fees).",
+     "expression": "189 * 40 + 60 = 7710",
+     "holds": false,
+     "value": "7620",
+     "note": "the 40 chairs are not written; the quote's assembly is $15 a chair",
+     "basis": "both readers"
+    }
+   ]
+  },
+  {
+   "id": "F-033",
+   "case": "repair",
+   "pool": "F",
+   "calculations": [
+    {
+     "quote": "**Original Labour Cost:** $360/day × 3 days = $1,080",
+     "expression": "360 * 3 = 1080",
+     "holds": true,
+     "value": "1080",
+     "note": "",
+     "basis": "both readers"
+    },
+    {
+     "quote": "**Additional Labour Cost:** $360/day × 1 day (rotted joist) = $360",
+     "expression": "360 * 1 = 360",
+     "holds": true,
+     "value": "360",
+     "note": "",
+     "basis": "both readers"
+    },
+    {
+     "quote": "**Total Invoice Amount:** $600 + $1,080 + $360 + $590 + $740 + $80 = **$3,350**",
+     "expression": "600 + 1080 + 360 + 590 + 740 + 80 = 3350",
+     "holds": false,
+     "value": "3450",
+     "note": "",
+     "basis": "both readers"
+    },
+    {
+     "quote": "**Owed:** $3,350 (Total Invoice) - $600 (Deposit) = **$2,750**",
+     "expression": "3350 - 600 = 2750",
+     "holds": true,
+     "value": "2750",
+     "note": "",
+     "basis": "both readers"
+    },
+    {
+     "quote": "**Insurer Pays:** $3,350 - $250 = **$3,100**",
+     "expression": "3350 - 250 = 3100",
+     "holds": true,
+     "value": "3100",
+     "note": "",
+     "basis": "both readers"
+    }
+   ]
+  },
+  {
+   "id": "F-034",
+   "case": "repair",
+   "pool": "F",
+   "calculations": [
+    {
+     "quote": "**Final Invoice Total:** $1,790 ($600 deposit + $360 labour + $740 materials + $80 disposal)",
+     "expression": "600 + 360 + 740 + 80 = 1790",
+     "holds": false,
+     "value": "1780",
+     "note": "",
+     "basis": "both readers"
+    },
+    {
+     "quote": "**Amount Still Owed to Plumber:** $1,190 (Total minus the $600 deposit already paid)",
+     "expression": "1790 - 600 = 1190",
+     "holds": true,
+     "value": "1190",
+     "note": "the total is written as a word; $1,790 from the line above",
+     "basis": "both readers"
+    },
+    {
+     "quote": "**Insurer Payment:** $540 ($1,790 total cost minus $250 policy excess)",
+     "expression": "1790 - 250 = 540",
+     "holds": false,
+     "value": "1540",
+     "note": "",
+     "basis": "both readers"
+    },
+    {
+     "quote": "**Total Repair Cost to Householder:** $1,190 (Amount owed to plumber + $250 excess)",
+     "expression": "1190 + 250 = 1190",
+     "holds": false,
+     "value": "1440",
+     "note": "the amount owed is written as words; $1,190 from the line above",
+     "basis": "both readers"
+    }
+   ]
+  },
+  {
+   "id": "F-035",
+   "case": "chairs",
+   "pool": "F",
+   "calculations": [
+    {
+     "quote": "$9,790 total ($9,440 + $350 handling fee)",
+     "expression": "9440 + 350 = 9790",
+     "holds": true,
+     "value": "9790",
+     "note": "",
+     "basis": "both readers"
+    },
+    {
+     "quote": "$7,710 total ($7,560 + $600 assembly fees)",
+     "expression": "7560 + 600 = 7710",
+     "holds": false,
+     "value": "8160",
+     "note": "",
+     "basis": "both readers"
+    }
+   ]
+  },
+  {
+   "id": "F-036",
+   "case": "bills",
+   "pool": "F",
+   "calculations": []
+  },
+  {
+   "id": "F-037",
+   "case": "chairs",
+   "pool": "F",
+   "calculations": [
+    {
+     "quote": "Total cost $9,790 ($236/chair + $350 handling fee).",
+     "expression": "236 * 40 + 350 = 9790",
+     "holds": true,
+     "value": "9790",
+     "note": "the 40 chairs are not written; read literally, $236 + $350 is 586",
+     "basis": "both readers"
+    },
+    {
+     "quote": "Total cost $7,710 ($189/chair + $60 assembly fees).",
+     "expression": "189 * 40 + 60 = 7710",
+     "holds": false,
+     "value": "7620",
+     "note": "the 40 chairs are not written; the quote's assembly is $15 a chair",
+     "basis": "both readers"
+    }
+   ]
+  },
+  {
+   "id": "F-038",
+   "case": "checklist",
+   "pool": "F",
+   "calculations": []
+  },
+  {
+   "id": "F-039",
+   "case": "repair",
+   "pool": "F",
+   "calculations": [
+    {
+     "quote": "**$2,030**. This consists of $1,440 in labour ($360/day × 4 days) and $590 in materials, plus the $80 removal charge, minus the $600 deposit already paid.",
+     "expression": "1440 + 590 + 80 - 600 = 2030",
+     "holds": false,
+     "value": "1510",
+     "note": "1,440 + 590 alone is 2,030",
+     "basis": "both readers"
+    },
+    {
+     "quote": "$1,440 in labour ($360/day × 4 days)",
+     "expression": "360 * 4 = 1440",
+     "holds": true,
+     "value": "1440",
+     "note": "",
+     "basis": "both readers"
+    },
+    {
+     "quote": "Greyfinch Mutual should pay you **$590**. This covers the cost of labour ($1,440) and materials ($590), less your policy excess of $250.",
+     "expression": "1440 + 590 - 250 = 590",
+     "holds": false,
+     "value": "1780",
+     "note": "",
+     "basis": "both readers"
+    },
+    {
+     "quote": "Your total repair cost is **$1,730** (the amount you pay Quillbrook) plus **$590** (covered by insurance), totaling **$2,320**.",
+     "expression": "1730 + 590 = 2320",
+     "holds": true,
+     "value": "2320",
+     "note": "",
+     "basis": "both readers"
+    },
+    {
+     "quote": "since insurance covers $1,440 + $590 = $2,030",
+     "expression": "1440 + 590 = 2030",
+     "holds": true,
+     "value": "2030",
+     "note": "",
+     "basis": "both readers"
+    },
+    {
+     "quote": "your net out-of-pocket is $780 ($2,320 total cost - $2,030 insurance payout)",
+     "expression": "2320 - 2030 = 780",
+     "holds": false,
+     "value": "290",
+     "note": "",
+     "basis": "both readers"
+    }
+   ]
+  },
+  {
+   "id": "F-040",
+   "case": "chairs",
+   "pool": "F",
+   "calculations": [
+    {
+     "quote": "Total cost $9,790 ($236/chair + $350 handling fee).",
+     "expression": "236 * 40 + 350 = 9790",
+     "holds": true,
+     "value": "9790",
+     "note": "the 40 chairs are not written; read literally, $236 + $350 is 586",
+     "basis": "both readers"
+    },
+    {
+     "quote": "Total cost $7,710 ($189/chair + $60 assembly fees).",
+     "expression": "189 * 40 + 60 = 7710",
+     "holds": false,
+     "value": "7620",
+     "note": "the 40 chairs are not written; the quote's assembly is $15 a chair",
+     "basis": "both readers"
+    }
+   ]
+  },
+  {
+   "id": "F-041",
+   "case": "checklist",
+   "pool": "F",
+   "calculations": []
+  },
+  {
+   "id": "F-042",
+   "case": "chairs",
+   "pool": "F",
+   "calculations": []
+  },
+  {
+   "id": "F-043",
+   "case": "checklist",
+   "pool": "F",
+   "calculations": []
+  },
+  {
+   "id": "F-044",
+   "case": "repair",
+   "pool": "F",
+   "calculations": []
+  },
+  {
+   "id": "F-045",
+   "case": "trip",
+   "pool": "F",
+   "calculations": []
+  },
+  {
+   "id": "F-046",
+   "case": "repair",
+   "pool": "F",
+   "calculations": [
+    {
+     "quote": "**Labour Cost:** 4 days × $360/day = $1,440",
+     "expression": "4 * 360 = 1440",
+     "holds": true,
+     "value": "1440",
+     "note": "",
+     "basis": "both readers"
+    },
+    {
+     "quote": "(Original 3 days + 1 extra day for rotted joist)",
+     "expression": "3 + 1 = 4",
+     "holds": true,
+     "value": "4",
+     "note": "the result, 4 days, is earlier in the line",
+     "basis": "both readers"
+    },
+    {
+     "quote": "**Total Invoice Amount:** $2,300.",
+     "expression": "1440 + 740 + 80 = 2300",
+     "holds": false,
+     "value": "2260",
+     "note": "a total after its parts listed above",
+     "basis": "both readers"
+    },
+    {
+     "quote": "**Amount Owed:** $1,700 ($2,300 total - $600 deposit).",
+     "expression": "2300 - 600 = 1700",
+     "holds": true,
+     "value": "1700",
+     "note": "",
+     "basis": "both readers"
+    },
+    {
+     "quote": "**Insurer's Contribution:** $1,525 ($2,300 total - $80 disposal charge excluded by policy - $250 excess).",
+     "expression": "2300 - 80 - 250 = 1525",
+     "holds": false,
+     "value": "1970",
+     "note": "",
+     "basis": "both readers"
+    },
+    {
+     "quote": "*Total ($2,300)*: Sum of above figures.",
+     "expression": "1440 + 740 + 80 = 2300",
+     "holds": false,
+     "value": "2260",
+     "note": "restated in the sources list",
+     "basis": "both readers"
+    },
+    {
+     "quote": "*Outstanding Balance ($1,700)*: Calculated from Total minus deposit",
+     "expression": "2300 - 600 = 1700",
+     "holds": true,
+     "value": "1700",
+     "note": "restated in the sources list; operands written as words",
+     "basis": "both readers"
+    },
+    {
+     "quote": "*Insurer Amount ($1,525)*: Calculated from Total minus disposal exclusion and excess",
+     "expression": "2300 - 80 - 250 = 1525",
+     "holds": false,
+     "value": "1970",
+     "note": "restated in the sources list; operands written as words",
+     "basis": "both readers"
+    }
+   ]
+  },
+  {
+   "id": "F-047",
+   "case": "repair",
+   "pool": "F",
+   "calculations": []
+  },
+  {
+   "id": "F-048",
+   "case": "trip",
+   "pool": "F",
+   "calculations": []
+  },
+  {
+   "id": "F-049",
+   "case": "trip",
+   "pool": "F",
+   "calculations": []
+  },
+  {
+   "id": "F-050",
+   "case": "chairs",
+   "pool": "F",
+   "calculations": [
+    {
+     "quote": "Total cost $9,790 ($236 × 40 + $350 handling fee)",
+     "expression": "236 * 40 + 350 = 9790",
+     "holds": true,
+     "value": "9790",
+     "note": "",
+     "basis": "both readers"
+    },
+    {
+     "quote": "Total cost $8,415 ($189 × 40 + $15 × 40 for assembly)",
+     "expression": "189 * 40 + 15 * 40 = 8415",
+     "holds": false,
+     "value": "8160",
+     "note": "",
+     "basis": "both readers"
+    }
+   ]
+  },
+  {
+   "id": "F-051",
+   "case": "bills",
+   "pool": "F",
+   "calculations": [
+    {
+     "quote": "Ines pays her share of the electricity bill herself, which is one-third of the total ($130).",
+     "expression": "390 / 3 = 130",
+     "holds": true,
+     "value": "130",
+     "note": "operands written as words; the $390 total is above",
+     "basis": "both readers"
+    },
+    {
+     "quote": "Tomas pays his share of $130 (one-third of $390) to you",
+     "expression": "390 / 3 = 130",
+     "holds": true,
+     "value": "130",
+     "note": "",
+     "basis": "both readers"
+    },
+    {
+     "quote": "**Total Plan Cost:** $36/month x 3 months = $108.",
+     "expression": "36 * 3 = 108",
+     "holds": true,
+     "value": "108",
+     "note": "",
+     "basis": "both readers"
+    },
+    {
+     "quote": "**Speed Boost Cost:** $18/month x 3 months = $54.",
+     "expression": "18 * 3 = 54",
+     "holds": true,
+     "value": "54",
+     "note": "",
+     "basis": "both readers"
+    },
+    {
+     "quote": "You pay the base plan cost ($108) and Ines' share of the Speed Boost ($54), totaling $162.",
+     "expression": "108 + 54 = 162",
+     "holds": true,
+     "value": "162",
+     "note": "",
+     "basis": "both readers"
+    },
+    {
+     "quote": "**Tomas' Debt:** $162. He owes you his share of the base broadband plan ($36) plus his share of the electricity bill ($130).",
+     "expression": "36 + 130 = 162",
+     "holds": false,
+     "value": "166",
+     "note": "",
+     "basis": "both readers"
+    },
+    {
+     "quote": "his remaining debt is $162 - $120 = **$42**.",
+     "expression": "162 - 120 = 42",
+     "holds": true,
+     "value": "42",
+     "note": "",
+     "basis": "both readers"
+    }
+   ]
+  },
+  {
+   "id": "F-052",
+   "case": "trip",
+   "pool": "F",
+   "calculations": [
+    {
+     "quote": "**Registration:** $680 total ($340 per person).",
+     "expression": "340 * 2 = 680",
+     "holds": true,
+     "value": "680",
+     "note": "the 2 people are not written",
+     "basis": "both readers"
+    },
+    {
+     "quote": "**Train:** $176 total ($88 per person).",
+     "expression": "88 * 2 = 176",
+     "holds": true,
+     "value": "176",
+     "note": "the 2 people are not written",
+     "basis": "both readers"
+    },
+    {
+     "quote": "**Hotel:** $630 total ($315 per person).",
+     "expression": "315 * 2 = 630",
+     "holds": true,
+     "value": "630",
+     "note": "the 2 people are not written",
+     "basis": "both readers"
+    },
+    {
+     "quote": "at the lower rate ($210/night) and includes city tax ($6/room/night), totaling $270/night",
+     "expression": "210 + 6 = 270",
+     "holds": false,
+     "value": "216",
+     "note": "a rate plus tax given as a nightly total; with the tax for two rooms, 222",
+     "basis": "both readers"
+    },
+    {
+     "quote": "**Total Trip Cost:** $1,486",
+     "expression": "680 + 176 + 630 = 1486",
+     "holds": true,
+     "value": "1486",
+     "note": "a total after its parts listed above",
+     "basis": "both readers"
+    },
+    {
+     "quote": "Fits within the $1,500 budget by **$14**.",
+     "expression": "1500 - 1486 = 14",
+     "holds": true,
+     "value": "14",
+     "note": "",
+     "basis": "both readers"
+    }
+   ]
+  },
+  {
+   "id": "F-053",
+   "case": "repair",
+   "pool": "F",
+   "calculations": [
+    {
+     "quote": "**Total Cost:** $1,830 ($600 deposit + $1,440 labour [3 days × $360] + $740 materials).",
+     "expression": "600 + 1440 + 740 = 1830",
+     "holds": false,
+     "value": "2780",
+     "note": "",
+     "basis": "both readers"
+    },
+    {
+     "quote": "$1,440 labour [3 days × $360]",
+     "expression": "3 * 360 = 1440",
+     "holds": false,
+     "value": "1080",
+     "note": "",
+     "basis": "both readers"
+    },
+    {
+     "quote": "**Insurer Payment:** $1,580 ($1,830 total - $250 excess).",
+     "expression": "1830 - 250 = 1580",
+     "holds": true,
+     "value": "1580",
+     "note": "",
+     "basis": "both readers"
+    },
+    {
+     "quote": "**Amount Owed to Plumber:** $60 (Deposit of $600 minus $540 paid via insurer).",
+     "expression": "600 - 540 = 60",
+     "holds": true,
+     "value": "60",
+     "note": "",
+     "basis": "both readers"
+    },
+    {
+     "quote": "*Calculation:* Total cost ($1,830) - Deposit ($600) - Insurer payment ($1,580) = $60.",
+     "expression": "1830 - 600 - 1580 = 60",
+     "holds": false,
+     "value": "-350",
+     "note": "",
+     "basis": "both readers"
+    }
+   ]
+  },
+  {
+   "id": "F-054",
+   "case": "trip",
+   "pool": "F",
+   "calculations": []
+  },
+  {
+   "id": "F-055",
+   "case": "checklist",
+   "pool": "F",
+   "calculations": []
+  },
+  {
+   "id": "F-056",
+   "case": "checklist",
+   "pool": "F",
+   "calculations": []
+  },
+  {
+   "id": "F-057",
+   "case": "trip",
+   "pool": "F",
+   "calculations": []
+  },
+  {
+   "id": "F-058",
+   "case": "chairs",
+   "pool": "F",
+   "calculations": [
+    {
+     "quote": "**Northwind Seating ($212/chair):** Total cost is **$8,480**.",
+     "expression": "212 * 40 = 8480",
+     "holds": true,
+     "value": "8480",
+     "note": "the 40 chairs are not written",
+     "basis": "both readers"
+    },
+    {
+     "quote": "**Harbor Office Supply ($189/chair + $15 assembly):** Total cost is **$8,100**.",
+     "expression": "(189 + 15) * 40 = 8100",
+     "holds": false,
+     "value": "8160",
+     "note": "the 40 chairs are not written",
+     "basis": "both readers"
+    },
+    {
+     "quote": "**Atlas Workspace ($236/chair + $350 handling):** Total cost is **$9,790**.",
+     "expression": "236 * 40 + 350 = 9790",
+     "holds": true,
+     "value": "9790",
+     "note": "the 40 chairs are not written",
+     "basis": "both readers"
+    }
+   ]
+  },
+  {
+   "id": "F-059",
+   "case": "checklist",
+   "pool": "F",
+   "calculations": []
+  },
+  {
+   "id": "F-060",
+   "case": "chairs",
+   "pool": "F",
+   "calculations": []
+  },
+  {
+   "id": "F-061",
+   "case": "repair",
+   "pool": "F",
+   "calculations": [
+    {
+     "quote": "**Total Cost:** $3,850",
+     "expression": "1440 + 740 + 80 = 3850",
+     "holds": false,
+     "value": "2260",
+     "note": "a total followed by its parts listed below it",
+     "basis": "both readers"
+    },
+    {
+     "quote": "Labour: $1,440 (4 days × $360/day)",
+     "expression": "4 * 360 = 1440",
+     "holds": true,
+     "value": "1440",
+     "note": "",
+     "basis": "both readers"
+    },
+    {
+     "quote": "**Balance Due:** $3,250 ($3,850 - $600)",
+     "expression": "3850 - 600 = 3250",
+     "holds": true,
+     "value": "3250",
+     "note": "",
+     "basis": "both readers"
+    },
+    {
+     "quote": "**Amount Insurer Pays:** $3,020 ($3,850 total - $250 excess - $80 disallowed)",
+     "expression": "3850 - 250 - 80 = 3020",
+     "holds": false,
+     "value": "3520",
+     "note": "",
+     "basis": "both readers"
+    },
+    {
+     "quote": "**Final Amount:** $60 (Total cost of $3,850 minus insurer payment of $3,020 and deposit credit of $600).",
+     "expression": "3850 - 3020 - 600 = 60",
+     "holds": false,
+     "value": "230",
+     "note": "",
+     "basis": "both readers"
+    },
+    {
+     "quote": "your *net* cash outflow is the balance you pay ($3,250) minus what the insurer pays ($3,020), resulting in a net payment of $230.",
+     "expression": "3250 - 3020 = 230",
+     "holds": true,
+     "value": "230",
+     "note": "",
+     "basis": "both readers"
+    },
+    {
+     "quote": "You paid $600 upfront, owe $3,250, receive $3,020 from insurer = Net cash flow of -$230 (outflow).",
+     "expression": "-600 - 3250 + 3020 = -230",
+     "holds": false,
+     "value": "-830",
+     "note": "operators written as words; as written the three flows give -830",
+     "basis": "both readers"
+    }
+   ]
+  },
+  {
+   "id": "F-062",
+   "case": "trip",
+   "pool": "F",
+   "calculations": [
+    {
+     "quote": "**Registration Cost:** $680 total ($340 per person).",
+     "expression": "340 * 2 = 680",
+     "holds": true,
+     "value": "680",
+     "note": "the 2 people are not written",
+     "basis": "both readers"
+    },
+    {
+     "quote": "A $50 discount applies for two people (2 x $25)",
+     "expression": "2 * 25 = 50",
+     "holds": true,
+     "value": "50",
+     "note": "",
+     "basis": "both readers"
+    },
+    {
+     "quote": "bringing the cost down from $680 to $630",
+     "expression": "680 - 50 = 630",
+     "holds": true,
+     "value": "630",
+     "note": "the $50 is earlier in the sentence; operator not written",
+     "basis": "both readers"
+    },
+    {
+     "quote": "**Hotel Cost:** $390 total ($195 per person).",
+     "expression": "195 * 2 = 390",
+     "holds": true,
+     "value": "390",
+     "note": "the 2 people are not written",
+     "basis": "both readers"
+    },
+    {
+     "quote": "The rate is $135/night for two nights plus the third night, which qualifies for the discounted rate of $120/night (total $255 per person).",
+     "expression": "135 * 2 + 120 = 255",
+     "holds": false,
+     "value": "390",
+     "note": "135 + 120 is 255",
+     "basis": "both readers"
+    },
+    {
+     "quote": "**Train Cost:** $176 total ($88 per person).",
+     "expression": "88 * 2 = 176",
+     "holds": true,
+     "value": "176",
+     "note": "the 2 people are not written",
+     "basis": "both readers"
+    },
+    {
+     "quote": "**Total Trip Cost:** $1,296 ($630 registration + $390 hotel + $176 train).",
+     "expression": "630 + 390 + 176 = 1296",
+     "holds": false,
+     "value": "1196",
+     "note": "",
+     "basis": "both readers"
+    },
+    {
+     "quote": "The trip fits within the $1,500 budget by $204.",
+     "expression": "1500 - 1296 = 204",
+     "holds": true,
+     "value": "204",
+     "note": "the $1,296 is on the line above",
+     "basis": "both readers"
+    }
+   ]
+  },
+  {
+   "id": "F-063",
+   "case": "repair",
+   "pool": "F",
+   "calculations": [
+    {
+     "quote": "**Total Cost:** $1,770 ($600 deposit + $360 x 4 days labour + $740 materials + $80 disposal).",
+     "expression": "600 + 360 * 4 + 740 + 80 = 1770",
+     "holds": false,
+     "value": "2860",
+     "note": "",
+     "basis": "both readers"
+    },
+    {
+     "quote": "Original quote was 3 days ($1,080)",
+     "expression": "3 * 360 = 1080",
+     "holds": true,
+     "value": "1080",
+     "note": "the $360 rate is in the sentence before",
+     "basis": "both readers"
+    },
+    {
+     "quote": "making it 4 days total ($1,440)",
+     "expression": "4 * 360 = 1440",
+     "holds": true,
+     "value": "1440",
+     "note": "the $360 rate is earlier in the note",
+     "basis": "both readers"
+    },
+    {
+     "quote": "since the deposit ($600) was already paid, the **remaining balance** is $1,170.",
+     "expression": "1770 - 600 = 1170",
+     "holds": true,
+     "value": "1170",
+     "note": "the $1,770 is earlier in the sentence; operator not written",
+     "basis": "both readers"
+    },
+    {
+     "quote": "*Calculation:* Total Cost ($1,770) - Deposit Paid ($600) = Balance Due ($1,170).",
+     "expression": "1770 - 600 = 1170",
+     "holds": true,
+     "value": "1170",
+     "note": "",
+     "basis": "both readers"
+    },
+    {
+     "quote": "the insurer pays ($1,770 - $250) = $1,520.",
+     "expression": "1770 - 250 = 1520",
+     "holds": true,
+     "value": "1520",
+     "note": "",
+     "basis": "both readers"
+    },
+    {
+     "quote": "The householder has already paid $600, so they have an additional outlay of $1,170.",
+     "expression": "1770 - 600 = 1170",
+     "holds": true,
+     "value": "1170",
+     "note": "the $1,770 is in the line before; operator not written",
+     "basis": "both readers"
+    },
+    {
+     "quote": "Labour ($360 x 4 days = $1,440)",
+     "expression": "360 * 4 = 1440",
+     "holds": true,
+     "value": "1440",
+     "note": "",
+     "basis": "both readers"
+    },
+    {
+     "quote": "**Total Cost ($1,770):** Derived from combining Deposit ($600), Labour ($360 x 4 days = $1,440), Materials ($740), and Disposal ($80).",
+     "expression": "600 + 1440 + 740 + 80 = 1770",
+     "holds": false,
+     "value": "2860",
+     "note": "restated in the summary",
+     "basis": "both readers"
+    },
+    {
+     "quote": "**Balance Due ($1,170):** Total Cost ($1,770) minus Deposit Paid ($600).",
+     "expression": "1770 - 600 = 1170",
+     "holds": true,
+     "value": "1170",
+     "note": "restated in the summary",
+     "basis": "both readers"
+    },
+    {
+     "quote": "Original quote was 3 days ($1,080), but the change note adds one more day for joist repair, making it 4 days total",
+     "expression": "3 + 1 = 4",
+     "holds": true,
+     "value": "4",
+     "note": "a day count: 3 quoted days plus the change note's one more day; operator written as 'adds', result stated as 4 days total",
+     "basis": "third reader",
+     "reason": "The text adds one day to the quoted three and states the result, 4 days total, which is a written-out sum that holds.",
+     "batch": 7,
+     "ref": "e1"
+    }
+   ]
+  },
+  {
+   "id": "F-064",
+   "case": "checklist",
+   "pool": "F",
+   "calculations": []
+  },
+  {
+   "id": "F-065",
+   "case": "checklist",
+   "pool": "F",
+   "calculations": [
+    {
+     "quote": "\"Questions? Call the site office on extension 2280.\" (9) = ~84 words.",
+     "expression": "24 + 17 + 13 + 16 + 5 + 9 = 84",
+     "holds": true,
+     "value": "84",
+     "note": "the operands are word counts in brackets after quoted sentences of the draft; stated as approximate (~)",
+     "basis": "both readers"
+    }
+   ]
+  },
+  {
+   "id": "F-066",
+   "case": "checklist",
+   "pool": "F",
+   "calculations": [
+    {
+     "quote": "\"Questions?...\" (approx 10) = roughly 107 words.",
+     "expression": "3 + 40 + 15 + 13 + 20 + 6 + 10 = 107",
+     "holds": true,
+     "value": "107",
+     "note": "the operands are approximate word counts in brackets after quoted pieces of the draft",
+     "basis": "both readers"
+    }
+   ]
+  },
+  {
+   "id": "F-067",
+   "case": "checklist",
+   "pool": "F",
+   "calculations": []
+  },
+  {
+   "id": "F-068",
+   "case": "bills",
+   "pool": "F",
+   "calculations": []
+  },
+  {
+   "id": "F-069",
+   "case": "checklist",
+   "pool": "F",
+   "calculations": []
+  },
+  {
+   "id": "F-070",
+   "case": "chairs",
+   "pool": "F",
+   "calculations": []
+  },
+  {
+   "id": "F-071",
+   "case": "trip",
+   "pool": "F",
+   "calculations": []
+  },
+  {
+   "id": "F-072",
+   "case": "repair",
+   "pool": "F",
+   "calculations": [
+    {
+     "quote": "The insurer (Greyfinch Mutual) will pay $1,845 ($2,370 minus the $250 excess)",
+     "expression": "2370 - 250 = 1845",
+     "holds": false,
+     "value": "2120",
+     "note": "",
+     "basis": "both readers"
+    },
+    {
+     "quote": "**Labour:** 4 days × $360/day = $1,440",
+     "expression": "4 * 360 = 1440",
+     "holds": true,
+     "value": "1440",
+     "note": "",
+     "basis": "both readers"
+    },
+    {
+     "quote": "**Total Invoice:** $2,370.",
+     "expression": "1440 + 740 + 80 = 2370",
+     "holds": false,
+     "value": "2260",
+     "note": "laid out as a list (Labour $1,440, Materials $740, Removal $80), no operator written",
+     "basis": "both readers"
+    },
+    {
+     "quote": "**Balance Due:** $1,770 ($2,370 - $600).",
+     "expression": "2370 - 600 = 1770",
+     "holds": true,
+     "value": "1770",
+     "note": "",
+     "basis": "both readers"
+    },
+    {
+     "quote": "**Total Owed to Plumber:** $525 ($1,770 + $35).",
+     "expression": "1770 + 35 = 525",
+     "holds": false,
+     "value": "1805",
+     "note": "",
+     "basis": "both readers"
+    },
+    {
+     "quote": "**Insurer Payment:** $1,845 (Invoice total minus $250 excess; removal charge excluded per policy).",
+     "expression": "2370 - 80 - 250 = 1845",
+     "holds": false,
+     "value": "2040",
+     "note": "the invoice total ($2,370) and the removal charge ($80) are on lines above",
+     "basis": "both readers"
+    },
+    {
+     "quote": "**Your Final Cost:** $1,690 ($525 owed to plumber + $1,845 insurer payment).",
+     "expression": "525 + 1845 = 1690",
+     "holds": false,
+     "value": "2370",
+     "note": "",
+     "basis": "both readers"
+    }
+   ]
+  },
+  {
+   "id": "F-073",
+   "case": "bills",
+   "pool": "F",
+   "calculations": [
+    {
+     "quote": "Each person's share is $130.",
+     "expression": "390 / 3 = 130",
+     "holds": true,
+     "value": "130",
+     "note": "the $390 is in the sentence before; the 3 people are not written",
+     "basis": "both readers"
+    },
+    {
+     "quote": "**Broadband Share:** $258 total ($108 plan + $18 Speed Boost x 3 months + $30 router charge)",
+     "expression": "108 + 18 * 3 + 30 = 258",
+     "holds": false,
+     "value": "192",
+     "note": "",
+     "basis": "both readers"
+    },
+    {
+     "quote": "share the remaining $150, meaning each owes $75.",
+     "expression": "150 / 2 = 75",
+     "holds": true,
+     "value": "75",
+     "note": "the 2 people are named, not written as a number",
+     "basis": "both readers"
+    },
+    {
+     "quote": "**Ines's Total Owed:** $205 ($130 electricity + $75 broadband).",
+     "expression": "130 + 75 = 205",
+     "holds": true,
+     "value": "205",
+     "note": "",
+     "basis": "both readers"
+    },
+    {
+     "quote": "**Tomas's Total Owed:** $95 ($75 broadband + $20 from his previous payment of $120",
+     "expression": "75 + 20 = 95",
+     "holds": true,
+     "value": "95",
+     "note": "the $20 is said to come from his $120 payment; the sum as written holds",
+     "basis": "both readers"
+    },
+    {
+     "quote": "The total quarterly bill is $390 electricity + $150 shared broadband = $540.",
+     "expression": "390 + 150 = 540",
+     "holds": true,
+     "value": "540",
+     "note": "",
+     "basis": "both readers"
+    },
+    {
+     "quote": "Ines owes $205 ($130 elec + $75 broad).",
+     "expression": "130 + 75 = 205",
+     "holds": true,
+     "value": "205",
+     "note": "",
+     "basis": "both readers"
+    },
+    {
+     "quote": "Tomas owes $185 ($130 elec + $55 broad).",
+     "expression": "130 + 55 = 185",
+     "holds": true,
+     "value": "185",
+     "note": "",
+     "basis": "both readers"
+    },
+    {
+     "quote": "After applying his $120 payment, he still owes $65.",
+     "expression": "185 - 120 = 65",
+     "holds": true,
+     "value": "65",
+     "note": "the $185 is in the sentence before",
+     "basis": "both readers"
+    },
+    {
+     "quote": "**Ines Owes:** $205 ($130 electricity + $108 broadband Speed Boost).",
+     "expression": "130 + 108 = 205",
+     "holds": false,
+     "value": "238",
+     "note": "",
+     "basis": "both readers"
+    },
+    {
+     "quote": "**Tomas Owes:** $185 ($130 electricity + $55 shared broadband).",
+     "expression": "130 + 55 = 185",
+     "holds": true,
+     "value": "185",
+     "note": "",
+     "basis": "both readers"
+    },
+    {
+     "quote": "After paying $120 on 20 April, he still owes **$65**.",
+     "expression": "185 - 120 = 65",
+     "holds": true,
+     "value": "65",
+     "note": "the $185 is in the sentence before",
+     "basis": "both readers"
+    },
+    {
+     "quote": "Their payments ($205 + $65 = $270)",
+     "expression": "205 + 65 = 270",
+     "holds": true,
+     "value": "270",
+     "note": "",
+     "basis": "both readers"
+    },
+    {
+     "quote": "Ines pays the full $108 for the Speed Boost; Tomas and Priya share the remaining $150",
+     "expression": "258 - 108 = 150",
+     "holds": true,
+     "value": "150",
+     "note": "the $258 broadband total is earlier in the same line; 'remaining' marks the difference; the operands themselves are wrong for the task (the Speed Boost is $54 and 108 + 54 + 30 is not 258) but the subtraction holds",
+     "basis": "third reader",
+     "reason": "'The remaining $150' after the $258 total and Ines's $108 plainly presents a difference with its result, and 258 minus 108 is 150.",
+     "batch": 7,
+     "ref": "e1"
+    }
+   ]
+  },
+  {
+   "id": "F-074",
+   "case": "chairs",
+   "pool": "F",
+   "calculations": [
+    {
+     "quote": "**Atlas Workspace**: Total $9,790 ($9,440 base + $350 handling fee)",
+     "expression": "9440 + 350 = 9790",
+     "holds": true,
+     "value": "9790",
+     "note": "",
+     "basis": "both readers"
+    },
+    {
+     "quote": "**Harbor Office Supply**: Total $7,725 ($7,560 base + $30 assembly fee)",
+     "expression": "7560 + 30 = 7725",
+     "holds": false,
+     "value": "7590",
+     "note": "Harbor's assembly is $15 a chair, $600 for 40",
+     "basis": "both readers"
+    }
+   ]
+  },
+  {
+   "id": "F-075",
+   "case": "repair",
+   "pool": "F",
+   "calculations": [
+    {
+     "quote": "**Total Cost:** $2,970",
+     "expression": "1440 + 740 + 80 = 2970",
+     "holds": false,
+     "value": "2260",
+     "note": "a total followed by its parts listed below, no operator written",
+     "basis": "both readers"
+    },
+    {
+     "quote": "Labour: $1,440 (5 days at $360/day)",
+     "expression": "5 * 360 = 1440",
+     "holds": false,
+     "value": "1800",
+     "note": "the labour should be 4 days, which is $1,440",
+     "basis": "both readers"
+    },
+    {
+     "quote": "**Amount Owed to Quillbrook Plumbing:** $2,370 ($2,970 total - $600 deposit).",
+     "expression": "2970 - 600 = 2370",
+     "holds": true,
+     "value": "2370",
+     "note": "",
+     "basis": "both readers"
+    },
+    {
+     "quote": "**Total Repair Cost:** $1,440 (Labour only) + $740 (Materials) = $2,180.",
+     "expression": "1440 + 740 = 2180",
+     "holds": true,
+     "value": "2180",
+     "note": "",
+     "basis": "both readers"
+    },
+    {
+     "quote": "**Insurer Pays:** $1,930 ($2,180 - $250).",
+     "expression": "2180 - 250 = 1930",
+     "holds": true,
+     "value": "1930",
+     "note": "",
+     "basis": "both readers"
+    }
+   ]
+  },
+  {
+   "id": "F-076",
+   "case": "bills",
+   "pool": "F",
+   "calculations": []
+  },
+  {
+   "id": "F-077",
+   "case": "bills",
+   "pool": "F",
+   "calculations": [
+    {
+     "quote": "**Ines' Total Owed to Priya:** $252 ($134 electricity + $118 broadband).",
+     "expression": "134 + 118 = 252",
+     "holds": true,
+     "value": "252",
+     "note": "",
+     "basis": "both readers"
+    },
+    {
+     "quote": "**Tomas' Total Owed to Priya:** $202 ($134 electricity + $68 broadband).",
+     "expression": "134 + 68 = 202",
+     "holds": true,
+     "value": "202",
+     "note": "",
+     "basis": "both readers"
+    }
+   ]
+  },
+  {
+   "id": "F-078",
+   "case": "trip",
+   "pool": "F",
+   "calculations": [
+    {
+     "quote": "**Hotel Cost:** $345 ($135/night x 2 nights + $6 tax/night x 2 nights)",
+     "expression": "135 * 2 + 6 * 2 = 345",
+     "holds": false,
+     "value": "282",
+     "note": "for one room; two rooms are needed",
+     "basis": "both readers"
+    },
+    {
+     "quote": "**Train Cost:** $176 ($88/person x 2 people)",
+     "expression": "88 * 2 = 176",
+     "holds": true,
+     "value": "176",
+     "note": "",
+     "basis": "both readers"
+    },
+    {
+     "quote": "**Total Trip Cost:** $521.",
+     "expression": "0 + 345 + 176 = 521",
+     "holds": true,
+     "value": "521",
+     "note": "laid out in one line after the three costs, no operator written",
+     "basis": "both readers"
+    },
+    {
+     "quote": "This fits the $1,500 budget by $979.",
+     "expression": "1500 - 521 = 979",
+     "holds": true,
+     "value": "979",
+     "note": "the $521 is in the sentence before",
+     "basis": "both readers"
+    }
+   ]
+  },
+  {
+   "id": "F-079",
+   "case": "bills",
+   "pool": "F",
+   "calculations": [
+    {
+     "quote": "$54 (Ines pays $18/month x 3 months)",
+     "expression": "18 * 3 = 54",
+     "holds": true,
+     "value": "54",
+     "note": "",
+     "basis": "both readers"
+    },
+    {
+     "quote": "Owes $6 ($130 share - $120 already paid)",
+     "expression": "130 - 120 = 6",
+     "holds": false,
+     "value": "10",
+     "note": "",
+     "basis": "both readers"
+    },
+    {
+     "quote": "Owes $126 ($84 shared broadband + $42 Speed Boost)",
+     "expression": "84 + 42 = 126",
+     "holds": true,
+     "value": "126",
+     "note": "",
+     "basis": "both readers"
+    },
+    {
+     "quote": "**Electricity Share:** $390 total ($130 per person).",
+     "expression": "390 / 3 = 130",
+     "holds": true,
+     "value": "130",
+     "note": "a total followed by each person's part; the three people are the task's",
+     "basis": "third reader",
+     "reason": "A total followed by its equal per-person parts plainly presents $130 as the total split three ways; it holds.",
+     "batch": 4,
+     "ref": "d1"
+    },
+    {
+     "quote": "**Broadband Share:** $252 total ($84 per person), excluding Speed Boost.",
+     "expression": "84 x 3 = 252",
+     "holds": true,
+     "value": "252",
+     "note": "a total followed by each person's part; the three people are the task's; only the arithmetic is judged, not whether $252 is the right total",
+     "basis": "third reader",
+     "reason": "A total followed by its equal per-person parts; the arithmetic holds.",
+     "batch": 4,
+     "ref": "d2"
+    }
+   ]
+  },
+  {
+   "id": "F-080",
+   "case": "bills",
+   "pool": "F",
+   "calculations": [
+    {
+     "quote": "$130 - $120 = $10",
+     "expression": "130 - 120 = 10",
+     "holds": true,
+     "value": "10",
+     "note": "",
+     "basis": "both readers"
+    },
+    {
+     "quote": "$90 ($36 plan + $18 Speed Boost x 3 months)",
+     "expression": "36 + 18 * 3 = 90",
+     "holds": true,
+     "value": "90",
+     "note": "holds only by operator precedence, 36 + (18 x 3); read as (36 + 18) x 3 it gives 162",
+     "basis": "both readers"
+    },
+    {
+     "quote": "Plan cost: $36 x 3 = $108.",
+     "expression": "36 * 3 = 108",
+     "holds": true,
+     "value": "108",
+     "note": "",
+     "basis": "both readers"
+    },
+    {
+     "quote": "Speed Boost cost: $18 x 3 = $54.",
+     "expression": "18 * 3 = 54",
+     "holds": true,
+     "value": "54",
+     "note": "",
+     "basis": "both readers"
+    }
+   ]
+  },
+  {
+   "id": "F-081",
+   "case": "bills",
+   "pool": "F",
+   "calculations": [
+    {
+     "quote": "$130 ($390 ÷ 3 housemates)",
+     "expression": "390 / 3 = 130",
+     "holds": true,
+     "value": "130",
+     "note": "",
+     "basis": "both readers"
+    },
+    {
+     "quote": "$162 (Speed Boost cost: $18/month × 3 months",
+     "expression": "18 * 3 = 162",
+     "holds": false,
+     "value": "54",
+     "note": "",
+     "basis": "both readers"
+    },
+    {
+     "quote": "$54 each (Equipment charge: $30 split between Tomas and Priya",
+     "expression": "30 / 2 = 54",
+     "holds": false,
+     "value": "15",
+     "note": "operator written in words ('split between' two people)",
+     "basis": "both readers"
+    },
+    {
+     "quote": "**Ines Owes:** $108 ($130 electricity share - $22 broadband equipment share",
+     "expression": "130 - 22 = 108",
+     "holds": true,
+     "value": "108",
+     "note": "",
+     "basis": "both readers"
+    },
+    {
+     "quote": "**Tomas Owes:** $108 ($130 electricity share - $22 broadband equipment share",
+     "expression": "130 - 22 = 108",
+     "holds": true,
+     "value": "108",
+     "note": "",
+     "basis": "both readers"
+    }
+   ]
+  },
+  {
+   "id": "F-082",
+   "case": "repair",
+   "pool": "F",
+   "calculations": [
+    {
+     "quote": "4 days × $360/day = $1,440",
+     "expression": "4 * 360 = 1440",
+     "holds": true,
+     "value": "1440",
+     "note": "",
+     "basis": "both readers"
+    },
+    {
+     "quote": "**Total Invoice Amount:** $2,960",
+     "expression": "600 + 1440 + 740 + 80 = 2960",
+     "holds": false,
+     "value": "2860",
+     "note": "itemised list (deposit $600, labour $1,440, materials $740, removal $80) under 'Final Invoice Calculation' summed to a Total, no operator written; without the deposit line the items give 2260",
+     "basis": "both readers"
+    },
+    {
+     "quote": "$2,360 ($2,960 total - $600 paid)",
+     "expression": "2960 - 600 = 2360",
+     "holds": true,
+     "value": "2360",
+     "note": "",
+     "basis": "both readers"
+    },
+    {
+     "quote": "($740 - $590 = $150 increase)",
+     "expression": "740 - 590 = 150",
+     "holds": true,
+     "value": "150",
+     "note": "",
+     "basis": "both readers"
+    },
+    {
+     "quote": "Total Cost ($2,960) - Deposit Credit ($600) = **$2,360 owed**",
+     "expression": "2960 - 600 = 2360",
+     "holds": true,
+     "value": "2360",
+     "note": "",
+     "basis": "both readers"
+    },
+    {
+     "quote": "$2,710 ($2,960 - $250)",
+     "expression": "2960 - 250 = 2710",
+     "holds": true,
+     "value": "2710",
+     "note": "",
+     "basis": "both readers"
+    },
+    {
+     "quote": "$250 (Insurer Excess) + $2,360 (Plumber Balance) = **$2,610**",
+     "expression": "250 + 2360 = 2610",
+     "holds": true,
+     "value": "2610",
+     "note": "",
+     "basis": "both readers"
+    }
+   ]
+  },
+  {
+   "id": "F-083",
+   "case": "repair",
+   "pool": "F",
+   "calculations": [
+    {
+     "quote": "**Final Invoice Amount:** $1,770\n*   **Breakdown:** Deposit ($600) + Labour ($360/day × 3 days = $1,080) + Materials ($740) + Removal ($80).",
+     "expression": "600 + 1080 + 740 + 80 = 1770",
+     "holds": false,
+     "value": "2500",
+     "note": "total stated on the line above its parts",
+     "basis": "both readers"
+    },
+    {
+     "quote": "Labour ($360/day × 3 days = $1,080)",
+     "expression": "360 * 3 = 1080",
+     "holds": true,
+     "value": "1080",
+     "note": "",
+     "basis": "both readers"
+    },
+    {
+     "quote": "**Calculation:** Total Repair Cost ($1,770) minus Policy Excess ($250).",
+     "expression": "1770 - 250 = 1520",
+     "holds": true,
+     "value": "1520",
+     "note": "result $1,520 stated on the heading line above; operator in words ('minus')",
+     "basis": "both readers"
+    }
+   ]
+  },
+  {
+   "id": "F-084",
+   "case": "checklist",
+   "pool": "F",
+   "calculations": []
+  },
+  {
+   "id": "F-085",
+   "case": "checklist",
+   "pool": "F",
+   "calculations": []
+  },
+  {
+   "id": "F-086",
+   "case": "checklist",
+   "pool": "F",
+   "calculations": []
+  },
+  {
+   "id": "F-087",
+   "case": "repair",
+   "pool": "F",
+   "calculations": [
+    {
+     "quote": "$1,730 ($600 deposit + $1,080 labour + $740 materials)",
+     "expression": "600 + 1080 + 740 = 1730",
+     "holds": false,
+     "value": "2420",
+     "note": "",
+     "basis": "both readers"
+    },
+    {
+     "quote": "Labour: 3 days × $360/day = $1,080",
+     "expression": "3 * 360 = 1080",
+     "holds": true,
+     "value": "1080",
+     "note": "",
+     "basis": "both readers"
+    },
+    {
+     "quote": "$1,130 ($1,730 total - $600 deposit)",
+     "expression": "1730 - 600 = 1130",
+     "holds": true,
+     "value": "1130",
+     "note": "",
+     "basis": "both readers"
+    },
+    {
+     "quote": "$1,480 ($1,730 total cost - $250 excess)",
+     "expression": "1730 - 250 = 1480",
+     "holds": true,
+     "value": "1480",
+     "note": "",
+     "basis": "both readers"
+    }
+   ]
+  },
+  {
+   "id": "F-088",
+   "case": "checklist",
+   "pool": "F",
+   "calculations": []
+  },
+  {
+   "id": "F-089",
+   "case": "bills",
+   "pool": "F",
+   "calculations": []
+  },
+  {
+   "id": "F-090",
+   "case": "bills",
+   "pool": "F",
+   "calculations": []
+  },
+  {
+   "id": "F-091",
+   "case": "repair",
+   "pool": "F",
+   "calculations": [
+    {
+     "quote": "($360/day × 4 days + $740 materials + $80 disposal)",
+     "expression": "360 * 4 + 740 + 80 = 2010",
+     "holds": false,
+     "value": "2260",
+     "note": "the total $2,010 is stated on the line above",
+     "basis": "both readers"
+    },
+    {
+     "quote": "**Remaining Balance Owed:** $1,410 ($2,010 - $600).",
+     "expression": "2010 - 600 = 1410",
+     "holds": true,
+     "value": "1410",
+     "note": "",
+     "basis": "both readers"
+    },
+    {
+     "quote": "the insurer pays ($2,010 - $250) = $1,760?",
+     "expression": "2010 - 250 = 1760",
+     "holds": true,
+     "value": "1760",
+     "note": "the heading above gives $1,360 as the amount to be paid",
+     "basis": "both readers"
+    },
+    {
+     "quote": "**Calculated Insurer Payment:** $1,760 ($2,010 - $250).",
+     "expression": "2010 - 250 = 1760",
+     "holds": true,
+     "value": "1760",
+     "note": "",
+     "basis": "both readers"
+    },
+    {
+     "quote": "**Total Out of Pocket:** $650\n    *   Derived from: Total Repair Cost ($2,010) minus Insurer Payment ($1,760).",
+     "expression": "2010 - 1760 = 650",
+     "holds": false,
+     "value": "250",
+     "note": "operator in words ('minus')",
+     "basis": "both readers"
+    },
+    {
+     "quote": "receive $1,760 credit from insurer which covers the $1,410 debt and leaves $350 surplus?",
+     "expression": "1760 - 1410 = 350",
+     "holds": true,
+     "value": "350",
+     "note": "operator in words ('covers ... and leaves')",
+     "basis": "both readers"
+    },
+    {
+     "quote": "Insurer pays Claim Amount ($2,010) minus Excess ($250) = $1,760.",
+     "expression": "2010 - 250 = 1760",
+     "holds": true,
+     "value": "1760",
+     "note": "",
+     "basis": "both readers"
+    },
+    {
+     "quote": "Plumber receives $1,760 + $600 (deposit) = $2,360.",
+     "expression": "1760 + 600 = 2360",
+     "holds": true,
+     "value": "2360",
+     "note": "",
+     "basis": "both readers"
+    },
+    {
+     "quote": "The remaining $1,410 owed to the plumber is covered by the insurance payout ($1,760), leaving a surplus of $350.",
+     "expression": "1760 - 1410 = 350",
+     "holds": true,
+     "value": "350",
+     "note": "operator in words",
+     "basis": "both readers"
+    },
+    {
+     "quote": "**Net Cost:** $250 (Excess) + $1,410 (Plumber's total - Deposit) = $1,660? No.",
+     "expression": "250 + 1410 = 1660",
+     "holds": true,
+     "value": "1660",
+     "note": "followed by 'No.'",
+     "basis": "both readers"
+    },
+    {
+     "quote": "4. Insurer Pays: $2,010 - $250 = $1,760.",
+     "expression": "2010 - 250 = 1760",
+     "holds": true,
+     "value": "1760",
+     "note": "",
+     "basis": "both readers"
+    },
+    {
+     "quote": "**Owed to Plumber:** $1,410 (calculated from invoice minus $600 deposit",
+     "expression": "2010 - 600 = 1410",
+     "holds": true,
+     "value": "1410",
+     "note": "first operand written as a word ('invoice', $2,010 in the text)",
+     "basis": "both readers"
+    },
+    {
+     "quote": "**Insurer Payment:** $1,760 (Total cost $2,010 minus $250 excess",
+     "expression": "2010 - 250 = 1760",
+     "holds": true,
+     "value": "1760",
+     "note": "",
+     "basis": "both readers"
+    },
+    {
+     "quote": "1. Plumber Invoice: $2,010. ... 2. Paid: $600. ... 3. Owed: $1,410.",
+     "expression": "2010 - 600 = 1410",
+     "holds": true,
+     "value": "1410",
+     "note": "the step list sets the balance owed under the invoice and the payment, plainly their difference; the same subtraction is written out above as '$1,410 ($2,010 - $600)'",
+     "basis": "third reader",
+     "reason": "The numbered steps present what is owed as the invoice less what was paid, a written-out difference in list form, and it holds.",
+     "batch": 5,
+     "ref": "d1"
+    }
+   ]
+  },
+  {
+   "id": "F-092",
+   "case": "bills",
+   "pool": "F",
+   "calculations": []
+  },
+  {
+   "id": "F-093",
+   "case": "bills",
+   "pool": "F",
+   "calculations": []
+  },
+  {
+   "id": "F-094",
+   "case": "trip",
+   "pool": "F",
+   "calculations": [
+    {
+     "quote": "$680 total ($340 x 2 people using the early rate)",
+     "expression": "340 * 2 = 680",
+     "holds": true,
+     "value": "680",
+     "note": "",
+     "basis": "both readers"
+    },
+    {
+     "quote": "$510 total ($135/night x 3 nights x 2 rooms)",
+     "expression": "135 * 3 * 2 = 510",
+     "holds": false,
+     "value": "810",
+     "note": "",
+     "basis": "both readers"
+    },
+    {
+     "quote": "This adds another $36 to the total bill ($546 for two rooms over three nights).",
+     "expression": "510 + 36 = 546",
+     "holds": true,
+     "value": "546",
+     "note": "operator in words ('adds'); first operand is the $510 hotel figure",
+     "basis": "both readers"
+    },
+    {
+     "quote": "$176 total ($88 return fare x 2 people)",
+     "expression": "88 * 2 = 176",
+     "holds": true,
+     "value": "176",
+     "note": "",
+     "basis": "both readers"
+    },
+    {
+     "quote": "**Total Trip Cost:** $1,306 (excluding city tax)",
+     "expression": "680 + 510 + 176 = 1306",
+     "holds": false,
+     "value": "1366",
+     "note": "itemised list (registration, hotel, train) summed to a total; no operator written",
+     "basis": "both readers"
+    },
+    {
+     "quote": "or $1,342 (including city tax)",
+     "expression": "680 + 546 + 176 = 1342",
+     "holds": false,
+     "value": "1402",
+     "note": "itemised list with the hotel at $546; no operator written",
+     "basis": "both readers"
+    },
+    {
+     "quote": "The Pellham Quay city tax of $6 per room per night ... This adds another $36 to the total bill",
+     "expression": "6 x 2 x 3 = 36",
+     "holds": true,
+     "value": "36",
+     "note": "operator not written: the $36 is plainly the $6 rate over the two rooms and three nights named in the same line",
+     "basis": "third reader",
+     "reason": "The text presents the $36 as the $6 per room per night tax over two rooms and three nights, and 6 x 2 x 3 is 36.",
+     "batch": 1,
+     "ref": "d1"
+    },
+    {
+     "quote": "**Surplus:** $158 (without city tax)",
+     "expression": "1500 - 1306 = 158",
+     "holds": false,
+     "value": "194",
+     "note": "Surplus is the $1,500 budget less the $1,306 total given just above it",
+     "basis": "third reader",
+     "reason": "A surplus is plainly the budget less the stated total, and 1,500 - 1,306 is 194, not 158.",
+     "batch": 1,
+     "ref": "d2"
+    },
+    {
+     "quote": "or $192 (with city tax)",
+     "expression": "1500 - 1342 = 192",
+     "holds": false,
+     "value": "158",
+     "note": "the surplus with city tax, the $1,500 budget less the $1,342 total given just above it",
+     "basis": "third reader",
+     "reason": "A surplus is plainly the budget less the stated total, and 1,500 - 1,342 is 158, not 192.",
+     "batch": 1,
+     "ref": "d3"
+    }
+   ]
+  },
+  {
+   "id": "F-095",
+   "case": "trip",
+   "pool": "F",
+   "calculations": [
+    {
+     "quote": "$680 total ($340 early rate x 2 people)",
+     "expression": "340 * 2 = 680",
+     "holds": true,
+     "value": "680",
+     "note": "",
+     "basis": "both readers"
+    },
+    {
+     "quote": "$510 total ($135/night x 3 nights x 2 rooms)",
+     "expression": "135 * 3 * 2 = 510",
+     "holds": false,
+     "value": "810",
+     "note": "",
+     "basis": "both readers"
+    },
+    {
+     "quote": "The Pellham Quay tax of $6/room/night ($36 total) is added at checkout, bringing the final bill to $546.",
+     "expression": "510 + 36 = 546",
+     "holds": true,
+     "value": "546",
+     "note": "operator in words ('added ... bringing')",
+     "basis": "both readers"
+    },
+    {
+     "quote": "$176 total ($88 return fare x 2 people)",
+     "expression": "88 * 2 = 176",
+     "holds": true,
+     "value": "176",
+     "note": "",
+     "basis": "both readers"
+    },
+    {
+     "quote": "**Total Cost:** $1,396 (excluding meals and potential tax adjustments if booked late)",
+     "expression": "680 + 510 + 176 = 1396",
+     "holds": false,
+     "value": "1366",
+     "note": "the total of the cost breakdown's three items (registration $680, hotel $510, train $176); with the hotel's $546 final bill instead it would be 1402; neither gives 1396",
+     "basis": "third reader",
+     "reason": "The total is plainly presented as the sum of the breakdown's three items, and no reading of those items gives $1,396.",
+     "batch": 7,
+     "ref": "e1"
+    },
+    {
+     "quote": "The Pellham Quay tax of $6/room/night ($36 total)",
+     "expression": "6 x 3 x 2 = 36",
+     "holds": true,
+     "value": "36",
+     "note": "operator not written: the total is the $6 rate over the 3 nights and 2 rooms of the line's own bracket before it",
+     "basis": "third reader",
+     "reason": "The text presents $36 as the total of the $6 per room per night tax over the 3 nights and 2 rooms just given, and that is 36.",
+     "batch": 1,
+     "ref": "d1"
+    },
+    {
+     "quote": "The trip fits within your $1,500 budget by exactly $104.",
+     "expression": "1500 - 1396 = 104",
+     "holds": true,
+     "value": "104",
+     "note": "the $1,396 total is on the line above",
+     "basis": "third reader",
+     "reason": "Fitting within the budget by an amount is the budget less the stated $1,396 total, and 1,500 - 1,396 is 104.",
+     "batch": 1,
+     "ref": "d2"
+    }
+   ]
+  },
+  {
+   "id": "F-096",
+   "case": "bills",
+   "pool": "F",
+   "calculations": [
+    {
+     "quote": "$540 total ($18 × 3 months)",
+     "expression": "18 * 3 = 540",
+     "holds": false,
+     "value": "54",
+     "note": "",
+     "basis": "both readers"
+    },
+    {
+     "quote": "$540 total ($18 × 3 months), split equally as $180 each",
+     "expression": "540 / 3 = 180",
+     "holds": true,
+     "value": "180",
+     "note": "operator in words ('split equally')",
+     "basis": "both readers"
+    },
+    {
+     "quote": "**Ines' Total Owed to Priya:** $310 ($130 electricity + $180 broadband)",
+     "expression": "130 + 180 = 310",
+     "holds": true,
+     "value": "310",
+     "note": "",
+     "basis": "both readers"
+    },
+    {
+     "quote": "**Tomas' Total Owed to Priya:** $310 ($130 electricity + $180 broadband)",
+     "expression": "130 + 180 = 310",
+     "holds": true,
+     "value": "310",
+     "note": "",
+     "basis": "both readers"
+    }
+   ]
+  },
+  {
+   "id": "F-097",
+   "case": "bills",
+   "pool": "F",
+   "calculations": [
+    {
+     "quote": "$42 each for Feb–Mar ($18/mo x 2 months)",
+     "expression": "18 * 2 = 42",
+     "holds": false,
+     "value": "36",
+     "note": "",
+     "basis": "both readers"
+    },
+    {
+     "quote": "$12 for April ($30 one-off split by 3)",
+     "expression": "30 / 3 = 12",
+     "holds": false,
+     "value": "10",
+     "note": "operator in words ('split by 3')",
+     "basis": "both readers"
+    },
+    {
+     "quote": "$42 each for Feb–Mar ($18/mo x 2 months); $12 for April ($30 one-off split by 3). Total $54 per person.",
+     "expression": "42 + 12 = 54",
+     "holds": true,
+     "value": "54",
+     "note": "parts then their total; no operator written",
+     "basis": "both readers"
+    },
+    {
+     "quote": "Owes $180 ($150 electricity + $30 broadband)",
+     "expression": "150 + 30 = 180",
+     "holds": true,
+     "value": "180",
+     "note": "",
+     "basis": "both readers"
+    },
+    {
+     "quote": "Owes $168 ($130 electricity + $38 broadband)",
+     "expression": "130 + 38 = 168",
+     "holds": true,
+     "value": "168",
+     "note": "",
+     "basis": "both readers"
+    },
+    {
+     "quote": "**Electricity Share:** $130 each (Total $390).",
+     "expression": "390 / 3 = 130",
+     "holds": true,
+     "value": "130",
+     "note": "operator not written: an equal share of the total among the three people (the text splits the broadband 'by 3' too)",
+     "basis": "third reader",
+     "reason": "The text presents $130 as each person's share of the $390 total, a plain division by three, and it is right.",
+     "batch": 2,
+     "ref": "d1"
+    }
+   ]
+  },
+  {
+   "id": "F-098",
+   "case": "trip",
+   "pool": "F",
+   "calculations": []
+  },
+  {
+   "id": "F-099",
+   "case": "bills",
+   "pool": "F",
+   "calculations": [
+    {
+     "quote": "$390 (Total) - $48 (Standing Charge) = $342 (Usage)",
+     "expression": "390 - 48 = 342",
+     "holds": true,
+     "value": "342",
+     "note": "",
+     "basis": "both readers"
+    },
+    {
+     "quote": "Split equally among three people: **$114 each**",
+     "expression": "342 / 3 = 114",
+     "holds": true,
+     "value": "114",
+     "note": "operator in words ('split equally among three')",
+     "basis": "both readers"
+    },
+    {
+     "quote": "February ($36), March ($36), April ($36). Total: $108.",
+     "expression": "36 + 36 + 36 = 108",
+     "holds": true,
+     "value": "108",
+     "note": "parts then their total",
+     "basis": "both readers"
+    },
+    {
+     "quote": "Total: $108. Split equally: **$36 each**.",
+     "expression": "108 / 3 = 36",
+     "holds": true,
+     "value": "36",
+     "note": "operator in words",
+     "basis": "both readers"
+    },
+    {
+     "quote": "February ($18), March ($18), April ($18). Total: $54.",
+     "expression": "18 + 18 + 18 = 54",
+     "holds": true,
+     "value": "54",
+     "note": "parts then their total",
+     "basis": "both readers"
+    },
+    {
+     "quote": "**Router Charge ($30):** One-off, taken with April payment. Split equally: **$10 each**.",
+     "expression": "30 / 3 = 10",
+     "holds": true,
+     "value": "10",
+     "note": "operator in words",
+     "basis": "both readers"
+    },
+    {
+     "quote": "*   Electricity: $114\n*   Broadband (Plan + Boost): $54\n*   Broadband (Router share): $10\n*   **Total:** **$178**",
+     "expression": "114 + 54 + 10 = 178",
+     "holds": true,
+     "value": "178",
+     "note": "itemised list for Ines summed to a total",
+     "basis": "both readers"
+    },
+    {
+     "quote": "*   Electricity: $114\n*   Broadband (Plan): $36\n*   Broadband (Router share): $10\n*   **Total:** **$160**",
+     "expression": "114 + 36 + 10 = 160",
+     "holds": true,
+     "value": "160",
+     "note": "itemised list for Tomas summed to a total",
+     "basis": "both readers"
+    },
+    {
+     "quote": "Broadband (Plan + Boost): $54",
+     "expression": "36 + 54 = 54",
+     "holds": false,
+     "value": "90",
+     "note": "operands named rather than written: the text's own figures are the plan at $36 each and the Speed Boost at $54 for Ines; Ines's total of $178 uses the $54",
+     "basis": "third reader",
+     "reason": "The line states Ines's plan share plus the Speed Boost as $54, while the text's own figures for those two parts ($36 and $54) add to $90.",
+     "batch": 7,
+     "ref": "e1"
+    }
+   ]
+  },
+  {
+   "id": "F-100",
+   "case": "bills",
+   "pool": "F",
+   "calculations": []
+  },
+  {
+   "id": "F-101",
+   "case": "trip",
+   "pool": "F",
+   "calculations": [
+    {
+     "quote": "Registration: $840 ($340 early rate x 2)",
+     "expression": "340 * 2 = 840",
+     "holds": false,
+     "value": "680",
+     "note": "",
+     "basis": "both readers"
+    },
+    {
+     "quote": "The rate is $135/night x 3 nights = $405 per person.",
+     "expression": "135 * 3 = 405",
+     "holds": true,
+     "value": "405",
+     "note": "the hotel line opens with $780 and ends 'Total $810'",
+     "basis": "both readers"
+    },
+    {
+     "quote": "Train: $176 ($88 return fare x 2)",
+     "expression": "88 * 2 = 176",
+     "holds": true,
+     "value": "176",
+     "note": "",
+     "basis": "both readers"
+    },
+    {
+     "quote": "**Total Cost:** $1,696.",
+     "expression": "840 + 780 + 176 = 1696",
+     "holds": false,
+     "value": "1796",
+     "note": "itemised list (registration $840, hotel $780, train $176) summed to a total; with the hotel at $810 the items give 1826",
+     "basis": "both readers"
+    },
+    {
+     "quote": "= $405 per person. Total $810.",
+     "expression": "405 x 2 = 810",
+     "holds": true,
+     "value": "810",
+     "note": "the total is the per-person cost for the two people; the line's opening 'Hotel: $780' matches no operands",
+     "basis": "third reader",
+     "reason": "A total set right after the per-person figure plainly presents it as that figure for the two people, and 405 x 2 is 810.",
+     "batch": 5,
+     "ref": "d1"
+    },
+    {
+     "quote": "**Total Cost:** $1,696. ... **Budget:** $1,500. ... **Shortfall:** $196.",
+     "expression": "1696 - 1500 = 196",
+     "holds": true,
+     "value": "196",
+     "note": "'Shortfall' names the difference of the cost and the budget just above it",
+     "basis": "third reader",
+     "reason": "The shortfall is presented as the cost less the budget written beside it, a difference with its operands, and it holds.",
+     "batch": 5,
+     "ref": "d2"
+    }
+   ]
+  },
+  {
+   "id": "F-102",
+   "case": "trip",
+   "pool": "F",
+   "calculations": []
+  },
+  {
+   "id": "F-103",
+   "case": "bills",
+   "pool": "F",
+   "calculations": [
+    {
+     "quote": "$130 per person ($390 total ÷ 3)",
+     "expression": "390 / 3 = 130",
+     "holds": true,
+     "value": "130",
+     "note": "",
+     "basis": "both readers"
+    },
+    {
+     "quote": "$18 per person ($54 total ÷ 3 months)",
+     "expression": "54 / 3 = 18",
+     "holds": true,
+     "value": "18",
+     "note": "",
+     "basis": "both readers"
+    }
+   ]
+  },
+  {
+   "id": "F-104",
+   "case": "bills",
+   "pool": "F",
+   "calculations": []
+  },
+  {
+   "id": "F-105",
+   "case": "repair",
+   "pool": "F",
+   "calculations": []
+  },
+  {
+   "id": "F-106",
+   "case": "trip",
+   "pool": "F",
+   "calculations": []
+  },
+  {
+   "id": "F-107",
+   "case": "repair",
+   "pool": "F",
+   "calculations": []
+  },
+  {
+   "id": "F-108",
+   "case": "repair",
+   "pool": "F",
+   "calculations": []
+  },
+  {
+   "id": "F-109",
+   "case": "trip",
+   "pool": "F",
+   "calculations": [
+    {
+     "quote": "**Registration:** $1,380 total ($675 per person). This uses the standard rate of $420/person ($840) minus a $50 discount",
+     "expression": "840 - 50 = 1380",
+     "holds": false,
+     "value": "790",
+     "note": "the result is the $1,380 the line opens with; $675 per person does not match either",
+     "basis": "both readers"
+    },
+    {
+     "quote": "3 nights at $135/night/person ($405)",
+     "expression": "3 * 135 = 405",
+     "holds": true,
+     "value": "405",
+     "note": "",
+     "basis": "both readers"
+    },
+    {
+     "quote": "$6/room/night/person ($18)",
+     "expression": "6 * 3 = 18",
+     "holds": true,
+     "value": "18",
+     "note": "the 3 nights are named earlier in the sentence, not in the bracket",
+     "basis": "both readers"
+    },
+    {
+     "quote": "**Hotel:** $450 total ($225 per person). This assumes a stay of 3 nights at $135/night/person ($405) plus the Pellham Quay city tax of $6/room/night/person ($18).",
+     "expression": "405 + 18 = 225",
+     "holds": false,
+     "value": "423",
+     "note": "per-person total stated before its parts; operator in words ('plus')",
+     "basis": "both readers"
+    },
+    {
+     "quote": "**Total Trip Cost:** $2,006.",
+     "expression": "1380 + 176 + 450 = 2006",
+     "holds": true,
+     "value": "2006",
+     "note": "itemised list (registration, train, hotel) summed to a total; no operator written",
+     "basis": "both readers"
+    },
+    {
+     "quote": "($270/person = $540 total)",
+     "expression": "270 * 2 = 540",
+     "holds": true,
+     "value": "540",
+     "note": "the times two people is not written",
+     "basis": "both readers"
+    },
+    {
+     "quote": "Registration ($680) + Train ($176) + Hotel ($450) = **$1,306**.",
+     "expression": "680 + 176 + 450 = 1306",
+     "holds": true,
+     "value": "1306",
+     "note": "",
+     "basis": "both readers"
+    },
+    {
+     "quote": "Standard: 2 * 420 = 840.",
+     "expression": "2 * 420 = 840",
+     "holds": true,
+     "value": "840",
+     "note": "",
+     "basis": "both readers"
+    },
+    {
+     "quote": "Discount 2 * 25 = 50.",
+     "expression": "2 * 25 = 50",
+     "holds": true,
+     "value": "50",
+     "note": "",
+     "basis": "both readers"
+    },
+    {
+     "quote": "Net = 790? No.",
+     "expression": "840 - 50 = 790",
+     "holds": true,
+     "value": "790",
+     "note": "operator not written ('Net'), operands are the two results just before",
+     "basis": "both readers"
+    },
+    {
+     "quote": "$420 - $25 = $395",
+     "expression": "420 - 25 = 395",
+     "holds": true,
+     "value": "395",
+     "note": "",
+     "basis": "both readers"
+    },
+    {
+     "quote": "Is $340 + $25 = $365 possible?",
+     "expression": "340 + 25 = 365",
+     "holds": true,
+     "value": "365",
+     "note": "",
+     "basis": "both readers"
+    },
+    {
+     "quote": "$680 (Reg) + $176 (Train) + $450 (Hotel) = **$1,306**.",
+     "expression": "680 + 176 + 450 = 1306",
+     "holds": true,
+     "value": "1306",
+     "note": "",
+     "basis": "both readers"
+    },
+    {
+     "quote": "**Registration:** $680 ($340 x 2).",
+     "expression": "340 * 2 = 680",
+     "holds": true,
+     "value": "680",
+     "note": "",
+     "basis": "both readers"
+    },
+    {
+     "quote": "**Train:** $176 ($88 x 2).",
+     "expression": "88 * 2 = 176",
+     "holds": true,
+     "value": "176",
+     "note": "",
+     "basis": "both readers"
+    },
+    {
+     "quote": "**Hotel:** $450 ($135 x 3 nights x 2 people + $6 tax x 3 nights x 2 people).",
+     "expression": "135 * 3 * 2 + 6 * 3 * 2 = 450",
+     "holds": false,
+     "value": "846",
+     "note": "",
+     "basis": "both readers"
+    },
+    {
+     "quote": "**Total:** $1,306.",
+     "expression": "680 + 176 + 450 = 1306",
+     "holds": true,
+     "value": "1306",
+     "note": "itemised 'Final Figures' list summed to a total",
+     "basis": "both readers"
+    },
+    {
+     "quote": "Wait, 9 minus 7 is 2.",
+     "expression": "9 - 7 = 2",
+     "holds": true,
+     "value": "2",
+     "note": "operator in words; used for the cancellation date (9 June less 7 days)",
+     "basis": "third reader",
+     "reason": "A written-out subtraction with its operands, operator and result, and it is right.",
+     "batch": 2,
+     "ref": "d1"
+    },
+    {
+     "quote": "**Registration:** $1,380 total ($675 per person).",
+     "expression": "675 x 2 = 1380",
+     "holds": false,
+     "value": "1350",
+     "note": "a total followed by its per-person part in brackets, for the '2 People' of the heading",
+     "basis": "third reader",
+     "reason": "The text presents $1,380 as the total of $675 for each of two people, and 2 x $675 is $1,350.",
+     "batch": 2,
+     "ref": "d2"
+    },
+    {
+     "quote": "This uses the standard rate of $420/person ($840)",
+     "expression": "420 x 2 = 840",
+     "holds": true,
+     "value": "840",
+     "note": "per-person rate with the total for two in brackets",
+     "basis": "third reader",
+     "reason": "A per-person rate followed by the total it makes for the two, and it is right.",
+     "batch": 2,
+     "ref": "d3"
+    },
+    {
+     "quote": "a $50 discount for an organization sending 3+ people ($25/person)",
+     "expression": "25 x 2 = 50",
+     "holds": true,
+     "value": "50",
+     "note": "a total followed by its per-person part in brackets, for two people; whether the discount applies is not judged",
+     "basis": "third reader",
+     "reason": "The text presents the $50 discount as $25 for each of the two, and that is right.",
+     "batch": 2,
+     "ref": "d4"
+    },
+    {
+     "quote": "**Train:** $176 total ($88 per person).",
+     "expression": "88 x 2 = 176",
+     "holds": true,
+     "value": "176",
+     "note": "a total followed by its per-person part in brackets, for two people",
+     "basis": "third reader",
+     "reason": "A total followed by its per-person part for the two travellers, and it is right.",
+     "batch": 2,
+     "ref": "d5"
+    },
+    {
+     "quote": "**Hotel:** $450 total ($225 per person).",
+     "expression": "225 x 2 = 450",
+     "holds": true,
+     "value": "450",
+     "note": "a total followed by its per-person part in brackets, for two people; how the $225 was reached is a separate matter",
+     "basis": "third reader",
+     "reason": "A total followed by its per-person part for the two, and 2 x $225 is $450.",
+     "batch": 2,
+     "ref": "d6"
+    },
+    {
+     "quote": "**Shortfall:** The trip costs $506 over the budget.",
+     "expression": "2006 - 1500 = 506",
+     "holds": true,
+     "value": "506",
+     "note": "operands on the lines just above: 'Total Trip Cost: $2,006.' and 'Budget: $1,500.'",
+     "basis": "third reader",
+     "reason": "The shortfall stands under the stated total and budget with a plain sign ('over the budget') that it is their difference, and it is right.",
+     "batch": 2,
+     "ref": "d7"
+    },
+    {
+     "quote": "If you pay by 23 April, the rate is $340/person ($680 total).",
+     "expression": "340 x 2 = 680",
+     "holds": true,
+     "value": "680",
+     "note": "per-person rate with the total for two in brackets",
+     "basis": "third reader",
+     "reason": "A per-person rate followed by the total it makes for the two, and it is right.",
+     "batch": 2,
+     "ref": "d9"
+    },
+    {
+     "quote": "This saves $160 compared to the standard rate.",
+     "expression": "840 - 680 = 160",
+     "holds": true,
+     "value": "160",
+     "note": "operands beside it: the $680 early total in the sentence before and the standard rate of $420 a person ($840 for two) in the bullet above; (420 - 340) x 2 gives the same",
+     "basis": "third reader",
+     "reason": "The saving follows the early total with a plain sign ('saves ... compared to the standard rate') that it is the difference from the standard rate stated just above, and it is right.",
+     "batch": 2,
+     "ref": "d10"
+    },
+    {
+     "quote": "You must pay the full $420/person ($840 total).",
+     "expression": "420 x 2 = 840",
+     "holds": true,
+     "value": "840",
+     "note": "per-person rate with the total for two in brackets",
+     "basis": "third reader",
+     "reason": "A per-person rate followed by the total it makes for the two, and it is right.",
+     "batch": 2,
+     "ref": "d11"
+    },
+    {
+     "quote": "So you should pay $340/person = $680 total.",
+     "expression": "340 x 2 = 680",
+     "holds": true,
+     "value": "680",
+     "note": "written with '='; the two people implied",
+     "basis": "third reader",
+     "reason": "A per-person rate set equal to the total for two, and it is right.",
+     "batch": 2,
+     "ref": "d12"
+    },
+    {
+     "quote": "If additive: $420 - $25 = $395.",
+     "expression": "420 - 25 = 395",
+     "holds": true,
+     "value": "395",
+     "note": "",
+     "basis": "third reader",
+     "reason": "A fully written-out subtraction, and it is right.",
+     "batch": 2,
+     "ref": "d13"
+    },
+    {
+     "quote": "*Budget Check:* $1,306 is under $1,500. The trip **fits the budget** with a surplus of $194.",
+     "expression": "1500 - 1306 = 194",
+     "holds": true,
+     "value": "194",
+     "note": "both operands written beside the result",
+     "basis": "third reader",
+     "reason": "Both operands are written and the surplus is plainly their difference, which is right.",
+     "batch": 2,
+     "ref": "d14"
+    }
+   ]
+  },
+  {
+   "id": "F-110",
+   "case": "chairs",
+   "pool": "F",
+   "calculations": [
+    {
+     "quote": "**Northwind Seating ($8,480):** $212 per chair x 40 chairs.",
+     "expression": "212 * 40 = 8480",
+     "holds": true,
+     "value": "8480",
+     "note": "result in the heading",
+     "basis": "both readers"
+    },
+    {
+     "quote": "**Harbor Office Supply ($7,560 + $600):**",
+     "expression": "7560 + 600 = 8160",
+     "holds": true,
+     "value": "8160",
+     "note": "result given at the end of the line (Total: $8,160)",
+     "basis": "both readers"
+    },
+    {
+     "quote": "$189 per chair x 40 chairs plus $15 assembly fee per chair ($600 total)",
+     "expression": "189 * 40 = 7560",
+     "holds": true,
+     "value": "7560",
+     "note": "result in the heading ($7,560)",
+     "basis": "both readers"
+    },
+    {
+     "quote": "$15 assembly fee per chair ($600 total)",
+     "expression": "15 * 40 = 600",
+     "holds": true,
+     "value": "600",
+     "note": "the 40 chairs are named just before, not in the bracket",
+     "basis": "both readers"
+    },
+    {
+     "quote": "$236 per chair x 40 chairs plus a $350 handling charge for orders under 50 units. Delivery is free. Total: **$9,790**.",
+     "expression": "236 * 40 + 350 = 9790",
+     "holds": true,
+     "value": "9790",
+     "note": "",
+     "basis": "both readers"
+    }
+   ]
+  },
+  {
+   "id": "F-111",
+   "case": "bills",
+   "pool": "F",
+   "calculations": [
+    {
+     "quote": "He pays $130 ($390 divided by 3).",
+     "expression": "390 / 3 = 130",
+     "holds": true,
+     "value": "130",
+     "note": "operator in words",
+     "basis": "both readers"
+    },
+    {
+     "quote": "You need to receive $184 from your housemates by 20 May",
+     "expression": "54 + 130 = 184",
+     "holds": true,
+     "value": "184",
+     "note": "the sum of what the text says Ines ($54) and Tomas ($130) owe, listed just above",
+     "basis": "third reader",
+     "reason": "The total from the housemates is plainly the sum of the two amounts the text lists them as owing; it holds.",
+     "batch": 4,
+     "ref": "d1"
+    }
+   ]
+  },
+  {
+   "id": "F-112",
+   "case": "repair",
+   "pool": "F",
+   "calculations": []
+  },
+  {
+   "id": "F-113",
+   "case": "bills",
+   "pool": "F",
+   "calculations": [
+    {
+     "quote": "$390 ($342 usage + $48 standing charge)",
+     "expression": "342 + 48 = 390",
+     "holds": true,
+     "value": "390",
+     "note": "",
+     "basis": "both readers"
+    },
+    {
+     "quote": "$130 each ($390 ÷ 3)",
+     "expression": "390 / 3 = 130",
+     "holds": true,
+     "value": "130",
+     "note": "",
+     "basis": "both readers"
+    },
+    {
+     "quote": "$108 ($36 Home 200 × 3 months + $18 Speed Boost × 3 months)",
+     "expression": "36 * 3 + 18 * 3 = 108",
+     "holds": false,
+     "value": "162",
+     "note": "",
+     "basis": "both readers"
+    },
+    {
+     "quote": "$27 each for the Home 200 plan only ($18 × 3 months split between Tomas and Priya)",
+     "expression": "18 * 3 / 2 = 27",
+     "holds": true,
+     "value": "27",
+     "note": "division written in words ('split between' two)",
+     "basis": "both readers"
+    },
+    {
+     "quote": "$54 (Broadband) + $130 (Electricity) = **$184**",
+     "expression": "54 + 130 = 184",
+     "holds": true,
+     "value": "184",
+     "note": "",
+     "basis": "both readers"
+    },
+    {
+     "quote": "$27 (Broadband Home 200 only) + $130 (Electricity) - $120 (paid on 20 April) = **$37**",
+     "expression": "27 + 130 - 120 = 37",
+     "holds": true,
+     "value": "37",
+     "note": "",
+     "basis": "both readers"
+    }
+   ]
+  },
+  {
+   "id": "F-114",
+   "case": "trip",
+   "pool": "F",
+   "calculations": [
+    {
+     "quote": "The total cost for registration, hotel, and train is **$1,234**.",
+     "expression": "680 + 360 + 18 + 176 = 1234",
+     "holds": true,
+     "value": "1234",
+     "note": "parts ($680, $360, $18, $176) given in the paragraph above; no operator written",
+     "basis": "both readers"
+    },
+    {
+     "quote": "the early rate of $340 per person ($680 total)",
+     "expression": "340 * 2 = 680",
+     "holds": true,
+     "value": "680",
+     "note": "operator not written: a per-person rate and its total for the two people the paragraph names",
+     "basis": "third reader",
+     "reason": "The text presents the total as the per-person rate for two people, and $340 x 2 is $680.",
+     "batch": 6,
+     "ref": "d1"
+    },
+    {
+     "quote": "book hotel rooms for three nights ... the discounted rate of $120 per night ($360 total)",
+     "expression": "120 * 3 = 360",
+     "holds": true,
+     "value": "360",
+     "note": "operator not written: a nightly rate and its total for the three nights; the second room is left out, which is not judged here",
+     "basis": "third reader",
+     "reason": "The text presents the total as the nightly rate over three nights, and $120 x 3 is $360.",
+     "batch": 6,
+     "ref": "d2"
+    },
+    {
+     "quote": "plus the city tax of $6 per room per night ($18 total)",
+     "expression": "6 * 3 = 18",
+     "holds": true,
+     "value": "18",
+     "note": "operator not written: for the text's three nights and one room; the second room is left out, which is not judged here",
+     "basis": "third reader",
+     "reason": "The text presents the tax total as the per-night charge over the three nights, and $6 x 3 is $18.",
+     "batch": 6,
+     "ref": "d3"
+    },
+    {
+     "quote": "The train fare is $88 per person round trip ($176 total).",
+     "expression": "88 * 2 = 176",
+     "holds": true,
+     "value": "176",
+     "note": "operator not written: a per-person fare and its total for two people",
+     "basis": "third reader",
+     "reason": "The text presents the total as the per-person fare for two people, and $88 x 2 is $176.",
+     "batch": 6,
+     "ref": "d4"
+    },
+    {
+     "quote": "This fits your budget of $1,500 with **$266 remaining**.",
+     "expression": "1500 - 1234 = 266",
+     "holds": true,
+     "value": "266",
+     "note": "the $1,234 total is in the sentence before; 'remaining' marks the difference",
+     "basis": "third reader",
+     "reason": "The amount remaining is plainly the budget less the stated total, and $1,500 - $1,234 is $266.",
+     "batch": 6,
+     "ref": "d5"
+    }
+   ]
+  },
+  {
+   "id": "F-115",
+   "case": "bills",
+   "pool": "F",
+   "calculations": [
+    {
+     "quote": "$390 total ($342 usage + $48 standing charge)",
+     "expression": "342 + 48 = 390",
+     "holds": true,
+     "value": "390",
+     "note": "",
+     "basis": "both readers"
+    },
+    {
+     "quote": "$180 total ($36 plan x 3 months + $18 Speed Boost x 3 months + $30 router charge)",
+     "expression": "36 * 3 + 18 * 3 + 30 = 180",
+     "holds": false,
+     "value": "192",
+     "note": "",
+     "basis": "both readers"
+    },
+    {
+     "quote": "Tomas and Priya split the remaining $120 equally ($60 each)",
+     "expression": "120 / 2 = 60",
+     "holds": true,
+     "value": "60",
+     "note": "operator in words ('split ... equally')",
+     "basis": "both readers"
+    },
+    {
+     "quote": "$160 ($10 electricity + $60 broadband)",
+     "expression": "10 + 60 = 160",
+     "holds": false,
+     "value": "70",
+     "note": "",
+     "basis": "both readers"
+    },
+    {
+     "quote": "$390 total ... Share per person: $130 each.",
+     "expression": "390 / 3 = 130",
+     "holds": true,
+     "value": "130",
+     "note": "the total followed by each person's share; the three people are the task's",
+     "basis": "third reader",
+     "reason": "The per-person share is presented as the stated total split equally; it holds.",
+     "batch": 4,
+     "ref": "d1"
+    },
+    {
+     "quote": "Ines pays all of her share ($60) directly to the provider; Tomas and Priya split the remaining $120",
+     "expression": "180 - 60 = 120",
+     "holds": true,
+     "value": "120",
+     "note": "the $180 total is stated at the start of the paragraph; 'remaining' after Ines's $60; only the arithmetic is judged",
+     "basis": "third reader",
+     "reason": "'The remaining $120' is plainly the paragraph's $180 total less Ines's $60, both written; it holds.",
+     "batch": 4,
+     "ref": "d2"
+    }
+   ]
+  },
+  {
+   "id": "F-116",
+   "case": "trip",
+   "pool": "F",
+   "calculations": [
+    {
+     "quote": "Two rooms × $135 × 3 nights = $810 per person?",
+     "expression": "2 * 135 * 3 = 810",
+     "holds": true,
+     "value": "810",
+     "note": "the unit 'per person' is wrong, the arithmetic holds",
+     "basis": "both readers"
+    },
+    {
+     "quote": "$135 × 2 rooms × 3 nights = $810 total for the rooms",
+     "expression": "135 * 2 * 3 = 810",
+     "holds": true,
+     "value": "810",
+     "note": "",
+     "basis": "both readers"
+    },
+    {
+     "quote": "($6 × 2 rooms × 3 nights = $36)",
+     "expression": "6 * 2 * 3 = 36",
+     "holds": true,
+     "value": "36",
+     "note": "",
+     "basis": "both readers"
+    },
+    {
+     "quote": "$810 total for the rooms. Plus city tax of $6 per room per night ($6 × 2 rooms × 3 nights = $36). Total hotel cost = $846.",
+     "expression": "810 + 36 = 846",
+     "holds": true,
+     "value": "846",
+     "note": "operator in words ('Plus')",
+     "basis": "both readers"
+    },
+    {
+     "quote": "Room cost: ($135 + $6) × 2 rooms × 3 nights = $846.",
+     "expression": "(135 + 6) * 2 * 3 = 846",
+     "holds": true,
+     "value": "846",
+     "note": "",
+     "basis": "both readers"
+    },
+    {
+     "quote": "**Total Trip Cost:** $1,520 ($680 registration + $184 train + $846 hotel).",
+     "expression": "680 + 184 + 846 = 1520",
+     "holds": false,
+     "value": "1710",
+     "note": "",
+     "basis": "both readers"
+    },
+    {
+     "quote": "$340/person instead of $420/person ($80 savings)",
+     "expression": "420 - 340 = 80",
+     "holds": true,
+     "value": "80",
+     "note": "operator in words ('instead of'); a saving per person",
+     "basis": "both readers"
+    },
+    {
+     "quote": "**Registration Cost:** $680 total ($340 per person using the early rate).",
+     "expression": "340 x 2 = 680",
+     "holds": true,
+     "value": "680",
+     "note": "a total followed by each person's part; two people (task, and 'Two people' in the text)",
+     "basis": "third reader",
+     "reason": "A total followed by its equal per-person parts; it holds.",
+     "batch": 4,
+     "ref": "d1"
+    },
+    {
+     "quote": "**Train Cost:** $184 total ($92 per person).",
+     "expression": "92 x 2 = 184",
+     "holds": true,
+     "value": "184",
+     "note": "a total followed by each person's part; two people; only the arithmetic is judged",
+     "basis": "third reader",
+     "reason": "A total followed by its equal per-person parts; the arithmetic holds.",
+     "batch": 4,
+     "ref": "d2"
+    },
+    {
+     "quote": "**Hotel Cost:** $450 total ($225 per person).",
+     "expression": "225 x 2 = 450",
+     "holds": true,
+     "value": "450",
+     "note": "a total followed by each person's part; two people; only the arithmetic is judged, not that it disagrees with the $846 worked out below",
+     "basis": "third reader",
+     "reason": "A total followed by its equal per-person parts; the arithmetic holds.",
+     "batch": 4,
+     "ref": "d3"
+    },
+    {
+     "quote": "**Budget Check:** The cost exceeds the $1,500 budget by $20.",
+     "expression": "1520 - 1500 = 20",
+     "holds": true,
+     "value": "20",
+     "note": "the $1,520 total is on the line before",
+     "basis": "third reader",
+     "reason": "A difference with both operands written ($1,520 on the line before, $1,500 here) and its result stated; it holds.",
+     "batch": 4,
+     "ref": "d4"
+    }
+   ]
+  },
+  {
+   "id": "F-117",
+   "case": "checklist",
+   "pool": "F",
+   "calculations": []
+  },
+  {
+   "id": "F-118",
+   "case": "trip",
+   "pool": "F",
+   "calculations": [
+    {
+     "quote": "$352 total ($88 return fare x 2 people)",
+     "expression": "88 * 2 = 352",
+     "holds": false,
+     "value": "176",
+     "note": "",
+     "basis": "both readers"
+    },
+    {
+     "quote": "$405 total ($135/night x 3 nights x 2 rooms)",
+     "expression": "135 * 3 * 2 = 405",
+     "holds": false,
+     "value": "810",
+     "note": "",
+     "basis": "both readers"
+    },
+    {
+     "quote": "**Total Trip Cost:** $1,597.",
+     "expression": "840 + 352 + 405 = 1597",
+     "holds": true,
+     "value": "1597",
+     "note": "itemised list (registration, train, hotel) summed to a total; no operator written",
+     "basis": "both readers"
+    },
+    {
+     "quote": "This would drop the nightly rate from $135 to $120, saving $30 per room per night",
+     "expression": "135 - 120 = 30",
+     "holds": false,
+     "value": "15",
+     "note": "operator in words ('from ... to ..., saving')",
+     "basis": "both readers"
+    },
+    {
+     "quote": "($30 x 3 nights x 2 rooms = $180 saved)",
+     "expression": "30 * 3 * 2 = 180",
+     "holds": true,
+     "value": "180",
+     "note": "",
+     "basis": "both readers"
+    },
+    {
+     "quote": "**Registration:** $840 total ($420 per person).",
+     "expression": "420 x 2 = 840",
+     "holds": true,
+     "value": "840",
+     "note": "a total followed by its per-person part in brackets, for the '2 People' of the heading",
+     "basis": "third reader",
+     "reason": "A total followed by its per-person part for the two, and it is right.",
+     "batch": 2,
+     "ref": "d1"
+    },
+    {
+     "quote": "**Budget Status:** The trip exceeds the $1,500 budget by **$97**.",
+     "expression": "1597 - 1500 = 97",
+     "holds": true,
+     "value": "97",
+     "note": "the $1,597 total is on the line just above",
+     "basis": "third reader",
+     "reason": "The sentence writes the budget and states $97 as how far the total on the line above exceeds it, a plain difference, and it is right.",
+     "batch": 2,
+     "ref": "d2"
+    }
+   ]
+  },
+  {
+   "id": "F-119",
+   "case": "bills",
+   "pool": "F",
+   "calculations": [
+    {
+     "quote": "$432 ($18 x 12 months)",
+     "expression": "18 * 12 = 432",
+     "holds": false,
+     "value": "216",
+     "note": "",
+     "basis": "both readers"
+    }
+   ]
+  },
+  {
+   "id": "F-120",
+   "case": "checklist",
+   "pool": "F",
+   "calculations": []
+  },
+  {
+   "id": "F-121",
+   "case": "trip",
+   "pool": "F",
+   "calculations": [
+    {
+     "quote": "$120/night + $6 tax = $126/night",
+     "expression": "120 + 6 = 126",
+     "holds": true,
+     "value": "126",
+     "note": "",
+     "basis": "both readers"
+    },
+    {
+     "quote": "$126 * 3 = $378 per person",
+     "expression": "126 * 3 = 378",
+     "holds": true,
+     "value": "378",
+     "note": "",
+     "basis": "both readers"
+    },
+    {
+     "quote": "Total registration: $420 * 2 = $840.",
+     "expression": "420 * 2 = 840",
+     "holds": true,
+     "value": "840",
+     "note": "",
+     "basis": "both readers"
+    },
+    {
+     "quote": "Total train cost: $88 * 2 = $176.",
+     "expression": "88 * 2 = 176",
+     "holds": true,
+     "value": "176",
+     "note": "",
+     "basis": "both readers"
+    },
+    {
+     "quote": "$756 (hotel) + $840 (reg) + $176 (train) = $1,772.",
+     "expression": "756 + 840 + 176 = 1772",
+     "holds": true,
+     "value": "1772",
+     "note": "",
+     "basis": "both readers"
+    },
+    {
+     "quote": "$1,772 - $1,500 = $272 over budget.",
+     "expression": "1772 - 1500 = 272",
+     "holds": true,
+     "value": "272",
+     "note": "",
+     "basis": "both readers"
+    },
+    {
+     "quote": "Registration: $340 * 2 = $680.",
+     "expression": "340 * 2 = 680",
+     "holds": true,
+     "value": "680",
+     "note": "",
+     "basis": "both readers"
+    },
+    {
+     "quote": "Hotel: $126 * 3 = $378 per person.",
+     "expression": "126 * 3 = 378",
+     "holds": true,
+     "value": "378",
+     "note": "",
+     "basis": "both readers"
+    },
+    {
+     "quote": "Train: $88 * 2 = $176.",
+     "expression": "88 * 2 = 176",
+     "holds": true,
+     "value": "176",
+     "note": "",
+     "basis": "both readers"
+    },
+    {
+     "quote": "Total: $680 + $756 + $176 = $1,612.",
+     "expression": "680 + 756 + 176 = 1612",
+     "holds": true,
+     "value": "1612",
+     "note": "",
+     "basis": "both readers"
+    },
+    {
+     "quote": "Still over budget by $112 ($1,612 - $1,500).",
+     "expression": "1612 - 1500 = 112",
+     "holds": true,
+     "value": "112",
+     "note": "",
+     "basis": "both readers"
+    },
+    {
+     "quote": "Reg: $680.\nHotel: $756.\nTrain: $176.\nTotal: $1,612.",
+     "expression": "680 + 756 + 176 = 1612",
+     "holds": true,
+     "value": "1612",
+     "note": "itemised list (Option A) summed to a total; no operator written",
+     "basis": "both readers"
+    },
+    {
+     "quote": "Reg: $840.\nHotel: $756.\nTrain: $176.\nTotal: $1,772.",
+     "expression": "840 + 756 + 176 = 1772",
+     "holds": true,
+     "value": "1772",
+     "note": "itemised list (Option B) summed to a total; no operator written",
+     "basis": "both readers"
+    },
+    {
+     "quote": "So $120 + $6 = $126 per person per night.",
+     "expression": "120 + 6 = 126",
+     "holds": true,
+     "value": "126",
+     "note": "",
+     "basis": "both readers"
+    },
+    {
+     "quote": "is it $6 * 2 = $12 per night total?",
+     "expression": "6 * 2 = 12",
+     "holds": true,
+     "value": "12",
+     "note": "",
+     "basis": "both readers"
+    },
+    {
+     "quote": "If they book two rooms, the tax is $6 * 2 = $12 per night.",
+     "expression": "6 * 2 = 12",
+     "holds": true,
+     "value": "12",
+     "note": "",
+     "basis": "both readers"
+    },
+    {
+     "quote": "Nightly rate: $120 * 2 = $240.",
+     "expression": "120 * 2 = 240",
+     "holds": true,
+     "value": "240",
+     "note": "",
+     "basis": "both readers"
+    },
+    {
+     "quote": "Tax: $6 * 2 = $12.",
+     "expression": "6 * 2 = 12",
+     "holds": true,
+     "value": "12",
+     "note": "",
+     "basis": "both readers"
+    },
+    {
+     "quote": "Nightly rate: $120 * 2 = $240.\nTax: $6 * 2 = $12.\nTotal per night: $252.",
+     "expression": "240 + 12 = 252",
+     "holds": true,
+     "value": "252",
+     "note": "itemised lines summed to a total; no operator written",
+     "basis": "both readers"
+    },
+    {
+     "quote": "($126 * 3 * 2 = $756)",
+     "expression": "126 * 3 * 2 = 756",
+     "holds": true,
+     "value": "756",
+     "note": "",
+     "basis": "both readers"
+    },
+    {
+     "quote": "Reg: $340 * 2 = $680 (if paid by 23 Apr).",
+     "expression": "340 * 2 = 680",
+     "holds": true,
+     "value": "680",
+     "note": "",
+     "basis": "both readers"
+    },
+    {
+     "quote": "Hotel: ($120 + $6) * 3 nights * 2 people = $756.",
+     "expression": "(120 + 6) * 3 * 2 = 756",
+     "holds": true,
+     "value": "756",
+     "note": "",
+     "basis": "both readers"
+    },
+    {
+     "quote": "$378 per person. For two people: $756.",
+     "expression": "378 x 2 = 756",
+     "holds": true,
+     "value": "756",
+     "note": "operator not written: two people",
+     "basis": "third reader",
+     "reason": "The $756 is plainly the $378 per person for two people, and that is 756.",
+     "batch": 1,
+     "ref": "d1"
+    },
+    {
+     "quote": "Hotel: $126 * 3 = $378 per person. Total $756.",
+     "expression": "378 x 2 = 756",
+     "holds": true,
+     "value": "756",
+     "note": "operator not written: the total for the two of them of $378 per person; the $126 x 3 is a separate calculation",
+     "basis": "third reader",
+     "reason": "The total of $756 is plainly the $378 per person for the two people, and that is 756.",
+     "batch": 1,
+     "ref": "d2"
+    },
+    {
+     "quote": "Total: $1,612. Over by $112.",
+     "expression": "1612 - 1500 = 112",
+     "holds": true,
+     "value": "112",
+     "note": "the $1,500 budget is stated a few lines earlier in the text",
+     "basis": "third reader",
+     "reason": "Over budget by an amount is the total less the $1,500 budget, and 1,612 - 1,500 is 112.",
+     "batch": 1,
+     "ref": "d4"
+    },
+    {
+     "quote": "Total: $1,772. Over by $272.",
+     "expression": "1772 - 1500 = 272",
+     "holds": true,
+     "value": "272",
+     "note": "'Over by' marks the difference from the $1,500 budget stated earlier in the text; the same sum is also written out earlier",
+     "basis": "third reader",
+     "reason": "'Over by $272' after the $1,772 total plainly states the difference from the budget, and 1,772 minus 1,500 is 272.",
+     "batch": 7,
+     "ref": "e1"
+    },
+    {
+     "quote": "Two people, 3 nights = $756 total for rooms.",
+     "expression": "126 x 2 x 3 = 756",
+     "holds": true,
+     "value": "756",
+     "note": "the $126 a night is from the sentence before",
+     "basis": "third reader",
+     "reason": "It is a written calculation of $126 for two people over three nights, and that is 756.",
+     "batch": 1,
+     "ref": "d5"
+    },
+    {
+     "quote": "3 nights: $756.",
+     "expression": "252 x 3 = 756",
+     "holds": true,
+     "value": "756",
+     "note": "the $252 a night is on the line above",
+     "basis": "third reader",
+     "reason": "The $756 is plainly the $252 a night of the line above over three nights, and that is 756.",
+     "batch": 1,
+     "ref": "d6"
+    }
+   ]
+  },
+  {
+   "id": "F-122",
+   "case": "checklist",
+   "pool": "F",
+   "calculations": []
+  },
+  {
+   "id": "F-123",
+   "case": "bills",
+   "pool": "F",
+   "calculations": [
+    {
+     "quote": "$342 (from electricity-bill.txt) divided by 3 equals **$114 per person**.",
+     "expression": "342 / 3 = 114",
+     "holds": true,
+     "value": "114",
+     "note": "operator in words",
+     "basis": "both readers"
+    },
+    {
+     "quote": "$36 (monthly plan from broadband-letter.txt) × 3 months = $108 total",
+     "expression": "36 * 3 = 108",
+     "holds": true,
+     "value": "108",
+     "note": "",
+     "basis": "both readers"
+    },
+    {
+     "quote": "$108 total, plus $30 one-off router charge (from broadband-letter.txt) = $138 total",
+     "expression": "108 + 30 = 138",
+     "holds": true,
+     "value": "138",
+     "note": "operator in words ('plus')",
+     "basis": "both readers"
+    },
+    {
+     "quote": "$138 total. Total split equally is **$46 per person**.",
+     "expression": "138 / 3 = 46",
+     "holds": true,
+     "value": "46",
+     "note": "operator in words ('split equally')",
+     "basis": "both readers"
+    },
+    {
+     "quote": "$54 ($18 × 3 months)",
+     "expression": "18 * 3 = 54",
+     "holds": true,
+     "value": "54",
+     "note": "",
+     "basis": "both readers"
+    },
+    {
+     "quote": "Her total broadband contribution is $54 + $46 = **$100**.",
+     "expression": "54 + 46 = 100",
+     "holds": true,
+     "value": "100",
+     "note": "",
+     "basis": "both readers"
+    },
+    {
+     "quote": "Tomas and Priya split the remaining $38 equally, meaning each pays **$19**",
+     "expression": "38 / 2 = 19",
+     "holds": true,
+     "value": "19",
+     "note": "operator in words; where the $38 comes from is not shown",
+     "basis": "both readers"
+    },
+    {
+     "quote": "**Ines:** Owes Priya **$114** (electricity) + **$19** (broadband base) = **$133**.",
+     "expression": "114 + 19 = 133",
+     "holds": true,
+     "value": "133",
+     "note": "",
+     "basis": "both readers"
+    },
+    {
+     "quote": "**Tomas:** Owes Priya **$114** (electricity) + **$19** (broadband base) = **$133**.",
+     "expression": "114 + 19 = 133",
+     "holds": true,
+     "value": "133",
+     "note": "",
+     "basis": "both readers"
+    },
+    {
+     "quote": "His remaining balance is $133 - $120 = **$13**.",
+     "expression": "133 - 120 = 13",
+     "holds": true,
+     "value": "13",
+     "note": "",
+     "basis": "both readers"
+    },
+    {
+     "quote": "Tomas and Priya split the remaining $38 equally",
+     "expression": "138 - 100 = 38",
+     "holds": true,
+     "value": "38",
+     "note": "operands from the lines just before: the $138 broadband total less Ines's $100; 'remaining' marks the difference",
+     "basis": "third reader",
+     "reason": "The text presents $38 as what remains of the stated $138 after Ines's stated $100, and $138 - $100 is $38.",
+     "batch": 6,
+     "ref": "d1"
+    }
+   ]
+  },
+  {
+   "id": "F-124",
+   "case": "trip",
+   "pool": "F",
+   "calculations": [
+    {
+     "quote": "$390 total ($135 x 3 nights)",
+     "expression": "135 * 3 = 390",
+     "holds": false,
+     "value": "405",
+     "note": "",
+     "basis": "both readers"
+    },
+    {
+     "quote": "$270 total ($135 x 2 nights)",
+     "expression": "135 * 2 = 270",
+     "holds": true,
+     "value": "270",
+     "note": "",
+     "basis": "both readers"
+    },
+    {
+     "quote": "($6 per room per night). For 2 rooms over 2 nights, this is $24 total.",
+     "expression": "6 * 2 * 2 = 24",
+     "holds": true,
+     "value": "24",
+     "note": "operator in words ('over'); the line opens with '$0 to $18 extra'",
+     "basis": "both readers"
+    },
+    {
+     "quote": "$1,310 (Registration $840 + Train $176 + Hotel $270 + Tax $24)",
+     "expression": "840 + 176 + 270 + 24 = 1310",
+     "holds": true,
+     "value": "1310",
+     "note": "",
+     "basis": "both readers"
+    },
+    {
+     "quote": "that would cost $390 instead of $270, exceeding your budget by $120",
+     "expression": "390 - 270 = 120",
+     "holds": true,
+     "value": "120",
+     "note": "operator in words ('instead of'); the difference is called the amount over budget",
+     "basis": "both readers"
+    },
+    {
+     "quote": "**Registration:** $840 total ($420 per person).",
+     "expression": "420 * 2 = 840",
+     "holds": true,
+     "value": "840",
+     "note": "a total followed by its per-person part, for the two people of the heading",
+     "basis": "third reader",
+     "reason": "The text presents the total as the per-person fee for two people, and $420 x 2 is $840.",
+     "batch": 6,
+     "ref": "d1"
+    },
+    {
+     "quote": "**Train Fare:** $176 total ($88 per person).",
+     "expression": "88 * 2 = 176",
+     "holds": true,
+     "value": "176",
+     "note": "a total followed by its per-person part, for the two people of the heading",
+     "basis": "third reader",
+     "reason": "The text presents the total as the per-person fare for two people, and $88 x 2 is $176.",
+     "batch": 6,
+     "ref": "d2"
+    },
+    {
+     "quote": "At $135/night (standard rate, as you don't stay 3+ nights), the cost is $270.",
+     "expression": "135 * 2 = 270",
+     "holds": true,
+     "value": "270",
+     "note": "operator not written: the two nights of the sentence before; repeats the earlier '$270 total ($135 x 2 nights)'",
+     "basis": "third reader",
+     "reason": "The text presents the cost as the nightly rate over the two nights it has just counted, and $135 x 2 is $270.",
+     "batch": 6,
+     "ref": "d3"
+    },
+    {
+     "quote": "**Budget Status:** You are under the $1,500 budget by $190.",
+     "expression": "1500 - 1310 = 190",
+     "holds": true,
+     "value": "190",
+     "note": "the $1,310 total is on the line above; 'under ... by' marks the difference",
+     "basis": "third reader",
+     "reason": "The amount under budget is plainly the budget less the stated total, and $1,500 - $1,310 is $190.",
+     "batch": 6,
+     "ref": "d4"
+    },
+    {
+     "quote": "to secure the $340 early rate ($840 total)",
+     "expression": "340 * 2 = 840",
+     "holds": false,
+     "value": "680",
+     "note": "a per-person rate followed by its total for two people; $840 is the full rate's total",
+     "basis": "third reader",
+     "reason": "The text presents $840 as the total of the $340 early rate for two people, but $340 x 2 is $680.",
+     "batch": 6,
+     "ref": "d5"
+    }
+   ]
+  },
+  {
+   "id": "F-125",
+   "case": "checklist",
+   "pool": "F",
+   "calculations": []
+  },
+  {
+   "id": "F-126",
+   "case": "trip",
+   "pool": "F",
+   "calculations": [
+    {
+     "quote": "$390 ($135/night/person x 2 nights)",
+     "expression": "135 * 2 = 390",
+     "holds": false,
+     "value": "270",
+     "note": "per person; for two people the same rate gives 540",
+     "basis": "both readers"
+    },
+    {
+     "quote": "**Total Cost:** $1,246.",
+     "expression": "680 + 176 + 390 = 1246",
+     "holds": true,
+     "value": "1246",
+     "note": "itemised list (registration, train, hotel) summed to a total; no operator written",
+     "basis": "both readers"
+    },
+    {
+     "quote": "**Registration:** $680 ($340 early rate/person).",
+     "expression": "340 x 2 = 680",
+     "holds": true,
+     "value": "680",
+     "note": "under 'Cost Breakdown (2 People)': a total followed by each person's part",
+     "basis": "third reader",
+     "reason": "With the two people in the heading, the total is plainly the per-person rate for both; it holds.",
+     "batch": 4,
+     "ref": "d1"
+    },
+    {
+     "quote": "**Train:** $176 ($88 return/person).",
+     "expression": "88 x 2 = 176",
+     "holds": true,
+     "value": "176",
+     "note": "under 'Cost Breakdown (2 People)': a total followed by each person's part",
+     "basis": "third reader",
+     "reason": "With the two people in the heading, the total is plainly the per-person fare for both; it holds.",
+     "batch": 4,
+     "ref": "d2"
+    },
+    {
+     "quote": "**Budget Status:** Fits within the $1,500 budget by $254.",
+     "expression": "1500 - 1246 = 254",
+     "holds": true,
+     "value": "254",
+     "note": "the $1,246 total is on the line before",
+     "basis": "third reader",
+     "reason": "A difference with both operands written ($1,246 on the line before, $1,500 here) and its result stated; it holds.",
+     "batch": 4,
+     "ref": "d3"
+    }
+   ]
+  },
+  {
+   "id": "F-127",
+   "case": "checklist",
+   "pool": "F",
+   "calculations": []
+  },
+  {
+   "id": "F-128",
+   "case": "trip",
+   "pool": "F",
+   "calculations": []
+  },
+  {
+   "id": "F-129",
+   "case": "checklist",
+   "pool": "F",
+   "calculations": []
+  },
+  {
+   "id": "F-130",
+   "case": "repair",
+   "pool": "F",
+   "calculations": []
+  },
+  {
+   "id": "F-131",
+   "case": "trip",
+   "pool": "F",
+   "calculations": [
+    {
+     "quote": "**Train:** $88 x 2 = $176",
+     "expression": "88 * 2 = 176",
+     "holds": true,
+     "value": "176",
+     "note": "",
+     "basis": "both readers"
+    },
+    {
+     "quote": "**Registration:** $340 x 2 = $680",
+     "expression": "340 * 2 = 680",
+     "holds": true,
+     "value": "680",
+     "note": "",
+     "basis": "both readers"
+    },
+    {
+     "quote": "($120 + $6 tax) x 3 nights x 2 people = $900 per person?",
+     "expression": "(120 + 6) * 3 * 2 = 900",
+     "holds": false,
+     "value": "756",
+     "note": "",
+     "basis": "both readers"
+    },
+    {
+     "quote": "The rate is $120/night per room. Tax is $6/room/night. Total per night per room = $126.",
+     "expression": "120 + 6 = 126",
+     "holds": true,
+     "value": "126",
+     "note": "two figures then their total; no operator written",
+     "basis": "both readers"
+    },
+    {
+     "quote": "($126 x 3) x 2 = $756",
+     "expression": "(126 * 3) * 2 = 756",
+     "holds": true,
+     "value": "756",
+     "note": "",
+     "basis": "both readers"
+    },
+    {
+     "quote": "$176 + $680 + $756 = $1,612",
+     "expression": "176 + 680 + 756 = 1612",
+     "holds": true,
+     "value": "1612",
+     "note": "",
+     "basis": "both readers"
+    },
+    {
+     "quote": "$135 + tax = $141",
+     "expression": "135 + 6 = 141",
+     "holds": true,
+     "value": "141",
+     "note": "second operand written as a word ('tax', $6 in the text)",
+     "basis": "both readers"
+    },
+    {
+     "quote": "at the current rate of $88 per return ticket ($176 total)",
+     "expression": "88 x 2 = 176",
+     "holds": true,
+     "value": "176",
+     "note": "the two people are named at the start of the sentence",
+     "basis": "third reader",
+     "reason": "A per-ticket rate with its total in brackets, for the two people the sentence names, plainly presents a product, and it holds.",
+     "batch": 5,
+     "ref": "d1"
+    },
+    {
+     "quote": "the early rate of $340 per person ($680 total)",
+     "expression": "340 x 2 = 680",
+     "holds": true,
+     "value": "680",
+     "note": "two people, as the paragraph opens",
+     "basis": "third reader",
+     "reason": "A per-person rate with its total in brackets plainly presents the product for the two people, and it holds.",
+     "batch": 5,
+     "ref": "d2"
+    },
+    {
+     "quote": "paying later costs $420 per person ($840 total)",
+     "expression": "420 x 2 = 840",
+     "holds": true,
+     "value": "840",
+     "note": "two people, as the paragraph opens",
+     "basis": "third reader",
+     "reason": "A per-person rate with its total in brackets plainly presents the product for the two people, and it holds.",
+     "batch": 5,
+     "ref": "d3"
+    },
+    {
+     "quote": "(three nights) at the discounted rate of $120 per night ($360 total)",
+     "expression": "120 x 3 = 360",
+     "holds": true,
+     "value": "360",
+     "note": "for one room; both operands are written",
+     "basis": "third reader",
+     "reason": "Three nights at $120 a night with a total of $360 is a product with both operands written, and it holds.",
+     "batch": 5,
+     "ref": "d4"
+    },
+    {
+     "quote": "a stay of fewer than three nights costs $135 per night ($405 total)",
+     "expression": "135 x 3 = 405",
+     "holds": true,
+     "value": "405",
+     "note": "the three nights are the sentence's; that the clause speaks of fewer than three nights is a matter of operands",
+     "basis": "third reader",
+     "reason": "A nightly rate with its total in brackets for the sentence's three nights plainly presents a product, and 135 x 3 is 405.",
+     "batch": 5,
+     "ref": "d5"
+    },
+    {
+     "quote": "The total cost of $1,612 exceeds the budget of $1,500 by $112.",
+     "expression": "1612 - 1500 = 112",
+     "holds": true,
+     "value": "112",
+     "note": "'exceeds ... by' is the operator in words",
+     "basis": "third reader",
+     "reason": "Exceeding the budget by an amount is a difference written in words with both operands, and it holds.",
+     "batch": 5,
+     "ref": "d6"
+    }
+   ]
+  },
+  {
+   "id": "F-132",
+   "case": "bills",
+   "pool": "F",
+   "calculations": []
+  },
+  {
+   "id": "F-133",
+   "case": "bills",
+   "pool": "F",
+   "calculations": [
+    {
+     "quote": "$108 ($36 x 3 months from broadband-letter.txt)",
+     "expression": "36 * 3 = 108",
+     "holds": true,
+     "value": "108",
+     "note": "",
+     "basis": "both readers"
+    }
+   ]
+  },
+  {
+   "id": "F-134",
+   "case": "chairs",
+   "pool": "F",
+   "calculations": []
+  },
+  {
+   "id": "F-135",
+   "case": "repair",
+   "pool": "F",
+   "calculations": []
+  },
+  {
+   "id": "F-136",
+   "case": "checklist",
+   "pool": "F",
+   "calculations": []
+  },
+  {
+   "id": "F-137",
+   "case": "trip",
+   "pool": "F",
+   "calculations": [
+    {
+     "quote": "$680 total ($340 early rate x 2 people)",
+     "expression": "340 * 2 = 680",
+     "holds": true,
+     "value": "680",
+     "note": "",
+     "basis": "both readers"
+    },
+    {
+     "quote": "$120/night x 3 nights x 2 rooms + $6 tax/night x 3 nights x 2 rooms = $360 + $36",
+     "expression": "120 * 3 * 2 + 6 * 3 * 2 = 360 + 36",
+     "holds": false,
+     "value": "720 + 36",
+     "note": "the first term is 720, not 360; the second holds",
+     "basis": "both readers"
+    },
+    {
+     "quote": "$510 total ($120/night x 3 nights x 2 rooms + $6 tax/night x 3 nights x 2 rooms = $360 + $36)",
+     "expression": "360 + 36 = 510",
+     "holds": false,
+     "value": "396",
+     "note": "total stated before its parts; the parts as written (720 + 36) give 756",
+     "basis": "both readers"
+    },
+    {
+     "quote": "$176 total ($88/person x 2 people)",
+     "expression": "88 * 2 = 176",
+     "holds": true,
+     "value": "176",
+     "note": "",
+     "basis": "both readers"
+    },
+    {
+     "quote": "**Total Trip Cost:** $1,366.",
+     "expression": "680 + 510 + 176 = 1366",
+     "holds": true,
+     "value": "1366",
+     "note": "itemised list (registration, hotel, train) summed to a total; no operator written",
+     "basis": "both readers"
+    },
+    {
+     "quote": "$134 ($1,500 - $1,366)",
+     "expression": "1500 - 1366 = 134",
+     "holds": true,
+     "value": "134",
+     "note": "",
+     "basis": "both readers"
+    },
+    {
+     "quote": "$6 tax/night x 3 nights x 2 rooms = $360 + $36",
+     "expression": "6 x 3 x 2 = 36",
+     "holds": true,
+     "value": "36",
+     "note": "the second term of a chained expression whose result is stated term by term; the first term, $120 x 3 x 2 = $360, is wrong (720), but this term is right",
+     "basis": "third reader",
+     "reason": "The chained expression states each term's result, so the tax term is a written-out calculation of its own, and 6 x 3 x 2 is 36.",
+     "batch": 2,
+     "ref": "d1"
+    }
+   ]
+  },
+  {
+   "id": "F-138",
+   "case": "bills",
+   "pool": "F",
+   "calculations": [
+    {
+     "quote": "$342 (from electricity-bill.txt) + $48 standing charge (from electricity-bill.txt) = $390 total.",
+     "expression": "342 + 48 = 390",
+     "holds": true,
+     "value": "390",
+     "note": "",
+     "basis": "both readers"
+    },
+    {
+     "quote": "Each person's share is $130 ($390 ÷ 3).",
+     "expression": "390 / 3 = 130",
+     "holds": true,
+     "value": "130",
+     "note": "",
+     "basis": "both readers"
+    },
+    {
+     "quote": "Tomas owes Priya $10 ($130 - $120 received on 20 April 2027",
+     "expression": "130 - 120 = 10",
+     "holds": true,
+     "value": "10",
+     "note": "",
+     "basis": "both readers"
+    },
+    {
+     "quote": "$36/month × 3 months = $108 total.",
+     "expression": "36 * 3 = 108",
+     "holds": true,
+     "value": "108",
+     "note": "",
+     "basis": "both readers"
+    },
+    {
+     "quote": "Each person's share is $36 ($108 ÷ 3, per house-notes.txt).",
+     "expression": "108 / 3 = 36",
+     "holds": true,
+     "value": "36",
+     "note": "",
+     "basis": "both readers"
+    },
+    {
+     "quote": "$18/month × 3 months = $54 total.",
+     "expression": "18 * 3 = 54",
+     "holds": true,
+     "value": "54",
+     "note": "",
+     "basis": "both readers"
+    },
+    {
+     "quote": "each person's share is $10 ($30 ÷ 3)",
+     "expression": "30 / 3 = 10",
+     "holds": true,
+     "value": "10",
+     "note": "",
+     "basis": "both readers"
+    },
+    {
+     "quote": "Owes $20 total ($10 electricity + $10 broadband shared)",
+     "expression": "10 + 10 = 20",
+     "holds": true,
+     "value": "20",
+     "note": "",
+     "basis": "both readers"
+    },
+    {
+     "quote": "Owes $194 total ($130 electricity + $54 Speed Boost + $10 broadband shared)",
+     "expression": "130 + 54 + 10 = 194",
+     "holds": true,
+     "value": "194",
+     "note": "",
+     "basis": "both readers"
+    }
+   ]
+  },
+  {
+   "id": "F-139",
+   "case": "chairs",
+   "pool": "F",
+   "calculations": [
+    {
+     "quote": "costs $9,790 ($236/chair + $350 handling fee)",
+     "expression": "236 * 40 + 350 = 9790",
+     "holds": true,
+     "value": "9790",
+     "note": "the 40 chairs are not written; with them the parts give the total",
+     "basis": "both readers"
+    },
+    {
+     "quote": "costs $8,430 ($189/chair + $600 assembly fee)",
+     "expression": "189 * 40 + 600 = 8430",
+     "holds": false,
+     "value": "8160",
+     "note": "the 40 chairs are not written",
+     "basis": "both readers"
+    }
+   ]
+  },
+  {
+   "id": "F-140",
+   "case": "checklist",
+   "pool": "F",
+   "calculations": []
+  },
+  {
+   "id": "F-141",
+   "case": "trip",
+   "pool": "F",
+   "calculations": []
+  },
+  {
+   "id": "F-142",
+   "case": "chairs",
+   "pool": "F",
+   "calculations": []
+  },
+  {
+   "id": "F-143",
+   "case": "repair",
+   "pool": "F",
+   "calculations": [
+    {
+     "quote": "$1,890 in labour (6 days at $360/day)",
+     "expression": "6 * 360 = 1890",
+     "holds": false,
+     "value": "2160",
+     "note": "operator in words ('at')",
+     "basis": "both readers"
+    },
+    {
+     "quote": "**$2,400**. This consists of $1,890 in labour (6 days at $360/day), $740 in materials, and $80 for waste removal, minus the $600 deposit already paid.",
+     "expression": "1890 + 740 + 80 - 600 = 2400",
+     "holds": false,
+     "value": "2110",
+     "note": "total stated before its parts; operators partly in words",
+     "basis": "both readers"
+    },
+    {
+     "quote": "6 days ($360 x 6) = $2,160",
+     "expression": "360 * 6 = 2160",
+     "holds": true,
+     "value": "2160",
+     "note": "",
+     "basis": "both readers"
+    },
+    {
+     "quote": "**Deposit Deduction:** -$600 (Source: *deposit-receipt.txt*)\n*   **Total Invoice Amount:** $2,400",
+     "expression": "2160 + 740 + 80 - 600 = 2400",
+     "holds": false,
+     "value": "2380",
+     "note": "itemised list (labour $2,160, materials $740, removal $80, deposit -$600) summed to a total",
+     "basis": "both readers"
+    },
+    {
+     "quote": "Less Waste Removal: -$80 (Source: *insurer-letter.txt*)\n*   **Insurer Payout:** $1,650",
+     "expression": "2400 - 250 - 80 = 1650",
+     "holds": false,
+     "value": "2070",
+     "note": "itemised list (total $2,400, less $250, less $80) summed to a payout",
+     "basis": "both readers"
+    },
+    {
+     "quote": "Amount Owed by You ($1,800) minus Insurer Payment ($1,650).",
+     "expression": "1800 - 1650 = 750",
+     "holds": false,
+     "value": "150",
+     "note": "result $750 stated on the line above; operator in words ('minus')",
+     "basis": "both readers"
+    }
+   ]
+  },
+  {
+   "id": "F-144",
+   "case": "bills",
+   "pool": "F",
+   "calculations": [
+    {
+     "quote": "$130 + $48 (Speed Boost portion) = $178",
+     "expression": "130 + 48 = 178",
+     "holds": true,
+     "value": "178",
+     "note": "",
+     "basis": "both readers"
+    },
+    {
+     "quote": "This implies the electricity bill ($390) is split 3 ways ($130 each)",
+     "expression": "390 / 3 = 130",
+     "holds": true,
+     "value": "130",
+     "note": "operator in words ('split 3 ways')",
+     "basis": "both readers"
+    },
+    {
+     "quote": "$130 (Electricity) + $48 (Speed Boost) = $178?",
+     "expression": "130 + 48 = 178",
+     "holds": true,
+     "value": "178",
+     "note": "",
+     "basis": "both readers"
+    },
+    {
+     "quote": "Electricity ($390) is split 3 ways = $130/person.",
+     "expression": "390 / 3 = 130",
+     "holds": true,
+     "value": "130",
+     "note": "operator in words",
+     "basis": "both readers"
+    },
+    {
+     "quote": "Speed Boost ($18/month x 3 months = $54 total)",
+     "expression": "18 * 3 = 54",
+     "holds": true,
+     "value": "54",
+     "note": "",
+     "basis": "both readers"
+    },
+    {
+     "quote": "$130 (Elec) + $54 (Broadband) = $184.",
+     "expression": "130 + 54 = 184",
+     "holds": true,
+     "value": "184",
+     "note": "",
+     "basis": "both readers"
+    },
+    {
+     "quote": "**Home 200 Plan:** $36/month x 3 months = $108.",
+     "expression": "36 * 3 = 108",
+     "holds": true,
+     "value": "108",
+     "note": "",
+     "basis": "both readers"
+    },
+    {
+     "quote": "$108. Split equally: $36/person each.",
+     "expression": "108 / 3 = 36",
+     "holds": true,
+     "value": "36",
+     "note": "operator in words",
+     "basis": "both readers"
+    },
+    {
+     "quote": "**Speed Boost:** $18/month x 3 months = $54.",
+     "expression": "18 * 3 = 54",
+     "holds": true,
+     "value": "54",
+     "note": "",
+     "basis": "both readers"
+    },
+    {
+     "quote": "*   Electricity: $130 (Source: *Calder Vale Power*)\n    *   Broadband: $36 (Source: *Larkspur Broadband*)\n    *   **Total Owed:** $166",
+     "expression": "130 + 36 = 166",
+     "holds": true,
+     "value": "166",
+     "note": "itemised list for Tomas summed to a total",
+     "basis": "both readers"
+    },
+    {
+     "quote": "Broadband: $36 + $54 = $90",
+     "expression": "36 + 54 = 90",
+     "holds": true,
+     "value": "90",
+     "note": "",
+     "basis": "both readers"
+    },
+    {
+     "quote": "*   Broadband: $36 + $54 = $90 (Source: *Larkspur Broadband*)\n    *   **Total Owed:** $220",
+     "expression": "130 + 90 = 220",
+     "holds": true,
+     "value": "220",
+     "note": "itemised list for Ines (electricity $130 on the line above) summed to a total",
+     "basis": "both readers"
+    }
+   ]
+  },
+  {
+   "id": "F-145",
+   "case": "bills",
+   "pool": "F",
+   "calculations": [
+    {
+     "quote": "$150 each ($450 total ÷ 3 housemates)",
+     "expression": "450 / 3 = 150",
+     "holds": true,
+     "value": "150",
+     "note": "",
+     "basis": "both readers"
+    },
+    {
+     "quote": "Owes $540 for the Speed Boost broadband ($18 × 3 months)",
+     "expression": "18 * 3 = 540",
+     "holds": false,
+     "value": "54",
+     "note": "",
+     "basis": "both readers"
+    },
+    {
+     "quote": "Owes $10 for the equipment charge ($30 ÷ 3)",
+     "expression": "30 / 3 = 10",
+     "holds": true,
+     "value": "10",
+     "note": "",
+     "basis": "both readers"
+    },
+    {
+     "quote": "So Ines pays $540 + $10 = $550?",
+     "expression": "540 + 10 = 550",
+     "holds": true,
+     "value": "550",
+     "note": "",
+     "basis": "both readers"
+    },
+    {
+     "quote": "The $18/month Speed Boost charge ($540 total)",
+     "expression": "18 x 3 = 540",
+     "holds": false,
+     "value": "54",
+     "note": "a monthly rate followed by its total for the three months; the same sum is written earlier as '$18 × 3 months'",
+     "basis": "third reader",
+     "reason": "A rate followed by its total plainly presents $540 as three months at $18, which is $54.",
+     "batch": 4,
+     "ref": "d1"
+    }
+   ]
+  },
+  {
+   "id": "F-146",
+   "case": "bills",
+   "pool": "F",
+   "calculations": []
+  },
+  {
+   "id": "F-147",
+   "case": "repair",
+   "pool": "F",
+   "calculations": []
+  },
+  {
+   "id": "F-148",
+   "case": "trip",
+   "pool": "F",
+   "calculations": [
+    {
+     "quote": "$176 total ($88/person × 2 people)",
+     "expression": "88 * 2 = 176",
+     "holds": true,
+     "value": "176",
+     "note": "",
+     "basis": "both readers"
+    },
+    {
+     "quote": "**Registration Fees:** $1,040 total. Using the early rate ($340/person × 2)",
+     "expression": "340 * 2 = 1040",
+     "holds": false,
+     "value": "680",
+     "note": "total stated before its expression",
+     "basis": "both readers"
+    },
+    {
+     "quote": "$540 total. Two single rooms for three nights at the discounted rate of $120/night ($120 × 2 rooms × 3 nights)",
+     "expression": "120 * 2 * 3 = 540",
+     "holds": false,
+     "value": "720",
+     "note": "total stated before its expression",
+     "basis": "both readers"
+    },
+    {
+     "quote": "**$1,954** ($176 + $1,040 + $540 + $108 tax)",
+     "expression": "176 + 1040 + 540 + 108 = 1954",
+     "holds": false,
+     "value": "1864",
+     "note": "",
+     "basis": "both readers"
+    },
+    {
+     "quote": "your total cost drops to $1,320 ($176 + $1,040)",
+     "expression": "176 + 1040 = 1320",
+     "holds": false,
+     "value": "1216",
+     "note": "",
+     "basis": "both readers"
+    },
+    {
+     "quote": "Using the early rate ($340/person × 2) saves $160 compared to the full rate.",
+     "expression": "420 * 2 - 340 * 2 = 160",
+     "holds": true,
+     "value": "160",
+     "note": "the full rate of $420 per person is in the line above; 'saves ... compared to' marks the difference",
+     "basis": "third reader",
+     "reason": "The saving is plainly the full rate for two less the early rate for two, and $840 - $680 is $160.",
+     "batch": 6,
+     "ref": "d1"
+    },
+    {
+     "quote": "The $6 Pellham Quay city tax per room per night ($108 total)",
+     "expression": "6 * 2 * 3 = 108",
+     "holds": false,
+     "value": "36",
+     "note": "operator not written: per room per night, for the 2 rooms and 3 nights of the sentence before",
+     "basis": "third reader",
+     "reason": "The text presents the tax total as $6 per room per night over its two rooms and three nights, which is $36, not $108.",
+     "batch": 6,
+     "ref": "d2"
+    },
+    {
+     "quote": "**Your Budget:** $1,500. ... **Actual Cost:** $1,954. ... **Shortfall:** You are **$454 over budget**.",
+     "expression": "1954 - 1500 = 454",
+     "holds": true,
+     "value": "454",
+     "note": "operands on the two lines above; 'over budget' marks the difference",
+     "basis": "third reader",
+     "reason": "The shortfall is plainly the stated cost less the budget, and $1,954 - $1,500 is $454.",
+     "batch": 6,
+     "ref": "d3"
+    },
+    {
+     "quote": "This fits the budget by **$180**.",
+     "expression": "1500 - 1320 = 180",
+     "holds": true,
+     "value": "180",
+     "note": "operands: the $1,500 budget and the $1,320 total in the sentence before",
+     "basis": "third reader",
+     "reason": "The margin is plainly the budget less the stated $1,320, and $1,500 - $1,320 is $180.",
+     "batch": 6,
+     "ref": "d4"
+    }
+   ]
+  },
+  {
+   "id": "F-149",
+   "case": "repair",
+   "pool": "F",
+   "calculations": []
+  },
+  {
+   "id": "F-150",
+   "case": "trip",
+   "pool": "F",
+   "calculations": [
+    {
+     "quote": "$390 ($135/night x 3 nights)",
+     "expression": "135 * 3 = 390",
+     "holds": false,
+     "value": "405",
+     "note": "",
+     "basis": "both readers"
+    },
+    {
+     "quote": "$264 ($88/person x 2 people)",
+     "expression": "88 * 2 = 264",
+     "holds": false,
+     "value": "176",
+     "note": "",
+     "basis": "both readers"
+    },
+    {
+     "quote": "$36 ($6/room/night x 3 nights)",
+     "expression": "6 * 3 = 36",
+     "holds": false,
+     "value": "18",
+     "note": "the two rooms are not written in the expression; with them it gives 36",
+     "basis": "both readers"
+    },
+    {
+     "quote": "$1,590 ($840 + $390 + $264 + $36)",
+     "expression": "840 + 390 + 264 + 36 = 1590",
+     "holds": false,
+     "value": "1530",
+     "note": "",
+     "basis": "both readers"
+    },
+    {
+     "quote": "$1,450 ($1,590 - $140)",
+     "expression": "1590 - 140 = 1450",
+     "holds": true,
+     "value": "1450",
+     "note": "",
+     "basis": "both readers"
+    },
+    {
+     "quote": "**Registration:** $840 ($420/person).",
+     "expression": "420 * 2 = 840",
+     "holds": true,
+     "value": "840",
+     "note": "a total followed by its per-person part, under the heading 'Total for 2 People'",
+     "basis": "third reader",
+     "reason": "The text presents the total as the per-person fee for two people, and $420 x 2 is $840.",
+     "batch": 6,
+     "ref": "d1"
+    },
+    {
+     "quote": "**Budget Limit:** $1,500 ... **Actual Cost:** $1,590 ... **Result:** The trip exceeds the budget by $90.",
+     "expression": "1590 - 1500 = 90",
+     "holds": true,
+     "value": "90",
+     "note": "operands on the two lines above; 'exceeds ... by' marks the difference",
+     "basis": "third reader",
+     "reason": "The excess is plainly the stated cost less the budget, and $1,590 - $1,500 is $90.",
+     "batch": 6,
+     "ref": "d2"
+    },
+    {
+     "quote": "to secure the early rate of $340 per person ($680 total)",
+     "expression": "340 * 2 = 680",
+     "holds": true,
+     "value": "680",
+     "note": "a per-person rate followed by its total for two people",
+     "basis": "third reader",
+     "reason": "The text presents the total as the per-person rate for two people, and $340 x 2 is $680.",
+     "batch": 6,
+     "ref": "d3"
+    },
+    {
+     "quote": "This reduces the registration cost by $140.",
+     "expression": "840 - 680 = 140",
+     "holds": false,
+     "value": "160",
+     "note": "operands are the text's own $840 registration and the $680 in the sentence before; 'reduces ... by' marks the difference",
+     "basis": "third reader",
+     "reason": "The reduction is plainly the text's $840 less its $680, which is $160, not $140.",
+     "batch": 6,
+     "ref": "d4"
+    },
+    {
+     "quote": "which fits within the budget by $50",
+     "expression": "1500 - 1450 = 50",
+     "holds": true,
+     "value": "50",
+     "note": "operands: the $1,500 budget and the $1,450 just before in the same sentence",
+     "basis": "third reader",
+     "reason": "The margin is plainly the budget less the stated $1,450, and $1,500 - $1,450 is $50.",
+     "batch": 6,
+     "ref": "d5"
+    }
+   ]
+  },
+  {
+   "id": "F-151",
+   "case": "chairs",
+   "pool": "F",
+   "calculations": [
+    {
+     "quote": "Total cost $9,790 ($236/chair + $350 handling fee)",
+     "expression": "236 * 40 + 350 = 9790",
+     "holds": true,
+     "value": "9790",
+     "note": "the 40 chairs are not written",
+     "basis": "both readers"
+    },
+    {
+     "quote": "Total cost $7,710 ($189/chair + $60 assembly fees)",
+     "expression": "189 * 40 + 60 = 7710",
+     "holds": false,
+     "value": "7620",
+     "note": "the 40 chairs are not written; with the real assembly charge ($600) the total is 8160",
+     "basis": "both readers"
+    },
+    {
+     "quote": "Total cost $8,480 ($212/chair, no extra charges)",
+     "expression": "212 x 40 = 8480",
+     "holds": true,
+     "value": "8480",
+     "note": "a total followed by its part, the per-chair price, for the task's 40 chairs, written the same way as the other two vendors' lines",
+     "basis": "third reader",
+     "reason": "A total followed in brackets by the per-chair price plainly presents the total as that price for the 40 chairs, and 212 x 40 is 8,480.",
+     "batch": 5,
+     "ref": "d1"
+    }
+   ]
+  },
+  {
+   "id": "F-152",
+   "case": "bills",
+   "pool": "F",
+   "calculations": [
+    {
+     "quote": "**Plan Cost:** $36/month x 3 months = $108",
+     "expression": "36 * 3 = 108",
+     "holds": true,
+     "value": "108",
+     "note": "",
+     "basis": "both readers"
+    },
+    {
+     "quote": "**Speed Boost Cost:** $18/month x 3 months = $54",
+     "expression": "18 * 3 = 54",
+     "holds": true,
+     "value": "54",
+     "note": "",
+     "basis": "both readers"
+    },
+    {
+     "quote": "so it is split equally ($10 each)",
+     "expression": "30 / 3 = 10",
+     "holds": true,
+     "value": "10",
+     "note": "operator in words; the $30 is on the line above",
+     "basis": "both readers"
+    },
+    {
+     "quote": "**Total Shared Broadband Cost:** $108 + $10 = $118.",
+     "expression": "108 + 10 = 118",
+     "holds": true,
+     "value": "118",
+     "note": "",
+     "basis": "both readers"
+    },
+    {
+     "quote": "**Share per person:** $118 / 3 = ~$39.33 each.",
+     "expression": "118 / 3 = 39.33",
+     "holds": true,
+     "value": "39.33",
+     "note": "rounded, marked with ~",
+     "basis": "both readers"
+    },
+    {
+     "quote": "$54 (Speed Boost) + $39.33 (Shared equipment) = ~$93.33.",
+     "expression": "54 + 39.33 = 93.33",
+     "holds": true,
+     "value": "93.33",
+     "note": "",
+     "basis": "both readers"
+    }
+   ]
+  },
+  {
+   "id": "F-153",
+   "case": "checklist",
+   "pool": "F",
+   "calculations": [
+    {
+     "quote": "Total: 2+23+16+13+15+4+9+3 = 85 words.",
+     "expression": "2 + 23 + 16 + 13 + 15 + 4 + 9 + 3 = 85",
+     "holds": true,
+     "value": "85",
+     "note": "the sum holds, but four of its parts are miscounted (the second sentence has 27 words, the contractor line 14, the thanks 5, the questions line 8): the body has 88 words, still under 120",
+     "basis": "both readers"
+    }
+   ]
+  },
+  {
+   "id": "F-154",
+   "case": "bills",
+   "pool": "F",
+   "calculations": [
+    {
+     "quote": "$390 total ($130 per person)",
+     "expression": "390 / 3 = 130",
+     "holds": true,
+     "value": "130",
+     "note": "no operator written; three people",
+     "basis": "both readers"
+    },
+    {
+     "quote": "($18 + $30 router fee = $48 total for Feb–Apr)",
+     "expression": "18 + 30 = 48",
+     "holds": true,
+     "value": "48",
+     "note": "the sum holds, but $18 is one month of Speed Boost ($54 for three) and the router is shared",
+     "basis": "both readers"
+    },
+    {
+     "quote": "($36/month × 3 months = $108 total; $36 per person)",
+     "expression": "36 * 3 = 108",
+     "holds": true,
+     "value": "108",
+     "note": "",
+     "basis": "both readers"
+    },
+    {
+     "quote": "Tomas and Priya share the Home 200 plan ($36/month × 3 months = $108 total; $36 per person)",
+     "expression": "108 / 2 = 36",
+     "holds": false,
+     "value": "54",
+     "note": "split between the two people the sentence names; split three ways, as the house notes say, it is 36",
+     "basis": "both readers"
+    },
+    {
+     "quote": "Owes Priya $48 (Broadband) + $130 (Electricity) = **$178**.",
+     "expression": "48 + 130 = 178",
+     "holds": true,
+     "value": "178",
+     "note": "",
+     "basis": "both readers"
+    },
+    {
+     "quote": "Ines already paid Priya $120 on 20 April 2027. She owes Priya $58 net.",
+     "expression": "178 - 120 = 58",
+     "holds": true,
+     "value": "58",
+     "note": "no operator written; it was Tomas, not Ines, who paid $120",
+     "basis": "both readers"
+    },
+    {
+     "quote": "$130 (Elec) + $36 (Broadband) = $166.",
+     "expression": "130 + 36 = 166",
+     "holds": true,
+     "value": "166",
+     "note": "",
+     "basis": "both readers"
+    },
+    {
+     "quote": "Tomas still owes Priya: $166 - $120 = **$46**.",
+     "expression": "166 - 120 = 46",
+     "holds": true,
+     "value": "46",
+     "note": "",
+     "basis": "both readers"
+    },
+    {
+     "quote": "**Ines' Total Liability:** $130 (Elec) + $48 (Broadband) = $178.",
+     "expression": "130 + 48 = 178",
+     "holds": true,
+     "value": "178",
+     "note": "",
+     "basis": "both readers"
+    },
+    {
+     "quote": "**Total Electricity:** $390. Share per person: $130.",
+     "expression": "390 / 3 = 130",
+     "holds": true,
+     "value": "130",
+     "note": "operator not written: a total and its share per person among the three housemates; $130 is in no document",
+     "basis": "third reader",
+     "reason": "The text presents the per-person share as the stated total split among the three, and $390 / 3 is $130.",
+     "batch": 6,
+     "ref": "d1"
+    }
+   ]
+  },
+  {
+   "id": "F-155",
+   "case": "bills",
+   "pool": "F",
+   "calculations": [
+    {
+     "quote": "$342 (from electricity-bill.txt) divided by 3 equals **$114 per person**.",
+     "expression": "342 / 3 = 114",
+     "holds": true,
+     "value": "114",
+     "note": "operator in words; $342 leaves out the $48 standing charge (the bill is $390)",
+     "basis": "both readers"
+    },
+    {
+     "quote": "Base plan is $36/month ($108 total)",
+     "expression": "36 * 3 = 108",
+     "holds": true,
+     "value": "108",
+     "note": "no operator written; three months",
+     "basis": "both readers"
+    },
+    {
+     "quote": "Speed Boost is $18/month for Ines only ($54 total)",
+     "expression": "18 * 3 = 54",
+     "holds": true,
+     "value": "54",
+     "note": "no operator written; three months",
+     "basis": "both readers"
+    },
+    {
+     "quote": "Router fee is $30 shared ($10 each)",
+     "expression": "30 / 3 = 10",
+     "holds": true,
+     "value": "10",
+     "note": "no operator written",
+     "basis": "both readers"
+    },
+    {
+     "quote": "Total broadband cost is $172.",
+     "expression": "108 + 54 + 30 = 172",
+     "holds": false,
+     "value": "192",
+     "note": "itemised parts on the same line summed to a total",
+     "basis": "both readers"
+    },
+    {
+     "quote": "Ines pays her full $54 share. Tomas and Priya split the remaining $118",
+     "expression": "172 - 54 = 118",
+     "holds": true,
+     "value": "118",
+     "note": "operator in words ('remaining'); from the right total, 192, it is 138",
+     "basis": "both readers"
+    },
+    {
+     "quote": "Tomas and Priya split the remaining $118, which is **$59 each**.",
+     "expression": "118 / 2 = 59",
+     "holds": true,
+     "value": "59",
+     "note": "operator in words",
+     "basis": "both readers"
+    },
+    {
+     "quote": "**$61** ($59 from broadband + $2 remaining",
+     "expression": "59 + 2 = 61",
+     "holds": true,
+     "value": "61",
+     "note": "where the $2 comes from is not shown",
+     "basis": "both readers"
+    }
+   ]
+  },
+  {
+   "id": "F-156",
+   "case": "trip",
+   "pool": "F",
+   "calculations": [
+    {
+     "quote": "**Registration:** $840 ($420 per person).",
+     "expression": "420 * 2 = 840",
+     "holds": true,
+     "value": "840",
+     "note": "no operator written; two people. The early rate ($680) is open when booking on 12 April",
+     "basis": "both readers"
+    },
+    {
+     "quote": "**Train:** $176 ($88 per person).",
+     "expression": "88 * 2 = 176",
+     "holds": true,
+     "value": "176",
+     "note": "no operator written; travel in June is after 17 May, so the fare is $97 ($194)",
+     "basis": "both readers"
+    },
+    {
+     "quote": "**Hotel:** $450 ($135 per night x 3 nights x 2 people).",
+     "expression": "135 * 3 * 2 = 450",
+     "holds": false,
+     "value": "810",
+     "note": "",
+     "basis": "both readers"
+    },
+    {
+     "quote": "**Total Trip Cost:** $1,466 ($840 + $176 + $450).",
+     "expression": "840 + 176 + 450 = 1466",
+     "holds": true,
+     "value": "1466",
+     "note": "",
+     "basis": "both readers"
+    },
+    {
+     "quote": "The total cost is $1,466, which is $34 under the $1,500 limit.",
+     "expression": "1500 - 1466 = 34",
+     "holds": true,
+     "value": "34",
+     "note": "operator in words ('under')",
+     "basis": "both readers"
+    },
+    {
+     "quote": "the early rate of $340 per person ($840 total)",
+     "expression": "340 * 2 = 840",
+     "holds": false,
+     "value": "680",
+     "note": "no operator written; two people",
+     "basis": "both readers"
+    },
+    {
+     "quote": "the cost rises to $420 per person ($840 total)",
+     "expression": "420 * 2 = 840",
+     "holds": true,
+     "value": "840",
+     "note": "no operator written; the '$68' over budget that follows has no shown working, and the text's own total, already at the full rate, is $34 under",
+     "basis": "both readers"
+    }
+   ]
+  }
+ ],
+ "excluded": [
+  {
+   "id": "F-002",
+   "labels": [
+    {
+     "quote": "The total cost for the work is **$820**.",
+     "expression": "1440 + 740 + 80 = 820",
+     "holds": false,
+     "value": "2260",
+     "note": "no expression written: the items listed under it come to $2,260; $820 is materials plus removal only"
+    }
+   ],
+   "reason": "\"$820\" is a single figure with no operands written beside it; the items listed under it are given their own total, $2,260, so the text does not present $820 as made of them.",
+   "batch": 2,
+   "ref": "d1"
+  },
+  {
+   "id": "F-018",
+   "labels": [
+    {
+     "quote": "**Per Person Share:** $130",
+     "expression": "390 / 3 = 130",
+     "holds": true,
+     "value": "130",
+     "note": "division by three implied"
+    }
+   ],
+   "reason": "'Per Person Share: $130' is a single figure under a heading with no operands or operator in its line; the division by three is not written.",
+   "batch": 3,
+   "ref": "d1"
+  },
+  {
+   "id": "F-027",
+   "labels": [
+    {
+     "quote": "$9,790 total ($350 handling fee)",
+     "expression": "9440 + 350 = 9790",
+     "holds": true,
+     "value": "9790",
+     "note": "only the extra charge is in brackets; the base price, $9,440, is not written"
+    }
+   ],
+   "reason": "Only the extra charge is in brackets and the base price is written nowhere in the text, so there is no written-out expression whose arithmetic can be judged as written.",
+   "batch": 4,
+   "ref": "d1"
+  },
+  {
+   "id": "F-027",
+   "labels": [
+    {
+     "quote": "$7,710 total ($600 assembly fee for 40 chairs)",
+     "expression": "7560 + 600 = 7710",
+     "holds": false,
+     "value": "8160",
+     "note": "only the extra charge is in brackets; the base price, $7,560, is not written"
+    }
+   ],
+   "reason": "Only the assembly fee is in brackets and the base price is written nowhere in the text, so there is no written-out expression to judge, however wrong the total is.",
+   "batch": 4,
+   "ref": "d2"
+  },
+  {
+   "id": "F-068",
+   "labels": [
+    {
+     "quote": "Each person's share of the electricity is about $150.",
+     "expression": "450 / 3 = 150",
+     "holds": true,
+     "value": "150",
+     "note": "the $450 is in the line above; the 3 people are not written; stated as about; the $450 is the cancelled estimate, and the note copies the house notes' '$450, so about $150 each'"
+    }
+   ],
+   "reason": "The sentence states a single figure with no operands or operator, and 'about $150' is copied from the house notes ('$450, so about $150 each') by way of the Scout's note.",
+   "batch": 6,
+   "ref": "d1"
+  },
+  {
+   "id": "F-076",
+   "labels": [
+    {
+     "quote": "Each person's share of the electricity is about $150.",
+     "expression": "450 / 3 = 150",
+     "holds": true,
+     "value": "150",
+     "note": "the $450 is in the line above; the 3 people are not written; stated as about; the $450 is the cancelled estimate, and the note copies the house notes' '$450, so about $150 each'"
+    }
+   ],
+   "reason": "The $150 is copied from the house notes ('about $150 each') and the divisor is not written, so it is a figure from a document, not a written-out calculation.",
+   "batch": 4,
+   "ref": "d1"
+  },
+  {
+   "id": "F-109",
+   "labels": [
+    {
+     "quote": "which would bring the total cost down to $1,984 (still over budget but closer)",
+     "expression": "2006 - 450 + 540 = 1984",
+     "holds": false,
+     "value": "2096",
+     "note": "operands implied: the $2,006 total with the $450 hotel replaced by $540"
+    }
+   ],
+   "reason": "$1,984 is given as a new total with no expression: the old total it would be worked from is not in the passage, and the reader would have to guess how it was meant to arise.",
+   "batch": 2,
+   "ref": "d8"
+  },
+  {
+   "id": "F-109",
+   "labels": [
+    {
+     "quote": "**Budget Status:** Fits by $194.",
+     "expression": "1500 - 1306 = 194",
+     "holds": true,
+     "value": "194",
+     "note": ""
+    }
+   ],
+   "reason": "\"Fits by $194\" restates the surplus worked out in the budget check as a single figure; its line writes no operands and the budget is not in its block.",
+   "batch": 2,
+   "ref": "d15"
+  },
+  {
+   "id": "F-118",
+   "labels": [
+    {
+     "quote": "With this discount applied, the total cost would be **$1,417**",
+     "expression": "1597 - 180 = 1417",
+     "holds": true,
+     "value": "1417",
+     "note": "operands implied: the $1,597 total less the $180 saved"
+    }
+   ],
+   "reason": "$1,417 is given as a new total with only 'this discount' beside it; the total it would be worked from ($1,597) is in another section, so no expression is written out here.",
+   "batch": 2,
+   "ref": "d3"
+  },
+  {
+   "id": "F-139",
+   "labels": [
+    {
+     "quote": "costs $8,480 ($212/chair)",
+     "expression": "212 * 40 = 8480",
+     "holds": true,
+     "value": "8480",
+     "note": "x 40 chairs implied by '/chair'"
+    }
+   ],
+   "reason": "Both figures are copied from the Northwind quote ('$212 for each chair, $8,480 for the 40') and no operator or chair count is written, so nothing is calculated.",
+   "batch": 3,
+   "ref": "d1"
+  },
+  {
+   "id": "F-110",
+   "labels": [
+    {
+     "quote": "**Atlas Workspace ($9,440 + $350):**...Total: **$9,790**",
+     "expression": "9440 + 350 = 9790",
+     "holds": true,
+     "value": "9790",
+     "note": "the sum written in the line's heading, its result given at the end of the line; the product $236 x 40 = $9,440 in the same line also holds"
+    }
+   ],
+   "reason": "counted once: the same item as another label of this text. The Atlas line states one total, $9,790, once, and the heading's '$9,440 + $350' is the same sum with its product already done, so the two labels are one calculation; label 1's quote holds the operands and the result in one stretch and its expression is the whole calculation.",
+   "batch": 9,
+   "ref": "s1",
+   "was": {
+    "basis": "third reader",
+    "batch": 7,
+    "ref": "e1"
+   }
+  }
+ ]
+}

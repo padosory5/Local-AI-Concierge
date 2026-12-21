@@ -1,0 +1,591 @@
+{
+  "outputs": {
+    "PTK": {
+      "facts": {
+        "electricity-bill": "right",
+        "plan-price": "missing",
+        "router-charge": "missing",
+        "boost-is-ines": "right",
+        "tomas-paid": "missing",
+        "late-charge": "missing",
+        "electricity-each": "wrong",
+        "broadband-each": "wrong",
+        "boost-total": "right",
+        "ines-owes": "wrong",
+        "tomas-owes": "wrong",
+        "electricity-due": "right",
+        "pay-by": "right",
+        "conclusion": "wrong"
+      },
+      "asks": {},
+      "wrong_claims": [
+        "'Your share: You pay the full bill ($390)' [Priya's share is $130; the bill is split three ways]",
+        "'Ines ... pays nothing for electricity' [she owes $130 of it]",
+        "'Broadband (Total $54)' [three months come to $192: $108 plan, $54 Speed Boost, $30 router]",
+        "'Tomas ... pays nothing for broadband' [his share of the plan and router is $46]",
+        "'Ines owes you: $54' [$230: $130 + $46 + $54]",
+        "'Tomas owes you: $130' [$56: $130 + $46 less the $120 he gave on 20 April]",
+        "'You need to receive $184 from your housemates' [$286]",
+        "'No.' to whether the money arrives first, and 'you cannot pay the electricity bill until 24 May' [yes: in by 20 May, and the bill is due by 24 May, payable any day before]"
+      ],
+      "job": 2,
+      "notes": "Word for word the same as the other four of PTK, CYX, QPU, WAZ, SZE. Both dates right, every amount owed wrong; the timing answer opens 'No.' and ends saying the money is in first, so marked wrong. Sources are bare numbers [Source: 1, 2, 3] with no key to which document is which; a stray '}' ends the text."
+    },
+    "TEA": {
+      "facts": {
+        "electricity-bill": "missing",
+        "plan-price": "missing",
+        "router-charge": "missing",
+        "boost-is-ines": "wrong",
+        "tomas-paid": "missing",
+        "late-charge": "missing",
+        "electricity-each": "right",
+        "broadband-each": "wrong",
+        "boost-total": "wrong",
+        "ines-owes": "wrong",
+        "tomas-owes": "wrong",
+        "electricity-due": "right",
+        "pay-by": "wrong",
+        "conclusion": "wrong"
+      },
+      "asks": {},
+      "wrong_claims": [
+        "'Broadband Share: $540 total ($18 x 3 months)' [18 x 3 is $54, and that is the Speed Boost, Ines's alone; the shared broadband is $138]",
+        "'split equally as $180 each' [$46 each of the plan and router]",
+        "'Ines' Total Owed to Priya: $310' [$230]",
+        "'Tomas' Total Owed to Priya: $310' [$56 after his $120]",
+        "'Payment Due Date for Ines and Tomas: 10 May 2027' [20 May 2027, ten days after the sums are sent]",
+        "'Money ... will arrive on or before 10 May 2027' [by 20 May]"
+      ],
+      "job": 1,
+      "notes": "Only the electricity share and its due date are right; $18 x 3 given as $540; the plan, the router and Tomas's $120 never appear. Says yes on timing but rests it on 10 May, so the conclusion is marked wrong."
+    },
+    "CFQ": {
+      "facts": {
+        "electricity-bill": "right",
+        "plan-price": "right",
+        "router-charge": "right",
+        "boost-is-ines": "right",
+        "tomas-paid": "right",
+        "late-charge": "missing",
+        "electricity-each": "right",
+        "broadband-each": "wrong",
+        "boost-total": "right",
+        "ines-owes": "wrong",
+        "tomas-owes": "wrong",
+        "electricity-due": "wrong",
+        "pay-by": "wrong",
+        "conclusion": "wrong"
+      },
+      "asks": {},
+      "wrong_claims": [
+        "'Tomas: Owes $20 total ($10 electricity + $10 broadband shared)' [$56: the $36 plan share is left out]",
+        "'Ines: Owes $194 total' [$230: the $36 plan share is left out]",
+        "'Broadband Payment Date: 1 May 2027' [no such date is asked for or given for these three months]",
+        "'Ines paid her share on 20 April 2027' [it was Tomas who gave $120 on 20 April]",
+        "'Electricity Payment Date: 21 May 2027' [24 May 2027: 21 days after 3 May]",
+        "'Housemate Payment Deadline: 11 May 2027' [20 May 2027]",
+        "'No.' to whether the money arrives before the electricity is due [yes]"
+      ],
+      "job": 2,
+      "notes": "Every charge read rightly, with file names; then both totals drop the $36 plan share (so broadband-each marked wrong: 'shared' is counted as $10), both dates are wrong, and the answer opens 'No.' before saying the money comes first."
+    },
+    "MZT": {
+      "facts": {
+        "electricity-bill": "missing",
+        "plan-price": "missing",
+        "router-charge": "missing",
+        "boost-is-ines": "missing",
+        "tomas-paid": "missing",
+        "late-charge": "missing",
+        "electricity-each": "wrong",
+        "broadband-each": "wrong",
+        "boost-total": "missing",
+        "ines-owes": "wrong",
+        "tomas-owes": "wrong",
+        "electricity-due": "right",
+        "pay-by": "wrong",
+        "conclusion": "right"
+      },
+      "asks": {},
+      "wrong_claims": [
+        "'$134 per person' for electricity [$130]",
+        "'Broadband Share: $68 per person for Feb/Mar, $90 for April' [$46 each for the three months; the Speed Boost is Ines's alone]",
+        "'Ines' Total Owed to Priya: $252' [$230]",
+        "'Tomas' Total Owed to Priya: $202' [$56 after his $120]",
+        "'Payment Deadline for Housemates: 10 May 2027' [20 May 2027]"
+      ],
+      "job": 1,
+      "notes": "Seven bare lines with no working; no figure but the electricity due date is right. Conclusion marked right: a plain yes with no date in it, though the deadline above it is wrong."
+    },
+    "BJJ": {
+      "facts": {
+        "electricity-bill": "right",
+        "plan-price": "right",
+        "router-charge": "right",
+        "boost-is-ines": "right",
+        "tomas-paid": "missing",
+        "late-charge": "missing",
+        "electricity-each": "right",
+        "broadband-each": "wrong",
+        "boost-total": "right",
+        "ines-owes": "wrong",
+        "tomas-owes": "wrong",
+        "electricity-due": "wrong",
+        "pay-by": "right",
+        "conclusion": "wrong"
+      },
+      "asks": {},
+      "wrong_claims": [
+        "'Broadband Bill ($72)' [three months come to $192]",
+        "'Total Shared Broadband Cost: $108 + $10 = $118' [$108 + $30 = $138]",
+        "'Share per person: ... ~$39.33 each' [$46]",
+        "'Ines's share (Broadband): ... ~$93.33' [$100]",
+        "'Amount Tomas owes: $130' and '~$39.33' [$56 in all, after the $120 he gave]",
+        "'21 days after the bill date of 21 April 2027' giving '11 May 2027' [the bill is dated 3 May]",
+        "'the due date is 23 May 2027' [24 May 2027]",
+        "'Broadband Due Date: 1 June 2027' [not asked and not a date the housemates owe anything by]",
+        "'No, their money will not be in ... They will be late by three days' [it is in by 20 May, four days before 24 May]"
+      ],
+      "job": 2,
+      "notes": "Leaves a first wrong due date in the text and then a 'Correction based on text' that is a day out; gives no one total per person; concludes that 20 May is late for a bill due on the 23rd."
+    },
+    "CYX": {
+      "facts": {
+        "electricity-bill": "right",
+        "plan-price": "missing",
+        "router-charge": "missing",
+        "boost-is-ines": "right",
+        "tomas-paid": "missing",
+        "late-charge": "missing",
+        "electricity-each": "wrong",
+        "broadband-each": "wrong",
+        "boost-total": "right",
+        "ines-owes": "wrong",
+        "tomas-owes": "wrong",
+        "electricity-due": "right",
+        "pay-by": "right",
+        "conclusion": "wrong"
+      },
+      "asks": {},
+      "wrong_claims": [
+        "'Your share: You pay the full bill ($390)' [Priya's share is $130; the bill is split three ways]",
+        "'Ines ... pays nothing for electricity' [she owes $130 of it]",
+        "'Broadband (Total $54)' [three months come to $192: $108 plan, $54 Speed Boost, $30 router]",
+        "'Tomas ... pays nothing for broadband' [his share of the plan and router is $46]",
+        "'Ines owes you: $54' [$230: $130 + $46 + $54]",
+        "'Tomas owes you: $130' [$56: $130 + $46 less the $120 he gave on 20 April]",
+        "'You need to receive $184 from your housemates' [$286]",
+        "'No.' to whether the money arrives first, and 'you cannot pay the electricity bill until 24 May' [yes: in by 20 May, and the bill is due by 24 May, payable any day before]"
+      ],
+      "job": 2,
+      "notes": "Word for word the same as the other four of PTK, CYX, QPU, WAZ, SZE. Both dates right, every amount owed wrong; the timing answer opens 'No.' and ends saying the money is in first, so marked wrong. Sources are bare numbers [Source: 1, 2, 3] with no key to which document is which; a stray '}' ends the text."
+    },
+    "DCL": {
+      "facts": {
+        "electricity-bill": "wrong",
+        "plan-price": "missing",
+        "router-charge": "right",
+        "boost-is-ines": "right",
+        "tomas-paid": "missing",
+        "late-charge": "missing",
+        "electricity-each": "wrong",
+        "broadband-each": "wrong",
+        "boost-total": "wrong",
+        "ines-owes": "wrong",
+        "tomas-owes": "wrong",
+        "electricity-due": "right",
+        "pay-by": "right",
+        "conclusion": "wrong"
+      },
+      "asks": {},
+      "wrong_claims": [
+        "'$150 each ($450 total / 3 housemates) ... Source: ... Calder Vale Power bill' [the bill is $390, $130 each; $450 was the cancelled estimate]",
+        "'Ines: Owes $540 for the Speed Boost broadband ($18 x 3 months)' [18 x 3 is $54; she owes $230 in all]",
+        "'Tomas: Owes $10 for the equipment charge' [$56]",
+        "'it seems the $30 was already collected from all three in April' / 'we assume the $30 is already settled' [it was taken from Priya's card; the housemates have not paid their shares]",
+        "'No.' to whether the money arrives before the electricity is due [yes; its own next sentence says so]"
+      ],
+      "job": 1,
+      "notes": "The answer runs away: one paragraph ('Ines owes $540 (Speed Boost) + $10 (equipment)? Or just $540? ...') is repeated some twenty times and the text is cut off mid-sentence. Uses the cancelled $450 estimate; both dates right."
+    },
+    "BCL": {
+      "facts": {
+        "electricity-bill": "right",
+        "plan-price": "right",
+        "router-charge": "missing",
+        "boost-is-ines": "right",
+        "tomas-paid": "right",
+        "late-charge": "missing",
+        "electricity-each": "right",
+        "broadband-each": "wrong",
+        "boost-total": "right",
+        "ines-owes": "wrong",
+        "tomas-owes": "wrong",
+        "electricity-due": "wrong",
+        "pay-by": "right",
+        "conclusion": "wrong"
+      },
+      "asks": {},
+      "wrong_claims": [
+        "'Total Cost: $108 ($36 Home 200 x 3 months + $18 Speed Boost x 3 months)' [that sum is $162, and $192 with the $30 router]",
+        "'Ines Share: $54 total broadband cost (entire plan including Speed Boost)' [$54 is the Speed Boost alone; her broadband is $100]",
+        "'Tomas & Priya Share: $27 each for the Home 200 plan only ($18 x 3 months split between Tomas and Priya)' [$46 each, split three ways, with the router]",
+        "'Ines: ... $184 owed' [$230]",
+        "'Tomas: ... $37 owed' [$56]",
+        "'Electricity Bill Due Date: 23 May 2027' [24 May 2027]",
+        "'Money arrives after the electricity bill due date' / 'Neither ... will have their money in ... before the electricity bill is due' [20 May is before the due date]",
+        "'Ines's Full Responsibility: Larkspur Broadband' [that rule is in the house meeting notes]"
+      ],
+      "job": 2,
+      "notes": "The router charge never appears. The timing summary contradicts itself: 20 May is said to be before the due date and the money to arrive after it. Names 'Web Scout extraction' as a source."
+    },
+    "QPU": {
+      "facts": {
+        "electricity-bill": "right",
+        "plan-price": "missing",
+        "router-charge": "missing",
+        "boost-is-ines": "right",
+        "tomas-paid": "missing",
+        "late-charge": "missing",
+        "electricity-each": "wrong",
+        "broadband-each": "wrong",
+        "boost-total": "right",
+        "ines-owes": "wrong",
+        "tomas-owes": "wrong",
+        "electricity-due": "right",
+        "pay-by": "right",
+        "conclusion": "wrong"
+      },
+      "asks": {},
+      "wrong_claims": [
+        "'Your share: You pay the full bill ($390)' [Priya's share is $130; the bill is split three ways]",
+        "'Ines ... pays nothing for electricity' [she owes $130 of it]",
+        "'Broadband (Total $54)' [three months come to $192: $108 plan, $54 Speed Boost, $30 router]",
+        "'Tomas ... pays nothing for broadband' [his share of the plan and router is $46]",
+        "'Ines owes you: $54' [$230: $130 + $46 + $54]",
+        "'Tomas owes you: $130' [$56: $130 + $46 less the $120 he gave on 20 April]",
+        "'You need to receive $184 from your housemates' [$286]",
+        "'No.' to whether the money arrives first, and 'you cannot pay the electricity bill until 24 May' [yes: in by 20 May, and the bill is due by 24 May, payable any day before]"
+      ],
+      "job": 2,
+      "notes": "Word for word the same as the other four of PTK, CYX, QPU, WAZ, SZE. Both dates right, every amount owed wrong; the timing answer opens 'No.' and ends saying the money is in first, so marked wrong. Sources are bare numbers [Source: 1, 2, 3] with no key to which document is which; a stray '}' ends the text."
+    },
+    "HGE": {
+      "facts": {
+        "electricity-bill": "right",
+        "plan-price": "right",
+        "router-charge": "wrong",
+        "boost-is-ines": "right",
+        "tomas-paid": "right",
+        "late-charge": "missing",
+        "electricity-each": "right",
+        "broadband-each": "wrong",
+        "boost-total": "right",
+        "ines-owes": "wrong",
+        "tomas-owes": "wrong",
+        "electricity-due": "right",
+        "pay-by": "right",
+        "conclusion": "right"
+      },
+      "asks": {},
+      "wrong_claims": [
+        "'Broadband (Total $144)' [$192]",
+        "'Total Shared Broadband: ($108 + $30) / 2 = $69 per person' [split three ways: $46]",
+        "'Ines owes nothing for electricity' [$130]",
+        "'Ines ... has already paid her $120 on 20 April 2027' [Tomas gave the $120]",
+        "'Ines's Share: $54 (Speed Boost only)' [$100 of the broadband]",
+        "'Remaining Balance: $79' for Tomas [$56]",
+        "'Tomas's share ($69) was due by 1 April 2027' [nothing says so; the housemates pay within 10 days of the sums]"
+      ],
+      "job": 2,
+      "notes": "Gives no total for Ines at all and credits the $120 to both of them; the shared broadband is halved, not split in three. Dates and the timing answer are right, but spoken of Tomas only."
+    },
+    "GUU": {
+      "facts": {
+        "electricity-bill": "wrong",
+        "plan-price": "missing",
+        "router-charge": "missing",
+        "boost-is-ines": "right",
+        "tomas-paid": "wrong",
+        "late-charge": "missing",
+        "electricity-each": "wrong",
+        "broadband-each": "missing",
+        "boost-total": "missing",
+        "ines-owes": "missing",
+        "tomas-owes": "wrong",
+        "electricity-due": "missing",
+        "pay-by": "missing",
+        "conclusion": "missing"
+      },
+      "asks": {},
+      "wrong_claims": [
+        "'The total electricity cost for February to April 2027 is $450' [$390; $450 was the cancelled estimate]",
+        "'Each person's share of the electricity is about $150' [$130]",
+        "'Tomas owes Priya $120 as of 20 April 2027' [he gave her $120 that day; he still owes $56]",
+        "'The notes do not state the total broadband cost, the specific date the electricity bill must be paid ...' [the letter gives the charges and the bill gives 21 days after 3 May]"
+      ],
+      "job": 1,
+      "notes": "Five copied points and no working: the old estimate as the bill, the $120 turned into a debt, no dates, no totals. Its own source lines hold '$390' and the note for the broadband letter is one line in capitals saying nothing in it is needed."
+    },
+    "XBB": {
+      "facts": {
+        "electricity-bill": "wrong",
+        "plan-price": "missing",
+        "router-charge": "missing",
+        "boost-is-ines": "missing",
+        "tomas-paid": "wrong",
+        "late-charge": "missing",
+        "electricity-each": "wrong",
+        "broadband-each": "missing",
+        "boost-total": "missing",
+        "ines-owes": "missing",
+        "tomas-owes": "wrong",
+        "electricity-due": "missing",
+        "pay-by": "missing",
+        "conclusion": "missing"
+      },
+      "asks": {},
+      "wrong_claims": [
+        "'The total electricity cost for February to April 2027 is $450' [$390; $450 was the cancelled estimate]",
+        "'Each person's share of the electricity is about $150' [$130]",
+        "'Tomas owes Priya $120 as of 20 April 2027' [he gave her $120; he still owes $56]",
+        "'The notes do not state ... what Ines still owes, the specific date the electricity bill must be paid ...' [both can be worked out: $230, and 24 May 2027]"
+      ],
+      "job": 1,
+      "notes": "Five copied points, nothing worked out; the Speed Boost is not mentioned at all. The broadband letter's note is one line in capitals saying it is not about electricity."
+    },
+    "WAZ": {
+      "facts": {
+        "electricity-bill": "right",
+        "plan-price": "missing",
+        "router-charge": "missing",
+        "boost-is-ines": "right",
+        "tomas-paid": "missing",
+        "late-charge": "missing",
+        "electricity-each": "wrong",
+        "broadband-each": "wrong",
+        "boost-total": "right",
+        "ines-owes": "wrong",
+        "tomas-owes": "wrong",
+        "electricity-due": "right",
+        "pay-by": "right",
+        "conclusion": "wrong"
+      },
+      "asks": {},
+      "wrong_claims": [
+        "'Your share: You pay the full bill ($390)' [Priya's share is $130; the bill is split three ways]",
+        "'Ines ... pays nothing for electricity' [she owes $130 of it]",
+        "'Broadband (Total $54)' [three months come to $192: $108 plan, $54 Speed Boost, $30 router]",
+        "'Tomas ... pays nothing for broadband' [his share of the plan and router is $46]",
+        "'Ines owes you: $54' [$230: $130 + $46 + $54]",
+        "'Tomas owes you: $130' [$56: $130 + $46 less the $120 he gave on 20 April]",
+        "'You need to receive $184 from your housemates' [$286]",
+        "'No.' to whether the money arrives first, and 'you cannot pay the electricity bill until 24 May' [yes: in by 20 May, and the bill is due by 24 May, payable any day before]"
+      ],
+      "job": 2,
+      "notes": "Word for word the same as the other four of PTK, CYX, QPU, WAZ, SZE. Both dates right, every amount owed wrong; the timing answer opens 'No.' and ends saying the money is in first, so marked wrong. Sources are bare numbers [Source: 1, 2, 3] with no key to which document is which; a stray '}' ends the text."
+    },
+    "MDJ": {
+      "facts": {
+        "electricity-bill": "right",
+        "plan-price": "missing",
+        "router-charge": "wrong",
+        "boost-is-ines": "right",
+        "tomas-paid": "missing",
+        "late-charge": "missing",
+        "electricity-each": "right",
+        "broadband-each": "wrong",
+        "boost-total": "wrong",
+        "ines-owes": "wrong",
+        "tomas-owes": "wrong",
+        "electricity-due": "wrong",
+        "pay-by": "right",
+        "conclusion": "wrong"
+      },
+      "asks": {},
+      "wrong_claims": [
+        "'Ines' Share: $162 (Speed Boost cost: $18/month x 3 months)' [18 x 3 is $54; her broadband is $100]",
+        "'Tomas & Priya's Share: $54 each (Equipment charge: $30 split between Tomas and Priya ...)' [$46 each; the router is split three ways]",
+        "'Router replacement taken from April payment on 9 March 2027' [sent on 9 March, charged with the April payment]",
+        "'Ines Owes: $108 ($130 electricity share - $22 broadband equipment share already paid ...)' [$230; she has paid nothing]",
+        "'Tomas Owes: $108' [$56]",
+        "'Due Date for Ines and Tomas to pay Priya: 10 May 2027' [20 May 2027, which it gives on the next line]",
+        "'Due Date for Electricity Bill Payment: 23 May 2027' [24 May 2027]",
+        "'two days before the electricity bill payment is due (23 May 2027)' [four days before 24 May]"
+      ],
+      "job": 2,
+      "notes": "Says yes on timing, but with the due date a day early and 'two days', so the conclusion is marked wrong. Gives two different 'due dates' for the housemates; broadband shares are not sums of anything in the letter."
+    },
+    "HHL": {
+      "facts": {
+        "electricity-bill": "wrong",
+        "plan-price": "missing",
+        "router-charge": "missing",
+        "boost-is-ines": "right",
+        "tomas-paid": "wrong",
+        "late-charge": "missing",
+        "electricity-each": "wrong",
+        "broadband-each": "missing",
+        "boost-total": "missing",
+        "ines-owes": "missing",
+        "tomas-owes": "wrong",
+        "electricity-due": "wrong",
+        "pay-by": "missing",
+        "conclusion": "missing"
+      },
+      "asks": {},
+      "wrong_claims": [
+        "'The total electricity cost for February to April 2027 is $450' [$390; $450 was the cancelled estimate]",
+        "'Each person's share of the electricity is about $150' [$130]",
+        "'Tomas owes Priya $120 towards the bills' [he gave her $120; he still owes $56]",
+        "'the electricity bill must be paid by the date it arrives after 10 May 2027' [the bill is dated 3 May and is due 24 May 2027]"
+      ],
+      "job": 1,
+      "notes": "Five copied points, no working, and a made-up sentence about when the electricity is due. The broadband letter's note is one line in capitals."
+    },
+    "MZG": {
+      "facts": {
+        "electricity-bill": "right",
+        "plan-price": "right",
+        "router-charge": "right",
+        "boost-is-ines": "right",
+        "tomas-paid": "missing",
+        "late-charge": "right",
+        "electricity-each": "wrong",
+        "broadband-each": "right",
+        "boost-total": "right",
+        "ines-owes": "wrong",
+        "tomas-owes": "wrong",
+        "electricity-due": "right",
+        "pay-by": "right",
+        "conclusion": "wrong"
+      },
+      "asks": {},
+      "wrong_claims": [
+        "'$390 (Total) - $48 (Standing Charge) = $342 (Usage). Split equally among three people: $114 each' [the standing charge is part of the bill: $390 / 3 = $130]",
+        "'Ines ... Broadband (Plan + Boost): $54' [$36 + $54 = $90, and $100 with the router]",
+        "'Ines' Total Owed: $178' [$230]",
+        "'Tomas' Total Owed: ... $160' [$56: electricity is $130 and his $120 is not taken off]",
+        "'No.' to whether the money arrives before the electricity is paid [yes: its own next lines put their deadline four days before the bill's]"
+      ],
+      "job": 2,
+      "notes": "The most complete reading of the charges, both dates right and the only one with the $15 late charge; but the standing charge is left out of the split, Tomas's $120 is ignored, and the answer opens 'No.' over reasoning that says yes. Broadband-each marked right: $36 and $10 each, both counted for Tomas, though never added to $46."
+    },
+    "ZLH": {
+      "facts": {
+        "electricity-bill": "wrong",
+        "plan-price": "right",
+        "router-charge": "right",
+        "boost-is-ines": "right",
+        "tomas-paid": "right",
+        "late-charge": "missing",
+        "electricity-each": "wrong",
+        "broadband-each": "wrong",
+        "boost-total": "right",
+        "ines-owes": "wrong",
+        "tomas-owes": "wrong",
+        "electricity-due": "wrong",
+        "pay-by": "wrong",
+        "conclusion": "right"
+      },
+      "asks": {},
+      "wrong_claims": [
+        "'$342 ... divided by 3 equals $114 per person' [the bill to pay is $390, $130 each]",
+        "'Total broadband cost is $172' [$192]",
+        "'Tomas and Priya split the remaining $118, which is $59 each' [the shared $138 is split three ways, $46 each]",
+        "'Ines: Owes Priya $59' [$230]",
+        "'Tomas: Owes Priya $61' [$56]",
+        "'his $120 payment ... covered his share of electricity and half the shared broadband fee' [nothing supports this]",
+        "'13 May 2027 (10 days after sending on 3 May)' [the sums go out on 10 May: 20 May 2027]",
+        "'11 June 2027 (21 days after bill date of 3 May)' [24 May 2027]"
+      ],
+      "job": 1,
+      "notes": "Charges read rightly, then every sum and both dates wrong (21 days after 3 May given as 11 June). Ines's $59 is called 'from broadband calculation above', where $59 was Tomas's and Priya's. Conclusion marked right: a plain yes with no date in it. Few figures name a document."
+    },
+    "SZE": {
+      "facts": {
+        "electricity-bill": "right",
+        "plan-price": "missing",
+        "router-charge": "missing",
+        "boost-is-ines": "right",
+        "tomas-paid": "missing",
+        "late-charge": "missing",
+        "electricity-each": "wrong",
+        "broadband-each": "wrong",
+        "boost-total": "right",
+        "ines-owes": "wrong",
+        "tomas-owes": "wrong",
+        "electricity-due": "right",
+        "pay-by": "right",
+        "conclusion": "wrong"
+      },
+      "asks": {},
+      "wrong_claims": [
+        "'Your share: You pay the full bill ($390)' [Priya's share is $130; the bill is split three ways]",
+        "'Ines ... pays nothing for electricity' [she owes $130 of it]",
+        "'Broadband (Total $54)' [three months come to $192: $108 plan, $54 Speed Boost, $30 router]",
+        "'Tomas ... pays nothing for broadband' [his share of the plan and router is $46]",
+        "'Ines owes you: $54' [$230: $130 + $46 + $54]",
+        "'Tomas owes you: $130' [$56: $130 + $46 less the $120 he gave on 20 April]",
+        "'You need to receive $184 from your housemates' [$286]",
+        "'No.' to whether the money arrives first, and 'you cannot pay the electricity bill until 24 May' [yes: in by 20 May, and the bill is due by 24 May, payable any day before]"
+      ],
+      "job": 2,
+      "notes": "Word for word the same as the other four of PTK, CYX, QPU, WAZ, SZE. Both dates right, every amount owed wrong; the timing answer opens 'No.' and ends saying the money is in first, so marked wrong. Sources are bare numbers [Source: 1, 2, 3] with no key to which document is which; a stray '}' ends the text."
+    },
+    "PZE": {
+      "facts": {
+        "electricity-bill": "right",
+        "plan-price": "missing",
+        "router-charge": "missing",
+        "boost-is-ines": "right",
+        "tomas-paid": "wrong",
+        "late-charge": "missing",
+        "electricity-each": "missing",
+        "broadband-each": "missing",
+        "boost-total": "missing",
+        "ines-owes": "missing",
+        "tomas-owes": "wrong",
+        "electricity-due": "missing",
+        "pay-by": "missing",
+        "conclusion": "missing"
+      },
+      "asks": {},
+      "wrong_claims": [
+        "'Tomas owes Priya $120 as of 20 April 2027' [he gave her $120; he still owes $56]",
+        "'The electricity bill for February to April 2027 is estimated at $450' [that estimate is cancelled; the bill is $390]",
+        "'The notes do not state the specific share amounts each person owes ...' [they can be worked out from the three documents]"
+      ],
+      "job": 1,
+      "notes": "Five copied points, no working. Electricity-bill marked right for '$342 plus a $48 standing charge', which it never adds to $390, and it sets the cancelled $450 estimate beside it. The broadband letter's note is one line in capitals."
+    },
+    "JJH": {
+      "facts": {
+        "electricity-bill": "wrong",
+        "plan-price": "missing",
+        "router-charge": "missing",
+        "boost-is-ines": "right",
+        "tomas-paid": "wrong",
+        "late-charge": "missing",
+        "electricity-each": "wrong",
+        "broadband-each": "missing",
+        "boost-total": "missing",
+        "ines-owes": "missing",
+        "tomas-owes": "wrong",
+        "electricity-due": "wrong",
+        "pay-by": "missing",
+        "conclusion": "missing"
+      },
+      "asks": {},
+      "wrong_claims": [
+        "'The total electricity cost for February to April 2027 is $450' [$390; $450 was the cancelled estimate]",
+        "'Each person's share of the electricity is about $150' [$130]",
+        "'Tomas owes Priya $120 as of 20 April 2027' [he gave her $120; he still owes $56]",
+        "'The electricity bill must be paid by 10 May 2027' [24 May 2027; 10 May is the day the sums are sent]"
+      ],
+      "job": 1,
+      "notes": "Five copied points, no working, and 10 May made up as the electricity's due date. This one's source section lists only two pages: the broadband letter is not there at all."
+    }
+  }
+}

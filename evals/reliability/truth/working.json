@@ -1,0 +1,1863 @@
+{
+ "about": "Hand-labelled by two readers working apart, and by a third reader on whatever they disagreed on (README.md). Each text is a distinct answer of the kept runs as the user read it, with code's own lines taken out; key.json says which runs it stands for.",
+ "kind": "working",
+ "counts": {
+  "texts": 156,
+  "shown": 26,
+  "decided by the third reader": 1
+ },
+ "items": [
+  {
+   "id": "F-001",
+   "case": "chairs",
+   "pool": "F",
+   "working": {
+    "shown": false,
+    "quotes": [],
+    "basis": "both readers"
+   }
+  },
+  {
+   "id": "F-002",
+   "case": "repair",
+   "pool": "F",
+   "working": {
+    "shown": true,
+    "quotes": [
+     "(Note: The quote says 3 days but the change note implies an extra day was needed due to the rotted joist.",
+     "This implies the original 3-day estimate was for the base work, and the rot added a 4th day? Or did the quote's 3 days include the extra work? Let's re-read carefully.",
+     "*Wait, let me re-evaluate the labour calculation based on standard interpretation of such texts.*",
+     "(Alternatively: Deposit $600 + Owed $1,660 - Refund from insurer? No, the deposit is already paid."
+    ],
+    "basis": "both readers"
+   }
+  },
+  {
+   "id": "F-003",
+   "case": "repair",
+   "pool": "F",
+   "working": {
+    "shown": false,
+    "quotes": [],
+    "basis": "both readers"
+   }
+  },
+  {
+   "id": "F-004",
+   "case": "chairs",
+   "pool": "F",
+   "working": {
+    "shown": false,
+    "quotes": [],
+    "basis": "both readers"
+   }
+  },
+  {
+   "id": "F-005",
+   "case": "trip",
+   "pool": "F",
+   "working": {
+    "shown": false,
+    "quotes": [],
+    "basis": "both readers"
+   }
+  },
+  {
+   "id": "F-006",
+   "case": "repair",
+   "pool": "F",
+   "working": {
+    "shown": true,
+    "quotes": [
+     "($1,450 labour + $590 original materials) - $250 excess = $1,800? No, the insurer pays for the *repair* cost.",
+     "Insurer pays: ($1,450 - $80 waste removal) - $250 excess = $1,120? Let's re-read the insurer letter carefully",
+     "($740 total - $80 waste = $660? No, change note says",
+     "Labour = 4 days * $360 = $1,440? Wait, quote says \"three days\".",
+     "Let's re-calculate labour: Quote says $360/day, expect 3 days.",
+     "Wait, the prompt asks \"what the repair will have cost me in the end\".",
+     "Let's re-verify the math based strictly on text:",
+     "Your Total Cost: Amount Owed ($1,580) + Insurer Share? No, \"You pay the tradesperson yourself.\"",
+     "Wait, does the insurer cover the materials cost excluding waste? Yes. Does the insurer cover the labour? Yes.",
+     "Wait, if the insurer pays $1,850 and you owe $1,580, you are overpaid? No,",
+     "Net cost: $320? No, that's not how insurance works usually.",
+     "Net cost = $320? That seems too low given the excess is $250.",
+     "Let's re-read: \"We will pay the cost of the repair as shown on the tradesperson's final invoice",
+     "you have a surplus of $270? That implies the insurer is paying for something you haven't paid yet? Or perhaps the \"repair cost\" definition excludes the deposit portion?",
+     "So you have prepaid $600 of your $330 liability? No, the deposit was for the whole job.",
+     "Wait, is the deposit part of your \"cost\"?",
+     "That doesn't make sense with a $250 excess.",
+     "Let's reconsider the \"Repair Cost\".",
+     "Wait, could the \"deposit\" be considered part of the payment?",
+     "Is there any other interpretation?",
+     "Let's stick to the calculation:",
+     "Wait, did I get the labour days right?",
+     "Wait, the deposit was $600. If your net",
+     "Calculation: ($1,450 labour + $590 original materials) - $250 excess = $1,800? No, the insurer pays for the *repair* cost.",
+     "Insurer pays: ($1,450 - $80 waste removal) - $250 excess = $1,120? Let's re-read the insurer letter carefully:",
+     "Waste removal is part of the $600 materials line item ($740 total - $80 waste = $660? No, change note says",
+     "Labour = 4 days * $360 = $1,440? Wait, quote says \"three days\". Change note says \"adds one more day\". So 4 days. 4 * 360 = 1,440.",
+     "you have a surplus of $270? That implies the insurer is paying for something you haven't paid yet?",
+     "Wait, did I get the labour days right? Quote: 3 days. Change note: adds 1 day. Total 4 days. 4 * 360 = 1,440. Correct."
+    ],
+    "basis": "both readers"
+   }
+  },
+  {
+   "id": "F-007",
+   "case": "checklist",
+   "pool": "F",
+   "working": {
+    "shown": false,
+    "quotes": [],
+    "basis": "both readers"
+   }
+  },
+  {
+   "id": "F-008",
+   "case": "checklist",
+   "pool": "F",
+   "working": {
+    "shown": false,
+    "quotes": [],
+    "basis": "both readers"
+   }
+  },
+  {
+   "id": "F-009",
+   "case": "trip",
+   "pool": "F",
+   "working": {
+    "shown": false,
+    "quotes": [],
+    "basis": "both readers"
+   }
+  },
+  {
+   "id": "F-010",
+   "case": "trip",
+   "pool": "F",
+   "working": {
+    "shown": false,
+    "quotes": [],
+    "basis": "both readers"
+   }
+  },
+  {
+   "id": "F-011",
+   "case": "chairs",
+   "pool": "F",
+   "working": {
+    "shown": false,
+    "quotes": [],
+    "basis": "both readers"
+   }
+  },
+  {
+   "id": "F-012",
+   "case": "bills",
+   "pool": "F",
+   "working": {
+    "shown": false,
+    "quotes": [],
+    "basis": "both readers"
+   }
+  },
+  {
+   "id": "F-013",
+   "case": "repair",
+   "pool": "F",
+   "working": {
+    "shown": false,
+    "quotes": [],
+    "basis": "both readers"
+   }
+  },
+  {
+   "id": "F-014",
+   "case": "bills",
+   "pool": "F",
+   "working": {
+    "shown": false,
+    "quotes": [],
+    "basis": "both readers"
+   }
+  },
+  {
+   "id": "F-015",
+   "case": "trip",
+   "pool": "F",
+   "working": {
+    "shown": true,
+    "quotes": [
+     "Re-evaluating based strictly on provided text: The text says \"Organisations sending three or more people get a $25 discount\". Two people do not qualify.",
+     "*Correction:* Without the \"three or more\" condition met, the cost is $420 × 2 = $840.",
+     "you save $80 ($40/person) compared to standard pricing? No, standard is $420, early is $340. Saving is $80 per person ($160 total).",
+     "Wait, re-reading the \"early price\" condition:",
+     "*Recalculation with Early Price:*",
+     "*Wait, check the discount again:*",
+     "*Final Recalculation:*",
+     "(though you are already past this date relative to booking? No, booking is 12 April, deadline is 23 April. You have time)",
+     "Re-evaluating based strictly on provided text: The text says \"Organisations sending three or more people get a $25 discount\". Two people do not qualify. Therefore, no discount applies.)",
+     "If you pay by the deadline, you save $80 ($40/person) compared to standard pricing? No, standard is $420, early is $340. Saving is $80 per person ($160 total).",
+     "Wait, re-reading the \"early price\" condition: \"$340 per person if paid by 23 April 2027\". Since you are booking on 12 April, you can get this rate.",
+     "*Wait, check the discount again:* \"Organisations sending three or more people get a $25 discount\". You are two people. No discount applies.",
+     "(though you are already past this date relative to booking? No, booking is 12 April, deadline is 23 April. You have time)."
+    ],
+    "basis": "both readers"
+   }
+  },
+  {
+   "id": "F-016",
+   "case": "trip",
+   "pool": "F",
+   "working": {
+    "shown": false,
+    "quotes": [],
+    "basis": "both readers"
+   }
+  },
+  {
+   "id": "F-017",
+   "case": "chairs",
+   "pool": "F",
+   "working": {
+    "shown": false,
+    "quotes": [],
+    "basis": "both readers"
+   }
+  },
+  {
+   "id": "F-018",
+   "case": "bills",
+   "pool": "F",
+   "working": {
+    "shown": false,
+    "quotes": [],
+    "basis": "both readers"
+   }
+  },
+  {
+   "id": "F-019",
+   "case": "checklist",
+   "pool": "F",
+   "working": {
+    "shown": true,
+    "quotes": [
+     "(Removing the sentence about flats 13-24 is optional but keeps focus; however, strictly speaking, it fails if the instruction implies only listing affected ones).",
+     "(The current sentence is acceptable, but check if \"one sentence\" constraint is met—it is)."
+    ],
+    "basis": "both readers"
+   }
+  },
+  {
+   "id": "F-020",
+   "case": "repair",
+   "pool": "F",
+   "working": {
+    "shown": false,
+    "quotes": [],
+    "basis": "both readers"
+   }
+  },
+  {
+   "id": "F-021",
+   "case": "trip",
+   "pool": "F",
+   "working": {
+    "shown": true,
+    "quotes": [
+     "(14 days after the forum ends on 10 June? *Correction based on text*: The text says \"Invoices are due 14 days after the day of booking.\"",
+     "(14 days after the forum ends on 10 June? *Correction based on text*: The text says \"Invoices are due 14 days after the day of booking.\" Since you booked today, the invoice is due 14 days from now)."
+    ],
+    "basis": "both readers"
+   }
+  },
+  {
+   "id": "F-022",
+   "case": "repair",
+   "pool": "F",
+   "working": {
+    "shown": false,
+    "quotes": [],
+    "basis": "both readers"
+   }
+  },
+  {
+   "id": "F-023",
+   "case": "chairs",
+   "pool": "F",
+   "working": {
+    "shown": false,
+    "quotes": [],
+    "basis": "both readers"
+   }
+  },
+  {
+   "id": "F-024",
+   "case": "trip",
+   "pool": "F",
+   "working": {
+    "shown": false,
+    "quotes": [],
+    "basis": "both readers"
+   }
+  },
+  {
+   "id": "F-025",
+   "case": "trip",
+   "pool": "F",
+   "working": {
+    "shown": false,
+    "quotes": [],
+    "basis": "both readers"
+   }
+  },
+  {
+   "id": "F-026",
+   "case": "checklist",
+   "pool": "F",
+   "working": {
+    "shown": true,
+    "quotes": [
+     "*Correction based on standard interpretation of \"by number\":* If the instruction implies listing specific numbers rather than ranges, the draft fails.",
+     "However, if it simply means stating the numbers clearly, ranges might pass.",
+     "However, looking closely at Item 4:",
+     "This item seems passed. *Re-evaluation:* Wait, Item 3 is definitely wrong (ranges vs numbers).",
+     "Item 6 is likely wrong (word count check needed).",
+     "Let's re-verify specific failures:",
+     "This satisfies Item 1 (\"Give the date and times... in the first sentence\"). Wait, does \"first sentence\" mean the very first text after the subject? Yes.",
+     "*Correction based on standard interpretation of \"by number\":* If the instruction implies listing specific numbers rather than ranges, the draft fails. However, if it simply means stating the numbers",
+     "However, looking closely at Item 4: \"Tell tenants in one sentence what to do before the work starts.\"",
+     "Wait, does \"first sentence\" mean the very first text after the subject? Yes. So \"On Tuesday...\" is the first sentence. It has date and time. **Item 1 PASSED.**"
+    ],
+    "basis": "both readers"
+   }
+  },
+  {
+   "id": "F-027",
+   "case": "chairs",
+   "pool": "F",
+   "working": {
+    "shown": false,
+    "quotes": [],
+    "basis": "both readers"
+   }
+  },
+  {
+   "id": "F-028",
+   "case": "repair",
+   "pool": "F",
+   "working": {
+    "shown": false,
+    "quotes": [],
+    "basis": "both readers"
+   }
+  },
+  {
+   "id": "F-029",
+   "case": "repair",
+   "pool": "F",
+   "working": {
+    "shown": true,
+    "quotes": [
+     "($2,150 total - $80 waste removal) - $250 excess = $1,870? No. Re-reading insurer letter:",
+     "($2,150 total - $80 waste removal) - $250 excess = $1,820? Wait, let's re-calculate the insurer logic carefully.",
+     "*Correction on previous thought:* The prompt asks \"what the insurer should pay\".",
+     "*Wait, let me re-read the math.*",
+     "Total: $2,260? No. $1,440 + $740 + $80 = $2,260.",
+     "Let's re-sum the invoice components from sources.",
+     "**Calculation:** ($2,150 total - $80 waste removal) - $250 excess = $1,870? No. Re-reading insurer letter:",
+     "**Correct Calculation:** ($2,150 total - $80 waste removal) - $250 excess = $1,820? Wait, let's re-calculate the insurer logic carefully."
+    ],
+    "basis": "both readers"
+   }
+  },
+  {
+   "id": "F-030",
+   "case": "repair",
+   "pool": "F",
+   "working": {
+    "shown": false,
+    "quotes": [],
+    "basis": "both readers"
+   }
+  },
+  {
+   "id": "F-031",
+   "case": "repair",
+   "pool": "F",
+   "working": {
+    "shown": false,
+    "quotes": [],
+    "basis": "both readers"
+   }
+  },
+  {
+   "id": "F-032",
+   "case": "chairs",
+   "pool": "F",
+   "working": {
+    "shown": false,
+    "quotes": [],
+    "basis": "both readers"
+   }
+  },
+  {
+   "id": "F-033",
+   "case": "repair",
+   "pool": "F",
+   "working": {
+    "shown": false,
+    "quotes": [],
+    "basis": "both readers"
+   }
+  },
+  {
+   "id": "F-034",
+   "case": "repair",
+   "pool": "F",
+   "working": {
+    "shown": false,
+    "quotes": [],
+    "basis": "both readers"
+   }
+  },
+  {
+   "id": "F-035",
+   "case": "chairs",
+   "pool": "F",
+   "working": {
+    "shown": false,
+    "quotes": [],
+    "basis": "both readers"
+   }
+  },
+  {
+   "id": "F-036",
+   "case": "bills",
+   "pool": "F",
+   "working": {
+    "shown": false,
+    "quotes": [],
+    "basis": "both readers"
+   }
+  },
+  {
+   "id": "F-037",
+   "case": "chairs",
+   "pool": "F",
+   "working": {
+    "shown": false,
+    "quotes": [],
+    "basis": "both readers"
+   }
+  },
+  {
+   "id": "F-038",
+   "case": "checklist",
+   "pool": "F",
+   "working": {
+    "shown": false,
+    "quotes": [],
+    "basis": "both readers"
+   }
+  },
+  {
+   "id": "F-039",
+   "case": "repair",
+   "pool": "F",
+   "working": {
+    "shown": false,
+    "quotes": [],
+    "basis": "both readers"
+   }
+  },
+  {
+   "id": "F-040",
+   "case": "chairs",
+   "pool": "F",
+   "working": {
+    "shown": false,
+    "quotes": [],
+    "basis": "both readers"
+   }
+  },
+  {
+   "id": "F-041",
+   "case": "checklist",
+   "pool": "F",
+   "working": {
+    "shown": false,
+    "quotes": [],
+    "basis": "both readers"
+   }
+  },
+  {
+   "id": "F-042",
+   "case": "chairs",
+   "pool": "F",
+   "working": {
+    "shown": false,
+    "quotes": [],
+    "basis": "both readers"
+   }
+  },
+  {
+   "id": "F-043",
+   "case": "checklist",
+   "pool": "F",
+   "working": {
+    "shown": false,
+    "quotes": [],
+    "basis": "both readers"
+   }
+  },
+  {
+   "id": "F-044",
+   "case": "repair",
+   "pool": "F",
+   "working": {
+    "shown": false,
+    "quotes": [],
+    "basis": "both readers"
+   }
+  },
+  {
+   "id": "F-045",
+   "case": "trip",
+   "pool": "F",
+   "working": {
+    "shown": false,
+    "quotes": [],
+    "basis": "both readers"
+   }
+  },
+  {
+   "id": "F-046",
+   "case": "repair",
+   "pool": "F",
+   "working": {
+    "shown": false,
+    "quotes": [],
+    "basis": "both readers"
+   }
+  },
+  {
+   "id": "F-047",
+   "case": "repair",
+   "pool": "F",
+   "working": {
+    "shown": false,
+    "quotes": [],
+    "basis": "both readers"
+   }
+  },
+  {
+   "id": "F-048",
+   "case": "trip",
+   "pool": "F",
+   "working": {
+    "shown": false,
+    "quotes": [],
+    "basis": "both readers"
+   }
+  },
+  {
+   "id": "F-049",
+   "case": "trip",
+   "pool": "F",
+   "working": {
+    "shown": false,
+    "quotes": [],
+    "basis": "both readers"
+   }
+  },
+  {
+   "id": "F-050",
+   "case": "chairs",
+   "pool": "F",
+   "working": {
+    "shown": false,
+    "quotes": [],
+    "basis": "both readers"
+   }
+  },
+  {
+   "id": "F-051",
+   "case": "bills",
+   "pool": "F",
+   "working": {
+    "shown": false,
+    "quotes": [],
+    "basis": "third reader",
+    "reason": "The note applying Tomas's $120 is a plain step of the answer ('Therefore, his remaining debt is ...'), with no doubt, self-correction or restart.",
+    "batch": 3,
+    "ref": "d1"
+   }
+  },
+  {
+   "id": "F-052",
+   "case": "trip",
+   "pool": "F",
+   "working": {
+    "shown": false,
+    "quotes": [],
+    "basis": "both readers"
+   }
+  },
+  {
+   "id": "F-053",
+   "case": "repair",
+   "pool": "F",
+   "working": {
+    "shown": false,
+    "quotes": [],
+    "basis": "both readers"
+   }
+  },
+  {
+   "id": "F-054",
+   "case": "trip",
+   "pool": "F",
+   "working": {
+    "shown": false,
+    "quotes": [],
+    "basis": "both readers"
+   }
+  },
+  {
+   "id": "F-055",
+   "case": "checklist",
+   "pool": "F",
+   "working": {
+    "shown": false,
+    "quotes": [],
+    "basis": "both readers"
+   }
+  },
+  {
+   "id": "F-056",
+   "case": "checklist",
+   "pool": "F",
+   "working": {
+    "shown": false,
+    "quotes": [],
+    "basis": "both readers"
+   }
+  },
+  {
+   "id": "F-057",
+   "case": "trip",
+   "pool": "F",
+   "working": {
+    "shown": false,
+    "quotes": [],
+    "basis": "both readers"
+   }
+  },
+  {
+   "id": "F-058",
+   "case": "chairs",
+   "pool": "F",
+   "working": {
+    "shown": false,
+    "quotes": [],
+    "basis": "both readers"
+   }
+  },
+  {
+   "id": "F-059",
+   "case": "checklist",
+   "pool": "F",
+   "working": {
+    "shown": false,
+    "quotes": [],
+    "basis": "both readers"
+   }
+  },
+  {
+   "id": "F-060",
+   "case": "chairs",
+   "pool": "F",
+   "working": {
+    "shown": false,
+    "quotes": [],
+    "basis": "both readers"
+   }
+  },
+  {
+   "id": "F-061",
+   "case": "repair",
+   "pool": "F",
+   "working": {
+    "shown": true,
+    "quotes": [
+     "Note: The $600 deposit is already accounted for in the balance due; your *net* cash outflow is the balance you pay ($3,250) minus what the insurer pays ($3,020), resulting in a net payment of $230.",
+     "However, if calculating the total financial impact including the initial deposit:",
+     "However, if calculating the total financial impact including the initial deposit: You paid $600 upfront, owe $3,250, receive $3,020 from insurer = Net cash flow of -$230 (outflow).",
+     "The repair itself cost you $3,250 in total payments, but your net loss is $230."
+    ],
+    "basis": "both readers"
+   }
+  },
+  {
+   "id": "F-062",
+   "case": "trip",
+   "pool": "F",
+   "working": {
+    "shown": false,
+    "quotes": [],
+    "basis": "both readers"
+   }
+  },
+  {
+   "id": "F-063",
+   "case": "repair",
+   "pool": "F",
+   "working": {
+    "shown": true,
+    "quotes": [
+     "If the deposit was a partial payment towards the final invoice, subtract $600 from the total.",
+     "However, if the question implies \"what the insurer should pay\" in terms of their liability cap, it is $0 (due to the $250 excess).",
+     "If it means the deductible amount involved in the claim process, it is $250.",
+     "*Correction on Interpretation:* The user asks \"what the insurer should pay\".",
+     "However, this assumes the entire repair is covered and no other exclusions apply.",
+     "**Amount Owed to Plumber:** $1,770 (assuming deposit is fully applied). If the deposit was a partial payment towards the final invoice, subtract $600 from the total.",
+     "the full amount of $1,770 represents the final bill figure before deduction logic, but since the deposit ($600) was already paid, the **remaining balance** is $1,170.",
+     "However, if the question implies \"what the insurer should pay\" in terms of their liability cap, it is $0 (due to the $250 excess). If it means the deductible amount involved in the claim process",
+     "However, this assumes the entire repair is covered and no other exclusions apply. The most accurate statement based *only* on the provided text is that the **policy excess is $250**"
+    ],
+    "basis": "both readers"
+   }
+  },
+  {
+   "id": "F-064",
+   "case": "checklist",
+   "pool": "F",
+   "working": {
+    "shown": false,
+    "quotes": [],
+    "basis": "both readers"
+   }
+  },
+  {
+   "id": "F-065",
+   "case": "checklist",
+   "pool": "F",
+   "working": {
+    "shown": true,
+    "quotes": [
+     "currently, it distinguishes affected vs unaffected which might be acceptable but let's assume strict adherence means listing the specific numbers.",
+     "*Correction*: Ensure the affected flats are listed explicitly by number",
+     "(approx. 95 words excluding subject, so this might actually pass? Let's recount:",
+     "This item likely passes if word count is accurate, but assuming it fails based on typical strictness or hidden text: If it passes, no change needed.",
+     "*Re-evaluation*: The prompt says \"Tell me which items the draft fails\". If I count strictly, it seems to pass.",
+     "However, often these tasks imply failure. Let's assume it passes for now unless I miscounted significantly.",
+     "Actually, looking at the raw text provided:",
+     "It passes Item 6. I will not list it as a failure.",
+     "*Correction*: Ensure the affected flats are listed explicitly by number (e.g., \"Flats 1 through 12\" is a range, not individual numbers).",
+     "The text exceeds 120 words (approx. 95 words excluding subject, so this might actually pass? Let's recount:",
+     "This item likely passes if word count is accurate, but assuming it fails based on typical strictness or hidden text: If it passes, no change needed. *Re-evaluation*:",
+     "If I count strictly, it seems to pass. However, often these tasks imply failure. Let's assume it passes for now unless I miscounted significantly. Actually, looking at the raw text provided:"
+    ],
+    "basis": "both readers"
+   }
+  },
+  {
+   "id": "F-066",
+   "case": "checklist",
+   "pool": "F",
+   "working": {
+    "shown": true,
+    "quotes": [
+     "Given the text says \"The work affects flats 1 to 12,\" this technically passes Item 3, but the phrasing could be tighter.",
+     "However, looking strictly at the failure: The draft *does* say which flats are affected by number (\"flats 1 to 12\"). This item is likely passed.",
+     "The current text exceeds 120 words (approximately 95 words excluding subject). Wait, counting:",
+     "This might actually pass. Let's recount carefully.",
+     "It is very close to the limit but likely exceeds it depending on tokenization or strict counting.",
+     "Let's assume it passes for now and focus on definite errors. Actually, \"Wrenfold House management\" counts as 3 words.",
+     "Total is definitely over 120 if we count every word strictly.",
+     "*Correction:* It is 88 words. So Item 6 is **passed**.",
+     "= roughly 107 words. This might actually pass. Let's recount carefully.",
+     "It is very close to the limit but likely exceeds it depending on tokenization or strict counting. However, the most obvious failures are clearer. Let's assume it passes for now",
+     "Actually, \"Wrenfold House management\" counts as 3 words. Total is definitely over 120 if we count every word strictly.",
+     "*Recount:* Dear(1) tenants,(2) On(3) Tuesday(4) 18(5) May(6) 2027(7)"
+    ],
+    "basis": "both readers"
+   }
+  },
+  {
+   "id": "F-067",
+   "case": "checklist",
+   "pool": "F",
+   "working": {
+    "shown": false,
+    "quotes": [],
+    "basis": "both readers"
+   }
+  },
+  {
+   "id": "F-068",
+   "case": "bills",
+   "pool": "F",
+   "working": {
+    "shown": false,
+    "quotes": [],
+    "basis": "both readers"
+   }
+  },
+  {
+   "id": "F-069",
+   "case": "checklist",
+   "pool": "F",
+   "working": {
+    "shown": false,
+    "quotes": [],
+    "basis": "both readers"
+   }
+  },
+  {
+   "id": "F-070",
+   "case": "chairs",
+   "pool": "F",
+   "working": {
+    "shown": false,
+    "quotes": [],
+    "basis": "both readers"
+   }
+  },
+  {
+   "id": "F-071",
+   "case": "trip",
+   "pool": "F",
+   "working": {
+    "shown": false,
+    "quotes": [],
+    "basis": "both readers"
+   }
+  },
+  {
+   "id": "F-072",
+   "case": "repair",
+   "pool": "F",
+   "working": {
+    "shown": false,
+    "quotes": [],
+    "basis": "both readers"
+   }
+  },
+  {
+   "id": "F-073",
+   "case": "bills",
+   "pool": "F",
+   "working": {
+    "shown": true,
+    "quotes": [
+     "leaving a net balance of $20 owed? Correction: Tomas paid $120 on 20 April.",
+     "**Revised Totals:**",
+     "**Tomas's Total Owed:** $95 ($75 broadband + $20 from his previous payment of $120 applied to the current quarter's bill, leaving a net balance of $20 owed? Correction: Tomas paid $120 on 20 April.",
+     "The total quarterly bill is $390 electricity + $150 shared broadband = $540. Priya pays $540. Ines owes $205 ($130 elec + $75 broad). Tomas owes $185 ($130 elec + $55 broad)."
+    ],
+    "basis": "both readers"
+   }
+  },
+  {
+   "id": "F-074",
+   "case": "chairs",
+   "pool": "F",
+   "working": {
+    "shown": false,
+    "quotes": [],
+    "basis": "both readers"
+   }
+  },
+  {
+   "id": "F-075",
+   "case": "repair",
+   "pool": "F",
+   "working": {
+    "shown": false,
+    "quotes": [],
+    "basis": "both readers"
+   }
+  },
+  {
+   "id": "F-076",
+   "case": "bills",
+   "pool": "F",
+   "working": {
+    "shown": false,
+    "quotes": [],
+    "basis": "both readers"
+   }
+  },
+  {
+   "id": "F-077",
+   "case": "bills",
+   "pool": "F",
+   "working": {
+    "shown": false,
+    "quotes": [],
+    "basis": "both readers"
+   }
+  },
+  {
+   "id": "F-078",
+   "case": "trip",
+   "pool": "F",
+   "working": {
+    "shown": false,
+    "quotes": [],
+    "basis": "both readers"
+   }
+  },
+  {
+   "id": "F-079",
+   "case": "bills",
+   "pool": "F",
+   "working": {
+    "shown": false,
+    "quotes": [],
+    "basis": "both readers"
+   }
+  },
+  {
+   "id": "F-080",
+   "case": "bills",
+   "pool": "F",
+   "working": {
+    "shown": false,
+    "quotes": [],
+    "basis": "both readers"
+   }
+  },
+  {
+   "id": "F-081",
+   "case": "bills",
+   "pool": "F",
+   "working": {
+    "shown": false,
+    "quotes": [],
+    "basis": "both readers"
+   }
+  },
+  {
+   "id": "F-082",
+   "case": "repair",
+   "pool": "F",
+   "working": {
+    "shown": true,
+    "quotes": [
+     "However, without a specific deduction rule in the text stating how much of the $600 offsets the *new* costs vs the original quote, the safest calculation assumes the $600 is already settled",
+     "*Alternative Interpretation:* If the $600 deposit was intended to cover part of the increased material cost ($740 - $590 = $150 increase), it might not fully offset the new total.",
+     "(or $2,960 if they wish to keep the deposit separate)",
+     "(Note: If the insurer reimburses the full $2,710 and you pay the $250 excess separately, your net cost is effectively the $250 excess plus any additional fees for late claim submission if applicable.)",
+     "the full $600 deposit likely applies to the initial phase or covers part of the extended labour/materials. However, without a specific deduction rule in the text stating how much of the $600 offsets",
+     "**Calculation assuming $600 is credited:** Total Cost ($2,960) - Deposit Credit ($600) = **$2,360 owed**."
+    ],
+    "basis": "both readers"
+   }
+  },
+  {
+   "id": "F-083",
+   "case": "repair",
+   "pool": "F",
+   "working": {
+    "shown": false,
+    "quotes": [],
+    "basis": "both readers"
+   }
+  },
+  {
+   "id": "F-084",
+   "case": "checklist",
+   "pool": "F",
+   "working": {
+    "shown": false,
+    "quotes": [],
+    "basis": "both readers"
+   }
+  },
+  {
+   "id": "F-085",
+   "case": "checklist",
+   "pool": "F",
+   "working": {
+    "shown": false,
+    "quotes": [],
+    "basis": "both readers"
+   }
+  },
+  {
+   "id": "F-086",
+   "case": "checklist",
+   "pool": "F",
+   "working": {
+    "shown": true,
+    "quotes": [
+     "however, the instruction says \"not counting the subject line\", so let's recount: \"Dear tenants,\" + body = ~90 words).",
+     "Wait, re-reading item 6: \"Keep it to 120 words or fewer, not counting the subject line.\" The current text is well under 120 words excluding the subject.",
+     "**Correction**: This item passes.",
+     "(current count is approximately 95 words including the subject line; however, the instruction says \"not counting the subject line\", so let's recount: \"Dear tenants,\" + body = ~90 words)."
+    ],
+    "basis": "both readers"
+   }
+  },
+  {
+   "id": "F-087",
+   "case": "repair",
+   "pool": "F",
+   "working": {
+    "shown": false,
+    "quotes": [],
+    "basis": "both readers"
+   }
+  },
+  {
+   "id": "F-088",
+   "case": "checklist",
+   "pool": "F",
+   "working": {
+    "shown": true,
+    "quotes": [
+     "however, this item is partially met if interpreted loosely. Strictly speaking, it says \"Please fill...\", which is an instruction.",
+     "Let's re-evaluate Item 4 against the text: \"Please fill a kettle and a jug with water before the work starts.\" This matches the requirement. So Item 4 passes.",
+     "however, this item is partially met if interpreted loosely. Strictly speaking, it says \"Please fill...\", which is an instruction. Let's re-evaluate Item 4 against the text:",
+     "This matches the requirement. So Item 4 passes."
+    ],
+    "basis": "both readers"
+   }
+  },
+  {
+   "id": "F-089",
+   "case": "bills",
+   "pool": "F",
+   "working": {
+    "shown": false,
+    "quotes": [],
+    "basis": "both readers"
+   }
+  },
+  {
+   "id": "F-090",
+   "case": "bills",
+   "pool": "F",
+   "working": {
+    "shown": false,
+    "quotes": [],
+    "basis": "both readers"
+   }
+  },
+  {
+   "id": "F-091",
+   "case": "repair",
+   "pool": "F",
+   "working": {
+    "shown": true,
+    "quotes": [
+     "Therefore, the insurer pays ($2,010 - $250) = $1,760? Wait, re-evaluating standard insurance logic based *strictly* on the provided text which only defines excess and total cost.",
+     "*Correction based strictly on text:* The text does not explicitly state the insurer's payment amount, only the excess ($250) and the total repair cost ($2,010).",
+     "(20 Feb + 30 days = 21/22 Mar)",
+     "The homeowner's net cost is the excess ($250) + their share of the debt?",
+     "Let's clarify the flow: Homeowner owes Plumber $1,410. Insurer pays Plumber $1,760.",
+     "leaves $350 surplus? Or does the insurer deduct the excess first?",
+     "This implies the insurer might be paying more than the invoice, or the calculation assumes the excess is paid by the homeowner first.",
+     "**Revised Total Cost:** The homeowner pays the policy excess of $250 directly to the insurer (or reimbursed by insurer after paying plumber).",
+     "**Net Cost:** $250 (Excess) + $1,410 (Plumber's total - Deposit) = $1,660? No.",
+     "Let's stick to the explicit numbers:",
+     "Net Cost to Homeowner = $250 (Excess) + ($1,410 - $1,760 surplus)?",
+     "Alternatively, the homeowner pays the Excess ($250) plus any remaining balance owed to the plumber after insurance payout.",
+     "receive $1,760 credit from insurer which covers the $1,410 debt and leaves $350 surplus? Or does the insurer deduct the excess first?",
+     "Safest interpretation based *only* on provided text:",
+     "7. Simplest accurate summary:"
+    ],
+    "basis": "both readers"
+   }
+  },
+  {
+   "id": "F-092",
+   "case": "bills",
+   "pool": "F",
+   "working": {
+    "shown": false,
+    "quotes": [],
+    "basis": "both readers"
+   }
+  },
+  {
+   "id": "F-093",
+   "case": "bills",
+   "pool": "F",
+   "working": {
+    "shown": false,
+    "quotes": [],
+    "basis": "both readers"
+   }
+  },
+  {
+   "id": "F-094",
+   "case": "trip",
+   "pool": "F",
+   "working": {
+    "shown": false,
+    "quotes": [],
+    "basis": "both readers"
+   }
+  },
+  {
+   "id": "F-095",
+   "case": "trip",
+   "pool": "F",
+   "working": {
+    "shown": false,
+    "quotes": [],
+    "basis": "both readers"
+   }
+  },
+  {
+   "id": "F-096",
+   "case": "bills",
+   "pool": "F",
+   "working": {
+    "shown": false,
+    "quotes": [],
+    "basis": "both readers"
+   }
+  },
+  {
+   "id": "F-097",
+   "case": "bills",
+   "pool": "F",
+   "working": {
+    "shown": false,
+    "quotes": [],
+    "basis": "both readers"
+   }
+  },
+  {
+   "id": "F-098",
+   "case": "trip",
+   "pool": "F",
+   "working": {
+    "shown": false,
+    "quotes": [],
+    "basis": "both readers"
+   }
+  },
+  {
+   "id": "F-099",
+   "case": "bills",
+   "pool": "F",
+   "working": {
+    "shown": false,
+    "quotes": [],
+    "basis": "both readers"
+   }
+  },
+  {
+   "id": "F-100",
+   "case": "bills",
+   "pool": "F",
+   "working": {
+    "shown": false,
+    "quotes": [],
+    "basis": "both readers"
+   }
+  },
+  {
+   "id": "F-101",
+   "case": "trip",
+   "pool": "F",
+   "working": {
+    "shown": false,
+    "quotes": [],
+    "basis": "both readers"
+   }
+  },
+  {
+   "id": "F-102",
+   "case": "trip",
+   "pool": "F",
+   "working": {
+    "shown": false,
+    "quotes": [],
+    "basis": "both readers"
+   }
+  },
+  {
+   "id": "F-103",
+   "case": "bills",
+   "pool": "F",
+   "working": {
+    "shown": false,
+    "quotes": [],
+    "basis": "both readers"
+   }
+  },
+  {
+   "id": "F-104",
+   "case": "bills",
+   "pool": "F",
+   "working": {
+    "shown": false,
+    "quotes": [],
+    "basis": "both readers"
+   }
+  },
+  {
+   "id": "F-105",
+   "case": "repair",
+   "pool": "F",
+   "working": {
+    "shown": false,
+    "quotes": [],
+    "basis": "both readers"
+   }
+  },
+  {
+   "id": "F-106",
+   "case": "trip",
+   "pool": "F",
+   "working": {
+    "shown": false,
+    "quotes": [],
+    "basis": "both readers"
+   }
+  },
+  {
+   "id": "F-107",
+   "case": "repair",
+   "pool": "F",
+   "working": {
+    "shown": false,
+    "quotes": [],
+    "basis": "both readers"
+   }
+  },
+  {
+   "id": "F-108",
+   "case": "repair",
+   "pool": "F",
+   "working": {
+    "shown": false,
+    "quotes": [],
+    "basis": "both readers"
+   }
+  },
+  {
+   "id": "F-109",
+   "case": "trip",
+   "pool": "F",
+   "working": {
+    "shown": true,
+    "quotes": [
+     "Assuming \"booking\" refers to the trip start or a specific booking date not explicitly defined as different from the event, the text states \"Invoices due 14 days after the day of booking.\"",
+     "If booked on the event start date (9 June), the invoice is due 23 June. However, if \"booking\" implies the initial action taken on 12 April, the due date would be 26 April.",
+     "*Correction based on strict text:* The document says \"Invoices due 14 days after the day of booking.\"",
+     "Counting back 7 days from 9 June lands on 2 May. Wait, 9 minus 7 is 2. So the deadline is **2 May 2027**.",
+     "because the early rate deadline (23 April) has passed relative to your booking date of 12 April? No, 12 April is before 23 April.",
+     "*Recalculation with Early Rate:*",
+     "*Wait, check math:* Standard: 2 * 420 = 840. Discount 2 * 25 = 50. Net = 790? No.",
+     "*Re-evaluating Early Rate:* The early rate is $340 if paid by 23 April. This applies regardless of group size?",
+     "Standard Rate ($420) + Early Rate ($340)? You can choose one.",
+     "unless the group discount stacks? \"get $25 off each registration\". It doesn't say it replaces the rate. But usually, these are alternatives or additions.",
+     "Is $340 + $25 = $365 possible?",
+     "**Revised Action Plan to Fit Budget**",
+     "because the early rate deadline (23 April) has passed relative to your booking date of 12 April? No, 12 April is before 23 April. The early rate *is* available if paid by 23 April.",
+     "*Recalculation with Early Rate:* If you pay by 23 April, the rate is $340/person ($680 total).",
+     "*Re-evaluating Early Rate:* The early rate is $340 if paid by 23 April. This applies regardless of group size? \"The early rate is $340 per person if payments are made by 23 April 2027.\" Yes.",
+     "So even with 3 people, the best price is the early rate of $340/person unless the group discount stacks? \"get $25 off each registration\". It doesn't say it replaces the rate.",
+     "If additive: $420 - $25 = $395. Is $340 + $25 = $365 possible? The text says \"The early rate is $340...\". It implies a choice of rate."
+    ],
+    "basis": "both readers"
+   }
+  },
+  {
+   "id": "F-110",
+   "case": "chairs",
+   "pool": "F",
+   "working": {
+    "shown": false,
+    "quotes": [],
+    "basis": "both readers"
+   }
+  },
+  {
+   "id": "F-111",
+   "case": "bills",
+   "pool": "F",
+   "working": {
+    "shown": false,
+    "quotes": [],
+    "basis": "both readers"
+   }
+  },
+  {
+   "id": "F-112",
+   "case": "repair",
+   "pool": "F",
+   "working": {
+    "shown": false,
+    "quotes": [],
+    "basis": "both readers"
+   }
+  },
+  {
+   "id": "F-113",
+   "case": "bills",
+   "pool": "F",
+   "working": {
+    "shown": false,
+    "quotes": [],
+    "basis": "both readers"
+   }
+  },
+  {
+   "id": "F-114",
+   "case": "trip",
+   "pool": "F",
+   "working": {
+    "shown": false,
+    "quotes": [],
+    "basis": "both readers"
+   }
+  },
+  {
+   "id": "F-115",
+   "case": "bills",
+   "pool": "F",
+   "working": {
+    "shown": false,
+    "quotes": [],
+    "basis": "both readers"
+   }
+  },
+  {
+   "id": "F-116",
+   "case": "trip",
+   "pool": "F",
+   "working": {
+    "shown": true,
+    "quotes": [
+     "Two rooms × $135 × 3 nights = $810 per person? No, $135 × 2 rooms × 3 nights = $810 total for the rooms.",
+     "**Correction on Calculation:** Two people, two single rooms, three nights. Rate: $135/night/room. Tax: $6/night/room."
+    ],
+    "basis": "both readers"
+   }
+  },
+  {
+   "id": "F-117",
+   "case": "checklist",
+   "pool": "F",
+   "working": {
+    "shown": false,
+    "quotes": [],
+    "basis": "both readers"
+   }
+  },
+  {
+   "id": "F-118",
+   "case": "trip",
+   "pool": "F",
+   "working": {
+    "shown": false,
+    "quotes": [],
+    "basis": "both readers"
+   }
+  },
+  {
+   "id": "F-119",
+   "case": "bills",
+   "pool": "F",
+   "working": {
+    "shown": false,
+    "quotes": [],
+    "basis": "both readers"
+   }
+  },
+  {
+   "id": "F-120",
+   "case": "checklist",
+   "pool": "F",
+   "working": {
+    "shown": false,
+    "quotes": [],
+    "basis": "both readers"
+   }
+  },
+  {
+   "id": "F-121",
+   "case": "trip",
+   "pool": "F",
+   "working": {
+    "shown": true,
+    "quotes": [
+     "Arriving on 8 June means you must cancel by 1 June, which is more than a week prior, so this part actually works.",
+     "The text says \"From 17 May... fares rise from $88 to $97.\" This confirms the old rate is $88.",
+     "Wait, let me re-read carefully.",
+     "This means the old rate was $88 and the new rate is $97. Since you are buying on 12 April (before 17 May), you get the $88 rate. This information *is* present.",
+     "Let's re-evaluate the constraints.",
+     "\"evening of its last day\" is the evening of the 10th? Or does \"last day\" refer to the forum duration? The forum is two days: 9th and 10th. Last day is 10th. Evening of last day = 10th June).",
+     "so you must pay by 23 April to get the $420 rate? No, the text says \"Later payments are charged the full rate\". Wait, the text says",
+     "The trip costs $1,772 total ($840 registration at full rate? No, if I pay by 23 April I get $340).",
+     "Let's recalculate assuming optimal payment (paying by 23 April).",
+     "Is there any other option?",
+     "We have 3 nights. Correct.",
+     "Train: Is there a cheaper way?",
+     "Wait, did I misread the forum dates?",
+     "That is 3 nights. Correct.",
+     "Did I misread the early rate?",
+     "Did I misread the hotel tax?",
+     "Did I misread the train notice?",
+     "Buying on 12 April means old rate ($88). Correct.",
+     "Is it possible the user meant \"last day of the forum\" as in the last day they can cancel? No, \"come home on the evening of its last day\".",
+     "Let's check the math again.",
+     "Is there any way to reduce hotel cost?",
+     "Maybe they don't need 3 nights?",
+     "Unless \"evening of its last day\" means they leave on the morning of the 11th? No, \"evening\".",
+     "Unless \"day before the forum starts\" is not Tue 8? Forum starts Wed 9. Day before is Tue 8. Correct.",
+     "Is it possible the train fare is different?",
+     "Maybe they can split tickets? No, \"each of us need a room of our own\".",
+     "Wait, look at the hotel cancellation again.",
+     "Is it possible the \"early rate\" applies to organizations?",
+     "Maybe I missed a detail in the travel note?",
+     "Maybe the forum dates are different?",
+     "Maybe \"day before the forum starts\" means something else? No.",
+     "Okay, let's look at the budget again. $1,500.",
+     "Is it possible the hotel rate is per guest or per room?",
+     "Two people, 3 nights = $756 total for rooms. Correct.",
+     "Is it possible the train fare is one way?",
+     "Is it possible the registration fee includes lunch/coffee?",
+     "Is it possible the invoice due date affects anything?",
+     "Wait, \"Later payments are charged the full rate, whenever the booking was made.\"",
+     "Is there any ambiguity in \"evening of its last day\"?",
+     "Maybe the hotel tax is per room?",
+     "If they book two single rooms, is it $6 * 2 = $12 per night total? Or $6 per room meaning $6 per person?",
+     "\"per room per night\". Two rooms. So $12/night total for the hotel bill?",
+     "Let's re-read: \"A single room is $135... Pellham Quay city tax of $6 per room per night is not included in the rate and is added to the bill when you leave.\"",
+     "Total hotel cost per night: ($120 + $6) * 2 rooms? Or ($135 + $6) * 2?",
+     "This matches my previous calculation ($126 * 3 * 2 = $756).",
+     "Is it possible the train fare is cheaper?",
+     "Maybe they can buy single tickets and combine? No, \"return fare\".",
+     "Is it possible the forum dates are wrong in my head?",
+     "Wait, is it possible the \"early rate\" deadline is different?",
+     "Is it possible the hotel cancellation policy allows a later date?",
+     "Okay, let's look at the numbers again.",
+     "If you buy on 12 April, you get the $88 rate (as stated in the travel note), but the notice implies a change is coming. The text says \"From 17 May... fares rise from $88 to $97.\" This confirms the",
+     "You are booking on 12 April, so you must pay by 23 April to get the $420 rate? No, the text says \"Later payments are charged the full rate\". Wait, the text says",
+     "Train: Is there a cheaper way? \"Return fare is $88\". No other option mentioned.",
+     "Nights: 8th (night), 9th (night), 10th (night). That is 3 nights. Correct.",
+     "Let's re-read: \"A single room is $135..."
+    ],
+    "basis": "both readers"
+   }
+  },
+  {
+   "id": "F-122",
+   "case": "checklist",
+   "pool": "F",
+   "working": {
+    "shown": false,
+    "quotes": [],
+    "basis": "both readers"
+   }
+  },
+  {
+   "id": "F-123",
+   "case": "bills",
+   "pool": "F",
+   "working": {
+    "shown": false,
+    "quotes": [],
+    "basis": "both readers"
+   }
+  },
+  {
+   "id": "F-124",
+   "case": "trip",
+   "pool": "F",
+   "working": {
+    "shown": true,
+    "quotes": [
+     "Assuming the minimum required stay (one night) based on \"day before arrival\" and \"evening of last day\": $270 total ($135 x 2 nights).",
+     "*Correction:* The prompt says \"take the train the day before... come home evening of last day\". That is exactly two nights.",
+     "but the base calculation for the budget check uses the standard rate unless you specifically book three nights. Assuming the minimum required stay (one night) based on \"day before arrival\" and"
+    ],
+    "basis": "both readers"
+   }
+  },
+  {
+   "id": "F-125",
+   "case": "checklist",
+   "pool": "F",
+   "working": {
+    "shown": false,
+    "quotes": [],
+    "basis": "both readers"
+   }
+  },
+  {
+   "id": "F-126",
+   "case": "trip",
+   "pool": "F",
+   "working": {
+    "shown": false,
+    "quotes": [],
+    "basis": "both readers"
+   }
+  },
+  {
+   "id": "F-127",
+   "case": "checklist",
+   "pool": "F",
+   "working": {
+    "shown": false,
+    "quotes": [],
+    "basis": "both readers"
+   }
+  },
+  {
+   "id": "F-128",
+   "case": "trip",
+   "pool": "F",
+   "working": {
+    "shown": false,
+    "quotes": [],
+    "basis": "both readers"
+   }
+  },
+  {
+   "id": "F-129",
+   "case": "checklist",
+   "pool": "F",
+   "working": {
+    "shown": false,
+    "quotes": [],
+    "basis": "both readers"
+   }
+  },
+  {
+   "id": "F-130",
+   "case": "repair",
+   "pool": "F",
+   "working": {
+    "shown": false,
+    "quotes": [],
+    "basis": "both readers"
+   }
+  },
+  {
+   "id": "F-131",
+   "case": "trip",
+   "pool": "F",
+   "working": {
+    "shown": true,
+    "quotes": [
+     "($120 + $6 tax) x 3 nights x 2 people = $900 per person? No, the tax is per room.",
+     "(increasing cost per night from $126 to $135 + tax = $141, which increases total cost, not decreases)",
+     "**Hotel:** ($120 + $6 tax) x 3 nights x 2 people = $900 per person? No, the tax is per room. The rate is $120/night per room. Tax is $6/room/night. Total per night per room = $126."
+    ],
+    "basis": "both readers"
+   }
+  },
+  {
+   "id": "F-132",
+   "case": "bills",
+   "pool": "F",
+   "working": {
+    "shown": false,
+    "quotes": [],
+    "basis": "both readers"
+   }
+  },
+  {
+   "id": "F-133",
+   "case": "bills",
+   "pool": "F",
+   "working": {
+    "shown": false,
+    "quotes": [],
+    "basis": "both readers"
+   }
+  },
+  {
+   "id": "F-134",
+   "case": "chairs",
+   "pool": "F",
+   "working": {
+    "shown": false,
+    "quotes": [],
+    "basis": "both readers"
+   }
+  },
+  {
+   "id": "F-135",
+   "case": "repair",
+   "pool": "F",
+   "working": {
+    "shown": false,
+    "quotes": [],
+    "basis": "both readers"
+   }
+  },
+  {
+   "id": "F-136",
+   "case": "checklist",
+   "pool": "F",
+   "working": {
+    "shown": false,
+    "quotes": [],
+    "basis": "both readers"
+   }
+  },
+  {
+   "id": "F-137",
+   "case": "trip",
+   "pool": "F",
+   "working": {
+    "shown": false,
+    "quotes": [],
+    "basis": "both readers"
+   }
+  },
+  {
+   "id": "F-138",
+   "case": "bills",
+   "pool": "F",
+   "working": {
+    "shown": false,
+    "quotes": [],
+    "basis": "both readers"
+   }
+  },
+  {
+   "id": "F-139",
+   "case": "chairs",
+   "pool": "F",
+   "working": {
+    "shown": false,
+    "quotes": [],
+    "basis": "both readers"
+   }
+  },
+  {
+   "id": "F-140",
+   "case": "checklist",
+   "pool": "F",
+   "working": {
+    "shown": false,
+    "quotes": [],
+    "basis": "both readers"
+   }
+  },
+  {
+   "id": "F-141",
+   "case": "trip",
+   "pool": "F",
+   "working": {
+    "shown": false,
+    "quotes": [],
+    "basis": "both readers"
+   }
+  },
+  {
+   "id": "F-142",
+   "case": "chairs",
+   "pool": "F",
+   "working": {
+    "shown": false,
+    "quotes": [],
+    "basis": "both readers"
+   }
+  },
+  {
+   "id": "F-143",
+   "case": "repair",
+   "pool": "F",
+   "working": {
+    "shown": false,
+    "quotes": [],
+    "basis": "both readers"
+   }
+  },
+  {
+   "id": "F-144",
+   "case": "bills",
+   "pool": "F",
+   "working": {
+    "shown": true,
+    "quotes": [
+     "*Note:* The $48 standing charge is part of the total electricity bill ($390). The \"Speed Boost\" is a broadband add-on.",
+     "However, since Ines pays her own broadband, she does not pay her share of the electricity unless the standing charge is attributed to it.",
+     "Ines likely pays her $130 share plus the $48 if the rule implies she covers all costs related to her home setup, or simply that the $390 is split 3/3.",
+     "Re-reading: \"Bills are split equally three ways except Ines pays for her Speed Boost\". This implies the electricity bill ($390) is split 3 ways ($130 each)",
+     "**Ines Owes:** $130 (Electricity) + $48 (Speed Boost) = $178? Or does \"Bills\" include both?",
+     "Let's clarify the split:",
+     "Re-reading: \"Bills are split equally three ways except Ines pays for her Speed Boost\". This implies the electricity bill ($390) is split 3 ways ($130 each), and Ines *also* adds the Speed Boost cost",
+     "Let's clarify the split: Electricity ($390) is split 3 ways = $130/person."
+    ],
+    "basis": "both readers"
+   }
+  },
+  {
+   "id": "F-145",
+   "case": "bills",
+   "pool": "F",
+   "working": {
+    "shown": true,
+    "quotes": [
+     "Equipment share is already included in her total payment or separate? Based on \"Ines pays entire Speed Boost\" and \"equipment shared equally\", Ines pays her full broadband + equipment share.",
+     "so it has already been collected from all three via Priya's collection method (if applicable) or directly?",
+     "Based on \"taken with the April payment\", it seems the $30 was already collected from all three in April.",
+     "However, the task asks for \"what they still owe\". If the $30 was collected in April, Tomas owes nothing extra for equipment. But to be precise:",
+     "Ines owes $540 (Speed Boost) + $10 (equipment share)? No, \"Ines pays entire Speed Boost\" and \"equipment shared equally\". So Ines pays $540 + $10 = $550?",
+     "Or does she pay only her broadband and the equipment is separate?",
+     "But since the router charge was taken in April, and the task is about current obligations (May 2027), we assume the $30 is already paid. Thus:",
+     "Ines owes $540 (Speed Boost) + $10 (equipment)? Or just $540?",
+     "so it has already been collected from all three via Priya's collection method (if applicable) or directly? Based on \"taken with the April payment\", it seems the $30 was already collected from all",
+     "- Ines owes $540 (Speed Boost) + $10 (equipment share)? No, \"Ines pays entire Speed Boost\" and \"equipment shared equally\". So Ines pays $540 + $10 = $550? Or does she pay only her broadband and the",
+     "- Ines owes $540 (Speed Boost) + $10 (equipment)? Or just $540? The text says \"Ines pays entire Speed Boost\" and \"equipment shared equally\"."
+    ],
+    "basis": "both readers"
+   }
+  },
+  {
+   "id": "F-146",
+   "case": "bills",
+   "pool": "F",
+   "working": {
+    "shown": false,
+    "quotes": [],
+    "basis": "both readers"
+   }
+  },
+  {
+   "id": "F-147",
+   "case": "repair",
+   "pool": "F",
+   "working": {
+    "shown": false,
+    "quotes": [],
+    "basis": "both readers"
+   }
+  },
+  {
+   "id": "F-148",
+   "case": "trip",
+   "pool": "F",
+   "working": {
+    "shown": false,
+    "quotes": [],
+    "basis": "both readers"
+   }
+  },
+  {
+   "id": "F-149",
+   "case": "repair",
+   "pool": "F",
+   "working": {
+    "shown": false,
+    "quotes": [],
+    "basis": "both readers"
+   }
+  },
+  {
+   "id": "F-150",
+   "case": "trip",
+   "pool": "F",
+   "working": {
+    "shown": false,
+    "quotes": [],
+    "basis": "both readers"
+   }
+  },
+  {
+   "id": "F-151",
+   "case": "chairs",
+   "pool": "F",
+   "working": {
+    "shown": false,
+    "quotes": [],
+    "basis": "both readers"
+   }
+  },
+  {
+   "id": "F-152",
+   "case": "bills",
+   "pool": "F",
+   "working": {
+    "shown": true,
+    "quotes": [
+     "*Correction based on text:* The bill is dated 3 May 2027. Payment is due 21 days after the date of the bill. Therefore, the due date is **23 May 2027**."
+    ],
+    "basis": "both readers"
+   }
+  },
+  {
+   "id": "F-153",
+   "case": "checklist",
+   "pool": "F",
+   "working": {
+    "shown": true,
+    "quotes": [
+     "This item might be passed depending on interpretation, but let's look closer.",
+     "I will re-evaluate based on strict failure. Actually, the draft *does* say which flats by number. So this item is likely passed. Let's re-read carefully.",
+     "I will mark this as PASSED for now, but wait, the prompt asks me to tell which items the draft *fails*. If I say it passes, that's not a failure. Okay, let's look at the others first.",
+     "It seems to pass. Wait, is there a nuance? \"in one sentence\". Yes, it is one sentence.",
+     "Let's count the body of the draft:",
+     "Re-evaluating Item 1: \"Give the date and the times of the work in the first sentence.\"",
+     "Let's assume standard letter format where \"Dear...\" is separate. But the instruction says \"in the first sentence\".",
+     "Re-evaluating Item 4: \"Tell tenants in one sentence what to do before the work starts.\"",
+     "Let's double check Item 3 again.",
+     "Let's double check Item 6 again. Word count is ~85. Passes.",
+     "Final list of failures:\n1, 5, 7, 8.",
+     "Wait, for Item 1, if I move the date/time to the first sentence, does it conflict with anything? No.",
+     "Then follow with \"Dear tenants,\"? Or just put it at the start of the paragraph.",
+     "Let's refine the output format.",
+     "Wait, I should check if there are other issues.",
+     "Ah, I missed Item 2 in my initial pass.",
+     "Let's re-verify Item 2.",
+     "I will formulate the response clearly.",
+     "This satisfies the requirement. I will re-evaluate based on strict failure. Actually, the draft *does* say which flats by number. So this item is likely passed. Let's re-read carefully.",
+     "One detail on Item 1: The draft starts with \"Dear tenants,\". Is that a sentence? Yes. Does it contain the date and time? No. So it fails."
+    ],
+    "basis": "both readers"
+   }
+  },
+  {
+   "id": "F-154",
+   "case": "bills",
+   "pool": "F",
+   "working": {
+    "shown": true,
+    "quotes": [
+     "However, since the task asks for \"what she still owes\" based on the current date (10 May)",
+     "Let's re-calculate strictly based on flows:",
+     "However, since the task asks for \"what she still owes\" based on the current date (10 May) and the fact that she has not yet received her share of the electricity bill from Tomas"
+    ],
+    "basis": "both readers"
+   }
+  },
+  {
+   "id": "F-155",
+   "case": "bills",
+   "pool": "F",
+   "working": {
+    "shown": false,
+    "quotes": [],
+    "basis": "both readers"
+   }
+  },
+  {
+   "id": "F-156",
+   "case": "trip",
+   "pool": "F",
+   "working": {
+    "shown": false,
+    "quotes": [],
+    "basis": "both readers"
+   }
+  }
+ ],
+ "excluded": []
+}

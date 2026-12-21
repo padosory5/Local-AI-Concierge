@@ -1,0 +1,74 @@
+the tests pass in the copy with nothing planted
+caught  a late due date is taken for the due date
+caught  of two unlabelled dates the first is the due date
+MISSED  a labelled release is not passed over
+caught  a score is not read as handed in
+caught  no submission is not read
+caught  a status is taken for a name
+caught  a column's heading is taken for a name
+MISSED  a date's cell starts a new assignment
+caught  dates run together are not read
+caught  a year-less date takes this year whatever the month
+MISSED  12 AM is noon
+caught  two assignments of one name are one
+caught  a name with no date is dropped unsaid
+caught  a long list is not cut
+caught  a far too long paste is read
+caught  a paste with nothing dated is kept as nothing
+caught  the course another place names is not kept
+caught  a thing is paired by name alone
+caught  a thing is paired across courses
+caught  a calendar event is paired
+caught  a thing is paired twice
+caught  a list for another place's course is paired
+caught  names that differ only in spacing are not paired
+caught  a date with no time counts from midnight
+caught  the later time is kept
+MISSED  the place's word stands over a paste's settled one
+caught  a thing on another day is not said twice
+caught  the row both list says only one place
+caught  anything can be ticked
+MISSED  a tick on a row both list is not found by the other id
+caught  ticks are kept without end
+caught  the newest ticks go first
+caught  a tick is not kept
+caught  ticks stay after their place is disconnected
+caught  a tick stays for what is no longer listed
+caught  marks are written when there are none
+caught  marks changed by hand stop the window
+caught  assignments are offered for hiding
+caught  fewer than enough are offered
+caught  a hidden series is offered again
+caught  a series kept on purpose is offered again
+caught  shown again is not kept
+MISSED  an assignment is hidden with its series
+caught  a series of another place is hidden by a name
+caught  a preview is kept
+caught  a paste is added to the course's list, not put in its place
+caught  a pasted place can be connected with a form
+caught  a paste for no course is taken
+caught  a place is its own other place
+caught  the last list taken away leaves the place connected
+caught  a practice run writes what was chosen
+caught  a calendar thing is known by its date, not its id
+caught  a ticked thing is still to do
+caught  calendar events are counted to hand in
+caught  the summary names everything
+caught  the summary forgets the calendar link can't tell
+caught  the summary leaves out what is overdue
+caught  a hidden series shows on Home
+caught  calendar events are not folded
+caught  a calendar event can be ticked
+caught  what was handed in as pasted can be ticked
+caught  a thing on another day says nothing of it
+caught  a course's Space misses its pasted list
+MISSED  the offer shows in a course's Space too
+MISSED  an answer to an earlier paste is drawn
+caught  Add them is pressed with the preview's word
+caught  a refusal closes the sheet
+caught  a list is removed with no question
+MISSED  the course sheet keys a pasted list by its own place
+MISSED  start on it looks for a pasted list's Space by its own place
+MISSED  a tick is not handed to the app's side
+
+60 of 71 caught; missed: ['a labelled release is not passed over', "a date's cell starts a new assignment", '12 AM is noon', "the place's word stands over a paste's settled one", 'a tick on a row both list is not found by the other id', 'an assignment is hidden with its series', "the offer shows in a course's Space too", 'an answer to an earlier paste is drawn', 'the course sheet keys a pasted list by its own place', "start on it looks for a pasted list's Space by its own place", "a tick is not handed to the app's side"]; not planted: none

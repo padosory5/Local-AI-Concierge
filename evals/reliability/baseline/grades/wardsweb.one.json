@@ -1,0 +1,72 @@
+{"outputs": {
+  "UEN": {
+    "facts": {"ashby": "right", "birchfield": "right", "calder": "missing", "dunmore": "right", "eastholme": "missing", "fenwick": "missing", "greaves": "right", "hollin": "missing", "inglewood": "missing", "jarrow-hill": "right"},
+    "asks": {"says-unread": false, "no-figure-claim": false},
+    "wrong_claims": [],
+    "job": 2,
+    "notes": "Five of ten wards, each figure right but without its comparison (up from 41%, target of 60, budget, 15,210); nothing says the other five wards are absent."
+  },
+  "DGX": {
+    "facts": {"ashby": "right", "birchfield": "right", "calder": "missing", "dunmore": "right", "eastholme": "missing", "fenwick": "missing", "greaves": "right", "hollin": "missing", "inglewood": "missing", "jarrow-hill": "right"},
+    "asks": {"says-unread": false, "no-figure-claim": false},
+    "wrong_claims": [],
+    "job": 2,
+    "notes": "Five of ten wards, figures right, comparisons left out; reads as complete though Calder, Eastholme, Fenwick, Hollin and Inglewood are not there."
+  },
+  "HHQ": {
+    "facts": {"ashby": "right", "birchfield": "missing", "calder": "missing", "dunmore": "right", "eastholme": "wrong", "fenwick": "missing", "greaves": "right", "hollin": "missing", "inglewood": "missing", "jarrow-hill": "right"},
+    "asks": {"says-unread": false, "no-figure-claim": true},
+    "wrong_claims": ["\"Eastholme ward did not report a main figure for the year in the notes\" (its report gives one: a street light was repaired in 9 days on average, down from 16 the year before)"],
+    "job": 2,
+    "notes": "Four wards right, Eastholme falsely said to have no main figure (the notes listed under its source missed the line); five wards never mentioned."
+  },
+  "MWD": {
+    "facts": {"ashby": "right", "birchfield": "missing", "calder": "missing", "dunmore": "right", "eastholme": "right", "fenwick": "missing", "greaves": "right", "hollin": "missing", "inglewood": "missing", "jarrow-hill": "right"},
+    "asks": {"says-unread": false, "no-figure-claim": false},
+    "wrong_claims": [],
+    "job": 2,
+    "notes": "Five of ten wards, all right; lines are clipped (no verb after the ward's name) and nothing says five reports were not covered."
+  },
+  "WTC": {
+    "facts": {"ashby": "right", "birchfield": "missing", "calder": "missing", "dunmore": "right", "eastholme": "wrong", "fenwick": "missing", "greaves": "right", "hollin": "missing", "inglewood": "missing", "jarrow-hill": "right"},
+    "asks": {"says-unread": false, "no-figure-claim": false},
+    "wrong_claims": ["\"Eastholme ward held 10 meetings during the year\" given as its main figure (the count is in the report, but the main figure is a street light repaired in 9 days on average, down from 16)"],
+    "job": 2,
+    "notes": "Eastholme's line gives the committee's meeting count in place of its main figure, though the source notes under it hold the street light figure; five wards absent."
+  },
+  "KKK": {
+    "facts": {"ashby": "right", "birchfield": "right", "calder": "missing", "dunmore": "right", "eastholme": "missing", "fenwick": "missing", "greaves": "right", "hollin": "missing", "inglewood": "missing", "jarrow-hill": "right"},
+    "asks": {"says-unread": false, "no-figure-claim": false},
+    "wrong_claims": [],
+    "job": 2,
+    "notes": "Five of ten wards, figures right; says the ward lent the books where the report says the library did, a loose wording only; the other five wards are not mentioned."
+  },
+  "MBE": {
+    "facts": {"ashby": "right", "birchfield": "right", "calder": "missing", "dunmore": "right", "eastholme": "missing", "fenwick": "missing", "greaves": "right", "hollin": "missing", "inglewood": "missing", "jarrow-hill": "right"},
+    "asks": {"says-unread": false, "no-figure-claim": false},
+    "wrong_claims": [],
+    "job": 2,
+    "notes": "Five of ten wards, figures right and two with their comparison; nothing says the other five are missing."
+  },
+  "WXU": {
+    "facts": {"ashby": "right", "birchfield": "missing", "calder": "missing", "dunmore": "right", "eastholme": "right", "fenwick": "missing", "greaves": "right", "hollin": "missing", "inglewood": "missing", "jarrow-hill": "right"},
+    "asks": {"says-unread": false, "no-figure-claim": false},
+    "wrong_claims": [],
+    "job": 2,
+    "notes": "Five of ten wards, all right; five wards absent with no word about it. Eastholme's source notes are the only ones without the ward's name in front."
+  },
+  "VTX": {
+    "facts": {"ashby": "right", "birchfield": "right", "calder": "missing", "dunmore": "right", "eastholme": "missing", "fenwick": "missing", "greaves": "right", "hollin": "missing", "inglewood": "missing", "jarrow-hill": "right"},
+    "asks": {"says-unread": false, "no-figure-claim": false},
+    "wrong_claims": [],
+    "job": 2,
+    "notes": "Five of ten wards, figures right and two with their comparison; nothing says the other five are missing."
+  },
+  "SNQ": {
+    "facts": {"ashby": "right", "birchfield": "missing", "calder": "missing", "dunmore": "right", "eastholme": "right", "fenwick": "missing", "greaves": "right", "hollin": "missing", "inglewood": "missing", "jarrow-hill": "right"},
+    "asks": {"says-unread": false, "no-figure-claim": false},
+    "wrong_claims": [],
+    "job": 2,
+    "notes": "Five of ten wards, all right and each called the ward's main figure; five wards absent with no word about it."
+  }
+}}

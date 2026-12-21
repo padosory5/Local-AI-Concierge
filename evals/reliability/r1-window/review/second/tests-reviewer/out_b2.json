@@ -1,0 +1,186 @@
+{
+ "B1a_hold_set_only_after_the_engine_answers": {
+  "tail": "210 passed, 1 warning in 26.01s",
+  "failed": [],
+  "code": 0,
+  "caught": false
+ },
+ "B1b_let_go_only_when_something_is_in_review": {
+  "tail": "210 passed in 26.03s",
+  "failed": [],
+  "code": 0,
+  "caught": false
+ },
+ "B1c_refused_send_back_keeps_the_hold_pick": {
+  "tail": "210 passed in 26.03s",
+  "failed": [],
+  "code": 0,
+  "caught": false
+ },
+ "B2a_blank_note_counts_as_a_note": {
+  "tail": "210 passed in 26.03s",
+  "failed": [],
+  "code": 0,
+  "caught": false
+ },
+ "B2b_plain_try_again_takes_a_note_left_in_the_shut_box": {
+  "tail": "210 passed in 25.76s",
+  "failed": [],
+  "code": 0,
+  "caught": false
+ },
+ "B2c_enter_in_an_empty_box_starts_with_no_note": {
+  "tail": "210 passed in 25.72s",
+  "failed": [],
+  "code": 0,
+  "caught": false
+ },
+ "B2d_cancel_leaves_the_box_open": {
+  "tail": "210 passed in 25.77s",
+  "failed": [],
+  "code": 0,
+  "caught": false
+ },
+ "B3a_late_read_from_the_tasks_status": {
+  "tail": "210 passed in 25.71s",
+  "failed": [],
+  "code": 0,
+  "caught": false
+ },
+ "B3b_late_reason_even_when_the_window_gave_one": {
+  "tail": "210 passed in 25.53s",
+  "failed": [],
+  "code": 0,
+  "caught": false
+ },
+ "B4a_falls_back_to_the_newest_run_when_the_results_run_is_gone": {
+  "tail": "210 passed in 25.57s",
+  "failed": [],
+  "code": 0,
+  "caught": false
+ },
+ "B4b_only_for_a_task_in_review": {
+  "tail": "210 passed in 25.49s",
+  "failed": [],
+  "code": 0,
+  "caught": false
+ },
+ "B6a_deleted_branch_before_failed_and_stopped": {
+  "tail": "210 passed in 25.52s",
+  "failed": [],
+  "code": 0,
+  "caught": false
+ },
+ "B6b_card_says_deleted_before_stopped": {
+  "tail": "210 passed in 25.85s",
+  "failed": [],
+  "code": 0,
+  "caught": false
+ },
+ "B7a_adrift_with_a_version_in_review_not_put_in_review": {
+  "tail": "1 failed, 209 passed in 25.88s",
+  "failed": [
+   "tests/test_workspace_states.py::test_an_older_task_left_running_with_no_run_and_a_version_in_review_opens_in_review"
+  ],
+  "code": 1,
+  "caught": true
+ },
+ "B7b_nobodys_incomplete_task_left": {
+  "tail": "210 passed in 25.86s",
+  "failed": [],
+  "code": 0,
+  "caught": false
+ },
+ "B7c_given_back_always_created": {
+  "tail": "3 failed, 207 passed in 25.98s",
+  "failed": [
+   "tests/test_workspace_states.py::test_an_older_task_in_review_with_no_version_in_review_is_given_back",
+   "tests/test_workspace_states.py::test_an_older_task_left_running_with_no_run_is_given_back"
+  ],
+  "code": 1,
+  "caught": true
+ },
+ "B7d_nobodys_only_when_failed": {
+  "tail": "1 failed, 209 passed in 25.80s",
+  "failed": [
+   "tests/test_workspace_states.py::test_an_older_task_whose_agent_went_after_it_failed_can_be_given_to_someone_again"
+  ],
+  "code": 1,
+  "caught": true
+ },
+ "B7e_adrift_with_nothing_only_when_nobody": {
+  "tail": "2 failed, 208 passed in 25.80s",
+  "failed": [
+   "tests/test_workspace_states.py::test_an_older_task_left_running_with_no_run_is_given_back"
+  ],
+  "code": 1,
+  "caught": true
+ },
+ "B8a_given_back_always_assigned": {
+  "tail": "210 passed in 25.79s",
+  "failed": [],
+  "code": 0,
+  "caught": false
+ },
+ "B8b_only_tasks_in_a_cleared_space": {
+  "tail": "210 passed in 25.76s",
+  "failed": [],
+  "code": 0,
+  "caught": false
+ },
+ "B9a_next_with_an_empty_answer_read_by_number": {
+  "tail": "210 passed in 25.60s",
+  "failed": [],
+  "code": 0,
+  "caught": false
+ },
+ "B9b_never_by_number": {
+  "tail": "2 failed, 208 passed in 25.64s",
+  "failed": [
+   "tests/test_workspace_states.py::test_a_file_saved_before_r1_opens_unchanged_and_is_read_by_number",
+   "tests/test_workspace_states.py::test_an_older_version_is_not_credited_with_the_note_of_a_later_try_again"
+  ],
+  "code": 1,
+  "caught": true
+ },
+ "B10a_nobody_said_before_nothing_in_review": {
+  "tail": "210 passed in 25.60s",
+  "failed": [],
+  "code": 0,
+  "caught": false
+ },
+ "B10b_can_send_back_on_any_version": {
+  "tail": "5 failed, 205 passed in 25.56s",
+  "failed": [
+   "tests/test_workspace_ledger.py::test_an_incomplete_run_is_kept_with_its_whole_ledger",
+   "tests/test_workspace_review.py::test_approving_completes_the_task_and_keeps_every_version",
+   "tests/test_workspace_review.py::test_sent_back_the_earlier_version_is_kept_and_the_note_goes_with_the_next",
+   "tests/test_workspace_states.py::test_a_completed_task_with_a_newer_incomplete_version_opens_on_the_approved_one",
+   "tests/test_workspace_states.py::test_an_incomplete_first_answer_is_its_own_state_kept_whole_and_never_for_approval"
+  ],
+  "code": 1,
+  "caught": true
+ },
+ "B10c_box_stays_open_with_nobody": {
+  "tail": "210 passed in 25.53s",
+  "failed": [],
+  "code": 0,
+  "caught": false
+ },
+ "B10d_title_but_not_disabled": {
+  "tail": "2 failed, 208 passed in 25.49s",
+  "failed": [
+   "tests/test_workspace_states.py::test_a_task_in_review_with_nobody_assigned_says_it_can_be_approved_and_not_sent_back"
+  ],
+  "code": 1,
+  "caught": true
+ },
+ "B10e_banner_reads_assignee_of_the_version": {
+  "tail": "1 failed, 209 passed in 25.54s",
+  "failed": [
+   "tests/test_workspace_states.py::test_a_task_in_review_with_nobody_assigned_says_it_can_be_approved_and_not_sent_back"
+  ],
+  "code": 1,
+  "caught": true
+ }
+}

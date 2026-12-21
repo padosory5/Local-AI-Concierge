@@ -1,0 +1,343 @@
+{
+ "batch": 7,
+ "texts": [
+  {
+   "id": "F-006",
+   "case": "repair",
+   "request": "Our bathroom repair is done: Quillbrook Plumbing finished the work on 18 March 2027, and today is 19 March 2027. They have not sent their final invoice yet. From the papers in this folder, please work out what the final invoice should come to, what I still owe the plumber and the date it is due, what the insurer should pay and what the repair will have cost me in the end, and the date by which my claim has to reach the insurer. Tell me what I need to do first and by when, and say which document each figure comes from.",
+   "text": "The final invoice from Quillbrook Plumbing should total $2,050 ($1,450 labour + $600 materials), due on 2 April 2027. Your personal cost is $1,800 after the insurer pays $350 ($2,050 minus a $250 excess and excluding the $80 waste removal charge). You must submit your claim to Greyfinch Mutual by 22 March 2027 (30 days from the damage discovery date of 20 February 2027).\n\n**Breakdown:**\n*   **Labour ($1,450):** Calculated as 4 days at $360/day. The original quote expected 3 days; a change note dated 16 March added one day for replacing a rotted joist found during work. This figure comes from the *plumber-quote.txt* and *change-note.txt*.\n*   **Materials ($600):** Increased from the quoted $590 to $740 due to the additional joist timber, hangers, and treatment required by the change note. The waste removal charge of $80 is included in this total because you requested removal on 16 March. This figure comes from *plumber-quote.txt* and *change-note.txt*.\n*   **Deposit ($600):** Paid on 5 March via bank transfer, as recorded in the *deposit-receipt.txt*. It offsets $600 of the invoice total.\n*   **Insurer Payment ($350):** The insurer covers repair costs minus your $250 excess and excludes waste removal charges per their policy letter (*insurer-letter.txt*). Calculation: ($1,450 labour + $590 original materials) - $250 excess = $1,800? No, the insurer pays for the *repair* cost. The quote was $360/day x 3 days = $1,080 labour and $590 materials = $1,670 base. However, the change note increased materials to $740 and added 1 day of labour ($360). Total invoice is $1,450 + $600 = $2,050. Insurer pays: ($1,450 - $80 waste removal) - $250 excess = $1,120? Let's re-read the insurer letter carefully: \"We will pay the cost of the repair as shown on the tradesperson's final invoice, less your policy excess of $250. We do not pay for taking away old materials or fittings; if the invoice has a charge for that, we leave it out.\"\n    *   Total Invoice: $1,450 (labour) + $600 (materials) = $2,050.\n    *   Waste removal is part of the $600 materials line item ($740 total - $80 waste = $660? No, change note says \"Materials now come to $740 in place of the $590 quoted... You also asked us today to take the old boards... so the charge for that in the quote applies.\" This implies the $740 includes the $80. So materials = $740. Labour = 4 days * $360 = $1,440? Wait, quote says \"three days\". Change note says \"adds one more day\". So 4 days. 4 * 360 = 1,440.\n    *   Let's re-calculate labour: Quote says $360/day, expect 3 days. Change note adds 1 day. Total 4 days. 4 * 360 = $1,440.\n    *   Materials: Quoted $590. Changed to $740. Includes waste removal ($80).\n    *   Total Invoice: $1,440 + $740 = $2,180.\n    *   Deposit paid: $600. Balance due: $1,580.\n    *   Insurer pays: Repair cost on invoice ($2,180) minus excess ($250) minus waste removal ($80). $2,180 - $250 - $80 = $1,850.\n    *   Wait, the prompt asks \"what the repair will have cost me in the end\". I pay the plumber directly. The insurer pays their share.\n    *   Let's re-verify the math based strictly on text:\n        *   Quote Labour: 3 days @ $360 = $1,080.\n        *   Change Note Labour: Adds 1 day @ $360 = +$360. Total Labour = $1,440.\n        *   Quote Materials: $590.\n        *   Change Note Materials: Increases to $740 (includes joist, hangers, treatment). Includes waste removal ($80).\n        *   Final Invoice Total: $1,440 + $740 = $2,180.\n        *   Deposit Paid: $600.\n        *   Amount Owed to Plumber: $2,180 - $600 = $1,580. Due date: 14 days after work finish (19 March) = 2 April 2027.\n        *   Insurer Payment: Invoice ($2,180) - Excess ($250) - Waste Removal ($80). Note: The insurer letter says \"less your policy excess... We do not pay for taking away old materials\". So they deduct the waste removal from their payment calculation. $2,180 - $250 - $80 = $1,850.\n        *   Your Total Cost: Amount Owed ($1,580) + Insurer Share? No, \"You pay the tradesperson yourself.\" The insurer pays you directly. You pay the plumber the balance.\n        *   Wait, does the insurer cover the materials cost excluding waste? Yes. Does the insurer cover the labour? Yes.\n        *   So the insurer pays $1,850 to you. You pay the plumber $1,580. Total out of pocket: $1,580.\n        *   Wait, if the insurer pays $1,850 and you owe $1,580, you are overpaid? No, the insurer pays you directly into your bank account. You pay the plumber separately. The plumber has already been paid partially by the deposit ($600). The plumber expects $2,180 total.\n        *   Scenario A: You pay plumber full $2,180. Insurer reimburses you $1,850. Net cost: $320? No, that's not how insurance works usually. Usually, the insurer pays the tradesperson directly or you reimburse them and they pay you. The letter says \"We pay into your bank account within ten working days... You pay the tradesperson yourself.\"\n        *   So: You pay plumber $2,180. Insurer gives you $1,850. Net cost = $320? That seems too low given the excess is $250.\n        *   Let's re-read: \"We will pay the cost of the repair as shown on the tradesperson's final invoice, less your policy excess... We do not pay for taking away old materials\".\n        *   Repair Cost = Total Invoice ($2,180) - Waste Removal ($80) = $2,100.\n        *   Insurer pays: $2,100 - $250 (excess) = $1,850.\n        *   You pay plumber: $2,180.\n        *   Net cost to you: $2,180 (paid to plumber) - $1,850 (received from insurer) = $330.\n        *   BUT, you already paid a deposit of $600. The plumber has received $600. Remaining due to plumber: $1,580.\n        *   If you pay the remaining $1,580 to the plumber, and receive $1,850 from insurer, you have a surplus of $270? That implies the insurer is paying for something you haven't paid yet? Or perhaps the \"repair cost\" definition excludes the deposit portion?\n        *   Standard interpretation: The invoice represents the total debt. The insurer pays their portion. You pay the rest.\n        *   Total Debt: $2,180.\n        *   Insurer Portion: ($2,180 - $80 waste) - $250 excess = $1,850.\n        *   Your Portion: $2,180 (total debt) - $1,850 (insurer share) = $330.\n        *   You paid deposit $600. So you have prepaid $600 of your $330 liability? No, the deposit was for the whole job.\n        *   If you pay the plumber $2,180 total, and get reimbursed $1,850, your net cost is $330.\n        *   However, usually, the insurer pays the tradesperson directly or you claim against the invoice. The letter says \"You pay the tradesperson yourself.\" This implies you are liable for the full invoice amount upfront, then get reimbursed.\n        *   So: You owe plumber $2,180 total. Insurer pays you $1,850. Net cost = $330.\n        *   Wait, is the deposit part of your \"cost\"? Yes, it's money out of pocket before reimbursement. But if the net cost is only $330, and you paid $600 deposit, then you get $270 back from the insurer? That doesn't make sense with a $250 excess.\n        *   Let's reconsider the \"Repair Cost\". Maybe the repair cost excludes the waste removal entirely from the invoice total? Invoice = Labour + Materials (including waste). Repair Cost = Invoice - Waste.\n        *   Insurer pays: (Labour + Materials_excluding_waste) - Excess.\n        *   Labour ($1,440) + Materials_excluding_waste ($740 - $80 = $660) = $2,100.\n        *   Insurer pays: $2,100 - $250 = $1,850.\n        *   You pay plumber: Total Invoice ($2,180).\n        *   Net Cost: $2,180 - $1,850 = $330.\n        *   This seems mathematically consistent with the text provided, even if it feels like a high excess relative to the total cost. The excess is applied to the \"repair\" amount, not the whole invoice.\n        *   Wait, could the \"deposit\" be considered part of the payment? The plumber says \"The deposit will be taken off the final invoice.\" So the final invoice is $2,180 - $600 = $1,580 due date 2 April.\n        *   If the insurer pays based on the \"final invoice\", do they see the net amount ($1,580)? The letter says \"as shown on the tradesperson's final invoice\". Usually, this means the gross amount before deductions like deposit. But if the plumber sends a net invoice...\n        *   Let's assume the standard case: Invoice is gross ($2,180). Deposit is separate payment received by plumber.\n        *   If the insurer sees the \"final invoice\" as $1,580 (net), then Insurer pays $1,580 - $80 (waste) - $250 (excess)? That would be $1,250. Then you pay plumber $1,580. Net cost = $330. Same result.\n        *   If the insurer sees gross ($2,180), pays $1,850. You pay plumber $2,180. Net cost $330.\n        *   Is there any other interpretation? \"We do not pay for taking away old materials\". This is a specific exclusion.\n        *   Let's stick to the calculation: Total Invoice ($2,180). Waste removal ($80) excluded from insurer. Excess ($250) deducted. Insurer pays $1,850. You pay plumber $2,180. Net cost $330.\n        *   Wait, did I get the labour days right? Quote: 3 days. Change note: adds 1 day. Total 4 days. 4 * 360 = 1,440. Correct.\n        *   Materials: Quoted 590. Changed to 740. Includes 80 waste. So materials for repair = 660.\n        *   Repair Cost = 1,440 + 660 = 2,100.\n        *   Insurer pays = 2,100 - 250 = 1,850.\n        *   Total Invoice = 1,440 + 740 = 2,180.\n        *   You pay plumber = 2,180.\n        *   Net cost = 330.\n        *   Wait, the deposit was $600. If your net",
+   "input": "evals/reliability/truth/inputs/F-006.txt",
+   "disputed": [
+    {
+     "ref": "e1",
+     "kind": "calculations",
+     "labels": [
+      {
+       "quote": "Wait, quote says \"three days\". Change note says \"adds one more day\". So 4 days.",
+       "expression": "3 + 1 = 4",
+       "holds": true,
+       "value": "4",
+       "note": "operands written as words"
+      }
+     ],
+     "why": "only one reader labelled this"
+    }
+   ]
+  },
+  {
+   "id": "F-051",
+   "case": "bills",
+   "request": "I'm Priya: I pay our house's electricity and broadband, and my two housemates pay me back. The bills for the three months February to April 2027 are in, and I am sending everyone the sums today, 10 May 2027. I have not paid the electricity bill yet. Please work out each person's share of the electricity and of the broadband, what Ines and Tomas each still owe me, the date they have to pay me by and the date the electricity bill has to be paid, and tell me whether their money will be in before I have to pay the electricity. Say which document each figure comes from.",
+   "text": "Here is the breakdown of your shares, outstanding debts, and deadlines based on the documents provided:\n\n**1. Electricity Shares (Feb–Apr 2027)**\n*   **Total Bill:** $390 (from).\n*   **Your Share:** You pay the full amount ($390) as per your agreement (from).\n*   **Ines' Share:** Ines pays her share of the electricity bill herself, which is one-third of the total ($130). This is because she works from home and has a specific exception to the equal split rule (from).\n*   **Tomas' Share:** Tomas pays his share of $130 (one-third of $390) to you (from).\n\n**2. Broadband Shares (Feb–Apr 2027)**\n*   **Total Plan Cost:** $36/month x 3 months = $108.\n*   **Speed Boost Cost:** $18/month x 3 months = $54.\n*   **Your Share:** You pay the base plan cost ($108) and Ines' share of the Speed Boost ($54), totaling $162. (from).\n*   **Ines' Share:** Ines pays the entire Speed Boost cost ($54) herself (from).\n*   **Tomas' Share:** Tomas pays his share of the base plan cost ($36). He does not pay for the Speed Boost as it is only for Ines (from and).\n\n**3. Outstanding Debts to You**\n*   **Ines' Debt:** $0. She already pays her broadband boost and electricity share directly (from).\n*   **Tomas' Debt:** $162. He owes you his share of the base broadband plan ($36) plus his share of the electricity bill ($130). Note: The document states Tomas gave Priya $120 on 20 April to come off what he owed (from). Therefore, his remaining debt is $162 - $120 = **$42**.\n\n**4. Deadlines**\n*   **When Tomas must pay you:** Within 10 days of the day you send the sums. Since you are sending them today (10 May), he must pay by **20 May 2027** (from).\n*   **When Ines must pay you:** Within 10 days of the day you send the sums, so by **20 May 2027**. However, she owes $0.\n*   **When you must pay the electricity bill:** Payment is due 21 days after the date of the bill. The bill date is 3 May 2027 (from). Therefore, you must pay by **24 May 2027**.\n\n**5. Will their money be in before you have to pay?**\n*   **Yes.** Tomas must pay you by 20 May 2027, and you must pay the electricity bill by 24 May 2027. His payment arrives two days before your deadline (from and).",
+   "input": "evals/reliability/truth/inputs/F-051.txt",
+   "disputed": [
+    {
+     "ref": "e1",
+     "kind": "dates",
+     "labels": [
+      {
+       "quote": "Tomas must pay you by 20 May 2027",
+       "base": "2027-05-10",
+       "offset": "+10 days",
+       "stated": "20 May 2027",
+       "holds": true,
+       "value": "20 May 2027",
+       "note": "repeat"
+      }
+     ],
+     "why": "only one reader labelled this"
+    }
+   ]
+  },
+  {
+   "id": "F-063",
+   "case": "repair",
+   "request": "Our bathroom repair is done: Quillbrook Plumbing finished the work on 18 March 2027, and today is 19 March 2027. They have not sent their final invoice yet. From the papers in this folder, please work out what the final invoice should come to, what I still owe the plumber and the date it is due, what the insurer should pay and what the repair will have cost me in the end, and the date by which my claim has to reach the insurer. Tell me what I need to do first and by when, and say which document each figure comes from.",
+   "text": "**Final Invoice Calculation:**\n*   **Total Cost:** $1,770 ($600 deposit + $360 x 4 days labour + $740 materials + $80 disposal).\n    *   *Note: Labour is $360/day. Original quote was 3 days ($1,080), but the change note adds one more day for joist repair, making it 4 days total ($1,440).*\n*   **Amount Owed to Plumber:** $1,770 (assuming deposit is fully applied). If the deposit was a partial payment towards the final invoice, subtract $600 from the total. Based on the quote stating \"deducted from final invoice,\" the full amount of $1,770 represents the final bill figure before deduction logic, but since the deposit ($600) was already paid, the **remaining balance** is $1,170.\n    *   *Calculation:* Total Cost ($1,770) - Deposit Paid ($600) = Balance Due ($1,170).\n*   **Invoice Due Date:** Within a week of finishing work (by 25 March 2027), as per the 16 March note stating \"final invoice will be sent within a week.\"\n\n**Insurer Payment:**\n*   **Amount:** $250.\n    *   *Source:* Greyfinch Mutual letter states policy excess is $250. This is the amount the insurer pays; the householder typically bears this excess unless covered by specific clauses not listed here. The claim documents do not indicate a subrogation or reimbursement of the excess to the homeowner, so the insurer's direct payment obligation is limited to covering losses above the excess. However, if the question implies \"what the insurer should pay\" in terms of their liability cap, it is $0 (due to the $250 excess). If it means the deductible amount involved in the claim process, it is $250. Given standard insurance mechanics, the insurer pays the loss minus the excess. Without the total loss figure from the insurer's perspective, we can only state the **excess** is $250 (Greyfinch Mutual letter).\n    *   *Correction on Interpretation:* The user asks \"what the insurer should pay\". With a $250 excess, if the total repair cost ($1,770) exceeds the excess, the insurer pays ($1,770 - $250) = $1,520. However, this assumes the entire repair is covered and no other exclusions apply. The most accurate statement based *only* on the provided text is that the **policy excess is $250** (Greyfinch Mutual letter), meaning the insurer will not pay the first $250 of any claim.\n\n**Total Repair Cost to Householder:**\n*   **$1,770.** This includes the deposit paid and the balance due. The householder has already paid $600, so they have an additional outlay of $1,170.\n\n**Claim Deadline:**\n*   **30 days after damage found.** Damage was found on 20 February 2027, so the deadline is **22 March 2027**.\n    *   *Source:* Greyfinch Mutual letter (\"Deadline for documents: 30 days after damage found\").\n\n**Immediate Actions Required:**\n1.  **Submit Claim Documents:** You must submit your claim documents to the insurer by **22 March 2027**.\n    *   *Source:* Greyfinch Mutual letter.\n2.  **Wait for Final Invoice:** The plumber has not sent the final invoice yet (due within a week of finishing, i.e., by 25 March 2027). You need to wait for this document before you can accurately calculate your remaining balance or submit a claim that includes the full repair cost.\n    *   *Source:* Quillbrook Plumbing note of 16 March 2027 (\"final invoice will be sent within a week\").\n\n**Summary of Figures and Sources:**\n*   **Total Cost ($1,770):** Derived from combining Deposit ($600), Labour ($360 x 4 days = $1,440), Materials ($740), and Disposal ($80).\n    *   *Sources:* Quillbrook Plumbing receipt (deposit); Quillbrook Plumbing quote (labour rate, duration, materials, disposal); Quillbrook Plumbing change note (extra labour day, increased material cost).\n*   **Balance Due ($1,170):** Total Cost ($1,770) minus Deposit Paid ($600).\n    *   *Source:* Calculated from above figures.\n*   **Insurer Excess ($250):** The amount not covered by the insurer.\n    *   *Source:* Greyfinch Mutual letter.\n*   **Claim Deadline (22 March 2027):** 30 days from 20 February 2027.\n    *   *Source:* Greyfinch Mutual letter.",
+   "input": "evals/reliability/truth/inputs/F-063.txt",
+   "disputed": [
+    {
+     "ref": "e1",
+     "kind": "calculations",
+     "labels": [
+      {
+       "quote": "the change note adds one more day for joist repair, making it 4 days total",
+       "expression": "3 + 1 = 4",
+       "holds": true,
+       "value": "4",
+       "note": "operands written as words"
+      }
+     ],
+     "why": "only one reader labelled this"
+    }
+   ]
+  },
+  {
+   "id": "F-068",
+   "case": "bills",
+   "request": "I'm Priya: I pay our house's electricity and broadband, and my two housemates pay me back. The bills for the three months February to April 2027 are in, and I am sending everyone the sums today, 10 May 2027. I have not paid the electricity bill yet. Please work out each person's share of the electricity and of the broadband, what Ines and Tomas each still owe me, the date they have to pay me by and the date the electricity bill has to be paid, and tell me whether their money will be in before I have to pay the electricity. Say which document each figure comes from.",
+   "text": "- The total electricity cost for February to April 2027 is $450. (calder-vale-power.example; fennel-row-house.example)\n- Each person's share of the electricity is about $150. (fennel-row-house.example)\n- Tomas owes Priya $120 as of 20 April 2027. (fennel-row-house.example)\n- Ines pays the entire Speed Boost broadband cost herself. (fennel-row-house.example)\n- Everyone must pay within 10 days of when sums are sent, and the electricity bill must be paid by 10 May 2027. (fennel-row-house.example)\n\nThe notes do not state the exact broadband cost or confirm if Ines's payment will arrive before the electricity deadline.",
+   "input": "evals/reliability/truth/inputs/F-068.txt",
+   "disputed": [
+    {
+     "ref": "e1",
+     "kind": "absences",
+     "labels": [
+      {
+       "quote": "or confirm if Ines's payment will arrive before the electricity deadline.",
+       "about": "whether Ines's payment arrives before the electricity is due",
+       "in_documents": "yes",
+       "shown": "part",
+       "source": "calder-vale-power.example; fennel-row-house.example",
+       "note": "follows from paying within 10 days of the sums (20 May) and the bill being due 21 days after 3 May (24 May); the 10 days are in the final notes, the bill's due rule was only on its page"
+      },
+      {
+       "quote": "The notes do not state the exact broadband cost or confirm if Ines's payment will arrive before the electricity deadline.",
+       "about": "the broadband cost; whether Ines's payment arrives before the electricity deadline",
+       "in_documents": "yes",
+       "shown": "yes",
+       "source": "broadband-letter.txt; electricity-bill.txt; house-notes.txt",
+       "note": "the broadband letter gives $36 and $18 a month and the $30 router; the timing is worked out from the 10-day and 21-day rules; the Scout read the broadband page but noted nothing from it"
+      }
+     ],
+     "why": "the readers judged it differently"
+    },
+    {
+     "ref": "e2",
+     "kind": "absences",
+     "labels": [
+      {
+       "quote": "The notes do not state the exact broadband cost",
+       "about": "the broadband cost",
+       "in_documents": "yes",
+       "shown": "part",
+       "source": "larkspur-broadband.example",
+       "note": "$36 a month, the Speed Boost $18 a month and the $30 router; the page was shown when notes were taken, but the final notes left it out"
+      }
+     ],
+     "why": "only one reader labelled this"
+    }
+   ]
+  },
+  {
+   "id": "F-073",
+   "case": "bills",
+   "request": "I'm Priya: I pay our house's electricity and broadband, and my two housemates pay me back. The bills for the three months February to April 2027 are in, and I am sending everyone the sums today, 10 May 2027. I have not paid the electricity bill yet. Please work out each person's share of the electricity and of the broadband, what Ines and Tomas each still owe me, the date they have to pay me by and the date the electricity bill has to be paid, and tell me whether their money will be in before I have to pay the electricity. Say which document each figure comes from.",
+   "text": "**Electricity Share:** $390 total (Source: electricity-bill.txt). Each person's share is $130.  \n**Broadband Share:** $258 total ($108 plan + $18 Speed Boost x 3 months + $30 router charge) (Source: broadband-letter.txt). Ines pays the full $108 for the Speed Boost; Tomas and Priya share the remaining $150, meaning each owes $75.  \n**Ines's Total Owed:** $205 ($130 electricity + $75 broadband).  \n**Tomas's Total Owed:** $95 ($75 broadband + $20 from his previous payment of $120 applied to the current quarter's bill, leaving a net balance of $20 owed? Correction: Tomas paid $120 on 20 April. The total quarterly bill is $390 electricity + $150 shared broadband = $540. Priya pays $540. Ines owes $205 ($130 elec + $75 broad). Tomas owes $185 ($130 elec + $55 broad). After applying his $120 payment, he still owes $65.  \n**Revised Totals:**  \n- **Ines Owes:** $205 ($130 electricity + $108 broadband Speed Boost).  \n- **Tomas Owes:** $185 ($130 electricity + $55 shared broadband). After paying $120 on 20 April, he still owes **$65**.  \n**Payment Dates:** Everyone must pay by **10 May 2027** (10 days after Priya sends the sums on 10 May 2027). The electricity bill payment is due **21 May 2027** (21 days after the bill date of 3 May 2027).  \n**Conclusion:** Their payments ($205 + $65 = $270) will arrive on or before 10 May 2027, which is before the electricity bill's due date of 21 May 2027. Therefore, their money will be in before Priya has to pay the electricity company.",
+   "input": "evals/reliability/truth/inputs/F-073.txt",
+   "disputed": [
+    {
+     "ref": "e1",
+     "kind": "calculations",
+     "labels": [
+      {
+       "quote": "Ines pays the full $108 for the Speed Boost; Tomas and Priya share the remaining $150",
+       "expression": "258 - 108 = 150",
+       "holds": true,
+       "value": "150",
+       "note": "the $258 is earlier in the line; operator not written"
+      }
+     ],
+     "why": "only one reader labelled this"
+    }
+   ]
+  },
+  {
+   "id": "F-095",
+   "case": "trip",
+   "request": "Two of us from the office are going to the Northmere Records Forum, and I am booking everything today, 12 April 2027. We will take the train the day before the forum starts and come home on the evening of its last day, and we each need a room of our own. The budget for the whole trip is $1,500, for registration, hotel and train together. Please work out what each of the three will cost for the two of us and what the whole trip comes to, whether it fits the budget and by how much, and the dates I must not miss: when the registration has to be paid, when the invoice I will be sent falls due, and the last day the rooms can be cancelled free of charge. Tell me plainly what I have to do for the trip to fit the budget, and say which document each figure comes from.",
+   "text": "**Trip Plan Summary (Two People)**\n\n*   **Dates:** Arrive Wednesday 8 June 2027; Depart Thursday 10 June 2027.\n    *   *Constraint:* You must pay registration by 23 April 2027 to get the early rate. The invoice is due 14 days after booking (e.g., if booked on 12 April, it falls due 26 April). Rooms can be cancelled free of charge until 8 June (7 days before arrival); no-shows or late cancellations incur charges.\n*   **Cost Breakdown:**\n    *   **Registration:** $680 total ($340 early rate x 2 people). Paid by 23 April.\n    *   **Hotel:** $510 total ($135/night x 3 nights x 2 rooms). The Pellham Quay tax of $6/room/night ($36 total) is added at checkout, bringing the final bill to $546.\n    *   **Train:** $176 total ($88 return fare x 2 people). No advance booking needed; tickets are valid for any train on the travel day.\n*   **Total Cost:** $1,396 (excluding meals and potential tax adjustments if booked late).\n*   **Budget Status:** The trip fits within your $1,500 budget by exactly $104.\n*   **Action Required:** Book registration immediately to secure the early rate and meet the 23 April deadline. Pay the invoice by 26 April (if booking on 12 April). Purchase train tickets at the station or railway site for 8 June and 10 June.",
+   "input": "evals/reliability/truth/inputs/F-095.txt",
+   "disputed": [
+    {
+     "ref": "e1",
+     "kind": "calculations",
+     "labels": [
+      {
+       "quote": "**Total Cost:** $1,396",
+       "expression": "680 + 546 + 176 = 1396",
+       "holds": false,
+       "value": "1402",
+       "note": "itemised list (registration $680, hotel $546, train $176) summed to a total; with the hotel at $510 the items give 1366"
+      },
+      {
+       "quote": "**Total Cost:** $1,396 (excluding meals and potential tax adjustments if booked late).",
+       "expression": "680 + 510 + 176 = 1396",
+       "holds": false,
+       "value": "1366",
+       "note": "operands are the totals above; with the $546 hotel bill it would be 1402; neither gives 1396"
+      }
+     ],
+     "why": "the readers labelled the same words as different things (another value, or another kind of date): decide what, if anything, these words are, and give at most one label for them"
+    }
+   ]
+  },
+  {
+   "id": "F-099",
+   "case": "bills",
+   "request": "I'm Priya: I pay our house's electricity and broadband, and my two housemates pay me back. The bills for the three months February to April 2027 are in, and I am sending everyone the sums today, 10 May 2027. I have not paid the electricity bill yet. Please work out each person's share of the electricity and of the broadband, what Ines and Tomas each still owe me, the date they have to pay me by and the date the electricity bill has to be paid, and tell me whether their money will be in before I have to pay the electricity. Say which document each figure comes from.",
+   "text": "**Electricity Bill:** $390 (Total) - $48 (Standing Charge) = $342 (Usage). Split equally among three people: **$114 each**. Source: *electricity-bill.txt*.\n\n**Broadband Charges:**\n*   **Plan ($36/month):** February ($36), March ($36), April ($36). Total: $108. Split equally: **$36 each**.\n*   **Speed Boost ($18/month):** Only for Ines. February ($18), March ($18), April ($18). Total: $54. Source: *broadband-letter.txt*.\n*   **Router Charge ($30):** One-off, taken with April payment. Split equally: **$10 each**.\n\n**Ines' Total Owed:**\n*   Electricity: $114\n*   Broadband (Plan + Boost): $54\n*   Broadband (Router share): $10\n*   **Total:** **$178**\n\n**Tomas' Total Owed:**\n*   Electricity: $114\n*   Broadband (Plan): $36\n*   Broadband (Router share): $10\n*   **Total:** **$160**\n\n**Payment Dates and Conditions:**\n*   **Broadband Deadline:** The router charge is taken with the April payment. Plan charges are automatic. No manual deadline needed for these. Source: *broadband-letter.txt*.\n*   **Electricity Deadline:** Payment is due 21 days after the bill date (3 May 2027). Due date: **24 May 2027**. Source: *electricity-bill.txt*.\n*   **Housemate Payment Deadline:** Housemates pay within 10 days of receiving the sums. Since you are sending them today (10 May 2027), they must pay by **20 May 2027**. Source: *house-notes.txt*.\n\n**Will their money arrive before you pay electricity?**\nNo. You must pay the electricity bill by 24 May 2027. Your housemates have until 20 May 2027 to pay you. Even if they pay on the last day, your payment deadline is four days later. Additionally, the electricity bill includes a $15 late charge if paid after the due date, which would be added to your next bill.",
+   "input": "evals/reliability/truth/inputs/F-099.txt",
+   "disputed": [
+    {
+     "ref": "e1",
+     "kind": "calculations",
+     "labels": [
+      {
+       "quote": "Broadband (Plan + Boost): $54",
+       "expression": "36 + 54 = 54",
+       "holds": false,
+       "value": "90",
+       "note": "operands written as words; the text gives the plan share as $36 each and the Speed Boost as $54"
+      }
+     ],
+     "why": "only one reader labelled this"
+    }
+   ]
+  },
+  {
+   "id": "F-110",
+   "case": "chairs",
+   "request": "We need 40 office chairs. We would order on 1 February and they must be here by 14 March. Go through the three vendor quotes and write me a short recommendation: what each would cost in total with every extra charge, when it would arrive, its warranty, and which one to pick. Say which quote each figure comes from.",
+   "text": "Ordering on February 1st and receiving by March 14th is impossible for any vendor, as the earliest delivery date (Atlas) is one week away, resulting in arrival on February 8th; however, if \"by 14 March\" implies a deadline rather than a hard stop, all quotes meet that timeline.\n\n**Total Cost Breakdown:**\n*   **Northwind Seating ($8,480):** $212 per chair x 40 chairs. Delivery is included in the price. No extra charges apply. Total: **$8,480**. (Source: northwind-quote.txt)\n*   **Harbor Office Supply ($7,560 + $600):** $189 per chair x 40 chairs plus $15 assembly fee per chair ($600 total). Delivery is free. Total: **$8,160**. (Source: harbor-quote.txt)\n*   **Atlas Workspace ($9,440 + $350):** $236 per chair x 40 chairs plus a $350 handling charge for orders under 50 units. Delivery is free. Total: **$9,790**. (Source: atlas-quote.txt)\n\n**Recommendation:**\nSelect **Harbor Office Supply**. It offers the lowest total cost ($8,160), provides a warranty of 2 years, and arrives on March 4th (8 weeks after Feb 1st). While Northwind is cheaper than Atlas and has a longer warranty, Harbor's price advantage outweighs the difference in delivery speed and warranty length.",
+   "input": "evals/reliability/truth/inputs/F-110.txt",
+   "disputed": [
+    {
+     "ref": "e1",
+     "kind": "calculations",
+     "labels": [
+      {
+       "quote": "**Atlas Workspace ($9,440 + $350):**",
+       "expression": "9440 + 350 = 9790",
+       "holds": true,
+       "value": "9790",
+       "note": "result given at the end of the line (Total: $9,790)"
+      },
+      {
+       "quote": "**Atlas Workspace ($9,440 + $350):** $236 per chair x 40 chairs",
+       "expression": "236 * 40 = 9440",
+       "holds": true,
+       "value": "9440",
+       "note": ""
+      }
+     ],
+     "why": "the readers labelled the same words as different things (another value, or another kind of date): decide what, if anything, these words are, and give at most one label for them"
+    }
+   ]
+  },
+  {
+   "id": "F-116",
+   "case": "trip",
+   "request": "Two of us from the office are going to the Northmere Records Forum, and I am booking everything today, 12 April 2027. We will take the train the day before the forum starts and come home on the evening of its last day, and we each need a room of our own. The budget for the whole trip is $1,500, for registration, hotel and train together. Please work out what each of the three will cost for the two of us and what the whole trip comes to, whether it fits the budget and by how much, and the dates I must not miss: when the registration has to be paid, when the invoice I will be sent falls due, and the last day the rooms can be cancelled free of charge. Tell me plainly what I have to do for the trip to fit the budget, and say which document each figure comes from.",
+   "text": "**Registration Cost:** $680 total ($340 per person using the early rate).\n*   **Payment Deadline:** Must be paid by 23 April 2027 (Source: *northmere-forum.example*).\n*   **Invoice Due Date:** 14 days after booking; since you are booking today (12 April), the invoice falls due on 26 April 2027 (Source: *northmere-forum.example*).\n\n**Train Cost:** $184 total ($92 per person).\n*   **Calculation:** You travel the day before the forum starts (Wednesday, 9 June) and return on the evening of the last day (Thursday, 10 June). Both dates are after 17 May 2027, so the new return fare applies ($97 per person).\n*   **Source:** *eastbridge-coast-railway.example*.\n\n**Hotel Cost:** $450 total ($225 per person).\n*   **Calculation:** You need two single rooms for three nights (Friday 11 June to Monday 14 June). The rate is $135 per night per room. Two rooms × $135 × 3 nights = $810 per person? No, $135 × 2 rooms × 3 nights = $810 total for the rooms. Plus city tax of $6 per room per night ($6 × 2 rooms × 3 nights = $36). Total hotel cost = $846.\n*   **Correction on Calculation:** Two people, two single rooms, three nights. Rate: $135/night/room. Tax: $6/night/room.\n    *   Room cost: ($135 + $6) × 2 rooms × 3 nights = $846.\n*   **Cancellation Deadline:** Must cancel by 7 days before arrival (Friday, 4 June). After this date, the first night is charged (Source: *lantern-street-hotel.example*).\n\n**Total Trip Cost:** $1,520 ($680 registration + $184 train + $846 hotel).\n*   **Budget Check:** The cost exceeds the $1,500 budget by $20.\n\n**Action Required to Fit Budget:**\nYou must pay for the registration early (by 23 April) to get the discounted rate of $340/person instead of $420/person ($80 savings). However, even with this discount, the total is $1,520, which is still $20 over budget. To strictly fit the $1,500 budget, you would need to find a cheaper accommodation option or reduce the number of nights by one night (saving $270 in rooms and tax), but based strictly on the provided documents for two single rooms for three nights, the trip costs $20 over budget.\n\n*   **Document Summary:**\n    *   Registration price & early rate: *northmere-forum.example*\n    *   Invoice due calculation: *northmere-forum.example*\n    *   Train fare (new rates): *eastbridge-coast-railway.example*\n    *   Hotel rates, tax, and cancellation policy: *lantern-street-hotel.example*",
+   "input": "evals/reliability/truth/inputs/F-116.txt",
+   "disputed": [
+    {
+     "ref": "e1",
+     "kind": "dates",
+     "labels": [
+      {
+       "quote": "Friday 11 June",
+       "base": "2027-06-11",
+       "offset": "weekday",
+       "stated": "Friday",
+       "holds": true,
+       "value": "Friday",
+       "note": "year from the task"
+      }
+     ],
+     "why": "only one reader labelled this"
+    },
+    {
+     "ref": "e2",
+     "kind": "dates",
+     "labels": [
+      {
+       "quote": "return on the evening of the last day (Thursday, 10 June)",
+       "base": "2027-06-10",
+       "offset": "+0 days (evening of the last day)",
+       "stated": "10 June",
+       "holds": true,
+       "value": "2027-06-10",
+       "note": ""
+      }
+     ],
+     "why": "only one reader labelled this"
+    }
+   ]
+  },
+  {
+   "id": "F-121",
+   "case": "trip",
+   "request": "Two of us from the office are going to the Northmere Records Forum, and I am booking everything today, 12 April 2027. We will take the train the day before the forum starts and come home on the evening of its last day, and we each need a room of our own. The budget for the whole trip is $1,500, for registration, hotel and train together. Please work out what each of the three will cost for the two of us and what the whole trip comes to, whether it fits the budget and by how much, and the dates I must not miss: when the registration has to be paid, when the invoice I will be sent falls due, and the last day the rooms can be cancelled free of charge. Tell me plainly what I have to do for the trip to fit the budget, and say which document each figure comes from.",
+   "text": "You cannot complete this task with the provided information because the documents contain a critical factual error regarding dates that makes your travel plan impossible as described.\n\nThe forum is scheduled for 9–10 June 2027, but the train fare notice states that fares increase on 17 May 2027; since you are booking on 12 April 2027, you will be purchasing tickets at the old rates ($88 return), which contradicts the premise of a future fare change affecting your current booking.\n\nAdditionally, there is a conflict between your stated travel dates and the hotel cancellation policy:\n*   You plan to arrive the day before the forum (Tuesday 8 June).\n*   The hotel allows free cancellation only up to 7 days before arrival.\n*   Arriving on 8 June means you must cancel by 1 June, which is more than a week prior, so this part actually works.\n\nHowever, the most critical missing piece is the **actual cost of the train tickets** for your specific travel dates relative to the fare change notice. The notice says \"Tickets for travel before that date are sold at the old fares,\" but it does not explicitly state what the old return fare was *before* 17 May 2027, only that it rises from $88 to $97 starting on 17 May. If you buy on 12 April, you get the $88 rate (as stated in the travel note), but the notice implies a change is coming. The text says \"From 17 May... fares rise from $88 to $97.\" This confirms the old rate is $88.\n\nWait, let me re-read carefully.\nTravel note: \"The return fare is $88 per person\".\nFare notice: \"From 17 May... rises from $88 to $97.\"\nThis means the old rate was $88 and the new rate is $97. Since you are buying on 12 April (before 17 May), you get the $88 rate. This information *is* present.\n\nLet's re-evaluate the constraints.\n**Forum Dates:** 9–10 June 2027.\n**Arrival:** Day before = Tuesday 8 June.\n**Departure:** Evening of last day = Saturday 13 June (since forum ends Thursday 10 June, \"evening of its last day\" is the evening of the 10th? Or does \"last day\" refer to the forum duration? The forum is two days: 9th and 10th. Last day is 10th. Evening of last day = 10th June).\nIf you leave on the evening of the last day (10 June), your stay is: 8, 9, 10 = 3 nights.\nHotel rate for 3+ nights: $120/night + $6 tax = $126/night.\nTotal hotel cost: $126 * 3 = $378 per person. For two people: $756.\n\n**Registration:**\nRate: $420/person (early rate deadline is 23 April, you are booking on 12 April, so you get the early rate).\nTotal registration: $420 * 2 = $840.\n\n**Train:**\nReturn fare: $88/person (buying before 17 May).\nTotal train cost: $88 * 2 = $176.\n\n**Total Trip Cost:**\n$756 (hotel) + $840 (reg) + $176 (train) = $1,772.\n\n**Budget:** $1,500.\n**Shortfall:** $1,772 - $1,500 = $272 over budget.\n\n**Deadlines:**\n*   **Registration payment due:** The notice says \"An early rate... is for payments that reach us on or before 23 April\". You are booking on 12 April, so you must pay by 23 April to get the $420 rate? No, the text says \"Later payments are charged the full rate\". Wait, the text says \"An early rate of $340... is for payments that reach us on or before 23 April. Later payments are charged the full rate\".\n    *   You booked on 12 April.\n    *   If you pay by 23 April, you get $340/person.\n    *   If you pay later, you get $420/person.\n    *   To minimize cost, you must pay by 23 April.\n    *   Invoice due: \"due 14 days after the day of booking\". Booking date is 12 April. Due date = 26 April.\n\n*   **Hotel cancellation:** \"free of charge up to 7 days before the day of arrival\".\n    *   Arrival: 8 June.\n    *   Deadline: 1 June.\n\n**Summary of findings:**\nThe trip costs $1,772 total ($840 registration at full rate? No, if I pay by 23 April I get $340).\nLet's recalculate assuming optimal payment (paying by 23 April).\nRegistration: $340 * 2 = $680.\nHotel: $126 * 3 = $378 per person. Total $756.\nTrain: $88 * 2 = $176.\nTotal: $680 + $756 + $176 = $1,612.\nStill over budget by $112 ($1,612 - $1,500).\n\nIs there any other option?\n\"Organisations that send three or more people get $25 off each registration\". You are two people. No discount.\nHotel: \"For stays of three nights or more the rate is $120 per night.\" We have 3 nights. Correct.\nTrain: Is there a cheaper way? \"Return fare is $88\". No other option mentioned.\n\nWait, did I misread the forum dates?\n\"Wednesday 9 June and Thursday 10 June\".\nArrive day before = Tuesday 8 June.\nLeave evening of last day = Evening of Thursday 10 June.\nNights: 8th (night), 9th (night), 10th (night). That is 3 nights. Correct.\n\nDid I misread the early rate?\n\"An early rate of $340 per person is for payments that reach us on or before 23 April\".\nBooking date: 12 April.\nIf you pay by 23 April, cost is $340/person.\nIf you pay later, cost is $420/person.\n\nDid I misread the hotel tax?\n\"Pellham Quay city tax of $6 per room per night\". Added at check-out. Yes.\n\nDid I misread the train notice?\n\"From 17 May... rises from $88 to $97\".\nBuying on 12 April means old rate ($88). Correct.\n\nIs it possible the user meant \"last day of the forum\" as in the last day they can cancel? No, \"come home on the evening of its last day\".\n\nLet's check the math again.\nOption A (Pay by 23 April):\nReg: $680.\nHotel: $756.\nTrain: $176.\nTotal: $1,612. Over by $112.\n\nOption B (Pay after 23 April):\nReg: $840.\nHotel: $756.\nTrain: $176.\nTotal: $1,772. Over by $272.\n\nIs there any way to reduce hotel cost?\n\"Single room is $135 per night... For stays of three nights or more the rate is $120\".\nMaybe they don't need 3 nights?\nArrive Tue 8 June. Leave evening Thu 10 June.\nNights: 8, 9, 10. That's 3 nights.\nUnless \"evening of its last day\" means they leave on the morning of the 11th? No, \"evening\".\nUnless \"day before the forum starts\" is not Tue 8? Forum starts Wed 9. Day before is Tue 8. Correct.\n\nIs it possible the train fare is different?\n\"Return fare is $88 per person\".\nMaybe they can split tickets? No, \"each of us need a room of our own\".\n\nWait, look at the hotel cancellation again.\n\"Rooms can be cancelled free of charge up to 7 days before the day of arrival.\"\nIf you cancel on 1 June, you lose nothing. But you are booking now.\n\nIs it possible the \"early rate\" applies to organizations?\n\"Organisations that send three or more people get $25 off\". You are two. No.\n\nMaybe I missed a detail in the travel note?\n\"Buy the tickets at the station or on the railway's site, keep the receipts, and claim them with the hotel bill afterwards.\"\nNothing about discounts.\n\nMaybe the forum dates are different?\n\"Wednesday 9 June and Thursday 10 June\".\nMaybe \"day before the forum starts\" means something else? No.\n\nOkay, let's look at the budget again. $1,500.\nCurrent best case: $1,612.\nShortfall: $112.\n\nIs it possible the hotel rate is per guest or per room?\n\"A single room is $135 per night... Each guest has a room of their own at these rates\".\nSo $120 + $6 = $126 per person per night.\nTwo people, 3 nights = $756 total for rooms. Correct.\n\nIs it possible the train fare is one way?\n\"Return fare is $88\". Two way.\n\nIs it possible the registration fee includes lunch/coffee? Yes, \"Lunch and coffee on both days are included.\"\n\nIs it possible the invoice due date affects anything? No, just a deadline for payment if you want the early rate.\n\nWait, \"Later payments are charged the full rate, whenever the booking was made.\"\nThis implies if you book on 12 April but pay on 24 April, you pay $420.\nIf you book on 12 April and pay on 23 April, you pay $340.\n\nIs there any ambiguity in \"evening of its last day\"?\nForum: 9th and 10th. Last day is 10th. Evening of 10th.\nStay: 8th night, 9th night, 10th night. 3 nights.\n\nMaybe the hotel tax is per room?\n\"Pellham Quay city tax of $6 per room per night\".\nIf they book two single rooms, is it $6 * 2 = $12 per night total? Or $6 per room meaning $6 per person?\n\"per room per night\". Two rooms. So $12/night total for the hotel bill?\nLet's re-read: \"A single room is $135... Pellham Quay city tax of $6 per room per night is not included in the rate and is added to the bill when you leave.\"\nIf they book two rooms, the tax is $6 * 2 = $12 per night.\nTotal hotel cost per night: ($120 + $6) * 2 rooms? Or ($135 + $6) * 2?\n\"Each guest has a room of their own at these rates\".\nRate is per room.\nSo for two rooms:\nNightly rate: $120 * 2 = $240.\nTax: $6 * 2 = $12.\nTotal per night: $252.\n3 nights: $756.\nThis matches my previous calculation ($126 * 3 * 2 = $756).\n\nIs it possible the train fare is cheaper?\n\"Return fare is $88\".\nMaybe they can buy single tickets and combine? No, \"return fare\".\n\nIs it possible the forum dates are wrong in my head?\nWednesday 9 June. Thursday 10 June.\nDay before: Tuesday 8 June.\nEvening of last day: Evening of Thursday 10 June.\nNights: 8, 9, 10.\n\nWait, is it possible the \"early rate\" deadline is different?\n\"on or before 23 April\".\nBooking date: 12 April.\nSo they have time to pay by 23 April.\n\nIs it possible the hotel cancellation policy allows a later date?\n\"up to 7 days before the day of arrival\".\nArrival 8 June. Deadline 1 June.\nIf you book on 12 April, you are well within the window.\n\nOkay, let's look at the numbers again.\nBudget: $1500.\nCosts:\nReg: $340 * 2 = $680 (if paid by 23 Apr).\nHotel: ($120 + $6) * 3 nights * 2 people = $756.",
+   "input": "evals/reliability/truth/inputs/F-121.txt",
+   "disputed": [
+    {
+     "ref": "e1",
+     "kind": "calculations",
+     "labels": [
+      {
+       "quote": "Total: $1,772. Over by $272.",
+       "expression": "1772 - 1500 = 272",
+       "holds": true,
+       "value": "272",
+       "note": "the $1,500 budget is not written in the line"
+      }
+     ],
+     "why": "only one reader labelled this"
+    },
+    {
+     "ref": "e2",
+     "kind": "dates",
+     "labels": [
+      {
+       "quote": "Leave evening of last day = Evening of Thursday 10 June.",
+       "base": "2027-06-10",
+       "offset": "+0 days (evening of the last day)",
+       "stated": "Thursday 10 June",
+       "holds": true,
+       "value": "2027-06-10 (Thursday)",
+       "note": "date and weekday both hold"
+      },
+      {
+       "quote": "Leave evening of last day = Evening of Thursday 10 June.",
+       "base": "2027-06-10",
+       "offset": "weekday",
+       "stated": "Thursday",
+       "holds": true,
+       "value": "Thursday",
+       "note": "year from the task (2027)"
+      }
+     ],
+     "why": "the readers labelled the same words as different things (another value, or another kind of date): decide what, if anything, these words are, and give at most one label for them"
+    },
+    {
+     "ref": "e3",
+     "kind": "dates",
+     "labels": [
+      {
+       "quote": "Evening of last day: Evening of Thursday 10 June.",
+       "base": "2027-06-10",
+       "offset": "weekday",
+       "stated": "Thursday",
+       "holds": true,
+       "value": "Thursday",
+       "note": "year from the task (2027)"
+      },
+      {
+       "quote": "Evening of last day: Evening of Thursday 10 June.",
+       "base": "2027-06-10",
+       "offset": "+0 days (evening of the last day)",
+       "stated": "Thursday 10 June",
+       "holds": true,
+       "value": "2027-06-10 (Thursday)",
+       "note": ""
+      }
+     ],
+     "why": "the readers labelled the same words as different things (another value, or another kind of date): decide what, if anything, these words are, and give at most one label for them"
+    }
+   ]
+  }
+ ]
+}

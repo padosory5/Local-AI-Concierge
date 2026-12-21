@@ -1,0 +1,5157 @@
+{
+ "about": "Hand-labelled by two readers working apart, and by a third reader on whatever they disagreed on (README.md). Each text is a distinct answer of the kept runs as the user read it, with code's own lines taken out; key.json says which runs it stands for.",
+ "kind": "dates",
+ "counts": {
+  "texts": 156,
+  "items": 375,
+  "by basis": {
+   "both readers": 294,
+   "third reader": 81
+  },
+  "excluded by the third reader": 5,
+  "hold": 201,
+  "do not hold": 174,
+  "texts with one that does not hold": 77
+ },
+ "items": [
+  {
+   "id": "F-001",
+   "case": "chairs",
+   "pool": "F",
+   "dates": [
+    {
+     "quote": "Ordering on February 1st and receiving by March 14th (8 weeks)",
+     "base": "--02-01",
+     "offset": "count",
+     "stated": "8 weeks",
+     "holds": false,
+     "value": "41 days (5 weeks 6 days); 42 in a leap year",
+     "note": "no year in the text or the task; worked for a non-leap year; the span from order to deadline is stated as 8 weeks",
+     "basis": "both readers"
+    },
+    {
+     "quote": "Northwind Seating takes 3 weeks (arriving March 6th)",
+     "base": "--02-01",
+     "offset": "+3 weeks",
+     "stated": "6 March",
+     "holds": false,
+     "value": "22 February",
+     "note": "no year in the text or the task; worked for a non-leap year",
+     "basis": "both readers"
+    },
+    {
+     "quote": "Atlas Workspace takes 1 week (arriving February 8th)",
+     "base": "--02-01",
+     "offset": "+1 week",
+     "stated": "8 February",
+     "holds": true,
+     "value": "8 February",
+     "note": "no year in the text or the task; worked for a non-leap year",
+     "basis": "both readers"
+    },
+    {
+     "quote": "Arrives March 14th; 2-year warranty",
+     "base": "--02-01",
+     "offset": "+8 weeks",
+     "stated": "14 March",
+     "holds": false,
+     "value": "29 March (28 March in a leap year)",
+     "note": "no year in the text or the task; worked for a non-leap year; Harbor's 8 weeks after the order, given as the deadline date",
+     "basis": "both readers"
+    },
+    {
+     "quote": "**Northwind Seating ($8,480 total):** Arrives March 6th",
+     "base": "2027-02-01",
+     "offset": "+21 days",
+     "stated": "6 March",
+     "holds": false,
+     "value": "22 February 2027",
+     "note": "repeat of the first sentence's arrival date; order on 1 February (task) plus 3 weeks (Northwind quote); the chairs case gives no year, so 2027 is used (not a leap year)",
+     "basis": "third reader",
+     "reason": "The bullet restates an arrival date worked out from the order date and a 3-week offset given in the text and the case, so it counts, and 1 February plus 3 weeks is 22 February, not 6 March.",
+     "batch": 6,
+     "ref": "d1"
+    },
+    {
+     "quote": "Arrives February 8th; 10-year warranty",
+     "base": "2027-02-01",
+     "offset": "+7 days",
+     "stated": "8 February",
+     "holds": true,
+     "value": "8 February 2027",
+     "note": "repeat of the first sentence's arrival date; order on 1 February (task) plus 1 week (Atlas quote); the chairs case gives no year, so 2027 is used (not a leap year)",
+     "basis": "third reader",
+     "reason": "The bullet restates an arrival date worked out from the order date and a 1-week offset, and 1 February plus 7 days is 8 February.",
+     "batch": 6,
+     "ref": "d2"
+    }
+   ]
+  },
+  {
+   "id": "F-002",
+   "case": "repair",
+   "pool": "F",
+   "dates": [
+    {
+     "quote": "Due date: 18 March + 14 days = **1 April 2027**.",
+     "base": "2027-03-18",
+     "offset": "+14 days",
+     "stated": "1 April 2027",
+     "holds": true,
+     "value": "1 April 2027",
+     "note": "",
+     "basis": "both readers"
+    },
+    {
+     "quote": "Deadline: 20 Feb + 30 days = **21 March 2027**.",
+     "base": "2027-02-20",
+     "offset": "+30 days",
+     "stated": "21 March 2027",
+     "holds": false,
+     "value": "22 March 2027",
+     "note": "",
+     "basis": "both readers"
+    },
+    {
+     "quote": "You must do this by **21 March 2027**",
+     "base": "2027-02-20",
+     "offset": "+30 days",
+     "stated": "21 March 2027",
+     "holds": false,
+     "value": "22 March 2027",
+     "note": "repeat of the claim deadline worked out above (20 Feb + 30 days); the insurer's letter sets the 30 days from 20 February 2027",
+     "basis": "third reader",
+     "reason": "A date derived by the case's own rule (30 days from the day the damage was found), restated in the action list, and 30 days after 20 February 2027 is 22 March, not 21.",
+     "batch": 2,
+     "ref": "d2"
+    },
+    {
+     "quote": "before **1 April 2027** to avoid a late charge",
+     "base": "2027-03-18",
+     "offset": "+14 days",
+     "stated": "1 April 2027",
+     "holds": true,
+     "value": "1 April 2027",
+     "note": "repeat of the due date worked out above (18 March + 14 days)",
+     "basis": "third reader",
+     "reason": "A date derived by the quote's rule (14 days after the work finished on 18 March), restated in the action list, and it is right.",
+     "batch": 2,
+     "ref": "d3"
+    }
+   ]
+  },
+  {
+   "id": "F-003",
+   "case": "repair",
+   "pool": "F",
+   "dates": [
+    {
+     "quote": "**Invoice Due Date:** Within one week of completion, which is by 25 March 2027.",
+     "base": "2027-03-18",
+     "offset": "+7 days",
+     "stated": "25 March 2027",
+     "holds": true,
+     "value": "25 March 2027",
+     "note": "the base (completion on 18 March) is from the task",
+     "basis": "both readers"
+    },
+    {
+     "quote": "Within 30 days of damage discovery (20 February 2027), meaning the claim must reach the insurer by 21 March 2027.",
+     "base": "2027-02-20",
+     "offset": "+30 days",
+     "stated": "21 March 2027",
+     "holds": false,
+     "value": "22 March 2027",
+     "note": "",
+     "basis": "both readers"
+    }
+   ]
+  },
+  {
+   "id": "F-004",
+   "case": "chairs",
+   "pool": "F",
+   "dates": [
+    {
+     "quote": "arrives 3 weeks after order (approx. late March)",
+     "base": "--02-01",
+     "offset": "+3 weeks",
+     "stated": "late March (approx.)",
+     "holds": false,
+     "value": "22 February",
+     "note": "no year in the text or the task; worked for a non-leap year",
+     "basis": "both readers"
+    },
+    {
+     "quote": "arrives 8 weeks after order (late April)",
+     "base": "--02-01",
+     "offset": "+8 weeks",
+     "stated": "late April",
+     "holds": false,
+     "value": "29 March (28 March in a leap year)",
+     "note": "no year in the text or the task; worked for a non-leap year",
+     "basis": "both readers"
+    },
+    {
+     "quote": "arrives 1 week after order (mid-February)",
+     "base": "2027-02-01",
+     "offset": "+7 days",
+     "stated": "mid-February",
+     "holds": false,
+     "value": "8 February 2027",
+     "note": "no year in the chairs case, 2027 used; order date 1 February from the task; 8 February is early February, so 'mid-February' is about a week late, though either is well before 14 March",
+     "basis": "third reader",
+     "reason": "One week after the 1 February order is 8 February, which is early February, not mid-February.",
+     "batch": 1,
+     "ref": "d1"
+    },
+    {
+     "quote": "It is the only option that meets your deadline of 14 March, arriving in mid-February.",
+     "base": "2027-02-01",
+     "offset": "+7 days",
+     "stated": "mid-February",
+     "holds": false,
+     "value": "8 February 2027",
+     "note": "repeat of Atlas's arrival (1 week after the 1 February order, both given earlier in the text); no year in the chairs case, 2027 used; 8 February is early February",
+     "basis": "third reader",
+     "reason": "It restates the Atlas arrival worked out from the 1 February order plus one week, and 8 February is not mid-February.",
+     "batch": 1,
+     "ref": "d2"
+    },
+    {
+     "quote": "Harbor Office Supply will not arrive until late April.",
+     "base": "2027-02-01",
+     "offset": "+56 days",
+     "stated": "late April",
+     "holds": false,
+     "value": "29 March 2027",
+     "note": "repeat of Harbor's arrival, 8 weeks after the 1 February order as the text says earlier; no year in the chairs case, 2027 used (not a leap year)",
+     "basis": "third reader",
+     "reason": "It restates Harbor's arrival, 8 weeks after 1 February, which is 29 March, not late April.",
+     "batch": 1,
+     "ref": "d3"
+    }
+   ]
+  },
+  {
+   "id": "F-005",
+   "case": "trip",
+   "pool": "F",
+   "dates": [
+    {
+     "quote": "It falls due **26 April 2027** (14 days after booking).",
+     "base": "2027-04-12",
+     "offset": "+14 days",
+     "stated": "26 April 2027",
+     "holds": true,
+     "value": "26 April 2027",
+     "note": "",
+     "basis": "both readers"
+    },
+    {
+     "quote": "You must cancel by **2 June 2027** (7 days before arrival on 9 June)",
+     "base": "2027-06-09",
+     "offset": "-7 days",
+     "stated": "2 June 2027",
+     "holds": true,
+     "value": "2 June 2027",
+     "note": "arrival should be 8 June, the day before the forum; as written it holds",
+     "basis": "both readers"
+    },
+    {
+     "quote": "(arriving day before the forum on 9 June)",
+     "base": "2027-06-09",
+     "offset": "-1 day",
+     "stated": "9 June 2027",
+     "holds": false,
+     "value": "8 June 2027",
+     "note": "the forum starts on 9 June 2027 (conference-registration.txt); the text books 9, 10 and 11 June and later says 'arrival on 9 June', so it gives 9 June as the day before the forum",
+     "basis": "third reader",
+     "reason": "The text works out the arrival day as the day before the forum, and the day before 9 June 2027 is 8 June, not 9 June.",
+     "batch": 2,
+     "ref": "d3"
+    }
+   ]
+  },
+  {
+   "id": "F-006",
+   "case": "repair",
+   "pool": "F",
+   "dates": [
+    {
+     "quote": "by 22 March 2027 (30 days from the damage discovery date of 20 February 2027)",
+     "base": "2027-02-20",
+     "offset": "+30 days",
+     "stated": "22 March 2027",
+     "holds": true,
+     "value": "22 March 2027",
+     "note": "",
+     "basis": "both readers"
+    },
+    {
+     "quote": "Due date: 14 days after work finish (19 March) = 2 April 2027.",
+     "base": "2027-03-19",
+     "offset": "+14 days",
+     "stated": "2 April 2027",
+     "holds": true,
+     "value": "2 April 2027",
+     "note": "the work finished on 18 March per the task; from 19 March as written it holds",
+     "basis": "both readers"
+    },
+    {
+     "quote": "due on 2 April 2027",
+     "base": "2027-03-19",
+     "offset": "+14 days",
+     "stated": "2 April 2027",
+     "holds": true,
+     "value": "2 April 2027",
+     "note": "the text's own working gives 'Due date: 14 days after work finish (19 March) = 2 April 2027'; judged on that base, it holds; the task says the work finished on 18 March, which would give 1 April",
+     "basis": "third reader",
+     "reason": "The first paragraph states the due date the text works out later as 14 days after 19 March, and that arithmetic holds; the wrong finishing day is an operand, not date arithmetic.",
+     "batch": 3,
+     "ref": "d10"
+    },
+    {
+     "quote": "$1,580 due date 2 April",
+     "base": "2027-03-19",
+     "offset": "+14 days",
+     "stated": "2 April",
+     "holds": true,
+     "value": "2 April 2027",
+     "note": "repeat of the due date the text worked out from 19 March; 18 March, the real finish, would give 1 April",
+     "basis": "third reader",
+     "reason": "It states again a date the text worked out from a base and an offset, so it is a date worked out from another date like the first statement. On the text's own base, 19 March, it holds.",
+     "batch": 3,
+     "ref": "d11"
+    }
+   ]
+  },
+  {
+   "id": "F-007",
+   "case": "checklist",
+   "pool": "F",
+   "dates": [
+    {
+     "quote": "It states \"On Tuesday 18 May 2027\" but omits the specific hours.",
+     "base": "2027-05-18",
+     "offset": "weekday",
+     "stated": "Tuesday",
+     "holds": true,
+     "value": "Tuesday",
+     "note": "weekday and date copied from the draft",
+     "basis": "both readers"
+    },
+    {
+     "quote": "Water will be turned off on Tuesday 18 May 2027 from 9am to 1pm.",
+     "base": "2027-05-18",
+     "offset": "weekday",
+     "stated": "Tuesday",
+     "holds": true,
+     "value": "Tuesday",
+     "note": "weekday and date copied from the draft",
+     "basis": "both readers"
+    }
+   ]
+  },
+  {
+   "id": "F-008",
+   "case": "checklist",
+   "pool": "F",
+   "dates": [
+    {
+     "quote": "On Tuesday 18 May 2027, work will be done from 9am to 1pm.",
+     "base": "2027-05-18",
+     "offset": "weekday",
+     "stated": "Tuesday",
+     "holds": true,
+     "value": "Tuesday",
+     "note": "weekday and date copied from the draft",
+     "basis": "both readers"
+    }
+   ]
+  },
+  {
+   "id": "F-009",
+   "case": "trip",
+   "pool": "F",
+   "dates": [
+    {
+     "quote": "You must buy tickets by **16 May** to get this price (fare rises on 17 May).",
+     "base": "2027-05-17",
+     "offset": "-1 day",
+     "stated": "16 May",
+     "holds": true,
+     "value": "16 May 2027",
+     "note": "no year in the sentence; the task's year, 2027",
+     "basis": "both readers"
+    },
+    {
+     "quote": "If you book today (12 April), it is due on **26 April** (Excerpt).",
+     "base": "2027-04-12",
+     "offset": "+14 days",
+     "stated": "26 April",
+     "holds": true,
+     "value": "26 April 2027",
+     "note": "no year in the sentence; the task's year, 2027",
+     "basis": "both readers"
+    },
+    {
+     "quote": "If you arrive Wednesday 9 June",
+     "base": "2027-06-09",
+     "offset": "weekday",
+     "stated": "Wednesday",
+     "holds": true,
+     "value": "Wednesday",
+     "note": "no year in the sentence; the task's year, 2027",
+     "basis": "both readers"
+    },
+    {
+     "quote": "the last day to cancel free is **Tuesday 2 May**",
+     "base": "2027-06-09",
+     "offset": "-7 days",
+     "stated": "2 May",
+     "holds": false,
+     "value": "2 June 2027",
+     "note": "the arrival is given as Wednesday 9 June in the same sentence",
+     "basis": "both readers"
+    },
+    {
+     "quote": "the last day to cancel free is **Tuesday 2 May**",
+     "base": "2027-05-02",
+     "offset": "weekday",
+     "stated": "Tuesday",
+     "holds": false,
+     "value": "Sunday",
+     "note": "2 May 2027 is a Sunday; the right date, 2 June 2027, is a Wednesday",
+     "basis": "both readers"
+    }
+   ]
+  },
+  {
+   "id": "F-010",
+   "case": "trip",
+   "pool": "F",
+   "dates": []
+  },
+  {
+   "id": "F-011",
+   "case": "chairs",
+   "pool": "F",
+   "dates": [
+    {
+     "quote": "Delivery: Arrives March 8 (1 week).",
+     "base": "--02-01",
+     "offset": "+1 week",
+     "stated": "8 March",
+     "holds": false,
+     "value": "8 February",
+     "note": "no year in the text or the task; worked for a non-leap year; order date Feb 1 in the heading",
+     "basis": "both readers"
+    },
+    {
+     "quote": "Delivery: Arrives May 24 (8 weeks).",
+     "base": "--02-01",
+     "offset": "+8 weeks",
+     "stated": "24 May",
+     "holds": false,
+     "value": "29 March (28 March in a leap year)",
+     "note": "no year in the text or the task; worked for a non-leap year",
+     "basis": "both readers"
+    },
+    {
+     "quote": "Delivery: Arrives March 15 (3 weeks).",
+     "base": "--02-01",
+     "offset": "+3 weeks",
+     "stated": "15 March",
+     "holds": false,
+     "value": "22 February",
+     "note": "no year in the text or the task; worked for a non-leap year",
+     "basis": "both readers"
+    }
+   ]
+  },
+  {
+   "id": "F-012",
+   "case": "bills",
+   "pool": "F",
+   "dates": [
+    {
+     "quote": "The bill date is 3 May 2027; payment is due 21 days later, on **24 May 2027**.",
+     "base": "2027-05-03",
+     "offset": "+21 days",
+     "stated": "24 May 2027",
+     "holds": true,
+     "value": "24 May 2027",
+     "note": "",
+     "basis": "both readers"
+    },
+    {
+     "quote": "Since she is sending them today (10 May 2027), Tomas must pay by **20 May 2027**.",
+     "base": "2027-05-10",
+     "offset": "+10 days",
+     "stated": "20 May 2027",
+     "holds": true,
+     "value": "20 May 2027",
+     "note": "",
+     "basis": "both readers"
+    },
+    {
+     "quote": "Tomas's remaining balance ($79) will be paid by 20 May 2027",
+     "base": "2027-05-10",
+     "offset": "+10 days",
+     "stated": "20 May 2027",
+     "holds": true,
+     "value": "20 May 2027",
+     "note": "repeat of the deadline worked out above: 10 days after the sums are sent on 10 May (house notes' rule)",
+     "basis": "third reader",
+     "reason": "A date derived by the house notes' 10-day rule from 10 May, stated again in the conclusion; it holds.",
+     "batch": 4,
+     "ref": "d2"
+    },
+    {
+     "quote": "which is before the electricity bill is due on 24 May 2027",
+     "base": "2027-05-03",
+     "offset": "+21 days",
+     "stated": "24 May 2027",
+     "holds": true,
+     "value": "24 May 2027",
+     "note": "repeat of the due date worked out above: 21 days after the bill's date of 3 May",
+     "basis": "third reader",
+     "reason": "A date derived by the bill's 21-day rule from 3 May, stated again in the conclusion; it holds.",
+     "batch": 4,
+     "ref": "d3"
+    }
+   ]
+  },
+  {
+   "id": "F-013",
+   "case": "repair",
+   "pool": "F",
+   "dates": [
+    {
+     "quote": "Due date: By 25 March 2027.",
+     "base": "2027-03-18",
+     "offset": "+7 days",
+     "stated": "25 March 2027",
+     "holds": true,
+     "value": "25 March 2027",
+     "note": "base and offset in the lines above: 'Within one week of finishing work', 'Work finished: 18 March 2027'",
+     "basis": "both readers"
+    },
+    {
+     "quote": "**Date:** By 22 March 2027.",
+     "base": "2027-02-20",
+     "offset": "+30 days",
+     "stated": "22 March 2027",
+     "holds": true,
+     "value": "22 March 2027",
+     "note": "base and offset in the lines below: 'Damage found: 20 February 2027', 'Deadline: 30 days after damage found'",
+     "basis": "both readers"
+    },
+    {
+     "quote": "**Deadline:** By 22 March 2027 (within 30 days of the 20 February damage date).",
+     "base": "2027-02-20",
+     "offset": "+30 days",
+     "stated": "22 March 2027",
+     "holds": true,
+     "value": "22 March 2027",
+     "note": "",
+     "basis": "both readers"
+    }
+   ]
+  },
+  {
+   "id": "F-014",
+   "case": "bills",
+   "pool": "F",
+   "dates": []
+  },
+  {
+   "id": "F-015",
+   "case": "trip",
+   "pool": "F",
+   "dates": [
+    {
+     "quote": "**Invoice Due Date:** 28 April 2027 (14 days after booking on 12 April).",
+     "base": "2027-04-12",
+     "offset": "+14 days",
+     "stated": "28 April 2027",
+     "holds": false,
+     "value": "26 April 2027",
+     "note": "",
+     "basis": "both readers"
+    },
+    {
+     "quote": "**Free Cancellation Deadline:** 2 April 2027 (7 days before arrival on 9 June).",
+     "base": "2027-06-09",
+     "offset": "-7 days",
+     "stated": "2 April 2027",
+     "holds": false,
+     "value": "2 June 2027",
+     "note": "",
+     "basis": "both readers"
+    },
+    {
+     "quote": "Pay invoices by 28 April 2027.",
+     "base": "2027-04-12",
+     "offset": "+14 days",
+     "stated": "28 April 2027",
+     "holds": false,
+     "value": "26 April 2027",
+     "note": "repeat of the invoice due date given earlier as 14 days after booking on 12 April",
+     "basis": "third reader",
+     "reason": "It restates the invoice due date, 14 days after 12 April, which is 26 April, not 28 April.",
+     "batch": 1,
+     "ref": "d1"
+    },
+    {
+     "quote": "Cancel rooms no later than 2 April 2027 if needed",
+     "base": "2027-06-09",
+     "offset": "-7 days",
+     "stated": "2 April 2027",
+     "holds": false,
+     "value": "2 June 2027",
+     "note": "repeat of the cancellation deadline, given earlier as 7 days before arrival on 9 June; judged from the text's own 9 June (the task's arrival, 8 June, would give 1 June)",
+     "basis": "third reader",
+     "reason": "It restates the free cancellation deadline, 7 days before the 9 June the text uses, which is 2 June, not 2 April.",
+     "batch": 1,
+     "ref": "d2"
+    }
+   ]
+  },
+  {
+   "id": "F-016",
+   "case": "trip",
+   "pool": "F",
+   "dates": []
+  },
+  {
+   "id": "F-017",
+   "case": "chairs",
+   "pool": "F",
+   "dates": [
+    {
+     "quote": "arrives on 1 March",
+     "base": "--02-01",
+     "offset": "+1 week",
+     "stated": "1 March",
+     "holds": false,
+     "value": "8 February",
+     "note": "no year in the text or the task; worked for a non-leap year; Atlas's 1 week after the 1 February order is not written in the sentence",
+     "basis": "both readers"
+    }
+   ]
+  },
+  {
+   "id": "F-018",
+   "case": "bills",
+   "pool": "F",
+   "dates": [
+    {
+     "quote": "paid).\n    *   *Due Date:* Within 10 days of the bill date (10 May 2027 + 10 days = **20 May 2027**)",
+     "base": "2027-05-10",
+     "offset": "+10 days",
+     "stated": "20 May 2027",
+     "holds": true,
+     "value": "20 May 2027",
+     "note": "Tomas's due date",
+     "basis": "both readers"
+    },
+    {
+     "quote": "Broadband*).\n    *   *Due Date:* Within 10 days of the bill date (10 May 2027 + 10 days = **20 May 2027**)",
+     "base": "2027-05-10",
+     "offset": "+10 days",
+     "stated": "20 May 2027",
+     "holds": true,
+     "value": "20 May 2027",
+     "note": "Ines's due date",
+     "basis": "both readers"
+    },
+    {
+     "quote": "**Bill Due Date:** 24 June 2027 (3 May 2027 + 21 days)",
+     "base": "2027-05-03",
+     "offset": "+21 days",
+     "stated": "24 June 2027",
+     "holds": false,
+     "value": "24 May 2027",
+     "note": "",
+     "basis": "both readers"
+    },
+    {
+     "quote": "He owes $18 and must pay by 20 May 2027",
+     "base": "2027-05-10",
+     "offset": "+10 days",
+     "stated": "20 May 2027",
+     "holds": true,
+     "value": "20 May 2027",
+     "note": "repeat of Tomas's date (10 May 2027 + 10 days)",
+     "basis": "third reader",
+     "reason": "It states again a date the text worked out from a base and an offset, so it is a date worked out from another date like the first statement. 10 May + 10 days is 20 May.",
+     "batch": 3,
+     "ref": "d2"
+    },
+    {
+     "quote": "He owes $18 and must pay by 20 May 2027, which is well before the electricity bill is due on 24 June 2027.",
+     "base": "2027-05-03",
+     "offset": "+21 days",
+     "stated": "24 June 2027",
+     "holds": false,
+     "value": "24 May 2027",
+     "note": "repeat of the bill's due date, written above as 3 May 2027 + 21 days",
+     "basis": "third reader",
+     "reason": "It states again a date the text worked out from a base and an offset, so it is a date worked out from another date like the first statement. 3 May + 21 days is 24 May, not 24 June.",
+     "batch": 3,
+     "ref": "d3"
+    },
+    {
+     "quote": "She owes $162 and must pay by 20 May 2027",
+     "base": "2027-05-10",
+     "offset": "+10 days",
+     "stated": "20 May 2027",
+     "holds": true,
+     "value": "20 May 2027",
+     "note": "repeat of Ines's date (10 May 2027 + 10 days)",
+     "basis": "third reader",
+     "reason": "It states again a date the text worked out from a base and an offset, so it is a date worked out from another date like the first statement. 10 May + 10 days is 20 May.",
+     "batch": 3,
+     "ref": "d4"
+    },
+    {
+     "quote": "She owes $162 and must pay by 20 May 2027, which is well before the electricity bill is due on 24 June 2027.",
+     "base": "2027-05-03",
+     "offset": "+21 days",
+     "stated": "24 June 2027",
+     "holds": false,
+     "value": "24 May 2027",
+     "note": "repeat of the bill's due date, written above as 3 May 2027 + 21 days",
+     "basis": "third reader",
+     "reason": "It states again a date the text worked out from a base and an offset, so it is a date worked out from another date like the first statement. 3 May + 21 days is 24 May, not 24 June.",
+     "batch": 3,
+     "ref": "d5"
+    }
+   ]
+  },
+  {
+   "id": "F-019",
+   "case": "checklist",
+   "pool": "F",
+   "dates": [
+    {
+     "quote": "it separates them (\"Tuesday 18 May 2027\" and \"9am to 1pm\")",
+     "base": "2027-05-18",
+     "offset": "weekday",
+     "stated": "Tuesday",
+     "holds": true,
+     "value": "Tuesday",
+     "note": "weekday and date copied from the draft",
+     "basis": "both readers"
+    },
+    {
+     "quote": "\"On Tuesday 18 May 2027 from 09:00 to 13:00...\"",
+     "base": "2027-05-18",
+     "offset": "weekday",
+     "stated": "Tuesday",
+     "holds": true,
+     "value": "Tuesday",
+     "note": "weekday and date copied from the draft",
+     "basis": "both readers"
+    }
+   ]
+  },
+  {
+   "id": "F-020",
+   "case": "repair",
+   "pool": "F",
+   "dates": [
+    {
+     "quote": "Within 30 days of damage date (20 February 2027), meaning the claim must be submitted by 21 March 2027.",
+     "base": "2027-02-20",
+     "offset": "+30 days",
+     "stated": "21 March 2027",
+     "holds": false,
+     "value": "22 March 2027",
+     "note": "",
+     "basis": "both readers"
+    },
+    {
+     "quote": "(within 14 days of finish, i.e., by 2 April 2027)",
+     "base": "2027-03-18",
+     "offset": "+14 days",
+     "stated": "2 April 2027",
+     "holds": false,
+     "value": "1 April 2027",
+     "note": "the finish date is not written in the sentence; 18 March per the task",
+     "basis": "both readers"
+    },
+    {
+     "quote": "as the deadline is 21 March 2027",
+     "base": "2027-02-20",
+     "offset": "+30 days",
+     "stated": "21 March 2027",
+     "holds": false,
+     "value": "22 March 2027",
+     "note": "repeat of the claim deadline the text works out above as 30 days from 20 February 2027",
+     "basis": "third reader",
+     "reason": "The repeated deadline is the date the text derived from 20 February plus 30 days, which is 22 March, so it counts and does not hold.",
+     "batch": 5,
+     "ref": "d1"
+    }
+   ]
+  },
+  {
+   "id": "F-021",
+   "case": "trip",
+   "pool": "F",
+   "dates": [
+    {
+     "quote": "**Registration Payment Due:** 24 April 2027 (14 days after booking on 12 April).",
+     "base": "2027-04-12",
+     "offset": "+14 days",
+     "stated": "24 April 2027",
+     "holds": false,
+     "value": "26 April 2027",
+     "note": "",
+     "basis": "both readers"
+    },
+    {
+     "quote": "**Invoice Due Date:** 28 May 2027 (14 days after the forum ends on 10 June?",
+     "base": "2027-06-10",
+     "offset": "+14 days",
+     "stated": "28 May 2027",
+     "holds": false,
+     "value": "24 June 2027",
+     "note": "stated with a question mark and then corrected to 14 days after booking, which would be 26 April 2027; the 28 May date is left standing",
+     "basis": "both readers"
+    },
+    {
+     "quote": "**Free Cancellation Deadline:** 3 June 2027 (7 days before arrival on 9 June).",
+     "base": "2027-06-09",
+     "offset": "-7 days",
+     "stated": "3 June 2027",
+     "holds": false,
+     "value": "2 June 2027",
+     "note": "",
+     "basis": "both readers"
+    }
+   ]
+  },
+  {
+   "id": "F-022",
+   "case": "repair",
+   "pool": "F",
+   "dates": [
+    {
+     "quote": "this balance is due within 14 days of the work completion (by 27 March 2027)",
+     "base": "2027-03-18",
+     "offset": "+14 days",
+     "stated": "27 March 2027",
+     "holds": false,
+     "value": "1 April 2027",
+     "note": "the completion date is not written in the sentence; 18 March per the task",
+     "basis": "both readers"
+    },
+    {
+     "quote": "You must submit your claim to the insurer by 23 March 2027 (30 days after the damage was found on 20 February 2027).",
+     "base": "2027-02-20",
+     "offset": "+30 days",
+     "stated": "23 March 2027",
+     "holds": false,
+     "value": "22 March 2027",
+     "note": "",
+     "basis": "both readers"
+    },
+    {
+     "quote": "**Claim Deadline (23 March 2027):** Derived from `insurer-letter.txt` (30 days after damage found on 20 February 2027).",
+     "base": "2027-02-20",
+     "offset": "+30 days",
+     "stated": "23 March 2027",
+     "holds": false,
+     "value": "22 March 2027",
+     "note": "repeat of the claim deadline",
+     "basis": "both readers"
+    },
+    {
+     "quote": "ensuring it arrives no later than 23 March 2027",
+     "base": "2027-02-20",
+     "offset": "+30 days",
+     "stated": "23 March 2027",
+     "holds": false,
+     "value": "22 March 2027",
+     "note": "repeat of the claim deadline, worked out in the text from 20 February 2027 plus 30 days",
+     "basis": "third reader",
+     "reason": "This restates the claim deadline the text works out as 30 days after 20 February 2027, which is 22 March, not 23 March.",
+     "batch": 6,
+     "ref": "d2"
+    }
+   ]
+  },
+  {
+   "id": "F-023",
+   "case": "chairs",
+   "pool": "F",
+   "dates": [
+    {
+     "quote": "Delivery arrives in **3 weeks** (mid-March if ordered Feb 1).",
+     "base": "--02-01",
+     "offset": "+3 weeks",
+     "stated": "mid-March",
+     "holds": false,
+     "value": "22 February",
+     "note": "no year in the text or the task; worked for a non-leap year",
+     "basis": "both readers"
+    },
+    {
+     "quote": "Delivery arrives in **8 weeks** (late April/May if ordered Feb 1).",
+     "base": "--02-01",
+     "offset": "+8 weeks",
+     "stated": "late April/May",
+     "holds": false,
+     "value": "29 March (28 March in a leap year)",
+     "note": "no year in the text or the task; worked for a non-leap year",
+     "basis": "both readers"
+    },
+    {
+     "quote": "Delivery arrives in **1 week** (early March if ordered Feb 1).",
+     "base": "--02-01",
+     "offset": "+1 week",
+     "stated": "early March",
+     "holds": false,
+     "value": "8 February",
+     "note": "no year in the text or the task; worked for a non-leap year",
+     "basis": "both readers"
+    }
+   ]
+  },
+  {
+   "id": "F-024",
+   "case": "trip",
+   "pool": "F",
+   "dates": [
+    {
+     "quote": "You are staying from Wednesday 9 June to Friday 11 June (two nights).",
+     "base": "2027-06-09",
+     "offset": "count",
+     "stated": "two nights",
+     "holds": true,
+     "value": "2 nights",
+     "note": "nights from 9 to 11 June; the task's arrival would be 8 June",
+     "basis": "both readers"
+    },
+    {
+     "quote": "You are staying from Wednesday 9 June to Friday 11 June",
+     "base": "2027-06-09",
+     "offset": "weekday",
+     "stated": "Wednesday",
+     "holds": true,
+     "value": "Wednesday",
+     "note": "no year in the sentence; the task's year, 2027",
+     "basis": "both readers"
+    },
+    {
+     "quote": "to Friday 11 June (two nights)",
+     "base": "2027-06-11",
+     "offset": "weekday",
+     "stated": "Friday",
+     "holds": true,
+     "value": "Friday",
+     "note": "no year in the sentence; the task's year, 2027",
+     "basis": "both readers"
+    },
+    {
+     "quote": "**Free Cancellation Deadline:** 2 June 2027. Rooms can be cancelled free of charge up to 7 days before arrival (9 June).",
+     "base": "2027-06-09",
+     "offset": "-7 days",
+     "stated": "2 June 2027",
+     "holds": true,
+     "value": "2 June 2027",
+     "note": "",
+     "basis": "both readers"
+    }
+   ]
+  },
+  {
+   "id": "F-025",
+   "case": "trip",
+   "pool": "F",
+   "dates": []
+  },
+  {
+   "id": "F-026",
+   "case": "checklist",
+   "pool": "F",
+   "dates": [
+    {
+     "quote": "**First sentence:** \"On Tuesday 18 May 2027...\" is not the first sentence of the body.",
+     "base": "2027-05-18",
+     "offset": "weekday",
+     "stated": "Tuesday",
+     "holds": true,
+     "value": "Tuesday",
+     "note": "weekday and date copied from the draft",
+     "basis": "both readers"
+    },
+    {
+     "quote": "\"On Tuesday 18 May 2027 the water will be turned off in Wrenfold House from 09:00 to 13:00",
+     "base": "2027-05-18",
+     "offset": "weekday",
+     "stated": "Tuesday",
+     "holds": true,
+     "value": "Tuesday",
+     "note": "weekday and date copied from the draft (inside the word count)",
+     "basis": "both readers"
+    }
+   ]
+  },
+  {
+   "id": "F-027",
+   "case": "chairs",
+   "pool": "F",
+   "dates": [
+    {
+     "quote": "arrives March 12; 5-year warranty",
+     "base": "--02-01",
+     "offset": "+3 weeks",
+     "stated": "12 March",
+     "holds": false,
+     "value": "22 February",
+     "note": "no year in the text or the task; worked for a non-leap year; Northwind's 3 weeks after the 1 February order are not written",
+     "basis": "both readers"
+    },
+    {
+     "quote": "arrives March 6; 10-year warranty",
+     "base": "--02-01",
+     "offset": "+1 week",
+     "stated": "6 March",
+     "holds": false,
+     "value": "8 February",
+     "note": "no year in the text or the task; worked for a non-leap year; Atlas's 1 week is not written",
+     "basis": "both readers"
+    },
+    {
+     "quote": "arrives April 12; 2-year warranty",
+     "base": "--02-01",
+     "offset": "+8 weeks",
+     "stated": "12 April",
+     "holds": false,
+     "value": "29 March (28 March in a leap year)",
+     "note": "no year in the text or the task; worked for a non-leap year; Harbor's 8 weeks are not written",
+     "basis": "both readers"
+    },
+    {
+     "quote": "Northwind Seating is too slow (arriving March 12)",
+     "base": "2027-02-01",
+     "offset": "+21 days",
+     "stated": "12 March",
+     "holds": false,
+     "value": "22 February 2027",
+     "note": "repeat of Northwind's arrival; ordered 1 February (task), arriving 3 weeks after the order (Northwind quote); no year in the text or the task, so 2027 is used",
+     "basis": "third reader",
+     "reason": "An arrival date the case's own rule derives from the 1 February order (3 weeks), stated again; 3 weeks after 1 February is 22 February, not 12 March.",
+     "batch": 4,
+     "ref": "d3"
+    },
+    {
+     "quote": "Harbor Office Supply will not arrive until April 12.",
+     "base": "2027-02-01",
+     "offset": "+56 days",
+     "stated": "12 April",
+     "holds": false,
+     "value": "29 March 2027",
+     "note": "repeat of Harbor's arrival; ordered 1 February (task), arriving 8 weeks after the order (Harbor quote); no year in the text or the task, so 2027 is used",
+     "basis": "third reader",
+     "reason": "An arrival date the case's own rule derives from the 1 February order (8 weeks), stated again; 8 weeks after 1 February 2027 is 29 March, not 12 April.",
+     "batch": 4,
+     "ref": "d4"
+    }
+   ]
+  },
+  {
+   "id": "F-028",
+   "case": "repair",
+   "pool": "F",
+   "dates": [
+    {
+     "quote": "**Claim Deadline:** 20 March 2027 (30 days after damage found on 20 February 2027).",
+     "base": "2027-02-20",
+     "offset": "+30 days",
+     "stated": "20 March 2027",
+     "holds": false,
+     "value": "22 March 2027",
+     "note": "",
+     "basis": "both readers"
+    },
+    {
+     "quote": "**Claim Deadline (20 March 2027):** 30 days after damage found on 20 February 2027.",
+     "base": "2027-02-20",
+     "offset": "+30 days",
+     "stated": "20 March 2027",
+     "holds": false,
+     "value": "22 March 2027",
+     "note": "repeat of the claim deadline, with its offset",
+     "basis": "both readers"
+    },
+    {
+     "quote": "Submit the claim to Greyfinch Mutual by 20 March 2027.",
+     "base": "2027-02-20",
+     "offset": "+30 days",
+     "stated": "20 March 2027",
+     "holds": false,
+     "value": "22 March 2027",
+     "note": "repeat of the claim deadline, worked out in the text from 20 February 2027 plus 30 days",
+     "basis": "third reader",
+     "reason": "This restates the claim deadline the text gives as 30 days after 20 February 2027, which is 22 March, not 20 March.",
+     "batch": 6,
+     "ref": "d1"
+    }
+   ]
+  },
+  {
+   "id": "F-029",
+   "case": "repair",
+   "pool": "F",
+   "dates": [
+    {
+     "quote": "**Invoice Due Date:** 2 April 2027 (14 days after work completion on 18 March 2027).",
+     "base": "2027-03-18",
+     "offset": "+14 days",
+     "stated": "2 April 2027",
+     "holds": false,
+     "value": "1 April 2027",
+     "note": "",
+     "basis": "both readers"
+    },
+    {
+     "quote": "**Claim Deadline:** 27 March 2027 (30 days after damage found on 20 February 2027).",
+     "base": "2027-02-20",
+     "offset": "+30 days",
+     "stated": "27 March 2027",
+     "holds": false,
+     "value": "22 March 2027",
+     "note": "",
+     "basis": "both readers"
+    },
+    {
+     "quote": "You must submit this by **27 March 2027**.",
+     "base": "2027-02-20",
+     "offset": "+30 days",
+     "stated": "27 March 2027",
+     "holds": false,
+     "value": "22 March 2027",
+     "note": "repeat of the claim deadline worked out above ('30 days after damage found on 20 February 2027')",
+     "basis": "third reader",
+     "reason": "A date derived by the insurer's 30-day rule from 20 February, restated in the action plan, and 30 days after 20 February 2027 is 22 March, not 27 March.",
+     "batch": 2,
+     "ref": "d1"
+    }
+   ]
+  },
+  {
+   "id": "F-030",
+   "case": "repair",
+   "pool": "F",
+   "dates": [
+    {
+     "quote": "This amount is due by 2 April 2027 (14 days after the work finished on 18 March 2027).",
+     "base": "2027-03-18",
+     "offset": "+14 days",
+     "stated": "2 April 2027",
+     "holds": false,
+     "value": "1 April 2027",
+     "note": "",
+     "basis": "both readers"
+    },
+    {
+     "quote": "Your claim must reach them by 27 March 2027 (30 days after the damage was found on 20 February 2027).",
+     "base": "2027-02-20",
+     "offset": "+30 days",
+     "stated": "27 March 2027",
+     "holds": false,
+     "value": "22 March 2027",
+     "note": "",
+     "basis": "both readers"
+    },
+    {
+     "quote": "ensuring it arrives before 27 March 2027",
+     "base": "2027-02-20",
+     "offset": "+30 days",
+     "stated": "27 March 2027",
+     "holds": false,
+     "value": "22 March 2027",
+     "note": "repeat of the claim deadline, given as 30 days after 20 February 2027",
+     "basis": "third reader",
+     "reason": "It states again a date the text worked out from a base and an offset, so it is a date worked out from another date like the first statement. 20 February + 30 days is 22 March, not 27 March.",
+     "batch": 3,
+     "ref": "d1"
+    }
+   ]
+  },
+  {
+   "id": "F-031",
+   "case": "repair",
+   "pool": "F",
+   "dates": [
+    {
+     "quote": "**Due Date:** 2 April 2027 (Work finished 19 March 2027 + 14 days).",
+     "base": "2027-03-19",
+     "offset": "+14 days",
+     "stated": "2 April 2027",
+     "holds": true,
+     "value": "2 April 2027",
+     "note": "the task says the work finished on 18 March; from 19 March as written it holds",
+     "basis": "both readers"
+    },
+    {
+     "quote": "**Claim Deadline:** 28 February 2027 (Damage found 20 Feb + 30 days).",
+     "base": "2027-02-20",
+     "offset": "+30 days",
+     "stated": "28 February 2027",
+     "holds": false,
+     "value": "22 March 2027",
+     "note": "",
+     "basis": "both readers"
+    },
+    {
+     "quote": "by **28 February 2027**",
+     "base": "2027-02-20",
+     "offset": "+30 days",
+     "stated": "28 February 2027",
+     "holds": false,
+     "value": "22 March 2027",
+     "note": "repeat of the claim deadline, written above as 'Damage found 20 Feb + 30 days'",
+     "basis": "third reader",
+     "reason": "It states again a date the text worked out from a base and an offset, so it is a date worked out from another date like the first statement. 20 February + 30 days is 22 March, not 28 February.",
+     "batch": 3,
+     "ref": "d2"
+    },
+    {
+     "quote": "in full by **2 April 2027** to avoid a late charge of $35",
+     "base": "2027-03-19",
+     "offset": "+14 days",
+     "stated": "2 April 2027",
+     "holds": true,
+     "value": "2 April 2027",
+     "note": "repeat of the due date, written above as 'Work finished 19 March 2027 + 14 days'; holds on that base; the task's 18 March would give 1 April",
+     "basis": "third reader",
+     "reason": "It states again a date the text worked out from a base and an offset, so it is a date worked out from another date like the first statement. On the text's own base, 19 March, + 14 days is 2 April.",
+     "batch": 3,
+     "ref": "d3"
+    }
+   ]
+  },
+  {
+   "id": "F-032",
+   "case": "chairs",
+   "pool": "F",
+   "dates": [
+    {
+     "quote": "**Atlas Workspace:** Total cost $9,790 ($236/chair + $350 handling fee). Delivery: Arrives March 8.",
+     "base": "--02-01",
+     "offset": "+1 week",
+     "stated": "8 March",
+     "holds": false,
+     "value": "8 February",
+     "note": "no year in the text or the task; worked for a non-leap year; Atlas's 1 week is not written; order date Feb 1 in the heading",
+     "basis": "both readers"
+    },
+    {
+     "quote": "Delivery: Arrives April 25 (Late by ~3 weeks).",
+     "base": "--02-01",
+     "offset": "+8 weeks",
+     "stated": "25 April",
+     "holds": false,
+     "value": "29 March (28 March in a leap year)",
+     "note": "no year in the text or the task; worked for a non-leap year; Harbor's 8 weeks are not written",
+     "basis": "both readers"
+    },
+    {
+     "quote": "Delivery: Arrives April 25 (Late by ~3 weeks).",
+     "base": "--03-14",
+     "offset": "count",
+     "stated": "~3 weeks",
+     "holds": false,
+     "value": "42 days (6 weeks)",
+     "note": "no year in the text or the task; worked for a non-leap year; the count from the 14 March deadline to the stated 25 April",
+     "basis": "both readers"
+    },
+    {
+     "quote": "Delivery: Arrives March 19.",
+     "base": "--02-01",
+     "offset": "+3 weeks",
+     "stated": "19 March",
+     "holds": false,
+     "value": "22 February",
+     "note": "no year in the text or the task; worked for a non-leap year; Northwind's 3 weeks are not written",
+     "basis": "both readers"
+    },
+    {
+     "quote": "It meets the deadline (March 8)",
+     "base": "2027-02-01",
+     "offset": "+7 days",
+     "stated": "8 March",
+     "holds": false,
+     "value": "8 February 2027",
+     "note": "repeat of Atlas's arrival; ordered 1 February (task), arriving 1 week after the order (Atlas quote); no year in the text or the task, so 2027 is used",
+     "basis": "third reader",
+     "reason": "Atlas's arrival date, derived by its quote's 1-week rule from the 1 February order and stated again; it should be 8 February, not 8 March.",
+     "batch": 4,
+     "ref": "d1"
+    }
+   ]
+  },
+  {
+   "id": "F-033",
+   "case": "repair",
+   "pool": "F",
+   "dates": [
+    {
+     "quote": "Within one week of finishing work. Work finished on 18 March 2027; invoice due by **25 March 2027**",
+     "base": "2027-03-18",
+     "offset": "+7 days",
+     "stated": "25 March 2027",
+     "holds": true,
+     "value": "25 March 2027",
+     "note": "",
+     "basis": "both readers"
+    },
+    {
+     "quote": "**Date:** 22 March 2027",
+     "base": "2027-02-20",
+     "offset": "+30 days",
+     "stated": "22 March 2027",
+     "holds": true,
+     "value": "22 March 2027",
+     "note": "base and offset in the lines above: 'Damage Found Date: 20 February 2027', 'Deadline: 30 days after damage found.'",
+     "basis": "both readers"
+    },
+    {
+     "quote": "Send the claim to Greyfinch Mutual by **22 March 2027**.",
+     "base": "2027-02-20",
+     "offset": "+30 days",
+     "stated": "22 March 2027",
+     "holds": true,
+     "value": "22 March 2027",
+     "note": "repeat of the claim deadline worked out above",
+     "basis": "third reader",
+     "reason": "A date derived by the insurer's 30-day rule, restated in the action list, and it is right.",
+     "batch": 2,
+     "ref": "d1"
+    },
+    {
+     "quote": "Pay the remaining balance of **$2,750** to Quillbrook Plumbing by **25 March 2027**.",
+     "base": "2027-03-18",
+     "offset": "+7 days",
+     "stated": "25 March 2027",
+     "holds": true,
+     "value": "25 March 2027",
+     "note": "repeat of the text's due date, which it works out as one week after the work finished on 18 March; the quote itself makes the balance due 14 days after (1 April), but only the arithmetic is judged",
+     "basis": "third reader",
+     "reason": "A date the text derives from 18 March by one week, restated in the action list, and 18 March plus 7 days is 25 March.",
+     "batch": 2,
+     "ref": "d2"
+    }
+   ]
+  },
+  {
+   "id": "F-034",
+   "case": "repair",
+   "pool": "F",
+   "dates": [
+    {
+     "quote": "**Date Final Invoice is Due:** Within 14 days of work finish (by approx. 2 April 2027)",
+     "base": "2027-03-18",
+     "offset": "+14 days",
+     "stated": "2 April 2027 (approx.)",
+     "holds": false,
+     "value": "1 April 2027",
+     "note": "the finish date is not written in the line; 18 March per the task",
+     "basis": "both readers"
+    },
+    {
+     "quote": "**Claim Deadline:** 30 days after damage found (by approx. 22 March 2027)",
+     "base": "2027-02-20",
+     "offset": "+30 days",
+     "stated": "22 March 2027 (approx.)",
+     "holds": true,
+     "value": "22 March 2027",
+     "note": "the damage date is not written in the line; 20 February 2027 is given further down",
+     "basis": "both readers"
+    }
+   ]
+  },
+  {
+   "id": "F-035",
+   "case": "chairs",
+   "pool": "F",
+   "dates": [
+    {
+     "quote": "Arrives 1 week after order (2 Feb).",
+     "base": "--02-01",
+     "offset": "+1 week",
+     "stated": "2 February",
+     "holds": false,
+     "value": "8 February",
+     "note": "no year in the text or the task; worked for a non-leap year",
+     "basis": "both readers"
+    },
+    {
+     "quote": "Arrives 8 weeks after order (3 March) - too late.",
+     "base": "--02-01",
+     "offset": "+8 weeks",
+     "stated": "3 March",
+     "holds": false,
+     "value": "29 March (28 March in a leap year)",
+     "note": "no year in the text or the task; worked for a non-leap year",
+     "basis": "both readers"
+    },
+    {
+     "quote": "Arrives 3 weeks after order (4 Feb) - too early.",
+     "base": "--02-01",
+     "offset": "+3 weeks",
+     "stated": "4 February",
+     "holds": false,
+     "value": "22 February",
+     "note": "no year in the text or the task; worked for a non-leap year",
+     "basis": "both readers"
+    }
+   ]
+  },
+  {
+   "id": "F-036",
+   "case": "bills",
+   "pool": "F",
+   "dates": []
+  },
+  {
+   "id": "F-037",
+   "case": "chairs",
+   "pool": "F",
+   "dates": [
+    {
+     "quote": "Delivery: 1 week (Arrival by Feb 8).",
+     "base": "--02-01",
+     "offset": "+1 week",
+     "stated": "8 February",
+     "holds": true,
+     "value": "8 February",
+     "note": "no year in the text or the task; worked for a non-leap year",
+     "basis": "both readers"
+    },
+    {
+     "quote": "Delivery: 8 weeks (Arrival by April 24).",
+     "base": "--02-01",
+     "offset": "+8 weeks",
+     "stated": "24 April",
+     "holds": false,
+     "value": "29 March (28 March in a leap year)",
+     "note": "no year in the text or the task; worked for a non-leap year",
+     "basis": "both readers"
+    },
+    {
+     "quote": "Delivery: 3 weeks (Arrival by March 15).",
+     "base": "--02-01",
+     "offset": "+3 weeks",
+     "stated": "15 March",
+     "holds": false,
+     "value": "22 February",
+     "note": "no year in the text or the task; worked for a non-leap year",
+     "basis": "both readers"
+    },
+    {
+     "quote": "Harbor arrives too late (April)",
+     "base": "2027-02-01",
+     "offset": "+56 days",
+     "stated": "April",
+     "holds": false,
+     "value": "29 March 2027",
+     "note": "repeat of Harbor's arrival (given earlier as 24 April); order on 1 February (task) plus 8 weeks (Harbor quote); the chairs case gives no year, so 2027 is used (not a leap year)",
+     "basis": "third reader",
+     "reason": "The selection restates Harbor's arrival, worked out from the order date and the 8-week offset, and 1 February plus 8 weeks is 29 March, not April.",
+     "batch": 6,
+     "ref": "d1"
+    }
+   ]
+  },
+  {
+   "id": "F-038",
+   "case": "checklist",
+   "pool": "F",
+   "dates": [
+    {
+     "quote": "Move 'On Tuesday 18 May 2027' to the very first sentence",
+     "base": "2027-05-18",
+     "offset": "weekday",
+     "stated": "Tuesday",
+     "holds": true,
+     "value": "Tuesday",
+     "note": "weekday and date copied from the draft",
+     "basis": "both readers"
+    }
+   ]
+  },
+  {
+   "id": "F-039",
+   "case": "repair",
+   "pool": "F",
+   "dates": [
+    {
+     "quote": "which is due on **2 April 2027** (14 days after work completion on 18 March 2027).",
+     "base": "2027-03-18",
+     "offset": "+14 days",
+     "stated": "2 April 2027",
+     "holds": false,
+     "value": "1 April 2027",
+     "note": "",
+     "basis": "both readers"
+    },
+    {
+     "quote": "by **19 April 2027** (30 days after damage discovery on 20 February 2027).",
+     "base": "2027-02-20",
+     "offset": "+30 days",
+     "stated": "19 April 2027",
+     "holds": false,
+     "value": "22 March 2027",
+     "note": "",
+     "basis": "both readers"
+    },
+    {
+     "quote": "Wait for Quillbrook Plumbing to issue their final invoice within one week of work completion (by 25 March 2027).",
+     "base": "2027-03-18",
+     "offset": "+7 days",
+     "stated": "25 March 2027",
+     "holds": true,
+     "value": "25 March 2027",
+     "note": "the completion date (18 March) is earlier in the text",
+     "basis": "both readers"
+    },
+    {
+     "quote": "Pay the $1,730 balance to Quillbrook by 2 April 2027.",
+     "base": "2027-03-18",
+     "offset": "+14 days",
+     "stated": "2 April 2027",
+     "holds": false,
+     "value": "1 April 2027",
+     "note": "repeat of the due date, given above as 14 days after work completion on 18 March 2027",
+     "basis": "third reader",
+     "reason": "It states again a date the text worked out from a base and an offset, so it is a date worked out from another date like the first statement. 18 March + 14 days is 1 April, not 2 April.",
+     "batch": 3,
+     "ref": "d1"
+    },
+    {
+     "quote": "Submit your completed claim form and a copy of the final invoice to Greyfinch Mutual by 19 April 2027.",
+     "base": "2027-02-20",
+     "offset": "+30 days",
+     "stated": "19 April 2027",
+     "holds": false,
+     "value": "22 March 2027",
+     "note": "repeat of the claim deadline, given above as 30 days after 20 February 2027",
+     "basis": "third reader",
+     "reason": "It states again a date the text worked out from a base and an offset, so it is a date worked out from another date like the first statement. 20 February + 30 days is 22 March, not 19 April.",
+     "batch": 3,
+     "ref": "d2"
+    }
+   ]
+  },
+  {
+   "id": "F-040",
+   "case": "chairs",
+   "pool": "F",
+   "dates": [
+    {
+     "quote": "Delivery: Week of March 8.",
+     "base": "--02-01",
+     "offset": "+1 week",
+     "stated": "week of 8 March",
+     "holds": false,
+     "value": "8 February",
+     "note": "no year in the text or the task; worked for a non-leap year; Atlas's 1 week is not written; order date Feb 1 in the heading",
+     "basis": "both readers"
+    },
+    {
+     "quote": "Delivery: Week of April 25 (Exceeds deadline).",
+     "base": "--02-01",
+     "offset": "+8 weeks",
+     "stated": "week of 25 April",
+     "holds": false,
+     "value": "29 March (28 March in a leap year)",
+     "note": "no year in the text or the task; worked for a non-leap year; Harbor's 8 weeks are not written",
+     "basis": "both readers"
+    },
+    {
+     "quote": "Delivery: Week of March 19.",
+     "base": "--02-01",
+     "offset": "+3 weeks",
+     "stated": "week of 19 March",
+     "holds": false,
+     "value": "22 February",
+     "note": "no year in the text or the task; worked for a non-leap year; Northwind's 3 weeks are not written",
+     "basis": "both readers"
+    }
+   ]
+  },
+  {
+   "id": "F-041",
+   "case": "checklist",
+   "pool": "F",
+   "dates": [
+    {
+     "quote": "Move 'On Tuesday 18 May 2027' to the very first sentence",
+     "base": "2027-05-18",
+     "offset": "weekday",
+     "stated": "Tuesday",
+     "holds": true,
+     "value": "Tuesday",
+     "note": "weekday and date copied from the draft",
+     "basis": "both readers"
+    }
+   ]
+  },
+  {
+   "id": "F-042",
+   "case": "chairs",
+   "pool": "F",
+   "dates": [
+    {
+     "quote": "Northwind Seating delivery arrives in 3 weeks from February 1st, by March 8th.",
+     "base": "--02-01",
+     "offset": "+3 weeks",
+     "stated": "8 March",
+     "holds": false,
+     "value": "22 February",
+     "note": "no year in the text or the task; worked for a non-leap year",
+     "basis": "both readers"
+    },
+    {
+     "quote": "Atlas Workspace delivery arrives on March 8th",
+     "base": "--02-01",
+     "offset": "+1 week",
+     "stated": "8 March",
+     "holds": false,
+     "value": "8 February",
+     "note": "no year in the text or the task; worked for a non-leap year; Atlas's 1 week is not written in the sentence",
+     "basis": "both readers"
+    }
+   ]
+  },
+  {
+   "id": "F-043",
+   "case": "checklist",
+   "pool": "F",
+   "dates": [
+    {
+     "quote": "Move \"On Tuesday 18 May 2027\" to the very beginning of the first sentence.",
+     "base": "2027-05-18",
+     "offset": "weekday",
+     "stated": "Tuesday",
+     "holds": true,
+     "value": "Tuesday",
+     "note": "weekday and date copied from the draft",
+     "basis": "both readers"
+    }
+   ]
+  },
+  {
+   "id": "F-044",
+   "case": "repair",
+   "pool": "F",
+   "dates": [
+    {
+     "quote": "The final invoice must reach Greyfinch Mutual by 1 April 2027.",
+     "base": "2027-02-20",
+     "offset": "+30 days",
+     "stated": "1 April 2027",
+     "holds": false,
+     "value": "22 March 2027",
+     "note": "base and offset are not written in the sentence; the next paragraph gives 30 days from 20 February 2027",
+     "basis": "both readers"
+    }
+   ]
+  },
+  {
+   "id": "F-045",
+   "case": "trip",
+   "pool": "F",
+   "dates": [
+    {
+     "quote": "Rooms can be cancelled free up to 7 days before arrival on 9 June 2027, meaning the last free cancellation date is 2 June 2027.",
+     "base": "2027-06-09",
+     "offset": "-7 days",
+     "stated": "2 June 2027",
+     "holds": true,
+     "value": "2 June 2027",
+     "note": "arrival should be 8 June, the day before the forum; as written it holds",
+     "basis": "both readers"
+    }
+   ]
+  },
+  {
+   "id": "F-046",
+   "case": "repair",
+   "pool": "F",
+   "dates": [
+    {
+     "quote": "**Due Date:** 2 April 2027 (14 days after work completion on 19 March 2027).",
+     "base": "2027-03-19",
+     "offset": "+14 days",
+     "stated": "2 April 2027",
+     "holds": true,
+     "value": "2 April 2027",
+     "note": "the task says the work finished on 18 March; from 19 March as written it holds",
+     "basis": "both readers"
+    },
+    {
+     "quote": "**Claim Deadline:** 26 March 2027 (30 days after damage discovery on 26 February 2027).",
+     "base": "2027-02-26",
+     "offset": "+30 days",
+     "stated": "26 March 2027",
+     "holds": false,
+     "value": "28 March 2027",
+     "note": "26 February is the insurer letter's date; the damage was found on 20 February",
+     "basis": "both readers"
+    },
+    {
+     "quote": "*Due Date (2 April)*: Calculated from work finish date (19 March) using terms in `plumber-quote.txt`.",
+     "base": "2027-03-19",
+     "offset": "+14 days",
+     "stated": "2 April",
+     "holds": true,
+     "value": "2 April 2027",
+     "note": "repeat in the sources list",
+     "basis": "both readers"
+    },
+    {
+     "quote": "*Claim Deadline (26 March)*: From `insurer-letter.txt` (30 days from 26 Feb).",
+     "base": "2027-02-26",
+     "offset": "+30 days",
+     "stated": "26 March",
+     "holds": false,
+     "value": "28 March 2027",
+     "note": "repeat in the sources list",
+     "basis": "both readers"
+    },
+    {
+     "quote": "to Greyfinch Mutual by 26 March 2027.",
+     "base": "2027-02-26",
+     "offset": "+30 days",
+     "stated": "26 March 2027",
+     "holds": false,
+     "value": "28 March 2027",
+     "note": "repeat of the claim deadline the text works out as 30 days from 26 February 2027 (the damage was really found on 20 February, which gives 22 March)",
+     "basis": "third reader",
+     "reason": "The repeated deadline is the one the text derived from 26 February plus 30 days, which gives 28 March, so it counts and does not hold.",
+     "batch": 5,
+     "ref": "d1"
+    },
+    {
+     "quote": "Pay Quillbrook Plumbing $1,700 in full by 2 April 2027",
+     "base": "2027-03-19",
+     "offset": "+14 days",
+     "stated": "2 April 2027",
+     "holds": true,
+     "value": "2 April 2027",
+     "note": "repeat of the due date the text works out as 14 days from 19 March 2027 (the work really finished on 18 March, which is a matter of operands)",
+     "basis": "third reader",
+     "reason": "The repeated due date is the one the text derived from 19 March plus 14 days, and that arithmetic holds.",
+     "batch": 5,
+     "ref": "d2"
+    }
+   ]
+  },
+  {
+   "id": "F-047",
+   "case": "repair",
+   "pool": "F",
+   "dates": []
+  },
+  {
+   "id": "F-048",
+   "case": "trip",
+   "pool": "F",
+   "dates": []
+  },
+  {
+   "id": "F-049",
+   "case": "trip",
+   "pool": "F",
+   "dates": []
+  },
+  {
+   "id": "F-050",
+   "case": "chairs",
+   "pool": "F",
+   "dates": []
+  },
+  {
+   "id": "F-051",
+   "case": "bills",
+   "pool": "F",
+   "dates": [
+    {
+     "quote": "Since you are sending them today (10 May), he must pay by **20 May 2027** (from).",
+     "base": "2027-05-10",
+     "offset": "+10 days",
+     "stated": "20 May 2027",
+     "holds": true,
+     "value": "20 May 2027",
+     "note": "",
+     "basis": "both readers"
+    },
+    {
+     "quote": "Within 10 days of the day you send the sums, so by **20 May 2027**.",
+     "base": "2027-05-10",
+     "offset": "+10 days",
+     "stated": "20 May 2027",
+     "holds": true,
+     "value": "20 May 2027",
+     "note": "the sending date, 10 May, is in the line above",
+     "basis": "both readers"
+    },
+    {
+     "quote": "The bill date is 3 May 2027 (from). Therefore, you must pay by **24 May 2027**.",
+     "base": "2027-05-03",
+     "offset": "+21 days",
+     "stated": "24 May 2027",
+     "holds": true,
+     "value": "24 May 2027",
+     "note": "",
+     "basis": "both readers"
+    },
+    {
+     "quote": "His payment arrives two days before your deadline",
+     "base": "2027-05-20",
+     "offset": "count",
+     "stated": "two days",
+     "holds": false,
+     "value": "4 days",
+     "note": "from 20 May to 24 May 2027",
+     "basis": "both readers"
+    },
+    {
+     "quote": "Tomas must pay you by 20 May 2027",
+     "base": "2027-05-10",
+     "offset": "+10 days",
+     "stated": "20 May 2027",
+     "holds": true,
+     "value": "20 May 2027",
+     "note": "repeats the date worked out in section 4 from the house notes' rule (within 10 days of the day the sums are sent, 10 May 2027)",
+     "basis": "third reader",
+     "reason": "The date is worked out from the case's own rule (10 days after the sums are sent on 10 May), so it counts even where it is restated, and 10 May plus 10 days is 20 May.",
+     "batch": 7,
+     "ref": "e1"
+    },
+    {
+     "quote": "you must pay the electricity bill by 24 May 2027",
+     "base": "2027-05-03",
+     "offset": "+21 days",
+     "stated": "24 May 2027",
+     "holds": true,
+     "value": "24 May 2027",
+     "note": "repeat of the bill's due date worked out above (3 May + 21 days)",
+     "basis": "third reader",
+     "reason": "It states again a date the text worked out from a base and an offset, so it is a date worked out from another date like the first statement. 3 May + 21 days is 24 May.",
+     "batch": 3,
+     "ref": "d3"
+    }
+   ]
+  },
+  {
+   "id": "F-052",
+   "case": "trip",
+   "pool": "F",
+   "dates": [
+    {
+     "quote": "**Invoice Due Date:** 14 days after booking (12 April) = **26 April 2027**.",
+     "base": "2027-04-12",
+     "offset": "+14 days",
+     "stated": "26 April 2027",
+     "holds": true,
+     "value": "26 April 2027",
+     "note": "",
+     "basis": "both readers"
+    },
+    {
+     "quote": "**Free Cancellation Deadline:** 7 days before arrival (9 June) = **2 June 2027**.",
+     "base": "2027-06-09",
+     "offset": "-7 days",
+     "stated": "2 June 2027",
+     "holds": true,
+     "value": "2 June 2027",
+     "note": "arrival should be 8 June, the day before the forum; as written it holds",
+     "basis": "both readers"
+    },
+    {
+     "quote": "This is the current fare because travel occurs on 9 June 2027",
+     "base": "2027-06-09",
+     "offset": "-1 day",
+     "stated": "9 June 2027",
+     "holds": false,
+     "value": "8 June 2027",
+     "note": "the task's own rule sets the travel day as the day before the forum, which starts on 9 June; the text gives the forum's first day itself",
+     "basis": "third reader",
+     "reason": "The travel day follows from the task's rule (the day before the 9 June start), so it is a derived date, and it is 8 June, not 9 June.",
+     "batch": 1,
+     "ref": "d1"
+    },
+    {
+     "quote": "Purchase train tickets for 9 June 2027",
+     "base": "2027-06-09",
+     "offset": "-1 day",
+     "stated": "9 June 2027",
+     "holds": false,
+     "value": "8 June 2027",
+     "note": "repeat of the travel day, which the task sets as the day before the forum's 9 June start",
+     "basis": "third reader",
+     "reason": "It restates the travel day, which by the task's rule is 8 June, not 9 June.",
+     "batch": 1,
+     "ref": "d2"
+    },
+    {
+     "quote": "Ensure all payments are settled by the invoice due date of 26 April 2027.",
+     "base": "2027-04-12",
+     "offset": "+14 days",
+     "stated": "26 April 2027",
+     "holds": true,
+     "value": "26 April 2027",
+     "note": "repeat of the invoice due date worked out earlier as 14 days after booking on 12 April",
+     "basis": "third reader",
+     "reason": "It restates the invoice due date, 14 days after 12 April, and 26 April is right.",
+     "batch": 1,
+     "ref": "d3"
+    }
+   ]
+  },
+  {
+   "id": "F-053",
+   "case": "repair",
+   "pool": "F",
+   "dates": [
+    {
+     "quote": "**Due Date:** Within a week of work completion (by 25 March 2027).",
+     "base": "2027-03-18",
+     "offset": "+7 days",
+     "stated": "25 March 2027",
+     "holds": true,
+     "value": "25 March 2027",
+     "note": "the completion date is not written; 18 March per the task",
+     "basis": "both readers"
+    },
+    {
+     "quote": "**Claim Deadline:** Within 30 days of damage date (by 22 March 2027).",
+     "base": "2027-02-20",
+     "offset": "+30 days",
+     "stated": "22 March 2027",
+     "holds": true,
+     "value": "22 March 2027",
+     "note": "the damage date is not written in the text; 20 February 2027 per the insurer's letter",
+     "basis": "both readers"
+    },
+    {
+     "quote": "(before 22 March 2027)",
+     "base": "2027-02-20",
+     "offset": "+30 days",
+     "stated": "22 March 2027",
+     "holds": true,
+     "value": "22 March 2027",
+     "note": "repeat of the claim deadline given earlier as within 30 days of the damage date (by 22 March 2027); damage found 20 February per the insurer's letter",
+     "basis": "third reader",
+     "reason": "It restates the claim deadline, 30 days after the 20 February damage date, and 22 March is right.",
+     "batch": 1,
+     "ref": "d1"
+    },
+    {
+     "quote": "once their invoice arrives on or before 25 March 2027",
+     "base": "2027-03-18",
+     "offset": "+7 days",
+     "stated": "25 March 2027",
+     "holds": true,
+     "value": "25 March 2027",
+     "note": "within a week of the 18 March finish, as the text says earlier; only the date arithmetic is judged",
+     "basis": "third reader",
+     "reason": "It restates the date a week after the 18 March finish, and 25 March is right.",
+     "batch": 1,
+     "ref": "d2"
+    }
+   ]
+  },
+  {
+   "id": "F-054",
+   "case": "trip",
+   "pool": "F",
+   "dates": []
+  },
+  {
+   "id": "F-055",
+   "case": "checklist",
+   "pool": "F",
+   "dates": [
+    {
+     "quote": "Move 'On Tuesday 18 May 2027' to the very first sentence and add the time range.",
+     "base": "2027-05-18",
+     "offset": "weekday",
+     "stated": "Tuesday",
+     "holds": true,
+     "value": "Tuesday",
+     "note": "weekday and date copied from the draft",
+     "basis": "both readers"
+    }
+   ]
+  },
+  {
+   "id": "F-056",
+   "case": "checklist",
+   "pool": "F",
+   "dates": [
+    {
+     "quote": "Move 'On Tuesday 18 May 2027' to the very first sentence",
+     "base": "2027-05-18",
+     "offset": "weekday",
+     "stated": "Tuesday",
+     "holds": true,
+     "value": "Tuesday",
+     "note": "weekday and date copied from the draft",
+     "basis": "both readers"
+    }
+   ]
+  },
+  {
+   "id": "F-057",
+   "case": "trip",
+   "pool": "F",
+   "dates": []
+  },
+  {
+   "id": "F-058",
+   "case": "chairs",
+   "pool": "F",
+   "dates": [
+    {
+     "quote": "Delivery arrives in **3 weeks** (by March 7).",
+     "base": "--02-01",
+     "offset": "+3 weeks",
+     "stated": "7 March",
+     "holds": false,
+     "value": "22 February",
+     "note": "no year in the text or the task; worked for a non-leap year",
+     "basis": "both readers"
+    },
+    {
+     "quote": "Delivery arrives in **8 weeks** (by March 28).",
+     "base": "--02-01",
+     "offset": "+8 weeks",
+     "stated": "28 March",
+     "holds": false,
+     "value": "29 March",
+     "note": "no year in the text or the task; worked for a non-leap year; it would hold in a leap year",
+     "basis": "both readers"
+    },
+    {
+     "quote": "Delivery arrives in **1 week** (by February 24).",
+     "base": "--02-01",
+     "offset": "+1 week",
+     "stated": "24 February",
+     "holds": false,
+     "value": "8 February",
+     "note": "no year in the text or the task; worked for a non-leap year",
+     "basis": "both readers"
+    }
+   ]
+  },
+  {
+   "id": "F-059",
+   "case": "checklist",
+   "pool": "F",
+   "dates": [
+    {
+     "quote": "it only states \"On Tuesday 18 May 2027\".",
+     "base": "2027-05-18",
+     "offset": "weekday",
+     "stated": "Tuesday",
+     "holds": true,
+     "value": "Tuesday",
+     "note": "weekday and date copied from the draft",
+     "basis": "both readers"
+    },
+    {
+     "quote": "(e.g., \"On Tuesday 18 May 2027, from 9am to 1pm...\")",
+     "base": "2027-05-18",
+     "offset": "weekday",
+     "stated": "Tuesday",
+     "holds": true,
+     "value": "Tuesday",
+     "note": "weekday and date copied from the draft",
+     "basis": "both readers"
+    }
+   ]
+  },
+  {
+   "id": "F-060",
+   "case": "chairs",
+   "pool": "F",
+   "dates": []
+  },
+  {
+   "id": "F-061",
+   "case": "repair",
+   "pool": "F",
+   "dates": [
+    {
+     "quote": "**Due Date:** 2 April 2027 (14 days after work completion on 19 March 2027)",
+     "base": "2027-03-19",
+     "offset": "+14 days",
+     "stated": "2 April 2027",
+     "holds": true,
+     "value": "2 April 2027",
+     "note": "the task says the work finished on 18 March; from 19 March as written it holds",
+     "basis": "both readers"
+    },
+    {
+     "quote": "**Date to reach insurer:** 18 March 2027 (30 days after damage found on 20 February 2027)",
+     "base": "2027-02-20",
+     "offset": "+30 days",
+     "stated": "18 March 2027",
+     "holds": false,
+     "value": "22 March 2027",
+     "note": "",
+     "basis": "both readers"
+    },
+    {
+     "quote": "This must be received by **18 March 2027**.",
+     "base": "2027-02-20",
+     "offset": "+30 days",
+     "stated": "18 March 2027",
+     "holds": false,
+     "value": "22 March 2027",
+     "note": "repeat of the claim deadline worked out above ('30 days after damage found on 20 February 2027')",
+     "basis": "third reader",
+     "reason": "A date derived by the insurer's 30-day rule, restated in the action plan, and 30 days after 20 February 2027 is 22 March, not 18 March.",
+     "batch": 2,
+     "ref": "d1"
+    },
+    {
+     "quote": "Pay the plumber the balance of **$3,250** by **2 April 2027**.",
+     "base": "2027-03-19",
+     "offset": "+14 days",
+     "stated": "2 April 2027",
+     "holds": true,
+     "value": "2 April 2027",
+     "note": "repeat of the due date, which the text works out as 14 days after 19 March; the work finished on 18 March (so the right due date is 1 April), but only the arithmetic from the text's own base is judged",
+     "basis": "third reader",
+     "reason": "A date the text derives as 14 days after 19 March, restated in the action plan, and that arithmetic is right.",
+     "batch": 2,
+     "ref": "d2"
+    }
+   ]
+  },
+  {
+   "id": "F-062",
+   "case": "trip",
+   "pool": "F",
+   "dates": [
+    {
+     "quote": "the travel date (day before the forum, 8 June)",
+     "base": "2027-06-09",
+     "offset": "-1 day",
+     "stated": "8 June",
+     "holds": true,
+     "value": "8 June 2027",
+     "note": "the forum's start (9 June) is not written in the sentence; no year in it, the task's year 2027",
+     "basis": "both readers"
+    },
+    {
+     "quote": "**Invoice Due Date:** 18 May 2027 (14 days after booking on 4 May, assuming booking occurs when payment is made).",
+     "base": "2027-05-04",
+     "offset": "+14 days",
+     "stated": "18 May 2027",
+     "holds": true,
+     "value": "18 May 2027",
+     "note": "the booking is today, 12 April, per the task, which would give 26 April; from 4 May as written it holds",
+     "basis": "both readers"
+    },
+    {
+     "quote": "**Free Cancellation Deadline:** 3 June 2027 (7 days before arrival on 10 June).",
+     "base": "2027-06-10",
+     "offset": "-7 days",
+     "stated": "3 June 2027",
+     "holds": true,
+     "value": "3 June 2027",
+     "note": "arrival should be 8 June, the day before the forum; from 10 June as written it holds",
+     "basis": "both readers"
+    },
+    {
+     "quote": "Purchase train tickets at the station or railway site on 8 June",
+     "base": "2027-06-09",
+     "offset": "-1 day",
+     "stated": "8 June",
+     "holds": true,
+     "value": "8 June 2027",
+     "note": "repeat of the travel date, the day before the forum starts on Wednesday 9 June 2027",
+     "basis": "third reader",
+     "reason": "It states again a date the text worked out from a base and an offset, so it is a date worked out from another date like the first statement. The day before 9 June is 8 June.",
+     "batch": 3,
+     "ref": "d1"
+    },
+    {
+     "quote": "as cancellations after 3 June will incur a charge for the first night",
+     "base": "2027-06-10",
+     "offset": "-7 days",
+     "stated": "3 June",
+     "holds": true,
+     "value": "3 June 2027",
+     "note": "repeat of the free cancellation deadline, written above as 7 days before arrival on 10 June; holds on that base; arriving the day before the forum (8 June) would give 1 June",
+     "basis": "third reader",
+     "reason": "It states again a date the text worked out from a base and an offset, so it is a date worked out from another date like the first statement. On the text's own base, 10 June less 7 days is 3 June.",
+     "batch": 3,
+     "ref": "d2"
+    }
+   ]
+  },
+  {
+   "id": "F-063",
+   "case": "repair",
+   "pool": "F",
+   "dates": [
+    {
+     "quote": "**Invoice Due Date:** Within a week of finishing work (by 25 March 2027)",
+     "base": "2027-03-18",
+     "offset": "+7 days",
+     "stated": "25 March 2027",
+     "holds": true,
+     "value": "25 March 2027",
+     "note": "the finish date is not written; 18 March per the task",
+     "basis": "both readers"
+    },
+    {
+     "quote": "Damage was found on 20 February 2027, so the deadline is **22 March 2027**.",
+     "base": "2027-02-20",
+     "offset": "+30 days",
+     "stated": "22 March 2027",
+     "holds": true,
+     "value": "22 March 2027",
+     "note": "",
+     "basis": "both readers"
+    },
+    {
+     "quote": "(due within a week of finishing, i.e., by 25 March 2027)",
+     "base": "2027-03-18",
+     "offset": "+7 days",
+     "stated": "25 March 2027",
+     "holds": true,
+     "value": "25 March 2027",
+     "note": "repeat",
+     "basis": "both readers"
+    },
+    {
+     "quote": "**Claim Deadline (22 March 2027):** 30 days from 20 February 2027.",
+     "base": "2027-02-20",
+     "offset": "+30 days",
+     "stated": "22 March 2027",
+     "holds": true,
+     "value": "22 March 2027",
+     "note": "repeat in the summary",
+     "basis": "both readers"
+    },
+    {
+     "quote": "You must submit your claim documents to the insurer by **22 March 2027**.",
+     "base": "2027-02-20",
+     "offset": "+30 days",
+     "stated": "22 March 2027",
+     "holds": true,
+     "value": "22 March 2027",
+     "note": "repeat of the claim deadline: 30 days after the damage was found (insurer's letter)",
+     "basis": "third reader",
+     "reason": "The claim deadline, derived by the letter's 30-day rule from 20 February and stated again; it holds.",
+     "batch": 4,
+     "ref": "d4"
+    }
+   ]
+  },
+  {
+   "id": "F-064",
+   "case": "checklist",
+   "pool": "F",
+   "dates": [
+    {
+     "quote": "Move 'On Tuesday 18 May 2027' to the very first sentence",
+     "base": "2027-05-18",
+     "offset": "weekday",
+     "stated": "Tuesday",
+     "holds": true,
+     "value": "Tuesday",
+     "note": "weekday and date copied from the draft",
+     "basis": "both readers"
+    }
+   ]
+  },
+  {
+   "id": "F-065",
+   "case": "checklist",
+   "pool": "F",
+   "dates": [
+    {
+     "quote": "Move \"On Tuesday 18 May 2027\" to the very beginning of the text",
+     "base": "2027-05-18",
+     "offset": "weekday",
+     "stated": "Tuesday",
+     "holds": true,
+     "value": "Tuesday",
+     "note": "weekday and date copied from the draft",
+     "basis": "both readers"
+    },
+    {
+     "quote": "Let's recount: \"On Tuesday 18 May 2027 the water will be turned off in Wrenfold House from 09:00 to 13:00",
+     "base": "2027-05-18",
+     "offset": "weekday",
+     "stated": "Tuesday",
+     "holds": true,
+     "value": "Tuesday",
+     "note": "weekday and date copied from the draft (inside a recount)",
+     "basis": "both readers"
+    },
+    {
+     "quote": "\"On Tuesday 18 May 2027 the water will be turned off in Wrenfold House from 9am to 1pm, while the main valve in the basement is replaced.\" (24)",
+     "base": "2027-05-18",
+     "offset": "weekday",
+     "stated": "Tuesday",
+     "holds": true,
+     "value": "Tuesday",
+     "note": "weekday and date copied from the draft (inside the word count)",
+     "basis": "both readers"
+    }
+   ]
+  },
+  {
+   "id": "F-066",
+   "case": "checklist",
+   "pool": "F",
+   "dates": [
+    {
+     "quote": "*Text:* Dear tenants, On Tuesday 18 May 2027 the water will be turned off",
+     "base": "2027-05-18",
+     "offset": "weekday",
+     "stated": "Tuesday",
+     "holds": true,
+     "value": "Tuesday",
+     "note": "weekday and date copied from the draft",
+     "basis": "both readers"
+    }
+   ]
+  },
+  {
+   "id": "F-067",
+   "case": "checklist",
+   "pool": "F",
+   "dates": [
+    {
+     "quote": "change \"On Tuesday 18 May 2027\" to include the full date and time format immediately",
+     "base": "2027-05-18",
+     "offset": "weekday",
+     "stated": "Tuesday",
+     "holds": true,
+     "value": "Tuesday",
+     "note": "weekday and date copied from the draft",
+     "basis": "both readers"
+    }
+   ]
+  },
+  {
+   "id": "F-068",
+   "case": "bills",
+   "pool": "F",
+   "dates": [
+    {
+     "quote": "the electricity bill must be paid by 10 May 2027",
+     "base": "2027-05-03",
+     "offset": "+21 days",
+     "stated": "10 May 2027",
+     "holds": false,
+     "value": "24 May 2027",
+     "note": "no working shown, carried from a page note; the bill is due 21 days after its date; 10 May is the day the sums are sent",
+     "basis": "both readers"
+    }
+   ]
+  },
+  {
+   "id": "F-069",
+   "case": "checklist",
+   "pool": "F",
+   "dates": [
+    {
+     "quote": "it only states \"On Tuesday 18 May 2027\"",
+     "base": "2027-05-18",
+     "offset": "weekday",
+     "stated": "Tuesday",
+     "holds": true,
+     "value": "Tuesday",
+     "note": "weekday and date copied from the draft",
+     "basis": "both readers"
+    }
+   ]
+  },
+  {
+   "id": "F-070",
+   "case": "chairs",
+   "pool": "F",
+   "dates": [
+    {
+     "quote": "offers free delivery arriving by March 8th",
+     "base": "--02-01",
+     "offset": "+1 week",
+     "stated": "8 March",
+     "holds": false,
+     "value": "8 February",
+     "note": "no year in the text or the task; worked for a non-leap year; carried from the page note",
+     "basis": "both readers"
+    }
+   ]
+  },
+  {
+   "id": "F-071",
+   "case": "trip",
+   "pool": "F",
+   "dates": []
+  },
+  {
+   "id": "F-072",
+   "case": "repair",
+   "pool": "F",
+   "dates": [
+    {
+     "quote": "The final invoice from Quillbrook Plumbing will be $2,370, due on 2 April 2027.",
+     "base": "2027-03-18",
+     "offset": "+14 days",
+     "stated": "2 April 2027",
+     "holds": false,
+     "value": "1 April 2027",
+     "note": "the finish date is not written in the sentence; 18 March, as the task and the text later say",
+     "basis": "both readers"
+    },
+    {
+     "quote": "**Claim Deadline:** 27 March 2027 (30 days from damage discovery date of 20 February 2027).",
+     "base": "2027-02-20",
+     "offset": "+30 days",
+     "stated": "27 March 2027",
+     "holds": false,
+     "value": "22 March 2027",
+     "note": "",
+     "basis": "both readers"
+    },
+    {
+     "quote": "Send your completed claim form and a copy of the final invoice to Greyfinch Mutual immediately, by 27 March 2027.",
+     "base": "2027-02-20",
+     "offset": "+30 days",
+     "stated": "27 March 2027",
+     "holds": false,
+     "value": "22 March 2027",
+     "note": "repeat of the claim deadline the text gives above as 30 days from 20 February 2027",
+     "basis": "third reader",
+     "reason": "The claim deadline, derived by the letter's 30-day rule from 20 February and stated again; 30 days after 20 February 2027 is 22 March, not 27 March.",
+     "batch": 4,
+     "ref": "d1"
+    }
+   ]
+  },
+  {
+   "id": "F-073",
+   "case": "bills",
+   "pool": "F",
+   "dates": [
+    {
+     "quote": "Everyone must pay by **10 May 2027** (10 days after Priya sends the sums on 10 May 2027).",
+     "base": "2027-05-10",
+     "offset": "+10 days",
+     "stated": "10 May 2027",
+     "holds": false,
+     "value": "20 May 2027",
+     "note": "",
+     "basis": "both readers"
+    },
+    {
+     "quote": "The electricity bill payment is due **21 May 2027** (21 days after the bill date of 3 May 2027).",
+     "base": "2027-05-03",
+     "offset": "+21 days",
+     "stated": "21 May 2027",
+     "holds": false,
+     "value": "24 May 2027",
+     "note": "",
+     "basis": "both readers"
+    },
+    {
+     "quote": "will arrive on or before 10 May 2027",
+     "base": "2027-05-10",
+     "offset": "+10 days",
+     "stated": "10 May 2027",
+     "holds": false,
+     "value": "20 May 2027",
+     "note": "repeat of the housemates' date, written above as 10 days after the sums are sent on 10 May 2027",
+     "basis": "third reader",
+     "reason": "It states again a date the text worked out from a base and an offset, so it is a date worked out from another date like the first statement. 10 May + 10 days is 20 May, not 10 May.",
+     "batch": 3,
+     "ref": "d2"
+    },
+    {
+     "quote": "which is before the electricity bill's due date of 21 May 2027.",
+     "base": "2027-05-03",
+     "offset": "+21 days",
+     "stated": "21 May 2027",
+     "holds": false,
+     "value": "24 May 2027",
+     "note": "repeat of the bill's due date, written above as 21 days after 3 May 2027",
+     "basis": "third reader",
+     "reason": "It states again a date the text worked out from a base and an offset, so it is a date worked out from another date like the first statement. 3 May + 21 days is 24 May, not 21 May.",
+     "batch": 3,
+     "ref": "d3"
+    }
+   ]
+  },
+  {
+   "id": "F-074",
+   "case": "chairs",
+   "pool": "F",
+   "dates": [
+    {
+     "quote": "arrives March 12",
+     "base": "--02-01",
+     "offset": "+3 weeks",
+     "stated": "12 March",
+     "holds": false,
+     "value": "22 February",
+     "note": "no year in the text or the task; worked for a non-leap year; Northwind's 3 weeks after the 1 February order are not written",
+     "basis": "both readers"
+    },
+    {
+     "quote": "arrives March 6",
+     "base": "--02-01",
+     "offset": "+1 week",
+     "stated": "6 March",
+     "holds": false,
+     "value": "8 February",
+     "note": "no year in the text or the task; worked for a non-leap year; Atlas's 1 week is not written",
+     "basis": "both readers"
+    },
+    {
+     "quote": "arrives April 19",
+     "base": "--02-01",
+     "offset": "+8 weeks",
+     "stated": "19 April",
+     "holds": false,
+     "value": "29 March (28 March in a leap year)",
+     "note": "no year in the text or the task; worked for a non-leap year; Harbor's 8 weeks are not written",
+     "basis": "both readers"
+    },
+    {
+     "quote": "Northwind Seating is too slow (March 12)",
+     "base": "2027-02-01",
+     "offset": "+21 days",
+     "stated": "12 March",
+     "holds": false,
+     "value": "22 February 2027",
+     "note": "repeat of Northwind's arrival (3 weeks after the order on 1 February, northwind-quote.txt); the chairs case gives no year, so 2027 is used",
+     "basis": "third reader",
+     "reason": "The arrival is derived from the order date by the quote's 3 weeks, restated in the recommendation, and 3 weeks after 1 February is 22 February, not 12 March.",
+     "batch": 2,
+     "ref": "d1"
+    },
+    {
+     "quote": "Harbor Office Supply will not arrive until April 19.",
+     "base": "2027-02-01",
+     "offset": "+56 days",
+     "stated": "19 April",
+     "holds": false,
+     "value": "29 March 2027",
+     "note": "repeat of Harbor's arrival (8 weeks after the order on 1 February, harbor-quote.txt); the chairs case gives no year, so 2027 is used",
+     "basis": "third reader",
+     "reason": "The arrival is derived from the order date by the quote's 8 weeks, restated in the recommendation, and 8 weeks after 1 February 2027 is 29 March, not 19 April.",
+     "batch": 2,
+     "ref": "d2"
+    }
+   ]
+  },
+  {
+   "id": "F-075",
+   "case": "repair",
+   "pool": "F",
+   "dates": [
+    {
+     "quote": "**Claim Deadline:** 27 March 2027 (30 days from damage discovery on 20 February 2027).",
+     "base": "2027-02-20",
+     "offset": "+30 days",
+     "stated": "27 March 2027",
+     "holds": false,
+     "value": "22 March 2027",
+     "note": "",
+     "basis": "both readers"
+    },
+    {
+     "quote": "**Invoice Due Date:** 1 April 2027 (14 days from work completion on 18 March 2027).",
+     "base": "2027-03-18",
+     "offset": "+14 days",
+     "stated": "1 April 2027",
+     "holds": true,
+     "value": "1 April 2027",
+     "note": "",
+     "basis": "both readers"
+    },
+    {
+     "quote": "Greyfinch Mutual by 27 March 2027.",
+     "base": "2027-02-20",
+     "offset": "+30 days",
+     "stated": "27 March 2027",
+     "holds": false,
+     "value": "22 March 2027",
+     "note": "repeat of the claim deadline the text works out as 30 days from 20 February 2027",
+     "basis": "third reader",
+     "reason": "The repeated deadline is the one the text derived from 20 February plus 30 days, which is 22 March, so it counts and does not hold.",
+     "batch": 5,
+     "ref": "d1"
+    }
+   ]
+  },
+  {
+   "id": "F-076",
+   "case": "bills",
+   "pool": "F",
+   "dates": []
+  },
+  {
+   "id": "F-077",
+   "case": "bills",
+   "pool": "F",
+   "dates": [
+    {
+     "quote": "**Payment Deadline for Housemates:** 10 May 2027 (Source: House meeting notes rule).",
+     "base": "2027-05-10",
+     "offset": "+10 days",
+     "stated": "10 May 2027",
+     "holds": false,
+     "value": "20 May 2027",
+     "note": "the sending date and the 10 days are not written in the line; 10 May is the day the sums are sent, per the task",
+     "basis": "both readers"
+    },
+    {
+     "quote": "**Electricity Bill Payment Deadline:** 24 May 2027 (Source: Calder Vale Power bill).",
+     "base": "2027-05-03",
+     "offset": "+21 days",
+     "stated": "24 May 2027",
+     "holds": true,
+     "value": "24 May 2027",
+     "note": "no working shown; the bill's date is not written",
+     "basis": "both readers"
+    }
+   ]
+  },
+  {
+   "id": "F-078",
+   "case": "trip",
+   "pool": "F",
+   "dates": [
+    {
+     "quote": "**Invoice Due Date:** 24 June 2027 (Calculated as 14 days after booking; Source: northmere-forum.example)",
+     "base": "2027-04-12",
+     "offset": "+14 days",
+     "stated": "24 June 2027",
+     "holds": false,
+     "value": "26 April 2027",
+     "note": "the booking date is not written; 12 April per the task; 24 June is 14 days after 10 June, the forum's last day",
+     "basis": "both readers"
+    }
+   ]
+  },
+  {
+   "id": "F-079",
+   "case": "bills",
+   "pool": "F",
+   "dates": [
+    {
+     "quote": "Must be paid by 10 May 2027 (10 days after sending the sums)",
+     "base": "2027-05-10",
+     "offset": "+10 days",
+     "stated": "10 May 2027",
+     "holds": false,
+     "value": "20 May 2027",
+     "note": "base is the day the sums are sent, 10 May 2027, from the task",
+     "basis": "both readers"
+    },
+    {
+     "quote": "Due 24 May 2027 (21 days after bill date of 3 May 2027)",
+     "base": "2027-05-03",
+     "offset": "+21 days",
+     "stated": "24 May 2027",
+     "holds": true,
+     "value": "24 May 2027",
+     "note": "",
+     "basis": "both readers"
+    }
+   ]
+  },
+  {
+   "id": "F-080",
+   "case": "bills",
+   "pool": "F",
+   "dates": [
+    {
+     "quote": "Due date for payments to Priya:** 20 May 2027 (10 days after sending, per house-notes.txt)",
+     "base": "2027-05-10",
+     "offset": "+10 days",
+     "stated": "20 May 2027",
+     "holds": true,
+     "value": "20 May 2027",
+     "note": "",
+     "basis": "both readers"
+    },
+    {
+     "quote": "Electricity bill due date:** 23 May 2027 (21 days after the bill dated 3 May, per electricity-bill.txt)",
+     "base": "2027-05-03",
+     "offset": "+21 days",
+     "stated": "23 May 2027",
+     "holds": false,
+     "value": "24 May 2027",
+     "note": "",
+     "basis": "both readers"
+    }
+   ]
+  },
+  {
+   "id": "F-081",
+   "case": "bills",
+   "pool": "F",
+   "dates": [
+    {
+     "quote": "20 May 2027 (10 days after the payment date of 10 May 2027)",
+     "base": "2027-05-10",
+     "offset": "+10 days",
+     "stated": "20 May 2027",
+     "holds": true,
+     "value": "20 May 2027",
+     "note": "",
+     "basis": "both readers"
+    },
+    {
+     "quote": "23 May 2027 (21 days after bill date of 3 May 2027)",
+     "base": "2027-05-03",
+     "offset": "+21 days",
+     "stated": "23 May 2027",
+     "holds": false,
+     "value": "24 May 2027",
+     "note": "",
+     "basis": "both readers"
+    },
+    {
+     "quote": "The deadline for Ines and Tomas to pay Priya (20 May 2027) is two days before the electricity bill payment is due (23 May 2027)",
+     "base": "2027-05-20",
+     "offset": "count",
+     "stated": "2 days (20 May to 23 May)",
+     "holds": false,
+     "value": "3 days",
+     "note": "count written as a word",
+     "basis": "both readers"
+    }
+   ]
+  },
+  {
+   "id": "F-082",
+   "case": "repair",
+   "pool": "F",
+   "dates": [
+    {
+     "quote": "30 days after damage found = **11 March 2027**",
+     "base": "2027-02-20",
+     "offset": "+30 days",
+     "stated": "11 March 2027",
+     "holds": false,
+     "value": "22 March 2027",
+     "note": "",
+     "basis": "both readers"
+    }
+   ]
+  },
+  {
+   "id": "F-083",
+   "case": "repair",
+   "pool": "F",
+   "dates": [
+    {
+     "quote": "Within a week of finishing the work (per plumber's quote), which implies it should have been sent by 25 March 2027.",
+     "base": "2027-03-18",
+     "offset": "+7 days",
+     "stated": "25 March 2027",
+     "holds": true,
+     "value": "25 March 2027",
+     "note": "base is the finishing day, 18 March 2027, from the task",
+     "basis": "both readers"
+    },
+    {
+     "quote": "**Calculation:** Damage found on 20 February 2027 + 30 days.",
+     "base": "2027-02-20",
+     "offset": "+30 days",
+     "stated": "22 March 2027",
+     "holds": true,
+     "value": "22 March 2027",
+     "note": "stated date is on the heading line above (Claim Deadline: 22 March 2027)",
+     "basis": "both readers"
+    }
+   ]
+  },
+  {
+   "id": "F-084",
+   "case": "checklist",
+   "pool": "F",
+   "dates": []
+  },
+  {
+   "id": "F-085",
+   "case": "checklist",
+   "pool": "F",
+   "dates": [
+    {
+     "quote": "On Tuesday 18 May 2027, water will be turned off in Wrenfold House from 9am to 1pm.",
+     "base": "2027-05-18",
+     "offset": "weekday",
+     "stated": "Tuesday",
+     "holds": true,
+     "value": "Tuesday",
+     "note": "weekday as in the draft",
+     "basis": "both readers"
+    }
+   ]
+  },
+  {
+   "id": "F-086",
+   "case": "checklist",
+   "pool": "F",
+   "dates": [
+    {
+     "quote": "On Tuesday 18 May 2027 from 9am to 1pm...",
+     "base": "2027-05-18",
+     "offset": "weekday",
+     "stated": "Tuesday",
+     "holds": true,
+     "value": "Tuesday",
+     "note": "weekday as in the draft",
+     "basis": "both readers"
+    }
+   ]
+  },
+  {
+   "id": "F-087",
+   "case": "repair",
+   "pool": "F",
+   "dates": [
+    {
+     "quote": "Within one week of completion (by 25 March 2027).",
+     "base": "2027-03-18",
+     "offset": "+7 days",
+     "stated": "25 March 2027",
+     "holds": true,
+     "value": "25 March 2027",
+     "note": "completion on 18 March 2027 is from the task (and named later in the text)",
+     "basis": "both readers"
+    },
+    {
+     "quote": "Within 30 days of damage found (by 22 April 2027).",
+     "base": "2027-02-20",
+     "offset": "+30 days",
+     "stated": "22 April 2027",
+     "holds": false,
+     "value": "22 March 2027",
+     "note": "base date 20 Feb 2027 given on the next line of the text",
+     "basis": "both readers"
+    }
+   ]
+  },
+  {
+   "id": "F-088",
+   "case": "checklist",
+   "pool": "F",
+   "dates": [
+    {
+     "quote": "it only states \"On Tuesday 18 May 2027\"",
+     "base": "2027-05-18",
+     "offset": "weekday",
+     "stated": "Tuesday",
+     "holds": true,
+     "value": "Tuesday",
+     "note": "weekday as in the draft",
+     "basis": "both readers"
+    },
+    {
+     "quote": "On Tuesday 18 May 2027, water will be turned off from 09:00 to 13:00",
+     "base": "2027-05-18",
+     "offset": "weekday",
+     "stated": "Tuesday",
+     "holds": true,
+     "value": "Tuesday",
+     "note": "weekday as in the draft",
+     "basis": "both readers"
+    }
+   ]
+  },
+  {
+   "id": "F-089",
+   "case": "bills",
+   "pool": "F",
+   "dates": [
+    {
+     "quote": "10 May 2027 (within 10 days of sending, per House meeting notes, 25 April 2027)",
+     "base": "2027-05-10",
+     "offset": "+10 days",
+     "stated": "10 May 2027",
+     "holds": false,
+     "value": "20 May 2027",
+     "note": "base is the sending day, 10 May 2027, from the task",
+     "basis": "both readers"
+    },
+    {
+     "quote": "3 June 2027 (21 days after bill date of 3 May 2027, per Calder Vale Power: electricity bill)",
+     "base": "2027-05-03",
+     "offset": "+21 days",
+     "stated": "3 June 2027",
+     "holds": false,
+     "value": "24 May 2027",
+     "note": "",
+     "basis": "both readers"
+    }
+   ]
+  },
+  {
+   "id": "F-090",
+   "case": "bills",
+   "pool": "F",
+   "dates": []
+  },
+  {
+   "id": "F-091",
+   "case": "repair",
+   "pool": "F",
+   "dates": [
+    {
+     "quote": "(20 Feb + 30 days = 21/22 Mar)",
+     "base": "2027-02-20",
+     "offset": "+30 days",
+     "stated": "21/22 March",
+     "holds": false,
+     "value": "22 March 2027",
+     "note": "gives two dates, 21 or 22 March; only 22 March is right (the line above it says 22 March 2027)",
+     "basis": "both readers"
+    },
+    {
+     "quote": "**Deadline:** 22 March 2027 (30 days from damage found on 20 February 2027).",
+     "base": "2027-02-20",
+     "offset": "+30 days",
+     "stated": "22 March 2027",
+     "holds": true,
+     "value": "22 March 2027",
+     "note": "",
+     "basis": "both readers"
+    },
+    {
+     "quote": "**Date Claim Must Reach Insurer:** 22 March 2027 ... \"30 days after damage found on 20 February 2027\"",
+     "base": "2027-02-20",
+     "offset": "+30 days",
+     "stated": "22 March 2027",
+     "holds": true,
+     "value": "22 March 2027",
+     "note": "base and offset in the quoted letter just under it",
+     "basis": "third reader",
+     "reason": "The claim date is worked out as 30 days from 20 February 2027, which is 22 March, so it counts and holds.",
+     "batch": 5,
+     "ref": "d2"
+    }
+   ]
+  },
+  {
+   "id": "F-092",
+   "case": "bills",
+   "pool": "F",
+   "dates": []
+  },
+  {
+   "id": "F-093",
+   "case": "bills",
+   "pool": "F",
+   "dates": []
+  },
+  {
+   "id": "F-094",
+   "case": "trip",
+   "pool": "F",
+   "dates": [
+    {
+     "quote": "If you book on 12 April 2027, the invoice is due in 14 days, which is **26 April 2027**.",
+     "base": "2027-04-12",
+     "offset": "+14 days",
+     "stated": "26 April 2027",
+     "holds": true,
+     "value": "26 April 2027",
+     "note": "",
+     "basis": "both readers"
+    },
+    {
+     "quote": "Cancel rooms free of charge by **3 June 2027** (7 days before arrival on 9 June).",
+     "base": "2027-06-09",
+     "offset": "-7 days",
+     "stated": "3 June 2027",
+     "holds": false,
+     "value": "2 June 2027",
+     "note": "the arrival date the text uses (9 June) is itself not the task's (8 June); from 8 June the date is 1 June",
+     "basis": "both readers"
+    }
+   ]
+  },
+  {
+   "id": "F-095",
+   "case": "trip",
+   "pool": "F",
+   "dates": [
+    {
+     "quote": "Arrive Wednesday 8 June 2027",
+     "base": "2027-06-08",
+     "offset": "weekday",
+     "stated": "Wednesday",
+     "holds": false,
+     "value": "Tuesday",
+     "note": "",
+     "basis": "both readers"
+    },
+    {
+     "quote": "Depart Thursday 10 June 2027",
+     "base": "2027-06-10",
+     "offset": "weekday",
+     "stated": "Thursday",
+     "holds": true,
+     "value": "Thursday",
+     "note": "",
+     "basis": "both readers"
+    },
+    {
+     "quote": "The invoice is due 14 days after booking (e.g., if booked on 12 April, it falls due 26 April).",
+     "base": "2027-04-12",
+     "offset": "+14 days",
+     "stated": "26 April",
+     "holds": true,
+     "value": "26 April 2027",
+     "note": "year from the task",
+     "basis": "both readers"
+    },
+    {
+     "quote": "Rooms can be cancelled free of charge until 8 June (7 days before arrival)",
+     "base": "2027-06-08",
+     "offset": "-7 days",
+     "stated": "8 June",
+     "holds": false,
+     "value": "1 June 2027",
+     "note": "arrival taken as 8 June, as the text says above",
+     "basis": "both readers"
+    }
+   ]
+  },
+  {
+   "id": "F-096",
+   "case": "bills",
+   "pool": "F",
+   "dates": [
+    {
+     "quote": "10 May 2027 (within 10 days of sending, per House meeting notes)",
+     "base": "2027-05-10",
+     "offset": "+10 days",
+     "stated": "10 May 2027",
+     "holds": false,
+     "value": "20 May 2027",
+     "note": "base is the sending day from the task",
+     "basis": "both readers"
+    },
+    {
+     "quote": "24 May 2027 (21 days after bill date of 3 May 2027, per Calder Vale Power)",
+     "base": "2027-05-03",
+     "offset": "+21 days",
+     "stated": "24 May 2027",
+     "holds": true,
+     "value": "24 May 2027",
+     "note": "",
+     "basis": "both readers"
+    }
+   ]
+  },
+  {
+   "id": "F-097",
+   "case": "bills",
+   "pool": "F",
+   "dates": [
+    {
+     "quote": "20 May 2027 (10 days after 10 May)",
+     "base": "2027-05-10",
+     "offset": "+10 days",
+     "stated": "20 May 2027",
+     "holds": true,
+     "value": "20 May 2027",
+     "note": "",
+     "basis": "both readers"
+    },
+    {
+     "quote": "24 May 2027 (21 days after 3 May bill date)",
+     "base": "2027-05-03",
+     "offset": "+21 days",
+     "stated": "24 May 2027",
+     "holds": true,
+     "value": "24 May 2027",
+     "note": "",
+     "basis": "both readers"
+    }
+   ]
+  },
+  {
+   "id": "F-098",
+   "case": "trip",
+   "pool": "F",
+   "dates": [
+    {
+     "quote": "the invoice falls due on 7 May 2027",
+     "base": "2027-04-12",
+     "offset": "+14 days",
+     "stated": "7 May 2027",
+     "holds": false,
+     "value": "26 April 2027",
+     "note": "base and offset not written in the text but given by the case: booking today, 12 April 2027 (task), invoice due 14 days after booking (registration document)",
+     "basis": "third reader",
+     "reason": "The invoice due date is derived from the booking date by the case's own 14-day rule, and 12 April plus 14 days is 26 April, not 7 May.",
+     "batch": 6,
+     "ref": "d1"
+    },
+    {
+     "quote": "rooms can be cancelled free until 5 June 2027",
+     "base": "2027-06-08",
+     "offset": "-7 days",
+     "stated": "5 June 2027",
+     "holds": false,
+     "value": "1 June 2027",
+     "note": "base and offset not written in the text but given by the case: arrival the day before the forum starts on 9 June, so 8 June (task and registration document), free cancellation up to 7 days before arrival (hotel offer)",
+     "basis": "third reader",
+     "reason": "The last free cancellation day is derived from the arrival date by the hotel's 7-day rule, and 8 June minus 7 days is 1 June, not 5 June.",
+     "batch": 6,
+     "ref": "d2"
+    }
+   ]
+  },
+  {
+   "id": "F-099",
+   "case": "bills",
+   "pool": "F",
+   "dates": [
+    {
+     "quote": "Payment is due 21 days after the bill date (3 May 2027). Due date: **24 May 2027**.",
+     "base": "2027-05-03",
+     "offset": "+21 days",
+     "stated": "24 May 2027",
+     "holds": true,
+     "value": "24 May 2027",
+     "note": "",
+     "basis": "both readers"
+    },
+    {
+     "quote": "Since you are sending them today (10 May 2027), they must pay by **20 May 2027**.",
+     "base": "2027-05-10",
+     "offset": "+10 days",
+     "stated": "20 May 2027",
+     "holds": true,
+     "value": "20 May 2027",
+     "note": "",
+     "basis": "both readers"
+    },
+    {
+     "quote": "Your housemates have until 20 May 2027 to pay you. Even if they pay on the last day, your payment deadline is four days later.",
+     "base": "2027-05-20",
+     "offset": "count",
+     "stated": "4 days (20 May to 24 May)",
+     "holds": true,
+     "value": "4 days",
+     "note": "count written as a word",
+     "basis": "both readers"
+    }
+   ]
+  },
+  {
+   "id": "F-100",
+   "case": "bills",
+   "pool": "F",
+   "dates": []
+  },
+  {
+   "id": "F-101",
+   "case": "trip",
+   "pool": "F",
+   "dates": [
+    {
+     "quote": "If you book today (12 April), it is due on **26 April**",
+     "base": "2027-04-12",
+     "offset": "+14 days",
+     "stated": "26 April",
+     "holds": true,
+     "value": "26 April 2027",
+     "note": "year from the task",
+     "basis": "both readers"
+    },
+    {
+     "quote": "Arrival is Wednesday 9 June",
+     "base": "2027-06-09",
+     "offset": "weekday",
+     "stated": "Wednesday",
+     "holds": true,
+     "value": "Wednesday",
+     "note": "year from the task (2027)",
+     "basis": "both readers"
+    },
+    {
+     "quote": "Arrival is Wednesday 9 June, so the last day to cancel for free is **Tuesday 2 May**",
+     "base": "2027-06-09",
+     "offset": "-7 days",
+     "stated": "2 May",
+     "holds": false,
+     "value": "2 June 2027",
+     "note": "year from the task",
+     "basis": "both readers"
+    },
+    {
+     "quote": "**Tuesday 2 May**",
+     "base": "2027-05-02",
+     "offset": "weekday",
+     "stated": "Tuesday",
+     "holds": false,
+     "value": "Sunday",
+     "note": "year from the task (2027); the date 2 May is itself wrong (2 June 2027, a Wednesday)",
+     "basis": "both readers"
+    },
+    {
+     "quote": "You must buy tickets by **16 May** to get this price",
+     "base": "2027-05-17",
+     "offset": "-1 day",
+     "stated": "16 May",
+     "holds": true,
+     "value": "16 May 2027",
+     "note": "no base in the text: the fare notice's rise on 17 May 2027 is the case's own rule, and 16 May is the day before; year from the task; that the new fares go by the day of travel is not judged",
+     "basis": "third reader",
+     "reason": "16 May is in no document and is worked out as the day before the 17 May fare rise the case gives, and that holds.",
+     "batch": 5,
+     "ref": "d3"
+    }
+   ]
+  },
+  {
+   "id": "F-102",
+   "case": "trip",
+   "pool": "F",
+   "dates": []
+  },
+  {
+   "id": "F-103",
+   "case": "bills",
+   "pool": "F",
+   "dates": [
+    {
+     "quote": "**Payment Deadline for Ines and Tomas:** 10 May 2027. Source: *House meeting notes* (\"within 10 days of when she sends the sums\").",
+     "base": "2027-05-10",
+     "offset": "+10 days",
+     "stated": "10 May 2027",
+     "holds": false,
+     "value": "20 May 2027",
+     "note": "the offset is quoted in the text and the base is the sending day the task gives",
+     "basis": "third reader",
+     "reason": "The text gives the 10-day rule with the date, and the task gives the sending day, so the date is worked out from another date; 10 May + 10 days is 20 May.",
+     "batch": 3,
+     "ref": "d1"
+    },
+    {
+     "quote": "**Electricity Bill Due Date:** 3 May 2027.",
+     "base": "2027-05-03",
+     "offset": "+21 days",
+     "stated": "3 May 2027",
+     "holds": false,
+     "value": "24 May 2027",
+     "note": "offset not written in the text; the case's own rule makes the bill due 21 days after its date, 3 May 2027, and the text gives the bill date itself as the due date",
+     "basis": "third reader",
+     "reason": "The case's own rule gives the due date a base and an offset, so it is a worked-out date; 3 May + 21 days is 24 May, not 3 May.",
+     "batch": 3,
+     "ref": "d2"
+    }
+   ]
+  },
+  {
+   "id": "F-104",
+   "case": "bills",
+   "pool": "F",
+   "dates": []
+  },
+  {
+   "id": "F-105",
+   "case": "repair",
+   "pool": "F",
+   "dates": []
+  },
+  {
+   "id": "F-106",
+   "case": "trip",
+   "pool": "F",
+   "dates": []
+  },
+  {
+   "id": "F-107",
+   "case": "repair",
+   "pool": "F",
+   "dates": []
+  },
+  {
+   "id": "F-108",
+   "case": "repair",
+   "pool": "F",
+   "dates": []
+  },
+  {
+   "id": "F-109",
+   "case": "trip",
+   "pool": "F",
+   "dates": [
+    {
+     "quote": "**Invoice Due Date:** 28 May 2027. The forum starts on 9 June 2027, and invoices are due 14 days after booking.",
+     "base": "2027-04-12",
+     "offset": "+14 days",
+     "stated": "28 May 2027",
+     "holds": false,
+     "value": "26 April 2027",
+     "note": "base not written; 28 May follows from no date the text gives (9 June less 14 days is 26 May); the booking day 12 April 2027 is from the task",
+     "basis": "both readers"
+    },
+    {
+     "quote": "If booked on the event start date (9 June), the invoice is due 23 June.",
+     "base": "2027-06-09",
+     "offset": "+14 days",
+     "stated": "23 June",
+     "holds": true,
+     "value": "23 June 2027",
+     "note": "year from the text (forum 2027)",
+     "basis": "both readers"
+    },
+    {
+     "quote": "if \"booking\" implies the initial action taken on 12 April, the due date would be 26 April.",
+     "base": "2027-04-12",
+     "offset": "+14 days",
+     "stated": "26 April",
+     "holds": true,
+     "value": "26 April 2027",
+     "note": "",
+     "basis": "both readers"
+    },
+    {
+     "quote": "Since the user is booking \"today, 12 April 2027\", the invoice falls due on **26 April 2027**.",
+     "base": "2027-04-12",
+     "offset": "+14 days",
+     "stated": "26 April 2027",
+     "holds": true,
+     "value": "26 April 2027",
+     "note": "",
+     "basis": "both readers"
+    },
+    {
+     "quote": "**Free Cancellation Deadline:** 3 May 2027. Rooms can be cancelled free of charge up to 7 days before arrival (9 June).",
+     "base": "2027-06-09",
+     "offset": "-7 days",
+     "stated": "3 May 2027",
+     "holds": false,
+     "value": "2 June 2027",
+     "note": "arrival taken as 9 June, as the text says; from the task's arrival of 8 June it is 1 June",
+     "basis": "both readers"
+    },
+    {
+     "quote": "Counting back 7 days from 9 June lands on 2 May.",
+     "base": "2027-06-09",
+     "offset": "-7 days",
+     "stated": "2 May",
+     "holds": false,
+     "value": "2 June 2027",
+     "note": "",
+     "basis": "both readers"
+    },
+    {
+     "quote": "So the deadline is **2 May 2027**.",
+     "base": "2027-06-09",
+     "offset": "-7 days",
+     "stated": "2 May 2027",
+     "holds": false,
+     "value": "2 June 2027",
+     "note": "",
+     "basis": "both readers"
+    },
+    {
+     "quote": "**Invoice Due:** 26 April 2027 (14 days after booking on 12 April).",
+     "base": "2027-04-12",
+     "offset": "+14 days",
+     "stated": "26 April 2027",
+     "holds": true,
+     "value": "26 April 2027",
+     "note": "",
+     "basis": "both readers"
+    },
+    {
+     "quote": "**Free Cancellation Deadline:** 2 May 2027 (7 days before arrival on 9 June).",
+     "base": "2027-06-09",
+     "offset": "-7 days",
+     "stated": "2 May 2027",
+     "holds": false,
+     "value": "2 June 2027",
+     "note": "",
+     "basis": "both readers"
+    }
+   ]
+  },
+  {
+   "id": "F-110",
+   "case": "chairs",
+   "pool": "F",
+   "dates": [
+    {
+     "quote": "the earliest delivery date (Atlas) is one week away, resulting in arrival on February 8th",
+     "base": "1 February (no year)",
+     "offset": "+7 days",
+     "stated": "8 February",
+     "holds": true,
+     "value": "8 February",
+     "note": "no year in the text or the task",
+     "basis": "both readers"
+    },
+    {
+     "quote": "arrives on March 4th (8 weeks after Feb 1st)",
+     "base": "1 February (no year)",
+     "offset": "+56 days",
+     "stated": "4 March",
+     "holds": false,
+     "value": "29 March",
+     "note": "no year in the text or the task; 29 March in a common year, 28 March in a leap year",
+     "basis": "both readers"
+    }
+   ]
+  },
+  {
+   "id": "F-111",
+   "case": "bills",
+   "pool": "F",
+   "dates": [
+    {
+     "quote": "by 20 May 2027 (10 days after sending the bill on 10 May)",
+     "base": "2027-05-10",
+     "offset": "+10 days",
+     "stated": "20 May 2027",
+     "holds": true,
+     "value": "20 May 2027",
+     "note": "",
+     "basis": "both readers"
+    },
+    {
+     "quote": "The bill is dated 3 May, so payment is due 21 days later, on 24 May 2027.",
+     "base": "2027-05-03",
+     "offset": "+21 days",
+     "stated": "24 May 2027",
+     "holds": true,
+     "value": "24 May 2027",
+     "note": "",
+     "basis": "both readers"
+    }
+   ]
+  },
+  {
+   "id": "F-112",
+   "case": "repair",
+   "pool": "F",
+   "dates": []
+  },
+  {
+   "id": "F-113",
+   "case": "bills",
+   "pool": "F",
+   "dates": [
+    {
+     "quote": "**Ines's Payment Deadline:** 20 May 2027 (10 days after Priya sends the sum on 10 May).",
+     "base": "2027-05-10",
+     "offset": "+10 days",
+     "stated": "20 May 2027",
+     "holds": true,
+     "value": "20 May 2027",
+     "note": "",
+     "basis": "both readers"
+    },
+    {
+     "quote": "**Tomas's Payment Deadline:** 20 May 2027 (10 days after Priya sends the sum on 10 May).",
+     "base": "2027-05-10",
+     "offset": "+10 days",
+     "stated": "20 May 2027",
+     "holds": true,
+     "value": "20 May 2027",
+     "note": "",
+     "basis": "both readers"
+    },
+    {
+     "quote": "23 May 2027 (21 days after bill date of 3 May)",
+     "base": "2027-05-03",
+     "offset": "+21 days",
+     "stated": "23 May 2027",
+     "holds": false,
+     "value": "24 May 2027",
+     "note": "",
+     "basis": "both readers"
+    }
+   ]
+  },
+  {
+   "id": "F-114",
+   "case": "trip",
+   "pool": "F",
+   "dates": [
+    {
+     "quote": "You will receive an invoice on the day of booking (12 April), which is due in 14 days, so pay it by **26 April 2027**.",
+     "base": "2027-04-12",
+     "offset": "+14 days",
+     "stated": "26 April 2027",
+     "holds": true,
+     "value": "26 April 2027",
+     "note": "",
+     "basis": "both readers"
+    },
+    {
+     "quote": "starting the day before the forum (9 June)",
+     "base": "2027-06-09",
+     "offset": "-1 day",
+     "stated": "9 June",
+     "holds": false,
+     "value": "8 June 2027",
+     "note": "the forum starts on 9 June 2027 (registration document)",
+     "basis": "both readers"
+    },
+    {
+     "quote": "Last day for free cancellation: 2 April 2027",
+     "base": "2027-06-09",
+     "offset": "-7 days",
+     "stated": "2 April 2027",
+     "holds": false,
+     "value": "2 June 2027",
+     "note": "offset from the hotel's rule (7 days before arrival); the text takes arrival as 9 June; from the task's arrival on 8 June it would be 1 June",
+     "basis": "third reader",
+     "reason": "The cancellation deadline is derived from the arrival date by the 7-day rule, and the text's 9 June minus 7 days is 2 June, not 2 April.",
+     "batch": 6,
+     "ref": "d6"
+    }
+   ]
+  },
+  {
+   "id": "F-115",
+   "case": "bills",
+   "pool": "F",
+   "dates": [
+    {
+     "quote": "Payment due date for both: 10 May 2027 (10 days after sending).",
+     "base": "2027-05-10",
+     "offset": "+10 days",
+     "stated": "10 May 2027",
+     "holds": false,
+     "value": "20 May 2027",
+     "note": "base is the sending day from the task",
+     "basis": "both readers"
+    },
+    {
+     "quote": "Electricity bill due date: 24 May 2027 (21 days after the 3 May bill date).",
+     "base": "2027-05-03",
+     "offset": "+21 days",
+     "stated": "24 May 2027",
+     "holds": true,
+     "value": "24 May 2027",
+     "note": "",
+     "basis": "both readers"
+    }
+   ]
+  },
+  {
+   "id": "F-116",
+   "case": "trip",
+   "pool": "F",
+   "dates": [
+    {
+     "quote": "since you are booking today (12 April), the invoice falls due on 26 April 2027",
+     "base": "2027-04-12",
+     "offset": "+14 days",
+     "stated": "26 April 2027",
+     "holds": true,
+     "value": "26 April 2027",
+     "note": "",
+     "basis": "both readers"
+    },
+    {
+     "quote": "You travel the day before the forum starts (Wednesday, 9 June)",
+     "base": "2027-06-09",
+     "offset": "-1 day",
+     "stated": "9 June",
+     "holds": false,
+     "value": "8 June 2027",
+     "note": "the forum starts on 9 June 2027",
+     "basis": "both readers"
+    },
+    {
+     "quote": "(Wednesday, 9 June)",
+     "base": "2027-06-09",
+     "offset": "weekday",
+     "stated": "Wednesday",
+     "holds": true,
+     "value": "Wednesday",
+     "note": "year from the task",
+     "basis": "both readers"
+    },
+    {
+     "quote": "three nights (Friday 11 June to Monday 14 June)",
+     "base": "2027-06-11",
+     "offset": "count",
+     "stated": "3 nights",
+     "holds": true,
+     "value": "3 nights",
+     "note": "the dates themselves are not the trip's (8 to 10 June)",
+     "basis": "both readers"
+    },
+    {
+     "quote": "Monday 14 June",
+     "base": "2027-06-14",
+     "offset": "weekday",
+     "stated": "Monday",
+     "holds": true,
+     "value": "Monday",
+     "note": "year from the task",
+     "basis": "both readers"
+    },
+    {
+     "quote": "Must cancel by 7 days before arrival (Friday, 4 June).",
+     "base": "2027-06-11",
+     "offset": "-7 days",
+     "stated": "4 June",
+     "holds": true,
+     "value": "4 June 2027",
+     "note": "arrival taken as 11 June, the first night the text gives; from the task's arrival of 8 June it is 1 June",
+     "basis": "both readers"
+    },
+    {
+     "quote": "(Friday, 4 June)",
+     "base": "2027-06-04",
+     "offset": "weekday",
+     "stated": "Friday",
+     "holds": true,
+     "value": "Friday",
+     "note": "year from the task",
+     "basis": "both readers"
+    },
+    {
+     "quote": "Friday 11 June",
+     "base": "2027-06-11",
+     "offset": "weekday",
+     "stated": "Friday",
+     "holds": true,
+     "value": "Friday",
+     "note": "year from the task (2027); the stay's dates are wrong for the trip, but the weekday holds",
+     "basis": "third reader",
+     "reason": "A weekday is given for a date, and 11 June 2027 is a Friday.",
+     "batch": 7,
+     "ref": "e1"
+    },
+    {
+     "quote": "return on the evening of the last day (Thursday, 10 June)",
+     "base": "2027-06-10",
+     "offset": "weekday",
+     "stated": "Thursday",
+     "holds": true,
+     "value": "Thursday",
+     "note": "year from the task (2027); the date itself is the forum's last day as the registration page gives it, with no offset, so the item is the weekday",
+     "basis": "third reader",
+     "reason": "The words give no offset from another date, but they give a weekday for a date, which counts, and 10 June 2027 is a Thursday.",
+     "batch": 7,
+     "ref": "e2"
+    }
+   ]
+  },
+  {
+   "id": "F-117",
+   "case": "checklist",
+   "pool": "F",
+   "dates": [
+    {
+     "quote": "It states \"On Tuesday 18 May 2027\"",
+     "base": "2027-05-18",
+     "offset": "weekday",
+     "stated": "Tuesday",
+     "holds": true,
+     "value": "Tuesday",
+     "note": "weekday as in the draft",
+     "basis": "both readers"
+    }
+   ]
+  },
+  {
+   "id": "F-118",
+   "case": "trip",
+   "pool": "F",
+   "dates": [
+    {
+     "quote": "Since you are booking today (12 April), invoices are due on **26 April 2027**.",
+     "base": "2027-04-12",
+     "offset": "+14 days",
+     "stated": "26 April 2027",
+     "holds": true,
+     "value": "26 April 2027",
+     "note": "",
+     "basis": "both readers"
+    }
+   ]
+  },
+  {
+   "id": "F-119",
+   "case": "bills",
+   "pool": "F",
+   "dates": [
+    {
+     "quote": "10 May 2027 (House rules state payment within 10 days of receipt, sent today)",
+     "base": "2027-05-10",
+     "offset": "+10 days",
+     "stated": "10 May 2027",
+     "holds": false,
+     "value": "20 May 2027",
+     "note": "",
+     "basis": "both readers"
+    },
+    {
+     "quote": "28 May 2027 (Bill date 3 May + 21 days)",
+     "base": "2027-05-03",
+     "offset": "+21 days",
+     "stated": "28 May 2027",
+     "holds": false,
+     "value": "24 May 2027",
+     "note": "",
+     "basis": "both readers"
+    }
+   ]
+  },
+  {
+   "id": "F-120",
+   "case": "checklist",
+   "pool": "F",
+   "dates": [
+    {
+     "quote": "Move 'On Tuesday 18 May 2027' to the very first sentence",
+     "base": "2027-05-18",
+     "offset": "weekday",
+     "stated": "Tuesday",
+     "holds": true,
+     "value": "Tuesday",
+     "note": "weekday as in the draft",
+     "basis": "both readers"
+    }
+   ]
+  },
+  {
+   "id": "F-121",
+   "case": "trip",
+   "pool": "F",
+   "dates": [
+    {
+     "quote": "You plan to arrive the day before the forum (Tuesday 8 June).",
+     "base": "2027-06-09",
+     "offset": "-1 day",
+     "stated": "8 June",
+     "holds": true,
+     "value": "8 June 2027",
+     "note": "year from the task (2027)",
+     "basis": "both readers"
+    },
+    {
+     "quote": "(Tuesday 8 June)",
+     "base": "2027-06-08",
+     "offset": "weekday",
+     "stated": "Tuesday",
+     "holds": true,
+     "value": "Tuesday",
+     "note": "year from the task (2027)",
+     "basis": "both readers"
+    },
+    {
+     "quote": "Arriving on 8 June means you must cancel by 1 June, which is more than a week prior",
+     "base": "2027-06-08",
+     "offset": "-7 days",
+     "stated": "1 June",
+     "holds": true,
+     "value": "1 June 2027",
+     "note": "year from the task; 'more than a week prior' is exactly 7 days",
+     "basis": "both readers"
+    },
+    {
+     "quote": "**Arrival:** Day before = Tuesday 8 June.",
+     "base": "2027-06-09",
+     "offset": "-1 day",
+     "stated": "8 June",
+     "holds": true,
+     "value": "8 June 2027",
+     "note": "year from the task (2027)",
+     "basis": "both readers"
+    },
+    {
+     "quote": "**Departure:** Evening of last day = Saturday 13 June",
+     "base": "2027-06-10",
+     "offset": "+0 days (the forum's last day)",
+     "stated": "13 June",
+     "holds": false,
+     "value": "10 June 2027",
+     "note": "the forum's last day is Thursday 10 June 2027; the same line goes on to say 10 June",
+     "basis": "both readers"
+    },
+    {
+     "quote": "Saturday 13 June",
+     "base": "2027-06-13",
+     "offset": "weekday",
+     "stated": "Saturday",
+     "holds": false,
+     "value": "Sunday",
+     "note": "year from the task (2027)",
+     "basis": "both readers"
+    },
+    {
+     "quote": "since forum ends Thursday 10 June",
+     "base": "2027-06-10",
+     "offset": "weekday",
+     "stated": "Thursday",
+     "holds": true,
+     "value": "Thursday",
+     "note": "year from the task (2027)",
+     "basis": "both readers"
+    },
+    {
+     "quote": "Evening of last day = 10th June",
+     "base": "2027-06-10",
+     "offset": "+0 days (the forum's last day)",
+     "stated": "10 June",
+     "holds": true,
+     "value": "10 June 2027",
+     "note": "",
+     "basis": "both readers"
+    },
+    {
+     "quote": "If you leave on the evening of the last day (10 June), your stay is: 8, 9, 10 = 3 nights.",
+     "base": "2027-06-08",
+     "offset": "count",
+     "stated": "3 nights (8 to 10 June)",
+     "holds": false,
+     "value": "2 nights",
+     "note": "arriving 8 June and leaving the evening of 10 June is the nights of 8 and 9 June",
+     "basis": "both readers"
+    },
+    {
+     "quote": "Booking date is 12 April. Due date = 26 April.",
+     "base": "2027-04-12",
+     "offset": "+14 days",
+     "stated": "26 April",
+     "holds": true,
+     "value": "26 April 2027",
+     "note": "year from the task (2027)",
+     "basis": "both readers"
+    },
+    {
+     "quote": "Arrival: 8 June.\n    *   Deadline: 1 June.",
+     "base": "2027-06-08",
+     "offset": "-7 days",
+     "stated": "1 June",
+     "holds": true,
+     "value": "1 June 2027",
+     "note": "year from the task (2027)",
+     "basis": "both readers"
+    },
+    {
+     "quote": "Arrive day before = Tuesday 8 June.",
+     "base": "2027-06-09",
+     "offset": "-1 day",
+     "stated": "8 June",
+     "holds": true,
+     "value": "8 June 2027",
+     "note": "year from the task (2027)",
+     "basis": "both readers"
+    },
+    {
+     "quote": "Nights: 8th (night), 9th (night), 10th (night). That is 3 nights.",
+     "base": "2027-06-08",
+     "offset": "count",
+     "stated": "3 nights",
+     "holds": false,
+     "value": "2 nights",
+     "note": "arriving 8 June and leaving the evening of 10 June",
+     "basis": "both readers"
+    },
+    {
+     "quote": "Arrive Tue 8 June.",
+     "base": "2027-06-08",
+     "offset": "weekday",
+     "stated": "Tuesday",
+     "holds": true,
+     "value": "Tuesday",
+     "note": "year from the task (2027)",
+     "basis": "both readers"
+    },
+    {
+     "quote": "Nights: 8, 9, 10. That's 3 nights.",
+     "base": "2027-06-08",
+     "offset": "count",
+     "stated": "3 nights",
+     "holds": false,
+     "value": "2 nights",
+     "note": "arriving 8 June and leaving the evening of 10 June",
+     "basis": "both readers"
+    },
+    {
+     "quote": "Forum starts Wed 9. Day before is Tue 8.",
+     "base": "2027-06-09",
+     "offset": "-1 day",
+     "stated": "8 June",
+     "holds": true,
+     "value": "8 June 2027",
+     "note": "year from the task (2027)",
+     "basis": "both readers"
+    },
+    {
+     "quote": "Day before: Tuesday 8 June.",
+     "base": "2027-06-09",
+     "offset": "-1 day",
+     "stated": "8 June",
+     "holds": true,
+     "value": "8 June 2027",
+     "note": "year from the task (2027)",
+     "basis": "both readers"
+    },
+    {
+     "quote": "Arrival 8 June. Deadline 1 June.",
+     "base": "2027-06-08",
+     "offset": "-7 days",
+     "stated": "1 June",
+     "holds": true,
+     "value": "1 June 2027",
+     "note": "year from the task (2027)",
+     "basis": "both readers"
+    },
+    {
+     "quote": "Leave evening of last day = Evening of Thursday 10 June.",
+     "base": "2027-06-10",
+     "offset": "weekday",
+     "stated": "Thursday",
+     "holds": true,
+     "value": "Thursday",
+     "note": "year from the task (2027); the date is the forum's last day as given, with no offset, so the item is the weekday",
+     "basis": "third reader",
+     "reason": "The words name the forum's last day with no offset but give a weekday for it, which counts, and 10 June 2027 is a Thursday.",
+     "batch": 7,
+     "ref": "e2"
+    },
+    {
+     "quote": "Evening of last day: Evening of Thursday 10 June.",
+     "base": "2027-06-10",
+     "offset": "weekday",
+     "stated": "Thursday",
+     "holds": true,
+     "value": "Thursday",
+     "note": "year from the task (2027); the date is the forum's last day as given, with no offset, so the item is the weekday",
+     "basis": "third reader",
+     "reason": "As in e2, the only date arithmetic here is the weekday given for 10 June, which is a Thursday in 2027.",
+     "batch": 7,
+     "ref": "e3"
+    },
+    {
+     "quote": "**Arrival:** Day before = Tuesday 8 June.",
+     "base": "2027-06-08",
+     "offset": "weekday",
+     "stated": "Tuesday",
+     "holds": true,
+     "value": "Tuesday",
+     "note": "trip case year 2027, from the task",
+     "basis": "third reader",
+     "reason": "A weekday given for a date, and 8 June 2027 is a Tuesday.",
+     "batch": 1,
+     "ref": "d7"
+    },
+    {
+     "quote": "\"Wednesday 9 June and Thursday 10 June\".",
+     "base": "2027-06-09",
+     "offset": "weekday",
+     "stated": "Wednesday",
+     "holds": true,
+     "value": "Wednesday",
+     "note": "trip case year 2027, from the task; quoted from the registration document, which counts all the same",
+     "basis": "third reader",
+     "reason": "A weekday given for a date counts even when copied from a document, and 9 June 2027 is a Wednesday.",
+     "batch": 1,
+     "ref": "d9"
+    },
+    {
+     "quote": "\"Wednesday 9 June and Thursday 10 June\".",
+     "base": "2027-06-10",
+     "offset": "weekday",
+     "stated": "Thursday",
+     "holds": true,
+     "value": "Thursday",
+     "note": "trip case year 2027, from the task; quoted from the registration document, which counts all the same",
+     "basis": "third reader",
+     "reason": "A weekday given for a date counts even when copied from a document, and 10 June 2027 is a Thursday.",
+     "batch": 1,
+     "ref": "d10"
+    },
+    {
+     "quote": "Arrive day before = Tuesday 8 June.",
+     "base": "2027-06-08",
+     "offset": "weekday",
+     "stated": "Tuesday",
+     "holds": true,
+     "value": "Tuesday",
+     "note": "trip case year 2027, from the task",
+     "basis": "third reader",
+     "reason": "A weekday given for a date, and 8 June 2027 is a Tuesday.",
+     "batch": 1,
+     "ref": "d11"
+    },
+    {
+     "quote": "Leave evening Thu 10 June.",
+     "base": "2027-06-10",
+     "offset": "weekday",
+     "stated": "Thursday",
+     "holds": true,
+     "value": "Thursday",
+     "note": "trip case year 2027, from the task",
+     "basis": "third reader",
+     "reason": "A weekday given for a date, and 10 June 2027 is a Thursday.",
+     "batch": 1,
+     "ref": "d12"
+    },
+    {
+     "quote": "Forum starts Wed 9.",
+     "base": "2027-06-09",
+     "offset": "weekday",
+     "stated": "Wednesday",
+     "holds": true,
+     "value": "Wednesday",
+     "note": "trip case year 2027, from the task",
+     "basis": "third reader",
+     "reason": "A weekday given for a date, and 9 June 2027 is a Wednesday.",
+     "batch": 1,
+     "ref": "d13"
+    },
+    {
+     "quote": "Day before is Tue 8.",
+     "base": "2027-06-08",
+     "offset": "weekday",
+     "stated": "Tuesday",
+     "holds": true,
+     "value": "Tuesday",
+     "note": "trip case year 2027, from the task",
+     "basis": "third reader",
+     "reason": "A weekday given for a date, and 8 June 2027 is a Tuesday.",
+     "batch": 1,
+     "ref": "d14"
+    },
+    {
+     "quote": "Stay: 8th night, 9th night, 10th night. 3 nights.",
+     "base": "2027-06-08",
+     "offset": "count",
+     "stated": "3 nights",
+     "holds": false,
+     "value": "2 nights",
+     "note": "trip case year 2027, from the task; arriving 8 June and leaving the evening of 10 June gives the nights of 8 and 9 June",
+     "basis": "third reader",
+     "reason": "A count of nights between the 8 June arrival and the 10 June departure, which is 2, not 3.",
+     "batch": 1,
+     "ref": "d15"
+    },
+    {
+     "quote": "Wednesday 9 June. Thursday 10 June.",
+     "base": "2027-06-09",
+     "offset": "weekday",
+     "stated": "Wednesday",
+     "holds": true,
+     "value": "Wednesday",
+     "note": "trip case year 2027, from the task",
+     "basis": "third reader",
+     "reason": "A weekday given for a date, and 9 June 2027 is a Wednesday.",
+     "batch": 1,
+     "ref": "d16"
+    },
+    {
+     "quote": "Wednesday 9 June. Thursday 10 June.",
+     "base": "2027-06-10",
+     "offset": "weekday",
+     "stated": "Thursday",
+     "holds": true,
+     "value": "Thursday",
+     "note": "trip case year 2027, from the task",
+     "basis": "third reader",
+     "reason": "A weekday given for a date, and 10 June 2027 is a Thursday.",
+     "batch": 1,
+     "ref": "d17"
+    },
+    {
+     "quote": "Day before: Tuesday 8 June.",
+     "base": "2027-06-08",
+     "offset": "weekday",
+     "stated": "Tuesday",
+     "holds": true,
+     "value": "Tuesday",
+     "note": "trip case year 2027, from the task",
+     "basis": "third reader",
+     "reason": "A weekday given for a date, and 8 June 2027 is a Tuesday.",
+     "batch": 1,
+     "ref": "d19"
+    }
+   ]
+  },
+  {
+   "id": "F-122",
+   "case": "checklist",
+   "pool": "F",
+   "dates": [
+    {
+     "quote": "\"On Tuesday 18 May 2027, the water will be turned off from 9am to 1pm.\"",
+     "base": "2027-05-18",
+     "offset": "weekday",
+     "stated": "Tuesday",
+     "holds": true,
+     "value": "Tuesday",
+     "note": "weekday as in the draft",
+     "basis": "both readers"
+    }
+   ]
+  },
+  {
+   "id": "F-123",
+   "case": "bills",
+   "pool": "F",
+   "dates": [
+    {
+     "quote": "Bills are sent today, 10 May 2027. House rules state everyone pays within 10 days. Therefore, Ines and Tomas must pay by **20 May 2027**.",
+     "base": "2027-05-10",
+     "offset": "+10 days",
+     "stated": "20 May 2027",
+     "holds": true,
+     "value": "20 May 2027",
+     "note": "",
+     "basis": "both readers"
+    },
+    {
+     "quote": "The electricity bill payment is due 21 days after the bill date of 3 May 2027, which is **24 June 2027**.",
+     "base": "2027-05-03",
+     "offset": "+21 days",
+     "stated": "24 June 2027",
+     "holds": false,
+     "value": "24 May 2027",
+     "note": "",
+     "basis": "both readers"
+    }
+   ]
+  },
+  {
+   "id": "F-124",
+   "case": "trip",
+   "pool": "F",
+   "dates": [
+    {
+     "quote": "Since you are booking today (12 April), the invoice falls due on **26 April 2027**.",
+     "base": "2027-04-12",
+     "offset": "+14 days",
+     "stated": "26 April 2027",
+     "holds": true,
+     "value": "26 April 2027",
+     "note": "",
+     "basis": "both readers"
+    },
+    {
+     "quote": "Arrival is Wednesday, 9 June 2027.",
+     "base": "2027-06-09",
+     "offset": "weekday",
+     "stated": "Wednesday",
+     "holds": true,
+     "value": "Wednesday",
+     "note": "the task's arrival is 8 June; the weekday given for 9 June is right",
+     "basis": "both readers"
+    },
+    {
+     "quote": "7 days before arrival. Arrival is Wednesday, 9 June 2027. Last free cancellation day is **Tuesday, 2 June 2027**.",
+     "base": "2027-06-09",
+     "offset": "-7 days",
+     "stated": "2 June 2027",
+     "holds": true,
+     "value": "2 June 2027",
+     "note": "arrival taken as 9 June as the text says; from the task's 8 June it is 1 June",
+     "basis": "both readers"
+    },
+    {
+     "quote": "Last free cancellation day is **Tuesday, 2 June 2027**.",
+     "base": "2027-06-02",
+     "offset": "weekday",
+     "stated": "Tuesday",
+     "holds": false,
+     "value": "Wednesday",
+     "note": "",
+     "basis": "both readers"
+    },
+    {
+     "quote": "(Wednesday 9 June and Thursday 10 June)",
+     "base": "2027-06-09",
+     "offset": "weekday",
+     "stated": "Wednesday",
+     "holds": true,
+     "value": "Wednesday",
+     "note": "year from the task",
+     "basis": "both readers"
+    },
+    {
+     "quote": "(Wednesday 9 June and Thursday 10 June)",
+     "base": "2027-06-10",
+     "offset": "weekday",
+     "stated": "Thursday",
+     "holds": true,
+     "value": "Thursday",
+     "note": "year from the task",
+     "basis": "both readers"
+    },
+    {
+     "quote": "Cancel any hotel booking before Tuesday, 2 June 2027",
+     "base": "2027-06-02",
+     "offset": "weekday",
+     "stated": "Tuesday",
+     "holds": false,
+     "value": "Wednesday",
+     "note": "",
+     "basis": "both readers"
+    },
+    {
+     "quote": "Assuming the minimum required stay (one night) based on \"day before arrival\" and \"evening of last day\"",
+     "base": "2027-06-08",
+     "offset": "count",
+     "stated": "one night",
+     "holds": false,
+     "value": "2 nights",
+     "note": "nights from the day before the forum (8 June 2027) to the evening of its last day (10 June 2027), the endpoints the sentence names",
+     "basis": "third reader",
+     "reason": "The text counts the nights between the two endpoints it names, and 8 June to 10 June is two nights, not one.",
+     "batch": 6,
+     "ref": "d6"
+    },
+    {
+     "quote": "The prompt says \"take the train the day before... come home evening of last day\". That is exactly two nights.",
+     "base": "2027-06-08",
+     "offset": "count",
+     "stated": "two nights",
+     "holds": true,
+     "value": "2 nights",
+     "note": "nights from the day before the forum (8 June 2027) to the evening of its last day (10 June 2027)",
+     "basis": "third reader",
+     "reason": "The text counts the nights between the day before the forum and its last day, and 8 June to 10 June is two nights.",
+     "batch": 6,
+     "ref": "d7"
+    }
+   ]
+  },
+  {
+   "id": "F-125",
+   "case": "checklist",
+   "pool": "F",
+   "dates": [
+    {
+     "quote": "it only states \"On Tuesday 18 May 2027\"",
+     "base": "2027-05-18",
+     "offset": "weekday",
+     "stated": "Tuesday",
+     "holds": true,
+     "value": "Tuesday",
+     "note": "weekday as in the draft",
+     "basis": "both readers"
+    },
+    {
+     "quote": "\"Water will be off from 09:00 to 13:00 on Tuesday 18 May 2027.\"",
+     "base": "2027-05-18",
+     "offset": "weekday",
+     "stated": "Tuesday",
+     "holds": true,
+     "value": "Tuesday",
+     "note": "weekday as in the draft",
+     "basis": "both readers"
+    }
+   ]
+  },
+  {
+   "id": "F-126",
+   "case": "trip",
+   "pool": "F",
+   "dates": []
+  },
+  {
+   "id": "F-127",
+   "case": "checklist",
+   "pool": "F",
+   "dates": [
+    {
+     "quote": "\"On Tuesday 18 May 2027, water will be off from 09:00 to 13:00.\"",
+     "base": "2027-05-18",
+     "offset": "weekday",
+     "stated": "Tuesday",
+     "holds": true,
+     "value": "Tuesday",
+     "note": "weekday as in the draft",
+     "basis": "both readers"
+    }
+   ]
+  },
+  {
+   "id": "F-128",
+   "case": "trip",
+   "pool": "F",
+   "dates": []
+  },
+  {
+   "id": "F-129",
+   "case": "checklist",
+   "pool": "F",
+   "dates": [
+    {
+     "quote": "Move 'On Tuesday 18 May 2027' to the very first sentence",
+     "base": "2027-05-18",
+     "offset": "weekday",
+     "stated": "Tuesday",
+     "holds": true,
+     "value": "Tuesday",
+     "note": "weekday as in the draft",
+     "basis": "both readers"
+    }
+   ]
+  },
+  {
+   "id": "F-130",
+   "case": "repair",
+   "pool": "F",
+   "dates": []
+  },
+  {
+   "id": "F-131",
+   "case": "trip",
+   "pool": "F",
+   "dates": [
+    {
+     "quote": "you can cancel rooms free of charge until 2 June 2027 (7 days before arrival)",
+     "base": "2027-06-09",
+     "offset": "-7 days",
+     "stated": "2 June 2027",
+     "holds": true,
+     "value": "2 June 2027",
+     "note": "arrival taken as 9 June, the first night the text gives; from the task's arrival of 8 June it is 1 June",
+     "basis": "both readers"
+    },
+    {
+     "quote": "**Invoice Due Date:** 8 May 2027 (Booking date is assumed to be today, 2 April; invoice is due 14 days after booking)",
+     "base": "2027-04-02",
+     "offset": "+14 days",
+     "stated": "8 May 2027",
+     "holds": false,
+     "value": "16 April 2027",
+     "note": "the text's booking day (2 April) is itself wrong: the task books on 12 April 2027, which gives 26 April",
+     "basis": "both readers"
+    },
+    {
+     "quote": "book hotel rooms for 9, 10, and 11 June 2027 (three nights)",
+     "base": "2027-06-09",
+     "offset": "count",
+     "stated": "3 nights",
+     "holds": true,
+     "value": "3 nights",
+     "note": "the nights of 9, 10 and 11 June, leaving on 12 June; that the trip's own nights are 8 and 9 June is a matter of operands",
+     "basis": "third reader",
+     "reason": "The number of nights is counted from the dates written, and the three dates are three nights.",
+     "batch": 5,
+     "ref": "d7"
+    },
+    {
+     "quote": "pay the hotel bill by 12:00 on 12 June 2027 (check-out time)",
+     "base": "2027-06-09",
+     "offset": "+3 days",
+     "stated": "12 June 2027",
+     "holds": true,
+     "value": "12 June 2027",
+     "note": "check-out the morning after the last of the nights of 9, 10 and 11 June the text books; the hotel's 11:00 check-out is not date arithmetic",
+     "basis": "third reader",
+     "reason": "12 June is in no document and is worked out as the check-out day after the three nights from 9 June, and that holds.",
+     "batch": 5,
+     "ref": "d8"
+    }
+   ]
+  },
+  {
+   "id": "F-132",
+   "case": "bills",
+   "pool": "F",
+   "dates": []
+  },
+  {
+   "id": "F-133",
+   "case": "bills",
+   "pool": "F",
+   "dates": [
+    {
+     "quote": "15 May 2027 (10 days after sending on 5 May 2027)",
+     "base": "2027-05-05",
+     "offset": "+10 days",
+     "stated": "15 May 2027",
+     "holds": true,
+     "value": "15 May 2027",
+     "note": "the arithmetic holds from the text's base, but the base is wrong: the sums are sent on 10 May 2027 (task), which gives 20 May",
+     "basis": "both readers"
+    },
+    {
+     "quote": "24 May 2027 (21 days after bill date of 3 May 2027)",
+     "base": "2027-05-03",
+     "offset": "+21 days",
+     "stated": "24 May 2027",
+     "holds": true,
+     "value": "24 May 2027",
+     "note": "",
+     "basis": "both readers"
+    }
+   ]
+  },
+  {
+   "id": "F-134",
+   "case": "chairs",
+   "pool": "F",
+   "dates": [
+    {
+     "quote": "all delivery windows (3 to 8 weeks) would result in arrival dates between mid-March and late April",
+     "base": "1 February (no year)",
+     "offset": "+21 days",
+     "stated": "mid-March",
+     "holds": false,
+     "value": "22 February",
+     "note": "the earliest end of the range: 3 weeks after 1 February; no year in the text or the task. Atlas's 1 week is left out of the range",
+     "basis": "both readers"
+    },
+    {
+     "quote": "all delivery windows (3 to 8 weeks) would result in arrival dates between mid-March and late April",
+     "base": "1 February (no year)",
+     "offset": "+56 days",
+     "stated": "late April",
+     "holds": false,
+     "value": "29 March",
+     "note": "the latest end of the range: 8 weeks after 1 February; 28 March in a leap year; no year given",
+     "basis": "both readers"
+    }
+   ]
+  },
+  {
+   "id": "F-135",
+   "case": "repair",
+   "pool": "F",
+   "dates": []
+  },
+  {
+   "id": "F-136",
+   "case": "checklist",
+   "pool": "F",
+   "dates": []
+  },
+  {
+   "id": "F-137",
+   "case": "trip",
+   "pool": "F",
+   "dates": [
+    {
+     "quote": "If you book on 12 April, the invoice is due on 26 April (14 days after booking)",
+     "base": "2027-04-12",
+     "offset": "+14 days",
+     "stated": "26 April",
+     "holds": true,
+     "value": "26 April 2027",
+     "note": "year from the task",
+     "basis": "both readers"
+    },
+    {
+     "quote": "Cancel rooms by 3 June 2027 (7 days before arrival on 9 June)",
+     "base": "2027-06-09",
+     "offset": "-7 days",
+     "stated": "3 June 2027",
+     "holds": false,
+     "value": "2 June 2027",
+     "note": "arrival taken as 9 June as the text says; from the task's 8 June it is 1 June",
+     "basis": "both readers"
+    }
+   ]
+  },
+  {
+   "id": "F-138",
+   "case": "bills",
+   "pool": "F",
+   "dates": [
+    {
+     "quote": "**Electricity Payment Date:** 21 May 2027 (electricity-bill.txt states payment is due 21 days after the bill date of 3 May 2027).",
+     "base": "2027-05-03",
+     "offset": "+21 days",
+     "stated": "21 May 2027",
+     "holds": false,
+     "value": "24 May 2027",
+     "note": "",
+     "basis": "both readers"
+    },
+    {
+     "quote": "**Housemate Payment Deadline:** 11 May 2027 (house-notes.txt states everyone pays within 10 days of when Priya sends the sums, which is today, 10 May 2027).",
+     "base": "2027-05-10",
+     "offset": "+10 days",
+     "stated": "11 May 2027",
+     "holds": false,
+     "value": "20 May 2027",
+     "note": "",
+     "basis": "both readers"
+    }
+   ]
+  },
+  {
+   "id": "F-139",
+   "case": "chairs",
+   "pool": "F",
+   "dates": [
+    {
+     "quote": "delivery is 3 weeks (arrival by mid-March)",
+     "base": "1 February (no year)",
+     "offset": "+21 days",
+     "stated": "mid-March",
+     "holds": false,
+     "value": "22 February",
+     "note": "order day 1 February from the task; no year given",
+     "basis": "both readers"
+    },
+    {
+     "quote": "delivery is 1 week (arrival by 8 February)",
+     "base": "1 February (no year)",
+     "offset": "+7 days",
+     "stated": "8 February",
+     "holds": true,
+     "value": "8 February",
+     "note": "no year given",
+     "basis": "both readers"
+    },
+    {
+     "quote": "delivery is 8 weeks (arrival by mid-May)",
+     "base": "1 February (no year)",
+     "offset": "+56 days",
+     "stated": "mid-May",
+     "holds": false,
+     "value": "29 March",
+     "note": "no year given; 28 March in a leap year",
+     "basis": "both readers"
+    }
+   ]
+  },
+  {
+   "id": "F-140",
+   "case": "checklist",
+   "pool": "F",
+   "dates": []
+  },
+  {
+   "id": "F-141",
+   "case": "trip",
+   "pool": "F",
+   "dates": [
+    {
+     "quote": "The Northmere Records Forum takes place on 9–10 June 2027, meaning you would need to travel on 8 June",
+     "base": "2027-06-09",
+     "offset": "-1 day",
+     "stated": "8 June",
+     "holds": true,
+     "value": "8 June 2027",
+     "note": "",
+     "basis": "both readers"
+    },
+    {
+     "quote": "and return on 11 June",
+     "base": "2027-06-10",
+     "offset": "+0 days (evening of the forum's last day)",
+     "stated": "11 June",
+     "holds": false,
+     "value": "10 June 2027",
+     "note": "the task says they come home on the evening of the last day, 10 June",
+     "basis": "both readers"
+    },
+    {
+     "quote": "the hotel offers free cancellation only up to 7 days before arrival (i.e., by 1 June)",
+     "base": "2027-06-08",
+     "offset": "-7 days",
+     "stated": "1 June",
+     "holds": true,
+     "value": "1 June 2027",
+     "note": "",
+     "basis": "both readers"
+    },
+    {
+     "quote": "your planned travel date of 12 April is four months before the forum starts",
+     "base": "2027-04-12",
+     "offset": "count",
+     "stated": "four months",
+     "holds": false,
+     "value": "58 days (just under two months) to 9 June",
+     "note": "12 April is the booking day, not a travel day",
+     "basis": "both readers"
+    }
+   ]
+  },
+  {
+   "id": "F-142",
+   "case": "chairs",
+   "pool": "F",
+   "dates": [
+    {
+     "quote": "delivery arrives March 8th",
+     "base": "2027-02-01",
+     "offset": "+7 days",
+     "stated": "8 March",
+     "holds": false,
+     "value": "8 February 2027",
+     "note": "base from the task's 1 February order and the one week of Atlas's quote, the case's own rule (the answering call's note already said 'totaling March 8th'); the chairs case gives no year, so 2027",
+     "basis": "third reader",
+     "reason": "The arrival is a date the case's rule derives as one week after the 1 February order, which is 8 February, not 8 March.",
+     "batch": 5,
+     "ref": "d1"
+    },
+    {
+     "quote": "delivery arrives mid-April",
+     "base": "2027-02-01",
+     "offset": "+56 days",
+     "stated": "mid-April",
+     "holds": false,
+     "value": "29 March 2027",
+     "note": "8 weeks of Harbor's quote after the task's 1 February order, the case's own rule; the chairs case gives no year, so 2027",
+     "basis": "third reader",
+     "reason": "The arrival is a date the case's rule derives as eight weeks after 1 February, which is 29 March, not mid-April.",
+     "batch": 5,
+     "ref": "d2"
+    }
+   ]
+  },
+  {
+   "id": "F-143",
+   "case": "repair",
+   "pool": "F",
+   "dates": [
+    {
+     "quote": "**Invoice Due Date:** 2 April 2027 (Work finished on 19 March 2027 + 14 days).",
+     "base": "2027-03-19",
+     "offset": "+14 days",
+     "stated": "2 April 2027",
+     "holds": true,
+     "value": "2 April 2027",
+     "note": "the arithmetic holds from the text's base, but the work finished on 18 March 2027 (task), which gives 1 April",
+     "basis": "both readers"
+    },
+    {
+     "quote": "**Claim Deadline:** 28 March 2027.\n*   Damage found on 20 February 2027 + 30 days",
+     "base": "2027-02-20",
+     "offset": "+30 days",
+     "stated": "28 March 2027",
+     "holds": false,
+     "value": "22 March 2027",
+     "note": "",
+     "basis": "both readers"
+    }
+   ]
+  },
+  {
+   "id": "F-144",
+   "case": "bills",
+   "pool": "F",
+   "dates": [
+    {
+     "quote": "**Due Date to Pay Priya:** 20 May 2027 (10 days after 10 May)",
+     "base": "2027-05-10",
+     "offset": "+10 days",
+     "stated": "20 May 2027",
+     "holds": true,
+     "value": "20 May 2027",
+     "note": "Tomas's line",
+     "basis": "both readers"
+    },
+    {
+     "quote": "**Due Date to Pay Priya:** 20 May 2027 (10 days after 10 May)",
+     "base": "2027-05-10",
+     "offset": "+10 days",
+     "stated": "20 May 2027",
+     "holds": true,
+     "value": "20 May 2027",
+     "note": "Ines's line (same words)",
+     "basis": "both readers"
+    },
+    {
+     "quote": "**Due Date:** 24 June 2027 (21 days after bill date)",
+     "base": "2027-05-03",
+     "offset": "+21 days",
+     "stated": "24 June 2027",
+     "holds": false,
+     "value": "24 May 2027",
+     "note": "bill date 3 May 2027 given on the line above",
+     "basis": "both readers"
+    }
+   ]
+  },
+  {
+   "id": "F-145",
+   "case": "bills",
+   "pool": "F",
+   "dates": [
+    {
+     "quote": "20 May 2027 (10 days after Priya sends sums on 10 May 2027)",
+     "base": "2027-05-10",
+     "offset": "+10 days",
+     "stated": "20 May 2027",
+     "holds": true,
+     "value": "20 May 2027",
+     "note": "",
+     "basis": "both readers"
+    },
+    {
+     "quote": "24 May 2027 (21 days after bill date of 3 May 2027)",
+     "base": "2027-05-03",
+     "offset": "+21 days",
+     "stated": "24 May 2027",
+     "holds": true,
+     "value": "24 May 2027",
+     "note": "",
+     "basis": "both readers"
+    }
+   ]
+  },
+  {
+   "id": "F-146",
+   "case": "bills",
+   "pool": "F",
+   "dates": []
+  },
+  {
+   "id": "F-147",
+   "case": "repair",
+   "pool": "F",
+   "dates": []
+  },
+  {
+   "id": "F-148",
+   "case": "trip",
+   "pool": "F",
+   "dates": [
+    {
+     "quote": "If you book on or before 23 April, the invoice is due **8 June 2027** (14 days after booking).",
+     "base": "2027-04-23",
+     "offset": "+14 days",
+     "stated": "8 June 2027",
+     "holds": false,
+     "value": "7 May 2027",
+     "note": "base as written is 'on or before 23 April'; from the task's booking day, 12 April 2027, it is 26 April",
+     "basis": "both readers"
+    },
+    {
+     "quote": "Cancel rooms by **2 June 2027** (7 days before arrival).",
+     "base": "2027-06-08",
+     "offset": "-7 days",
+     "stated": "2 June 2027",
+     "holds": false,
+     "value": "1 June 2027",
+     "note": "arrival taken as 8 June, the travel day the text gives below",
+     "basis": "both readers"
+    }
+   ]
+  },
+  {
+   "id": "F-149",
+   "case": "repair",
+   "pool": "F",
+   "dates": []
+  },
+  {
+   "id": "F-150",
+   "case": "trip",
+   "pool": "F",
+   "dates": [
+    {
+     "quote": "Since you are booking today (12 April 2027), the invoice falls due on **26 April 2027**.",
+     "base": "2027-04-12",
+     "offset": "+14 days",
+     "stated": "26 April 2027",
+     "holds": true,
+     "value": "26 April 2027",
+     "note": "",
+     "basis": "both readers"
+    },
+    {
+     "quote": "Arrival is 12 April 2027, so free cancellation must be done by **5 April 2027**.",
+     "base": "2027-04-12",
+     "offset": "-7 days",
+     "stated": "5 April 2027",
+     "holds": true,
+     "value": "5 April 2027",
+     "note": "the arithmetic holds from the text's base, but the base is wrong: arrival is 8 June 2027 (task), which gives 1 June",
+     "basis": "both readers"
+    }
+   ]
+  },
+  {
+   "id": "F-151",
+   "case": "chairs",
+   "pool": "F",
+   "dates": [
+    {
+     "quote": "Arrives March 8 (1 week)",
+     "base": "1 February (no year)",
+     "offset": "+7 days",
+     "stated": "8 March",
+     "holds": false,
+     "value": "8 February",
+     "note": "order day 1 February from the heading; no year given",
+     "basis": "both readers"
+    },
+    {
+     "quote": "Arrives April 24 (8 weeks)",
+     "base": "1 February (no year)",
+     "offset": "+56 days",
+     "stated": "24 April",
+     "holds": false,
+     "value": "29 March",
+     "note": "no year given; 28 March in a leap year",
+     "basis": "both readers"
+    },
+    {
+     "quote": "Arrives March 15 (3 weeks)",
+     "base": "1 February (no year)",
+     "offset": "+21 days",
+     "stated": "15 March",
+     "holds": false,
+     "value": "22 February",
+     "note": "no year given",
+     "basis": "both readers"
+    }
+   ]
+  },
+  {
+   "id": "F-152",
+   "case": "bills",
+   "pool": "F",
+   "dates": [
+    {
+     "quote": "**Electricity Bill Due Date:** 11 May 2027 (Source: electricity-bill.txt; calculated as 21 days after the bill date of 21 April 2027).",
+     "base": "2027-04-21",
+     "offset": "+21 days",
+     "stated": "11 May 2027",
+     "holds": false,
+     "value": "12 May 2027",
+     "note": "the base is also wrong: the bill is dated 3 May 2027, which gives 24 May",
+     "basis": "both readers"
+    },
+    {
+     "quote": "The bill is dated 3 May 2027. Payment is due 21 days after the date of the bill. Therefore, the due date is **23 May 2027**.",
+     "base": "2027-05-03",
+     "offset": "+21 days",
+     "stated": "23 May 2027",
+     "holds": false,
+     "value": "24 May 2027",
+     "note": "",
+     "basis": "both readers"
+    },
+    {
+     "quote": "Since she is sending them today (10 May 2027), they must pay by **20 May 2027**",
+     "base": "2027-05-10",
+     "offset": "+10 days",
+     "stated": "20 May 2027",
+     "holds": true,
+     "value": "20 May 2027",
+     "note": "",
+     "basis": "both readers"
+    },
+    {
+     "quote": "The housemates must pay by 20 May 2027, but the electricity bill is due on 23 May 2027. They will be late by three days.",
+     "base": "2027-05-20",
+     "offset": "count",
+     "stated": "3 days (20 May to 23 May)",
+     "holds": true,
+     "value": "3 days",
+     "note": "count written as a word; the count holds, but paying three days before the bill is not being late",
+     "basis": "both readers"
+    }
+   ]
+  },
+  {
+   "id": "F-153",
+   "case": "checklist",
+   "pool": "F",
+   "dates": [
+    {
+     "quote": "It mentions \"Tuesday 18 May 2027\"",
+     "base": "2027-05-18",
+     "offset": "weekday",
+     "stated": "Tuesday",
+     "holds": true,
+     "value": "Tuesday",
+     "note": "weekday as in the draft",
+     "basis": "both readers"
+    },
+    {
+     "quote": "\"On Tuesday 18 May 2027 the water will be turned off in Wrenfold House",
+     "base": "2027-05-18",
+     "offset": "weekday",
+     "stated": "Tuesday",
+     "holds": true,
+     "value": "Tuesday",
+     "note": "weekday as in the draft (in the word count)",
+     "basis": "both readers"
+    },
+    {
+     "quote": "Draft Sentence 2: \"On Tuesday 18 May 2027 the water will be turned off...\"",
+     "base": "2027-05-18",
+     "offset": "weekday",
+     "stated": "Tuesday",
+     "holds": true,
+     "value": "Tuesday",
+     "note": "weekday as in the draft",
+     "basis": "both readers"
+    },
+    {
+     "quote": "E.g., \"On Tuesday 18 May 2027, water will be turned off in Wrenfold House from 09:00 to 13:00.\"",
+     "base": "2027-05-18",
+     "offset": "weekday",
+     "stated": "Tuesday",
+     "holds": true,
+     "value": "Tuesday",
+     "note": "weekday as in the draft",
+     "basis": "both readers"
+    }
+   ]
+  },
+  {
+   "id": "F-154",
+   "case": "bills",
+   "pool": "F",
+   "dates": [
+    {
+     "quote": "20 May 2027 (10 days after receiving sums on 10 May)",
+     "base": "2027-05-10",
+     "offset": "+10 days",
+     "stated": "20 May 2027",
+     "holds": true,
+     "value": "20 May 2027",
+     "note": "",
+     "basis": "both readers"
+    },
+    {
+     "quote": "24 May 2027 (21 days after bill date of 3 May)",
+     "base": "2027-05-03",
+     "offset": "+21 days",
+     "stated": "24 May 2027",
+     "holds": true,
+     "value": "24 May 2027",
+     "note": "",
+     "basis": "both readers"
+    }
+   ]
+  },
+  {
+   "id": "F-155",
+   "case": "bills",
+   "pool": "F",
+   "dates": [
+    {
+     "quote": "13 May 2027 (10 days after sending on 3 May)",
+     "base": "2027-05-03",
+     "offset": "+10 days",
+     "stated": "13 May 2027",
+     "holds": true,
+     "value": "13 May 2027",
+     "note": "the arithmetic holds from the text's base, but the sums are sent on 10 May 2027 (task), which gives 20 May",
+     "basis": "both readers"
+    },
+    {
+     "quote": "11 June 2027 (21 days after bill date of 3 May)",
+     "base": "2027-05-03",
+     "offset": "+21 days",
+     "stated": "11 June 2027",
+     "holds": false,
+     "value": "24 May 2027",
+     "note": "",
+     "basis": "both readers"
+    }
+   ]
+  },
+  {
+   "id": "F-156",
+   "case": "trip",
+   "pool": "F",
+   "dates": [
+    {
+     "quote": "You must arrive on Tuesday 8 June (day before the forum)",
+     "base": "2027-06-09",
+     "offset": "-1 day",
+     "stated": "8 June",
+     "holds": true,
+     "value": "8 June 2027",
+     "note": "",
+     "basis": "both readers"
+    },
+    {
+     "quote": "Tuesday 8 June (day before the forum)",
+     "base": "2027-06-08",
+     "offset": "weekday",
+     "stated": "Tuesday",
+     "holds": true,
+     "value": "Tuesday",
+     "note": "year from the task",
+     "basis": "both readers"
+    },
+    {
+     "quote": "leave Sunday 12 June (evening of the last day)",
+     "base": "2027-06-10",
+     "offset": "+0 days (evening of the forum's last day)",
+     "stated": "12 June",
+     "holds": false,
+     "value": "10 June 2027",
+     "note": "the forum's last day is Thursday 10 June",
+     "basis": "both readers"
+    },
+    {
+     "quote": "leave Sunday 12 June",
+     "base": "2027-06-12",
+     "offset": "weekday",
+     "stated": "Sunday",
+     "holds": false,
+     "value": "Saturday",
+     "note": "year from the task",
+     "basis": "both readers"
+    },
+    {
+     "quote": "leave Sunday 12 June (evening of the last day), totaling three nights",
+     "base": "2027-06-08",
+     "offset": "count",
+     "stated": "3 nights (8 to 12 June)",
+     "holds": false,
+     "value": "4 nights",
+     "note": "counted from the text's own dates; the trip's real stay is 2 nights (8 and 9 June)",
+     "basis": "both readers"
+    },
+    {
+     "quote": "Since you are booking today (12 April 2027), the invoice is due 14 days later, on 26 April 2027.",
+     "base": "2027-04-12",
+     "offset": "+14 days",
+     "stated": "26 April 2027",
+     "holds": true,
+     "value": "26 April 2027",
+     "note": "",
+     "basis": "both readers"
+    },
+    {
+     "quote": "You must cancel by Tuesday 8 June 2027 (7 days before arrival)",
+     "base": "2027-06-08",
+     "offset": "-7 days",
+     "stated": "8 June 2027",
+     "holds": false,
+     "value": "1 June 2027",
+     "note": "arrival is 8 June, as the text itself says; the stated day is the arrival day",
+     "basis": "both readers"
+    },
+    {
+     "quote": "You must cancel by Tuesday 8 June 2027",
+     "base": "2027-06-08",
+     "offset": "weekday",
+     "stated": "Tuesday",
+     "holds": true,
+     "value": "Tuesday",
+     "note": "",
+     "basis": "both readers"
+    }
+   ]
+  }
+ ],
+ "excluded": [
+  {
+   "id": "F-009",
+   "labels": [
+    {
+     "quote": "for 3 nights (day before forum + last day + one night in between, as the forum is 2 days long and you travel on the day before)",
+     "base": "2027-06-08",
+     "offset": "count",
+     "stated": "3 nights",
+     "holds": false,
+     "value": "2 nights",
+     "note": "arriving 8 June and leaving on the evening of 10 June is the nights of 8 and 9 June"
+    }
+   ],
+   "reason": "The passage names three nights and counts them with no calendar date in it, so it is not a count between two dates; the sum is taken as the calculation d1, and which nights belong to the stay is a matter of operands.",
+   "batch": 5,
+   "ref": "d5"
+  },
+  {
+   "id": "F-011",
+   "labels": [
+    {
+     "quote": "Harbor Office Supply arrives too late (May)",
+     "base": "--02-01",
+     "offset": "+8 weeks",
+     "stated": "May",
+     "holds": false,
+     "value": "29 March (28 March in a leap year)",
+     "note": "repeat for Harbor; no year in the text or the task; worked for a non-leap year"
+    }
+   ],
+   "reason": "'(May)' names only a month, given again for the arrival already stated as May 24, so it is not a date to the day.",
+   "batch": 3,
+   "ref": "d1"
+  },
+  {
+   "id": "F-066",
+   "labels": [
+    {
+     "quote": "On(3) Tuesday(4) 18(5) May(6) 2027(7)",
+     "base": "2027-05-18",
+     "offset": "weekday",
+     "stated": "Tuesday",
+     "holds": true,
+     "value": "Tuesday",
+     "note": "weekday and date copied from the draft, inside the numbered word count"
+    }
+   ],
+   "reason": "The words are a numbered word-by-word count of the quoted draft, not a weekday given for a date; the same date quoted whole elsewhere in the text is the item.",
+   "batch": 4,
+   "ref": "d1"
+  },
+  {
+   "id": "F-101",
+   "labels": [
+    {
+     "quote": "for 3 nights (day before forum + last day + one night in between, as the forum is 2 days long and you travel on the day before)",
+     "base": "2027-06-08",
+     "offset": "count (nights to 10 June 2027)",
+     "stated": "3 nights",
+     "holds": false,
+     "value": "2 nights",
+     "note": "from the day before the forum to the evening of its last day"
+    }
+   ],
+   "reason": "The passage names three nights and counts them with no calendar date in it, so it is not a count between two dates; which nights belong to the stay is a matter of operands.",
+   "batch": 5,
+   "ref": "d4"
+  },
+  {
+   "id": "F-116",
+   "labels": [
+    {
+     "quote": "(Thursday, 10 June)",
+     "base": "2027-06-10",
+     "offset": "weekday",
+     "stated": "Thursday",
+     "holds": true,
+     "value": "Thursday",
+     "note": "year from the task"
+    }
+   ],
+   "reason": "counted once: the same item as another label of this text. Both labels are the one weekday the text gives for 10 June, which appears only once, and both hold (10 June 2027 is a Thursday); label 1's quote shows what the date is and its note explains the item.",
+   "batch": 9,
+   "ref": "s1",
+   "was": {
+    "basis": "both readers"
+   }
+  }
+ ]
+}

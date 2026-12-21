@@ -89,6 +89,8 @@ def clean_answer(text: str) -> str:
     text = re.sub(r"\s*\(?\bexcerpts?\s*\[?\d[\d,\s\[\]and]*\]?\s*(?:was|were)?\s*used\b\.?\)?", "",
                   text, flags=re.IGNORECASE)
     text = re.sub(r"\s*\[\d+(?:\s*,\s*\d+)*\]", "", text)
+    # The form's other field, written into the answer: "... did not change (used:)." (3 Dec 2026).
+    text = re.sub(r"\s*\(\s*used\s*:?[\s\d,\[\]and]*\)", "", text, flags=re.IGNORECASE)
     return text.strip()
 
 

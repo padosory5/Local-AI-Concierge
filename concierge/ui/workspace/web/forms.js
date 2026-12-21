@@ -18,22 +18,34 @@ window.noir.forms = (() => {
       one.setAttribute("aria-pressed", String(value === colour));
       return one;
     }));
+    // A Space can be for one course that a connected place names on what is due: what is due in it is shown there,
+    // and "Start on it" opens there. The courses are the place's own names, offered as they are; none is the usual.
+    const courses = window.noir.courses ? window.noir.courses.list() : [];
+    const mine = existing && existing.course ? existing.course : null;
+    const keyOf = (one) => store.courseKey(one.name);  // a course is one course whichever place lists it
+    const offered = courses.filter((one) => !one.space || (existing && one.space.id === existing.id) || (mine && keyOf(one) === keyOf(mine)));
+    if (mine && !offered.some((one) => keyOf(one) === keyOf(mine))) offered.push({ ...mine, from: "" });
+    const course = offered.length ? select([["", "No course"], ...offered.map((one) => [keyOf(one), one.from ? `${one.name} · ${one.from}` : one.name])], mine ? keyOf(mine) : "") : null;
+    const chosen = () => offered.find((one) => course && keyOf(one) === course.value) || null;
     dialog({
       title: existing ? "Edit Space" : "New Space",
-      body: [field("Name", name), field("Description", about, "Optional"), field("Colour", swatches)],
+      body: [field("Name", name), field("Description", about, "Optional"), field("Colour", swatches),
+        course ? field("Course", course, "What is due in it is shown in this Space, and Start on it opens here.") : null].filter(Boolean),
       actions: [{ label: "Cancel" }, {
         label: existing ? "Save" : "Create Space", kind: "primary", run() {
           if (!name.value.trim()) { name.focus(); return false; }
-          if (existing) return store.updateSpace(existing.id, { name: name.value.trim(), description: about.value.trim(), colour });
-          app().go(`space/${store.createSpace({ name: name.value, description: about.value, colour }).id}`);
+          const tie = chosen();
+          const tied = tie ? { source: tie.source, name: tie.name } : null;
+          if (existing) return store.updateSpace(existing.id, { name: name.value.trim(), description: about.value.trim(), colour, course: tied });
+          app().go(`space/${store.createSpace({ name: name.value, description: about.value, colour, course: tied }).id}`);
         },
       }],
     });
   }
 
   function agent(existing, { space: intoSpace = "" } = {}) {
-    // Four things to make an agent: a name, what it is for, what it can do, and how far it
-    // goes before checking with you. Which model and its standing instructions are advanced.
+    // Five things to make an agent: a name, what it is for, what it can do, how far it goes
+    // before checking with you, and what it runs on. Its standing instructions are advanced.
     // A new one can start from a template, which only fills the form in.
     const starter = window.noir.starter;
     const all = Object.entries(store.CAPABILITIES);
@@ -44,7 +56,19 @@ window.noir.forms = (() => {
     const role = textarea(existing ? existing.role : "", "What is it for, in a sentence?", 2);
     const can = choices(all.filter(([, one]) => one.works).map(([key, one]) => [key, one.label, one.about]), existing ? existing.capabilities.filter((key) => store.CAPABILITIES[key].works) : [], { many: true, onChange: preview });
     const how = choices(Object.entries(store.EXECUTION).map(([key, one]) => [key, one.label, one.about]), existing ? existing.execution : "unsure");
-    const model = choices(Object.entries(store.MODELS).map(([key, one]) => [key, one.label, one.about]), existing ? existing.model : "local");
+    // What it runs on: this computer, or a model of a plan that is switched on under Connections. The plans may still
+    // be looked for when the form opens, so the choice is drawn again when they are known, keeping what was picked.
+    const models = window.noir.models;
+    const runs = el("div", "runs-on");
+    const leaves = el("span", "field-hint");
+    let model = null;
+    const drawRuns = (key) => {
+      model = choices(models.options(existing), key, { onChange: (next) => { leaves.textContent = models.says(next, existing); } });
+      leaves.textContent = models.says(key, existing);
+      runs.replaceChildren(model, leaves);
+    };
+    drawRuns(existing ? store.runsOn(existing).key : "local");
+    models.ready(() => drawRuns(model.value));
     const instructions = textarea(existing ? existing.instructions : "", "Anything it should always do or never do, in your own words.", 3);
     const into = select([["", "No Space yet"], ...store.all("spaces").map((one) => [one.id, one.name])], intoSpace);
     const face = el("div", "form-face");
@@ -73,7 +97,7 @@ window.noir.forms = (() => {
       },
     });
     preview();
-    const advanced = el("details", "advanced", el("summary", "", "Advanced settings"), field("Model", model), field("Standing instructions", instructions, "Optional"));
+    const advanced = el("details", "advanced", el("summary", "", "Advanced settings"), field("Standing instructions", instructions, "Optional"));
     dialog({
       title: existing ? `Edit ${existing.name}` : "New agent",
       wide: true,
@@ -83,13 +107,14 @@ window.noir.forms = (() => {
         el("div", "form-top", el("div", "form-main", field("Name", name), field("Role or description", role)), face),
         field("What it can do", can, `Each of these can be used for a task today. Not available yet: ${later}.${kept.length ? ` This agent also has ${kept.map((key) => store.CAPABILITIES[key].short.toLowerCase()).join(" and ")}, which is kept.` : ""}`),
         field("How it works", how),
+        field("Runs on", runs),
         existing ? null : field("Add it to a Space", into, "It joins with access to nothing there; you grant resources one by one."),
         advanced,
       ],
       actions: [{ label: "Cancel" }, {
         label: existing ? "Save" : "Create agent", kind: "primary", run() {
           if (!name.value.trim()) { name.focus(); return false; }
-          const values = { name: name.value.trim(), role: role.value.trim(), capabilities: [...can.value, ...kept], execution: how.value, model: model.value, instructions: instructions.value.trim() };
+          const values = { name: name.value.trim(), role: role.value.trim(), capabilities: [...can.value, ...kept], execution: how.value, model: model.value, on: models.on(model.value, existing), instructions: instructions.value.trim() };
           if (existing) return store.updateAgent(existing.id, values);
           const one = store.createAgent({ ...values, template: made });
           if (into.value) store.addToSpace(one.id, into.value);
@@ -99,33 +124,26 @@ window.noir.forms = (() => {
     });
   }
 
-  function task(existing, { space: inSpace = "", title: suggested = "", agent: forAgent = "", bring = "" } = {}) {
-    // A suggestion fills in the title and who it is for, and says what the task needs with it. Nothing is made until Create.
-    const spaces = store.all("spaces");
-    if (!spaces.length) return toast("Make a Space first: a task belongs to one.");
-    const title = input(existing ? existing.title : suggested, "What needs doing?");
-    const about = textarea(existing ? existing.description : "", bring || "Anything that makes it clear when it is done.", bring ? 5 : 3);
-    const priority = choices(Object.entries(store.PRIORITIES), existing ? existing.priority : "normal");
-    const where = select(spaces.map((one) => [one.id, one.name]), existing ? existing.space : inSpace || spaces[0].id);
-    const who = select([], "");
-    const people = () => {
-      const members = store.members(where.value);
-      who.replaceChildren(...[["", "Nobody yet"], ...members.map((one) => [one.id, one.name])].map(([value, label]) => { const option = el("option", "", label); option.value = value; return option; }));
-    };
-    where.addEventListener("change", people);
-    people();
-    if (forAgent && store.membership(where.value, forAgent)) who.value = forAgent;
+  function task(existing, given = {}) {
+    // A new task is given through the Brief. This is for changing one that exists: what
+    // was asked, in one piece when it was written as one, and how much it matters.
+    if (!existing) return window.noir.brief.open(given);
+    const whole = existing.brief ? textarea(existing.brief, "What do you need?", 7) : null;
+    const title = input(existing.title, "What needs doing?");
+    const about = textarea(existing.description, "Anything that makes it clear when it is done.", 3);
+    const priority = choices(Object.entries(store.PRIORITIES), existing.priority);
     dialog({
-      title: existing ? "Edit task" : "New task",
-      note: existing ? "" : "Assigning a task doesn't start it.",
-      body: [field("Title", title), field("Description", about, "Optional"), field("Priority", priority), existing ? null : field("Space", where), existing ? null : field("Assign to", who, "Only agents in that Space.")],
+      title: "Edit task",
+      wide: Boolean(whole),
+      body: [...(whole ? [field("What you asked", whole)] : [field("Title", title), field("Description", about, "Optional")]), field("Priority", priority)],
       actions: [{ label: "Cancel" }, {
-        label: existing ? "Save" : "Create task", kind: "primary", run() {
+        label: "Save", kind: "primary", run() {
+          if (whole) {
+            if (!whole.value.trim()) { whole.focus(); return false; }
+            return store.updateTask(existing.id, { ...window.noir.giving.titleOf(whole.value), brief: whole.value.trim(), priority: priority.value });
+          }
           if (!title.value.trim()) { title.focus(); return false; }
-          if (existing) return store.updateTask(existing.id, { title: title.value.trim(), description: about.value.trim(), priority: priority.value });
-          const made = store.createTask({ space: where.value, title: title.value, description: about.value, priority: priority.value });
-          if (who.value) store.assign(made.id, who.value);
-          app().select("task", made.id);
+          store.updateTask(existing.id, { title: title.value.trim(), description: about.value.trim(), priority: priority.value });
         },
       }],
     });

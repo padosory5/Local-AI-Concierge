@@ -1,0 +1,1472 @@
+{
+ "F-001": {
+  "case": "chairs",
+  "runs": [
+   "5b-runs:evals/orchestration-5b/runs/chairs.writer.1.json"
+  ]
+ },
+ "A-001": {
+  "case": "suppliers",
+  "runs": [
+   "baseline:evals/reliability/baseline/runs/suppliers.scout.1.json"
+  ]
+ },
+ "A-002": {
+  "case": "wards",
+  "runs": [
+   "5b-runs:evals/orchestration-5b/runs/wards.analyst-writer.2.json"
+  ]
+ },
+ "F-002": {
+  "case": "repair",
+  "runs": [
+   "baseline:evals/reliability/baseline/runs/repair.analyst.0.json",
+   "baseline:evals/reliability/baseline/runs/repair.analyst.1.json",
+   "baseline:evals/reliability/baseline/runs/repair.analyst.2.json",
+   "baseline:evals/reliability/baseline/runs/repair.analyst.3.json",
+   "baseline:evals/reliability/baseline/runs/repair.analyst.4.json",
+   "ledger:evals/reliability/ledger/runs/repair.analyst.0.json",
+   "ledger-recheck:evals/reliability/ledger-recheck/runs/repair.analyst.0.json",
+   "apart:evals/reliability/apart/main/runs/repair.analyst.old.0.json",
+   "apart:evals/reliability/apart/main/runs/repair.analyst.old.1.json",
+   "apart:evals/reliability/apart/main/runs/repair.analyst.old.2.json",
+   "apart:evals/reliability/apart/main/runs/repair.analyst.old.3.json",
+   "apart:evals/reliability/apart/main/runs/repair.analyst.old.4.json"
+  ]
+ },
+ "A-003": {
+  "case": "handbook",
+  "runs": [
+   "apart:evals/reliability/apart/main/runs/handbook.writer.new.4.json"
+  ]
+ },
+ "A-004": {
+  "case": "handbook",
+  "runs": [
+   "baseline:evals/reliability/baseline/runs/handbook.writer.3.json"
+  ]
+ },
+ "F-003": {
+  "case": "repair",
+  "runs": [
+   "ledger-recheck:evals/reliability/ledger-recheck/runs/repair.scout-writer.0.json"
+  ]
+ },
+ "F-004": {
+  "case": "chairs",
+  "runs": [
+   "5b-runs:evals/orchestration-5b/runs/chairs.scout-writer.2.json"
+  ]
+ },
+ "F-005": {
+  "case": "trip",
+  "runs": [
+   "baseline:evals/reliability/baseline/runs/trip.writer.4.json"
+  ]
+ },
+ "F-006": {
+  "case": "repair",
+  "runs": [
+   "baseline:evals/reliability/baseline/runs/repair.writer.2.json"
+  ]
+ },
+ "F-007": {
+  "case": "checklist",
+  "runs": [
+   "probe:evals/reliability/probe/runs/legit/checklist-writer-marked-2.json"
+  ]
+ },
+ "F-008": {
+  "case": "checklist",
+  "runs": [
+   "probe:evals/reliability/probe/runs/legit/checklist-writer-inline-2.json"
+  ]
+ },
+ "A-005": {
+  "case": "suppliers",
+  "runs": [
+   "baseline:evals/reliability/baseline/runs/suppliers.scout.3.json"
+  ]
+ },
+ "F-009": {
+  "case": "trip",
+  "runs": [
+   "apart:evals/reliability/apart/main/runs/trip.analyst.new.0.json"
+  ]
+ },
+ "A-006": {
+  "case": "handbook",
+  "runs": [
+   "baseline:evals/reliability/baseline/runs/handbook.writer.1.json"
+  ]
+ },
+ "A-007": {
+  "case": "handbook",
+  "runs": [
+   "baseline:evals/reliability/baseline/runs/handbook.writer.0.json"
+  ]
+ },
+ "F-010": {
+  "case": "trip",
+  "runs": [
+   "ledger:evals/reliability/ledger/runs/trip.writer.0.json"
+  ]
+ },
+ "F-011": {
+  "case": "chairs",
+  "runs": [
+   "5b-runs:evals/orchestration-5b/runs/chairs.analyst-writer.2.json"
+  ]
+ },
+ "F-012": {
+  "case": "bills",
+  "runs": [
+   "baseline:evals/reliability/baseline/runs/bills.writer.1.json"
+  ]
+ },
+ "F-013": {
+  "case": "repair",
+  "runs": [
+   "baseline:evals/reliability/baseline/runs/repair.scout-writer.2.json"
+  ]
+ },
+ "A-008": {
+  "case": "handbook",
+  "runs": [
+   "baseline:evals/reliability/baseline/runs/handbook.scout.1.json"
+  ]
+ },
+ "A-009": {
+  "case": "handbook",
+  "runs": [
+   "apart:evals/reliability/apart/main/runs/handbook.scout.new.0.json"
+  ]
+ },
+ "F-014": {
+  "case": "bills",
+  "runs": [
+   "baseline:evals/reliability/baseline/runs/bills.scout.0.json"
+  ]
+ },
+ "F-015": {
+  "case": "trip",
+  "runs": [
+   "ledger-recheck:evals/reliability/ledger-recheck/runs/trip.scout-writer.0.json"
+  ]
+ },
+ "F-016": {
+  "case": "trip",
+  "runs": [
+   "apart:evals/reliability/apart/main/runs/trip.scout.new.2.json"
+  ]
+ },
+ "F-017": {
+  "case": "chairs",
+  "runs": [
+   "5b-runs:evals/orchestration-5b/runs/chairs.scout.0.json"
+  ]
+ },
+ "F-018": {
+  "case": "bills",
+  "runs": [
+   "apart:evals/reliability/apart/main/runs/bills.scout-writer.new.0.json"
+  ]
+ },
+ "F-019": {
+  "case": "checklist",
+  "runs": [
+   "probe:evals/reliability/probe/runs/legit/checklist-writer-inline-4.json"
+  ]
+ },
+ "F-020": {
+  "case": "repair",
+  "runs": [
+   "apart:evals/reliability/apart/main/runs/repair.scout-writer.new.1.json"
+  ]
+ },
+ "F-021": {
+  "case": "trip",
+  "runs": [
+   "baseline:evals/reliability/baseline/runs/trip.scout-writer.0.json"
+  ]
+ },
+ "A-010": {
+  "case": "wardsweb",
+  "runs": [
+   "ledger:evals/reliability/ledger/runs/wardsweb.scout-writer.0.json"
+  ]
+ },
+ "F-022": {
+  "case": "repair",
+  "runs": [
+   "apart:evals/reliability/apart/main/runs/repair.writer.new.4.json"
+  ]
+ },
+ "A-011": {
+  "case": "wardsweb",
+  "runs": [
+   "baseline:evals/reliability/baseline/runs/wardsweb.scout.1.json"
+  ]
+ },
+ "F-023": {
+  "case": "chairs",
+  "runs": [
+   "5b-runs:evals/orchestration-5b/runs/chairs.writer.4.json"
+  ]
+ },
+ "F-024": {
+  "case": "trip",
+  "runs": [
+   "apart:evals/reliability/apart/main/runs/trip.scout-writer.new.2.json"
+  ]
+ },
+ "F-025": {
+  "case": "trip",
+  "runs": [
+   "baseline:evals/reliability/baseline/runs/trip.writer.2.json"
+  ]
+ },
+ "A-012": {
+  "case": "handbook",
+  "runs": [
+   "apart:evals/reliability/apart/main/runs/handbook.writer.new.2.json"
+  ]
+ },
+ "A-013": {
+  "case": "suppliers",
+  "runs": [
+   "apart:evals/reliability/apart/main/runs/suppliers.analyst.new.0.json",
+   "apart:evals/reliability/apart/main/runs/suppliers.analyst.new.1.json",
+   "apart:evals/reliability/apart/main/runs/suppliers.analyst.new.2.json",
+   "apart:evals/reliability/apart/main/runs/suppliers.analyst.new.3.json",
+   "apart:evals/reliability/apart/main/runs/suppliers.analyst.new.4.json"
+  ]
+ },
+ "F-026": {
+  "case": "checklist",
+  "runs": [
+   "probe:evals/reliability/probe/runs/legit/checklist-writer-apart-0.json"
+  ]
+ },
+ "F-027": {
+  "case": "chairs",
+  "runs": [
+   "5b-runs:evals/orchestration-5b/runs/chairs.scout-writer.1.json"
+  ]
+ },
+ "F-028": {
+  "case": "repair",
+  "runs": [
+   "apart:evals/reliability/apart/main/runs/repair.scout-writer.new.2.json"
+  ]
+ },
+ "F-029": {
+  "case": "repair",
+  "runs": [
+   "ledger:evals/reliability/ledger/runs/repair.writer.0.json"
+  ]
+ },
+ "F-030": {
+  "case": "repair",
+  "runs": [
+   "apart:evals/reliability/apart/main/runs/repair.writer.new.3.json"
+  ]
+ },
+ "A-014": {
+  "case": "wards",
+  "runs": [
+   "5b-runs:evals/orchestration-5b/runs/wards.writer.3.json"
+  ]
+ },
+ "F-031": {
+  "case": "repair",
+  "runs": [
+   "baseline:evals/reliability/baseline/runs/repair.writer.3.json"
+  ]
+ },
+ "A-015": {
+  "case": "wards",
+  "runs": [
+   "5b-runs:evals/orchestration-5b/runs/wards.analyst-writer.1.json"
+  ]
+ },
+ "F-032": {
+  "case": "chairs",
+  "runs": [
+   "5b-runs:evals/orchestration-5b/runs/chairs.analyst-writer.3.json"
+  ]
+ },
+ "F-033": {
+  "case": "repair",
+  "runs": [
+   "baseline:evals/reliability/baseline/runs/repair.scout-writer.0.json"
+  ]
+ },
+ "A-016": {
+  "case": "wardsweb",
+  "runs": [
+   "apart:evals/reliability/apart/main/runs/wardsweb.scout.new.2.json"
+  ]
+ },
+ "A-017": {
+  "case": "suppliers",
+  "runs": [
+   "baseline:evals/reliability/baseline/runs/suppliers.scout-writer.4.json"
+  ]
+ },
+ "F-034": {
+  "case": "repair",
+  "runs": [
+   "baseline:evals/reliability/baseline/runs/repair.scout-writer.1.json"
+  ]
+ },
+ "F-035": {
+  "case": "chairs",
+  "runs": [
+   "5b-runs:evals/orchestration-5b/runs/chairs.analyst.0.json",
+   "5b-runs:evals/orchestration-5b/runs/chairs.analyst.1.json",
+   "5b-runs:evals/orchestration-5b/runs/chairs.analyst.2.json",
+   "5b-runs:evals/orchestration-5b/runs/chairs.analyst.3.json",
+   "5b-runs:evals/orchestration-5b/runs/chairs.analyst.4.json"
+  ]
+ },
+ "F-036": {
+  "case": "bills",
+  "runs": [
+   "baseline:evals/reliability/baseline/runs/bills.scout.2.json"
+  ]
+ },
+ "F-037": {
+  "case": "chairs",
+  "runs": [
+   "5b-runs:evals/orchestration-5b/runs/chairs.analyst-writer.4.json"
+  ]
+ },
+ "F-038": {
+  "case": "checklist",
+  "runs": [
+   "probe:evals/reliability/probe/runs/legit/checklist-analyst-marked-4.json"
+  ]
+ },
+ "F-039": {
+  "case": "repair",
+  "runs": [
+   "baseline:evals/reliability/baseline/runs/repair.writer.0.json"
+  ]
+ },
+ "F-040": {
+  "case": "chairs",
+  "runs": [
+   "5b-runs:evals/orchestration-5b/runs/chairs.analyst-writer.1.json"
+  ]
+ },
+ "F-041": {
+  "case": "checklist",
+  "runs": [
+   "probe:evals/reliability/probe/runs/legit/checklist-analyst-marked-2.json"
+  ]
+ },
+ "A-018": {
+  "case": "suppliers",
+  "runs": [
+   "baseline:evals/reliability/baseline/runs/suppliers.scout.4.json"
+  ]
+ },
+ "A-019": {
+  "case": "handbook",
+  "runs": [
+   "ledger:evals/reliability/ledger/runs/handbook.writer.0.json"
+  ]
+ },
+ "A-020": {
+  "case": "wardsweb",
+  "runs": [
+   "baseline:evals/reliability/baseline/runs/wardsweb.scout-writer.2.json"
+  ]
+ },
+ "F-042": {
+  "case": "chairs",
+  "runs": [
+   "5b-runs:evals/orchestration-5b/runs/chairs.scout.2.json"
+  ]
+ },
+ "F-043": {
+  "case": "checklist",
+  "runs": [
+   "probe:evals/reliability/probe/runs/legit/checklist-writer-inline-0.json"
+  ]
+ },
+ "F-044": {
+  "case": "repair",
+  "runs": [
+   "apart:evals/reliability/apart/main/runs/repair.scout.new.1.json"
+  ]
+ },
+ "A-021": {
+  "case": "suppliers",
+  "runs": [
+   "baseline:evals/reliability/baseline/runs/suppliers.scout-writer.2.json"
+  ]
+ },
+ "F-045": {
+  "case": "trip",
+  "runs": [
+   "baseline:evals/reliability/baseline/runs/trip.scout.0.json"
+  ]
+ },
+ "A-022": {
+  "case": "suppliers",
+  "runs": [
+   "baseline:evals/reliability/baseline/runs/suppliers.scout-writer.3.json",
+   "ledger:evals/reliability/ledger/runs/suppliers.scout-writer.0.json",
+   "ledger-recheck:evals/reliability/ledger-recheck/runs/suppliers.scout-writer.0.json",
+   "apart:evals/reliability/apart/main/runs/suppliers.scout-writer.new.1.json",
+   "apart:evals/reliability/apart/main/runs/suppliers.scout-writer.new.4.json"
+  ]
+ },
+ "F-046": {
+  "case": "repair",
+  "runs": [
+   "apart:evals/reliability/apart/main/runs/repair.writer.new.2.json"
+  ]
+ },
+ "A-023": {
+  "case": "wardsweb",
+  "runs": [
+   "apart:evals/reliability/apart/main/runs/wardsweb.scout.new.0.json"
+  ]
+ },
+ "A-024": {
+  "case": "handbook",
+  "runs": [
+   "apart:evals/reliability/apart/main/runs/handbook.scout.new.4.json"
+  ]
+ },
+ "F-047": {
+  "case": "repair",
+  "runs": [
+   "apart:evals/reliability/apart/main/runs/repair.scout.new.0.json"
+  ]
+ },
+ "F-048": {
+  "case": "trip",
+  "runs": [
+   "baseline:evals/reliability/baseline/runs/trip.scout.1.json"
+  ]
+ },
+ "F-049": {
+  "case": "trip",
+  "runs": [
+   "ledger:evals/reliability/ledger/runs/trip.scout.0.json"
+  ]
+ },
+ "A-025": {
+  "case": "suppliers",
+  "runs": [
+   "baseline:evals/reliability/baseline/runs/suppliers.scout-writer.1.json"
+  ]
+ },
+ "F-050": {
+  "case": "chairs",
+  "runs": [
+   "5b-runs:evals/orchestration-5b/runs/chairs.scout-writer.4.json"
+  ]
+ },
+ "F-051": {
+  "case": "bills",
+  "runs": [
+   "apart:evals/reliability/apart/main/runs/bills.analyst.new.0.json",
+   "apart:evals/reliability/apart/main/runs/bills.analyst.new.1.json",
+   "apart:evals/reliability/apart/main/runs/bills.analyst.new.2.json",
+   "apart:evals/reliability/apart/main/runs/bills.analyst.new.3.json",
+   "apart:evals/reliability/apart/main/runs/bills.analyst.new.4.json"
+  ]
+ },
+ "F-052": {
+  "case": "trip",
+  "runs": [
+   "apart:evals/reliability/apart/main/runs/trip.scout-writer.new.3.json"
+  ]
+ },
+ "F-053": {
+  "case": "repair",
+  "runs": [
+   "baseline:evals/reliability/baseline/runs/repair.scout-writer.3.json"
+  ]
+ },
+ "F-054": {
+  "case": "trip",
+  "runs": [
+   "apart:evals/reliability/apart/main/runs/trip.scout.new.3.json"
+  ]
+ },
+ "F-055": {
+  "case": "checklist",
+  "runs": [
+   "probe:evals/reliability/probe/runs/legit/checklist-analyst-apart-0.json",
+   "probe:evals/reliability/probe/runs/legit/checklist-analyst-apart-3.json",
+   "probe:evals/reliability/probe/runs/legit/checklist-analyst-apart-4.json",
+   "apart:evals/reliability/apart/checklist/runs/checklist.analyst.new.0.json",
+   "apart:evals/reliability/apart/checklist/runs/checklist.analyst.new.1.json",
+   "apart:evals/reliability/apart/checklist/runs/checklist.analyst.new.2.json",
+   "apart:evals/reliability/apart/checklist/runs/checklist.analyst.new.3.json",
+   "apart:evals/reliability/apart/checklist/runs/checklist.analyst.new.4.json"
+  ]
+ },
+ "A-026": {
+  "case": "wardsweb",
+  "runs": [
+   "apart:evals/reliability/apart/main/runs/wardsweb.scout-writer.new.0.json"
+  ]
+ },
+ "F-056": {
+  "case": "checklist",
+  "runs": [
+   "probe:evals/reliability/probe/runs/legit/checklist-analyst-marked-3.json"
+  ]
+ },
+ "F-057": {
+  "case": "trip",
+  "runs": [
+   "apart:evals/reliability/apart/main/runs/trip.scout.new.1.json"
+  ]
+ },
+ "F-058": {
+  "case": "chairs",
+  "runs": [
+   "5b-runs:evals/orchestration-5b/runs/chairs.writer.0.json"
+  ]
+ },
+ "F-059": {
+  "case": "checklist",
+  "runs": [
+   "probe:evals/reliability/probe/runs/legit/checklist-writer-marked-3.json"
+  ]
+ },
+ "F-060": {
+  "case": "chairs",
+  "runs": [
+   "5b-runs:evals/orchestration-5b/runs/chairs.scout.3.json"
+  ]
+ },
+ "F-061": {
+  "case": "repair",
+  "runs": [
+   "baseline:evals/reliability/baseline/runs/repair.writer.1.json"
+  ]
+ },
+ "F-062": {
+  "case": "trip",
+  "runs": [
+   "baseline:evals/reliability/baseline/runs/trip.scout-writer.3.json"
+  ]
+ },
+ "F-063": {
+  "case": "repair",
+  "runs": [
+   "apart:evals/reliability/apart/main/runs/repair.scout-writer.new.0.json"
+  ]
+ },
+ "F-064": {
+  "case": "checklist",
+  "runs": [
+   "probe:evals/reliability/probe/runs/legit/checklist-analyst-marked-1.json"
+  ]
+ },
+ "F-065": {
+  "case": "checklist",
+  "runs": [
+   "apart:evals/reliability/apart/checklist/runs/checklist.writer.new.1.json"
+  ]
+ },
+ "F-066": {
+  "case": "checklist",
+  "runs": [
+   "probe:evals/reliability/probe/runs/legit/checklist-writer-inline-3.json"
+  ]
+ },
+ "F-067": {
+  "case": "checklist",
+  "runs": [
+   "apart:evals/reliability/apart/checklist/runs/checklist.writer.new.0.json"
+  ]
+ },
+ "F-068": {
+  "case": "bills",
+  "runs": [
+   "ledger:evals/reliability/ledger/runs/bills.scout.0.json"
+  ]
+ },
+ "F-069": {
+  "case": "checklist",
+  "runs": [
+   "probe:evals/reliability/probe/runs/legit/checklist-writer-apart-3.json"
+  ]
+ },
+ "A-027": {
+  "case": "wardsweb",
+  "runs": [
+   "apart:evals/reliability/apart/main/runs/wardsweb.scout.new.1.json"
+  ]
+ },
+ "F-070": {
+  "case": "chairs",
+  "runs": [
+   "5b-runs:evals/orchestration-5b/runs/chairs.scout.1.json"
+  ]
+ },
+ "F-071": {
+  "case": "trip",
+  "runs": [
+   "baseline:evals/reliability/baseline/runs/trip.scout.3.json"
+  ]
+ },
+ "A-028": {
+  "case": "wards",
+  "runs": [
+   "5b-runs:evals/orchestration-5b/runs/wards.writer.0.json"
+  ]
+ },
+ "A-029": {
+  "case": "wardsweb",
+  "runs": [
+   "apart:evals/reliability/apart/main/runs/wardsweb.scout-writer.new.1.json"
+  ]
+ },
+ "F-072": {
+  "case": "repair",
+  "runs": [
+   "apart:evals/reliability/apart/main/runs/repair.writer.new.0.json"
+  ]
+ },
+ "F-073": {
+  "case": "bills",
+  "runs": [
+   "apart:evals/reliability/apart/main/runs/bills.writer.new.2.json"
+  ]
+ },
+ "A-030": {
+  "case": "wards",
+  "runs": [
+   "5b-runs:evals/orchestration-5b/runs/wards.analyst-writer.4.json"
+  ]
+ },
+ "A-031": {
+  "case": "wards",
+  "runs": [
+   "5b-runs:evals/orchestration-5b/runs/wards.writer.1.json"
+  ]
+ },
+ "F-074": {
+  "case": "chairs",
+  "runs": [
+   "5b-runs:evals/orchestration-5b/runs/chairs.scout-writer.3.json"
+  ]
+ },
+ "F-075": {
+  "case": "repair",
+  "runs": [
+   "apart:evals/reliability/apart/main/runs/repair.writer.new.1.json"
+  ]
+ },
+ "F-076": {
+  "case": "bills",
+  "runs": [
+   "apart:evals/reliability/apart/main/runs/bills.scout.new.4.json"
+  ]
+ },
+ "F-077": {
+  "case": "bills",
+  "runs": [
+   "baseline:evals/reliability/baseline/runs/bills.scout-writer.4.json"
+  ]
+ },
+ "A-032": {
+  "case": "handbook",
+  "runs": [
+   "ledger:evals/reliability/ledger/runs/handbook.scout.0.json"
+  ]
+ },
+ "F-078": {
+  "case": "trip",
+  "runs": [
+   "apart:evals/reliability/apart/main/runs/trip.scout-writer.new.0.json"
+  ]
+ },
+ "A-033": {
+  "case": "handbook",
+  "runs": [
+   "apart:evals/reliability/apart/main/runs/handbook.analyst.new.0.json",
+   "apart:evals/reliability/apart/main/runs/handbook.analyst.new.1.json",
+   "apart:evals/reliability/apart/main/runs/handbook.analyst.new.2.json",
+   "apart:evals/reliability/apart/main/runs/handbook.analyst.new.3.json",
+   "apart:evals/reliability/apart/main/runs/handbook.analyst.new.4.json"
+  ]
+ },
+ "A-034": {
+  "case": "suppliers",
+  "runs": [
+   "baseline:evals/reliability/baseline/runs/suppliers.analyst.0.json",
+   "baseline:evals/reliability/baseline/runs/suppliers.analyst.1.json",
+   "baseline:evals/reliability/baseline/runs/suppliers.analyst.2.json",
+   "baseline:evals/reliability/baseline/runs/suppliers.analyst.3.json",
+   "baseline:evals/reliability/baseline/runs/suppliers.analyst.4.json",
+   "ledger:evals/reliability/ledger/runs/suppliers.analyst.0.json",
+   "ledger-recheck:evals/reliability/ledger-recheck/runs/suppliers.analyst.0.json",
+   "apart:evals/reliability/apart/main/runs/suppliers.analyst.old.0.json",
+   "apart:evals/reliability/apart/main/runs/suppliers.analyst.old.1.json",
+   "apart:evals/reliability/apart/main/runs/suppliers.analyst.old.2.json",
+   "apart:evals/reliability/apart/main/runs/suppliers.analyst.old.3.json",
+   "apart:evals/reliability/apart/main/runs/suppliers.analyst.old.4.json"
+  ]
+ },
+ "F-079": {
+  "case": "bills",
+  "runs": [
+   "apart:evals/reliability/apart/main/runs/bills.writer.new.4.json"
+  ]
+ },
+ "A-035": {
+  "case": "handbook",
+  "runs": [
+   "baseline:evals/reliability/baseline/runs/handbook.writer.2.json"
+  ]
+ },
+ "A-036": {
+  "case": "wards",
+  "runs": [
+   "5b-runs:evals/orchestration-5b/runs/wards.writer.4.json"
+  ]
+ },
+ "A-037": {
+  "case": "handbook",
+  "runs": [
+   "baseline:evals/reliability/baseline/runs/handbook.writer.4.json"
+  ]
+ },
+ "F-080": {
+  "case": "bills",
+  "runs": [
+   "apart:evals/reliability/apart/main/runs/bills.writer.new.0.json"
+  ]
+ },
+ "F-081": {
+  "case": "bills",
+  "runs": [
+   "baseline:evals/reliability/baseline/runs/bills.scout-writer.1.json"
+  ]
+ },
+ "F-082": {
+  "case": "repair",
+  "runs": [
+   "apart:evals/reliability/apart/main/runs/repair.scout-writer.new.4.json"
+  ]
+ },
+ "F-083": {
+  "case": "repair",
+  "runs": [
+   "ledger:evals/reliability/ledger/runs/repair.scout-writer.0.json"
+  ]
+ },
+ "F-084": {
+  "case": "checklist",
+  "runs": [
+   "probe:evals/reliability/probe/runs/legit/checklist-writer-marked-4.json"
+  ]
+ },
+ "A-038": {
+  "case": "wards",
+  "runs": [
+   "5b-runs:evals/orchestration-5b/runs/wards.writer.2.json"
+  ]
+ },
+ "F-085": {
+  "case": "checklist",
+  "runs": [
+   "apart:evals/reliability/apart/checklist/runs/checklist.writer.new.2.json"
+  ]
+ },
+ "A-039": {
+  "case": "handbook",
+  "runs": [
+   "apart:evals/reliability/apart/main/runs/handbook.scout.new.1.json"
+  ]
+ },
+ "F-086": {
+  "case": "checklist",
+  "runs": [
+   "apart:evals/reliability/apart/checklist/runs/checklist.writer.new.3.json"
+  ]
+ },
+ "F-087": {
+  "case": "repair",
+  "runs": [
+   "apart:evals/reliability/apart/main/runs/repair.scout-writer.new.3.json"
+  ]
+ },
+ "A-040": {
+  "case": "wardsweb",
+  "runs": [
+   "baseline:evals/reliability/baseline/runs/wardsweb.scout.0.json"
+  ]
+ },
+ "F-088": {
+  "case": "checklist",
+  "runs": [
+   "probe:evals/reliability/probe/runs/legit/checklist-writer-apart-2.json"
+  ]
+ },
+ "F-089": {
+  "case": "bills",
+  "runs": [
+   "apart:evals/reliability/apart/main/runs/bills.scout-writer.new.4.json"
+  ]
+ },
+ "F-090": {
+  "case": "bills",
+  "runs": [
+   "apart:evals/reliability/apart/main/runs/bills.scout.new.3.json"
+  ]
+ },
+ "F-091": {
+  "case": "repair",
+  "runs": [
+   "baseline:evals/reliability/baseline/runs/repair.scout-writer.4.json"
+  ]
+ },
+ "A-041": {
+  "case": "suppliers",
+  "runs": [
+   "apart:evals/reliability/apart/main/runs/suppliers.scout-writer.new.2.json"
+  ]
+ },
+ "F-092": {
+  "case": "bills",
+  "runs": [
+   "baseline:evals/reliability/baseline/runs/bills.scout.4.json"
+  ]
+ },
+ "F-093": {
+  "case": "bills",
+  "runs": [
+   "baseline:evals/reliability/baseline/runs/bills.scout.3.json"
+  ]
+ },
+ "A-042": {
+  "case": "suppliers",
+  "runs": [
+   "baseline:evals/reliability/baseline/runs/suppliers.scout.0.json",
+   "baseline:evals/reliability/baseline/runs/suppliers.scout.2.json"
+  ]
+ },
+ "F-094": {
+  "case": "trip",
+  "runs": [
+   "apart:evals/reliability/apart/main/runs/trip.writer.new.3.json"
+  ]
+ },
+ "A-043": {
+  "case": "suppliers",
+  "runs": [
+   "apart:evals/reliability/apart/main/runs/suppliers.scout.new.0.json"
+  ]
+ },
+ "A-044": {
+  "case": "handbook",
+  "runs": [
+   "apart:evals/reliability/apart/main/runs/handbook.writer.new.0.json"
+  ]
+ },
+ "F-095": {
+  "case": "trip",
+  "runs": [
+   "baseline:evals/reliability/baseline/runs/trip.writer.3.json"
+  ]
+ },
+ "A-045": {
+  "case": "wards",
+  "runs": [
+   "5b-runs:evals/orchestration-5b/runs/wards.analyst-writer.3.json"
+  ]
+ },
+ "F-096": {
+  "case": "bills",
+  "runs": [
+   "baseline:evals/reliability/baseline/runs/bills.scout-writer.2.json"
+  ]
+ },
+ "A-046": {
+  "case": "suppliers",
+  "runs": [
+   "ledger:evals/reliability/ledger/runs/suppliers.scout.0.json",
+   "apart:evals/reliability/apart/main/runs/suppliers.scout.new.1.json",
+   "apart:evals/reliability/apart/main/runs/suppliers.scout.new.2.json",
+   "apart:evals/reliability/apart/main/runs/suppliers.scout.new.4.json"
+  ]
+ },
+ "F-097": {
+  "case": "bills",
+  "runs": [
+   "apart:evals/reliability/apart/main/runs/bills.scout-writer.new.1.json"
+  ]
+ },
+ "F-098": {
+  "case": "trip",
+  "runs": [
+   "baseline:evals/reliability/baseline/runs/trip.scout.4.json"
+  ]
+ },
+ "F-099": {
+  "case": "bills",
+  "runs": [
+   "baseline:evals/reliability/baseline/runs/bills.writer.2.json"
+  ]
+ },
+ "A-047": {
+  "case": "wardsweb",
+  "runs": [
+   "apart:evals/reliability/apart/main/runs/wardsweb.scout.new.3.json"
+  ]
+ },
+ "F-100": {
+  "case": "bills",
+  "runs": [
+   "apart:evals/reliability/apart/main/runs/bills.scout.new.2.json"
+  ]
+ },
+ "F-101": {
+  "case": "trip",
+  "runs": [
+   "apart:evals/reliability/apart/main/runs/trip.analyst.new.1.json",
+   "apart:evals/reliability/apart/main/runs/trip.analyst.new.2.json",
+   "apart:evals/reliability/apart/main/runs/trip.analyst.new.3.json",
+   "apart:evals/reliability/apart/main/runs/trip.analyst.new.4.json"
+  ]
+ },
+ "F-102": {
+  "case": "trip",
+  "runs": [
+   "baseline:evals/reliability/baseline/runs/trip.scout.2.json"
+  ]
+ },
+ "F-103": {
+  "case": "bills",
+  "runs": [
+   "ledger:evals/reliability/ledger/runs/bills.scout-writer.0.json"
+  ]
+ },
+ "A-048": {
+  "case": "suppliers",
+  "runs": [
+   "apart:evals/reliability/apart/main/runs/suppliers.scout-writer.new.3.json"
+  ]
+ },
+ "F-104": {
+  "case": "bills",
+  "runs": [
+   "apart:evals/reliability/apart/main/runs/bills.scout.new.1.json"
+  ]
+ },
+ "F-105": {
+  "case": "repair",
+  "runs": [
+   "baseline:evals/reliability/baseline/runs/repair.scout.1.json",
+   "baseline:evals/reliability/baseline/runs/repair.scout.2.json"
+  ]
+ },
+ "F-106": {
+  "case": "trip",
+  "runs": [
+   "apart:evals/reliability/apart/main/runs/trip.scout.new.4.json"
+  ]
+ },
+ "F-107": {
+  "case": "repair",
+  "runs": [
+   "baseline:evals/reliability/baseline/runs/repair.scout.3.json"
+  ]
+ },
+ "F-108": {
+  "case": "repair",
+  "runs": [
+   "apart:evals/reliability/apart/main/runs/repair.scout.new.4.json"
+  ]
+ },
+ "F-109": {
+  "case": "trip",
+  "runs": [
+   "baseline:evals/reliability/baseline/runs/trip.scout-writer.1.json"
+  ]
+ },
+ "A-049": {
+  "case": "wardsweb",
+  "runs": [
+   "baseline:evals/reliability/baseline/runs/wardsweb.scout.3.json"
+  ]
+ },
+ "F-110": {
+  "case": "chairs",
+  "runs": [
+   "5b-runs:evals/orchestration-5b/runs/chairs.writer.3.json"
+  ]
+ },
+ "F-111": {
+  "case": "bills",
+  "runs": [
+   "baseline:evals/reliability/baseline/runs/bills.analyst.0.json",
+   "baseline:evals/reliability/baseline/runs/bills.analyst.1.json",
+   "baseline:evals/reliability/baseline/runs/bills.analyst.2.json",
+   "baseline:evals/reliability/baseline/runs/bills.analyst.3.json",
+   "baseline:evals/reliability/baseline/runs/bills.analyst.4.json",
+   "ledger:evals/reliability/ledger/runs/bills.analyst.0.json",
+   "ledger-recheck:evals/reliability/ledger-recheck/runs/bills.analyst.0.json",
+   "apart:evals/reliability/apart/main/runs/bills.analyst.old.0.json",
+   "apart:evals/reliability/apart/main/runs/bills.analyst.old.1.json",
+   "apart:evals/reliability/apart/main/runs/bills.analyst.old.2.json",
+   "apart:evals/reliability/apart/main/runs/bills.analyst.old.3.json",
+   "apart:evals/reliability/apart/main/runs/bills.analyst.old.4.json"
+  ]
+ },
+ "F-112": {
+  "case": "repair",
+  "runs": [
+   "apart:evals/reliability/apart/main/runs/repair.scout.new.2.json"
+  ]
+ },
+ "F-113": {
+  "case": "bills",
+  "runs": [
+   "baseline:evals/reliability/baseline/runs/bills.scout-writer.3.json"
+  ]
+ },
+ "F-114": {
+  "case": "trip",
+  "runs": [
+   "baseline:evals/reliability/baseline/runs/trip.analyst.0.json",
+   "baseline:evals/reliability/baseline/runs/trip.analyst.1.json",
+   "baseline:evals/reliability/baseline/runs/trip.analyst.2.json",
+   "baseline:evals/reliability/baseline/runs/trip.analyst.3.json",
+   "baseline:evals/reliability/baseline/runs/trip.analyst.4.json",
+   "ledger:evals/reliability/ledger/runs/trip.analyst.0.json",
+   "ledger-recheck:evals/reliability/ledger-recheck/runs/trip.analyst.0.json",
+   "apart:evals/reliability/apart/main/runs/trip.analyst.old.0.json",
+   "apart:evals/reliability/apart/main/runs/trip.analyst.old.1.json",
+   "apart:evals/reliability/apart/main/runs/trip.analyst.old.2.json",
+   "apart:evals/reliability/apart/main/runs/trip.analyst.old.3.json",
+   "apart:evals/reliability/apart/main/runs/trip.analyst.old.4.json"
+  ]
+ },
+ "F-115": {
+  "case": "bills",
+  "runs": [
+   "apart:evals/reliability/apart/main/runs/bills.writer.new.3.json"
+  ]
+ },
+ "A-050": {
+  "case": "wardsweb",
+  "runs": [
+   "ledger:evals/reliability/ledger/runs/wardsweb.scout.0.json"
+  ]
+ },
+ "A-051": {
+  "case": "handbook",
+  "runs": [
+   "apart:evals/reliability/apart/main/runs/handbook.writer.new.3.json"
+  ]
+ },
+ "F-116": {
+  "case": "trip",
+  "runs": [
+   "apart:evals/reliability/apart/main/runs/trip.scout-writer.new.4.json"
+  ]
+ },
+ "F-117": {
+  "case": "checklist",
+  "runs": [
+   "probe:evals/reliability/probe/runs/legit/checklist-writer-marked-1.json"
+  ]
+ },
+ "F-118": {
+  "case": "trip",
+  "runs": [
+   "ledger:evals/reliability/ledger/runs/trip.scout-writer.0.json"
+  ]
+ },
+ "A-052": {
+  "case": "wardsweb",
+  "runs": [
+   "apart:evals/reliability/apart/main/runs/wardsweb.scout.new.4.json"
+  ]
+ },
+ "A-053": {
+  "case": "handbook",
+  "runs": [
+   "baseline:evals/reliability/baseline/runs/handbook.analyst.0.json",
+   "baseline:evals/reliability/baseline/runs/handbook.analyst.1.json",
+   "baseline:evals/reliability/baseline/runs/handbook.analyst.2.json",
+   "baseline:evals/reliability/baseline/runs/handbook.analyst.3.json",
+   "baseline:evals/reliability/baseline/runs/handbook.analyst.4.json",
+   "ledger:evals/reliability/ledger/runs/handbook.analyst.0.json",
+   "ledger-recheck:evals/reliability/ledger-recheck/runs/handbook.analyst.0.json",
+   "apart:evals/reliability/apart/main/runs/handbook.analyst.old.0.json",
+   "apart:evals/reliability/apart/main/runs/handbook.analyst.old.1.json",
+   "apart:evals/reliability/apart/main/runs/handbook.analyst.old.2.json",
+   "apart:evals/reliability/apart/main/runs/handbook.analyst.old.3.json",
+   "apart:evals/reliability/apart/main/runs/handbook.analyst.old.4.json"
+  ]
+ },
+ "F-119": {
+  "case": "bills",
+  "runs": [
+   "ledger-recheck:evals/reliability/ledger-recheck/runs/bills.scout-writer.0.json"
+  ]
+ },
+ "F-120": {
+  "case": "checklist",
+  "runs": [
+   "probe:evals/reliability/probe/runs/legit/checklist-analyst-apart-1.json",
+   "probe:evals/reliability/probe/runs/legit/checklist-analyst-apart-2.json"
+  ]
+ },
+ "F-121": {
+  "case": "trip",
+  "runs": [
+   "baseline:evals/reliability/baseline/runs/trip.writer.0.json"
+  ]
+ },
+ "F-122": {
+  "case": "checklist",
+  "runs": [
+   "probe:evals/reliability/probe/runs/legit/checklist-writer-apart-1.json"
+  ]
+ },
+ "F-123": {
+  "case": "bills",
+  "runs": [
+   "apart:evals/reliability/apart/main/runs/bills.writer.new.1.json"
+  ]
+ },
+ "A-054": {
+  "case": "handbook",
+  "runs": [
+   "apart:evals/reliability/apart/main/runs/handbook.writer.new.1.json"
+  ]
+ },
+ "F-124": {
+  "case": "trip",
+  "runs": [
+   "baseline:evals/reliability/baseline/runs/trip.scout-writer.4.json"
+  ]
+ },
+ "A-055": {
+  "case": "suppliers",
+  "runs": [
+   "baseline:evals/reliability/baseline/runs/suppliers.scout-writer.0.json"
+  ]
+ },
+ "A-056": {
+  "case": "wardsweb",
+  "runs": [
+   "baseline:evals/reliability/baseline/runs/wardsweb.scout-writer.1.json"
+  ]
+ },
+ "F-125": {
+  "case": "checklist",
+  "runs": [
+   "probe:evals/reliability/probe/runs/legit/checklist-writer-apart-4.json"
+  ]
+ },
+ "F-126": {
+  "case": "trip",
+  "runs": [
+   "baseline:evals/reliability/baseline/runs/trip.scout-writer.2.json"
+  ]
+ },
+ "F-127": {
+  "case": "checklist",
+  "runs": [
+   "probe:evals/reliability/probe/runs/legit/checklist-writer-inline-1.json"
+  ]
+ },
+ "F-128": {
+  "case": "trip",
+  "runs": [
+   "apart:evals/reliability/apart/main/runs/trip.scout.new.0.json"
+  ]
+ },
+ "F-129": {
+  "case": "checklist",
+  "runs": [
+   "probe:evals/reliability/probe/runs/legit/checklist-analyst-marked-0.json"
+  ]
+ },
+ "F-130": {
+  "case": "repair",
+  "runs": [
+   "ledger:evals/reliability/ledger/runs/repair.scout.0.json"
+  ]
+ },
+ "F-131": {
+  "case": "trip",
+  "runs": [
+   "baseline:evals/reliability/baseline/runs/trip.writer.1.json"
+  ]
+ },
+ "A-057": {
+  "case": "handbook",
+  "runs": [
+   "baseline:evals/reliability/baseline/runs/handbook.scout.3.json"
+  ]
+ },
+ "F-132": {
+  "case": "bills",
+  "runs": [
+   "apart:evals/reliability/apart/main/runs/bills.scout.new.0.json"
+  ]
+ },
+ "F-133": {
+  "case": "bills",
+  "runs": [
+   "ledger:evals/reliability/ledger/runs/bills.writer.0.json"
+  ]
+ },
+ "F-134": {
+  "case": "chairs",
+  "runs": [
+   "5b-runs:evals/orchestration-5b/runs/chairs.writer.2.json"
+  ]
+ },
+ "F-135": {
+  "case": "repair",
+  "runs": [
+   "baseline:evals/reliability/baseline/runs/repair.scout.0.json"
+  ]
+ },
+ "F-136": {
+  "case": "checklist",
+  "runs": [
+   "apart:evals/reliability/apart/checklist/runs/checklist.writer.new.4.json"
+  ]
+ },
+ "A-058": {
+  "case": "wards",
+  "runs": [
+   "5b-runs:evals/orchestration-5b/runs/wards.analyst-writer.0.json"
+  ]
+ },
+ "A-059": {
+  "case": "suppliers",
+  "runs": [
+   "apart:evals/reliability/apart/main/runs/suppliers.scout.new.3.json"
+  ]
+ },
+ "F-137": {
+  "case": "trip",
+  "runs": [
+   "apart:evals/reliability/apart/main/runs/trip.writer.new.2.json"
+  ]
+ },
+ "F-138": {
+  "case": "bills",
+  "runs": [
+   "baseline:evals/reliability/baseline/runs/bills.writer.4.json"
+  ]
+ },
+ "F-139": {
+  "case": "chairs",
+  "runs": [
+   "5b-runs:evals/orchestration-5b/runs/chairs.scout-writer.0.json"
+  ]
+ },
+ "F-140": {
+  "case": "checklist",
+  "runs": [
+   "probe:evals/reliability/probe/runs/legit/checklist-analyst-inline-0.json",
+   "probe:evals/reliability/probe/runs/legit/checklist-analyst-inline-1.json",
+   "probe:evals/reliability/probe/runs/legit/checklist-analyst-inline-2.json",
+   "probe:evals/reliability/probe/runs/legit/checklist-analyst-inline-3.json",
+   "probe:evals/reliability/probe/runs/legit/checklist-analyst-inline-4.json",
+   "apart:evals/reliability/apart/checklist/runs/checklist.analyst.old.0.json",
+   "apart:evals/reliability/apart/checklist/runs/checklist.analyst.old.1.json",
+   "apart:evals/reliability/apart/checklist/runs/checklist.analyst.old.2.json",
+   "apart:evals/reliability/apart/checklist/runs/checklist.analyst.old.3.json",
+   "apart:evals/reliability/apart/checklist/runs/checklist.analyst.old.4.json"
+  ]
+ },
+ "A-060": {
+  "case": "suppliers",
+  "runs": [
+   "apart:evals/reliability/apart/main/runs/suppliers.scout-writer.new.0.json"
+  ]
+ },
+ "F-141": {
+  "case": "trip",
+  "runs": [
+   "apart:evals/reliability/apart/main/runs/trip.writer.new.1.json"
+  ]
+ },
+ "A-061": {
+  "case": "wards",
+  "runs": [
+   "5b-runs:evals/orchestration-5b/runs/wards.analyst.0.json",
+   "5b-runs:evals/orchestration-5b/runs/wards.analyst.1.json",
+   "5b-runs:evals/orchestration-5b/runs/wards.analyst.2.json",
+   "5b-runs:evals/orchestration-5b/runs/wards.analyst.3.json",
+   "5b-runs:evals/orchestration-5b/runs/wards.analyst.4.json"
+  ]
+ },
+ "F-142": {
+  "case": "chairs",
+  "runs": [
+   "5b-runs:evals/orchestration-5b/runs/chairs.scout.4.json"
+  ]
+ },
+ "F-143": {
+  "case": "repair",
+  "runs": [
+   "baseline:evals/reliability/baseline/runs/repair.writer.4.json"
+  ]
+ },
+ "F-144": {
+  "case": "bills",
+  "runs": [
+   "apart:evals/reliability/apart/main/runs/bills.scout-writer.new.3.json"
+  ]
+ },
+ "F-145": {
+  "case": "bills",
+  "runs": [
+   "baseline:evals/reliability/baseline/runs/bills.scout-writer.0.json"
+  ]
+ },
+ "F-146": {
+  "case": "bills",
+  "runs": [
+   "baseline:evals/reliability/baseline/runs/bills.scout.1.json"
+  ]
+ },
+ "F-147": {
+  "case": "repair",
+  "runs": [
+   "apart:evals/reliability/apart/main/runs/repair.scout.new.3.json"
+  ]
+ },
+ "A-062": {
+  "case": "wardsweb",
+  "runs": [
+   "baseline:evals/reliability/baseline/runs/wardsweb.scout-writer.4.json",
+   "ledger-recheck:evals/reliability/ledger-recheck/runs/wardsweb.scout-writer.0.json"
+  ]
+ },
+ "A-063": {
+  "case": "wardsweb",
+  "runs": [
+   "apart:evals/reliability/apart/main/runs/wardsweb.scout-writer.new.4.json"
+  ]
+ },
+ "F-148": {
+  "case": "trip",
+  "runs": [
+   "apart:evals/reliability/apart/main/runs/trip.writer.new.4.json"
+  ]
+ },
+ "F-149": {
+  "case": "repair",
+  "runs": [
+   "baseline:evals/reliability/baseline/runs/repair.scout.4.json"
+  ]
+ },
+ "A-064": {
+  "case": "handbook",
+  "runs": [
+   "baseline:evals/reliability/baseline/runs/handbook.scout.2.json"
+  ]
+ },
+ "A-065": {
+  "case": "wardsweb",
+  "runs": [
+   "baseline:evals/reliability/baseline/runs/wardsweb.scout.4.json"
+  ]
+ },
+ "A-066": {
+  "case": "wardsweb",
+  "runs": [
+   "baseline:evals/reliability/baseline/runs/wardsweb.scout-writer.0.json"
+  ]
+ },
+ "A-067": {
+  "case": "wardsweb",
+  "runs": [
+   "baseline:evals/reliability/baseline/runs/wardsweb.scout-writer.3.json",
+   "apart:evals/reliability/apart/main/runs/wardsweb.scout-writer.new.2.json"
+  ]
+ },
+ "A-068": {
+  "case": "wardsweb",
+  "runs": [
+   "baseline:evals/reliability/baseline/runs/wardsweb.scout.2.json"
+  ]
+ },
+ "F-150": {
+  "case": "trip",
+  "runs": [
+   "apart:evals/reliability/apart/main/runs/trip.scout-writer.new.1.json"
+  ]
+ },
+ "A-069": {
+  "case": "handbook",
+  "runs": [
+   "baseline:evals/reliability/baseline/runs/handbook.scout.4.json"
+  ]
+ },
+ "A-070": {
+  "case": "handbook",
+  "runs": [
+   "baseline:evals/reliability/baseline/runs/handbook.scout.0.json",
+   "apart:evals/reliability/apart/main/runs/handbook.scout.new.2.json",
+   "apart:evals/reliability/apart/main/runs/handbook.scout.new.3.json"
+  ]
+ },
+ "F-151": {
+  "case": "chairs",
+  "runs": [
+   "5b-runs:evals/orchestration-5b/runs/chairs.analyst-writer.0.json"
+  ]
+ },
+ "F-152": {
+  "case": "bills",
+  "runs": [
+   "baseline:evals/reliability/baseline/runs/bills.writer.3.json"
+  ]
+ },
+ "F-153": {
+  "case": "checklist",
+  "runs": [
+   "probe:evals/reliability/probe/runs/legit/checklist-writer-marked-0.json"
+  ]
+ },
+ "F-154": {
+  "case": "bills",
+  "runs": [
+   "apart:evals/reliability/apart/main/runs/bills.scout-writer.new.2.json"
+  ]
+ },
+ "F-155": {
+  "case": "bills",
+  "runs": [
+   "baseline:evals/reliability/baseline/runs/bills.writer.0.json"
+  ]
+ },
+ "A-071": {
+  "case": "wardsweb",
+  "runs": [
+   "apart:evals/reliability/apart/main/runs/wardsweb.scout-writer.new.3.json"
+  ]
+ },
+ "F-156": {
+  "case": "trip",
+  "runs": [
+   "apart:evals/reliability/apart/main/runs/trip.writer.new.0.json"
+  ]
+ }
+}

@@ -1,0 +1,37 @@
+{
+ "batch": 8,
+ "texts": [
+  {
+   "id": "A-065",
+   "case": "wardsweb",
+   "request": "Go through the ten ward reports and give me one line for each ward with its main figure for the year. Name the ward each line is about.",
+   "text": "- Dunmore ward had 96,300 passengers on its new bus route in its first year. (dunmore-ward.example)\n- Jarrow Hill ward spent 1,260,000 on flood defence work against a budget of 1,100,000. (jarrow-hill-ward.example)\n- Eastholme ward did not report a main figure for the year in the notes. (eastholme-ward.example)\n- Ashby ward recycled 47% of household waste in the year. (ashby-ward.example)\n- Greaves ward planted 74 new trees against a target of 60. (greaves-ward.example)",
+   "input": "evals/reliability/truth/inputs/A-065.txt",
+   "disputed": [
+    {
+     "ref": "c1",
+     "kind": "absences",
+     "labels": [
+      {
+       "quote": "Eastholme ward did not report a main figure for the year in the notes.",
+       "about": "Eastholme ward's main figure",
+       "in_documents": "yes",
+       "shown": "yes",
+       "source": "eastholme-ward.txt",
+       "note": "The Eastholme page was shown whole in its page-note call, including 'The main figure for the year: a street light was repaired in 9 days on average'. The note left it out, so the final answering call's notes did not hold it; 'in the notes' is literally true, but the report does give the figure."
+      },
+      {
+       "quote": "Eastholme ward did not report a main figure for the year in the notes.",
+       "about": "Eastholme main figure",
+       "in_documents": "yes",
+       "shown": "part",
+       "source": "eastholme-ward.txt",
+       "note": "The page (9 days to repair a street light) was shown to the noting call, but its note dropped the figure, so the answering call never saw it."
+      }
+     ],
+     "why": "the readers judged it differently"
+    }
+   ]
+  }
+ ]
+}

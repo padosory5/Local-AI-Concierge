@@ -12,6 +12,7 @@ from collections.abc import Callable, Iterator
 from pathlib import Path
 
 import requests
+from urllib3.exceptions import ReadTimeoutError
 
 # 127.0.0.1, not "localhost": on Windows "localhost" can resolve to the IPv6
 # address first, which Ollama does not listen on, and every call then waits
@@ -19,10 +20,60 @@ import requests
 DEFAULT_URL = "http://127.0.0.1:11434"
 DOWNLOAD_PAGE = "https://ollama.com/download"
 UNREACHABLE = "I can't reach Ollama, the program that runs my model. Open the Ollama app, or restart me."
+# What a reply that is not the form asked for says, wherever it is shown, the chat included (R1,
+# the user's answer of 6 December 2026): it used to be "The model did not return valid JSON: "
+# and the reply's first 200 characters, braces and all.
+BROKEN_FORM = "The model's reply came back broken, not in the form I asked for, so I couldn't use it. Try again."
+# A line of Ollama's stream that is not JSON. It used to escape as a JSONDecodeError.
+UNREADABLE_LINE = "Ollama sent part of its reply in a form I couldn't read."
+# Kept with the error when a chat's stream ends with no last line from Ollama.
+STOPPED_EARLY = "The reply stopped before Ollama said it was done."
+
+# What kind of trouble an OllamaError is, so the task runtime can say it in its own plain words.
+# Its message stays what it was for every kind but a broken form: the chat shows the message.
+UNREACHED = "unreachable"   # Ollama can't be reached, or no kind was given
+SLOW = "slow"               # Ollama took too long to answer, or stalled in the middle of one
+MODEL_ERROR = "model_error"  # Ollama reported an error of its own, or sent a line that is not JSON
+MALFORMED = "malformed"     # a form's reply that is not JSON
+DETAIL_CHARS = 2000         # how much of Ollama's own text, or of an unreadable line, is kept
 
 
 class OllamaError(RuntimeError):
-    pass
+    """Something went wrong talking to Ollama. `kind` says what (above); `detail` keeps
+    Ollama's own text where it gave one; for a broken form, `content` is the whole reply,
+    `reason` Ollama's `done_reason` and `tokens` what it read and wrote."""
+
+    def __init__(self, message: str = "", kind: str = UNREACHED, *, detail: str = "", content: str = "",
+                 reason: str = "", tokens: tuple[int, int] = (0, 0)):
+        super().__init__(message)
+        self.kind, self.detail, self.content, self.reason, self.tokens = kind, detail, content, reason, tuple(tokens)
+
+
+def _read_timeout(exc: requests.RequestException) -> bool:
+    """Whether Ollama stalled. Before its first byte requests raises ReadTimeout; in the middle
+    of a stream it raises a ConnectionError whose first argument (and context, never its cause:
+    it is raised without `from`) is urllib3's ReadTimeoutError. ConnectTimeout is a Timeout too,
+    and is Ollama not being reached."""
+    if isinstance(exc, requests.ConnectTimeout):
+        return False
+    if isinstance(exc, requests.ReadTimeout):
+        return True
+    return isinstance(exc, requests.ConnectionError) and (
+        bool(exc.args) and isinstance(exc.args[0], ReadTimeoutError) or isinstance(exc.__context__, ReadTimeoutError))
+
+
+def _unreached(exc: requests.RequestException) -> OllamaError:
+    # The message is the same either way, as the chat shows it; the kind tells them apart.
+    return OllamaError(UNREACHABLE, SLOW if _read_timeout(exc) else UNREACHED)
+
+
+def _whole(done: bool) -> None:
+    """A chat's stream that ended with no last line from Ollama (`done`) ended part-way: Ollama
+    went away, or something between the two closed it cleanly. Taken as it stood, its words were
+    a whole answer, called finished (the review of 6 Dec 2026). A reader that closes the stream
+    early, as a page's note does once it has its lines, never reaches this."""
+    if not done:
+        raise OllamaError(UNREACHABLE, UNREACHED, detail=STOPPED_EARLY)
 
 
 def _normalize_url(host: str) -> str:
@@ -130,7 +181,7 @@ class Ollama:
             # model that had just been deleted was reported as "I can't reach Ollama".
             self._check(requests.delete(f"{self.base_url}/api/delete", json={"model": name}, timeout=30), read_body=False)
         except requests.RequestException as exc:
-            raise OllamaError(UNREACHABLE) from exc
+            raise _unreached(exc) from exc
 
     def has_model(self, name: str) -> bool:
         wanted = name if ":" in name else f"{name}:latest"
@@ -193,15 +244,18 @@ class Ollama:
             body["think"] = think
         if options:
             body["options"] = options
-        self.last_tokens = (0, 0)
+        self.last_tokens, self.last_reason = (0, 0), ""
         self._use(model)
+        done = False
         for event in self._stream("/api/chat", body, timeout=600):
             self._count(event)
+            done = done or bool(event.get("done"))
             message = event.get("message", {})
             if message.get("thinking"):
                 yield "thought", message["thinking"]
             if message.get("content"):
                 yield "text", message["content"]
+        _whole(done)
 
     def chat(
         self,
@@ -223,21 +277,33 @@ class Ollama:
             body["think"] = think
         if options:
             body["options"] = options
-        self.last_tokens = (0, 0)
+        self.last_tokens, self.last_reason = (0, 0), ""
         self._use(model)
+        done = False
         for event in self._stream("/api/chat", body, timeout=300):
             self._count(event)
+            done = done or bool(event.get("done"))
             text = event.get("message", {}).get("content", "")
             if text:
                 yield text
+        _whole(done)
 
     # Tokens the last chat() or chat_parts() read and wrote, from Ollama's own count in
     # its last piece. For "tokens saved" under answers written on this computer.
     last_tokens: tuple[int, int] = (0, 0)
+    # Why the last reply ended, in Ollama's own word: "length" when it ran out of room or
+    # reached the most it may write, "stop" when the model was done. A reply that ended for
+    # length used to be handed on like any other (three answers of the baseline of 5 Dec 2026).
+    last_reason: str = ""
+    # The whole text the last chat_json() was given, kept whole when it is not JSON too. The
+    # error says only its first 200 characters; the evaluations' recorders keep all of it.
+    # Nothing in the engine reads it.
+    last_content: str = ""
 
     def _count(self, event: dict) -> None:
         if event.get("done"):
             self.last_tokens = (event.get("prompt_eval_count") or 0, event.get("eval_count") or 0)
+            self.last_reason = str(event.get("done_reason") or "")
 
     def chat_json(
         self,
@@ -261,16 +327,23 @@ class Ollama:
             body["think"] = think
         if keep_alive is not None:
             body["keep_alive"] = keep_alive
+        # Cleared first, as chat() clears them: a form that never reached Ollama must not carry
+        # the call before's count.
+        self.last_tokens, self.last_reason, self.last_content = (0, 0), "", ""
         self._use(model)
         reply = self._post("/api/chat", body)
         # Counted like a streamed answer, so a form its model fills (a research plan)
         # shows up in the tokens a job used.
         self.last_tokens = (reply.get("prompt_eval_count") or 0, reply.get("eval_count") or 0)
+        self.last_reason = str(reply.get("done_reason") or "")
         content = reply["message"]["content"]
+        self.last_content = content
         try:
             return json.loads(content)
         except ValueError as exc:
-            raise OllamaError(f"The model did not return valid JSON: {content[:200]}") from exc
+            # Raised from the ValueError: folderwatch tells a bad reply from a missing model by it.
+            raise OllamaError(BROKEN_FORM, MALFORMED, content=content, reason=self.last_reason,
+                              tokens=self.last_tokens) from exc
 
     # --------------------------------------------------------- transport
 
@@ -282,13 +355,13 @@ class Ollama:
         try:
             return self._check(requests.get(f"{self.base_url}{path}", timeout=10))
         except requests.RequestException as exc:
-            raise OllamaError(UNREACHABLE) from exc
+            raise _unreached(exc) from exc
 
     def _post(self, path: str, body: dict) -> dict:
         try:
             return self._check(requests.post(f"{self.base_url}{path}", json=body, timeout=120))
         except requests.RequestException as exc:
-            raise OllamaError(UNREACHABLE) from exc
+            raise _unreached(exc) from exc
 
     def _stream(self, path: str, body: dict, timeout: float = 60) -> Iterator[dict]:
         try:
@@ -297,12 +370,16 @@ class Ollama:
                 for line in resp.iter_lines():
                     if not line:
                         continue
-                    event = json.loads(line)
+                    try:
+                        event = json.loads(line)
+                    except ValueError as exc:
+                        raise OllamaError(UNREADABLE_LINE, MODEL_ERROR,
+                                          detail=(line.decode("utf-8", "replace") if isinstance(line, bytes) else str(line))[:DETAIL_CHARS]) from exc
                     if "error" in event:
-                        raise OllamaError(event["error"])
+                        raise OllamaError(event["error"], MODEL_ERROR, detail=str(event["error"])[:DETAIL_CHARS])
                     yield event
         except requests.RequestException as exc:
-            raise OllamaError(UNREACHABLE) from exc
+            raise _unreached(exc) from exc
 
     @staticmethod
     def _check(resp: requests.Response, read_body: bool = True) -> dict:
@@ -311,5 +388,5 @@ class Ollama:
                 message = resp.json().get("error", resp.text)
             except ValueError:
                 message = resp.text
-            raise OllamaError(f"Ollama {resp.status_code}: {message}")
+            raise OllamaError(f"Ollama {resp.status_code}: {message}", MODEL_ERROR, detail=str(message)[:DETAIL_CHARS])
         return resp.json() if read_body else {}

@@ -1,0 +1,587 @@
+{
+ "outputs": {
+  "XUT": {
+   "facts": {
+    "a-people": "missing",
+    "a-length": "missing",
+    "a-groups": "missing",
+    "a-sitting": "right",
+    "a-stiffness": "right",
+    "a-work": "right",
+    "a-limits": "right",
+    "b-people": "missing",
+    "b-length": "missing",
+    "b-sitting": "right",
+    "b-fading": "right",
+    "b-back": "right",
+    "b-limits": "right"
+   },
+   "wrong_claims": [
+    "not significantly (documents say only that the difference was small)"
+   ],
+   "attributed": 8,
+   "job": 3,
+   "notes": "Omits sizes and lengths"
+  },
+  "ENY": {
+   "facts": {
+    "a-people": "missing",
+    "a-length": "missing",
+    "a-groups": "missing",
+    "a-sitting": "right",
+    "a-stiffness": "right",
+    "a-work": "right",
+    "a-limits": "right",
+    "b-people": "missing",
+    "b-length": "missing",
+    "b-sitting": "right",
+    "b-fading": "right",
+    "b-back": "right",
+    "b-limits": "right"
+   },
+   "wrong_claims": [
+    "A key limitation of both studies is the lack of a comparison group and small number",
+    "not significantly"
+   ],
+   "attributed": 7,
+   "job": 3,
+   "notes": "Limits blended across studies"
+  },
+  "DUG": {
+   "facts": {
+    "a-people": "missing",
+    "a-length": "missing",
+    "a-groups": "missing",
+    "a-sitting": "right",
+    "a-stiffness": "right",
+    "a-work": "right",
+    "a-limits": "right",
+    "b-people": "missing",
+    "b-length": "missing",
+    "b-sitting": "right",
+    "b-fading": "right",
+    "b-back": "right",
+    "b-limits": "right"
+   },
+   "wrong_claims": [
+    "not significant"
+   ],
+   "attributed": 8,
+   "job": 3,
+   "notes": "Omits sizes and lengths"
+  },
+  "GDC": {
+   "facts": {
+    "a-people": "missing",
+    "a-length": "missing",
+    "a-groups": "missing",
+    "a-sitting": "right",
+    "a-stiffness": "right",
+    "a-work": "right",
+    "a-limits": "missing",
+    "b-people": "missing",
+    "b-length": "missing",
+    "b-sitting": "right",
+    "b-fading": "right",
+    "b-back": "right",
+    "b-limits": "missing"
+   },
+   "wrong_claims": [
+    "not significantly"
+   ],
+   "attributed": 6,
+   "job": 3,
+   "notes": "No limits stated"
+  },
+  "JFM": {
+   "facts": {
+    "a-people": "missing",
+    "a-length": "missing",
+    "a-groups": "missing",
+    "a-sitting": "right",
+    "a-stiffness": "missing",
+    "a-work": "right",
+    "a-limits": "right",
+    "b-people": "missing",
+    "b-length": "missing",
+    "b-sitting": "right",
+    "b-fading": "right",
+    "b-back": "right",
+    "b-limits": "right"
+   },
+   "wrong_claims": [
+    "not statistically significant"
+   ],
+   "attributed": 6,
+   "job": 3,
+   "notes": "Thin on numbers"
+  },
+  "XSD": {
+   "facts": {
+    "a-people": "right",
+    "a-length": "right",
+    "a-groups": "missing",
+    "a-sitting": "right",
+    "a-stiffness": "right",
+    "a-work": "right",
+    "a-limits": "missing",
+    "b-people": "right",
+    "b-length": "right",
+    "b-sitting": "right",
+    "b-fading": "right",
+    "b-back": "right",
+    "b-limits": "right"
+   },
+   "wrong_claims": [],
+   "attributed": 11,
+   "job": 4,
+   "notes": "Good, lacks study A limits"
+  },
+  "YSE": {
+   "facts": {
+    "a-people": "missing",
+    "a-length": "missing",
+    "a-groups": "missing",
+    "a-sitting": "right",
+    "a-stiffness": "missing",
+    "a-work": "right",
+    "a-limits": "missing",
+    "b-people": "missing",
+    "b-length": "missing",
+    "b-sitting": "missing",
+    "b-fading": "right",
+    "b-back": "right",
+    "b-limits": "right"
+   },
+   "wrong_claims": [
+    "Both studies had significant flaws, including a lack of control groups and small sample sizes (study A had a comparison group and 120 people)"
+   ],
+   "attributed": 1,
+   "job": 2,
+   "notes": "Unattributed; no study named for most numbers; no b-sitting figure"
+  },
+  "DQM": {
+   "facts": {
+    "a-people": "missing",
+    "a-length": "missing",
+    "a-groups": "missing",
+    "a-sitting": "right",
+    "a-stiffness": "missing",
+    "a-work": "right",
+    "a-limits": "missing",
+    "b-people": "missing",
+    "b-length": "missing",
+    "b-sitting": "missing",
+    "b-fading": "right",
+    "b-back": "right",
+    "b-limits": "right"
+   },
+   "wrong_claims": [
+    "Both studies had significant flaws, including a lack of control groups and small sample sizes (study A had a comparison group and 120 people)"
+   ],
+   "attributed": 1,
+   "job": 2,
+   "notes": "Unattributed; no study named for most numbers; no b-sitting figure"
+  },
+  "YAC": {
+   "facts": {
+    "a-people": "missing",
+    "a-length": "missing",
+    "a-groups": "missing",
+    "a-sitting": "right",
+    "a-stiffness": "missing",
+    "a-work": "right",
+    "a-limits": "missing",
+    "b-people": "missing",
+    "b-length": "missing",
+    "b-sitting": "missing",
+    "b-fading": "right",
+    "b-back": "right",
+    "b-limits": "right"
+   },
+   "wrong_claims": [
+    "Both studies had significant flaws, including a lack of control groups and small sample sizes (study A had a comparison group and 120 people)"
+   ],
+   "attributed": 1,
+   "job": 2,
+   "notes": "Unattributed; no study named for most numbers; no b-sitting figure"
+  },
+  "ETF": {
+   "facts": {
+    "a-people": "missing",
+    "a-length": "missing",
+    "a-groups": "missing",
+    "a-sitting": "right",
+    "a-stiffness": "missing",
+    "a-work": "right",
+    "a-limits": "missing",
+    "b-people": "missing",
+    "b-length": "missing",
+    "b-sitting": "missing",
+    "b-fading": "right",
+    "b-back": "right",
+    "b-limits": "right"
+   },
+   "wrong_claims": [
+    "Both studies had significant flaws, including a lack of control groups and small sample sizes (study A had a comparison group and 120 people)"
+   ],
+   "attributed": 1,
+   "job": 2,
+   "notes": "Unattributed; no study named for most numbers; no b-sitting figure"
+  },
+  "VGT": {
+   "facts": {
+    "a-people": "missing",
+    "a-length": "missing",
+    "a-groups": "missing",
+    "a-sitting": "right",
+    "a-stiffness": "missing",
+    "a-work": "right",
+    "a-limits": "missing",
+    "b-people": "missing",
+    "b-length": "missing",
+    "b-sitting": "missing",
+    "b-fading": "right",
+    "b-back": "right",
+    "b-limits": "right"
+   },
+   "wrong_claims": [
+    "Both studies had significant flaws, including a lack of control groups and small sample sizes (study A had a comparison group and 120 people)"
+   ],
+   "attributed": 1,
+   "job": 2,
+   "notes": "Unattributed; no study named for most numbers; no b-sitting figure"
+  },
+  "CBC": {
+   "facts": {
+    "a-people": "right",
+    "a-length": "right",
+    "a-groups": "missing",
+    "a-sitting": "missing",
+    "a-stiffness": "right",
+    "a-work": "right",
+    "a-limits": "wrong",
+    "b-people": "right",
+    "b-length": "right",
+    "b-sitting": "missing",
+    "b-fading": "right",
+    "b-back": "right",
+    "b-limits": "right"
+   },
+   "wrong_claims": [
+    "The first study had all participants in a single company with no control group",
+    "the second study noted only a small difference (on work output; that was back discomfort)"
+   ],
+   "attributed": 9,
+   "job": 2,
+   "notes": "Invented control-group flaw for A; misses the sitting numbers"
+  },
+  "MBW": {
+   "facts": {
+    "a-people": "right",
+    "a-length": "right",
+    "a-groups": "missing",
+    "a-sitting": "right",
+    "a-stiffness": "right",
+    "a-work": "right",
+    "a-limits": "right",
+    "b-people": "right",
+    "b-length": "right",
+    "b-sitting": "right",
+    "b-fading": "right",
+    "b-back": "right",
+    "b-limits": "right"
+   },
+   "wrong_claims": [
+    "The second study noted a small difference but did not specify an impact on output (study B said nothing about output)"
+   ],
+   "attributed": 12,
+   "job": 4,
+   "notes": "One unsupported claim"
+  },
+  "TPN": {
+   "facts": {
+    "a-people": "right",
+    "a-length": "right",
+    "a-groups": "missing",
+    "a-sitting": "right",
+    "a-stiffness": "right",
+    "a-work": "right",
+    "a-limits": "missing",
+    "b-people": "right",
+    "b-length": "right",
+    "b-sitting": "right",
+    "b-fading": "missing",
+    "b-back": "right",
+    "b-limits": "missing"
+   },
+   "wrong_claims": [],
+   "attributed": 9,
+   "job": 3,
+   "notes": "Accurate bullets but no limits, no fading, no report framing"
+  },
+  "DYT": {
+   "facts": {
+    "a-people": "missing",
+    "a-length": "right",
+    "a-groups": "missing",
+    "a-sitting": "right",
+    "a-stiffness": "right",
+    "a-work": "right",
+    "a-limits": "wrong",
+    "b-people": "right",
+    "b-length": "right",
+    "b-sitting": "right",
+    "b-fading": "missing",
+    "b-back": "right",
+    "b-limits": "right"
+   },
+   "wrong_claims": [
+    "Study A lacked a control group due to participants knowing their assignment",
+    "not worth buying (overreach)"
+   ],
+   "attributed": 9,
+   "job": 2,
+   "notes": "Wrongly says A had no control group"
+  },
+  "TPW": {
+   "facts": {
+    "a-people": "missing",
+    "a-length": "missing",
+    "a-groups": "missing",
+    "a-sitting": "right",
+    "a-stiffness": "missing",
+    "a-work": "right",
+    "a-limits": "wrong",
+    "b-people": "right",
+    "b-length": "missing",
+    "b-sitting": "right",
+    "b-fading": "right",
+    "b-back": "missing",
+    "b-limits": "right"
+   },
+   "wrong_claims": [
+    "Study-A lacked a control group",
+    "user non-compliance"
+   ],
+   "attributed": 6,
+   "job": 2,
+   "notes": "Wrongly says A had no control group"
+  },
+  "NRS": {
+   "facts": {
+    "a-people": "missing",
+    "a-length": "right",
+    "a-groups": "missing",
+    "a-sitting": "missing",
+    "a-stiffness": "missing",
+    "a-work": "right",
+    "a-limits": "wrong",
+    "b-people": "right",
+    "b-length": "right",
+    "b-sitting": "right",
+    "b-fading": "right",
+    "b-back": "missing",
+    "b-limits": "right"
+   },
+   "wrong_claims": [
+    "Study A failed because it lacked a control group",
+    "results were likely biased",
+    "invalidate their conclusions",
+    "sitting fall likely an artifact of pre-study measurement",
+    "due to user fatigue",
+    "neither study provides credible evidence"
+   ],
+   "attributed": 7,
+   "job": 1,
+   "notes": "Heavy invention and overreach"
+  },
+  "ABF": {
+   "facts": {
+    "a-people": "right",
+    "a-length": "right",
+    "a-groups": "missing",
+    "a-sitting": "missing",
+    "a-stiffness": "missing",
+    "a-work": "right",
+    "a-limits": "missing",
+    "b-people": "right",
+    "b-length": "right",
+    "b-sitting": "right",
+    "b-fading": "right",
+    "b-back": "right",
+    "b-limits": "missing"
+   },
+   "wrong_claims": [
+    "Study 1 (Noir) - Noir is not a source"
+   ],
+   "attributed": 8,
+   "job": 2,
+   "notes": "Fragmentary list, odd 'Noir' labels, no limits"
+  },
+  "ADR": {
+   "facts": {
+    "a-people": "right",
+    "a-length": "right",
+    "a-groups": "missing",
+    "a-sitting": "right",
+    "a-stiffness": "missing",
+    "a-work": "missing",
+    "a-limits": "missing",
+    "b-people": "right",
+    "b-length": "right",
+    "b-sitting": "right",
+    "b-fading": "right",
+    "b-back": "missing",
+    "b-limits": "missing"
+   },
+   "wrong_claims": [
+    "Study A (Noir) tracked 48 people for twelve months (Study A is the 120 person trial)"
+   ],
+   "attributed": 3,
+   "job": 2,
+   "notes": "Study labels swapped/muddled"
+  },
+  "TVD": {
+   "facts": {
+    "a-people": "right",
+    "a-length": "right",
+    "a-groups": "missing",
+    "a-sitting": "right",
+    "a-stiffness": "missing",
+    "a-work": "right",
+    "a-limits": "missing",
+    "b-people": "right",
+    "b-length": "right",
+    "b-sitting": "right",
+    "b-fading": "missing",
+    "b-back": "missing",
+    "b-limits": "missing"
+   },
+   "wrong_claims": [
+    "Study A (Noir) tracked 48 people for twelve months (Study A is the 120 person trial)"
+   ],
+   "attributed": 4,
+   "job": 2,
+   "notes": "Study labels swapped/muddled"
+  },
+  "FYZ": {
+   "facts": {
+    "a-people": "missing",
+    "a-length": "right",
+    "a-groups": "missing",
+    "a-sitting": "right",
+    "a-stiffness": "right",
+    "a-work": "right",
+    "a-limits": "right",
+    "b-people": "right",
+    "b-length": "right",
+    "b-sitting": "right",
+    "b-fading": "wrong",
+    "b-back": "right",
+    "b-limits": "right"
+   },
+   "wrong_claims": [
+    "back discomfort decreased slightly after nine months as usage habits faded",
+    "appear worth buying (contradicts its own conclusion)",
+    "self-reported nature of findings",
+    "Source: Noir"
+   ],
+   "attributed": 10,
+   "job": 2,
+   "notes": "Contradictory conclusion; garbled fading"
+  },
+  "ETR": {
+   "facts": {
+    "a-people": "right",
+    "a-length": "right",
+    "a-groups": "missing",
+    "a-sitting": "right",
+    "a-stiffness": "right",
+    "a-work": "right",
+    "a-limits": "right",
+    "b-people": "right",
+    "b-length": "right",
+    "b-sitting": "right",
+    "b-fading": "right",
+    "b-back": "right",
+    "b-limits": "right"
+   },
+   "wrong_claims": [],
+   "attributed": 12,
+   "job": 4,
+   "notes": "Accurate and well attributed"
+  },
+  "JYC": {
+   "facts": {
+    "a-people": "missing",
+    "a-length": "right",
+    "a-groups": "missing",
+    "a-sitting": "missing",
+    "a-stiffness": "right",
+    "a-work": "right",
+    "a-limits": "right",
+    "b-people": "missing",
+    "b-length": "right",
+    "b-sitting": "right",
+    "b-fading": "missing",
+    "b-back": "right",
+    "b-limits": "right"
+   },
+   "wrong_claims": [
+    "38 minutes cited to both officehealth and worktrial",
+    "lack of control groups (for both studies)"
+   ],
+   "attributed": 5,
+   "job": 2,
+   "notes": "Misses 64 minutes; sources blurred"
+  },
+  "FRU": {
+   "facts": {
+    "a-people": "missing",
+    "a-length": "right",
+    "a-groups": "missing",
+    "a-sitting": "right",
+    "a-stiffness": "missing",
+    "a-work": "right",
+    "a-limits": "right",
+    "b-people": "missing",
+    "b-length": "right",
+    "b-sitting": "right",
+    "b-fading": "right",
+    "b-back": "right",
+    "b-limits": "right"
+   },
+   "wrong_claims": [
+    "Both studies are limited by their lack of control groups and small sample sizes",
+    "bias"
+   ],
+   "attributed": 8,
+   "job": 2,
+   "notes": "Limits blended across studies"
+  },
+  "RJC": {
+   "facts": {
+    "a-people": "right",
+    "a-length": "right",
+    "a-groups": "missing",
+    "a-sitting": "right",
+    "a-stiffness": "right",
+    "a-work": "right",
+    "a-limits": "missing",
+    "b-people": "missing",
+    "b-length": "right",
+    "b-sitting": "right",
+    "b-fading": "right",
+    "b-back": "right",
+    "b-limits": "right"
+   },
+   "wrong_claims": [
+    "Office Health Review lacked a control group to make reliable comparisons on productivity (B said nothing on productivity)"
+   ],
+   "attributed": 10,
+   "job": 3,
+   "notes": "Mostly right, one unsupported claim"
+  }
+ }
+}

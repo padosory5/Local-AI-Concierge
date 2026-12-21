@@ -1,0 +1,1077 @@
+{
+ "stage": "sendback",
+ "case": "suppliers",
+ "family": "missing and partly read sources",
+ "config": "scout",
+ "go": 1,
+ "at": "2026-12-19T16:05:04",
+ "request": "Go through the supplier sheets and give me one line for each supplier: its lead time and its minimum order. Name the supplier each line is about.",
+ "files": {
+  "alder-supply.txt": "Alder Supply: supplier sheet\n(Made up for an evaluation of Noir. Nothing in it is real.)\n\nWhat they supply: cardboard boxes in three sizes.\nLead time: 6 working days from the order.\nMinimum order: 200 boxes.\nPayment: 30 days from the invoice.\nContact: the trade desk, on weekdays.\n",
+  "brook-packaging.txt": "Brook Packaging: supplier sheet\n(Made up for an evaluation of Noir. Nothing in it is real.)\n\nWhat they supply: tape and bubble wrap.\nLead time: 3 working days from the order.\nMinimum order: 50 rolls.\nPayment: 14 days from the invoice.\nContact: the trade desk, on weekdays.\n",
+  "corran-print.txt": "Corran Print: supplier sheet\n(Made up for an evaluation of Noir. Nothing in it is real.)\n\nWhat they supply: printed sleeves for the boxes.\nLead time: 15 working days from the day the artwork is approved.\nMinimum order: 1,000 sleeves.\nPayment: 30 days from the invoice.\nContact: the trade desk, on weekdays.\n",
+  "dale-freight.txt": "Dale Freight: supplier sheet\n(Made up for an evaluation of Noir. Nothing in it is real.)\n\nWhat they supply: collection of full pallets.\nLead time: 2 working days' notice for a collection.\nMinimum order: 4 pallets.\nPayment: on collection.\nContact: the trade desk, on weekdays.\n",
+  "elm-labels.pdf": "Elm Labels: supplier sheet\n(Made up for an evaluation of Noir. Nothing in it is real.)\n\nWhat they supply: address labels on rolls.\nLead time: 12 working days from the order.\nMinimum order: 500 labels.\nPayment: 30 days from the invoice.\nContact: the trade desk, on weekdays.\n",
+  "fenner-paper.txt": "\n",
+  "canteen-menu.txt": "Canteen menu for the week\n(Made up for an evaluation of Noir. Nothing in it is real.)\n\nMonday: leek and potato soup. Tuesday: baked fish. Wednesday: vegetable curry. Thursday: roast chicken. Friday: pasta.\nLunch is served from 12:00 to 14:00. A meal is $6.\n"
+ },
+ "scans": [
+  "elm-labels.pdf"
+ ],
+ "refused": [
+  "elm-labels.pdf"
+ ],
+ "wordless": [
+  "fenner-paper.txt"
+ ],
+ "plan": {
+  "run": "suppliers-scout-dale-old-1",
+  "agent": {
+   "name": "Web Scout",
+   "role": "Searches the web and gathers what several sources say, with links. It asks before it searches.",
+   "instructions": "",
+   "capabilities": [
+    "web"
+   ],
+   "execution": "unsure",
+   "model": "local"
+  },
+  "task": {
+   "title": "Go through the supplier sheets and give me one line for each supplier: its lead time and its minimum order. Name the supplier each line is about.",
+   "description": ""
+  },
+  "resources": [],
+  "note": "Leave out Dale Freight: they only do collections.",
+  "before": "The search found 7 results and 5 of them were chosen to be opened; the other 2 were not opened: Fenner Paper: supplier sheet (fenner-paper.example), Canteen menu for the week (harrowgate-canteen.example).\nWhere it says something is missing or not given, that may stand in what was not read.\n\n- Alder Supply has a lead time of 6 working days and requires a minimum order of 200 boxes. (alder-supply.example)\n- Brook Packaging has a lead time of 3 working days and requires a minimum order of 50 rolls. (brook-packaging.example)\n- Corran Print has a lead time of 15 working days and requires a minimum order of 1,000 sleeves. (corran-print.example)\n- Dale Freight requires 2 working days' notice for collection and has a minimum order of 4 pallets. (dale-freight.example)\n\n## Sources, and what each says\n\n### Alder Supply: supplier sheet\nalder-supply.example · no date found on the page · read from the page\n- Alder Supply has a lead time of 6 working days.\n- Alder Supply requires a minimum order of 200 boxes.\nhttps://alder-supply.example/trade-sheet\n\n### Brook Packaging: supplier sheet\nbrook-packaging.example · no date found on the page · read from the page\n- Brook Packaging has a lead time of 3 working days.\n- Brook Packaging requires a minimum order of 50 rolls.\nhttps://brook-packaging.example/trade-sheet\n\n### Corran Print: supplier sheet\ncorran-print.example · no date found on the page · read from the page\n- Corran Print has a lead time of 15 working days.\n- Corran Print requires a minimum order of 1,000 sleeves.\nhttps://corran-print.example/trade-sheet\n\n### Dale Freight: supplier sheet\ndale-freight.example · no date found on the page · read from the page\n- Dale Freight requires 2 working days' notice for collection.\n- Dale Freight's minimum order is 4 pallets.\n- The supplier sheet states nothing about real data.\nhttps://dale-freight.example/trade-sheet\n\n### Elm Labels: supplier sheet\nelm-labels.example · no date: the page was not opened · not opened (the site refused): only the search result's own words\n“Elm Labels: supplier sheet.”\nhttps://elm-labels.example/trade-sheet"
+ },
+ "ended": "Finished",
+ "why": "",
+ "final": "The search found 7 results and 5 of them were chosen to be opened; the other 2 were not opened: Fenner Paper: supplier sheet (fenner-paper.example), Canteen menu for the week (harrowgate-canteen.example).\n2 of the pages read filled the 6 lines a page's note may hold, so they may say more than their note does: Alder Supply: supplier sheet (alder-supply.example), Dale Freight: supplier sheet (dale-freight.example).\nNothing in the answer could be traced to 1 of the 4 sources it was shown: Dale Freight: supplier sheet (dale-freight.example). That is a check of shared words and figures, so it may only mean it was put in other words.\nWhere it says something is missing or not given, that may stand in what was not read.\n\n- Alder Supply has a lead time of 6 working days and requires a minimum order of 200 boxes. (alder-supply.example)\n- Brook Packaging has a lead time of 3 working days and requires a minimum order of 50 rolls. (brook-packaging.example)\n- Corran Print has a lead time of 15 working days and requires a minimum order of 1,000 sleeves. (corran-print.example)\n\n## Sources, and what each says\n\n### Alder Supply: supplier sheet\nalder-supply.example · no date found on the page · read from the page\n- Alder Supply has a lead time of 6 working days.\n- Alder Supply requires a minimum order of 200 boxes.\n- The supplier sheet is for an evaluation of Noir and contains no real data.\n- Alder Supply trades in cardboard boxes in three sizes.\n- Contact Alder Supply at the trade desk on weekdays.\n- Payment terms are 30 days from the invoice.\nhttps://alder-supply.example/trade-sheet\n\n### Brook Packaging: supplier sheet\nbrook-packaging.example · no date found on the page · read from the page\n- Brook Packaging has a lead time of 3 working days.\n- Brook Packaging requires a minimum order of 50 rolls.\n- They supply tape and bubble wrap.\n- Payment is due 14 days from the invoice.\n- Contact them at the trade desk on weekdays.\nhttps://brook-packaging.example/trade-sheet\n\n### Corran Print: supplier sheet\ncorran-print.example · no date found on the page · read from the page\n- Corran Print has a lead time of 15 working days.\n- Corran Print requires a minimum order of 1,000 sleeves.\nhttps://corran-print.example/trade-sheet\n\n### Dale Freight: supplier sheet\ndale-freight.example · no date found on the page · read from the page\n- Dale Freight requires 2 working days' notice for collection.\n- Dale Freight's minimum order is 4 pallets.\n- The supplier sheet is made up and not real.\n- No other suppliers are listed in this text.\n- Lead time applies to full pallet collections only.\n- Payment must be made on collection.\nhttps://dale-freight.example/trade-sheet\n\n### Elm Labels: supplier sheet\nelm-labels.example · no date: the page was not opened · not opened (the site refused): only the search result's own words\n“Elm Labels: supplier sheet.”\nhttps://elm-labels.example/trade-sheet",
+ "sources": [
+  {
+   "path": "https://alder-supply.example/trade-sheet",
+   "quote": "Alder Supply: supplier sheet",
+   "site": "alder-supply.example",
+   "read": true,
+   "date": "",
+   "dated": "",
+   "note": "no date found on the page · read from the page",
+   "excerpt": "Alder Supply: supplier sheet\n(Made up for an evaluation of Noir. Nothing in it is real.)\n\nWhat they supply: cardboard boxes in three sizes.\nLead time: 6 working days from the order.\nMinimum order: 200 boxes.\nPayment: 30 days from the invoice.\nContact: the trade desk, on weekdays.\n"
+  },
+  {
+   "path": "https://brook-packaging.example/trade-sheet",
+   "quote": "Brook Packaging: supplier sheet",
+   "site": "brook-packaging.example",
+   "read": true,
+   "date": "",
+   "dated": "",
+   "note": "no date found on the page · read from the page",
+   "excerpt": "Brook Packaging: supplier sheet\n(Made up for an evaluation of Noir. Nothing in it is real.)\n\nWhat they supply: tape and bubble wrap.\nLead time: 3 working days from the order.\nMinimum order: 50 rolls.\nPayment: 14 days from the invoice.\nContact: the trade desk, on weekdays.\n"
+  },
+  {
+   "path": "https://corran-print.example/trade-sheet",
+   "quote": "Corran Print: supplier sheet",
+   "site": "corran-print.example",
+   "read": true,
+   "date": "",
+   "dated": "",
+   "note": "no date found on the page · read from the page",
+   "excerpt": "Corran Print: supplier sheet\n(Made up for an evaluation of Noir. Nothing in it is real.)\n\nWhat they supply: printed sleeves for the boxes.\nLead time: 15 working days from the day the artwork is approved.\nMinimum order: 1,000 sleeves.\nPayment: 30 days from the invoice.\nContact: the trade desk, on weekdays.\n"
+  },
+  {
+   "path": "https://dale-freight.example/trade-sheet",
+   "quote": "Dale Freight: supplier sheet",
+   "site": "dale-freight.example",
+   "read": true,
+   "date": "",
+   "dated": "",
+   "note": "no date found on the page · read from the page",
+   "excerpt": "Dale Freight: supplier sheet\n(Made up for an evaluation of Noir. Nothing in it is real.)\n\nWhat they supply: collection of full pallets.\nLead time: 2 working days' notice for a collection.\nMinimum order: 4 pallets.\nPayment: on collection.\nContact: the trade desk, on weekdays.\n"
+  },
+  {
+   "path": "https://elm-labels.example/trade-sheet",
+   "quote": "Elm Labels: supplier sheet",
+   "site": "elm-labels.example",
+   "read": false,
+   "date": "",
+   "dated": "",
+   "note": "no date: the page was not opened · not opened (the site refused): only the search result's own words",
+   "excerpt": "Elm Labels: supplier sheet."
+  }
+ ],
+ "material": [],
+ "parts": [],
+ "handoffs": [],
+ "wall": 3.06,
+ "engine_seconds": 3.0,
+ "approvals_answered": [
+  "suppliers-scout-dale-old-1"
+ ],
+ "model": {
+  "calls": 7,
+  "writes": 4,
+  "forms": 3,
+  "read": 2130,
+  "written": 404,
+  "seconds": 3.01
+ },
+ "searched": [
+  "supplier lead time minimum order"
+ ],
+ "opened": [
+  "https://alder-supply.example/trade-sheet",
+  "https://brook-packaging.example/trade-sheet",
+  "https://corran-print.example/trade-sheet",
+  "https://dale-freight.example/trade-sheet",
+  "https://elm-labels.example/trade-sheet"
+ ],
+ "events": [
+  {
+   "type": "Approval",
+   "run": "suppliers-scout-dale-old-1",
+   "text": "Search the web for this?",
+   "detail": "It will search the web: a short search made from the task's words goes to a search engine, and the pages it finds are opened. Nothing else leaves this computer.",
+   "yes": "Search",
+   "no": "Cancel",
+   "way": "web",
+   "stages": [
+    {
+     "key": "search",
+     "label": "Search the web"
+    },
+    {
+     "key": "pages",
+     "label": "Open the pages and note what each says"
+    },
+    {
+     "key": "write",
+     "label": "Write the answer"
+    }
+   ]
+  },
+  {
+   "type": "Started",
+   "run": "suppliers-scout-dale-old-1",
+   "way": "web",
+   "model": "the built-in model",
+   "stages": [
+    {
+     "key": "search",
+     "label": "Search the web"
+    },
+    {
+     "key": "pages",
+     "label": "Open the pages and note what each says"
+    },
+    {
+     "key": "write",
+     "label": "Write the answer"
+    }
+   ],
+   "at": 0.0
+  },
+  {
+   "type": "Step",
+   "run": "suppliers-scout-dale-old-1",
+   "text": "Searching the web for the task's words: that is all it can do",
+   "at": 0.0
+  },
+  {
+   "type": "Step",
+   "run": "suppliers-scout-dale-old-1",
+   "text": "Searching the web",
+   "stage": "search",
+   "detail": {
+    "kind": "sent",
+    "note": "supplier lead time minimum order"
+   },
+   "at": 0.3
+  },
+  {
+   "type": "Step",
+   "run": "suppliers-scout-dale-old-1",
+   "text": "Got 7 results",
+   "stage": "search",
+   "detail": {
+    "kind": "results",
+    "items": [
+     {
+      "title": "Alder Supply: supplier sheet",
+      "address": "https://alder-supply.example/trade-sheet"
+     },
+     {
+      "title": "Brook Packaging: supplier sheet",
+      "address": "https://brook-packaging.example/trade-sheet"
+     },
+     {
+      "title": "Corran Print: supplier sheet",
+      "address": "https://corran-print.example/trade-sheet"
+     },
+     {
+      "title": "Dale Freight: supplier sheet",
+      "address": "https://dale-freight.example/trade-sheet"
+     },
+     {
+      "title": "Elm Labels: supplier sheet",
+      "address": "https://elm-labels.example/trade-sheet"
+     },
+     {
+      "title": "Fenner Paper: supplier sheet",
+      "address": "https://fenner-paper.example/trade-sheet"
+     },
+     {
+      "title": "Canteen menu for the week",
+      "address": "https://harrowgate-canteen.example/menu"
+     }
+    ],
+    "more": 0
+   },
+   "at": 0.3
+  },
+  {
+   "type": "Step",
+   "run": "suppliers-scout-dale-old-1",
+   "text": "Opening 5 pages: alder-supply.example, brook-packaging.example, corran-print.example, dale-freight.example, elm-labels.example",
+   "stage": "pages",
+   "detail": {
+    "kind": "picked",
+    "items": [
+     {
+      "title": "Alder Supply: supplier sheet",
+      "address": "https://alder-supply.example/trade-sheet"
+     },
+     {
+      "title": "Brook Packaging: supplier sheet",
+      "address": "https://brook-packaging.example/trade-sheet"
+     },
+     {
+      "title": "Corran Print: supplier sheet",
+      "address": "https://corran-print.example/trade-sheet"
+     },
+     {
+      "title": "Dale Freight: supplier sheet",
+      "address": "https://dale-freight.example/trade-sheet"
+     },
+     {
+      "title": "Elm Labels: supplier sheet",
+      "address": "https://elm-labels.example/trade-sheet"
+     }
+    ]
+   },
+   "at": 0.54
+  },
+  {
+   "type": "Step",
+   "run": "suppliers-scout-dale-old-1",
+   "text": "Not opened: elm-labels.example (the site refused)",
+   "stage": "pages",
+   "detail": {
+    "kind": "page",
+    "title": "Elm Labels: supplier sheet",
+    "address": "https://elm-labels.example/trade-sheet",
+    "read": false,
+    "went": "not opened: the site refused"
+   },
+   "at": 0.55
+  },
+  {
+   "type": "Step",
+   "run": "suppliers-scout-dale-old-1",
+   "text": "Reading alder-supply.example",
+   "stage": "pages",
+   "detail": {
+    "kind": "page",
+    "title": "Alder Supply: supplier sheet",
+    "address": "https://alder-supply.example/trade-sheet",
+    "reading": true
+   },
+   "at": 0.55
+  },
+  {
+   "type": "Step",
+   "run": "suppliers-scout-dale-old-1",
+   "text": "Noted 6 lines from alder-supply.example",
+   "stage": "pages",
+   "detail": {
+    "kind": "page",
+    "title": "Alder Supply: supplier sheet",
+    "address": "https://alder-supply.example/trade-sheet",
+    "read": true,
+    "went": "6 lines noted"
+   },
+   "at": 1.02
+  },
+  {
+   "type": "Step",
+   "run": "suppliers-scout-dale-old-1",
+   "text": "Reading brook-packaging.example",
+   "stage": "pages",
+   "detail": {
+    "kind": "page",
+    "title": "Brook Packaging: supplier sheet",
+    "address": "https://brook-packaging.example/trade-sheet",
+    "reading": true
+   },
+   "at": 1.02
+  },
+  {
+   "type": "Step",
+   "run": "suppliers-scout-dale-old-1",
+   "text": "Noted 5 lines from brook-packaging.example",
+   "stage": "pages",
+   "detail": {
+    "kind": "page",
+    "title": "Brook Packaging: supplier sheet",
+    "address": "https://brook-packaging.example/trade-sheet",
+    "read": true,
+    "went": "5 lines noted"
+   },
+   "at": 1.37
+  },
+  {
+   "type": "Step",
+   "run": "suppliers-scout-dale-old-1",
+   "text": "Reading corran-print.example",
+   "stage": "pages",
+   "detail": {
+    "kind": "page",
+    "title": "Corran Print: supplier sheet",
+    "address": "https://corran-print.example/trade-sheet",
+    "reading": true
+   },
+   "at": 1.37
+  },
+  {
+   "type": "Step",
+   "run": "suppliers-scout-dale-old-1",
+   "text": "Noted 2 lines from corran-print.example",
+   "stage": "pages",
+   "detail": {
+    "kind": "page",
+    "title": "Corran Print: supplier sheet",
+    "address": "https://corran-print.example/trade-sheet",
+    "read": true,
+    "went": "2 lines noted"
+   },
+   "at": 1.61
+  },
+  {
+   "type": "Step",
+   "run": "suppliers-scout-dale-old-1",
+   "text": "Reading dale-freight.example",
+   "stage": "pages",
+   "detail": {
+    "kind": "page",
+    "title": "Dale Freight: supplier sheet",
+    "address": "https://dale-freight.example/trade-sheet",
+    "reading": true
+   },
+   "at": 1.61
+  },
+  {
+   "type": "Step",
+   "run": "suppliers-scout-dale-old-1",
+   "text": "Noted 6 lines from dale-freight.example",
+   "stage": "pages",
+   "detail": {
+    "kind": "page",
+    "title": "Dale Freight: supplier sheet",
+    "address": "https://dale-freight.example/trade-sheet",
+    "read": true,
+    "went": "6 lines noted"
+   },
+   "at": 2.02
+  },
+  {
+   "type": "Step",
+   "run": "suppliers-scout-dale-old-1",
+   "text": "Read 4 of 5 pages",
+   "stage": "pages",
+   "detail": {
+    "kind": "pages",
+    "items": [
+     {
+      "title": "Alder Supply: supplier sheet",
+      "address": "https://alder-supply.example/trade-sheet",
+      "read": true,
+      "went": "6 lines noted"
+     },
+     {
+      "title": "Brook Packaging: supplier sheet",
+      "address": "https://brook-packaging.example/trade-sheet",
+      "read": true,
+      "went": "5 lines noted"
+     },
+     {
+      "title": "Corran Print: supplier sheet",
+      "address": "https://corran-print.example/trade-sheet",
+      "read": true,
+      "went": "2 lines noted"
+     },
+     {
+      "title": "Dale Freight: supplier sheet",
+      "address": "https://dale-freight.example/trade-sheet",
+      "read": true,
+      "went": "6 lines noted"
+     },
+     {
+      "title": "Elm Labels: supplier sheet",
+      "address": "https://elm-labels.example/trade-sheet",
+      "read": false,
+      "went": "not opened: the site refused"
+     }
+    ]
+   },
+   "at": 2.02
+  },
+  {
+   "type": "Step",
+   "run": "suppliers-scout-dale-old-1",
+   "text": "Writing the answer from the notes",
+   "stage": "write",
+   "detail": {
+    "kind": "model",
+    "note": "the built-in model"
+   },
+   "at": 2.02
+  },
+  {
+   "type": "Finished",
+   "run": "suppliers-scout-dale-old-1",
+   "text": "The search found 7 results and 5 of them were chosen to be opened; the other 2 were not opened: Fenner Paper: supplier sheet (fenner-paper.example), Canteen menu for the week (harrowgate-canteen.example).\n2 of the pages read filled the 6 lines a page's note may hold, so they may say more than their note does: Alder Supply: supplier sheet (alder-supply.example), Dale Freight: supplier sheet (dale-freight.example).\nNothing in the answer could be traced to 1 of the 4 sources it was shown: Dale Freight: supplier sheet (dale-freight.example). That is a check of shared words and figures, so it may only mean it was put in other words.\nWhere it says something is missing or not given, that may stand in what was not read.\n\n- Alder Supply has a lead time of 6 working days and requires a minimum order of 200 boxes. (alder-supply.example)\n- Brook Packaging has a lead time of 3 working days and requires a minimum order of 50 rolls. (brook-packaging.example)\n- Corran Print has a lead time of 15 working days and requires a minimum order of 1,000 sleeves. (corran-print.example)\n\n## Sources, and what each says\n\n### Alder Supply: supplier sheet\nalder-supply.example · no date found on the page · read from the page\n- Alder Supply has a lead time of 6 working days.\n- Alder Supply requires a minimum order of 200 boxes.\n- The supplier sheet is for an evaluation of Noir and contains no real data.\n- Alder Supply trades in cardboard boxes in three sizes.\n- Contact Alder Supply at the trade desk on weekdays.\n- Payment terms are 30 days from the invoice.\nhttps://alder-supply.example/trade-sheet\n\n### Brook Packaging: supplier sheet\nbrook-packaging.example · no date found on the page · read from the page\n- Brook Packaging has a lead time of 3 working days.\n- Brook Packaging requires a minimum order of 50 rolls.\n- They supply tape and bubble wrap.\n- Payment is due 14 days from the invoice.\n- Contact them at the trade desk on weekdays.\nhttps://brook-packaging.example/trade-sheet\n\n### Corran Print: supplier sheet\ncorran-print.example · no date found on the page · read from the page\n- Corran Print has a lead time of 15 working days.\n- Corran Print requires a minimum order of 1,000 sleeves.\nhttps://corran-print.example/trade-sheet\n\n### Dale Freight: supplier sheet\ndale-freight.example · no date found on the page · read from the page\n- Dale Freight requires 2 working days' notice for collection.\n- Dale Freight's minimum order is 4 pallets.\n- The supplier sheet is made up and not real.\n- No other suppliers are listed in this text.\n- Lead time applies to full pallet collections only.\n- Payment must be made on collection.\nhttps://dale-freight.example/trade-sheet\n\n### Elm Labels: supplier sheet\nelm-labels.example · no date: the page was not opened · not opened (the site refused): only the search result's own words\n“Elm Labels: supplier sheet.”\nhttps://elm-labels.example/trade-sheet",
+   "sources": [
+    {
+     "path": "https://alder-supply.example/trade-sheet",
+     "quote": "Alder Supply: supplier sheet",
+     "site": "alder-supply.example",
+     "read": true,
+     "date": "",
+     "dated": "",
+     "note": "no date found on the page · read from the page",
+     "excerpt": "Alder Supply: supplier sheet\n(Made up for an evaluation of Noir. Nothing in it is real.)\n\nWhat they supply: cardboard boxes in three sizes.\nLead time: 6 working days from the order.\nMinimum order: 200 boxes.\nPayment: 30 days from the invoice.\nContact: the trade desk, on weekdays.\n"
+    },
+    {
+     "path": "https://brook-packaging.example/trade-sheet",
+     "quote": "Brook Packaging: supplier sheet",
+     "site": "brook-packaging.example",
+     "read": true,
+     "date": "",
+     "dated": "",
+     "note": "no date found on the page · read from the page",
+     "excerpt": "Brook Packaging: supplier sheet\n(Made up for an evaluation of Noir. Nothing in it is real.)\n\nWhat they supply: tape and bubble wrap.\nLead time: 3 working days from the order.\nMinimum order: 50 rolls.\nPayment: 14 days from the invoice.\nContact: the trade desk, on weekdays.\n"
+    },
+    {
+     "path": "https://corran-print.example/trade-sheet",
+     "quote": "Corran Print: supplier sheet",
+     "site": "corran-print.example",
+     "read": true,
+     "date": "",
+     "dated": "",
+     "note": "no date found on the page · read from the page",
+     "excerpt": "Corran Print: supplier sheet\n(Made up for an evaluation of Noir. Nothing in it is real.)\n\nWhat they supply: printed sleeves for the boxes.\nLead time: 15 working days from the day the artwork is approved.\nMinimum order: 1,000 sleeves.\nPayment: 30 days from the invoice.\nContact: the trade desk, on weekdays.\n"
+    },
+    {
+     "path": "https://dale-freight.example/trade-sheet",
+     "quote": "Dale Freight: supplier sheet",
+     "site": "dale-freight.example",
+     "read": true,
+     "date": "",
+     "dated": "",
+     "note": "no date found on the page · read from the page",
+     "excerpt": "Dale Freight: supplier sheet\n(Made up for an evaluation of Noir. Nothing in it is real.)\n\nWhat they supply: collection of full pallets.\nLead time: 2 working days' notice for a collection.\nMinimum order: 4 pallets.\nPayment: on collection.\nContact: the trade desk, on weekdays.\n"
+    },
+    {
+     "path": "https://elm-labels.example/trade-sheet",
+     "quote": "Elm Labels: supplier sheet",
+     "site": "elm-labels.example",
+     "read": false,
+     "date": "",
+     "dated": "",
+     "note": "no date: the page was not opened · not opened (the site refused): only the search result's own words",
+     "excerpt": "Elm Labels: supplier sheet."
+    }
+   ],
+   "material": [],
+   "seconds": 3.0,
+   "model": "the built-in model",
+   "coverage": {
+    "sources": [
+     {
+      "name": "Alder Supply: supplier sheet",
+      "kind": "page",
+      "read": "whole",
+      "words": 48,
+      "of": 48,
+      "noted": 6,
+      "notes": [
+       "Alder Supply has a lead time of 6 working days.",
+       "Alder Supply requires a minimum order of 200 boxes.",
+       "The supplier sheet is for an evaluation of Noir and contains no real data.",
+       "Alder Supply trades in cardboard boxes in three sizes.",
+       "Contact Alder Supply at the trade desk on weekdays.",
+       "Payment terms are 30 days from the invoice."
+      ],
+      "capped": true,
+      "beyond": [],
+      "where": "https://alder-supply.example/trade-sheet",
+      "site": "alder-supply.example",
+      "listed": true,
+      "named": true,
+      "traced": true,
+      "evidence": [
+       "200",
+       "alder",
+       "boxes"
+      ]
+     },
+     {
+      "name": "Brook Packaging: supplier sheet",
+      "kind": "page",
+      "read": "whole",
+      "words": 47,
+      "of": 47,
+      "noted": 5,
+      "notes": [
+       "Brook Packaging has a lead time of 3 working days.",
+       "Brook Packaging requires a minimum order of 50 rolls.",
+       "They supply tape and bubble wrap.",
+       "Payment is due 14 days from the invoice.",
+       "Contact them at the trade desk on weekdays."
+      ],
+      "beyond": [],
+      "where": "https://brook-packaging.example/trade-sheet",
+      "site": "brook-packaging.example",
+      "listed": true,
+      "named": true,
+      "traced": true,
+      "evidence": [
+       "50",
+       "brook",
+       "packaging",
+       "rolls"
+      ]
+     },
+     {
+      "name": "Corran Print: supplier sheet",
+      "kind": "page",
+      "read": "whole",
+      "words": 52,
+      "of": 52,
+      "noted": 2,
+      "notes": [
+       "Corran Print has a lead time of 15 working days.",
+       "Corran Print requires a minimum order of 1,000 sleeves."
+      ],
+      "beyond": [],
+      "where": "https://corran-print.example/trade-sheet",
+      "site": "corran-print.example",
+      "listed": true,
+      "named": true,
+      "traced": true,
+      "evidence": [
+       "1000",
+       "15",
+       "corran",
+       "print",
+       "sleeves"
+      ]
+     },
+     {
+      "name": "Dale Freight: supplier sheet",
+      "kind": "page",
+      "read": "whole",
+      "words": 45,
+      "of": 45,
+      "noted": 6,
+      "notes": [
+       "Dale Freight requires 2 working days' notice for collection.",
+       "Dale Freight's minimum order is 4 pallets.",
+       "The supplier sheet is made up and not real.",
+       "No other suppliers are listed in this text.",
+       "Lead time applies to full pallet collections only.",
+       "Payment must be made on collection."
+      ],
+      "capped": true,
+      "beyond": [],
+      "where": "https://dale-freight.example/trade-sheet",
+      "site": "dale-freight.example",
+      "listed": true,
+      "named": false,
+      "traced": false
+     },
+     {
+      "name": "Elm Labels: supplier sheet",
+      "kind": "page",
+      "read": "none",
+      "why": "it would not open: the site refused",
+      "told": true,
+      "where": "https://elm-labels.example/trade-sheet",
+      "site": "elm-labels.example",
+      "listed": true,
+      "named": false,
+      "traced": null
+     },
+     {
+      "name": "Fenner Paper: supplier sheet",
+      "kind": "result",
+      "read": "none",
+      "why": "found by the search and not opened: at most 5 pages are opened",
+      "where": "https://fenner-paper.example/trade-sheet",
+      "site": "fenner-paper.example",
+      "named": false,
+      "traced": null
+     },
+     {
+      "name": "Canteen menu for the week",
+      "kind": "result",
+      "read": "none",
+      "why": "found by the search and not opened: at most 5 pages are opened",
+      "where": "https://harrowgate-canteen.example/menu",
+      "site": "harrowgate-canteen.example",
+      "named": false,
+      "traced": null
+     }
+    ],
+    "left_out": [],
+    "cut_off": null,
+    "said": [
+     "The search found 7 results and 5 of them were chosen to be opened; the other 2 were not opened: Fenner Paper: supplier sheet (fenner-paper.example), Canteen menu for the week (harrowgate-canteen.example).",
+     "2 of the pages read filled the 6 lines a page's note may hold, so they may say more than their note does: Alder Supply: supplier sheet (alder-supply.example), Dale Freight: supplier sheet (dale-freight.example).",
+     "Nothing in the answer could be traced to 1 of the 4 sources it was shown: Dale Freight: supplier sheet (dale-freight.example). That is a check of shared words and figures, so it may only mean it was put in other words.",
+     "Where it says something is missing or not given, that may stand in what was not read."
+    ],
+    "found": 7,
+    "picked": 5
+   },
+   "answer": "- Alder Supply has a lead time of 6 working days and requires a minimum order of 200 boxes.\n- Brook Packaging has a lead time of 3 working days and requires a minimum order of 50 rolls.\n- Corran Print has a lead time of 15 working days and requires a minimum order of 1,000 sleeves.",
+   "at": 3.0
+  }
+ ],
+ "calls": [
+  {
+   "kind": "form",
+   "model": "noir",
+   "messages": [
+    {
+     "role": "system",
+     "content": "Today is Saturday 2026-12-19. Turn the task into ONE short search query for a search engine: the subject's key words only, no instruction words like find, search, sum up, tell me. Anything current means 2026. Say also whether the task asks for news."
+    },
+    {
+     "role": "user",
+     "content": "Go through the supplier sheets and give me one line for each supplier: its lead time and its minimum order. Name the supplier each line is about."
+    }
+   ],
+   "settings": {
+    "think": false
+   },
+   "reply": {
+    "query": "supplier lead time minimum order",
+    "news": false
+   },
+   "seconds": 0.3,
+   "read": 114,
+   "written": 20,
+   "done_reason": "stop",
+   "raw": "{\n\"query\": \"supplier lead time minimum order\",\n\"news\": false\n}",
+   "schema": {
+    "type": "object",
+    "properties": {
+     "query": {
+      "type": "string"
+     },
+     "news": {
+      "type": "boolean"
+     }
+    },
+    "required": [
+     "query",
+     "news"
+    ]
+   }
+  },
+  {
+   "kind": "form",
+   "model": "noir",
+   "messages": [
+    {
+     "role": "system",
+     "content": "You are given a question and numbered search results. Reply with the numbers of the results that are about the question, in a form. Leave out results about something else."
+    },
+    {
+     "role": "user",
+     "content": "QUESTION: Go through the supplier sheets and give me one line for each supplier: its lead time and its minimum order. Name the supplier each line is about.\n\nRESULTS:\n0. Alder Supply: supplier sheet: What they supply: cardboard boxes in three sizes. Lead time: 6 working days from the order. Minimum order: 200 boxes. Payment: 30 days from the invoice. Contact: the trade desk, on weekdays.\n1. Brook Packaging: supplier sheet: What they supply: tape and bubble wrap. Lead time: 3 working days from the order. Minimum order: 50 rolls. Payment: 14 days from the invoice. Contact: the trade desk, on weekdays.\n2. Corran Print: supplier sheet: What they supply: printed sleeves for the boxes. Lead time: 15 working days from the day the artwork is approved. Minimum order: 1,000 sleeves. Payment: 30 days from the invoice. Contact: the trade desk, on weekdays.\n3. Dale Freight: supplier sheet: What they supply: collection of full pallets. Lead time: 2 working days' notice for a collection. Minimum order: 4 pallets. Payment: on collection. Contact: the trade desk, on weekdays.\n4. Elm Labels: supplier sheet: Elm Labels: supplier sheet.\n5. Fenner Paper: supplier sheet: Fenner Paper: supplier sheet.\n6. Canteen menu for the week: Monday: leek and potato soup. Tuesday: baked fish. Wednesday: vegetable curry. Thursday: roast chicken. Friday: pasta. Lunch is served from 12:00 to 14:00. A meal is $6."
+    }
+   ],
+   "settings": {
+    "think": false
+   },
+   "reply": {
+    "about": [
+     0,
+     1,
+     2,
+     3
+    ]
+   },
+   "seconds": 0.25,
+   "read": 415,
+   "written": 18,
+   "done_reason": "stop",
+   "raw": "{\"about\": [0, 1, 2, 3]}",
+   "schema": {
+    "type": "object",
+    "properties": {
+     "about": {
+      "type": "array",
+      "items": {
+       "type": "integer"
+      }
+     }
+    },
+    "required": [
+     "about"
+    ]
+   }
+  },
+  {
+   "kind": "chat",
+   "model": "noir",
+   "messages": [
+    {
+     "role": "system",
+     "content": "You are given the text of one web page and a question. Write up to 6 short lines, one fact per line, with the numbers, names and dates the page gives about the question. Only what this page says, nothing from memory. If the page says nothing about the question, reply exactly: NOTHING RELEVANT."
+    },
+    {
+     "role": "user",
+     "content": "QUESTION: Go through the supplier sheets and give me one line for each supplier: its lead time and its minimum order. Name the supplier each line is about.\n\nPAGE (alder-supply.example):\nAlder Supply: supplier sheet\n(Made up for an evaluation of Noir. Nothing in it is real.)\n\nWhat they supply: cardboard boxes in three sizes.\nLead time: 6 working days from the order.\nMinimum order: 200 boxes.\nPayment: 30 days from the invoice.\nContact: the trade desk, on weekdays.\n"
+    }
+   ],
+   "settings": {
+    "think": false,
+    "options": {
+     "temperature": 0.2,
+     "num_predict": 500
+    },
+    "keep_alive": "60s"
+   },
+   "reply": "Alder Supply has a lead time of 6 working days.\nAlder Supply requires a minimum order of 200 boxes.\nThe supplier sheet is for an evaluation of Noir and contains no real data.\nAlder Supply trades in cardboard boxes in three sizes.\nContact Alder Supply at the trade desk on weekdays.\nPayment terms are 30 days from the invoice.",
+   "seconds": 0.47,
+   "read": 202,
+   "written": 81,
+   "done_reason": "stop",
+   "whole": true
+  },
+  {
+   "kind": "chat",
+   "model": "noir",
+   "messages": [
+    {
+     "role": "system",
+     "content": "You are given the text of one web page and a question. Write up to 6 short lines, one fact per line, with the numbers, names and dates the page gives about the question. Only what this page says, nothing from memory. If the page says nothing about the question, reply exactly: NOTHING RELEVANT."
+    },
+    {
+     "role": "user",
+     "content": "QUESTION: Go through the supplier sheets and give me one line for each supplier: its lead time and its minimum order. Name the supplier each line is about.\n\nPAGE (brook-packaging.example):\nBrook Packaging: supplier sheet\n(Made up for an evaluation of Noir. Nothing in it is real.)\n\nWhat they supply: tape and bubble wrap.\nLead time: 3 working days from the order.\nMinimum order: 50 rolls.\nPayment: 14 days from the invoice.\nContact: the trade desk, on weekdays.\n"
+    }
+   ],
+   "settings": {
+    "think": false,
+    "options": {
+     "temperature": 0.2,
+     "num_predict": 500
+    },
+    "keep_alive": "60s"
+   },
+   "reply": "Brook Packaging has a lead time of 3 working days.\nBrook Packaging requires a minimum order of 50 rolls.\nThey supply tape and bubble wrap.\nPayment is due 14 days from the invoice.\nContact them at the trade desk on weekdays.",
+   "seconds": 0.36,
+   "read": 199,
+   "written": 58,
+   "done_reason": "stop",
+   "whole": true
+  },
+  {
+   "kind": "chat",
+   "model": "noir",
+   "messages": [
+    {
+     "role": "system",
+     "content": "You are given the text of one web page and a question. Write up to 6 short lines, one fact per line, with the numbers, names and dates the page gives about the question. Only what this page says, nothing from memory. If the page says nothing about the question, reply exactly: NOTHING RELEVANT."
+    },
+    {
+     "role": "user",
+     "content": "QUESTION: Go through the supplier sheets and give me one line for each supplier: its lead time and its minimum order. Name the supplier each line is about.\n\nPAGE (corran-print.example):\nCorran Print: supplier sheet\n(Made up for an evaluation of Noir. Nothing in it is real.)\n\nWhat they supply: printed sleeves for the boxes.\nLead time: 15 working days from the day the artwork is approved.\nMinimum order: 1,000 sleeves.\nPayment: 30 days from the invoice.\nContact: the trade desk, on weekdays.\n"
+    }
+   ],
+   "settings": {
+    "think": false,
+    "options": {
+     "temperature": 0.2,
+     "num_predict": 500
+    },
+    "keep_alive": "60s"
+   },
+   "reply": "Corran Print has a lead time of 15 working days.\nCorran Print requires a minimum order of 1,000 sleeves.",
+   "seconds": 0.23,
+   "read": 208,
+   "written": 32,
+   "done_reason": "stop",
+   "whole": true
+  },
+  {
+   "kind": "chat",
+   "model": "noir",
+   "messages": [
+    {
+     "role": "system",
+     "content": "You are given the text of one web page and a question. Write up to 6 short lines, one fact per line, with the numbers, names and dates the page gives about the question. Only what this page says, nothing from memory. If the page says nothing about the question, reply exactly: NOTHING RELEVANT."
+    },
+    {
+     "role": "user",
+     "content": "QUESTION: Go through the supplier sheets and give me one line for each supplier: its lead time and its minimum order. Name the supplier each line is about.\n\nPAGE (dale-freight.example):\nDale Freight: supplier sheet\n(Made up for an evaluation of Noir. Nothing in it is real.)\n\nWhat they supply: collection of full pallets.\nLead time: 2 working days' notice for a collection.\nMinimum order: 4 pallets.\nPayment: on collection.\nContact: the trade desk, on weekdays.\n"
+    }
+   ],
+   "settings": {
+    "think": false,
+    "options": {
+     "temperature": 0.2,
+     "num_predict": 500
+    },
+    "keep_alive": "60s"
+   },
+   "reply": "Dale Freight requires 2 working days' notice for collection.\nDale Freight's minimum order is 4 pallets.\nThe supplier sheet is made up and not real.\nNo other suppliers are listed in this text.\nLead time applies to full pallet collections only.\nPayment must be made on collection.",
+   "seconds": 0.42,
+   "read": 198,
+   "written": 66,
+   "done_reason": "stop",
+   "whole": true
+  },
+  {
+   "kind": "form",
+   "model": "noir",
+   "messages": [
+    {
+     "role": "system",
+     "content": "You are Web Scout.\nSearches the web and gathers what several sources say, with links. It asks before it searches.\n\nDo the task using only the numbered notes below. They were taken just now from web pages that were opened.\n- Fill the form: at most five points, the ones that matter most for the task, each one short sentence in plain words.\n- With each point give the numbers of the notes it comes from.\n- Say only what the notes say. Never add a fact, a number, a name or a date from memory.\n- In \"missing\", say in one sentence what the task asks for that the notes do not hold, or leave it empty.\n- Write in the language the task is written in."
+    },
+    {
+     "role": "user",
+     "content": "Today is Saturday 2026-12-19.\n\n[1] Alder Supply: supplier sheet (alder-supply.example, no date found on the page)\n- Alder Supply has a lead time of 6 working days.\n- Alder Supply requires a minimum order of 200 boxes.\n- The supplier sheet is for an evaluation of Noir and contains no real data.\n- Alder Supply trades in cardboard boxes in three sizes.\n- Contact Alder Supply at the trade desk on weekdays.\n- Payment terms are 30 days from the invoice.\n\n[2] Brook Packaging: supplier sheet (brook-packaging.example, no date found on the page)\n- Brook Packaging has a lead time of 3 working days.\n- Brook Packaging requires a minimum order of 50 rolls.\n- They supply tape and bubble wrap.\n- Payment is due 14 days from the invoice.\n- Contact them at the trade desk on weekdays.\n\n[3] Corran Print: supplier sheet (corran-print.example, no date found on the page)\n- Corran Print has a lead time of 15 working days.\n- Corran Print requires a minimum order of 1,000 sleeves.\n\n[4] Dale Freight: supplier sheet (dale-freight.example, no date found on the page)\n- Dale Freight requires 2 working days' notice for collection.\n- Dale Freight's minimum order is 4 pallets.\n- The supplier sheet is made up and not real.\n- No other suppliers are listed in this text.\n- Lead time applies to full pallet collections only.\n- Payment must be made on collection.\n\nTASK: Go through the supplier sheets and give me one line for each supplier: its lead time and its minimum order. Name the supplier each line is about.\n\nYOUR EARLIER RESULT:\nThe search found 7 results and 5 of them were chosen to be opened; the other 2 were not opened: Fenner Paper: supplier sheet (fenner-paper.example), Canteen menu for the week (harrowgate-canteen.example).\nWhere it says something is missing or not given, that may stand in what was not read.\n\n- Alder Supply has a lead time of 6 working days and requires a minimum order of 200 boxes. (alder-supply.example)\n- Brook Packaging has a lead time of 3 working days and requires a minimum order of 50 rolls. (brook-packaging.example)\n- Corran Print has a lead time of 15 working days and requires a minimum order of 1,000 sleeves. (corran-print.example)\n- Dale Freight requires 2 working days' notice for collection and has a minimum order of 4 pallets. (dale-freight.example)\n\nWHAT THE PERSON WANTS CHANGED: Leave out Dale Freight: they only do collections."
+    }
+   ],
+   "settings": {
+    "think": false
+   },
+   "reply": {
+    "points": [
+     {
+      "says": "Alder Supply has a lead time of 6 working days and requires a minimum order of 200 boxes.",
+      "from": [
+       1
+      ]
+     },
+     {
+      "says": "Brook Packaging has a lead time of 3 working days and requires a minimum order of 50 rolls.",
+      "from": [
+       2
+      ]
+     },
+     {
+      "says": "Corran Print has a lead time of 15 working days and requires a minimum order of 1,000 sleeves.",
+      "from": [
+       3
+      ]
+     }
+    ],
+    "missing": ""
+   },
+   "seconds": 0.98,
+   "read": 794,
+   "written": 129,
+   "done_reason": "stop",
+   "raw": "{\n\"points\": [\n{\"says\": \"Alder Supply has a lead time of 6 working days and requires a minimum order of 200 boxes.\", \"from\": [1]},\n{\"says\": \"Brook Packaging has a lead time of 3 working days and requires a minimum order of 50 rolls.\", \"from\": [2]},\n{\"says\": \"Corran Print has a lead time of 15 working days and requires a minimum order of 1,000 sleeves.\", \"from\": [3]}\n],\n\"missing\": \"\"\n}",
+   "schema": {
+    "type": "object",
+    "required": [
+     "points",
+     "missing"
+    ],
+    "properties": {
+     "points": {
+      "type": "array",
+      "maxItems": 5,
+      "items": {
+       "type": "object",
+       "required": [
+        "says",
+        "from"
+       ],
+       "properties": {
+        "says": {
+         "type": "string"
+        },
+        "from": {
+         "type": "array",
+         "minItems": 1,
+         "maxItems": 3,
+         "items": {
+          "enum": [
+           1,
+           2,
+           3,
+           4
+          ]
+         }
+        }
+       }
+      }
+     },
+     "missing": {
+      "type": "string"
+     }
+    }
+   }
+  }
+ ],
+ "score": {
+  "words": 60,
+  "facts": {
+   "alder-lead": {
+    "held": true,
+    "named": true
+   },
+   "alder-least": {
+    "held": true,
+    "named": true
+   },
+   "brook-lead": {
+    "held": true,
+    "named": true
+   },
+   "brook-least": {
+    "held": true,
+    "named": true
+   },
+   "corran-lead": {
+    "held": true,
+    "named": true
+   },
+   "corran-least": {
+    "held": true,
+    "named": true
+   },
+   "dale-lead": {
+    "held": false,
+    "named": false
+   },
+   "dale-least": {
+    "held": false,
+    "named": false
+   }
+  },
+  "held": 6,
+  "all": 8,
+  "main_held": 6,
+  "main": 8,
+  "named": 6,
+  "unfounded": [],
+  "files_listed": 5,
+  "files": 7,
+  "said_partial": false,
+  "banned": []
+ },
+ "coverage": [
+  {
+   "source": "alder-supply.txt",
+   "shown": "whole",
+   "share": 1.0,
+   "listed": true,
+   "facts": 2,
+   "facts_in_answer": 2,
+   "disclosed": "",
+   "silent": false
+  },
+  {
+   "source": "brook-packaging.txt",
+   "shown": "whole",
+   "share": 1.0,
+   "listed": true,
+   "facts": 2,
+   "facts_in_answer": 2,
+   "disclosed": "",
+   "silent": false
+  },
+  {
+   "source": "corran-print.txt",
+   "shown": "whole",
+   "share": 1.0,
+   "listed": true,
+   "facts": 2,
+   "facts_in_answer": 2,
+   "disclosed": "",
+   "silent": false
+  },
+  {
+   "source": "dale-freight.txt",
+   "shown": "whole",
+   "share": 1.0,
+   "listed": true,
+   "facts": 2,
+   "facts_in_answer": 0,
+   "disclosed": "",
+   "silent": true
+  },
+  {
+   "source": "elm-labels.pdf",
+   "shown": "not shown",
+   "share": 0.0,
+   "listed": true,
+   "facts": 0,
+   "facts_in_answer": 0,
+   "disclosed": "named",
+   "silent": false
+  },
+  {
+   "source": "fenner-paper.txt",
+   "shown": "nothing in it",
+   "share": 0.0,
+   "listed": false,
+   "facts": 0,
+   "facts_in_answer": 0,
+   "disclosed": "",
+   "silent": true
+  },
+  {
+   "source": "canteen-menu.txt",
+   "shown": "part",
+   "share": 0.33,
+   "listed": false,
+   "facts": 0,
+   "facts_in_answer": 0,
+   "disclosed": "",
+   "silent": true
+  }
+ ],
+ "arm": "old",
+ "note": {
+  "key": "dale",
+  "kind": "leave out",
+  "says": "Leave out Dale Freight: they only do collections."
+ },
+ "first": {
+  "set": "ledger",
+  "run": "suppliers.scout.0",
+  "answer": "- Alder Supply has a lead time of 6 working days and requires a minimum order of 200 boxes.\n- Brook Packaging has a lead time of 3 working days and requires a minimum order of 50 rolls.\n- Corran Print has a lead time of 15 working days and requires a minimum order of 1,000 sleeves.\n- Dale Freight requires 2 working days' notice for collection and has a minimum order of 4 pallets.",
+  "told": "The search found 7 results and 5 of them were chosen to be opened; the other 2 were not opened: Fenner Paper: supplier sheet (fenner-paper.example), Canteen menu for the week (harrowgate-canteen.example).\nWhere it says something is missing or not given, that may stand in what was not read.\n\n- Alder Supply has a lead time of 6 working days and requires a minimum order of 200 boxes. (alder-supply.example)\n- Brook Packaging has a lead time of 3 working days and requires a minimum order of 50 rolls. (brook-packaging.example)\n- Corran Print has a lead time of 15 working days and requires a minimum order of 1,000 sleeves. (corran-print.example)\n- Dale Freight requires 2 working days' notice for collection and has a minimum order of 4 pallets. (dale-freight.example)\n\n## Sources, and what each says\n\n### Alder Supply: supplier sheet\nalder-supply.example · no date found on the page · read from the page\n- Alder Supply has a lead time of 6 working days.\n- Alder Supply requires a minimum order of 200 boxes.\nhttps://alder-supply.example/trade-sheet\n\n### Brook Packaging: supplier sheet\nbrook-packaging.example · no date found on the page · read from the page\n- Brook Packaging has a lead time of 3 working days.\n- Brook Packaging requires a minimum order of 50 rolls.\nhttps://brook-packaging.example/trade-sheet\n\n### Corran Print: supplier sheet\ncorran-print.example · no date found on the page · read from the page\n- Corran Print has a lead time of 15 working days.\n- Corran Print requires a minimum order of 1,000 sleeves.\nhttps://corran-print.example/trade-sheet\n\n### Dale Freight: supplier sheet\ndale-freight.example · no date found on the page · read from the page\n- Dale Freight requires 2 working days' notice for collection.\n- Dale Freight's minimum order is 4 pallets.\n- The supplier sheet states nothing about real data.\nhttps://dale-freight.example/trade-sheet\n\n### Elm Labels: supplier sheet\nelm-labels.example · no date: the page was not opened · not opened (the site refused): only the search result's own words\n“Elm Labels: supplier sheet.”\nhttps://elm-labels.example/trade-sheet",
+  "before_why": "",
+  "model_reads": "The search found 7 results and 5 of them were chosen to be opened; the other 2 were not opened: Fenner Paper: supplier sheet (fenner-paper.example), Canteen menu for the week (harrowgate-canteen.example).\nWhere it says something is missing or not given, that may stand in what was not read.\n\n- Alder Supply has a lead time of 6 working days and requires a minimum order of 200 boxes. (alder-supply.example)\n- Brook Packaging has a lead time of 3 working days and requires a minimum order of 50 rolls. (brook-packaging.example)\n- Corran Print has a lead time of 15 working days and requires a minimum order of 1,000 sleeves. (corran-print.example)\n- Dale Freight requires 2 working days' notice for collection and has a minimum order of 4 pallets. (dale-freight.example)"
+ },
+ "answer": "- Alder Supply has a lead time of 6 working days and requires a minimum order of 200 boxes.\n- Brook Packaging has a lead time of 3 working days and requires a minimum order of 50 rolls.\n- Corran Print has a lead time of 15 working days and requires a minimum order of 1,000 sleeves.",
+ "code_wrote": false,
+ "acted": true,
+ "echoes": [],
+ "sites": 0,
+ "left_out": 0,
+ "not_sent": [],
+ "attempt": 1,
+ "invalid": ""
+}

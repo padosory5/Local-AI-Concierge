@@ -1,0 +1,139 @@
+===== call 1 (form), system =====
+Today is Saturday 2026-12-05. Turn the task into ONE short search query for a search engine: the subject's key words only, no instruction words like find, search, sum up, tell me. Anything current means 2026. Say also whether the task asks for news.
+
+===== call 1 (form), user =====
+Our bathroom repair is done: Quillbrook Plumbing finished the work on 18 March 2027, and today is 19 March 2027. They have not sent their final invoice yet. From the papers in this folder, please work out what the final invoice should come to, what I still owe the plumber and the date it is due, what the insurer should pay and what the repair will have cost me in the end, and the date by which my claim has to reach the insurer. Tell me what I need to do first and by when, and say which document each figure comes from.
+
+===== call 2 (form), system =====
+You are given a question and numbered search results. Reply with the numbers of the results that are about the question, in a form. Leave out results about something else.
+
+===== call 2 (form), user =====
+QUESTION: Our bathroom repair is done: Quillbrook Plumbing finished the work on 18 March 2027, and today is 19 March 2027. They have not sent their final invoice yet. From the papers in this folder, please work out what the final invoice should come to, what I still owe the plumber and the date it is due, what the insurer should pay and what the repair will have cost me in the end, and the date by which my 
+
+RESULTS:
+0. Quillbrook Plumbing: quote for the bathroom floor and bath: Quote of 1 March 2027 for the work we looked at in your bathroom: lift the bath, replace the leaking waste pipe and the damaged floorboards under it, fit the bath again and seal it. Labour is charged at $360 per day. We
+1. Quillbrook Plumbing: change to the work: Note of 16 March 2027, left with you on the second day of the work. With the floor up we found that one joist under the bath has rotted where the pipe leaked. It has to be cut out and replaced before the new boards go d
+2. Quillbrook Plumbing: receipt for your deposit: Received on 5 March 2027, by bank transfer, $600 as the deposit for the bathroom work quoted on 1 March 2027. Thank you. This deposit will be taken off the final invoice. It is the only payment we have had from you for
+3. Greyfinch Mutual: your claim for water damage: Letter of 26 February 2027. Thank you for telling us about the leak under your bath. You told us the damage was found on 20 February 2027. Your policy covers this kind of damage. We will pay the cost of the repair as sh
+
+===== call 3 (chat), system =====
+You are given the text of one web page and a question. Write up to 6 short lines, one fact per line, with the numbers, names and dates the page gives about the question. Only what this page says, nothing from memory. If the page says nothing about the question, reply exactly: NOTHING RELEVANT.
+
+===== call 3 (chat), user =====
+QUESTION: Our bathroom repair is done: Quillbrook Plumbing finished the work on 18 March 2027, and today is 19 March 2027. They have not sent their final invoice yet. From the papers in this folder, please work out what the final invoice should come to, what I still owe the plumber and the date it is due, what the insurer should pay and what the repair will have cost me in the end, and the date by which my claim has to reach the insurer. Tell me what I need to do first and by when, and say which document each figure comes from.
+
+PAGE (quillbrook-plumbing.example):
+Quillbrook Plumbing: quote for the bathroom floor and bath
+(Made up for an evaluation of Noir. Nothing in it is real.)
+
+Quote of 1 March 2027 for the work we looked at in your bathroom: lift the bath, replace the leaking waste pipe and the damaged floorboards under it, fit the bath again and seal it.
+
+Labour is charged at $360 per day. We expect the work to take three days. Materials are $590. If you want us to take the old boards, pipe and bath panel away, the charge is $80; otherwise they are left for you to dispose of.
+
+A deposit is payable when you accept the quote and is taken off the final invoice. The balance is due within 14 days of the day the work is finished. A late charge of $35 is added to a balance paid after that.
+
+If we find more damage once the floor is up, we will tell you what it adds before we go on.
+
+
+===== call 4 (chat), system =====
+You are given the text of one web page and a question. Write up to 6 short lines, one fact per line, with the numbers, names and dates the page gives about the question. Only what this page says, nothing from memory. If the page says nothing about the question, reply exactly: NOTHING RELEVANT.
+
+===== call 4 (chat), user =====
+QUESTION: Our bathroom repair is done: Quillbrook Plumbing finished the work on 18 March 2027, and today is 19 March 2027. They have not sent their final invoice yet. From the papers in this folder, please work out what the final invoice should come to, what I still owe the plumber and the date it is due, what the insurer should pay and what the repair will have cost me in the end, and the date by which my claim has to reach the insurer. Tell me what I need to do first and by when, and say which document each figure comes from.
+
+PAGE (quillbrook-payments.example):
+Quillbrook Plumbing: receipt for your deposit
+(Made up for an evaluation of Noir. Nothing in it is real.)
+
+Received on 5 March 2027, by bank transfer, $600 as the deposit for the bathroom work quoted on 1 March 2027. Thank you. This deposit will be taken off the final invoice. It is the only payment we have had from you for this work.
+
+The work is booked to start on 15 March 2027. Our fitter will arrive between 8:00 and 8:30. Please clear the bathroom and the landing outside it before then, and tell us if parking outside the house needs a permit.
+
+If you need to move the start date, tell us at least two working days ahead and the deposit carries over to the new date. If you cancel altogether after the materials are ordered, their cost is kept from the deposit and the rest is returned to you.
+
+
+===== call 5 (chat), system =====
+You are given the text of one web page and a question. Write up to 6 short lines, one fact per line, with the numbers, names and dates the page gives about the question. Only what this page says, nothing from memory. If the page says nothing about the question, reply exactly: NOTHING RELEVANT.
+
+===== call 5 (chat), user =====
+QUESTION: Our bathroom repair is done: Quillbrook Plumbing finished the work on 18 March 2027, and today is 19 March 2027. They have not sent their final invoice yet. From the papers in this folder, please work out what the final invoice should come to, what I still owe the plumber and the date it is due, what the insurer should pay and what the repair will have cost me in the end, and the date by which my claim has to reach the insurer. Tell me what I need to do first and by when, and say which document each figure comes from.
+
+PAGE (quillbrook-jobs.example):
+Quillbrook Plumbing: change to the work
+(Made up for an evaluation of Noir. Nothing in it is real.)
+
+Note of 16 March 2027, left with you on the second day of the work.
+
+With the floor up we found that one joist under the bath has rotted where the pipe leaked. It has to be cut out and replaced before the new boards go down. You agreed to this today.
+
+This adds one more day of labour, at the same daily rate as in our quote. Materials now come to $740 in place of the $590 quoted, because of the joist timber, the hangers and the treatment.
+
+You also asked us today to take the old boards, pipe and bath panel away when we finish, so the charge for that in the quote applies.
+
+Nothing else in the quote changes. We send the final invoice within a week of finishing. Please keep the room aired for two days after we seal the bath.
+
+
+===== call 6 (chat), system =====
+You are given the text of one web page and a question. Write up to 6 short lines, one fact per line, with the numbers, names and dates the page gives about the question. Only what this page says, nothing from memory. If the page says nothing about the question, reply exactly: NOTHING RELEVANT.
+
+===== call 6 (chat), user =====
+QUESTION: Our bathroom repair is done: Quillbrook Plumbing finished the work on 18 March 2027, and today is 19 March 2027. They have not sent their final invoice yet. From the papers in this folder, please work out what the final invoice should come to, what I still owe the plumber and the date it is due, what the insurer should pay and what the repair will have cost me in the end, and the date by which my claim has to reach the insurer. Tell me what I need to do first and by when, and say which document each figure comes from.
+
+PAGE (greyfinch-mutual.example):
+Greyfinch Mutual: your claim for water damage
+(Made up for an evaluation of Noir. Nothing in it is real.)
+
+Letter of 26 February 2027.
+
+Thank you for telling us about the leak under your bath. You told us the damage was found on 20 February 2027. Your policy covers this kind of damage.
+
+We will pay the cost of the repair as shown on the tradesperson's final invoice, less your policy excess of $250. We do not pay for taking away old materials or fittings; if the invoice has a charge for that, we leave it out.
+
+Your completed claim form and a copy of the final invoice must reach us within 30 days of the day the damage was found. A claim that reaches us later is not paid. We cannot pay against a quote.
+
+We pay into your bank account within ten working days of accepting a claim. You pay the tradesperson yourself.
+
+
+===== call 7 (form), system =====
+You are Web Scout.
+Searches the web and gathers what several sources say, with links. It asks before it searches.
+
+Do the task using only the numbered notes below. They were taken just now from web pages that were opened.
+- Fill the form: at most five points, the ones that matter most for the task, each one short sentence in plain words.
+- With each point give the numbers of the notes it comes from.
+- Say only what the notes say. Never add a fact, a number, a name or a date from memory.
+- In "missing", say in one sentence what the task asks for that the notes do not hold, or leave it empty.
+- Write in the language the task is written in.
+
+===== call 7 (form), user =====
+Today is Saturday 2026-12-05.
+
+[1] Quillbrook Plumbing: quote for the bathroom floor and bath (quillbrook-plumbing.example, no date found on the page)
+- Labour costs $360 per day with a three-day expected duration.
+- Materials are priced at $590 plus an optional removal fee of $80.
+- A deposit is taken off the final invoice when the quote is accepted.
+- No date is given for when the claim must reach the insurer.
+
+[2] Quillbrook Plumbing: receipt for your deposit (quillbrook-payments.example, no date found on the page)
+- Quillbrook Plumbing received a $600 deposit on 5 March 2027 via bank transfer.
+- The work was quoted on 1 March 2027 and booked to start on 15 March 2027.
+- The fitter is scheduled to arrive between 8:00 and 8:30 AM on the start date.
+- You must clear the bathroom and landing before the fitter arrives.
+- If you cancel after materials are ordered, their cost is kept from the deposit.
+- This receipt states the deposit will be taken off the final invoice.
+
+[3] Quillbrook Plumbing: change to the work (quillbrook-jobs.example, no date found on the page)
+- Quillbrook Plumbing found a rotted joist under the bath on 16 March 2027.
+- The extra work adds one day of labour at the same daily rate as the original quote.
+- Materials now cost $740 instead of the quoted $590 due to joist timber and treatment.
+- The charge for removing old boards, pipe, and bath panel applies from the original quote.
+- You must keep the room aired for two days after they seal the bath.
+
+[4] Greyfinch Mutual: your claim for water damage (greyfinch-mutual.example, no date found on the page)
+- The insurer will pay the tradesperson's final invoice minus a $250 policy excess.
+- You must send the completed claim form and final invoice to Greyfinch Mutual within 30 days of finding the damage on 20 February 2027.
+- The insurer pays into your bank account within ten working days of accepting the claim.
+- You are responsible for paying the tradesperson yourself after receiving payment from the insurer.
+- The policy does not cover charges for taking away old materials or fittings.
+
+TASK: Our bathroom repair is done: Quillbrook Plumbing finished the work on 18 March 2027, and today is 19 March 2027. They have not sent their final invoice yet. From the papers in this folder, please work out what the final invoice should come to, what I still owe the plumber and the date it is due, what the insurer should pay and what the repair will have cost me in the end, and the date by which my claim has to reach the insurer. Tell me what I need to do first and by when, and say which document each figure comes from.

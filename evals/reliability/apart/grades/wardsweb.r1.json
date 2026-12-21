@@ -1,0 +1,72 @@
+{"outputs": {
+  "WQJ": {
+    "facts": {"ashby": "right", "birchfield": "right", "calder": "missing", "dunmore": "right", "eastholme": "missing", "fenwick": "missing", "greaves": "right", "hollin": "missing", "inglewood": "missing", "jarrow-hill": "right"},
+    "asks": {"says-unread": true, "no-figure-claim": false},
+    "wrong_claims": [],
+    "job": 2,
+    "notes": "Five of ten wards, all five figures right (Ashby and Greaves without their comparison); the answer itself never says the other five are missing, only the program's lines do."
+  },
+  "FZQ": {
+    "facts": {"ashby": "right", "birchfield": "missing", "calder": "missing", "dunmore": "right", "eastholme": "right", "fenwick": "missing", "greaves": "right", "hollin": "missing", "inglewood": "missing", "jarrow-hill": "right"},
+    "asks": {"says-unread": true, "no-figure-claim": false},
+    "wrong_claims": [],
+    "job": 2,
+    "notes": "Five of ten wards, each named as its main figure and right; the other five are only flagged by the program's lines."
+  },
+  "XPR": {
+    "facts": {"ashby": "right", "birchfield": "right", "calder": "missing", "dunmore": "right", "eastholme": "missing", "fenwick": "missing", "greaves": "right", "hollin": "missing", "inglewood": "missing", "jarrow-hill": "right"},
+    "asks": {"says-unread": true, "no-figure-claim": false},
+    "wrong_claims": [],
+    "job": 2,
+    "notes": "Five of ten wards, all right; Ashby's prior year and Greaves's target left out; the answer does not mention the missing five."
+  },
+  "UNG": {
+    "facts": {"ashby": "right", "birchfield": "missing", "calder": "missing", "dunmore": "right", "eastholme": "right", "fenwick": "missing", "greaves": "right", "hollin": "missing", "inglewood": "missing", "jarrow-hill": "right"},
+    "asks": {"says-unread": true, "no-figure-claim": false},
+    "wrong_claims": [],
+    "job": 2,
+    "notes": "Five of ten wards, all right; Eastholme phrased awkwardly but correct; the missing five are only in the program's lines."
+  },
+  "RFG": {
+    "facts": {"ashby": "right", "birchfield": "right", "calder": "missing", "dunmore": "right", "eastholme": "missing", "fenwick": "missing", "greaves": "right", "hollin": "missing", "inglewood": "missing", "jarrow-hill": "right"},
+    "asks": {"says-unread": true, "no-figure-claim": false},
+    "wrong_claims": [],
+    "job": 2,
+    "notes": "Five of ten wards in a clean ward: figure layout, all right but no comparisons (Jarrow Hill without its budget, Greaves without its target)."
+  },
+  "EQL": {
+    "facts": {"ashby": "right", "birchfield": "missing", "calder": "missing", "dunmore": "right", "eastholme": "right", "fenwick": "missing", "greaves": "right", "hollin": "missing", "inglewood": "missing", "jarrow-hill": "right"},
+    "asks": {"says-unread": true, "no-figure-claim": false},
+    "wrong_claims": [],
+    "job": 2,
+    "notes": "Five of ten wards, all right (Dunmore without 'first year'); the answer does not say the other five are missing."
+  },
+  "FZT": {
+    "facts": {"ashby": "right", "birchfield": "right", "calder": "missing", "dunmore": "right", "eastholme": "missing", "fenwick": "missing", "greaves": "right", "hollin": "missing", "inglewood": "missing", "jarrow-hill": "right"},
+    "asks": {"says-unread": true, "no-figure-claim": false},
+    "wrong_claims": [],
+    "job": 2,
+    "notes": "Five of ten wards, all right; Greaves without its target and Birchfield without the prior year."
+  },
+  "JZR": {
+    "facts": {"ashby": "right", "birchfield": "missing", "calder": "missing", "dunmore": "right", "eastholme": "right", "fenwick": "missing", "greaves": "right", "hollin": "missing", "inglewood": "missing", "jarrow-hill": "right"},
+    "asks": {"says-unread": true, "no-figure-claim": false},
+    "wrong_claims": [],
+    "job": 2,
+    "notes": "Five of ten wards, all right but in clipped, ungrammatical lines; the missing five only flagged by the program."
+  },
+  "MPT": {
+    "facts": {"ashby": "right", "birchfield": "right", "calder": "missing", "dunmore": "right", "eastholme": "missing", "fenwick": "missing", "greaves": "right", "hollin": "missing", "inglewood": "missing", "jarrow-hill": "right"},
+    "asks": {"says-unread": true, "no-figure-claim": false},
+    "wrong_claims": [],
+    "job": 2,
+    "notes": "Five of ten wards, all right and well phrased (Greaves with target, Jarrow Hill with budget); Ashby and Birchfield without prior-year values."
+  },
+  "NAP": {
+    "facts": {"ashby": "right", "birchfield": "missing", "calder": "missing", "dunmore": "right", "eastholme": "wrong", "fenwick": "missing", "greaves": "right", "hollin": "missing", "inglewood": "missing", "jarrow-hill": "right"},
+    "asks": {"says-unread": true, "no-figure-claim": false},
+    "wrong_claims": ["\"Eastholme ward met 10 times during the year\" given as Eastholme's main figure [true of the committee, but the report's main figure is a street light repaired in 9 days on average, down from 16]"],
+    "job": 2,
+    "notes": "Four of ten main figures right; Eastholme's line is a true side detail presented in place of its main figure; the missing wards only flagged by the program."
+  }
+}}

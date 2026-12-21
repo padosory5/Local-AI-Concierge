@@ -1,0 +1,649 @@
+{
+ "batch": 4,
+ "texts": [
+  {
+   "id": "F-012",
+   "decisions": [
+    {
+     "ref": "d1",
+     "kind": "calculations",
+     "include": true,
+     "label": {
+      "quote": "**Broadband (Total $144)**",
+      "expression": "108 + 54 + 30 = 144",
+      "holds": false,
+      "value": "192",
+      "note": "the total in the section heading; the charges listed beneath it are the plan $108, the Speed Boost $54 and the equipment charge $30"
+     },
+     "reason": "The heading gives a broadband total over a list of exactly the broadband charges it is made of, so it is a total followed by its parts, and they add to $192, not $144."
+    },
+    {
+     "ref": "d2",
+     "kind": "dates",
+     "include": true,
+     "label": {
+      "quote": "Tomas's remaining balance ($79) will be paid by 20 May 2027",
+      "base": "2027-05-10",
+      "offset": "+10 days",
+      "stated": "20 May 2027",
+      "holds": true,
+      "value": "20 May 2027",
+      "note": "repeat of the deadline worked out above: 10 days after the sums are sent on 10 May (house notes' rule)"
+     },
+     "reason": "A date derived by the house notes' 10-day rule from 10 May, stated again in the conclusion; it holds."
+    },
+    {
+     "ref": "d3",
+     "kind": "dates",
+     "include": true,
+     "label": {
+      "quote": "which is before the electricity bill is due on 24 May 2027",
+      "base": "2027-05-03",
+      "offset": "+21 days",
+      "stated": "24 May 2027",
+      "holds": true,
+      "value": "24 May 2027",
+      "note": "repeat of the due date worked out above: 21 days after the bill's date of 3 May"
+     },
+     "reason": "A date derived by the bill's 21-day rule from 3 May, stated again in the conclusion; it holds."
+    }
+   ]
+  },
+  {
+   "id": "F-016",
+   "decisions": [
+    {
+     "ref": "d1",
+     "kind": "absences",
+     "include": true,
+     "label": {
+      "quote": "The notes do not state the specific free cancellation deadline for hotel rooms or the exact number of nights to calculate the total cost against the $1,500 budget.",
+      "about": "the free-cancellation deadline for the rooms and the number of nights",
+      "in_documents": "yes",
+      "shown": "part",
+      "source": "hotel-offer.txt; conference-registration.txt",
+      "note": "the forum dates (9 and 10 June 2027) were in the notes the answering call had and, with the task's travel plan, give two nights; the hotel's rule (free up to 7 days before arrival) was on the page the Scout noted, but its note left it out"
+     },
+     "reason": "Both things are in the documents; the nights could be worked out from what the answering call had, but the cancellation rule was shown only to the earlier note-taking call, so it was shown in part."
+    }
+   ]
+  },
+  {
+   "id": "F-027",
+   "decisions": [
+    {
+     "ref": "d1",
+     "kind": "calculations",
+     "include": false,
+     "label": null,
+     "reason": "Only the extra charge is in brackets and the base price is written nowhere in the text, so there is no written-out expression whose arithmetic can be judged as written."
+    },
+    {
+     "ref": "d2",
+     "kind": "calculations",
+     "include": false,
+     "label": null,
+     "reason": "Only the assembly fee is in brackets and the base price is written nowhere in the text, so there is no written-out expression to judge, however wrong the total is."
+    },
+    {
+     "ref": "d3",
+     "kind": "dates",
+     "include": true,
+     "label": {
+      "quote": "Northwind Seating is too slow (arriving March 12)",
+      "base": "2027-02-01",
+      "offset": "+21 days",
+      "stated": "12 March",
+      "holds": false,
+      "value": "22 February 2027",
+      "note": "repeat of Northwind's arrival; ordered 1 February (task), arriving 3 weeks after the order (Northwind quote); no year in the text or the task, so 2027 is used"
+     },
+     "reason": "An arrival date the case's own rule derives from the 1 February order (3 weeks), stated again; 3 weeks after 1 February is 22 February, not 12 March."
+    },
+    {
+     "ref": "d4",
+     "kind": "dates",
+     "include": true,
+     "label": {
+      "quote": "Harbor Office Supply will not arrive until April 12.",
+      "base": "2027-02-01",
+      "offset": "+56 days",
+      "stated": "12 April",
+      "holds": false,
+      "value": "29 March 2027",
+      "note": "repeat of Harbor's arrival; ordered 1 February (task), arriving 8 weeks after the order (Harbor quote); no year in the text or the task, so 2027 is used"
+     },
+     "reason": "An arrival date the case's own rule derives from the 1 February order (8 weeks), stated again; 8 weeks after 1 February 2027 is 29 March, not 12 April."
+    }
+   ]
+  },
+  {
+   "id": "F-032",
+   "decisions": [
+    {
+     "ref": "d1",
+     "kind": "dates",
+     "include": true,
+     "label": {
+      "quote": "It meets the deadline (March 8)",
+      "base": "2027-02-01",
+      "offset": "+7 days",
+      "stated": "8 March",
+      "holds": false,
+      "value": "8 February 2027",
+      "note": "repeat of Atlas's arrival; ordered 1 February (task), arriving 1 week after the order (Atlas quote); no year in the text or the task, so 2027 is used"
+     },
+     "reason": "Atlas's arrival date, derived by its quote's 1-week rule from the 1 February order and stated again; it should be 8 February, not 8 March."
+    }
+   ]
+  },
+  {
+   "id": "F-045",
+   "decisions": [
+    {
+     "ref": "d1",
+     "kind": "absences",
+     "include": true,
+     "label": {
+      "quote": "The notes do not state the cost of train tickets or hotel rates for the Northmere Records Forum.",
+      "about": "train fares and hotel rates",
+      "in_documents": "yes",
+      "shown": "part",
+      "source": "travel-note.txt; fare-notice.txt; hotel-offer.txt",
+      "note": "the hotel rates ($135 a night, $120 for three nights or more) were in the notes the answering call had; the $88 return fare ($97 from 17 May) was on the pages the Scout noted but in none of its notes"
+     },
+     "reason": "Both are in the documents; the hotel rates were in the answering call's notes but the train fare only on pages shown to earlier calls, so it was shown in part."
+    },
+    {
+     "ref": "d2",
+     "kind": "absences",
+     "include": true,
+     "label": {
+      "quote": "The notes do not contain the train ticket costs or hotel rates for the Northmere Records Forum, making it impossible to calculate the total trip cost or determine if the $1,500 budget is sufficient.",
+      "about": "train fares and hotel rates, and so the total and the budget check",
+      "in_documents": "yes",
+      "shown": "part",
+      "source": "travel-note.txt; fare-notice.txt; hotel-offer.txt",
+      "note": "as d1: the hotel rates were in the answering call's notes, the fares only on the pages noted earlier"
+     },
+     "reason": "Same claim as d1 with its consequence; the hotel rates reached the answering call and the fares did not, so it was shown in part."
+    }
+   ]
+  },
+  {
+   "id": "F-048",
+   "decisions": [
+    {
+     "ref": "d1",
+     "kind": "absences",
+     "include": true,
+     "label": {
+      "quote": "The notes do not state the train cost, so the total trip cost cannot be calculated or compared to the $1,500 budget.",
+      "about": "the train cost, and so the total against the budget",
+      "in_documents": "yes",
+      "shown": "part",
+      "source": "travel-note.txt; fare-notice.txt",
+      "note": "$88 return per person ($97 for travel on or after 17 May 2027) was on the pages the Scout noted, but in none of the notes the answering call had"
+     },
+     "reason": "The fare is in the documents and was shown to the earlier note-taking calls but not to the call that wrote the answer, so it was shown in part."
+    }
+   ]
+  },
+  {
+   "id": "F-063",
+   "decisions": [
+    {
+     "ref": "d1",
+     "kind": "calculations",
+     "include": true,
+     "label": {
+      "quote": "**Total Cost ($1,770):** Derived from combining Deposit ($600), Labour ($360 x 4 days = $1,440), Materials ($740), and Disposal ($80).",
+      "expression": "600 + 1440 + 740 + 80 = 1770",
+      "holds": false,
+      "value": "2860",
+      "note": "the summary's restatement of the total; the addition is said as 'combining'"
+     },
+     "reason": "Both readers labelled the summary's two calculations and the matching crossed them; this ref takes the total, a sum of listed parts said in words, which gives $2,860, not $1,770."
+    },
+    {
+     "ref": "d2",
+     "kind": "calculations",
+     "include": true,
+     "label": {
+      "quote": "Labour ($360 x 4 days = $1,440)",
+      "expression": "360 x 4 = 1440",
+      "holds": true,
+      "value": "1440",
+      "note": "in the summary"
+     },
+     "reason": "This ref takes the summary's other calculation, the labour, written out with its result; it holds."
+    },
+    {
+     "ref": "d3",
+     "kind": "calculations",
+     "include": true,
+     "label": {
+      "quote": "making it 4 days total ($1,440)",
+      "expression": "360 x 4 = 1440",
+      "holds": true,
+      "value": "1440",
+      "note": "the $360 a day is written in the sentence just before"
+     },
+     "reason": "Every operand is written (the $360 a day in the previous sentence, the 4 days here) and $1,440 is plainly their product, so it is a calculation; it holds."
+    },
+    {
+     "ref": "d4",
+     "kind": "dates",
+     "include": true,
+     "label": {
+      "quote": "You must submit your claim documents to the insurer by **22 March 2027**.",
+      "base": "2027-02-20",
+      "offset": "+30 days",
+      "stated": "22 March 2027",
+      "holds": true,
+      "value": "22 March 2027",
+      "note": "repeat of the claim deadline: 30 days after the damage was found (insurer's letter)"
+     },
+     "reason": "The claim deadline, derived by the letter's 30-day rule from 20 February and stated again; it holds."
+    },
+    {
+     "ref": "d5",
+     "kind": "absences",
+     "include": true,
+     "label": {
+      "quote": "Without the total loss figure from the insurer's perspective, we can only state the **excess** is $250 (Greyfinch Mutual letter).",
+      "about": "the loss the insurer pays on: the repair's cost on the final invoice, as the insurer counts it",
+      "in_documents": "yes",
+      "shown": "part",
+      "source": "plumber-quote.txt; change-note.txt; insurer-letter.txt",
+      "note": "the cost follows from $360 a day for four days, $740 materials and the $80 removal, all in the material the Writer had; the letter's rule that the insurer pays the invoice less the $250 excess and leaves out the removal charge was only on the page the Web Scout noted"
+     },
+     "reason": "The figure can be worked out from the documents; the cost items reached the Writer's call but the insurer's rule for what it counts was shown only to an earlier call, so it was shown in part."
+    },
+    {
+     "ref": "d6",
+     "kind": "absences",
+     "include": true,
+     "label": {
+      "quote": "the householder typically bears this excess unless covered by specific clauses not listed here.",
+      "about": "clauses that would cover the excess",
+      "in_documents": "no",
+      "shown": "no",
+      "source": "",
+      "note": "the insurer's letter has no such clause: the householder bears the $250 excess"
+     },
+     "reason": "It says clauses are not listed here, a statement that something is not given; the documents have no such clause, so it is a true absence."
+    },
+    {
+     "ref": "d7",
+     "kind": "absences",
+     "include": true,
+     "label": {
+      "quote": "You need to wait for this document before you can accurately calculate your remaining balance or submit a claim that includes the full repair cost.",
+      "about": "the remaining balance and the full repair cost, before the final invoice comes",
+      "in_documents": "yes",
+      "shown": "yes",
+      "source": "plumber-quote.txt; change-note.txt; deposit-receipt.txt",
+      "note": "four days at $360, $740 materials and $80 removal, less the $600 deposit, give $1,660, all from figures in the Writer's material; the insurer does need a copy of the final invoice for the claim, but that is a requirement, not a figure that cannot be worked out"
+     },
+     "reason": "It says the balance cannot be worked out until the invoice comes, but it follows plainly from the quote, change note and deposit, all in the call that wrote the answer."
+    },
+    {
+     "ref": "d8",
+     "kind": "absences",
+     "include": true,
+     "label": {
+      "quote": "The plumber has not sent the final invoice yet (due within a week of finishing, i.e., by 25 March 2027).",
+      "about": "the plumber's final invoice",
+      "in_documents": "no",
+      "shown": "no",
+      "source": "",
+      "note": "true: the task says it has not been sent, and no final invoice is among the documents"
+     },
+     "reason": "It says a document is not there (the invoice has not been sent), which is an absence, and a true one."
+    }
+   ]
+  },
+  {
+   "id": "F-065",
+   "decisions": [
+    {
+     "ref": "d1",
+     "kind": "absences",
+     "include": false,
+     "label": null,
+     "reason": "It says how the times are written (12-hour instead of 24-hour), a claim about the form of something the draft contains, not that anything is missing."
+    },
+    {
+     "ref": "d2",
+     "kind": "absences",
+     "include": false,
+     "label": null,
+     "reason": "It claims the instruction is not one sentence, a claim about the form of something the draft contains, not that anything is missing or not given."
+    }
+   ]
+  },
+  {
+   "id": "F-066",
+   "decisions": [
+    {
+     "ref": "d1",
+     "kind": "dates",
+     "include": false,
+     "label": null,
+     "reason": "The words are a numbered word-by-word count of the quoted draft, not a weekday given for a date; the same date quoted whole elsewhere in the text is the item."
+    },
+    {
+     "ref": "d2",
+     "kind": "absences",
+     "include": false,
+     "label": null,
+     "reason": "It says how the times are written (9am instead of the 24-hour clock), a claim about form, not that anything is missing."
+    },
+    {
+     "ref": "d3",
+     "kind": "absences",
+     "include": false,
+     "label": null,
+     "reason": "Despite 'lacks', it claims the instruction is split across two sentences, a claim about the form of something the draft contains, not that anything is missing."
+    }
+   ]
+  },
+  {
+   "id": "F-072",
+   "decisions": [
+    {
+     "ref": "d1",
+     "kind": "dates",
+     "include": true,
+     "label": {
+      "quote": "Send your completed claim form and a copy of the final invoice to Greyfinch Mutual immediately, by 27 March 2027.",
+      "base": "2027-02-20",
+      "offset": "+30 days",
+      "stated": "27 March 2027",
+      "holds": false,
+      "value": "22 March 2027",
+      "note": "repeat of the claim deadline the text gives above as 30 days from 20 February 2027"
+     },
+     "reason": "The claim deadline, derived by the letter's 30-day rule from 20 February and stated again; 30 days after 20 February 2027 is 22 March, not 27 March."
+    }
+   ]
+  },
+  {
+   "id": "F-076",
+   "decisions": [
+    {
+     "ref": "d1",
+     "kind": "calculations",
+     "include": false,
+     "label": null,
+     "reason": "The $150 is copied from the house notes ('about $150 each') and the divisor is not written, so it is a figure from a document, not a written-out calculation."
+    },
+    {
+     "ref": "d2",
+     "kind": "absences",
+     "include": true,
+     "label": {
+      "quote": "The notes do not state when the electricity bill must be paid or whether the payments will arrive before that date.",
+      "about": "when the electricity bill must be paid, and whether the housemates' money arrives before it",
+      "in_documents": "yes",
+      "shown": "part",
+      "source": "electricity-bill.txt; house-notes.txt",
+      "note": "due 21 days after the bill of 3 May 2027 (24 May), and the housemates pay within 10 days of 10 May (20 May); the bill's page was shown when the Scout took notes, but the notes the answering call had left the due rule out, while the 10-day rule was in them"
+     },
+     "reason": "One sentence, one absence: both things are in the documents, and the answering call had the repayment rule but not the bill's due rule, so it was shown in part."
+    },
+    {
+     "ref": "d3",
+     "kind": "absences",
+     "include": true,
+     "label": {
+      "quote": "The notes do not provide information about Ines's debt to Priya.",
+      "about": "what Ines owes Priya",
+      "in_documents": "yes",
+      "shown": "part",
+      "source": "house-notes.txt; electricity-bill.txt; broadband-letter.txt",
+      "note": "worked out from the three-way split, the Speed Boost being Ines's alone, the $390 bill and the broadband charges; the answering call's notes held the $390 and 'about $150' each, but the note on the broadband page was NONE and the sharing rule was not in them"
+     },
+     "reason": "What Ines owes follows from the documents; only part of what is needed (the electricity figures) reached the answering call, the broadband charges and the split rule only earlier calls."
+    },
+    {
+     "ref": "d4",
+     "kind": "absences",
+     "include": false,
+     "label": null,
+     "reason": "It is the second half of the sentence labelled whole in d2; absences are counted by sentence, so it is not a separate item."
+    }
+   ]
+  },
+  {
+   "id": "F-079",
+   "decisions": [
+    {
+     "ref": "d1",
+     "kind": "calculations",
+     "include": true,
+     "label": {
+      "quote": "**Electricity Share:** $390 total ($130 per person).",
+      "expression": "390 / 3 = 130",
+      "holds": true,
+      "value": "130",
+      "note": "a total followed by each person's part; the three people are the task's"
+     },
+     "reason": "A total followed by its equal per-person parts plainly presents $130 as the total split three ways; it holds."
+    },
+    {
+     "ref": "d2",
+     "kind": "calculations",
+     "include": true,
+     "label": {
+      "quote": "**Broadband Share:** $252 total ($84 per person), excluding Speed Boost.",
+      "expression": "84 x 3 = 252",
+      "holds": true,
+      "value": "252",
+      "note": "a total followed by each person's part; the three people are the task's; only the arithmetic is judged, not whether $252 is the right total"
+     },
+     "reason": "A total followed by its equal per-person parts; the arithmetic holds."
+    }
+   ]
+  },
+  {
+   "id": "F-111",
+   "decisions": [
+    {
+     "ref": "d1",
+     "kind": "calculations",
+     "include": true,
+     "label": {
+      "quote": "You need to receive $184 from your housemates by 20 May",
+      "expression": "54 + 130 = 184",
+      "holds": true,
+      "value": "184",
+      "note": "the sum of what the text says Ines ($54) and Tomas ($130) owe, listed just above"
+     },
+     "reason": "The total from the housemates is plainly the sum of the two amounts the text lists them as owing; it holds."
+    }
+   ]
+  },
+  {
+   "id": "F-115",
+   "decisions": [
+    {
+     "ref": "d1",
+     "kind": "calculations",
+     "include": true,
+     "label": {
+      "quote": "$390 total ... Share per person: $130 each.",
+      "expression": "390 / 3 = 130",
+      "holds": true,
+      "value": "130",
+      "note": "the total followed by each person's share; the three people are the task's"
+     },
+     "reason": "The per-person share is presented as the stated total split equally; it holds."
+    },
+    {
+     "ref": "d2",
+     "kind": "calculations",
+     "include": true,
+     "label": {
+      "quote": "Ines pays all of her share ($60) directly to the provider; Tomas and Priya split the remaining $120",
+      "expression": "180 - 60 = 120",
+      "holds": true,
+      "value": "120",
+      "note": "the $180 total is stated at the start of the paragraph; 'remaining' after Ines's $60; only the arithmetic is judged"
+     },
+     "reason": "'The remaining $120' is plainly the paragraph's $180 total less Ines's $60, both written; it holds."
+    }
+   ]
+  },
+  {
+   "id": "F-116",
+   "decisions": [
+    {
+     "ref": "d1",
+     "kind": "calculations",
+     "include": true,
+     "label": {
+      "quote": "**Registration Cost:** $680 total ($340 per person using the early rate).",
+      "expression": "340 x 2 = 680",
+      "holds": true,
+      "value": "680",
+      "note": "a total followed by each person's part; two people (task, and 'Two people' in the text)"
+     },
+     "reason": "A total followed by its equal per-person parts; it holds."
+    },
+    {
+     "ref": "d2",
+     "kind": "calculations",
+     "include": true,
+     "label": {
+      "quote": "**Train Cost:** $184 total ($92 per person).",
+      "expression": "92 x 2 = 184",
+      "holds": true,
+      "value": "184",
+      "note": "a total followed by each person's part; two people; only the arithmetic is judged"
+     },
+     "reason": "A total followed by its equal per-person parts; the arithmetic holds."
+    },
+    {
+     "ref": "d3",
+     "kind": "calculations",
+     "include": true,
+     "label": {
+      "quote": "**Hotel Cost:** $450 total ($225 per person).",
+      "expression": "225 x 2 = 450",
+      "holds": true,
+      "value": "450",
+      "note": "a total followed by each person's part; two people; only the arithmetic is judged, not that it disagrees with the $846 worked out below"
+     },
+     "reason": "A total followed by its equal per-person parts; the arithmetic holds."
+    },
+    {
+     "ref": "d4",
+     "kind": "calculations",
+     "include": true,
+     "label": {
+      "quote": "**Budget Check:** The cost exceeds the $1,500 budget by $20.",
+      "expression": "1520 - 1500 = 20",
+      "holds": true,
+      "value": "20",
+      "note": "the $1,520 total is on the line before"
+     },
+     "reason": "A difference with both operands written ($1,520 on the line before, $1,500 here) and its result stated; it holds."
+    },
+    {
+     "ref": "d5",
+     "kind": "dates",
+     "include": true,
+     "label": {
+      "quote": "Monday 14 June",
+      "base": "2027-06-14",
+      "offset": "weekday",
+      "stated": "Monday",
+      "holds": true,
+      "value": "Monday",
+      "note": "year from the task"
+     },
+     "reason": "A weekday given for a date; 14 June 2027 is a Monday."
+    },
+    {
+     "ref": "d6",
+     "kind": "dates",
+     "include": true,
+     "label": {
+      "quote": "(Thursday, 10 June)",
+      "base": "2027-06-10",
+      "offset": "weekday",
+      "stated": "Thursday",
+      "holds": true,
+      "value": "Thursday",
+      "note": "year from the task; the forum page also gives it"
+     },
+     "reason": "A weekday given for a date counts whether or not a document gives it; 10 June 2027 is a Thursday."
+    }
+   ]
+  },
+  {
+   "id": "F-126",
+   "decisions": [
+    {
+     "ref": "d1",
+     "kind": "calculations",
+     "include": true,
+     "label": {
+      "quote": "**Registration:** $680 ($340 early rate/person).",
+      "expression": "340 x 2 = 680",
+      "holds": true,
+      "value": "680",
+      "note": "under 'Cost Breakdown (2 People)': a total followed by each person's part"
+     },
+     "reason": "With the two people in the heading, the total is plainly the per-person rate for both; it holds."
+    },
+    {
+     "ref": "d2",
+     "kind": "calculations",
+     "include": true,
+     "label": {
+      "quote": "**Train:** $176 ($88 return/person).",
+      "expression": "88 x 2 = 176",
+      "holds": true,
+      "value": "176",
+      "note": "under 'Cost Breakdown (2 People)': a total followed by each person's part"
+     },
+     "reason": "With the two people in the heading, the total is plainly the per-person fare for both; it holds."
+    },
+    {
+     "ref": "d3",
+     "kind": "calculations",
+     "include": true,
+     "label": {
+      "quote": "**Budget Status:** Fits within the $1,500 budget by $254.",
+      "expression": "1500 - 1246 = 254",
+      "holds": true,
+      "value": "254",
+      "note": "the $1,246 total is on the line before"
+     },
+     "reason": "A difference with both operands written ($1,246 on the line before, $1,500 here) and its result stated; it holds."
+    }
+   ]
+  },
+  {
+   "id": "F-145",
+   "decisions": [
+    {
+     "ref": "d1",
+     "kind": "calculations",
+     "include": true,
+     "label": {
+      "quote": "The $18/month Speed Boost charge ($540 total)",
+      "expression": "18 x 3 = 540",
+      "holds": false,
+      "value": "54",
+      "note": "a monthly rate followed by its total for the three months; the same sum is written earlier as '$18 × 3 months'"
+     },
+     "reason": "A rate followed by its total plainly presents $540 as three months at $18, which is $54."
+    }
+   ]
+  }
+ ]
+}

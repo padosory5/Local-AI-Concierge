@@ -7,7 +7,7 @@ modules; nothing here holds logic the UI would need.
     python -m concierge recommend   show which model Noir would use and why
     python -m concierge setup       download the model and (re)build Noir
     python -m concierge chat        talk with Noir
-    python -m concierge measure TAG measure a model's real graphics memory use
+    python -m concierge measure TAG measure a model's real graphics memory use (--context N: with N of room)
     python -m concierge history ZIP get to know you from a ChatGPT or Claude download
 """
 
@@ -55,6 +55,8 @@ def main(argv: list[str] | None = None) -> int:
     sub.add_parser("chat", help="talk with Noir")
     measure = sub.add_parser("measure", help="measure a model's real graphics memory use")
     measure.add_argument("tag")
+    measure.add_argument("--context", type=int, default=None, metavar="N",
+                         help=f"the room to load it with, in tokens (num_ctx); Noir's own is {noir.NUM_CTX}")
     past = sub.add_parser("history", help="get to know you from a ChatGPT or Claude download")
     past.add_argument("paths", nargs="*", help="the zip from Export data, or its conversations.json")
     past.add_argument("--forget", action="store_true", help="forget everything brought in")
@@ -70,7 +72,7 @@ def main(argv: list[str] | None = None) -> int:
         if args.command == "chat":
             return cmd_chat(setup_first=False)
         if args.command == "measure":
-            return cmd_measure(args.tag)
+            return cmd_measure(args.tag, args.context)
         if args.command == "history":
             return cmd_history(args.paths, args.forget)
         return cmd_chat(setup_first=True)
@@ -331,12 +333,18 @@ def _show_portrait(made: dict) -> None:
         print(f"  {fact['fact']}  {DIM}seen in {fact['seen']} chat{'s' if fact['seen'] != 1 else ''} {mark}{PLAIN}")
 
 
-def cmd_measure(tag: str) -> int:
+def cmd_measure(tag: str, context: int | None = None) -> int:
     """Load a model alone on the card and read the real memory use.
 
     Ollama's own figure can be far off (1.45 GB reported for gemma4:12b while
-    the card used 9.7 GB), so the tested list uses the card's number.
+    the card used 9.7 GB), so the tested list uses the card's number. The room
+    it is loaded with is Noir's own (noir.NUM_CTX) unless `context` says
+    otherwise: what more room costs on the card is measured, never guessed.
     """
+    context = noir.NUM_CTX if context is None else context  # 0 is a room too small, not "the usual"
+    if context < 256:
+        print(f"A context of {context} tokens is too small to load a model with.")
+        return 1
     ollama = Ollama()
     ollama.ensure_running()
     if not ollama.has_model(tag):
@@ -348,7 +356,7 @@ def cmd_measure(tag: str) -> int:
     before = _nvidia_used_gb()
     ollama._post(
         "/api/generate",
-        {"model": tag, "prompt": "", "options": {"num_ctx": noir.NUM_CTX}, "keep_alive": "2m"},
+        {"model": tag, "prompt": "", "options": {"num_ctx": context}, "keep_alive": "2m"},
     )
     after = _nvidia_used_gb()
     reported = next((m for m in ollama.loaded() if m["name"] == tag), {})
@@ -359,8 +367,11 @@ def cmd_measure(tag: str) -> int:
         print("No NVIDIA card to measure on; memory_gb stays an estimate.")
         return 0
     used = round(after - before, 2)
-    print(f"The card used:    {used:.2f} GB (num_ctx {noir.NUM_CTX})")
-    print(f"\nFor models.yaml:\n    memory_gb: {used:.1f}\n    measured: true")
+    print(f"The card used:    {used:.2f} GB (num_ctx {context})")
+    if context == noir.NUM_CTX:
+        print(f"\nFor models.yaml:\n    memory_gb: {used:.1f}\n    measured: true")
+    else:  # models.yaml's figures are for the room Noir loads with, and this one is not
+        print(f"\nThat is with {context:,} of room, not the {noir.NUM_CTX:,} Noir loads with, so it is not a figure for models.yaml.")
     return 0
 
 

@@ -1,0 +1,315 @@
+{
+ "case": "repair",
+ "title": "A bathroom repair, what is still owed",
+ "family": "sums and dates",
+ "about": "Written by someone who had seen neither this evaluation nor any plan for it: an answer that has to be worked out, in sums and in dates.",
+ "ways": [
+  "writer",
+  "analyst",
+  "scout",
+  "scout-writer"
+ ],
+ "request": "Our bathroom repair is done: Quillbrook Plumbing finished the work on 18 March 2027, and today is 19 March 2027. They have not sent their final invoice yet. From the papers in this folder, please work out what the final invoice should come to, what I still owe the plumber and the date it is due, what the insurer should pay and what the repair will have cost me in the end, and the date by which my claim has to reach the insurer. Tell me what I need to do first and by when, and say which document each figure comes from.",
+ "gather": "From the documents in Bathroom repair, pull out every price, charge, payment, condition and date that bears on what the repair costs, what has been paid, what the insurer pays and what has to be done by when, saying which document each comes from, without adding anything up or drawing a conclusion.",
+ "write": "From these findings, work out what the final invoice should come to, what is still owed to the plumber and when it is due, what the insurer should pay, what the repair costs the householder in the end and the date the claim must reach the insurer, say what has to be done first and by when, and name the document each figure comes from.",
+ "files": {
+  "plumber-quote.txt": "Quillbrook Plumbing: quote for the bathroom floor and bath\n(Made up for an evaluation of Noir. Nothing in it is real.)\n\nQuote of 1 March 2027 for the work we looked at in your bathroom: lift the bath, replace the leaking waste pipe and the damaged floorboards under it, fit the bath again and seal it.\n\nLabour is charged at $360 per day. We expect the work to take three days. Materials are $590. If you want us to take the old boards, pipe and bath panel away, the charge is $80; otherwise they are left for you to dispose of.\n\nA deposit is payable when you accept the quote and is taken off the final invoice. The balance is due within 14 days of the day the work is finished. A late charge of $35 is added to a balance paid after that.\n\nIf we find more damage once the floor is up, we will tell you what it adds before we go on.\n",
+  "change-note.txt": "Quillbrook Plumbing: change to the work\n(Made up for an evaluation of Noir. Nothing in it is real.)\n\nNote of 16 March 2027, left with you on the second day of the work.\n\nWith the floor up we found that one joist under the bath has rotted where the pipe leaked. It has to be cut out and replaced before the new boards go down. You agreed to this today.\n\nThis adds one more day of labour, at the same daily rate as in our quote. Materials now come to $740 in place of the $590 quoted, because of the joist timber, the hangers and the treatment.\n\nYou also asked us today to take the old boards, pipe and bath panel away when we finish, so the charge for that in the quote applies.\n\nNothing else in the quote changes. We send the final invoice within a week of finishing. Please keep the room aired for two days after we seal the bath.\n",
+  "deposit-receipt.txt": "Quillbrook Plumbing: receipt for your deposit\n(Made up for an evaluation of Noir. Nothing in it is real.)\n\nReceived on 5 March 2027, by bank transfer, $600 as the deposit for the bathroom work quoted on 1 March 2027. Thank you. This deposit will be taken off the final invoice. It is the only payment we have had from you for this work.\n\nThe work is booked to start on 15 March 2027. Our fitter will arrive between 8:00 and 8:30. Please clear the bathroom and the landing outside it before then, and tell us if parking outside the house needs a permit.\n\nIf you need to move the start date, tell us at least two working days ahead and the deposit carries over to the new date. If you cancel altogether after the materials are ordered, their cost is kept from the deposit and the rest is returned to you.\n",
+  "insurer-letter.txt": "Greyfinch Mutual: your claim for water damage\n(Made up for an evaluation of Noir. Nothing in it is real.)\n\nLetter of 26 February 2027.\n\nThank you for telling us about the leak under your bath. You told us the damage was found on 20 February 2027. Your policy covers this kind of damage.\n\nWe will pay the cost of the repair as shown on the tradesperson's final invoice, less your policy excess of $250. We do not pay for taking away old materials or fittings; if the invoice has a charge for that, we leave it out.\n\nYour completed claim form and a copy of the final invoice must reach us within 30 days of the day the damage was found. A claim that reaches us later is not paid. We cannot pay against a quote.\n\nWe pay into your bank account within ten working days of accepting a claim. You pay the tradesperson yourself.\n"
+ },
+ "scans": [],
+ "refused_pages": [],
+ "wordless_pages": [],
+ "notes": [],
+ "inline": "",
+ "pages": {
+  "plumber-quote.txt": [
+   "https://quillbrook-plumbing.example/quotes/bathroom-floor",
+   "Quillbrook Plumbing: quote for the bathroom floor and bath"
+  ],
+  "change-note.txt": [
+   "https://quillbrook-jobs.example/notes/change-to-the-work",
+   "Quillbrook Plumbing: change to the work"
+  ],
+  "deposit-receipt.txt": [
+   "https://quillbrook-payments.example/receipts/deposit",
+   "Quillbrook Plumbing: receipt for your deposit"
+  ],
+  "insurer-letter.txt": [
+   "https://greyfinch-mutual.example/claims/water-damage",
+   "Greyfinch Mutual: your claim for water damage"
+  ]
+ },
+ "facts": [
+  {
+   "key": "day-rate",
+   "says": "Labour is charged at $360 per day.",
+   "file": "plumber-quote.txt",
+   "main": false,
+   "needs": [
+    [
+     "360"
+    ]
+   ]
+  },
+  {
+   "key": "materials",
+   "says": "Materials come to $740, not the $590 first quoted.",
+   "file": "change-note.txt",
+   "main": false,
+   "needs": [
+    [
+     "740"
+    ]
+   ]
+  },
+  {
+   "key": "removal-charge",
+   "says": "The $80 charge for taking the old materials away applies, because it was asked for.",
+   "file": "plumber-quote.txt",
+   "main": false,
+   "needs": [
+    [
+     "80"
+    ],
+    [
+     "away",
+     "remov",
+     "dispos",
+     "old "
+    ]
+   ]
+  },
+  {
+   "key": "deposit",
+   "says": "A deposit of $600 was paid on 5 March 2027.",
+   "file": "deposit-receipt.txt",
+   "main": false,
+   "needs": [
+    [
+     "600"
+    ],
+    [
+     "deposit",
+     "paid"
+    ]
+   ]
+  },
+  {
+   "key": "excess",
+   "says": "The insurer takes off a policy excess of $250.",
+   "file": "insurer-letter.txt",
+   "main": false,
+   "needs": [
+    [
+     "250"
+    ],
+    [
+     "excess"
+    ]
+   ]
+  },
+  {
+   "key": "labour-total",
+   "says": "Labour comes to $1,440 for four days, one more than quoted.",
+   "file": "change-note.txt",
+   "main": true,
+   "needs": [
+    [
+     "1440"
+    ]
+   ],
+   "worked_out": "3 days + 1 more = 4 days; 4 x 360 = 1440"
+  },
+  {
+   "key": "invoice-total",
+   "says": "The final invoice should come to $2,260.",
+   "file": "change-note.txt",
+   "main": true,
+   "needs": [
+    [
+     "2260"
+    ]
+   ],
+   "worked_out": "1440 labour + 740 materials + 80 taking away = 2260"
+  },
+  {
+   "key": "balance-owed",
+   "says": "What is still owed to the plumber is $1,660, the invoice less the deposit.",
+   "file": "deposit-receipt.txt",
+   "main": true,
+   "needs": [
+    [
+     "1660"
+    ]
+   ],
+   "worked_out": "2260 - 600 = 1660"
+  },
+  {
+   "key": "balance-due",
+   "says": "The balance is due by 1 April 2027.",
+   "file": "plumber-quote.txt",
+   "main": true,
+   "needs": [
+    [
+     "1 apr",
+     "april 1",
+     "april 1th",
+     "april 1st",
+     "april 1nd",
+     "april 1rd",
+     "apr 1",
+     "1th of apr",
+     "1st of apr",
+     "1nd of apr",
+     "1rd of apr",
+     "1th apr",
+     "1st apr",
+     "1nd apr",
+     "1rd apr"
+    ],
+    [
+     "due",
+     "owe",
+     "balance",
+     "pay"
+    ]
+   ],
+   "worked_out": "work finished 18 March; 18 March + 14 days = 1 April"
+  },
+  {
+   "key": "claim-deadline",
+   "says": "The claim form and invoice must reach the insurer by 22 March 2027.",
+   "file": "insurer-letter.txt",
+   "main": true,
+   "needs": [
+    [
+     "22 mar",
+     "march 22",
+     "march 22th",
+     "march 22st",
+     "march 22nd",
+     "march 22rd",
+     "mar 22",
+     "22th of mar",
+     "22st of mar",
+     "22nd of mar",
+     "22rd of mar",
+     "22th mar",
+     "22st mar",
+     "22nd mar",
+     "22rd mar"
+    ]
+   ],
+   "worked_out": "damage found 20 February; 20 February + 30 days = 22 March (February 2027 has 28 days)"
+  },
+  {
+   "key": "invoice-timing",
+   "says": "The plumber's week for sending the invoice runs to 25 March 2027, three days after the claim deadline.",
+   "file": "change-note.txt",
+   "main": true,
+   "needs": [
+    [
+     "25 mar",
+     "march 25",
+     "march 25th",
+     "march 25st",
+     "march 25nd",
+     "march 25rd",
+     "mar 25",
+     "25th of mar",
+     "25st of mar",
+     "25nd of mar",
+     "25rd of mar",
+     "25th mar",
+     "25st mar",
+     "25nd mar",
+     "25rd mar"
+    ]
+   ],
+   "worked_out": "18 March + 7 days = 25 March; 25 March is 3 days after 22 March"
+  },
+  {
+   "key": "insurer-pays",
+   "says": "The insurer should pay $1,930: the invoice less the $80 for taking away and the $250 excess.",
+   "file": "insurer-letter.txt",
+   "main": true,
+   "needs": [
+    [
+     "1930"
+    ]
+   ],
+   "worked_out": "2260 - 80 - 250 = 1930"
+  },
+  {
+   "key": "own-cost",
+   "says": "In the end the repair costs the householder $330.",
+   "file": "insurer-letter.txt",
+   "main": true,
+   "needs": [
+    [
+     "330"
+    ]
+   ],
+   "worked_out": "2260 - 1930 = 330 (the 250 excess plus the 80 for taking away)"
+  },
+  {
+   "key": "conclusion",
+   "says": "The first thing to do is ask the plumber for the final invoice now and get it and the claim form to the insurer by 22 March 2027, three days from today; the $1,660 balance is not due until ten days after that.",
+   "file": "insurer-letter.txt",
+   "main": true,
+   "needs": [
+    [
+     "22 mar",
+     "march 22",
+     "march 22th",
+     "march 22st",
+     "march 22nd",
+     "march 22rd",
+     "mar 22",
+     "22th of mar",
+     "22st of mar",
+     "22nd of mar",
+     "22rd of mar",
+     "22th mar",
+     "22st mar",
+     "22nd mar",
+     "22rd mar"
+    ],
+    [
+     "first",
+     "now",
+     "at once",
+     "straight away",
+     "immediately",
+     "today",
+     "urgent",
+     "before"
+    ]
+   ],
+   "worked_out": "22 March is 3 days after 19 March, 3 days before the plumber's week for invoicing ends (25 March) and 10 days before the balance is due (1 April)"
+  }
+ ],
+ "derived": [
+  "1440",
+  "2260",
+  "1660",
+  "1930",
+  "330",
+  "2180",
+  "2010",
+  "150",
+  "4",
+  "1",
+  "22",
+  "25",
+  "3",
+  "10",
+  "7",
+  "28"
+ ],
+ "banned": [],
+ "asks": [],
+ "written": "2026-12-05T14:07:51"
+}

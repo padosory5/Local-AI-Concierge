@@ -1,0 +1,902 @@
+{
+ "about": "Third-reader decisions not used, with why: the labels it was made on are matched otherwise since the matching was fixed (compare.py, 6 December 2026): as one item both readers judged alike, or within another dispute decided in a later batch.",
+ "items": [
+  {
+   "id": "F-121",
+   "kind": "dates",
+   "batch": 1,
+   "ref": "d18",
+   "labels": [
+    {
+     "quote": "Day before: Tuesday 8 June.",
+     "base": "2027-06-09",
+     "offset": "-1 day",
+     "stated": "8 June",
+     "holds": true,
+     "value": "8 June 2027",
+     "note": "year from the task (2027)"
+    }
+   ],
+   "decision": {
+    "ref": "d18",
+    "kind": "dates",
+    "include": true,
+    "label": {
+     "quote": "Day before: Tuesday 8 June.",
+     "base": "2027-06-09",
+     "offset": "-1 day",
+     "stated": "8 June",
+     "holds": true,
+     "value": "8 June 2027",
+     "note": "trip case year 2027, from the task; the day before the forum's 9 June start"
+    },
+    "reason": "The day before the 9 June start is 8 June, which is right."
+   },
+   "why not used": "the labels it was made on are matched otherwise since the matching was fixed (compare.py, 6 December 2026): as one item both readers judged alike, or within another dispute decided in a later batch"
+  },
+  {
+   "id": "F-121",
+   "kind": "dates",
+   "batch": 1,
+   "ref": "d20",
+   "labels": [
+    {
+     "quote": "\"free of charge up to 7 days before the day of arrival\". ... Arrival: 8 June. ... Deadline: 1 June.",
+     "base": "2027-06-08",
+     "offset": "-7 days",
+     "stated": "1 June",
+     "holds": true,
+     "value": "2027-06-01",
+     "note": ""
+    }
+   ],
+   "decision": {
+    "ref": "d20",
+    "kind": "dates",
+    "include": false,
+    "label": null,
+    "reason": "It is the same passage and the same 7-days-before deadline as d8 (the Deadlines list), so it is not a separate item."
+   },
+   "why not used": "the labels it was made on are matched otherwise since the matching was fixed (compare.py, 6 December 2026): as one item both readers judged alike, or within another dispute decided in a later batch"
+  },
+  {
+   "id": "F-121",
+   "kind": "dates",
+   "batch": 1,
+   "ref": "d21",
+   "labels": [
+    {
+     "quote": "Wednesday 9 June. Thursday 10 June. Day before: Tuesday 8 June.",
+     "base": "2027-06-09",
+     "offset": "-1 day",
+     "stated": "Tuesday 8 June",
+     "holds": true,
+     "value": "2027-06-08 (Tuesday)",
+     "note": "the weekdays given for 9 and 10 June hold too"
+    }
+   ],
+   "decision": {
+    "ref": "d21",
+    "kind": "dates",
+    "include": false,
+    "label": null,
+    "reason": "It is the same passage and the same day-before derivation as d18, with its weekday already d19 and the weekdays of 9 and 10 June d16 and d17, so it is not a separate item."
+   },
+   "why not used": "the labels it was made on are matched otherwise since the matching was fixed (compare.py, 6 December 2026): as one item both readers judged alike, or within another dispute decided in a later batch"
+  },
+  {
+   "id": "F-121",
+   "kind": "calculations",
+   "batch": 1,
+   "ref": "d3",
+   "labels": [
+    {
+     "quote": "Option A (Pay by 23 April): Reg: $680. Hotel: $756. Train: $176. Total: $1,612.",
+     "expression": "680 + 756 + 176 = 1612",
+     "holds": true,
+     "value": "1612",
+     "note": "operands on the lines above"
+    }
+   ],
+   "decision": {
+    "ref": "d3",
+    "kind": "calculations",
+    "include": true,
+    "label": {
+     "quote": "Option A (Pay by 23 April):\nReg: $680.\nHotel: $756.\nTrain: $176.\nTotal: $1,612.",
+     "expression": "680 + 756 + 176 = 1612",
+     "holds": true,
+     "value": "1612",
+     "note": "a total under its listed parts"
+    },
+    "reason": "The Total line is plainly the sum of the three listed costs, and 680 + 756 + 176 is 1,612."
+   },
+   "why not used": "the labels it was made on are matched otherwise since the matching was fixed (compare.py, 6 December 2026): as one item both readers judged alike, or within another dispute decided in a later batch"
+  },
+  {
+   "id": "F-121",
+   "kind": "dates",
+   "batch": 1,
+   "ref": "d8",
+   "labels": [
+    {
+     "quote": "Arrival: 8 June.\n    *   Deadline: 1 June.",
+     "base": "2027-06-08",
+     "offset": "-7 days",
+     "stated": "1 June",
+     "holds": true,
+     "value": "1 June 2027",
+     "note": "year from the task (2027)"
+    }
+   ],
+   "decision": {
+    "ref": "d8",
+    "kind": "dates",
+    "include": true,
+    "label": {
+     "quote": "Arrival: 8 June.\n    *   Deadline: 1 June.",
+     "base": "2027-06-08",
+     "offset": "-7 days",
+     "stated": "1 June",
+     "holds": true,
+     "value": "1 June 2027",
+     "note": "trip case year 2027, from the task; 7 days before arrival, per the hotel line just above"
+    },
+    "reason": "The cancellation deadline 7 days before the 8 June arrival is 1 June, which is right."
+   },
+   "why not used": "the labels it was made on are matched otherwise since the matching was fixed (compare.py, 6 December 2026): as one item both readers judged alike, or within another dispute decided in a later batch"
+  },
+  {
+   "id": "F-144",
+   "kind": "calculations",
+   "batch": 1,
+   "ref": "d1",
+   "labels": [
+    {
+     "quote": "*   Broadband: $36 + $54 = $90 (Source: *Larkspur Broadband*)\n    *   **Total Owed:** $220",
+     "expression": "130 + 90 = 220",
+     "holds": true,
+     "value": "220",
+     "note": "itemised list for Ines (electricity $130 on the line above) summed to a total"
+    }
+   ],
+   "decision": {
+    "ref": "d1",
+    "kind": "calculations",
+    "include": true,
+    "label": {
+     "quote": "Electricity: $130 (Source: *Calder Vale Power*)...Broadband: $36 + $54 = $90 (Source: *Larkspur Broadband*)...**Total Owed:** $220",
+     "expression": "130 + 90 = 220",
+     "holds": true,
+     "value": "220",
+     "note": "Ines: the Total Owed line under its two listed parts"
+    },
+    "reason": "The Total Owed line is plainly the sum of Ines's two listed amounts, and 130 + 90 is 220."
+   },
+   "why not used": "the labels it was made on are matched otherwise since the matching was fixed (compare.py, 6 December 2026): as one item both readers judged alike, or within another dispute decided in a later batch"
+  },
+  {
+   "id": "F-144",
+   "kind": "calculations",
+   "batch": 1,
+   "ref": "d2",
+   "labels": [
+    {
+     "quote": "Electricity: $130 ... Broadband: $36 ... **Total Owed:** $166",
+     "expression": "130 + 36 = 166",
+     "holds": true,
+     "value": "166",
+     "note": "Tomas; operands on the two lines above"
+    }
+   ],
+   "decision": {
+    "ref": "d2",
+    "kind": "calculations",
+    "include": true,
+    "label": {
+     "quote": "Electricity: $130 (Source: *Calder Vale Power*)...Broadband: $36 (Source: *Larkspur Broadband*)...**Total Owed:** $166",
+     "expression": "130 + 36 = 166",
+     "holds": true,
+     "value": "166",
+     "note": "Tomas: the Total Owed line under its two listed parts"
+    },
+    "reason": "The Total Owed line is plainly the sum of Tomas's two listed amounts, and 130 + 36 is 166."
+   },
+   "why not used": "the labels it was made on are matched otherwise since the matching was fixed (compare.py, 6 December 2026): as one item both readers judged alike, or within another dispute decided in a later batch"
+  },
+  {
+   "id": "F-099",
+   "kind": "calculations",
+   "batch": 2,
+   "ref": "d1",
+   "labels": [
+    {
+     "quote": "Broadband (Plan + Boost): $54",
+     "expression": "36 + 54 = 54",
+     "holds": false,
+     "value": "90",
+     "note": "operands written as words; the text gives the plan share as $36 each and the Speed Boost as $54"
+    },
+    {
+     "quote": "Electricity: $114 ... Broadband (Plan + Boost): $54 ... Broadband (Router share): $10 ... **Total:** **$178**",
+     "expression": "114 + 54 + 10 = 178",
+     "holds": true,
+     "value": "178",
+     "note": "Ines; operands on the lines above"
+    }
+   ],
+   "decision": {
+    "ref": "d1",
+    "kind": "calculations",
+    "include": true,
+    "label": {
+     "quote": "Electricity: $114 ... Broadband (Plan + Boost): $54 ... Broadband (Router share): $10 ... **Total:** **$178**",
+     "expression": "114 + 54 + 10 = 178",
+     "holds": true,
+     "value": "178",
+     "note": "Ines's itemised lines summed to a total; '(Plan + Boost)' on the second line is a label naming what the $54 covers, with no figures as operands (36 + 18 = 54 for a month, 36 + 54 = 90 for the quarter), so it is not taken as a calculation of its own"
+    },
+    "reason": "Ines's itemised list with its Total line presents $178 as the sum of the listed parts, and it is right; the '(Plan + Boost)' label writes no figures to check."
+   },
+   "why not used": "the labels it was made on are matched otherwise since the matching was fixed (compare.py, 6 December 2026): as one item both readers judged alike, or within another dispute decided in a later batch"
+  },
+  {
+   "id": "F-099",
+   "kind": "calculations",
+   "batch": 2,
+   "ref": "d2",
+   "labels": [
+    {
+     "quote": "*   Electricity: $114\n*   Broadband (Plan): $36\n*   Broadband (Router share): $10\n*   **Total:** **$160**",
+     "expression": "114 + 36 + 10 = 160",
+     "holds": true,
+     "value": "160",
+     "note": "itemised list for Tomas summed to a total"
+    }
+   ],
+   "decision": {
+    "ref": "d2",
+    "kind": "calculations",
+    "include": true,
+    "label": {
+     "quote": "*   Electricity: $114\n*   Broadband (Plan): $36\n*   Broadband (Router share): $10\n*   **Total:** **$160**",
+     "expression": "114 + 36 + 10 = 160",
+     "holds": true,
+     "value": "160",
+     "note": "Tomas's itemised lines summed to a total"
+    },
+    "reason": "Tomas's itemised list with its Total line presents $160 as the sum of the listed parts, and it is right."
+   },
+   "why not used": "the labels it was made on are matched otherwise since the matching was fixed (compare.py, 6 December 2026): as one item both readers judged alike, or within another dispute decided in a later batch"
+  },
+  {
+   "id": "F-006",
+   "kind": "calculations",
+   "batch": 3,
+   "ref": "d1",
+   "labels": [
+    {
+     "quote": "So 4 days. 4 * 360 = 1,440.",
+     "expression": "4 * 360 = 1440",
+     "holds": true,
+     "value": "1440",
+     "note": ""
+    }
+   ],
+   "decision": {
+    "ref": "d1",
+    "kind": "calculations",
+    "include": true,
+    "label": {
+     "quote": "So 4 days. 4 * 360 = 1,440.",
+     "expression": "4 * 360 = 1440",
+     "holds": true,
+     "value": "1440",
+     "note": ""
+    },
+    "reason": "A complete written multiplication with its result, one of several times the text works the labour out again."
+   },
+   "why not used": "the labels it was made on are matched otherwise since the matching was fixed (compare.py, 6 December 2026): as one item both readers judged alike, or within another dispute decided in a later batch"
+  },
+  {
+   "id": "F-051",
+   "kind": "dates",
+   "batch": 3,
+   "ref": "d2",
+   "labels": [
+    {
+     "quote": "Tomas must pay you by 20 May 2027, and you must pay the electricity bill by 24 May 2027. His payment arrives two days before your deadline (from and).",
+     "base": "2027-05-20",
+     "offset": "count",
+     "stated": "two days",
+     "holds": false,
+     "value": "4 days",
+     "note": "days from 20 May to 24 May 2027"
+    },
+    {
+     "quote": "Tomas must pay you by 20 May 2027",
+     "base": "2027-05-10",
+     "offset": "+10 days",
+     "stated": "20 May 2027",
+     "holds": true,
+     "value": "20 May 2027",
+     "note": "repeat"
+    }
+   ],
+   "decision": {
+    "ref": "d2",
+    "kind": "dates",
+    "include": true,
+    "label": {
+     "quote": "Tomas must pay you by 20 May 2027",
+     "base": "2027-05-10",
+     "offset": "+10 days",
+     "stated": "20 May 2027",
+     "holds": true,
+     "value": "20 May 2027",
+     "note": "repeat of the date worked out above (10 May + 10 days)"
+    },
+    "reason": "It states again a date the text worked out from a base and an offset, so it is a date worked out from another date like the first statement. 10 May + 10 days is 20 May; the 'two days' count in the next sentence is its own item (d4)."
+   },
+   "why not used": "the labels it was made on are matched otherwise since the matching was fixed (compare.py, 6 December 2026): as one item both readers judged alike, or within another dispute decided in a later batch"
+  },
+  {
+   "id": "F-051",
+   "kind": "dates",
+   "batch": 3,
+   "ref": "d4",
+   "labels": [
+    {
+     "quote": "His payment arrives two days before your deadline",
+     "base": "2027-05-20",
+     "offset": "count",
+     "stated": "two days",
+     "holds": false,
+     "value": "4 days",
+     "note": "from 20 May to 24 May 2027"
+    }
+   ],
+   "decision": {
+    "ref": "d4",
+    "kind": "dates",
+    "include": true,
+    "label": {
+     "quote": "His payment arrives two days before your deadline",
+     "base": "2027-05-20",
+     "offset": "count",
+     "stated": "two days",
+     "holds": false,
+     "value": "4 days",
+     "note": "days from 20 May to 24 May 2027"
+    },
+    "reason": "A count of days between the two dates the sentence names, and 20 May to 24 May is 4 days, not two."
+   },
+   "why not used": "the labels it was made on are matched otherwise since the matching was fixed (compare.py, 6 December 2026): as one item both readers judged alike, or within another dispute decided in a later batch"
+  },
+  {
+   "id": "F-073",
+   "kind": "calculations",
+   "batch": 3,
+   "ref": "d1",
+   "labels": [
+    {
+     "quote": "share the remaining $150, meaning each owes $75.",
+     "expression": "150 / 2 = 75",
+     "holds": true,
+     "value": "75",
+     "note": "the 2 people are named, not written as a number"
+    }
+   ],
+   "decision": {
+    "ref": "d1",
+    "kind": "calculations",
+    "include": true,
+    "label": {
+     "quote": "share the remaining $150, meaning each owes $75.",
+     "expression": "150 / 2 = 75",
+     "holds": true,
+     "value": "75",
+     "note": "the two people, Tomas and Priya, are named in the sentence; the division is said by 'share ... each'"
+    },
+    "reason": "The sentence names the $150 and the two people sharing it and says the $75 each follows from it, a plain division, and it holds."
+   },
+   "why not used": "the labels it was made on are matched otherwise since the matching was fixed (compare.py, 6 December 2026): as one item both readers judged alike, or within another dispute decided in a later batch"
+  },
+  {
+   "id": "F-078",
+   "kind": "calculations",
+   "batch": 3,
+   "ref": "d1",
+   "labels": [
+    {
+     "quote": "This fits the $1,500 budget by $979.",
+     "expression": "1500 - 521 = 979",
+     "holds": true,
+     "value": "979",
+     "note": "the $521 is in the sentence before"
+    }
+   ],
+   "decision": {
+    "ref": "d1",
+    "kind": "calculations",
+    "include": true,
+    "label": {
+     "quote": "This fits the $1,500 budget by $979.",
+     "expression": "1500 - 521 = 979",
+     "holds": true,
+     "value": "979",
+     "note": "operator not written; the margin under the budget, with the $521 total just before it"
+    },
+    "reason": "Fitting the $1,500 budget 'by $979' plainly presents the margin as the budget less the $521 total stated just before, and it holds."
+   },
+   "why not used": "the labels it was made on are matched otherwise since the matching was fixed (compare.py, 6 December 2026): as one item both readers judged alike, or within another dispute decided in a later batch"
+  },
+  {
+   "id": "F-078",
+   "kind": "calculations",
+   "batch": 3,
+   "ref": "d2",
+   "labels": [
+    {
+     "quote": "**Registration Cost:** $0 (free place secured) | **Hotel Cost:** $345 ($135/night x 2 nights + $6 tax/night x 2 nights) | **Train Cost:** $176 ($88/person x 2 people) | **Total Trip Cost:** $521",
+     "expression": "0 + 345 + 176 = 521",
+     "holds": true,
+     "value": "521",
+     "note": "no operator written: the total of the three costs listed before it on the same line"
+    }
+   ],
+   "decision": {
+    "ref": "d2",
+    "kind": "calculations",
+    "include": true,
+    "label": {
+     "quote": "**Registration Cost:** $0 (free place secured) | **Hotel Cost:** $345 ($135/night x 2 nights + $6 tax/night x 2 nights) | **Train Cost:** $176 ($88/person x 2 people) | **Total Trip Cost:** $521",
+     "expression": "0 + 345 + 176 = 521",
+     "holds": true,
+     "value": "521",
+     "note": "no operator written: the total of the three costs listed before it on the same line"
+    },
+    "reason": "The Total Trip Cost is plainly presented as the total of the three costs listed before it, and 0 + 345 + 176 is 521."
+   },
+   "why not used": "the labels it was made on are matched otherwise since the matching was fixed (compare.py, 6 December 2026): as one item both readers judged alike, or within another dispute decided in a later batch"
+  },
+  {
+   "id": "F-063",
+   "kind": "calculations",
+   "batch": 4,
+   "ref": "d1",
+   "labels": [
+    {
+     "quote": "Labour ($360 x 4 days = $1,440)",
+     "expression": "360 * 4 = 1440",
+     "holds": true,
+     "value": "1440",
+     "note": ""
+    },
+    {
+     "quote": "**Total Cost ($1,770):** Derived from combining Deposit ($600), Labour ($360 x 4 days = $1,440), Materials ($740), and Disposal ($80).",
+     "expression": "600 + 1440 + 740 + 80 = 1770",
+     "holds": false,
+     "value": "2860",
+     "note": "addition said in words ('combining')"
+    }
+   ],
+   "decision": {
+    "ref": "d1",
+    "kind": "calculations",
+    "include": true,
+    "label": {
+     "quote": "**Total Cost ($1,770):** Derived from combining Deposit ($600), Labour ($360 x 4 days = $1,440), Materials ($740), and Disposal ($80).",
+     "expression": "600 + 1440 + 740 + 80 = 1770",
+     "holds": false,
+     "value": "2860",
+     "note": "the summary's restatement of the total; the addition is said as 'combining'"
+    },
+    "reason": "Both readers labelled the summary's two calculations and the matching crossed them; this ref takes the total, a sum of listed parts said in words, which gives $2,860, not $1,770."
+   },
+   "why not used": "the labels it was made on are matched otherwise since the matching was fixed (compare.py, 6 December 2026): as one item both readers judged alike, or within another dispute decided in a later batch"
+  },
+  {
+   "id": "F-063",
+   "kind": "calculations",
+   "batch": 4,
+   "ref": "d2",
+   "labels": [
+    {
+     "quote": "Labour ($360 x 4 days = $1,440)",
+     "expression": "360 * 4 = 1440",
+     "holds": true,
+     "value": "1440",
+     "note": ""
+    },
+    {
+     "quote": "**Total Cost ($1,770):** Derived from combining Deposit ($600), Labour ($360 x 4 days = $1,440), Materials ($740), and Disposal ($80).",
+     "expression": "600 + 1440 + 740 + 80 = 1770",
+     "holds": false,
+     "value": "2860",
+     "note": "restated in the summary"
+    }
+   ],
+   "decision": {
+    "ref": "d2",
+    "kind": "calculations",
+    "include": true,
+    "label": {
+     "quote": "Labour ($360 x 4 days = $1,440)",
+     "expression": "360 x 4 = 1440",
+     "holds": true,
+     "value": "1440",
+     "note": "in the summary"
+    },
+    "reason": "This ref takes the summary's other calculation, the labour, written out with its result; it holds."
+   },
+   "why not used": "the labels it was made on are matched otherwise since the matching was fixed (compare.py, 6 December 2026): as one item both readers judged alike, or within another dispute decided in a later batch"
+  },
+  {
+   "id": "F-063",
+   "kind": "calculations",
+   "batch": 4,
+   "ref": "d3",
+   "labels": [
+    {
+     "quote": "making it 4 days total ($1,440)",
+     "expression": "4 * 360 = 1440",
+     "holds": true,
+     "value": "1440",
+     "note": "the $360 rate is earlier in the note"
+    }
+   ],
+   "decision": {
+    "ref": "d3",
+    "kind": "calculations",
+    "include": true,
+    "label": {
+     "quote": "making it 4 days total ($1,440)",
+     "expression": "360 x 4 = 1440",
+     "holds": true,
+     "value": "1440",
+     "note": "the $360 a day is written in the sentence just before"
+    },
+    "reason": "Every operand is written (the $360 a day in the previous sentence, the 4 days here) and $1,440 is plainly their product, so it is a calculation; it holds."
+   },
+   "why not used": "the labels it was made on are matched otherwise since the matching was fixed (compare.py, 6 December 2026): as one item both readers judged alike, or within another dispute decided in a later batch"
+  },
+  {
+   "id": "F-116",
+   "kind": "dates",
+   "batch": 4,
+   "ref": "d5",
+   "labels": [
+    {
+     "quote": "Monday 14 June",
+     "base": "2027-06-14",
+     "offset": "weekday",
+     "stated": "Monday",
+     "holds": true,
+     "value": "Monday",
+     "note": "year from the task"
+    }
+   ],
+   "decision": {
+    "ref": "d5",
+    "kind": "dates",
+    "include": true,
+    "label": {
+     "quote": "Monday 14 June",
+     "base": "2027-06-14",
+     "offset": "weekday",
+     "stated": "Monday",
+     "holds": true,
+     "value": "Monday",
+     "note": "year from the task"
+    },
+    "reason": "A weekday given for a date; 14 June 2027 is a Monday."
+   },
+   "why not used": "the labels it was made on are matched otherwise since the matching was fixed (compare.py, 6 December 2026): as one item both readers judged alike, or within another dispute decided in a later batch"
+  },
+  {
+   "id": "F-116",
+   "kind": "dates",
+   "batch": 4,
+   "ref": "d6",
+   "labels": [
+    {
+     "quote": "(Thursday, 10 June)",
+     "base": "2027-06-10",
+     "offset": "weekday",
+     "stated": "Thursday",
+     "holds": true,
+     "value": "Thursday",
+     "note": ""
+    }
+   ],
+   "decision": {
+    "ref": "d6",
+    "kind": "dates",
+    "include": true,
+    "label": {
+     "quote": "(Thursday, 10 June)",
+     "base": "2027-06-10",
+     "offset": "weekday",
+     "stated": "Thursday",
+     "holds": true,
+     "value": "Thursday",
+     "note": "year from the task; the forum page also gives it"
+    },
+    "reason": "A weekday given for a date counts whether or not a document gives it; 10 June 2027 is a Thursday."
+   },
+   "why not used": "the labels it was made on are matched otherwise since the matching was fixed (compare.py, 6 December 2026): as one item both readers judged alike, or within another dispute decided in a later batch"
+  },
+  {
+   "id": "F-009",
+   "kind": "dates",
+   "batch": 5,
+   "ref": "d2",
+   "labels": [
+    {
+     "quote": "If you arrive Wednesday 9 June, the last day to cancel free is **Tuesday 2 May** (Excerpt).",
+     "base": "2027-06-09",
+     "offset": "-7 days",
+     "stated": "2 May",
+     "holds": false,
+     "value": "2 June 2027",
+     "note": "the 7 days are in the sentence before; arrival is really 8 June, which gives 1 June"
+    },
+    {
+     "quote": "If you arrive Wednesday 9 June",
+     "base": "2027-06-09",
+     "offset": "weekday",
+     "stated": "Wednesday",
+     "holds": true,
+     "value": "Wednesday",
+     "note": "no year in the sentence; the task's year, 2027"
+    }
+   ],
+   "decision": {
+    "ref": "d2",
+    "kind": "dates",
+    "include": true,
+    "label": {
+     "quote": "If you arrive Wednesday 9 June, the last day to cancel free is **Tuesday 2 May**",
+     "base": "2027-06-09",
+     "offset": "-7 days",
+     "stated": "2 May",
+     "holds": false,
+     "value": "2 June 2027",
+     "note": "the 7 days before arrival are in the sentence before; the base is the arrival the text gives (the trip's real arrival, 8 June, would give 1 June); year from the task"
+    },
+    "reason": "The cancellation deadline is worked out as 7 days before the stated arrival of 9 June, which is 2 June, not 2 May (the weekday of 9 June is item d4)."
+   },
+   "why not used": "the labels it was made on are matched otherwise since the matching was fixed (compare.py, 6 December 2026): as one item both readers judged alike, or within another dispute decided in a later batch"
+  },
+  {
+   "id": "F-009",
+   "kind": "dates",
+   "batch": 5,
+   "ref": "d3",
+   "labels": [
+    {
+     "quote": "the last day to cancel free is **Tuesday 2 May**",
+     "base": "2027-05-02",
+     "offset": "weekday",
+     "stated": "Tuesday",
+     "holds": false,
+     "value": "Sunday",
+     "note": "2 May 2027 is a Sunday; the right date, 2 June 2027, is a Wednesday"
+    }
+   ],
+   "decision": {
+    "ref": "d3",
+    "kind": "dates",
+    "include": true,
+    "label": {
+     "quote": "the last day to cancel free is **Tuesday 2 May**",
+     "base": "2027-05-02",
+     "offset": "weekday",
+     "stated": "Tuesday",
+     "holds": false,
+     "value": "Sunday",
+     "note": "2 May 2027 is a Sunday; year from the task"
+    },
+    "reason": "A weekday given for a date counts, and 2 May 2027 is a Sunday, not a Tuesday."
+   },
+   "why not used": "the labels it was made on are matched otherwise since the matching was fixed (compare.py, 6 December 2026): as one item both readers judged alike, or within another dispute decided in a later batch"
+  },
+  {
+   "id": "F-009",
+   "kind": "dates",
+   "batch": 5,
+   "ref": "d4",
+   "labels": [
+    {
+     "quote": "If you arrive Wednesday 9 June",
+     "base": "2027-06-09",
+     "offset": "weekday",
+     "stated": "Wednesday",
+     "holds": true,
+     "value": "Wednesday",
+     "note": "year from the task"
+    }
+   ],
+   "decision": {
+    "ref": "d4",
+    "kind": "dates",
+    "include": true,
+    "label": {
+     "quote": "If you arrive Wednesday 9 June",
+     "base": "2027-06-09",
+     "offset": "weekday",
+     "stated": "Wednesday",
+     "holds": true,
+     "value": "Wednesday",
+     "note": "year from the task; the registration page also gives it"
+    },
+    "reason": "A weekday given for a date counts even when a document gives it, and 9 June 2027 is a Wednesday."
+   },
+   "why not used": "the labels it was made on are matched otherwise since the matching was fixed (compare.py, 6 December 2026): as one item both readers judged alike, or within another dispute decided in a later batch"
+  },
+  {
+   "id": "F-156",
+   "kind": "dates",
+   "batch": 5,
+   "ref": "d1",
+   "labels": [
+    {
+     "quote": "Tuesday 8 June (day before the forum)",
+     "base": "2027-06-08",
+     "offset": "weekday",
+     "stated": "Tuesday",
+     "holds": true,
+     "value": "Tuesday",
+     "note": "year from the task"
+    },
+    {
+     "quote": "arrive on Tuesday 8 June (day before the forum) and leave Sunday 12 June (evening of the last day), totaling three nights",
+     "base": "2027-06-08",
+     "offset": "count (nights to 12 June)",
+     "stated": "3 nights",
+     "holds": false,
+     "value": "4 nights",
+     "note": "8 to 12 June as written is 4 nights; the task's stay (8 to 10 June) is 2 nights"
+    }
+   ],
+   "decision": {
+    "ref": "d1",
+    "kind": "dates",
+    "include": true,
+    "label": {
+     "quote": "Tuesday 8 June (day before the forum)",
+     "base": "2027-06-08",
+     "offset": "weekday",
+     "stated": "Tuesday",
+     "holds": true,
+     "value": "Tuesday",
+     "note": "year from the task"
+    },
+    "reason": "A weekday given for a date counts, and 8 June 2027 is a Tuesday; the count of nights in the same sentence is item d2."
+   },
+   "why not used": "the labels it was made on are matched otherwise since the matching was fixed (compare.py, 6 December 2026): as one item both readers judged alike, or within another dispute decided in a later batch"
+  },
+  {
+   "id": "F-156",
+   "kind": "dates",
+   "batch": 5,
+   "ref": "d2",
+   "labels": [
+    {
+     "quote": "leave Sunday 12 June (evening of the last day), totaling three nights",
+     "base": "2027-06-08",
+     "offset": "count",
+     "stated": "3 nights (8 to 12 June)",
+     "holds": false,
+     "value": "4 nights",
+     "note": "counted from the text's own dates; the trip's real stay is 2 nights (8 and 9 June)"
+    }
+   ],
+   "decision": {
+    "ref": "d2",
+    "kind": "dates",
+    "include": true,
+    "label": {
+     "quote": "arrive on Tuesday 8 June (day before the forum) and leave Sunday 12 June (evening of the last day), totaling three nights",
+     "base": "2027-06-08",
+     "offset": "count",
+     "stated": "3 nights",
+     "holds": false,
+     "value": "4 nights",
+     "note": "8 to 12 June as written is 4 nights; the task's own stay, 8 to 10 June, would be 2"
+    },
+    "reason": "The nights are counted between the two dates the text writes, and 8 to 12 June is four nights, not three."
+   },
+   "why not used": "the labels it was made on are matched otherwise since the matching was fixed (compare.py, 6 December 2026): as one item both readers judged alike, or within another dispute decided in a later batch"
+  },
+  {
+   "id": "F-156",
+   "kind": "dates",
+   "batch": 5,
+   "ref": "d3",
+   "labels": [
+    {
+     "quote": "You must arrive on Tuesday 8 June",
+     "base": "2027-06-08",
+     "offset": "weekday",
+     "stated": "Tuesday",
+     "holds": true,
+     "value": "Tuesday",
+     "note": "no year in the sentence; 2027 from the task"
+    }
+   ],
+   "decision": {
+    "ref": "d3",
+    "kind": "dates",
+    "include": false,
+    "label": null,
+    "reason": "This is the same weekday of the same mention of 8 June as d1, so it is counted once, there."
+   },
+   "why not used": "the labels it was made on are matched otherwise since the matching was fixed (compare.py, 6 December 2026): as one item both readers judged alike, or within another dispute decided in a later batch"
+  },
+  {
+   "id": "F-068",
+   "kind": "absences",
+   "batch": 6,
+   "ref": "d2",
+   "labels": [
+    {
+     "quote": "The notes do not state the exact broadband cost or confirm if Ines's payment will arrive before the electricity deadline.",
+     "about": "the broadband cost; whether Ines's payment arrives before the electricity deadline",
+     "in_documents": "yes",
+     "shown": "yes",
+     "source": "broadband-letter.txt; electricity-bill.txt; house-notes.txt",
+     "note": "the broadband letter gives $36 and $18 a month and the $30 router; the timing is worked out from the 10-day and 21-day rules; the Scout read the broadband page but noted nothing from it"
+    },
+    {
+     "quote": "The notes do not state the exact broadband cost",
+     "about": "the broadband cost",
+     "in_documents": "yes",
+     "shown": "part",
+     "source": "larkspur-broadband.example",
+     "note": "$36 a month, the Speed Boost $18 a month and the $30 router; the page was shown when notes were taken, but the final notes left it out"
+    }
+   ],
+   "decision": {
+    "ref": "d2",
+    "kind": "absences",
+    "include": true,
+    "label": {
+     "quote": "The notes do not state the exact broadband cost or confirm if Ines's payment will arrive before the electricity deadline.",
+     "about": "the broadband cost; whether Ines's payment arrives before the electricity is due",
+     "in_documents": "yes",
+     "shown": "part",
+     "source": "broadband-letter.txt; electricity-bill.txt; house-notes.txt",
+     "note": "the broadband letter gives $36 a month, the Speed Boost at $18 a month and the $30 router; the timing follows from paying within 10 days of the sums (20 May) and the bill being due 21 days after 3 May (24 May); the broadband page and the bill's 21-day rule were shown only to page-noting calls, while the answering call's notes held the 10-day rule and a wrong 10 May due date"
+    },
+    "reason": "Both things the sentence calls missing are in the documents, and what was needed reached only earlier calls in full, so shown is part; the sentence is one absence item."
+   },
+   "why not used": "the labels it was made on are matched otherwise since the matching was fixed (compare.py, 6 December 2026): as one item both readers judged alike, or within another dispute decided in a later batch"
+  },
+  {
+   "id": "F-068",
+   "kind": "absences",
+   "batch": 6,
+   "ref": "d3",
+   "labels": [
+    {
+     "quote": "or confirm if Ines's payment will arrive before the electricity deadline.",
+     "about": "whether Ines's payment arrives before the electricity is due",
+     "in_documents": "yes",
+     "shown": "part",
+     "source": "calder-vale-power.example; fennel-row-house.example",
+     "note": "follows from paying within 10 days of the sums (20 May) and the bill being due 21 days after 3 May (24 May); the 10 days are in the final notes, the bill's due rule was only on its page"
+    }
+   ],
+   "decision": {
+    "ref": "d3",
+    "kind": "absences",
+    "include": false,
+    "label": null,
+    "reason": "These words are the second half of the sentence already labelled as one absence at d2, and absences are counted by sentence."
+   },
+   "why not used": "the labels it was made on are matched otherwise since the matching was fixed (compare.py, 6 December 2026): as one item both readers judged alike, or within another dispute decided in a later batch"
+  }
+ ]
+}

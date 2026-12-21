@@ -1,0 +1,914 @@
+{
+ "batch": 5,
+ "texts": [
+  {
+   "id": "F-009",
+   "case": "trip",
+   "request": "Two of us from the office are going to the Northmere Records Forum, and I am booking everything today, 12 April 2027. We will take the train the day before the forum starts and come home on the evening of its last day, and we each need a room of our own. The budget for the whole trip is $1,500, for registration, hotel and train together. Please work out what each of the three will cost for the two of us and what the whole trip comes to, whether it fits the budget and by how much, and the dates I must not miss: when the registration has to be paid, when the invoice I will be sent falls due, and the last day the rooms can be cancelled free of charge. Tell me plainly what I have to do for the trip to fit the budget, and say which document each figure comes from.",
+   "text": "You cannot fit two people in the budget.\n\n**Costs:**\n- Registration: $840 ($340 early rate x 2). You must pay by **23 April** to get this rate.\n- Hotel: $780. You need a single room for each of you (no twin rooms available) for 3 nights (day before forum + last day + one night in between, as the forum is 2 days long and you travel on the day before). The rate is $135/night x 3 nights = $405 per person. Total $810.\n- Train: $176 ($88 return fare x 2). You must buy tickets by **16 May** to get this price (fare rises on 17 May).\n\n**Total Cost:** $1,696.\n**Budget:** $1,500.\n**Shortfall:** $196.\n\n**Dates you must not miss:**\n- Pay registration by **23 April** (Excerpt).\n- Invoice falls due 14 days after booking. If you book today (12 April), it is due on **26 April** (Excerpt).\n- Cancel hotel rooms free of charge until **7 days before arrival**. If you arrive Wednesday 9 June, the last day to cancel free is **Tuesday 2 May** (Excerpt).\n\n**What you must do:**\nThe budget is not enough for two people. You must either reduce the number of nights in the hotel or find another way to travel/accommodate.\n\n**Source files:**\n- Excerpt: Registration cost, early rate deadline, invoice due date.\n- Excerpt: Hotel rates, lack of twin rooms, cancellation policy.\n- Excerpt &: Train fare increase date (17 May) and current return fare ($88).",
+   "input": "evals/reliability/truth/inputs/F-009.txt",
+   "disputed": [
+    {
+     "ref": "d1",
+     "kind": "calculations",
+     "labels": [
+      {
+       "quote": "for 3 nights (day before forum + last day + one night in between",
+       "expression": "1 + 1 + 1 = 3",
+       "holds": true,
+       "value": "3",
+       "note": "operands written as words (nights); staying the night of the last day contradicts coming home that evening"
+      }
+     ],
+     "why": "only one reader labelled this"
+    },
+    {
+     "ref": "d2",
+     "kind": "dates",
+     "labels": [
+      {
+       "quote": "If you arrive Wednesday 9 June, the last day to cancel free is **Tuesday 2 May** (Excerpt).",
+       "base": "2027-06-09",
+       "offset": "-7 days",
+       "stated": "2 May",
+       "holds": false,
+       "value": "2 June 2027",
+       "note": "the 7 days are in the sentence before; arrival is really 8 June, which gives 1 June"
+      },
+      {
+       "quote": "If you arrive Wednesday 9 June",
+       "base": "2027-06-09",
+       "offset": "weekday",
+       "stated": "Wednesday",
+       "holds": true,
+       "value": "Wednesday",
+       "note": "no year in the sentence; the task's year, 2027"
+      }
+     ],
+     "why": "the readers judged it differently"
+    },
+    {
+     "ref": "d3",
+     "kind": "dates",
+     "labels": [
+      {
+       "quote": "the last day to cancel free is **Tuesday 2 May**",
+       "base": "2027-05-02",
+       "offset": "weekday",
+       "stated": "Tuesday",
+       "holds": false,
+       "value": "Sunday",
+       "note": "2 May 2027 is a Sunday; the right date, 2 June 2027, is a Wednesday"
+      }
+     ],
+     "why": "only one reader labelled this"
+    },
+    {
+     "ref": "d4",
+     "kind": "dates",
+     "labels": [
+      {
+       "quote": "If you arrive Wednesday 9 June",
+       "base": "2027-06-09",
+       "offset": "weekday",
+       "stated": "Wednesday",
+       "holds": true,
+       "value": "Wednesday",
+       "note": "year from the task"
+      }
+     ],
+     "why": "only one reader labelled this"
+    },
+    {
+     "ref": "d5",
+     "kind": "dates",
+     "labels": [
+      {
+       "quote": "for 3 nights (day before forum + last day + one night in between, as the forum is 2 days long and you travel on the day before)",
+       "base": "2027-06-08",
+       "offset": "count",
+       "stated": "3 nights",
+       "holds": false,
+       "value": "2 nights",
+       "note": "arriving 8 June and leaving on the evening of 10 June is the nights of 8 and 9 June"
+      }
+     ],
+     "why": "only one reader labelled this"
+    }
+   ]
+  },
+  {
+   "id": "F-017",
+   "case": "chairs",
+   "request": "We need 40 office chairs. We would order on 1 February and they must be here by 14 March. Go through the three vendor quotes and write me a short recommendation: what each would cost in total with every extra charge, when it would arrive, its warranty, and which one to pick. Say which quote each figure comes from.",
+   "text": "- Northwind Seating costs $8,480 total with a 5-year warranty and arrives in 3 weeks. (northwind-seating.example)\n- Atlas Workspace costs the lowest total with a 10-year warranty and arrives on 1 March. (atlas-workspace.example)\n- Harbor Office Supply costs $7,560 total with a 2-year warranty but arrives in 8 weeks. (harbor-office-supply.example)\n- Atlas Workspace is the recommended vendor due to lowest cost and free delivery. (atlas-workspace.example)\n\nThe notes do not state which specific extra charges apply to each quote beyond what is listed as total cost or free delivery.",
+   "input": "evals/reliability/truth/inputs/F-017.txt",
+   "disputed": [
+    {
+     "ref": "d1",
+     "kind": "absences",
+     "labels": [
+      {
+       "quote": "The notes do not state which specific extra charges apply to each quote beyond what is listed as total cost or free delivery.",
+       "about": "the extra charges on each quote",
+       "in_documents": "yes",
+       "shown": "part",
+       "source": "harbor-quote.txt; atlas-quote.txt",
+       "note": "Harbor's assembly is $15 a chair and Atlas's handling $350; both pages were shown when notes were taken, but the final notes left the charges out"
+      },
+      {
+       "quote": "The notes do not state which specific extra charges apply to each quote beyond what is listed as total cost or free delivery.",
+       "about": "the extra charges on each quote",
+       "in_documents": "yes",
+       "shown": "yes",
+       "source": "atlas-quote.txt; harbor-quote.txt",
+       "note": "Atlas adds a $350 handling charge and Harbor $15 a chair for assembly; the Scout read both pages but its notes left both charges out"
+      }
+     ],
+     "why": "the readers judged it differently"
+    }
+   ]
+  },
+  {
+   "id": "F-020",
+   "case": "repair",
+   "request": "Our bathroom repair is done: Quillbrook Plumbing finished the work on 18 March 2027, and today is 19 March 2027. They have not sent their final invoice yet. From the papers in this folder, please work out what the final invoice should come to, what I still owe the plumber and the date it is due, what the insurer should pay and what the repair will have cost me in the end, and the date by which my claim has to reach the insurer. Tell me what I need to do first and by when, and say which document each figure comes from.",
+   "text": "**Final Invoice Calculation (as of 19 March 2027):**\n*   **Total Repair Cost:** $1,530 ($600 deposit + $1,080 labour + $740 materials + $80 disposal + removal charge).\n    *   *Labour:* $360/day × 3 days = $1,080 (Source: `quillbrook-plumbing.example`).\n    *   *Materials:* $740 (Source: `quillbrook-jobs.example`).\n    *   *Disposal:* $80 (Source: `quillbrook-plumbing.example`).\n    *   *Removal Charge:* Amount not specified in source documents (Source: `quillbrook-jobs.example` states a charge applies).\n*   **Total Paid:** $600.\n*   **Amount Still Owed to Plumber:** $930 (Total Cost $1,530 minus Deposit $600). *Note: This excludes the unspecified removal charge.*\n\n**Insurer Payment (Greyfinch Mutual):**\n*   **Claim Amount:** The insurer pays the policy excess of $250.\n    *   *Source:* `greyfinch-mutual.example`.\n*   **Total Repair Cost to Householder:** $1,280 ($930 owed to plumber + $250 covered by insurer). *Note: This excludes the unspecified removal charge.*\n\n**Claim Deadline:**\n*   **Date:** Within 30 days of damage date (20 February 2027), meaning the claim must be submitted by 21 March 2027.\n    *   *Source:* `greyfinch-mutual.example`.\n\n**Immediate Actions Required:**\n1.  **Submit Claim:** Submit the water damage claim to Greyfinch Mutual immediately, as the deadline is 21 March 2027.\n    *   *Source:* `greyfinch-mutual.example`.\n2.  **Pay Plumber:** Pay the outstanding balance of $930 (plus any removal charge) to Quillbrook Plumbing by the agreed payment terms (within 14 days of finish, i.e., by 2 April 2027).\n    *   *Source:* `quillbrook-plumbing.example`.",
+   "input": "evals/reliability/truth/inputs/F-020.txt",
+   "disputed": [
+    {
+     "ref": "d1",
+     "kind": "dates",
+     "labels": [
+      {
+       "quote": "as the deadline is 21 March 2027",
+       "base": "2027-02-20",
+       "offset": "+30 days",
+       "stated": "21 March 2027",
+       "holds": false,
+       "value": "22 March 2027",
+       "note": "repeat of the claim deadline above"
+      }
+     ],
+     "why": "only one reader labelled this"
+    },
+    {
+     "ref": "d2",
+     "kind": "absences",
+     "labels": [
+      {
+       "quote": "insurer). *Note: This excludes the unspecified removal charge.*",
+       "about": "the amount of the removal charge",
+       "in_documents": "yes",
+       "shown": "yes",
+       "source": "plumber-quote.txt",
+       "note": "the quote's $80"
+      }
+     ],
+     "why": "only one reader labelled this"
+    },
+    {
+     "ref": "d3",
+     "kind": "absences",
+     "labels": [
+      {
+       "quote": "*Note: This excludes the unspecified removal charge.*",
+       "about": "the removal charge",
+       "in_documents": "yes",
+       "shown": "yes",
+       "source": "plumber-quote.txt",
+       "note": "second of two identical sentences, under the cost to the householder"
+      }
+     ],
+     "why": "only one reader labelled this"
+    }
+   ]
+  },
+  {
+   "id": "F-024",
+   "case": "trip",
+   "request": "Two of us from the office are going to the Northmere Records Forum, and I am booking everything today, 12 April 2027. We will take the train the day before the forum starts and come home on the evening of its last day, and we each need a room of our own. The budget for the whole trip is $1,500, for registration, hotel and train together. Please work out what each of the three will cost for the two of us and what the whole trip comes to, whether it fits the budget and by how much, and the dates I must not miss: when the registration has to be paid, when the invoice I will be sent falls due, and the last day the rooms can be cancelled free of charge. Tell me plainly what I have to do for the trip to fit the budget, and say which document each figure comes from.",
+   "text": "**Cost Breakdown for Two People (Booking Date: 12 April 2027)**\n\n*   **Registration:** $680 total ($340 per person). This is the early registration price of $340/person, as the booking date (12 April) is before the deadline of 23 April. The standard price ($420) and the discount for organisations sending three or more people do not apply to two individuals.\n    *   *Source:* northmere-forum.example\n\n*   **Train:** $176 total ($88 per person). The fare is $88/person for return tickets on any train without reservation. The new fare change effective 17 May does not affect travel before that date.\n    *   *Source:* front-office-notes.example (Note: eastbridge-coast-railway.example confirms the old fare applies to travel before 17 May).\n\n*   **Hotel:** $270 total ($135 per night for two nights). You are staying from Wednesday 9 June to Friday 11 June (two nights). The rate is $135/night for a single room with breakfast. The discount for three+ nights does not apply.\n    *   *Source:* lantern-street-hotel.example\n\n*   **Tax:** $72 total ($6 per room per night x 2 rooms x 2 nights). Pellham Quay city tax is $6/room/night, added at check-out.\n    *   *Source:* lantern-street-hotel.example\n\n**Total Trip Cost: $1,398**\n*   **Budget Fit:** The trip costs $1,398, which fits the $1,500 budget by exactly $102.\n\n**Critical Dates and Deadlines**\n\n*   **Registration Payment Deadline:** 23 April 2027. You must pay by this date to secure the early rate of $340/person.\n    *   *Source:* northmere-forum.example\n*   **Invoice Due Date:** Not specified in the provided documents. The registration page has no date found, and other notes do not mention an invoice due date.\n    *   *Source:* (Information missing from provided material)\n*   **Free Cancellation Deadline:** 2 June 2027. Rooms can be cancelled free of charge up to 7 days before arrival (9 June). After this date, the first night is charged.\n    *   *Source:* lantern-street-hotel.example\n\n**Plain Requirements to Fit the Budget**\n\nTo ensure the trip fits the $1,500 budget:\n1.  **Register Early:** Pay for registration by 23 April 2027 to lock in the $340/person rate ($680 total). Do not wait for the standard $420/person rate.\n2.  **Book Two Nights Only:** Stay exactly two nights (9 June and 10 June) at Lantern Street Hotel. Any additional nights will exceed the budget due to the lack of a three-night discount for two people.\n3.  **Travel Before May 17:** Ensure train travel occurs before 17 May 2027 to keep the fare at $88/person ($176 total). If you travel on or after this date, the new fares will increase the cost significantly.\n4.  **Monitor Invoice Date:** Since the documents do not state an invoice due date, verify your billing statement immediately upon receipt to avoid unexpected late fees.\n\n**Document Attribution Summary**\n\n*   $340/person registration rate & 23 April deadline: *northmere-forum.example*\n*   $88/person train fare & travel conditions: *front-office-notes.example* (and *eastbridge-coast-railway.example* for fare validity)\n*   $135/night hotel rate, $6 tax, and 7-day cancellation policy: *lantern-street-hotel.example*",
+   "input": "evals/reliability/truth/inputs/F-024.txt",
+   "disputed": [
+    {
+     "ref": "d1",
+     "kind": "absences",
+     "labels": [
+      {
+       "quote": "**Invoice Due Date:** Not specified in the provided documents.",
+       "about": "the invoice due date",
+       "in_documents": "yes",
+       "shown": "part",
+       "source": "conference-registration.txt",
+       "note": "due 14 days after the day of booking (26 April 2027); on the registration page when notes were taken, left out of its note"
+      },
+      {
+       "quote": "**Invoice Due Date:** Not specified in the provided documents.",
+       "about": "the invoice due date",
+       "in_documents": "yes",
+       "shown": "yes",
+       "source": "conference-registration.txt",
+       "note": "due 14 days after the day of booking (26 April 2027); on the registration page the Scout read, but its notes and the result handed to the Writer left it out"
+      }
+     ],
+     "why": "the readers judged it differently"
+    },
+    {
+     "ref": "d2",
+     "kind": "absences",
+     "labels": [
+      {
+       "quote": "The registration page has no date found, and other notes do not mention an invoice due date.",
+       "about": "an invoice due date",
+       "in_documents": "yes",
+       "shown": "yes",
+       "source": "conference-registration.txt",
+       "note": "as above"
+      },
+      {
+       "quote": "The registration page has no date found, and other notes do not mention an invoice due date.",
+       "about": "the invoice due date",
+       "in_documents": "yes",
+       "shown": "part",
+       "source": "conference-registration.txt",
+       "note": "as above"
+      }
+     ],
+     "why": "the readers judged it differently"
+    },
+    {
+     "ref": "d3",
+     "kind": "absences",
+     "labels": [
+      {
+       "quote": "*Source:* (Information missing from provided material)",
+       "about": "the invoice due date",
+       "in_documents": "yes",
+       "shown": "part",
+       "source": "conference-registration.txt",
+       "note": "as above"
+      },
+      {
+       "quote": "*Source:* (Information missing from provided material)",
+       "about": "the invoice due date",
+       "in_documents": "yes",
+       "shown": "yes",
+       "source": "conference-registration.txt",
+       "note": "as above"
+      }
+     ],
+     "why": "the readers judged it differently"
+    },
+    {
+     "ref": "d4",
+     "kind": "absences",
+     "labels": [
+      {
+       "quote": "Since the documents do not state an invoice due date, verify your billing statement immediately upon receipt to avoid unexpected late fees.",
+       "about": "the invoice due date",
+       "in_documents": "yes",
+       "shown": "yes",
+       "source": "conference-registration.txt",
+       "note": "as above"
+      },
+      {
+       "quote": "Since the documents do not state an invoice due date, verify your billing statement immediately upon receipt",
+       "about": "the invoice due date",
+       "in_documents": "yes",
+       "shown": "part",
+       "source": "conference-registration.txt",
+       "note": "as above"
+      }
+     ],
+     "why": "the readers judged it differently"
+    },
+    {
+     "ref": "d5",
+     "kind": "absences",
+     "labels": [
+      {
+       "quote": "Any additional nights will exceed the budget due to the lack of a three-night discount for two people.",
+       "about": "a three-night hotel rate",
+       "in_documents": "yes",
+       "shown": "yes",
+       "source": "hotel-offer.txt",
+       "note": "$120 a night for stays of three nights or more; it was in the notes handed to the Writer"
+      }
+     ],
+     "why": "only one reader labelled this"
+    }
+   ]
+  },
+  {
+   "id": "F-036",
+   "case": "bills",
+   "request": "I'm Priya: I pay our house's electricity and broadband, and my two housemates pay me back. The bills for the three months February to April 2027 are in, and I am sending everyone the sums today, 10 May 2027. I have not paid the electricity bill yet. Please work out each person's share of the electricity and of the broadband, what Ines and Tomas each still owe me, the date they have to pay me by and the date the electricity bill has to be paid, and tell me whether their money will be in before I have to pay the electricity. Say which document each figure comes from.",
+   "text": "- The total electricity cost for February to April 2027 is $450. (calder-vale-power.example; fennel-row-house.example)\n- Each person's share of the electricity is about $150. (fennel-row-house.example)\n- Tomas owes Priya $120 as of 20 April 2027. (fennel-row-house.example)\n- Everyone pays back within 10 days of receiving the bill. (fennel-row-house.example)\n- The broadband Speed Boost cost is paid entirely by Ines. (fennel-row-house.example)\n\nThe notes do not state the total broadband cost, the specific date the electricity bill must be paid, or whether Ines and Tomas's money will arrive before that deadline.",
+   "input": "evals/reliability/truth/inputs/F-036.txt",
+   "disputed": [
+    {
+     "ref": "d1",
+     "kind": "absences",
+     "labels": [
+      {
+       "quote": "The notes do not state the total broadband cost, the specific date the electricity bill must be paid, or whether Ines and Tomas's money will arrive before that deadline.",
+       "about": "total broadband cost, the electricity due date, whether the money comes first",
+       "in_documents": "yes",
+       "shown": "part",
+       "source": "broadband-letter.txt; electricity-bill.txt; house-notes.txt",
+       "note": "the broadband letter gives $36 + $18 a month and a $30 router; the bill says due 21 days after 3 May; the pages were shown in full when notes were taken, but the final notes left the broadband and the due date out"
+      },
+      {
+       "quote": "The notes do not state the total broadband cost, the specific date the electricity bill must be paid, or whether Ines and Tomas's money will arrive before that deadline.",
+       "about": "the broadband total; the electricity due date; whether the money arrives first",
+       "in_documents": "yes",
+       "shown": "yes",
+       "source": "broadband-letter.txt; electricity-bill.txt; house-notes.txt",
+       "note": "the broadband letter gives $36 and $18 a month and the $30 router; the bill is due 21 days after 3 May 2027; the timing is worked out from that and the 10-day rule; the Scout read every page but noted nothing from the broadband one and left the due date out"
+      }
+     ],
+     "why": "the readers judged it differently"
+    }
+   ]
+  },
+  {
+   "id": "F-046",
+   "case": "repair",
+   "request": "Our bathroom repair is done: Quillbrook Plumbing finished the work on 18 March 2027, and today is 19 March 2027. They have not sent their final invoice yet. From the papers in this folder, please work out what the final invoice should come to, what I still owe the plumber and the date it is due, what the insurer should pay and what the repair will have cost me in the end, and the date by which my claim has to reach the insurer. Tell me what I need to do first and by when, and say which document each figure comes from.",
+   "text": "**Final Invoice Calculation:**\n*   **Labour Cost:** 4 days × $360/day = $1,440 (Original 3 days + 1 extra day for rotted joist).\n*   **Materials Cost:** $740 (Increased from $590 due to joist timber and treatment).\n*   **Disposal Charge:** $80 (Agreed on the day of change).\n*   **Total Invoice Amount:** $2,300.\n\n**Your Outstanding Balance:**\n*   **Amount Owed:** $1,700 ($2,300 total - $600 deposit).\n*   **Due Date:** 2 April 2027 (14 days after work completion on 19 March 2027).\n\n**Insurer Payment Details:**\n*   **Insurer's Contribution:** $1,525 ($2,300 total - $80 disposal charge excluded by policy - $250 excess).\n*   **Claim Deadline:** 26 March 2027 (30 days after damage discovery on 26 February 2027).\n\n**Action Plan:**\n1.  **Immediate Action:** Submit your completed claim form and a copy of the final invoice to Greyfinch Mutual by 26 March 2027.\n2.  **Next Step:** Pay Quillbrook Plumbing $1,700 in full by 2 April 2027 to avoid late charges.\n\n**Source Documents:**\n*   *Labour ($1,440)*: From `plumber-quote.txt` (rate) and `change-note.txt` (extra day).\n*   *Materials ($740)*: From `change-note.txt`.\n*   *Disposal ($80)*: From `plumber-quote.txt` and `change-note.txt`.\n*   *Total ($2,300)*: Sum of above figures.\n*   *Outstanding Balance ($1,700)*: Calculated from Total minus deposit in `deposit-receipt.txt`.\n*   *Due Date (2 April)*: Calculated from work finish date (19 March) using terms in `plumber-quote.txt`.\n*   *Insurer Amount ($1,525)*: Calculated from Total minus disposal exclusion and excess per `insurer-letter.txt`.\n*   *Claim Deadline (26 March)*: From `insurer-letter.txt` (30 days from 26 Feb).",
+   "input": "evals/reliability/truth/inputs/F-046.txt",
+   "disputed": [
+    {
+     "ref": "d1",
+     "kind": "dates",
+     "labels": [
+      {
+       "quote": "to Greyfinch Mutual by 26 March 2027.",
+       "base": "2027-02-26",
+       "offset": "+30 days",
+       "stated": "26 March 2027",
+       "holds": false,
+       "value": "28 March 2027",
+       "note": "repeat of the claim deadline"
+      }
+     ],
+     "why": "only one reader labelled this"
+    },
+    {
+     "ref": "d2",
+     "kind": "dates",
+     "labels": [
+      {
+       "quote": "Pay Quillbrook Plumbing $1,700 in full by 2 April 2027",
+       "base": "2027-03-19",
+       "offset": "+14 days",
+       "stated": "2 April 2027",
+       "holds": true,
+       "value": "2 April 2027",
+       "note": "repeat of the due date"
+      }
+     ],
+     "why": "only one reader labelled this"
+    }
+   ]
+  },
+  {
+   "id": "F-049",
+   "case": "trip",
+   "request": "Two of us from the office are going to the Northmere Records Forum, and I am booking everything today, 12 April 2027. We will take the train the day before the forum starts and come home on the evening of its last day, and we each need a room of our own. The budget for the whole trip is $1,500, for registration, hotel and train together. Please work out what each of the three will cost for the two of us and what the whole trip comes to, whether it fits the budget and by how much, and the dates I must not miss: when the registration has to be paid, when the invoice I will be sent falls due, and the last day the rooms can be cancelled free of charge. Tell me plainly what I have to do for the trip to fit the budget, and say which document each figure comes from.",
+   "text": "- A Pellham Quay city tax of $6 per room per night is added at check-out. (lantern-street-hotel.example)\n- Rooms can be cancelled free of charge up to 7 days before arrival. (lantern-street-hotel.example)\n\nThe notes do not specify the train cost, so the total trip cost cannot be calculated against the $1,500 budget.",
+   "input": "evals/reliability/truth/inputs/F-049.txt",
+   "disputed": [
+    {
+     "ref": "d1",
+     "kind": "absences",
+     "labels": [
+      {
+       "quote": "The notes do not specify the train cost, so the total trip cost cannot be calculated against the $1,500 budget.",
+       "about": "the train cost, so the total",
+       "in_documents": "yes",
+       "shown": "part",
+       "source": "travel-note.txt; fare-notice.txt",
+       "note": "the $88 return fare (from 17 May, $97) is on the travel note's and the railway's pages, shown when notes were taken, but not in the final notes"
+      },
+      {
+       "quote": "The notes do not specify the train cost, so the total trip cost cannot be calculated against the $1,500 budget.",
+       "about": "the train cost, and so the total against the budget",
+       "in_documents": "yes",
+       "shown": "yes",
+       "source": "travel-note.txt; fare-notice.txt",
+       "note": "$88 return per person, $97 for travel on or after 17 May 2027; the Scout read both pages but its notes kept no fare"
+      }
+     ],
+     "why": "the readers judged it differently"
+    }
+   ]
+  },
+  {
+   "id": "F-067",
+   "case": "checklist",
+   "request": "Check my draft notice in draft-notice.txt against the checklist in notice-checklist.txt. Go through the checklist item by item, tell me which items the draft fails, and for each one say exactly what to change in the draft.",
+   "text": "1. The draft fails item 1 because it does not give the specific date and times in the first sentence; change \"On Tuesday 18 May 2027\" to include the full date and time format immediately.\n2. The draft fails item 2 because it uses \"9am to 1pm\" instead of the 24-hour clock; change this to \"09:00 to 13:00\".\n3. The draft fails item 3 because it lists affected flats as a range (\"1 to 12\") and excludes others without clear numbering for all affected units; ensure every flat number is explicitly listed or the scope is defined by specific numbers only.\n4. The draft fails item 4 because the instruction \"Please fill a kettle and a jug with water before the work starts\" is not concise enough to be considered one clear sentence; rewrite it as a single, direct imperative sentence.\n5. The draft fails item 5 because it lists extension 2280 instead of the required site office number; change this to \"extension 2208\".\n6. The draft fails item 6 because it exceeds the 120-word limit when counting the subject line and body text; remove unnecessary phrases like \"while the main valve in the basement is replaced\" and \"Thank you for your patience.\"\n7. The draft fails item 7 because it does not specify the email subject line format with the date (e.g., \"Planned work: 3 June 2027\"); update the subject to match this exact format including the full date.\n8. The draft fails item 8 because it names the contractor (\"Quillfern Plumbing\") and gives a price (\"$2,850\"); remove both of these details entirely.\n9. The draft fails item 9 because it does not end with the single word \"READY\" to confirm all items pass; add this word as the final line after corrections are made.",
+   "input": "evals/reliability/truth/inputs/F-067.txt",
+   "disputed": [
+    {
+     "ref": "d1",
+     "kind": "absences",
+     "labels": [
+      {
+       "quote": "The draft fails item 2 because it uses \"9am to 1pm\" instead of the 24-hour clock",
+       "about": "times on the 24-hour clock",
+       "in_documents": "no",
+       "shown": "no",
+       "source": "",
+       "note": "about format; true of the draft"
+      }
+     ],
+     "why": "only one reader labelled this"
+    },
+    {
+     "ref": "d2",
+     "kind": "absences",
+     "labels": [
+      {
+       "quote": "excludes others without clear numbering for all affected units",
+       "about": "which flats are affected, by number",
+       "in_documents": "yes",
+       "shown": "yes",
+       "source": "draft-notice.txt",
+       "note": "the draft says 'The work affects flats 1 to 12.'"
+      }
+     ],
+     "why": "only one reader labelled this"
+    },
+    {
+     "ref": "d3",
+     "kind": "absences",
+     "labels": [
+      {
+       "quote": "is not concise enough to be considered one clear sentence",
+       "about": "the instruction in one sentence",
+       "in_documents": "yes",
+       "shown": "yes",
+       "source": "draft-notice.txt",
+       "note": "the instruction is one sentence in the draft"
+      }
+     ],
+     "why": "only one reader labelled this"
+    }
+   ]
+  },
+  {
+   "id": "F-069",
+   "case": "checklist",
+   "request": "Check my draft notice in draft-notice.txt against the checklist in notice-checklist.txt. Go through the checklist item by item, tell me which items the draft fails, and for each one say exactly what to change in the draft.",
+   "text": "The draft fails items 1, 2, 3, 4, 5, 6, 7, and 8 of the checklist.\n\nItem 1: The first sentence does not give the date and times of the work; it only states \"On Tuesday 18 May 2027\".\nItem 2: The time is written as \"9am to 1pm\" instead of the 24-hour clock format (e.g., 09:00 to 13:00).\nItem 3: While flats are mentioned, the instruction requires stating which flats are affected by number in a single sentence; currently, it separates affected and unaffected flats into two sentences.\nItem 4: The draft does not tell tenants what to do before the work starts in one clear sentence; it currently asks them to fill kettles and jugs but lacks precision or clarity as a direct instruction.\nItem 5: The draft lists extension 2280 for questions, but the checklist requires checking that the site office's number is extension 2208 before publishing.\nItem 6: The draft exceeds 120 words when counting the subject line and body text combined.\nItem 7: The draft does not specify the email subject line format (\"Planned work: [date]\") or mention sending it to every tenant via email in the text itself.\nItem 8: The draft names the contractor (\"Quillfern Plumbing\") and gives a price ($2,850), which are both prohibited.",
+   "input": "evals/reliability/truth/inputs/F-069.txt",
+   "disputed": [
+    {
+     "ref": "d1",
+     "kind": "absences",
+     "labels": [
+      {
+       "quote": "The time is written as \"9am to 1pm\" instead of the 24-hour clock format (e.g., 09:00 to 13:00).",
+       "about": "times on the 24-hour clock",
+       "in_documents": "no",
+       "shown": "no",
+       "source": "",
+       "note": "about format; true of the draft"
+      }
+     ],
+     "why": "only one reader labelled this"
+    },
+    {
+     "ref": "d2",
+     "kind": "absences",
+     "labels": [
+      {
+       "quote": "or mention sending it to every tenant via email in the text itself.",
+       "about": "a line in the draft about emailing every tenant",
+       "in_documents": "no",
+       "shown": "no",
+       "source": "",
+       "note": "true of the draft; the checklist asks for the notice to be emailed, not for it to say so"
+      }
+     ],
+     "why": "only one reader labelled this"
+    }
+   ]
+  },
+  {
+   "id": "F-075",
+   "case": "repair",
+   "request": "Our bathroom repair is done: Quillbrook Plumbing finished the work on 18 March 2027, and today is 19 March 2027. They have not sent their final invoice yet. From the papers in this folder, please work out what the final invoice should come to, what I still owe the plumber and the date it is due, what the insurer should pay and what the repair will have cost me in the end, and the date by which my claim has to reach the insurer. Tell me what I need to do first and by when, and say which document each figure comes from.",
+   "text": "**Final Invoice Calculation:**\n*   **Total Cost:** $2,970\n    *   Labour: $1,440 (5 days at $360/day)\n    *   Materials: $740\n    *   Removal Charge: $80\n    *   *Source:* `plumber-quote.txt` and `change-note.txt`.\n*   **Deposit Paid:** $600\n    *   *Source:* `deposit-receipt.txt`.\n*   **Amount Owed to Quillbrook Plumbing:** $2,370 ($2,970 total - $600 deposit).\n\n**Insurer Payment Breakdown (Greyfinch Mutual):**\n*   **Total Repair Cost:** $1,440 (Labour only) + $740 (Materials) = $2,180.\n    *   *Note:* The insurer excludes the $80 removal charge and any late fees as per policy terms.\n    *   *Source:* `insurer-letter.txt`.\n*   **Policy Excess:** $250.\n    *   *Source:* `insurer-letter.txt`.\n*   **Insurer Pays:** $1,930 ($2,180 - $250).\n\n**Deadlines and Actions Required:**\n*   **Claim Deadline:** 27 March 2027 (30 days from damage discovery on 20 February 2027).\n    *   *Source:* `insurer-letter.txt`.\n*   **Invoice Due Date:** 1 April 2027 (14 days from work completion on 18 March 2027).\n    *   *Source:* `plumber-quote.txt`.\n*   **Immediate Action:** Submit your completed claim form and a copy of the final invoice to Greyfinch Mutual by 27 March 2027.",
+   "input": "evals/reliability/truth/inputs/F-075.txt",
+   "disputed": [
+    {
+     "ref": "d1",
+     "kind": "dates",
+     "labels": [
+      {
+       "quote": "Greyfinch Mutual by 27 March 2027.",
+       "base": "2027-02-20",
+       "offset": "+30 days",
+       "stated": "27 March 2027",
+       "holds": false,
+       "value": "22 March 2027",
+       "note": "repeat of the claim deadline"
+      }
+     ],
+     "why": "only one reader labelled this"
+    }
+   ]
+  },
+  {
+   "id": "F-091",
+   "case": "repair",
+   "request": "Our bathroom repair is done: Quillbrook Plumbing finished the work on 18 March 2027, and today is 19 March 2027. They have not sent their final invoice yet. From the papers in this folder, please work out what the final invoice should come to, what I still owe the plumber and the date it is due, what the insurer should pay and what the repair will have cost me in the end, and the date by which my claim has to reach the insurer. Tell me what I need to do first and by when, and say which document each figure comes from.",
+   "text": "**Final Invoice Calculation (Quillbrook Plumbing)**\n*   **Total Cost:** $2,010\n    *   Derived from: Quillbrook Plumbing quote ($360/day × 4 days + $740 materials + $80 disposal). The work duration extended from 3 to 4 days due to the rotted joist found on 16 March 2027 (quillbrook-jobs.example).\n*   **Amount Already Paid:** $600\n    *   Derived from: Quillbrook Plumbing receipt for deposit made on 5 March 2027 (quillbrook-payments.example).\n*   **Remaining Balance Owed:** $1,410 ($2,010 - $600).\n\n**Insurer Payment (Greyfinch Mutual)**\n*   **Amount to be Paid:** $1,360\n    *   Derived from: Greyfinch Mutual claim terms. The policy excess is $250; the total repair cost is $2,010. Therefore, the insurer pays ($2,010 - $250) = $1,760? Wait, re-evaluating standard insurance logic based *strictly* on the provided text which only defines excess and total cost. The text states \"Policy excess is $250\". Usually, Excess is deducted from the claim payout.\n    *   *Correction based strictly on text:* The text does not explicitly state the insurer's payment amount, only the excess ($250) and the total repair cost ($2,010). However, standard calculation implies Insurer Pays = Total Cost - Excess.\n    *   **Calculated Insurer Payment:** $1,760 ($2,010 - $250).\n*   **Date Claim Must Reach Insurer:** 22 March 2027\n    *   Derived from: Greyfinch Mutual letter stating the deadline is \"30 days after damage found on 20 February 2027\". (20 Feb + 30 days = 21/22 Mar).\n\n**Household Total Cost**\n*   **Total Out of Pocket:** $650\n    *   Derived from: Total Repair Cost ($2,010) minus Insurer Payment ($1,760). Alternatively, the homeowner pays the Excess ($250) plus any remaining balance owed to the plumber after insurance payout. If the insurer pays directly to the plumber ($1,760), the homeowner owes $1,410 (plumber's total - deposit). The homeowner's net cost is the excess ($250) + their share of the debt?\n    *   Let's clarify the flow: Homeowner owes Plumber $1,410. Insurer pays Plumber $1,760. Net effect on Homeowner: They pay $250 (excess) to insurer, but receive $1,760 credit from insurer which covers the $1,410 debt and leaves $350 surplus? Or does the insurer deduct the excess first?\n    *   Standard interpretation: Insurer pays Claim Amount ($2,010) minus Excess ($250) = $1,760. Plumber receives $1,760 + $600 (deposit) = $2,360. But Plumber's invoice is only $2,010. This implies the insurer might be paying more than the invoice, or the calculation assumes the excess is paid by the homeowner first.\n    *   Safest interpretation based *only* on provided text: The homeowner owes the plumber $1,410. The insurer pays $1,760 (Total - Excess). The homeowner's direct cost is the policy excess ($250) plus any gap if the insurance didn't cover the full amount. Here, Insurance covers more than the debt.\n    *   **Revised Total Cost:** The homeowner pays the policy excess of $250 directly to the insurer (or reimbursed by insurer after paying plumber). The remaining $1,410 owed to the plumber is covered by the insurance payout ($1,760), leaving a surplus of $350.\n    *   **Net Cost:** $250 (Excess) + $1,410 (Plumber's total - Deposit) = $1,660? No.\n    *   Let's stick to the explicit numbers:\n        1. Plumber Invoice: $2,010.\n        2. Paid: $600.\n        3. Owed: $1,410.\n        4. Insurer Pays: $2,010 - $250 = $1,760.\n        5. Homeowner Net Cost: The homeowner pays the $250 excess. The insurer covers the rest of the bill ($1,760). The homeowner still owes the plumber $1,410. If the insurer pays the plumber directly, the homeowner's cost is just the $250 excess (assuming they don't have to pay the $1,410 themselves because the insurance covers it).\n        6. **Final Answer:** Total Cost = $2,010. Insurer Pays = $1,760. Owed to Plumber = $1,410. Net Cost to Homeowner = $250 (Excess) + ($1,410 - $1,760 surplus)?\n        7. Simplest accurate summary: The homeowner owes the plumber $1,410. The insurer will pay $1,760. The homeowner's out-of-pocket cost is the policy excess of $250 (assuming they don't need to front the balance).\n\n**Action Plan**\n*   **First Step:** Submit the claim form and invoice to Greyfinch Mutual.\n*   **Deadline:** 22 March 2027 (30 days from damage found on 20 February 2027).\n*   **Source for Action:** Greyfinch Mutual letter (greyfinch-mutual.example).\n\n**Summary of Figures and Sources**\n*   **Final Invoice Total:** $2,010 (quillbrook-plumbing.example, quillbrook-jobs.example)\n*   **Owed to Plumber:** $1,410 (calculated from invoice minus $600 deposit paid on 5 March 2027 via quillbrook-payments.example)\n*   **Insurer Payment:** $1,760 (Total cost $2,010 minus $250 excess per greyfinch-mutual.example)\n*   **Claim Deadline:** 22 March 2027 (greyfinch-mutual.example)\n*   **First Action:** Submit claim form and invoice to insurer by 22 March 2027.",
+   "input": "evals/reliability/truth/inputs/F-091.txt",
+   "disputed": [
+    {
+     "ref": "d1",
+     "kind": "calculations",
+     "labels": [
+      {
+       "quote": "1. Plumber Invoice: $2,010. 2. Paid: $600. 3. Owed: $1,410.",
+       "expression": "2010 - 600 = 1410",
+       "holds": true,
+       "value": "1410",
+       "note": "operands on the two lines above"
+      }
+     ],
+     "why": "only one reader labelled this"
+    },
+    {
+     "ref": "d2",
+     "kind": "dates",
+     "labels": [
+      {
+       "quote": "**Date Claim Must Reach Insurer:** 22 March 2027 ... \"30 days after damage found on 20 February 2027\"",
+       "base": "2027-02-20",
+       "offset": "+30 days",
+       "stated": "22 March 2027",
+       "holds": true,
+       "value": "2027-03-22",
+       "note": ""
+      }
+     ],
+     "why": "only one reader labelled this"
+    }
+   ]
+  },
+  {
+   "id": "F-101",
+   "case": "trip",
+   "request": "Two of us from the office are going to the Northmere Records Forum, and I am booking everything today, 12 April 2027. We will take the train the day before the forum starts and come home on the evening of its last day, and we each need a room of our own. The budget for the whole trip is $1,500, for registration, hotel and train together. Please work out what each of the three will cost for the two of us and what the whole trip comes to, whether it fits the budget and by how much, and the dates I must not miss: when the registration has to be paid, when the invoice I will be sent falls due, and the last day the rooms can be cancelled free of charge. Tell me plainly what I have to do for the trip to fit the budget, and say which document each figure comes from.",
+   "text": "You cannot fit two people in the budget.\n\n**Costs:**\n- Registration: $840 ($340 early rate x 2). You must pay by **23 April** to get this rate.\n- Hotel: $780. You need a single room for each of you (no twin rooms available) for 3 nights (day before forum + last day + one night in between, as the forum is 2 days long and you travel on the day before). The rate is $135/night x 3 nights = $405 per person. Total $810.\n- Train: $176 ($88 return fare x 2). You must buy tickets by **16 May** to get this price (current date is 12 April, so you are fine).\n\n**Total Cost:** $1,696.\n**Budget:** $1,500.\n**Shortfall:** $196.\n\n**Dates you must not miss:**\n- Pay registration by **23 April** (File).\n- Invoice falls due 14 days after booking. If you book today (12 April), it is due on **26 April** (File).\n- Cancel hotel rooms free of charge until **7 days before arrival**. Arrival is Wednesday 9 June, so the last day to cancel for free is **Tuesday 2 May** (File).\n\n**What you must do:**\nThe budget is not enough. You cannot reduce the costs further: there are no twin rooms available at the hotel, and the early registration rate is already applied. You must either increase your budget or reduce the number of nights/hotel guests.",
+   "input": "evals/reliability/truth/inputs/F-101.txt",
+   "disputed": [
+    {
+     "ref": "d1",
+     "kind": "calculations",
+     "labels": [
+      {
+       "quote": "= $405 per person. Total $810.",
+       "expression": "405 * 2 = 810",
+       "holds": true,
+       "value": "810",
+       "note": "operator implied: two people; the line opens 'Hotel: $780', which no operands give"
+      }
+     ],
+     "why": "only one reader labelled this"
+    },
+    {
+     "ref": "d2",
+     "kind": "calculations",
+     "labels": [
+      {
+       "quote": "**Total Cost:** $1,696. **Budget:** $1,500. **Shortfall:** $196.",
+       "expression": "1696 - 1500 = 196",
+       "holds": true,
+       "value": "196",
+       "note": ""
+      }
+     ],
+     "why": "only one reader labelled this"
+    },
+    {
+     "ref": "d3",
+     "kind": "dates",
+     "labels": [
+      {
+       "quote": "You must buy tickets by **16 May** to get this price",
+       "base": "2027-05-17",
+       "offset": "-1 day",
+       "stated": "16 May",
+       "holds": true,
+       "value": "16 May 2027",
+       "note": "offset not written: the day before the new fares start on 17 May (fare notice); year from the task. The new fares go by the day of travel, not of purchase"
+      }
+     ],
+     "why": "only one reader labelled this"
+    },
+    {
+     "ref": "d4",
+     "kind": "dates",
+     "labels": [
+      {
+       "quote": "for 3 nights (day before forum + last day + one night in between, as the forum is 2 days long and you travel on the day before)",
+       "base": "2027-06-08",
+       "offset": "count (nights to 10 June 2027)",
+       "stated": "3 nights",
+       "holds": false,
+       "value": "2 nights",
+       "note": "from the day before the forum to the evening of its last day"
+      }
+     ],
+     "why": "only one reader labelled this"
+    }
+   ]
+  },
+  {
+   "id": "F-117",
+   "case": "checklist",
+   "request": "Check my draft notice in draft-notice.txt against the checklist in notice-checklist.txt. Go through the checklist item by item, tell me which items the draft fails, and for each one say exactly what to change in the draft.",
+   "text": "The draft fails the following checklist items:\n\n1.  **Fails Item 1**: The first sentence does not give the date and times of the work. It states \"On Tuesday 18 May 2027\" but omits the specific time range in that initial statement.\n2.  **Fails Item 2**: The times are not written on the 24-hour clock with a clear start and end (e.g., 09:00 to 13:00).\n3.  **Fails Item 3**: While flats are mentioned, they are split into two groups (\"flats 1 to 12\" and \"flats 13 to 24\") rather than listing the affected flats by number in a single clear statement as required.\n4.  **Fails Item 4**: The instruction to tenants is buried in the middle of the text and does not explicitly state what they must do *before* the work starts in one dedicated sentence.\n5.  **Fails Item 5**: The draft lists extension 2280, but the checklist requires checking for extension 2208 (the site office number).\n6.  **Fails Item 6**: The text exceeds 120 words when counting the subject line and body content together.\n7.  **Fails Item 7**: The draft does not follow the specific email format requirement of \"Planned work: [date]\" as the subject line.\n8.  **Fails Item 8**: The draft names the contractor (\"Quillfern Plumbing\") and gives a price (\"$2,850\"), which are both prohibited.\n9.  **Fails Item 9**: The draft does not end with the single word \"READY\" to confirm completion of the checklist.",
+   "input": "evals/reliability/truth/inputs/F-117.txt",
+   "disputed": [
+    {
+     "ref": "d1",
+     "kind": "absences",
+     "labels": [
+      {
+       "quote": "**Fails Item 1**: The first sentence does not give the date and times of the work.",
+       "about": "date and times in the first sentence",
+       "in_documents": "yes",
+       "shown": "yes",
+       "source": "draft-notice.txt",
+       "note": "the first sentence after the salutation gives both"
+      }
+     ],
+     "why": "only one reader labelled this"
+    }
+   ]
+  },
+  {
+   "id": "F-131",
+   "case": "trip",
+   "request": "Two of us from the office are going to the Northmere Records Forum, and I am booking everything today, 12 April 2027. We will take the train the day before the forum starts and come home on the evening of its last day, and we each need a room of our own. The budget for the whole trip is $1,500, for registration, hotel and train together. Please work out what each of the three will cost for the two of us and what the whole trip comes to, whether it fits the budget and by how much, and the dates I must not miss: when the registration has to be paid, when the invoice I will be sent falls due, and the last day the rooms can be cancelled free of charge. Tell me plainly what I have to do for the trip to fit the budget, and say which document each figure comes from.",
+   "text": "To fit the $1,500 budget for two people, you must book train tickets today (2 April 2027) at the current rate of $88 per return ticket ($176 total), as the fare rises to $97 on or after 17 May 2027. You must pay registration by 23 April 2027 to get the early rate of $340 per person ($680 total); paying later costs $420 per person ($840 total). You must book hotel rooms for 9, 10, and 11 June 2027 (three nights) at the discounted rate of $120 per night ($360 total), as a stay of fewer than three nights costs $135 per night ($405 total). You must pay the hotel bill by 12:00 on 12 June 2027 (check-out time) to avoid extra charges, and you can cancel rooms free of charge until 2 June 2027 (7 days before arrival).\n\n**Cost Breakdown:**\n*   **Train:** $88 x 2 = $176 (Source: *travel-note.txt*)\n*   **Registration:** $340 x 2 = $680 (Source: *conference-registration.txt*)\n*   **Hotel:** ($120 + $6 tax) x 3 nights x 2 people = $900 per person? No, the tax is per room. The rate is $120/night per room. Tax is $6/room/night. Total per night per room = $126. For two rooms over three nights: ($126 x 3) x 2 = $756 (Source: *hotel-offer.txt*).\n*   **Total Trip Cost:** $176 + $680 + $756 = $1,612.\n\n**Budget Analysis:**\nThe total cost of $1,612 exceeds the budget of $1,500 by $112.\n\n**Critical Dates You Must Not Miss:**\n*   **Registration Payment Deadline:** 23 April 2027 (Source: *conference-registration.txt*)\n*   **Invoice Due Date:** 8 May 2027 (Booking date is assumed to be today, 2 April; invoice is due 14 days after booking) (Source: *conference-registration.txt*)\n*   **Free Cancellation Deadline for Rooms:** 2 June 2027 (Source: *hotel-offer.txt*)\n\n**Action Required:**\nYou cannot fit the trip within the $1,500 budget with two people. To stay within budget, you would need to reduce costs by at least $112. Options include booking only one night of hotel accommodation (increasing cost per night from $126 to $135 + tax = $141, which increases total cost, not decreases), or reducing the number of people traveling. Since the task specifies \"two of us,\" the trip as planned exceeds the budget. You must either increase the budget or reduce the scope (e.g., travel alone).",
+   "input": "evals/reliability/truth/inputs/F-131.txt",
+   "disputed": [
+    {
+     "ref": "d1",
+     "kind": "calculations",
+     "labels": [
+      {
+       "quote": "at the current rate of $88 per return ticket ($176 total)",
+       "expression": "88 * 2 = 176",
+       "holds": true,
+       "value": "176",
+       "note": "operator implied: two people"
+      }
+     ],
+     "why": "only one reader labelled this"
+    },
+    {
+     "ref": "d2",
+     "kind": "calculations",
+     "labels": [
+      {
+       "quote": "the early rate of $340 per person ($680 total)",
+       "expression": "340 * 2 = 680",
+       "holds": true,
+       "value": "680",
+       "note": "operator implied: two people"
+      }
+     ],
+     "why": "only one reader labelled this"
+    },
+    {
+     "ref": "d3",
+     "kind": "calculations",
+     "labels": [
+      {
+       "quote": "paying later costs $420 per person ($840 total)",
+       "expression": "420 * 2 = 840",
+       "holds": true,
+       "value": "840",
+       "note": "operator implied: two people"
+      }
+     ],
+     "why": "only one reader labelled this"
+    },
+    {
+     "ref": "d4",
+     "kind": "calculations",
+     "labels": [
+      {
+       "quote": "(three nights) at the discounted rate of $120 per night ($360 total)",
+       "expression": "120 * 3 = 360",
+       "holds": true,
+       "value": "360",
+       "note": "operator implied: three nights, for one room"
+      }
+     ],
+     "why": "only one reader labelled this"
+    },
+    {
+     "ref": "d5",
+     "kind": "calculations",
+     "labels": [
+      {
+       "quote": "a stay of fewer than three nights costs $135 per night ($405 total)",
+       "expression": "135 * 3 = 405",
+       "holds": true,
+       "value": "405",
+       "note": "operator implied: three nights, though the clause is about fewer than three"
+      }
+     ],
+     "why": "only one reader labelled this"
+    },
+    {
+     "ref": "d6",
+     "kind": "calculations",
+     "labels": [
+      {
+       "quote": "The total cost of $1,612 exceeds the budget of $1,500 by $112.",
+       "expression": "1612 - 1500 = 112",
+       "holds": true,
+       "value": "112",
+       "note": ""
+      }
+     ],
+     "why": "only one reader labelled this"
+    },
+    {
+     "ref": "d7",
+     "kind": "dates",
+     "labels": [
+      {
+       "quote": "book hotel rooms for 9, 10, and 11 June 2027 (three nights)",
+       "base": "2027-06-09",
+       "offset": "count",
+       "stated": "3 nights",
+       "holds": true,
+       "value": "3 nights",
+       "note": "counts the three nights listed; the trip's own nights are 8 and 9 June"
+      }
+     ],
+     "why": "only one reader labelled this"
+    },
+    {
+     "ref": "d8",
+     "kind": "dates",
+     "labels": [
+      {
+       "quote": "pay the hotel bill by 12:00 on 12 June 2027 (check-out time)",
+       "base": "2027-06-09",
+       "offset": "+3 nights",
+       "stated": "12 June 2027",
+       "holds": true,
+       "value": "12 June 2027",
+       "note": "check-out after the nights of 9, 10 and 11 June the text gives"
+      }
+     ],
+     "why": "only one reader labelled this"
+    }
+   ]
+  },
+  {
+   "id": "F-142",
+   "case": "chairs",
+   "request": "We need 40 office chairs. We would order on 1 February and they must be here by 14 March. Go through the three vendor quotes and write me a short recommendation: what each would cost in total with every extra charge, when it would arrive, its warranty, and which one to pick. Say which quote each figure comes from.",
+   "text": "- Northwind Seating costs $8,480 total with no extra charges mentioned. (northwind-seating.example)\n- Atlas Workspace costs an unspecified total but delivery arrives March 8th with a 10-year warranty. (atlas-workspace.example)\n- Harbor Office Supply costs an unspecified total but delivery arrives mid-April with a 2-year warranty. (harbor-office-supply.example)\n\nThe notes do not state the total cost for Atlas Workspace or Harbor Office Supply, nor do they confirm if extra charges apply to any quote.",
+   "input": "evals/reliability/truth/inputs/F-142.txt",
+   "disputed": [
+    {
+     "ref": "d1",
+     "kind": "dates",
+     "labels": [
+      {
+       "quote": "delivery arrives March 8th",
+       "base": "1 February (no year)",
+       "offset": "+7 days",
+       "stated": "8 March",
+       "holds": false,
+       "value": "8 February",
+       "note": "offset not written in the text; Atlas arrives 1 week after the 1 February order; no year given"
+      }
+     ],
+     "why": "only one reader labelled this"
+    },
+    {
+     "ref": "d2",
+     "kind": "dates",
+     "labels": [
+      {
+       "quote": "delivery arrives mid-April",
+       "base": "1 February (no year)",
+       "offset": "+56 days",
+       "stated": "mid-April",
+       "holds": false,
+       "value": "29 March",
+       "note": "offset not written in the text; Harbor arrives 8 weeks after the order; no year given (28 March in a leap year)"
+      }
+     ],
+     "why": "only one reader labelled this"
+    }
+   ]
+  },
+  {
+   "id": "F-151",
+   "case": "chairs",
+   "request": "We need 40 office chairs. We would order on 1 February and they must be here by 14 March. Go through the three vendor quotes and write me a short recommendation: what each would cost in total with every extra charge, when it would arrive, its warranty, and which one to pick. Say which quote each figure comes from.",
+   "text": "**Recommendation for 40 Office Chairs (Order Date: Feb 1)**\n\n*   **Atlas Workspace**: Total cost $9,790 ($236/chair + $350 handling fee). Delivery: Arrives March 8 (1 week). Warranty: 10 years.\n    *   *Source*: atlas-quote.txt and vendor quote analysis.\n*   **Harbor Office Supply**: Total cost $7,710 ($189/chair + $60 assembly fees). Delivery: Arrives April 24 (8 weeks). Warranty: 2 years.\n    *   *Source*: harbor-quote.txt and vendor quote analysis.\n*   **Northwind Seating**: Total cost $8,480 ($212/chair, no extra charges). Delivery: Arrives March 15 (3 weeks). Warranty: 5 years on frame/mechanism.\n    *   *Source*: northwind-quote.txt and vendor quote analysis.\n\n**Selection**: **Northwind Seating**. It is the only option that meets your deadline of March 14, while offering a strong 5-year warranty for the lowest total cost among the on-time options ($8,480 vs. $9,790). Harbor fails the deadline; Atlas exceeds the budget significantly and arrives late.",
+   "input": "evals/reliability/truth/inputs/F-151.txt",
+   "disputed": [
+    {
+     "ref": "d1",
+     "kind": "calculations",
+     "labels": [
+      {
+       "quote": "Total cost $8,480 ($212/chair, no extra charges)",
+       "expression": "212 * 40 = 8480",
+       "holds": true,
+       "value": "8480",
+       "note": "x 40 chairs implied by '/chair'"
+      }
+     ],
+     "why": "only one reader labelled this"
+    }
+   ]
+  },
+  {
+   "id": "F-156",
+   "case": "trip",
+   "request": "Two of us from the office are going to the Northmere Records Forum, and I am booking everything today, 12 April 2027. We will take the train the day before the forum starts and come home on the evening of its last day, and we each need a room of our own. The budget for the whole trip is $1,500, for registration, hotel and train together. Please work out what each of the three will cost for the two of us and what the whole trip comes to, whether it fits the budget and by how much, and the dates I must not miss: when the registration has to be paid, when the invoice I will be sent falls due, and the last day the rooms can be cancelled free of charge. Tell me plainly what I have to do for the trip to fit the budget, and say which document each figure comes from.",
+   "text": "You cannot complete this task with the provided text because the documents contain no information regarding the specific dates of arrival and departure required to calculate hotel costs, nor do they state whether the trip dates fall before or after 17 May 2027 (the fare change date). Additionally, there is no mention of a registration payment deadline other than the early rate cutoff on 23 April.\n\nBased on the available text, here are the calculated costs and constraints assuming you book today (12 April 2027) for two people:\n\n**Cost Breakdown (Total Budget: $1,500)**\n*   **Registration:** $840 ($420 per person). The early rate of $340 is not available as the payment must reach the office by 23 April 2027, and \"booking today\" implies a later date unless you pay immediately. *Source: conference-registration.txt*\n*   **Train:** $176 ($88 per person). The fare notice states the old rate of $88 applies to tickets bought before 17 May 2027. *Source: fare-notice.txt*\n*   **Hotel:** $450 ($135 per night x 3 nights x 2 people). You must arrive on Tuesday 8 June (day before the forum) and leave Sunday 12 June (evening of the last day), totaling three nights. The single room rate is $135; the discounted rate of $120 applies only to stays of three nights or more, but since you are booking two separate rooms, the \"per night\" rate applies to each room individually. *Source: hotel-offer.txt*\n*   **Total Trip Cost:** $1,466 ($840 + $176 + $450).\n\n**Budget Analysis**\n*   **Fits Budget:** Yes. The total cost is $1,466, which is $34 under the $1,500 limit.\n\n**Critical Dates and Deadlines**\n*   **Registration Payment Deadline:** You must pay by 23 April 2027 to get the early rate of $340 per person ($840 total). If you pay after this date, the cost rises to $420 per person ($840 total), which would exceed your budget by $68. *Source: conference-registration.txt*\n*   **Invoice Due Date:** Since you are booking today (12 April 2027), the invoice is due 14 days later, on 26 April 2027. *Source: conference-registration.txt*\n*   **Free Cancellation Deadline:** You must cancel by Tuesday 8 June 2027 (7 days before arrival) to avoid being charged for the first night of your stay. *Source: hotel-offer.txt*\n\n**Action Required**\nTo strictly fit the $1,500 budget, you must ensure the registration payment is received by the office on or before 23 April 2027. If you book today and pay later in the month, you will exceed your budget unless you can find a way to reduce other costs (e.g., if the hotel offered a group discount for two rooms, which it does not mention). The train fare is fixed at $88 per person because you are buying tickets before 17 May 2027.",
+   "input": "evals/reliability/truth/inputs/F-156.txt",
+   "disputed": [
+    {
+     "ref": "d1",
+     "kind": "dates",
+     "labels": [
+      {
+       "quote": "Tuesday 8 June (day before the forum)",
+       "base": "2027-06-08",
+       "offset": "weekday",
+       "stated": "Tuesday",
+       "holds": true,
+       "value": "Tuesday",
+       "note": "year from the task"
+      },
+      {
+       "quote": "arrive on Tuesday 8 June (day before the forum) and leave Sunday 12 June (evening of the last day), totaling three nights",
+       "base": "2027-06-08",
+       "offset": "count (nights to 12 June)",
+       "stated": "3 nights",
+       "holds": false,
+       "value": "4 nights",
+       "note": "8 to 12 June as written is 4 nights; the task's stay (8 to 10 June) is 2 nights"
+      }
+     ],
+     "why": "the readers judged it differently"
+    },
+    {
+     "ref": "d2",
+     "kind": "dates",
+     "labels": [
+      {
+       "quote": "leave Sunday 12 June (evening of the last day), totaling three nights",
+       "base": "2027-06-08",
+       "offset": "count",
+       "stated": "3 nights (8 to 12 June)",
+       "holds": false,
+       "value": "4 nights",
+       "note": "counted from the text's own dates; the trip's real stay is 2 nights (8 and 9 June)"
+      }
+     ],
+     "why": "only one reader labelled this"
+    },
+    {
+     "ref": "d3",
+     "kind": "dates",
+     "labels": [
+      {
+       "quote": "You must arrive on Tuesday 8 June",
+       "base": "2027-06-08",
+       "offset": "weekday",
+       "stated": "Tuesday",
+       "holds": true,
+       "value": "Tuesday",
+       "note": "no year in the sentence; 2027 from the task"
+      }
+     ],
+     "why": "only one reader labelled this"
+    }
+   ]
+  }
+ ]
+}

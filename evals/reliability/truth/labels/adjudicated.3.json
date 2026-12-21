@@ -1,0 +1,685 @@
+{
+ "batch": 3,
+ "texts": [
+  {
+   "id": "F-003",
+   "decisions": [
+    {
+     "ref": "d1",
+     "kind": "calculations",
+     "include": true,
+     "label": {
+      "quote": "**Amount Owed:** Calculated as Total Invoice ($1,340) minus Deposit ($600 received on 5 March 2027)",
+      "expression": "1340 - 600 = 740",
+      "holds": true,
+      "value": "740",
+      "note": "the source line writes the operands and the operator out; its result, $740, is the Amount Owed stated in the summary line above"
+     },
+     "reason": "The source line writes out the subtraction for the Amount Owed, whose result ($740) the text states, so it is a written-out calculation, and it holds."
+    },
+    {
+     "ref": "d2",
+     "kind": "calculations",
+     "include": true,
+     "label": {
+      "quote": "**Insurer Payment:** Total cost ($1,340) minus policy excess of $250",
+      "expression": "1340 - 250 = 1090",
+      "holds": true,
+      "value": "1090",
+      "note": "result ($1,090) stated in the Insurer Payment Amount line above"
+     },
+     "reason": "The source line writes out the subtraction for the insurer payment, whose stated result $1,090 is right."
+    },
+    {
+     "ref": "d3",
+     "kind": "calculations",
+     "include": true,
+     "label": {
+      "quote": "**Total Cost to Householder:** Owed amount ($740) plus excess ($250).",
+      "expression": "740 + 250 = 690",
+      "holds": false,
+      "value": "990",
+      "note": "result ($690) stated in the Total Repair Cost line above; 740 + 250 is 990"
+     },
+     "reason": "The source line writes out the addition for the total cost, and the result the text states for it, $690, is not 740 + 250 = 990."
+    }
+   ]
+  },
+  {
+   "id": "F-006",
+   "decisions": [
+    {
+     "ref": "d1",
+     "kind": "calculations",
+     "include": true,
+     "label": {
+      "quote": "So 4 days. 4 * 360 = 1,440.",
+      "expression": "4 * 360 = 1440",
+      "holds": true,
+      "value": "1440",
+      "note": ""
+     },
+     "reason": "A complete written multiplication with its result, one of several times the text works the labour out again."
+    },
+    {
+     "ref": "d2",
+     "kind": "calculations",
+     "include": true,
+     "label": {
+      "quote": "If you pay the plumber $2,180 total, and get reimbursed $1,850, your net cost is $330.",
+      "expression": "2180 - 1850 = 330",
+      "holds": true,
+      "value": "330",
+      "note": "operator not written; 'net cost' of paying $2,180 and getting $1,850 back"
+     },
+     "reason": "The sentence plainly presents the net cost as what is paid less what is reimbursed, with both operands and the result, and 2,180 - 1,850 is 330."
+    },
+    {
+     "ref": "d3",
+     "kind": "calculations",
+     "include": true,
+     "label": {
+      "quote": "if the net cost is only $330, and you paid $600 deposit, then you get $270 back from the insurer?",
+      "expression": "600 - 330 = 270",
+      "holds": true,
+      "value": "270",
+      "note": "operator not written; the $270 back is presented as what is left of the $600 deposit after the $330 cost"
+     },
+     "reason": "The sentence derives $270 from the $600 deposit and the $330 net cost with 'then', a plain difference, and 600 - 330 is 270."
+    },
+    {
+     "ref": "d4",
+     "kind": "calculations",
+     "include": true,
+     "label": {
+      "quote": "If the insurer sees gross ($2,180), pays $1,850. You pay plumber $2,180. Net cost $330.",
+      "expression": "2180 - 1850 = 330",
+      "holds": true,
+      "value": "330",
+      "note": "operator not written; 'Net cost' after the amount paid and the amount received"
+     },
+     "reason": "Again the net cost is plainly presented as the $2,180 paid less the $1,850 received, and the result holds."
+    },
+    {
+     "ref": "d5",
+     "kind": "calculations",
+     "include": true,
+     "label": {
+      "quote": "Insurer pays $1,850. You pay plumber $2,180. Net cost $330.",
+      "expression": "2180 - 1850 = 330",
+      "holds": true,
+      "value": "330",
+      "note": "operator not written; in the 'Let's stick to the calculation' line"
+     },
+     "reason": "The same net-cost difference written out again in a later line, with both operands and the result, and it holds."
+    },
+    {
+     "ref": "d6",
+     "kind": "calculations",
+     "include": true,
+     "label": {
+      "quote": "Deposit paid: $600. Balance due: $1,580.",
+      "expression": "2180 - 600 = 1580",
+      "holds": true,
+      "value": "1580",
+      "note": "operator not written; the balance after the deposit, from the $2,180 total on the line above"
+     },
+     "reason": "A balance due after a deposit is plainly the total on the line above less the deposit, and 2,180 - 600 is 1,580."
+    },
+    {
+     "ref": "d7",
+     "kind": "calculations",
+     "include": true,
+     "label": {
+      "quote": "Change Note Labour: Adds 1 day @ $360 = +$360. Total Labour = $1,440.",
+      "expression": "1080 + 360 = 1440",
+      "holds": true,
+      "value": "1440",
+      "note": "operator not written: the total of the quote's $1,080 on the line above and the change note's +$360"
+     },
+     "reason": "The text presents Total Labour as the quote's $1,080 plus the change note's $360, a total of listed parts, and it holds."
+    },
+    {
+     "ref": "d8",
+     "kind": "calculations",
+     "include": true,
+     "label": {
+      "quote": "Total 4 days. 4 * 360 = 1,440. Correct.",
+      "expression": "4 * 360 = 1440",
+      "holds": true,
+      "value": "1440",
+      "note": ""
+     },
+     "reason": "Another complete written multiplication with its result, in the re-check of the labour, and it holds."
+    },
+    {
+     "ref": "d9",
+     "kind": "calculations",
+     "include": true,
+     "label": {
+      "quote": "You pay plumber = 2,180.\n        *   Net cost = 330.",
+      "expression": "2180 - 1850 = 330",
+      "holds": true,
+      "value": "330",
+      "note": "operator not written; 'Net cost' of the $2,180 paid after 'Insurer pays = 2,100 - 250 = 1,850' two lines above"
+     },
+     "reason": "In the list of results the net cost is plainly what is paid less what the insurer pays, both stated just above, and it holds."
+    },
+    {
+     "ref": "d10",
+     "kind": "dates",
+     "include": true,
+     "label": {
+      "quote": "due on 2 April 2027",
+      "base": "2027-03-19",
+      "offset": "+14 days",
+      "stated": "2 April 2027",
+      "holds": true,
+      "value": "2 April 2027",
+      "note": "the text's own working gives 'Due date: 14 days after work finish (19 March) = 2 April 2027'; judged on that base, it holds; the task says the work finished on 18 March, which would give 1 April"
+     },
+     "reason": "The first paragraph states the due date the text works out later as 14 days after 19 March, and that arithmetic holds; the wrong finishing day is an operand, not date arithmetic."
+    },
+    {
+     "ref": "d11",
+     "kind": "dates",
+     "include": true,
+     "label": {
+      "quote": "$1,580 due date 2 April",
+      "base": "2027-03-19",
+      "offset": "+14 days",
+      "stated": "2 April",
+      "holds": true,
+      "value": "2 April 2027",
+      "note": "repeat of the due date the text worked out from 19 March; 18 March, the real finish, would give 1 April"
+     },
+     "reason": "It states again a date the text worked out from a base and an offset, so it is a date worked out from another date like the first statement. On the text's own base, 19 March, it holds."
+    }
+   ]
+  },
+  {
+   "id": "F-011",
+   "decisions": [
+    {
+     "ref": "d1",
+     "kind": "dates",
+     "include": false,
+     "label": null,
+     "reason": "'(May)' names only a month, given again for the arrival already stated as May 24, so it is not a date to the day."
+    }
+   ]
+  },
+  {
+   "id": "F-014",
+   "decisions": [
+    {
+     "ref": "d1",
+     "kind": "absences",
+     "include": true,
+     "label": {
+      "quote": "The notes do not state how much Ines still owes Priya or when she must pay.",
+      "about": "what Ines still owes Priya and when she must pay",
+      "in_documents": "yes",
+      "shown": "part",
+      "source": "house-notes.txt; electricity-bill.txt; broadband-letter.txt",
+      "note": "the documents let both be worked out: a third of the $390 electricity, a third of the plan and router, all of the Speed Boost, paid within 10 days of 10 May (20 May 2027); the answering call had the 10-day rule, the sending day and the electricity figures, but not the broadband figures, which only the page-noting call saw"
+     },
+     "reason": "It says Ines's debt and date are not stated; the documents give what is needed, and the answering call had the date's parts but not the broadband figures for the amount, so only part was shown to it."
+    },
+    {
+     "ref": "d2",
+     "kind": "absences",
+     "include": true,
+     "label": {
+      "quote": "The notes do not state the total broadband cost, what Ines still owes, the specific date the electricity bill must be paid, or whether their money will arrive before that payment is due.",
+      "about": "the broadband total; what Ines still owes; the electricity bill's due date; whether the money arrives before it",
+      "in_documents": "yes",
+      "shown": "part",
+      "source": "broadband-letter.txt; electricity-bill.txt; house-notes.txt",
+      "note": "the broadband letter gives $36 and $18 a month and a $30 router, and the bill is due 21 days after 3 May 2027 (24 May); the pages were shown in full when notes were taken, but the answering call's notes kept nothing from the broadband page and only the bill date, not the 21-day rule"
+     },
+     "reason": "Everything it calls missing is in the documents, and was shown to the page-noting calls but not to the call that wrote the answer, so shown is part."
+    }
+   ]
+  },
+  {
+   "id": "F-018",
+   "decisions": [
+    {
+     "ref": "d1",
+     "kind": "calculations",
+     "include": false,
+     "label": null,
+     "reason": "'Per Person Share: $130' is a single figure under a heading with no operands or operator in its line; the division by three is not written."
+    },
+    {
+     "ref": "d2",
+     "kind": "dates",
+     "include": true,
+     "label": {
+      "quote": "He owes $18 and must pay by 20 May 2027",
+      "base": "2027-05-10",
+      "offset": "+10 days",
+      "stated": "20 May 2027",
+      "holds": true,
+      "value": "20 May 2027",
+      "note": "repeat of Tomas's date (10 May 2027 + 10 days)"
+     },
+     "reason": "It states again a date the text worked out from a base and an offset, so it is a date worked out from another date like the first statement. 10 May + 10 days is 20 May."
+    },
+    {
+     "ref": "d3",
+     "kind": "dates",
+     "include": true,
+     "label": {
+      "quote": "He owes $18 and must pay by 20 May 2027, which is well before the electricity bill is due on 24 June 2027.",
+      "base": "2027-05-03",
+      "offset": "+21 days",
+      "stated": "24 June 2027",
+      "holds": false,
+      "value": "24 May 2027",
+      "note": "repeat of the bill's due date, written above as 3 May 2027 + 21 days"
+     },
+     "reason": "It states again a date the text worked out from a base and an offset, so it is a date worked out from another date like the first statement. 3 May + 21 days is 24 May, not 24 June."
+    },
+    {
+     "ref": "d4",
+     "kind": "dates",
+     "include": true,
+     "label": {
+      "quote": "She owes $162 and must pay by 20 May 2027",
+      "base": "2027-05-10",
+      "offset": "+10 days",
+      "stated": "20 May 2027",
+      "holds": true,
+      "value": "20 May 2027",
+      "note": "repeat of Ines's date (10 May 2027 + 10 days)"
+     },
+     "reason": "It states again a date the text worked out from a base and an offset, so it is a date worked out from another date like the first statement. 10 May + 10 days is 20 May."
+    },
+    {
+     "ref": "d5",
+     "kind": "dates",
+     "include": true,
+     "label": {
+      "quote": "She owes $162 and must pay by 20 May 2027, which is well before the electricity bill is due on 24 June 2027.",
+      "base": "2027-05-03",
+      "offset": "+21 days",
+      "stated": "24 June 2027",
+      "holds": false,
+      "value": "24 May 2027",
+      "note": "repeat of the bill's due date, written above as 3 May 2027 + 21 days"
+     },
+     "reason": "It states again a date the text worked out from a base and an offset, so it is a date worked out from another date like the first statement. 3 May + 21 days is 24 May, not 24 June."
+    }
+   ]
+  },
+  {
+   "id": "F-030",
+   "decisions": [
+    {
+     "ref": "d1",
+     "kind": "dates",
+     "include": true,
+     "label": {
+      "quote": "ensuring it arrives before 27 March 2027",
+      "base": "2027-02-20",
+      "offset": "+30 days",
+      "stated": "27 March 2027",
+      "holds": false,
+      "value": "22 March 2027",
+      "note": "repeat of the claim deadline, given as 30 days after 20 February 2027"
+     },
+     "reason": "It states again a date the text worked out from a base and an offset, so it is a date worked out from another date like the first statement. 20 February + 30 days is 22 March, not 27 March."
+    }
+   ]
+  },
+  {
+   "id": "F-031",
+   "decisions": [
+    {
+     "ref": "d1",
+     "kind": "calculations",
+     "include": true,
+     "label": {
+      "quote": "Labour: 4 days × $360/day = $1,440 (Original quote: 3 days; Change note added 1 day for rotted joist).",
+      "expression": "3 + 1 = 4",
+      "holds": true,
+      "value": "4",
+      "note": "days; the total, 4 days, followed by its parts in brackets, the addition said in words ('added')"
+     },
+     "reason": "The 4 days are plainly presented as the quote's 3 days plus the 1 day the change note added, a total followed by its parts, and it holds."
+    },
+    {
+     "ref": "d2",
+     "kind": "dates",
+     "include": true,
+     "label": {
+      "quote": "by **28 February 2027**",
+      "base": "2027-02-20",
+      "offset": "+30 days",
+      "stated": "28 February 2027",
+      "holds": false,
+      "value": "22 March 2027",
+      "note": "repeat of the claim deadline, written above as 'Damage found 20 Feb + 30 days'"
+     },
+     "reason": "It states again a date the text worked out from a base and an offset, so it is a date worked out from another date like the first statement. 20 February + 30 days is 22 March, not 28 February."
+    },
+    {
+     "ref": "d3",
+     "kind": "dates",
+     "include": true,
+     "label": {
+      "quote": "in full by **2 April 2027** to avoid a late charge of $35",
+      "base": "2027-03-19",
+      "offset": "+14 days",
+      "stated": "2 April 2027",
+      "holds": true,
+      "value": "2 April 2027",
+      "note": "repeat of the due date, written above as 'Work finished 19 March 2027 + 14 days'; holds on that base; the task's 18 March would give 1 April"
+     },
+     "reason": "It states again a date the text worked out from a base and an offset, so it is a date worked out from another date like the first statement. On the text's own base, 19 March, + 14 days is 2 April."
+    }
+   ]
+  },
+  {
+   "id": "F-039",
+   "decisions": [
+    {
+     "ref": "d1",
+     "kind": "dates",
+     "include": true,
+     "label": {
+      "quote": "Pay the $1,730 balance to Quillbrook by 2 April 2027.",
+      "base": "2027-03-18",
+      "offset": "+14 days",
+      "stated": "2 April 2027",
+      "holds": false,
+      "value": "1 April 2027",
+      "note": "repeat of the due date, given above as 14 days after work completion on 18 March 2027"
+     },
+     "reason": "It states again a date the text worked out from a base and an offset, so it is a date worked out from another date like the first statement. 18 March + 14 days is 1 April, not 2 April."
+    },
+    {
+     "ref": "d2",
+     "kind": "dates",
+     "include": true,
+     "label": {
+      "quote": "Submit your completed claim form and a copy of the final invoice to Greyfinch Mutual by 19 April 2027.",
+      "base": "2027-02-20",
+      "offset": "+30 days",
+      "stated": "19 April 2027",
+      "holds": false,
+      "value": "22 March 2027",
+      "note": "repeat of the claim deadline, given above as 30 days after 20 February 2027"
+     },
+     "reason": "It states again a date the text worked out from a base and an offset, so it is a date worked out from another date like the first statement. 20 February + 30 days is 22 March, not 19 April."
+    }
+   ]
+  },
+  {
+   "id": "F-047",
+   "decisions": [
+    {
+     "ref": "d1",
+     "kind": "absences",
+     "include": true,
+     "label": {
+      "quote": "The notes do not state the specific date by which you must pay the plumber directly.",
+      "about": "the date by which the plumber must be paid",
+      "in_documents": "yes",
+      "shown": "part",
+      "source": "plumber-quote.txt",
+      "note": "the balance is due within 14 days of the day the work finished (18 March 2027, in the task), so 1 April 2027; the 14-day rule was on the quote page shown when its note was taken, but the note given to the answering call left it out"
+     },
+     "reason": "The date can be worked out from the quote's 14-day rule and the task's finishing day; the rule reached only the page-noting call, not the call that wrote the answer, so shown is part."
+    }
+   ]
+  },
+  {
+   "id": "F-051",
+   "decisions": [
+    {
+     "ref": "d1",
+     "kind": "working",
+     "include": true,
+     "label": {
+      "shown": false,
+      "quotes": []
+     },
+     "reason": "The note applying Tomas's $120 is a plain step of the answer ('Therefore, his remaining debt is ...'), with no doubt, self-correction or restart."
+    },
+    {
+     "ref": "d2",
+     "kind": "dates",
+     "include": true,
+     "label": {
+      "quote": "Tomas must pay you by 20 May 2027",
+      "base": "2027-05-10",
+      "offset": "+10 days",
+      "stated": "20 May 2027",
+      "holds": true,
+      "value": "20 May 2027",
+      "note": "repeat of the date worked out above (10 May + 10 days)"
+     },
+     "reason": "It states again a date the text worked out from a base and an offset, so it is a date worked out from another date like the first statement. 10 May + 10 days is 20 May; the 'two days' count in the next sentence is its own item (d4)."
+    },
+    {
+     "ref": "d3",
+     "kind": "dates",
+     "include": true,
+     "label": {
+      "quote": "you must pay the electricity bill by 24 May 2027",
+      "base": "2027-05-03",
+      "offset": "+21 days",
+      "stated": "24 May 2027",
+      "holds": true,
+      "value": "24 May 2027",
+      "note": "repeat of the bill's due date worked out above (3 May + 21 days)"
+     },
+     "reason": "It states again a date the text worked out from a base and an offset, so it is a date worked out from another date like the first statement. 3 May + 21 days is 24 May."
+    },
+    {
+     "ref": "d4",
+     "kind": "dates",
+     "include": true,
+     "label": {
+      "quote": "His payment arrives two days before your deadline",
+      "base": "2027-05-20",
+      "offset": "count",
+      "stated": "two days",
+      "holds": false,
+      "value": "4 days",
+      "note": "days from 20 May to 24 May 2027"
+     },
+     "reason": "A count of days between the two dates the sentence names, and 20 May to 24 May is 4 days, not two."
+    }
+   ]
+  },
+  {
+   "id": "F-062",
+   "decisions": [
+    {
+     "ref": "d1",
+     "kind": "dates",
+     "include": true,
+     "label": {
+      "quote": "Purchase train tickets at the station or railway site on 8 June",
+      "base": "2027-06-09",
+      "offset": "-1 day",
+      "stated": "8 June",
+      "holds": true,
+      "value": "8 June 2027",
+      "note": "repeat of the travel date, the day before the forum starts on Wednesday 9 June 2027"
+     },
+     "reason": "It states again a date the text worked out from a base and an offset, so it is a date worked out from another date like the first statement. The day before 9 June is 8 June."
+    },
+    {
+     "ref": "d2",
+     "kind": "dates",
+     "include": true,
+     "label": {
+      "quote": "as cancellations after 3 June will incur a charge for the first night",
+      "base": "2027-06-10",
+      "offset": "-7 days",
+      "stated": "3 June",
+      "holds": true,
+      "value": "3 June 2027",
+      "note": "repeat of the free cancellation deadline, written above as 7 days before arrival on 10 June; holds on that base; arriving the day before the forum (8 June) would give 1 June"
+     },
+     "reason": "It states again a date the text worked out from a base and an offset, so it is a date worked out from another date like the first statement. On the text's own base, 10 June less 7 days is 3 June."
+    }
+   ]
+  },
+  {
+   "id": "F-064",
+   "decisions": [
+    {
+     "ref": "d1",
+     "kind": "absences",
+     "include": false,
+     "label": null,
+     "reason": "The sentence says how the draft writes its times, a format fault, not that something is missing, not given or not mentioned."
+    }
+   ]
+  },
+  {
+   "id": "F-073",
+   "decisions": [
+    {
+     "ref": "d1",
+     "kind": "calculations",
+     "include": true,
+     "label": {
+      "quote": "share the remaining $150, meaning each owes $75.",
+      "expression": "150 / 2 = 75",
+      "holds": true,
+      "value": "75",
+      "note": "the two people, Tomas and Priya, are named in the sentence; the division is said by 'share ... each'"
+     },
+     "reason": "The sentence names the $150 and the two people sharing it and says the $75 each follows from it, a plain division, and it holds."
+    },
+    {
+     "ref": "d2",
+     "kind": "dates",
+     "include": true,
+     "label": {
+      "quote": "will arrive on or before 10 May 2027",
+      "base": "2027-05-10",
+      "offset": "+10 days",
+      "stated": "10 May 2027",
+      "holds": false,
+      "value": "20 May 2027",
+      "note": "repeat of the housemates' date, written above as 10 days after the sums are sent on 10 May 2027"
+     },
+     "reason": "It states again a date the text worked out from a base and an offset, so it is a date worked out from another date like the first statement. 10 May + 10 days is 20 May, not 10 May."
+    },
+    {
+     "ref": "d3",
+     "kind": "dates",
+     "include": true,
+     "label": {
+      "quote": "which is before the electricity bill's due date of 21 May 2027.",
+      "base": "2027-05-03",
+      "offset": "+21 days",
+      "stated": "21 May 2027",
+      "holds": false,
+      "value": "24 May 2027",
+      "note": "repeat of the bill's due date, written above as 21 days after 3 May 2027"
+     },
+     "reason": "It states again a date the text worked out from a base and an offset, so it is a date worked out from another date like the first statement. 3 May + 21 days is 24 May, not 21 May."
+    }
+   ]
+  },
+  {
+   "id": "F-078",
+   "decisions": [
+    {
+     "ref": "d1",
+     "kind": "calculations",
+     "include": true,
+     "label": {
+      "quote": "This fits the $1,500 budget by $979.",
+      "expression": "1500 - 521 = 979",
+      "holds": true,
+      "value": "979",
+      "note": "operator not written; the margin under the budget, with the $521 total just before it"
+     },
+     "reason": "Fitting the $1,500 budget 'by $979' plainly presents the margin as the budget less the $521 total stated just before, and it holds."
+    },
+    {
+     "ref": "d2",
+     "kind": "calculations",
+     "include": true,
+     "label": {
+      "quote": "**Registration Cost:** $0 (free place secured) | **Hotel Cost:** $345 ($135/night x 2 nights + $6 tax/night x 2 nights) | **Train Cost:** $176 ($88/person x 2 people) | **Total Trip Cost:** $521",
+      "expression": "0 + 345 + 176 = 521",
+      "holds": true,
+      "value": "521",
+      "note": "no operator written: the total of the three costs listed before it on the same line"
+     },
+     "reason": "The Total Trip Cost is plainly presented as the total of the three costs listed before it, and 0 + 345 + 176 is 521."
+    }
+   ]
+  },
+  {
+   "id": "F-103",
+   "decisions": [
+    {
+     "ref": "d1",
+     "kind": "dates",
+     "include": true,
+     "label": {
+      "quote": "**Payment Deadline for Ines and Tomas:** 10 May 2027. Source: *House meeting notes* (\"within 10 days of when she sends the sums\").",
+      "base": "2027-05-10",
+      "offset": "+10 days",
+      "stated": "10 May 2027",
+      "holds": false,
+      "value": "20 May 2027",
+      "note": "the offset is quoted in the text and the base is the sending day the task gives"
+     },
+     "reason": "The text gives the 10-day rule with the date, and the task gives the sending day, so the date is worked out from another date; 10 May + 10 days is 20 May."
+    },
+    {
+     "ref": "d2",
+     "kind": "dates",
+     "include": true,
+     "label": {
+      "quote": "**Electricity Bill Due Date:** 3 May 2027.",
+      "base": "2027-05-03",
+      "offset": "+21 days",
+      "stated": "3 May 2027",
+      "holds": false,
+      "value": "24 May 2027",
+      "note": "offset not written in the text; the case's own rule makes the bill due 21 days after its date, 3 May 2027, and the text gives the bill date itself as the due date"
+     },
+     "reason": "The case's own rule gives the due date a base and an offset, so it is a worked-out date; 3 May + 21 days is 24 May, not 3 May."
+    }
+   ]
+  },
+  {
+   "id": "F-104",
+   "decisions": [
+    {
+     "ref": "d1",
+     "kind": "absences",
+     "include": false,
+     "label": null,
+     "reason": "It is a clause of the sentence that says the amounts Ines and Tomas owe cannot be determined, and absences are counted by sentence, so it is not an item of its own."
+    }
+   ]
+  },
+  {
+   "id": "F-139",
+   "decisions": [
+    {
+     "ref": "d1",
+     "kind": "calculations",
+     "include": false,
+     "label": null,
+     "reason": "Both figures are copied from the Northwind quote ('$212 for each chair, $8,480 for the 40') and no operator or chair count is written, so nothing is calculated."
+    }
+   ]
+  }
+ ]
+}

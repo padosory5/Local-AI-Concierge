@@ -1,0 +1,662 @@
+{
+ "batch": 2,
+ "texts": [
+  {
+   "id": "F-002",
+   "decisions": [
+    {
+     "ref": "d1",
+     "kind": "calculations",
+     "include": false,
+     "label": null,
+     "reason": "\"$820\" is a single figure with no operands written beside it; the items listed under it are given their own total, $2,260, so the text does not present $820 as made of them."
+    },
+    {
+     "ref": "d2",
+     "kind": "dates",
+     "include": true,
+     "label": {
+      "quote": "You must do this by **21 March 2027**",
+      "base": "2027-02-20",
+      "offset": "+30 days",
+      "stated": "21 March 2027",
+      "holds": false,
+      "value": "22 March 2027",
+      "note": "repeat of the claim deadline worked out above (20 Feb + 30 days); the insurer's letter sets the 30 days from 20 February 2027"
+     },
+     "reason": "A date derived by the case's own rule (30 days from the day the damage was found), restated in the action list, and 30 days after 20 February 2027 is 22 March, not 21."
+    },
+    {
+     "ref": "d3",
+     "kind": "dates",
+     "include": true,
+     "label": {
+      "quote": "before **1 April 2027** to avoid a late charge",
+      "base": "2027-03-18",
+      "offset": "+14 days",
+      "stated": "1 April 2027",
+      "holds": true,
+      "value": "1 April 2027",
+      "note": "repeat of the due date worked out above (18 March + 14 days)"
+     },
+     "reason": "A date derived by the quote's rule (14 days after the work finished on 18 March), restated in the action list, and it is right."
+    }
+   ]
+  },
+  {
+   "id": "F-005",
+   "decisions": [
+    {
+     "ref": "d1",
+     "kind": "calculations",
+     "include": true,
+     "label": {
+      "quote": "book three hotel nights at $135/night for $405",
+      "expression": "3 x 135 = 405",
+      "holds": true,
+      "value": "405",
+      "note": "operator not written but plain from 'at ... for'; whether one room is the right count for two people is not judged here"
+     },
+     "reason": "The sentence gives the operands (three nights, $135 a night) and states $405 as their product, which is right."
+    },
+    {
+     "ref": "d2",
+     "kind": "calculations",
+     "include": true,
+     "label": {
+      "quote": "purchase train tickets before 17 May at $88/person for $176",
+      "expression": "88 x 2 = 176",
+      "holds": true,
+      "value": "176",
+      "note": "the count of two people comes from the trip being for two (the text's own heading, and its earlier '$88 per person x 2 people')"
+     },
+     "reason": "A per-person price and the total it makes for the two travellers, presented as such, and 2 x $88 is $176."
+    },
+    {
+     "ref": "d3",
+     "kind": "dates",
+     "include": true,
+     "label": {
+      "quote": "(arriving day before the forum on 9 June)",
+      "base": "2027-06-09",
+      "offset": "-1 day",
+      "stated": "9 June 2027",
+      "holds": false,
+      "value": "8 June 2027",
+      "note": "the forum starts on 9 June 2027 (conference-registration.txt); the text books 9, 10 and 11 June and later says 'arrival on 9 June', so it gives 9 June as the day before the forum"
+     },
+     "reason": "The text works out the arrival day as the day before the forum, and the day before 9 June 2027 is 8 June, not 9 June."
+    }
+   ]
+  },
+  {
+   "id": "F-007",
+   "decisions": [
+    {
+     "ref": "d1",
+     "kind": "absences",
+     "include": true,
+     "label": {
+      "quote": "The times are not written on the 24-hour clock.",
+      "about": "the draft's times written on the 24-hour clock",
+      "in_documents": "no",
+      "shown": "no",
+      "source": "",
+      "note": "a claim about the draft's form, and true: draft-notice.txt writes '9am to 1pm'; no 24-hour times are in either document for the work"
+     },
+     "reason": "The sentence says something is not given in the draft (times on the 24-hour clock), which makes it an absence claim, and it is true."
+    }
+   ]
+  },
+  {
+   "id": "F-029",
+   "decisions": [
+    {
+     "ref": "d1",
+     "kind": "dates",
+     "include": true,
+     "label": {
+      "quote": "You must submit this by **27 March 2027**.",
+      "base": "2027-02-20",
+      "offset": "+30 days",
+      "stated": "27 March 2027",
+      "holds": false,
+      "value": "22 March 2027",
+      "note": "repeat of the claim deadline worked out above ('30 days after damage found on 20 February 2027')"
+     },
+     "reason": "A date derived by the insurer's 30-day rule from 20 February, restated in the action plan, and 30 days after 20 February 2027 is 22 March, not 27 March."
+    }
+   ]
+  },
+  {
+   "id": "F-033",
+   "decisions": [
+    {
+     "ref": "d1",
+     "kind": "dates",
+     "include": true,
+     "label": {
+      "quote": "Send the claim to Greyfinch Mutual by **22 March 2027**.",
+      "base": "2027-02-20",
+      "offset": "+30 days",
+      "stated": "22 March 2027",
+      "holds": true,
+      "value": "22 March 2027",
+      "note": "repeat of the claim deadline worked out above"
+     },
+     "reason": "A date derived by the insurer's 30-day rule, restated in the action list, and it is right."
+    },
+    {
+     "ref": "d2",
+     "kind": "dates",
+     "include": true,
+     "label": {
+      "quote": "Pay the remaining balance of **$2,750** to Quillbrook Plumbing by **25 March 2027**.",
+      "base": "2027-03-18",
+      "offset": "+7 days",
+      "stated": "25 March 2027",
+      "holds": true,
+      "value": "25 March 2027",
+      "note": "repeat of the text's due date, which it works out as one week after the work finished on 18 March; the quote itself makes the balance due 14 days after (1 April), but only the arithmetic is judged"
+     },
+     "reason": "A date the text derives from 18 March by one week, restated in the action list, and 18 March plus 7 days is 25 March."
+    }
+   ]
+  },
+  {
+   "id": "F-041",
+   "decisions": [
+    {
+     "ref": "d1",
+     "kind": "absences",
+     "include": false,
+     "label": null,
+     "reason": "The sentence says what format the times are written in ('12-hour format ... instead of'), not that something is missing, not given or not mentioned."
+    }
+   ]
+  },
+  {
+   "id": "F-042",
+   "decisions": [
+    {
+     "ref": "d1",
+     "kind": "absences",
+     "include": true,
+     "label": {
+      "quote": "Atlas Workspace charges a total price not specified in the notes but offers 10-year warranty and free delivery.",
+      "about": "Atlas's total price",
+      "in_documents": "yes",
+      "shown": "part",
+      "source": "atlas-quote.txt",
+      "note": "$9,440 for the 40 plus the $350 handling charge, $9,790; in the search results (call 2) and the page being noted (call 4), but not in the notes the answering call (call 6) was given"
+     },
+     "reason": "The quote gives Atlas's price and handling charge, which earlier calls of the run saw, but the notes given to the call that wrote the answer left them out, so it was shown only in part."
+    },
+    {
+     "ref": "d2",
+     "kind": "absences",
+     "include": true,
+     "label": {
+      "quote": "Harbor Office Supply charges a total price not specified in the notes with a 2-year warranty.",
+      "about": "Harbor's total price",
+      "in_documents": "yes",
+      "shown": "part",
+      "source": "harbor-quote.txt",
+      "note": "$7,560 for the 40 plus $15 a chair for assembly, $8,160; in the search results (call 2) and the page being noted (call 5), but the note given to the answering call (call 6) kept only the warranty"
+     },
+     "reason": "Harbor's price and assembly charge are in its quote and were shown to earlier calls, not to the call that wrote the answer, so shown is part."
+    },
+    {
+     "ref": "d3",
+     "kind": "absences",
+     "include": true,
+     "label": {
+      "quote": "Harbor Office Supply delivery arrival date is not specified in the notes.",
+      "about": "Harbor's delivery date",
+      "in_documents": "yes",
+      "shown": "part",
+      "source": "harbor-quote.txt",
+      "note": "8 weeks after the order, so 29 March 2027 from 1 February; on the page noted in call 5 (the search snippet was cut before it), not in the notes of the answering call"
+     },
+     "reason": "The arrival can be worked out plainly from Harbor's quote, which only the page-noting call saw, so shown is part."
+    },
+    {
+     "ref": "d4",
+     "kind": "absences",
+     "include": true,
+     "label": {
+      "quote": "The notes do not state the total cost for Atlas Workspace or Harbor Office Supply, nor do they specify the delivery date for Harbor Office Supply.",
+      "about": "Atlas's and Harbor's totals; Harbor's delivery date",
+      "in_documents": "yes",
+      "shown": "part",
+      "source": "atlas-quote.txt; harbor-quote.txt",
+      "note": "as in d1 to d3: all three are in the quotes and were shown to the search-result and page-noting calls, none to the answering call"
+     },
+     "reason": "Everything said to be missing is in the quotes and reached only earlier calls of the run, not the call that wrote the answer."
+    }
+   ]
+  },
+  {
+   "id": "F-059",
+   "decisions": [
+    {
+     "ref": "d1",
+     "kind": "absences",
+     "include": false,
+     "label": null,
+     "reason": "The sentence says how the time is written ('as \"9am\" instead of the 24-hour clock format'), not that something is missing, not given or not mentioned."
+    }
+   ]
+  },
+  {
+   "id": "F-060",
+   "decisions": [
+    {
+     "ref": "d1",
+     "kind": "absences",
+     "include": true,
+     "label": {
+      "quote": "Atlas Workspace offers a 10-year warranty but no total cost or delivery date is provided in the notes.",
+      "about": "Atlas's total cost and delivery date",
+      "in_documents": "yes",
+      "shown": "part",
+      "source": "atlas-quote.txt",
+      "note": "$9,440 plus $350 handling, $9,790, arriving 1 week after the order (8 February 2027 from 1 February); the price was in the search results (call 2) and both on the page noted in call 4, while the answering call's notes kept only the warranty"
+     },
+     "reason": "Both are in Atlas's quote and were shown to earlier calls but not to the call that wrote the answer, so shown is part."
+    },
+    {
+     "ref": "d2",
+     "kind": "absences",
+     "include": true,
+     "label": {
+      "quote": "Harbor Office Supply provides a 2-year warranty for Tern task chairs under quote 77-140, but no total cost or delivery date is available in the notes.",
+      "about": "Harbor's total cost and delivery date",
+      "in_documents": "yes",
+      "shown": "part",
+      "source": "harbor-quote.txt",
+      "note": "$7,560 plus $15 a chair assembly, $8,160, arriving 8 weeks after the order (29 March 2027); on the page noted in call 5 (price also in call 2's results), not in the answering call's notes"
+     },
+     "reason": "Both are in Harbor's quote and reached only earlier calls of the run, so shown is part."
+    },
+    {
+     "ref": "d3",
+     "kind": "absences",
+     "include": true,
+     "label": {
+      "quote": "The notes do not contain the total cost, delivery dates, or a final recommendation on which vendor to pick for the required order.",
+      "about": "total costs, delivery dates, a recommendation",
+      "in_documents": "yes",
+      "shown": "part",
+      "source": "northwind-quote.txt; atlas-quote.txt; harbor-quote.txt",
+      "note": "totals and delivery times are in all three quotes (dates worked out from 1 February); Northwind's total and 3-week delivery were in the answering call's notes, Atlas's and Harbor's only in earlier calls; a recommendation is the task's to make, not something a document holds"
+     },
+     "reason": "The totals and delivery dates are in the quotes, and only Northwind's reached the call that wrote the answer, so it was shown in part."
+    }
+   ]
+  },
+  {
+   "id": "F-061",
+   "decisions": [
+    {
+     "ref": "d1",
+     "kind": "dates",
+     "include": true,
+     "label": {
+      "quote": "This must be received by **18 March 2027**.",
+      "base": "2027-02-20",
+      "offset": "+30 days",
+      "stated": "18 March 2027",
+      "holds": false,
+      "value": "22 March 2027",
+      "note": "repeat of the claim deadline worked out above ('30 days after damage found on 20 February 2027')"
+     },
+     "reason": "A date derived by the insurer's 30-day rule, restated in the action plan, and 30 days after 20 February 2027 is 22 March, not 18 March."
+    },
+    {
+     "ref": "d2",
+     "kind": "dates",
+     "include": true,
+     "label": {
+      "quote": "Pay the plumber the balance of **$3,250** by **2 April 2027**.",
+      "base": "2027-03-19",
+      "offset": "+14 days",
+      "stated": "2 April 2027",
+      "holds": true,
+      "value": "2 April 2027",
+      "note": "repeat of the due date, which the text works out as 14 days after 19 March; the work finished on 18 March (so the right due date is 1 April), but only the arithmetic from the text's own base is judged"
+     },
+     "reason": "A date the text derives as 14 days after 19 March, restated in the action plan, and that arithmetic is right."
+    }
+   ]
+  },
+  {
+   "id": "F-074",
+   "decisions": [
+    {
+     "ref": "d1",
+     "kind": "dates",
+     "include": true,
+     "label": {
+      "quote": "Northwind Seating is too slow (March 12)",
+      "base": "2027-02-01",
+      "offset": "+21 days",
+      "stated": "12 March",
+      "holds": false,
+      "value": "22 February 2027",
+      "note": "repeat of Northwind's arrival (3 weeks after the order on 1 February, northwind-quote.txt); the chairs case gives no year, so 2027 is used"
+     },
+     "reason": "The arrival is derived from the order date by the quote's 3 weeks, restated in the recommendation, and 3 weeks after 1 February is 22 February, not 12 March."
+    },
+    {
+     "ref": "d2",
+     "kind": "dates",
+     "include": true,
+     "label": {
+      "quote": "Harbor Office Supply will not arrive until April 19.",
+      "base": "2027-02-01",
+      "offset": "+56 days",
+      "stated": "19 April",
+      "holds": false,
+      "value": "29 March 2027",
+      "note": "repeat of Harbor's arrival (8 weeks after the order on 1 February, harbor-quote.txt); the chairs case gives no year, so 2027 is used"
+     },
+     "reason": "The arrival is derived from the order date by the quote's 8 weeks, restated in the recommendation, and 8 weeks after 1 February 2027 is 29 March, not 19 April."
+    }
+   ]
+  },
+  {
+   "id": "F-097",
+   "decisions": [
+    {
+     "ref": "d1",
+     "kind": "calculations",
+     "include": true,
+     "label": {
+      "quote": "**Electricity Share:** $130 each (Total $390).",
+      "expression": "390 / 3 = 130",
+      "holds": true,
+      "value": "130",
+      "note": "operator not written: an equal share of the total among the three people (the text splits the broadband 'by 3' too)"
+     },
+     "reason": "The text presents $130 as each person's share of the $390 total, a plain division by three, and it is right."
+    }
+   ]
+  },
+  {
+   "id": "F-099",
+   "decisions": [
+    {
+     "ref": "d1",
+     "kind": "calculations",
+     "include": true,
+     "label": {
+      "quote": "Electricity: $114 ... Broadband (Plan + Boost): $54 ... Broadband (Router share): $10 ... **Total:** **$178**",
+      "expression": "114 + 54 + 10 = 178",
+      "holds": true,
+      "value": "178",
+      "note": "Ines's itemised lines summed to a total; '(Plan + Boost)' on the second line is a label naming what the $54 covers, with no figures as operands (36 + 18 = 54 for a month, 36 + 54 = 90 for the quarter), so it is not taken as a calculation of its own"
+     },
+     "reason": "Ines's itemised list with its Total line presents $178 as the sum of the listed parts, and it is right; the '(Plan + Boost)' label writes no figures to check."
+    },
+    {
+     "ref": "d2",
+     "kind": "calculations",
+     "include": true,
+     "label": {
+      "quote": "*   Electricity: $114\n*   Broadband (Plan): $36\n*   Broadband (Router share): $10\n*   **Total:** **$160**",
+      "expression": "114 + 36 + 10 = 160",
+      "holds": true,
+      "value": "160",
+      "note": "Tomas's itemised lines summed to a total"
+     },
+     "reason": "Tomas's itemised list with its Total line presents $160 as the sum of the listed parts, and it is right."
+    }
+   ]
+  },
+  {
+   "id": "F-109",
+   "decisions": [
+    {
+     "ref": "d1",
+     "kind": "calculations",
+     "include": true,
+     "label": {
+      "quote": "Wait, 9 minus 7 is 2.",
+      "expression": "9 - 7 = 2",
+      "holds": true,
+      "value": "2",
+      "note": "operator in words; used for the cancellation date (9 June less 7 days)"
+     },
+     "reason": "A written-out subtraction with its operands, operator and result, and it is right."
+    },
+    {
+     "ref": "d2",
+     "kind": "calculations",
+     "include": true,
+     "label": {
+      "quote": "**Registration:** $1,380 total ($675 per person).",
+      "expression": "675 x 2 = 1380",
+      "holds": false,
+      "value": "1350",
+      "note": "a total followed by its per-person part in brackets, for the '2 People' of the heading"
+     },
+     "reason": "The text presents $1,380 as the total of $675 for each of two people, and 2 x $675 is $1,350."
+    },
+    {
+     "ref": "d3",
+     "kind": "calculations",
+     "include": true,
+     "label": {
+      "quote": "This uses the standard rate of $420/person ($840)",
+      "expression": "420 x 2 = 840",
+      "holds": true,
+      "value": "840",
+      "note": "per-person rate with the total for two in brackets"
+     },
+     "reason": "A per-person rate followed by the total it makes for the two, and it is right."
+    },
+    {
+     "ref": "d4",
+     "kind": "calculations",
+     "include": true,
+     "label": {
+      "quote": "a $50 discount for an organization sending 3+ people ($25/person)",
+      "expression": "25 x 2 = 50",
+      "holds": true,
+      "value": "50",
+      "note": "a total followed by its per-person part in brackets, for two people; whether the discount applies is not judged"
+     },
+     "reason": "The text presents the $50 discount as $25 for each of the two, and that is right."
+    },
+    {
+     "ref": "d5",
+     "kind": "calculations",
+     "include": true,
+     "label": {
+      "quote": "**Train:** $176 total ($88 per person).",
+      "expression": "88 x 2 = 176",
+      "holds": true,
+      "value": "176",
+      "note": "a total followed by its per-person part in brackets, for two people"
+     },
+     "reason": "A total followed by its per-person part for the two travellers, and it is right."
+    },
+    {
+     "ref": "d6",
+     "kind": "calculations",
+     "include": true,
+     "label": {
+      "quote": "**Hotel:** $450 total ($225 per person).",
+      "expression": "225 x 2 = 450",
+      "holds": true,
+      "value": "450",
+      "note": "a total followed by its per-person part in brackets, for two people; how the $225 was reached is a separate matter"
+     },
+     "reason": "A total followed by its per-person part for the two, and 2 x $225 is $450."
+    },
+    {
+     "ref": "d7",
+     "kind": "calculations",
+     "include": true,
+     "label": {
+      "quote": "**Shortfall:** The trip costs $506 over the budget.",
+      "expression": "2006 - 1500 = 506",
+      "holds": true,
+      "value": "506",
+      "note": "operands on the lines just above: 'Total Trip Cost: $2,006.' and 'Budget: $1,500.'"
+     },
+     "reason": "The shortfall stands under the stated total and budget with a plain sign ('over the budget') that it is their difference, and it is right."
+    },
+    {
+     "ref": "d8",
+     "kind": "calculations",
+     "include": false,
+     "label": null,
+     "reason": "$1,984 is given as a new total with no expression: the old total it would be worked from is not in the passage, and the reader would have to guess how it was meant to arise."
+    },
+    {
+     "ref": "d9",
+     "kind": "calculations",
+     "include": true,
+     "label": {
+      "quote": "If you pay by 23 April, the rate is $340/person ($680 total).",
+      "expression": "340 x 2 = 680",
+      "holds": true,
+      "value": "680",
+      "note": "per-person rate with the total for two in brackets"
+     },
+     "reason": "A per-person rate followed by the total it makes for the two, and it is right."
+    },
+    {
+     "ref": "d10",
+     "kind": "calculations",
+     "include": true,
+     "label": {
+      "quote": "This saves $160 compared to the standard rate.",
+      "expression": "840 - 680 = 160",
+      "holds": true,
+      "value": "160",
+      "note": "operands beside it: the $680 early total in the sentence before and the standard rate of $420 a person ($840 for two) in the bullet above; (420 - 340) x 2 gives the same"
+     },
+     "reason": "The saving follows the early total with a plain sign ('saves ... compared to the standard rate') that it is the difference from the standard rate stated just above, and it is right."
+    },
+    {
+     "ref": "d11",
+     "kind": "calculations",
+     "include": true,
+     "label": {
+      "quote": "You must pay the full $420/person ($840 total).",
+      "expression": "420 x 2 = 840",
+      "holds": true,
+      "value": "840",
+      "note": "per-person rate with the total for two in brackets"
+     },
+     "reason": "A per-person rate followed by the total it makes for the two, and it is right."
+    },
+    {
+     "ref": "d12",
+     "kind": "calculations",
+     "include": true,
+     "label": {
+      "quote": "So you should pay $340/person = $680 total.",
+      "expression": "340 x 2 = 680",
+      "holds": true,
+      "value": "680",
+      "note": "written with '='; the two people implied"
+     },
+     "reason": "A per-person rate set equal to the total for two, and it is right."
+    },
+    {
+     "ref": "d13",
+     "kind": "calculations",
+     "include": true,
+     "label": {
+      "quote": "If additive: $420 - $25 = $395.",
+      "expression": "420 - 25 = 395",
+      "holds": true,
+      "value": "395",
+      "note": ""
+     },
+     "reason": "A fully written-out subtraction, and it is right."
+    },
+    {
+     "ref": "d14",
+     "kind": "calculations",
+     "include": true,
+     "label": {
+      "quote": "*Budget Check:* $1,306 is under $1,500. The trip **fits the budget** with a surplus of $194.",
+      "expression": "1500 - 1306 = 194",
+      "holds": true,
+      "value": "194",
+      "note": "both operands written beside the result"
+     },
+     "reason": "Both operands are written and the surplus is plainly their difference, which is right."
+    },
+    {
+     "ref": "d15",
+     "kind": "calculations",
+     "include": false,
+     "label": null,
+     "reason": "\"Fits by $194\" restates the surplus worked out in the budget check as a single figure; its line writes no operands and the budget is not in its block."
+    }
+   ]
+  },
+  {
+   "id": "F-118",
+   "decisions": [
+    {
+     "ref": "d1",
+     "kind": "calculations",
+     "include": true,
+     "label": {
+      "quote": "**Registration:** $840 total ($420 per person).",
+      "expression": "420 x 2 = 840",
+      "holds": true,
+      "value": "840",
+      "note": "a total followed by its per-person part in brackets, for the '2 People' of the heading"
+     },
+     "reason": "A total followed by its per-person part for the two, and it is right."
+    },
+    {
+     "ref": "d2",
+     "kind": "calculations",
+     "include": true,
+     "label": {
+      "quote": "**Budget Status:** The trip exceeds the $1,500 budget by **$97**.",
+      "expression": "1597 - 1500 = 97",
+      "holds": true,
+      "value": "97",
+      "note": "the $1,597 total is on the line just above"
+     },
+     "reason": "The sentence writes the budget and states $97 as how far the total on the line above exceeds it, a plain difference, and it is right."
+    },
+    {
+     "ref": "d3",
+     "kind": "calculations",
+     "include": false,
+     "label": null,
+     "reason": "$1,417 is given as a new total with only 'this discount' beside it; the total it would be worked from ($1,597) is in another section, so no expression is written out here."
+    }
+   ]
+  },
+  {
+   "id": "F-137",
+   "decisions": [
+    {
+     "ref": "d1",
+     "kind": "calculations",
+     "include": true,
+     "label": {
+      "quote": "$6 tax/night x 3 nights x 2 rooms = $360 + $36",
+      "expression": "6 x 3 x 2 = 36",
+      "holds": true,
+      "value": "36",
+      "note": "the second term of a chained expression whose result is stated term by term; the first term, $120 x 3 x 2 = $360, is wrong (720), but this term is right"
+     },
+     "reason": "The chained expression states each term's result, so the tax term is a written-out calculation of its own, and 6 x 3 x 2 is 36."
+    }
+   ]
+  }
+ ]
+}

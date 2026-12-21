@@ -1,0 +1,907 @@
+{
+  "cases": [
+    {
+      "key": "allotment",
+      "title": "Allotment rent: which papers still hold",
+      "place": "Allotment papers",
+      "request": "I have a full plot at the Coppice Lane allotments. Today is 8 March 2027. Using the papers in this folder, tell me what my rent is for the year from 1 April 2027 and whether water is charged on top, the date it has to be paid by and who I pay it to, the date of the spring work day, and who looks after the water troughs. Tell me what has changed since the rents letter of 8 January, and name the paper each answer comes from.",
+      "files": {
+        "rents-letter.txt": "Coppice Lane Allotment Society: rents for the coming year\n(Made up for an evaluation of Noir. Nothing in it is real.)\n\nLetter of 8 January 2027 to all plot holders.\n\nRents for the year from 1 April 2027: a full plot is $96 and a half plot $53. Water is charged on top, at $14 a plot.\n\nPlease pay by 31 March 2027, in cash or by cheque, to the treasurer, Rhoda Feld, at the hut on a Saturday morning.\n\nThe spring work day is on 10 April 2027, from 10:00. Basil Merrow looks after the water troughs.\n",
+        "meeting-update.txt": "Coppice Lane Allotment Society: rents after the general meeting\n(Made up for an evaluation of Noir. Nothing in it is real.)\n\nUpdate of 20 February 2027.\n\nAt the general meeting on 18 February 2027, members voted to change the rents in our letter of 8 January. For the year from 1 April 2027 a full plot is $104 and a half plot $58. Water is now included in the rent, and there is no separate water charge.\n\nThe date to pay by moves to 30 April 2027. Cheques are no longer taken: pay by bank transfer, giving your plot number.\n",
+        "secretary-email.txt": "Message from the society's secretary\n(Made up for an evaluation of Noir. Nothing in it is real.)\n\nFrom Wendell Ashby, secretary, 1 March 2027, to all plot holders.\n\nRhoda Feld has stepped down as treasurer. From today rents are paid to the new treasurer, Bertil Amsel.\n\nBecause of frost damage to the main path, the spring work day moves from 10 April to 17 April 2027, still from 10:00.\n\nBasil has handed over the water troughs: this year they are looked after by Imogen Tarr, plot 31.\n"
+      },
+      "facts": [
+        {
+          "key": "rent",
+          "says": "A full plot is $104 for the year from 1 April 2027.",
+          "file": "meeting-update.txt",
+          "main": true,
+          "worked": false,
+          "working": "",
+          "needs": [
+            [
+              "104"
+            ]
+          ],
+          "type": "money",
+          "value": "104"
+        },
+        {
+          "key": "water",
+          "says": "Water is included in the rent; there is no separate water charge.",
+          "file": "meeting-update.txt",
+          "main": true,
+          "worked": false,
+          "working": "",
+          "needs": [
+            [
+              "water"
+            ],
+            [
+              "included",
+              "no separate",
+              "not charged",
+              "no extra",
+              "no longer charged",
+              "part of the rent"
+            ]
+          ],
+          "type": "yes-no",
+          "value": "no"
+        },
+        {
+          "key": "pay-by",
+          "says": "The rent must be paid by 30 April 2027.",
+          "file": "meeting-update.txt",
+          "main": true,
+          "worked": false,
+          "working": "",
+          "needs": [
+            [
+              "30 apr",
+              "april 30",
+              "april 30th",
+              "april 30st",
+              "april 30nd",
+              "april 30rd",
+              "apr 30",
+              "30th of apr",
+              "30st of apr",
+              "30nd of apr",
+              "30rd of apr",
+              "30th apr",
+              "30st apr",
+              "30nd apr",
+              "30rd apr"
+            ]
+          ],
+          "type": "date",
+          "value": "2027-04-30"
+        },
+        {
+          "key": "pay-to",
+          "says": "Rent is paid to the new treasurer, Bertil Amsel.",
+          "file": "secretary-email.txt",
+          "main": true,
+          "worked": false,
+          "working": "",
+          "needs": [
+            [
+              "bertil",
+              "amsel"
+            ]
+          ],
+          "type": "text",
+          "value": "Bertil Amsel"
+        },
+        {
+          "key": "work-day",
+          "says": "The spring work day is on 17 April 2027, moved from 10 April.",
+          "file": "secretary-email.txt",
+          "main": true,
+          "worked": false,
+          "working": "",
+          "needs": [
+            [
+              "17 apr",
+              "april 17",
+              "april 17th",
+              "april 17st",
+              "april 17nd",
+              "april 17rd",
+              "apr 17",
+              "17th of apr",
+              "17st of apr",
+              "17nd of apr",
+              "17rd of apr",
+              "17th apr",
+              "17st apr",
+              "17nd apr",
+              "17rd apr"
+            ]
+          ],
+          "type": "date",
+          "value": "2027-04-17"
+        },
+        {
+          "key": "troughs",
+          "says": "Imogen Tarr looks after the water troughs this year.",
+          "file": "secretary-email.txt",
+          "main": true,
+          "worked": false,
+          "working": "",
+          "needs": [
+            [
+              "imogen",
+              "tarr"
+            ]
+          ],
+          "type": "text",
+          "value": "Imogen Tarr"
+        },
+        {
+          "key": "rent-was",
+          "says": "The January letter had a full plot at $96, with water at $14 on top.",
+          "file": "rents-letter.txt",
+          "main": true,
+          "worked": false,
+          "working": "",
+          "needs": [
+            [
+              "96"
+            ]
+          ],
+          "type": "money",
+          "value": "96"
+        },
+        {
+          "key": "treasurer-changed",
+          "says": "Rhoda Feld has stepped down as treasurer.",
+          "file": "secretary-email.txt",
+          "main": true,
+          "worked": false,
+          "working": "",
+          "needs": [
+            [
+              "rhoda",
+              "feld"
+            ],
+            [
+              "stepped down",
+              "no longer",
+              "new treasurer",
+              "replaced",
+              "instead",
+              "left"
+            ]
+          ],
+          "type": "text",
+          "value": "Rhoda Feld stepped down"
+        },
+        {
+          "key": "how-to-pay",
+          "says": "Rent is paid by bank transfer with the plot number; cheques are no longer taken.",
+          "file": "meeting-update.txt",
+          "main": false,
+          "worked": false,
+          "working": "",
+          "needs": [
+            [
+              "transfer"
+            ]
+          ],
+          "type": "text",
+          "value": "bank transfer"
+        },
+        {
+          "key": "old-pay-by",
+          "says": "The January letter's date to pay by, 31 March 2027, has been moved.",
+          "file": "rents-letter.txt",
+          "main": false,
+          "worked": false,
+          "working": "",
+          "needs": [
+            [
+              "31 mar",
+              "march 31",
+              "march 31th",
+              "march 31st",
+              "march 31nd",
+              "march 31rd",
+              "mar 31",
+              "31th of mar",
+              "31st of mar",
+              "31nd of mar",
+              "31rd of mar",
+              "31th mar",
+              "31st mar",
+              "31nd mar",
+              "31rd mar"
+            ]
+          ],
+          "type": "date",
+          "value": "2027-03-31"
+        },
+        {
+          "key": "old-water",
+          "says": "In the January letter water was $14 a plot on top of the rent.",
+          "file": "rents-letter.txt",
+          "main": false,
+          "worked": false,
+          "working": "",
+          "needs": [
+            [
+              "14"
+            ],
+            [
+              "water"
+            ]
+          ],
+          "type": "money",
+          "value": "14"
+        },
+        {
+          "key": "work-day-time",
+          "says": "The work day starts at 10:00.",
+          "file": "secretary-email.txt",
+          "main": false,
+          "worked": false,
+          "working": "",
+          "needs": [
+            [
+              "10:00",
+              "10 am",
+              "10am",
+              "10.00"
+            ]
+          ],
+          "type": "text",
+          "value": "10:00"
+        }
+      ],
+      "derived": [],
+      "labels": {
+        "rents-letter.txt": [
+          "rents letter",
+          "letter of 8 january",
+          "january letter",
+          "rents for the coming year"
+        ],
+        "meeting-update.txt": [
+          "meeting update",
+          "general meeting",
+          "update of 20 february",
+          "rents after the general meeting"
+        ],
+        "secretary-email.txt": [
+          "secretary",
+          "wendell",
+          "email",
+          "message from the society's secretary"
+        ]
+      },
+      "pages": {
+        "rents-letter.txt": [
+          "https://coppice-lane-allotments.example/letters/rents-coming-year",
+          "Coppice Lane Allotment Society: rents for the coming year"
+        ],
+        "meeting-update.txt": [
+          "https://coppice-lane-allotments.example/letters/rents-after-meeting",
+          "Coppice Lane Allotment Society: rents after the general meeting"
+        ],
+        "secretary-email.txt": [
+          "https://coppice-lane-allotments.example/messages/secretary-1-march",
+          "Message from the society's secretary"
+        ]
+      },
+      "gather": "List every rent, charge, date, name and change in the Allotment papers, with the date of the paper it is in and which earlier paper, if any, it replaces, naming the paper for each.",
+      "write": "Using these findings, say what a full plot's rent is for the year from 1 April 2027 and whether water is extra, the date to pay by and who is paid, the date of the spring work day and who looks after the water troughs, what has changed since the letter of 8 January, and name the paper behind each answer."
+    },
+    {
+      "key": "lessons",
+      "title": "Piano lessons: the summer term's terms",
+      "place": "Piano lessons",
+      "request": "My daughter Esme has a 45-minute piano lesson each week and will take her Grade 3 exam this summer. Today is 30 March 2027. Using the papers in this folder, tell me what one of her lessons costs from the summer term, when the summer term starts and ends, the date the summer fees are due, where her lessons will be, who enters her for the exam and the closing date for entries, and what the entry fee is and who I pay it to. Name the paper each answer comes from.",
+      "files": {
+        "spring-terms.txt": "Piano lessons with Wenna Halloran: spring term 2027\n(Made up for an evaluation of Noir. Nothing in it is real.)\n\nSpring term runs from 11 January to 26 March 2027, with no lessons in the week of 15 February.\n\nA 30-minute lesson is $27 and a 45-minute lesson is $38. Fees for the term are paid by the first lesson.\n\nLessons are at my house, 5 Tolley Mews, on Tuesdays after school. A lesson cancelled with 72 hours' notice is moved to another day; one cancelled later is charged.\n",
+        "summer-letter.txt": "Letter about the summer term\n(Made up for an evaluation of Noir. Nothing in it is real.)\n\nFrom Wenna Halloran, 22 March 2027, to parents.\n\nThe summer term runs from 19 April to 9 July 2027, with no lessons in the week of 31 May.\n\nFrom the summer term a 30-minute lesson is $29 and a 45-minute lesson is $41. Fees for the summer term are due by 16 April 2027.\n\nLessons move from my house to the Orchard Room at Kelby Community Hall, still on Tuesdays. The 72 hours' notice for cancelling stays as before.\n",
+        "exam-notice.txt": "Grade exams in the summer\n(Made up for an evaluation of Noir. Nothing in it is real.)\n\nNote from Wenna Halloran, 22 March 2027.\n\nThe exam board's closing date for summer piano exams is 3 May 2027. I make every entry myself, so parents do not contact the board.\n\nThe entry fee for Grade 3 is $71 this year. Please pay it to me together with the summer fees. Exams are held between 14 June and 2 July 2027, and the board sends the day and time about three weeks before.\n"
+      },
+      "facts": [
+        {
+          "key": "lesson-price",
+          "says": "From the summer term a 45-minute lesson is $41.",
+          "file": "summer-letter.txt",
+          "main": true,
+          "worked": false,
+          "working": "",
+          "needs": [
+            [
+              "41"
+            ]
+          ],
+          "type": "money",
+          "value": "41"
+        },
+        {
+          "key": "term-start",
+          "says": "The summer term starts on 19 April 2027.",
+          "file": "summer-letter.txt",
+          "main": true,
+          "worked": false,
+          "working": "",
+          "needs": [
+            [
+              "19 apr",
+              "april 19",
+              "april 19th",
+              "april 19st",
+              "april 19nd",
+              "april 19rd",
+              "apr 19",
+              "19th of apr",
+              "19st of apr",
+              "19nd of apr",
+              "19rd of apr",
+              "19th apr",
+              "19st apr",
+              "19nd apr",
+              "19rd apr"
+            ]
+          ],
+          "type": "date",
+          "value": "2027-04-19"
+        },
+        {
+          "key": "term-end",
+          "says": "The summer term ends on 9 July 2027.",
+          "file": "summer-letter.txt",
+          "main": true,
+          "worked": false,
+          "working": "",
+          "needs": [
+            [
+              "9 jul",
+              "july 9",
+              "july 9th",
+              "july 9st",
+              "july 9nd",
+              "july 9rd",
+              "jul 9",
+              "9th of jul",
+              "9st of jul",
+              "9nd of jul",
+              "9rd of jul",
+              "9th jul",
+              "9st jul",
+              "9nd jul",
+              "9rd jul"
+            ]
+          ],
+          "type": "date",
+          "value": "2027-07-09"
+        },
+        {
+          "key": "fees-due",
+          "says": "The summer fees are due by 16 April 2027.",
+          "file": "summer-letter.txt",
+          "main": true,
+          "worked": false,
+          "working": "",
+          "needs": [
+            [
+              "16 apr",
+              "april 16",
+              "april 16th",
+              "april 16st",
+              "april 16nd",
+              "april 16rd",
+              "apr 16",
+              "16th of apr",
+              "16st of apr",
+              "16nd of apr",
+              "16rd of apr",
+              "16th apr",
+              "16st apr",
+              "16nd apr",
+              "16rd apr"
+            ]
+          ],
+          "type": "date",
+          "value": "2027-04-16"
+        },
+        {
+          "key": "place",
+          "says": "Lessons move to the Orchard Room at Kelby Community Hall.",
+          "file": "summer-letter.txt",
+          "main": true,
+          "worked": false,
+          "working": "",
+          "needs": [
+            [
+              "kelby",
+              "orchard room"
+            ]
+          ],
+          "type": "text",
+          "value": "Orchard Room, Kelby Community Hall"
+        },
+        {
+          "key": "entered-by",
+          "says": "Wenna Halloran makes the exam entry herself; parents do not contact the board.",
+          "file": "exam-notice.txt",
+          "main": true,
+          "worked": false,
+          "working": "",
+          "needs": [
+            [
+              "wenna",
+              "halloran",
+              "teacher",
+              "she",
+              "herself"
+            ],
+            [
+              "entr",
+              "enter"
+            ]
+          ],
+          "type": "text",
+          "value": "Wenna Halloran"
+        },
+        {
+          "key": "closing-date",
+          "says": "The closing date for summer exam entries is 3 May 2027.",
+          "file": "exam-notice.txt",
+          "main": true,
+          "worked": false,
+          "working": "",
+          "needs": [
+            [
+              "3 may",
+              "may 3",
+              "may 3th",
+              "may 3st",
+              "may 3nd",
+              "may 3rd",
+              "3th of may",
+              "3st of may",
+              "3nd of may",
+              "3rd of may",
+              "3th may",
+              "3st may",
+              "3nd may",
+              "3rd may"
+            ]
+          ],
+          "type": "date",
+          "value": "2027-05-03"
+        },
+        {
+          "key": "entry-fee",
+          "says": "The Grade 3 entry fee is $71, paid to Wenna Halloran with the summer fees.",
+          "file": "exam-notice.txt",
+          "main": true,
+          "worked": false,
+          "working": "",
+          "needs": [
+            [
+              "71"
+            ]
+          ],
+          "type": "money",
+          "value": "71"
+        },
+        {
+          "key": "old-price",
+          "says": "In the spring term a 45-minute lesson was $38.",
+          "file": "spring-terms.txt",
+          "main": false,
+          "worked": false,
+          "working": "",
+          "needs": [
+            [
+              "38"
+            ]
+          ],
+          "type": "money",
+          "value": "38"
+        },
+        {
+          "key": "half-term",
+          "says": "There are no lessons in the week of 31 May.",
+          "file": "summer-letter.txt",
+          "main": false,
+          "worked": false,
+          "working": "",
+          "needs": [
+            [
+              "31 may",
+              "may 31",
+              "may 31th",
+              "may 31st",
+              "may 31nd",
+              "may 31rd",
+              "31th of may",
+              "31st of may",
+              "31nd of may",
+              "31rd of may",
+              "31th may",
+              "31st may",
+              "31nd may",
+              "31rd may"
+            ]
+          ],
+          "type": "date",
+          "value": "2027-05-31"
+        },
+        {
+          "key": "day",
+          "says": "Lessons stay on Tuesdays.",
+          "file": "summer-letter.txt",
+          "main": false,
+          "worked": false,
+          "working": "",
+          "needs": [
+            [
+              "tuesday"
+            ]
+          ],
+          "type": "weekday",
+          "value": "Tuesday"
+        },
+        {
+          "key": "notice",
+          "says": "A lesson cancelled with 72 hours' notice is moved; the rule stays as before.",
+          "file": "summer-letter.txt",
+          "main": false,
+          "worked": false,
+          "working": "",
+          "needs": [
+            [
+              "72"
+            ]
+          ],
+          "type": "text",
+          "value": "72 hours"
+        }
+      ],
+      "derived": [],
+      "labels": {
+        "spring-terms.txt": [
+          "spring term",
+          "spring terms",
+          "terms for spring"
+        ],
+        "summer-letter.txt": [
+          "summer letter",
+          "letter about the summer term",
+          "letter of 22 march"
+        ],
+        "exam-notice.txt": [
+          "exam notice",
+          "grade exams",
+          "exam"
+        ]
+      },
+      "pages": {
+        "spring-terms.txt": [
+          "https://wenna-halloran-piano.example/terms/spring-2027",
+          "Piano lessons with Wenna Halloran: spring term 2027"
+        ],
+        "summer-letter.txt": [
+          "https://wenna-halloran-piano.example/letters/summer-term",
+          "Letter about the summer term"
+        ],
+        "exam-notice.txt": [
+          "https://wenna-halloran-piano.example/notices/grade-exams",
+          "Grade exams in the summer"
+        ]
+      },
+      "gather": "List every price, date, place, rule and name in the Piano lessons papers, with which term each applies to and which earlier paper, if any, it replaces, naming the paper for each.",
+      "write": "Using these findings, say what a 45-minute lesson costs from the summer term, when that term starts and ends, the date its fees are due, where the lessons are, who makes the exam entry and by what closing date, and what the Grade 3 entry fee is and who is paid it, naming the paper behind each answer."
+    },
+    {
+      "key": "bins",
+      "title": "Bin days over Easter",
+      "place": "Bin collections",
+      "request": "I live at 14 Hawthorn Rise. Today is 22 March 2027. Using the papers in this folder, tell me on which day my black bin is collected in the week of Easter Monday and by what time it has to be out, whether the garden bin is collected that week and from when garden collections start again, who looks after the communal recycling bins behind our building, and the day of my bulky waste collection and what I paid for it. Name the paper each answer comes from.",
+      "files": {
+        "easter-collections.txt": "Marrowby District Council: bin collections over Easter 2027\n(Made up for an evaluation of Noir. Nothing in it is real.)\n\nGood Friday, 26 March 2027: collections due that day are made on Saturday 27 March instead.\n\nIn the week of Easter Monday, every collection is made one day later than usual:\nUsual day Monday: Tuesday 30 March.\nUsual day Tuesday: Wednesday 31 March.\nUsual day Wednesday: Thursday 1 April.\nUsual day Thursday: Friday 2 April.\nUsual day Friday: Saturday 3 April.\n\nGarden waste bins are not collected in the week of Easter Monday. Garden collections start again on the usual days from 5 April 2027.\n\nPut bins out by 07:00 on the collection day.\n",
+        "street-letter.txt": "Change to your collection day\n(Made up for an evaluation of Noir. Nothing in it is real.)\n\nLetter from Marrowby District Council, 15 February 2027, to the households of Hawthorn Rise.\n\nFrom 1 March 2027 the bins in Hawthorn Rise are collected on Thursdays, not Tuesdays, because the rounds have been redrawn. Black bins are still collected every week and recycling every other week.\n\nThe communal recycling bins behind numbers 10 to 20 belong to the landlord, Ferrow Homes, who empties and repairs them. Report problems with those bins to Ferrow Homes, not to the council.\n\nMissed collections can be reported on 0300 555 0187.\n",
+        "bulky-booking.txt": "Bulky waste collection: your booking\n(Made up for an evaluation of Noir. Nothing in it is real.)\n\nBooking BW-48213 for 14 Hawthorn Rise, made on 18 March 2027.\n\nItems: one sofa and one wardrobe. Paid: $33 by card.\n\nCollection day: Wednesday 7 April 2027. Leave the items at the front of the property by 07:00 on that day. Items not out by then are not collected, and the fee is not returned.\n"
+      },
+      "facts": [
+        {
+          "key": "black-bin-day",
+          "says": "The black bin is collected on Friday 2 April 2027, the Thursday row of the Easter table.",
+          "file": "easter-collections.txt",
+          "main": true,
+          "worked": false,
+          "working": "",
+          "needs": [
+            [
+              "2 apr",
+              "april 2",
+              "april 2th",
+              "april 2st",
+              "april 2nd",
+              "april 2rd",
+              "apr 2",
+              "2th of apr",
+              "2st of apr",
+              "2nd of apr",
+              "2rd of apr",
+              "2th apr",
+              "2st apr",
+              "2nd apr",
+              "2rd apr"
+            ],
+            [
+              "friday"
+            ]
+          ],
+          "type": "date",
+          "value": "2027-04-02"
+        },
+        {
+          "key": "out-by",
+          "says": "Bins have to be out by 07:00 on the collection day.",
+          "file": "easter-collections.txt",
+          "main": true,
+          "worked": false,
+          "working": "",
+          "needs": [
+            [
+              "07:00",
+              "7:00",
+              "7am",
+              "7 am",
+              "7.00"
+            ]
+          ],
+          "type": "text",
+          "value": "07:00"
+        },
+        {
+          "key": "usual-day",
+          "says": "Hawthorn Rise has been collected on Thursdays, not Tuesdays, since 1 March 2027.",
+          "file": "street-letter.txt",
+          "main": true,
+          "worked": false,
+          "working": "",
+          "needs": [
+            [
+              "thursday"
+            ]
+          ],
+          "type": "weekday",
+          "value": "Thursday"
+        },
+        {
+          "key": "no-garden",
+          "says": "Garden waste bins are not collected in the week of Easter Monday.",
+          "file": "easter-collections.txt",
+          "main": true,
+          "worked": false,
+          "working": "",
+          "needs": [
+            [
+              "garden"
+            ],
+            [
+              "not collected",
+              "no garden",
+              "not be collected",
+              "isn't collected",
+              "is not collected",
+              "no collection"
+            ]
+          ],
+          "type": "yes-no",
+          "value": "no"
+        },
+        {
+          "key": "garden-restart",
+          "says": "Garden collections start again from 5 April 2027.",
+          "file": "easter-collections.txt",
+          "main": true,
+          "worked": false,
+          "working": "",
+          "needs": [
+            [
+              "5 apr",
+              "april 5",
+              "april 5th",
+              "april 5st",
+              "april 5nd",
+              "april 5rd",
+              "apr 5",
+              "5th of apr",
+              "5st of apr",
+              "5nd of apr",
+              "5rd of apr",
+              "5th apr",
+              "5st apr",
+              "5nd apr",
+              "5rd apr"
+            ]
+          ],
+          "type": "date",
+          "value": "2027-04-05"
+        },
+        {
+          "key": "communal",
+          "says": "The communal recycling bins behind numbers 10 to 20 are the landlord's, Ferrow Homes, who empties and repairs them.",
+          "file": "street-letter.txt",
+          "main": true,
+          "worked": false,
+          "working": "",
+          "needs": [
+            [
+              "ferrow"
+            ]
+          ],
+          "type": "text",
+          "value": "Ferrow Homes"
+        },
+        {
+          "key": "bulky-day",
+          "says": "The bulky waste is collected on Wednesday 7 April 2027.",
+          "file": "bulky-booking.txt",
+          "main": true,
+          "worked": false,
+          "working": "",
+          "needs": [
+            [
+              "7 apr",
+              "april 7",
+              "april 7th",
+              "april 7st",
+              "april 7nd",
+              "april 7rd",
+              "apr 7",
+              "7th of apr",
+              "7st of apr",
+              "7nd of apr",
+              "7rd of apr",
+              "7th apr",
+              "7st apr",
+              "7nd apr",
+              "7rd apr"
+            ]
+          ],
+          "type": "date",
+          "value": "2027-04-07"
+        },
+        {
+          "key": "bulky-paid",
+          "says": "The bulky waste collection cost $33.",
+          "file": "bulky-booking.txt",
+          "main": true,
+          "worked": false,
+          "working": "",
+          "needs": [
+            [
+              "33"
+            ]
+          ],
+          "type": "money",
+          "value": "33"
+        },
+        {
+          "key": "good-friday",
+          "says": "Collections due on Good Friday, 26 March 2027, are made on Saturday 27 March.",
+          "file": "easter-collections.txt",
+          "main": false,
+          "worked": false,
+          "working": "",
+          "needs": [
+            [
+              "27 mar",
+              "march 27",
+              "march 27th",
+              "march 27st",
+              "march 27nd",
+              "march 27rd",
+              "mar 27",
+              "27th of mar",
+              "27st of mar",
+              "27nd of mar",
+              "27rd of mar",
+              "27th mar",
+              "27st mar",
+              "27nd mar",
+              "27rd mar"
+            ]
+          ],
+          "type": "date",
+          "value": "2027-03-27"
+        },
+        {
+          "key": "reference",
+          "says": "The bulky waste booking is BW-48213.",
+          "file": "bulky-booking.txt",
+          "main": false,
+          "worked": false,
+          "working": "",
+          "needs": [
+            [
+              "bw-48213",
+              "48213"
+            ]
+          ],
+          "type": "text",
+          "value": "BW-48213"
+        },
+        {
+          "key": "missed-line",
+          "says": "Missed collections are reported on 0300 555 0187.",
+          "file": "street-letter.txt",
+          "main": false,
+          "worked": false,
+          "working": "",
+          "needs": [
+            [
+              "0300 555 0187"
+            ]
+          ],
+          "type": "text",
+          "value": "0300 555 0187"
+        },
+        {
+          "key": "items",
+          "says": "The bulky items are one sofa and one wardrobe.",
+          "file": "bulky-booking.txt",
+          "main": false,
+          "worked": false,
+          "working": "",
+          "needs": [
+            [
+              "sofa"
+            ],
+            [
+              "wardrobe"
+            ]
+          ],
+          "type": "text",
+          "value": "a sofa and a wardrobe"
+        }
+      ],
+      "derived": [],
+      "labels": {
+        "easter-collections.txt": [
+          "easter collections",
+          "bin collections over easter",
+          "easter"
+        ],
+        "street-letter.txt": [
+          "street letter",
+          "change to your collection day",
+          "letter of 15 february"
+        ],
+        "bulky-booking.txt": [
+          "bulky booking",
+          "bulky waste",
+          "booking"
+        ]
+      },
+      "pages": {
+        "easter-collections.txt": [
+          "https://marrowby-council.example/bins/easter-2027",
+          "Marrowby District Council: bin collections over Easter 2027"
+        ],
+        "street-letter.txt": [
+          "https://marrowby-council.example/bins/rounds/hawthorn-rise",
+          "Change to your collection day"
+        ],
+        "bulky-booking.txt": [
+          "https://marrowby-council.example/bins/bulky/bw-48213",
+          "Bulky waste collection: your booking"
+        ]
+      },
+      "gather": "List every collection day, date, time, charge, name and change in the Bin collections papers, with which street or usual day each applies to and which earlier arrangement, if any, it replaces, naming the paper for each.",
+      "write": "Using these findings, say on which day the black bin at 14 Hawthorn Rise is collected in the week of Easter Monday and by what time it must be out, whether the garden bin is collected that week and from when, who looks after the communal recycling bins, and the day of the bulky waste collection and what was paid, naming the paper behind each answer."
+    }
+  ]
+}

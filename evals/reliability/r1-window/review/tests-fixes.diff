@@ -1,0 +1,457 @@
+--- as reviewed/workspace_states.js	2026-12-17 22:56:41.417354100 -0800
++++ tests/workspace_states.js	2026-12-17 22:53:19.051173400 -0800
+@@ -13,6 +13,9 @@
+ // is written the moment it is asked for. Asked by a JSON file named on the command line; answers with JSON.
+ //   {"key": "writer", "older": a saved workspace to open first (optional), "steps": [{"do": ..., ...}, ...]}
+ // A step that starts a run may carry "early": the engine's events for it, heard before the engine answers the start.
++// With "page": true the review page is left as the user has it from step to step (the version it holds, its box):
++// nothing is drawn for another version and none of its buttons is pressed but by a step, and each step says what
++// is on it (`onPage`). The rules are checked on the workspace as it is opened too (`openedWrong`).
+ const fs = require("fs");
+ const path = require("path");
+ const vm = require("vm");
+@@ -26,11 +29,11 @@
+ 
+ class Fake {
+   constructor(tag, cls, kids) {
+-    Object.assign(this, { tag, cls: cls || "", kids, dataset: {}, style: {}, attrs: {}, title: "", disabled: false });
++    Object.assign(this, { tag, cls: cls || "", kids, dataset: {}, style: {}, attrs: {}, title: "", disabled: false, listeners: {} });
+     this.classList = { add: (name) => { this.cls += ` ${name}`; }, remove() {}, toggle() {}, contains: (name) => this.cls.split(" ").includes(name) };
+   }
+   setAttribute(key, value) { this.attrs[key] = value; }
+-  addEventListener() {}
++  addEventListener(type, run) { this.listeners[type] = run; }
+   append(...more) { this.kids.push(...flat(more)); }
+   focus() {}
+   setSelectionRange() {}
+@@ -45,7 +48,7 @@
+   node.kids.forEach((kid) => find(kid, test, out));
+   return out;
+ };
+-const buttons = (node) => find(node, (one) => one.tag === "button").map((one) => ({ label: words(one), disabled: one.disabled, press: one.run }));
++const buttons = (node) => find(node, (one) => one.tag === "button").map((one) => ({ label: words(one), disabled: one.disabled, title: one.title, press: one.run }));
+ 
+ function kit(toasts, dialogs, held) {
+   const el = (tag, cls = "", ...kids) => new Fake(tag, cls, flat(kids));
+@@ -111,7 +114,7 @@
+     return labels.get(id);
+   };
+   const cancelled = new Set();
+-  const out = { opened: whole(noir), steps: [] };
++  const out = { opened: whole(noir), openedWrong: rules(noir.store, cancelled), steps: [] };
+   // An older file's versions and runs are named first, in the order they were saved.
+   if (taskId) { noir.store.artifactsOf(taskId).slice().reverse().forEach((one) => label("v", one.id)); noir.store.runsOf(taskId).slice().reverse().forEach((one) => label("r", one.id)); }
+ 
+@@ -154,6 +157,22 @@
+       store.assign(made.id, who.id);
+       taskId = made.id;
+     }
++    else if (step.do === "sampleSpace") {
++      // A task of the user's own in an earlier version's sample Space, given to a starter agent.
++      const where = store.createSpace({ name: "Sample Space" });
++      store.updateSpace(where.id, { sample: true });
++      const who = noir.starter.agentOf(step.key || "writer");
++      store.addToSpace(who.id, where.id);
++      const made = store.createTask({ space: where.id, title: "Tidy this paragraph", description: "Our team are meeting on Tuesday at ten." });
++      store.assign(made.id, who.id);
++      taskId = made.id;
++    }
++    else if (step.do === "write") {
++      // A note written in the review page's box, as typing it does.
++      const box = find(noir.review.page(taskId, "")[0], (one) => one.tag === "input")[0];
++      answer = { written: Boolean(box) };
++      if (box) { box.value = step.note; box.listeners.input(); }
++    }
+     else if (step.do === "clearSample") store.clearSample();
+     else if (step.do === "reopen") {
+       // The window closed and opened again: what was saved is opened as the app opens it.
+@@ -178,19 +197,9 @@
+     // Names for anything new, oldest first, so they read in the order things happened.
+     store.all("executions").forEach((one) => { if (one.task === taskId) label("r", one.id); });
+     store.all("artifacts").forEach((one) => { if (one.task === taskId) label("v", one.id); });
+-    const now = snapshot(noir, taskId, label);
++    const now = snapshot(noir, taskId, label, asked.page);
+     // The rules that hold at every step.
+-    const wrong = [];
+-    for (const one of store.all("tasks")) {
+-      const waiting = store.artifactsOf(one.id).filter((it) => it.state === "review");
+-      if (waiting.length > 1) wrong.push(`two versions of “${one.title}” are in review`);
+-      if (one.status === "review" && waiting.length !== 1) wrong.push(`“${one.title}” is in review with ${waiting.length} versions to review`);
+-      if (!["review", "cancelled"].includes(one.status) && waiting.length) wrong.push(`“${one.title}” is ${one.status} with a version in review`);
+-      if (one.status === "review" && !store.inReview(one.id)) wrong.push(`“${one.title}” is in review and inReview is empty`);
+-      if (cancelled.has(one.id) && one.status !== "cancelled") wrong.push(`“${one.title}” was cancelled and is ${one.status} now`);
+-      if (one.status === "cancelled") cancelled.add(one.id);
+-      if (one.status === "running" && !store.runOf(one.id)) wrong.push(`“${one.title}” is running with no run`);
+-    }
++    const wrong = rules(store, cancelled);
+     if (!store.all("executions").some((one) => !one.ended)) {
+       flush();
+       const again = await open(noir.kept.text);
+@@ -203,24 +212,66 @@
+   return out;
+ }
+ 
++function rules(store, cancelled) {
++  // What holds of every task, whatever was done: on the workspace as it is opened, and after every step.
++  const wrong = [];
++  for (const one of store.all("tasks")) {
++    const waiting = store.artifactsOf(one.id).filter((it) => it.state === "review");
++    if (waiting.length > 1) wrong.push(`two versions of “${one.title}” are in review`);
++    if (one.status === "review" && waiting.length !== 1) wrong.push(`“${one.title}” is in review with ${waiting.length} versions to review`);
++    if (!["review", "cancelled"].includes(one.status) && waiting.length) wrong.push(`“${one.title}” is ${one.status} with a version in review`);
++    if (one.status === "review" && !store.inReview(one.id)) wrong.push(`“${one.title}” is in review and inReview is empty`);
++    if (cancelled.has(one.id) && one.status !== "cancelled") wrong.push(`“${one.title}” was cancelled and is ${one.status} now`);
++    if (one.status === "cancelled") cancelled.add(one.id);
++    if (one.status === "running" && !store.runOf(one.id)) wrong.push(`“${one.title}” is running with no run`);
++    // Nobody's, and of a state that can't be given to anyone: no way on but Delete.
++    if (["assigned", "incomplete", "failed"].includes(one.status) && !store.assignee(one.id)) wrong.push(`“${one.title}” is ${one.status} with nobody assigned`);
++  }
++  return wrong;
++}
++
+ function see(noir, taskId, label, pick) {
+   // What the pages offer for the task: its block's buttons, the review page's bar, and Operations' columns and cards.
+   const { store, blocks, review, ops } = noir;
+   const what = store.task(taskId);
+-  const seen = { block: [], bar: [], cards: [], columns: [] };
++  const seen = { block: [], bar: [], note: [], page: [], cards: [], columns: [], says: [] };
+   if (!what) return seen;
+   seen.block = buttons(blocks.startRow(what) || new Fake("none", "", []));
+   const view = noir.reading.of(taskId, pick ? pick.id : "");
+-  if (view) seen.bar = buttons(review.page(taskId, pick ? pick.id : "")[0]);
++  if (view) {
++    const drawn = review.page(taskId, pick ? pick.id : "");
++    seen.bar = buttons(drawn[0]);
++    seen.note = find(drawn[0], (one) => one.cls === "review-note").flatMap(buttons);
++    seen.page = buttons(new Fake("page", "", flat(drawn)));  // every button on it, the version tabs included
++  }
+   const page = new Fake("page", "", flat(ops.page()));
+   for (const card of find(page, (one) => one.tag === "div" && one.cls.startsWith("outc ") && one.dataset.type === "step")) {
+     const run = store.all("executions").find((one) => one.id === card.dataset.id.split(":")[0]);
+-    if (run && run.task === taskId) seen.cards.push(...buttons(card).map((one) => ({ ...one, run: label("r", run.id) })));
++    if (run && run.task === taskId) {
++      seen.cards.push(...buttons(card).map((one) => ({ ...one, run: label("r", run.id) })));
++      // What the card says of the run: its words, the line at its foot, and what its foot is made of.
++      const foot = find(card, (one) => one.cls === "outc-foot")[0];
++      seen.says.push({ run: label("r", run.id), text: words(find(card, (one) => one.cls.startsWith("outc-text"))[0]), foot: words(foot.kids[0]), tags: foot.kids.map((one) => one.tag) });
++    }
+   }
+   return seen;
+ }
+ 
+-function snapshot(noir, taskId, label) {
++function onPage(noir, taskId, label) {
++  // The review page as the user has it: the version on it, what it is said to be, its buttons, its box and its banners.
++  const top = noir.review.page(taskId, "");
++  if (top.length < 2) return null;
++  const all = new Fake("page", "", flat(top));
++  const at = /Version (\d+) of (\d+)/.exec(words(top[0]));
++  const shown = at ? noir.reading.versions(taskId)[Number(at[1]) - 1] : null;
++  return { version: shown ? label("v", shown.artifact.id) : null, status: words(find(top[0], (one) => one.cls.startsWith("status "))[0]),
++    bar: buttons(top[0]).map((one) => ({ label: one.label, disabled: one.disabled, title: one.title || "" })),
++    note: find(top[0], (one) => one.cls === "review-note").flatMap(buttons).map((one) => one.label),
++    box: find(top[0], (one) => one.tag === "input").map((one) => one.value)[0] ?? null,
++    banners: find(all, (one) => one.cls === "banner").map(words) };
++}
++
++function snapshot(noir, taskId, label, kept) {
+   const { store, reading, ops } = noir;
+   const what = store.task(taskId);
+   const runs = store.all("executions").filter((one) => one.task === taskId).map((one) => ({
+@@ -238,15 +289,22 @@
+     return { shown: label("v", it.shown.artifact.id), standing: it.standing.key, words: it.standing.words, can: it.can, retry: it.retry };
+   };
+   const seen = see(noir, taskId, label, null);
+-  const bars = Object.fromEntries(store.artifactsOf(taskId).map((one) => [label("v", one.id), buttons(noir.review.page(taskId, one.id)[0]).map((it) => it.label)]));
+-  noir.review.page(taskId, "");  // back to the page's own choice
++  const page = view ? onPage(noir, taskId, label) : null;
++  // With the page kept as the user has it, nothing is drawn for another version and no button of it is pressed here.
++  const bars = kept ? {} : Object.fromEntries(store.artifactsOf(taskId).map((one) => [label("v", one.id), buttons(noir.review.page(taskId, one.id)[0]).map((it) => it.label)]));
++  if (!kept) noir.review.page(taskId, "");  // back to the page's own choice
++  // The introduction's step for this task, if it is a starter's first: its state, and the run and result it shows.
++  const key = noir.starter.ORDER.find((one) => (noir.starter.taskOf(one) || {}).id === taskId);
++  const step = key ? noir.starter.status(key) : null;
+   return {
++    onPage: page, says: seen.says,
++    intro: step ? { state: step.state, run: step.run ? label("r", step.run.id) : null, result: step.result ? label("v", step.result.id) : null } : null,
+     status: what.status, shownStatus: store.taskState(what), inReview: label("v", (store.inReview(taskId) || {}).id), rewrite: label("r", (store.rewriteOf(taskId) || {}).id), runs, versions,
+     canStart: store.canStart(taskId), attention: store.attention().filter((one) => one.id === taskId).map((one) => ({ kind: one.kind, why: one.why })), stats: store.stats(),
+     review: view ? { opens: label("v", view.shown.artifact.id), first: label("v", view.first.artifact.id), can: view.can, retry: view.retry, standing: view.standing.key,
+       sends: view.sends, rewrite: view.rewrite, previous: (view.compare.find((one) => one.key === "previous") || {}).label || null, sentBack: view.versions.map((one) => one.sentBack) } : null,
+     reviewOf: Object.fromEntries(store.artifactsOf(taskId).map((one) => [label("v", one.id), shownFor(one)])),
+-    block: seen.block.map((one) => ({ label: one.label, disabled: one.disabled })), bar: seen.bar.map((one) => one.label), bars, barWords: barWords(noir, taskId),
++    block: seen.block.map((one) => ({ label: one.label, disabled: one.disabled })), bar: seen.bar.map((one) => one.label), bars, barWords: kept ? "" : barWords(noir, taskId),
+     inHand: store.all("executions").filter((one) => one.task === taskId && ops.inHand(one)).map((one) => label("r", one.id)),
+     cards: seen.cards.map((one) => ({ run: one.run, label: one.label, disabled: one.disabled })),
+     standing: Object.fromEntries(store.all("executions").filter((one) => one.task === taskId).map((one) => [label("r", one.id), ops.standing(one, reading.flow(one)).words])),
+--- as reviewed/test_workspace_states.py	2026-12-17 22:56:41.433370000 -0800
++++ tests/test_workspace_states.py	2026-12-17 22:52:50.436086900 -0800
+@@ -38,16 +38,17 @@
+ STOPPED = {"type": "Stopped"}
+ 
+ 
+-def play(tmp_path, steps, key="writer", older=None):
++def play(tmp_path, steps, key="writer", older=None, page=False):
+     if not NODE:
+         pytest.skip("the page's scripts are played with Node, which isn't installed here")
+-    asked = {"key": key, "steps": steps, **({"older": older} if older is not None else {})}
++    asked = {"key": key, "steps": steps, "page": page, **({"older": older} if older is not None else {})}
+     question = tmp_path / "asked-states.json"
+     question.write_text(json.dumps(asked), encoding="utf-8")
+     done = subprocess.run([NODE, str(PLAY), str(question)], capture_output=True, text=True, encoding="utf-8", timeout=180)
+     assert done.returncode == 0, done.stderr
+     played = json.loads(done.stdout)
+-    # The rules that hold at every step of every sequence.
++    # The rules that hold of the workspace as it is opened, and at every step of every sequence.
++    assert played["openedWrong"] == [], played["openedWrong"]
+     for at, step in enumerate(played["steps"]):
+         assert step["wrong"] == [], (at, step["did"], step["wrong"])
+     return played["steps"], played
+@@ -401,3 +402,247 @@
+     saved, _ = older(tmp_path, lambda task, v1, v2: None)
+     _, played = play(tmp_path, [], key="writer", older=saved)
+     assert played["opened"] == {key: saved[key] for key in played["opened"]}
++
++
++# ------------------------------------------------------------ what the review of this milestone found (17 December 2026)
++#
++# Four fresh reviewers read the milestone as built; each fault below was played here first, failing, and then fixed.
++
++NOBODY = "Nobody is assigned to this task now, so it can't be sent back. It can still be approved."
++SEND = [{"do": "press", "where": "bar", "label": "Send back"}, {"do": "write", "note": "Shorter."}, {"do": "press", "where": "note", "label": "Send back"}]
++
++
++def labels(page):
++    return [one["label"] for one in page["bar"]]
++
++
++@pytest.mark.parametrize("ended", ["finished", "incomplete", "failed", "stopped"])
++def test_after_send_back_on_the_review_page_it_opens_on_the_version_to_review_once_the_rewrite_is_over(tmp_path, ended):
++    # The page held the version sent back for good: once version 2 was ready it still showed version 1, with no Approve.
++    events = {"finished": finished("The fare is 88 dollars.", note="Shorter.", before="x"), "incomplete": ran_out(note="Shorter.", before="x")[1],
++              "failed": [FAILED], "stopped": [STOPPED]}[ended]
++    steps, played = play(tmp_path, FIRST + SEND + [hear(events)], page=True)
++    writing, over = steps[-2], steps[-1]
++    assert played["briefs"][1]["note"] == "Shorter." and writing["status"] == "running"
++    # While it is written again the version sent back stays on the page, with Stop and nothing to decide.
++    assert writing["onPage"]["version"] == "v1" and "Approve" not in labels(writing["onPage"]) and "Stop" in labels(writing["onPage"])
++    if ended == "finished":
++        assert over["onPage"]["version"] == "v2" and over["onPage"]["status"] == "To review"
++    else:  # the rewrite did not finish: the version sent back is the one to review again, and the page says why
++        assert over["onPage"]["version"] == "v1" and over["onPage"]["status"] == "To review"
++        assert any("The rewrite you asked for" in one for one in over["onPage"]["banners"])
++    assert {"Send back", "Approve"} <= set(labels(over["onPage"]))
++
++
++def test_the_version_sent_back_stays_on_the_page_while_it_is_rewritten_whatever_newer_version_there_is(tmp_path):
++    # A newer incomplete version is the newest, and with nothing in review the page would open on it during the rewrite.
++    _, cut = ran_out(note="Shorter.", before="x")
++    again = [{"do": "press", "where": "bar", "label": "Send back"}, {"do": "press", "where": "note", "label": "Send back"}]
++    steps, played = play(tmp_path, FIRST + SEND + [hear(cut)] + again + [hear(finished("The fare is 88 dollars.", note="Shorter.", before="x"))], page=True)
++    opened, writing, over = steps[-3], steps[-2], steps[-1]
++    assert opened["onPage"]["box"] == "Shorter."  # the note of the rewrite that ran out is in the box
++    assert writing["status"] == "running" and writing["onPage"]["version"] == "v1" and played["briefs"][2]["note"] == "Shorter."
++    assert over["onPage"]["version"] == "v3" and over["inReview"] == "v3" and {"Send back", "Approve"} <= set(labels(over["onPage"]))
++
++
++def test_a_version_picked_by_the_user_during_the_rewrite_stays_picked_when_it_is_over(tmp_path):
++    # Letting go of the version held is only for the version held: a tab the user chose meanwhile is theirs.
++    _, cut = ran_out(note="Shorter.", before="x")
++    again = [{"do": "press", "where": "bar", "label": "Send back"}, {"do": "press", "where": "note", "label": "Send back"}]
++    pick = {"do": "press", "where": "page", "label": "Version 2 · incomplete"}
++    steps, _ = play(tmp_path, FIRST + SEND + [hear(cut)] + again + [pick, hear(finished("The fare is 88 dollars.", note="Shorter.", before="x"))], page=True)
++    assert steps[-2]["onPage"]["version"] == "v2" and steps[-1]["onPage"]["version"] == "v2"
++
++
++def test_with_the_note_box_open_there_is_one_try_again_and_it_needs_a_note(tmp_path):
++    # Two buttons said Try again, and the one at the top refused to start once the box was open.
++    _, heard = ran_out()
++    steps, played = play(tmp_path, [{"do": "run", "key": "writer"}, hear(heard),
++                                    {"do": "press", "where": "bar", "label": "Try again with a note"},
++                                    {"do": "press", "where": "bar", "label": "Try again"},
++                                    {"do": "write", "note": "Only the total."},
++                                    {"do": "press", "where": "note", "label": "Try again"}], page=True)
++    shut, opened, empty, started = steps[1]["onPage"], steps[2]["onPage"], steps[3], steps[5]
++    assert labels(shut)[-2:] == ["Try again", "Try again with a note"]
++    assert labels(opened).count("Try again") == 1 and opened["note"] == ["Cancel", "Try again"]
++    assert empty["toasts"] == ["Say what should be different."] and empty["status"] == "incomplete" and len(played["briefs"]) == 2
++    assert started["status"] == "running" and (played["briefs"][1]["note"], played["briefs"][1]["before"]) == ("Only the total.", "")
++
++
++def test_try_again_with_the_box_shut_starts_with_no_note(tmp_path):
++    _, heard = ran_out()
++    steps, played = play(tmp_path, [{"do": "run", "key": "writer"}, hear(heard), {"do": "press", "where": "bar", "label": "Try again"}], page=True)
++    assert steps[-1]["status"] == "running" and played["briefs"][1]["note"] == ""
++
++
++AFTER = {"finished": "It finished after the task was cancelled, so nothing was put up for review.",
++         "incomplete": "It ran out of room after the task was cancelled, so what it wrote was not kept as a version.",
++         "failed": FAILED["text"], "stopped": "Stopped before it finished."}
++
++
++@pytest.mark.parametrize("late", ["finished", "incomplete", "failed", "stopped"])
++@pytest.mark.parametrize("sent_back", [False, True], ids=["run", "send-back"])
++def test_a_run_that_ended_after_cancel_says_how_it_ended_and_never_that_it_stopped_before_it_finished(tmp_path, late, sent_back):
++    # The engine had said Finished, and the card and the task's panel said "Stopped before it finished."
++    sent = {"note": "Shorter.", "before": "x"} if sent_back else {}
++    events = {"finished": finished("The fare is 88 dollars.", **sent), "incomplete": ran_out(**sent)[1], "failed": [FAILED], "stopped": [STOPPED]}[late]
++    start = FIRST + [{"do": "sendBack", "note": "Shorter."}] if sent_back else [{"do": "run", "key": "writer"}]
++    steps, _ = play(tmp_path, start + [{"do": "cancel"}, hear(events), {"do": "reopen"}])
++    name = "r2" if sent_back else "r1"
++    for end in steps[-2:]:  # as heard, and opened again
++        assert end["status"] == "cancelled"
++        run = runs(end)[name]
++        # Why is on the run's record, which is what the task's panel reads; only a run the engine really stopped has none.
++        assert run["state"] == "stopped" and run["error"] == ("" if late == "stopped" else AFTER[late]) and run["steps"][-1] == AFTER_CANCEL
++        (card,) = [one for one in end["says"] if one["run"] == name]
++        assert card["text"] == AFTER[late]
++        # Its foot names no stage: the sentence that it ended after Cancel is not one.
++        assert card["foot"] == "Cancelled" and AFTER_CANCEL not in card["foot"]
++
++
++def test_the_introductions_step_shows_the_run_that_made_the_result_it_shows(tmp_path):
++    # After a rewrite ran out of room the card gave version 1 the rewrite's time.
++    _, cut = ran_out(note="Shorter.", before="x")
++    steps, _ = play(tmp_path, FIRST + [{"do": "sendBack", "note": "Shorter."}, hear(cut)])
++    assert steps[1]["intro"] == {"state": "done", "run": "r1", "result": "v1"}
++    assert steps[-1]["intro"] == {"state": "done", "run": "r1", "result": "v1"}
++
++
++def test_a_finished_cards_foot_keeps_its_words_and_its_buttons_apart(tmp_path):
++    # The buttons were wrapped in a span, which the foot's own rule for its words squeezed to half the card and clipped.
++    _, heard = ran_out()
++    steps, _ = play(tmp_path, [{"do": "run", "key": "writer"}, hear(heard)])
++    (card,) = steps[-1]["says"]
++    assert card["tags"][0] == "span" and "span" not in card["tags"][1:]
++    css = (Path(__file__).parent.parent / "concierge/ui/workspace/web/noir.css").read_text(encoding="utf-8")
++    assert ".outc-foot span {" in css  # the rule the words need, which nothing else in the foot may fall under
++
++
++@pytest.mark.parametrize("which", ["in review", "earlier"])
++def test_a_run_whose_result_was_deleted_is_never_said_to_be_approved(tmp_path, which):
++    second = [{"do": "sendBack", "note": "Shorter."}, hear(finished("The fare is 88 dollars.", note="Shorter.", before="x"))]
++    steps, _ = play(tmp_path, FIRST + (second if which == "earlier" else []) + [{"do": "deleteVersion", "version": "v1"}])
++    end = steps[-1]
++    assert end["standing"]["r1"] == "Result deleted" and end["reviewNode"]["r1"] == {"status": "skipped", "line": "Result deleted"}
++    (card,) = [one for one in end["says"] if one["run"] == "r1"]
++    assert (card["text"], card["foot"]) == ("Its result was deleted.", "Result deleted")
++    assert "r1" not in end["inHand"]
++
++
++def test_an_approved_result_deleted_later_still_reads_approved(tmp_path):
++    steps, _ = play(tmp_path, FIRST + [{"do": "approve"}, {"do": "deleteVersion", "version": "v1"}])
++    assert steps[-1]["standing"]["r1"] == "Approved" and steps[-1]["status"] == "completed"
++
++
++@pytest.mark.parametrize("how", ["removeAgent", "deleteAgent"])
++def test_a_task_in_review_with_nobody_assigned_says_it_can_be_approved_and_not_sent_back(tmp_path, how):
++    # The banner said "Send it back again", and Send back answered "Assign an agent first.", which can't be done.
++    steps, _ = play(tmp_path, FIRST + [{"do": "sendBack", "note": "Shorter."}, {"do": how}, {"do": "sendBack", "note": "Again."}, {"do": "approve"}])
++    gone = steps[3]
++    assert gone["status"] == "review" and gone["review"]["can"] == {"approve": True, "sendBack": False}
++    back = next(one for one in gone["onPage"]["bar"] if one["label"] == "Send back")
++    assert back["disabled"] and back["title"] == NOBODY
++    assert "Send it back again" not in gone["barWords"] and "Assign an agent first" not in gone["barWords"]
++    if how == "removeAgent":  # its run is still on record, so the page says what became of the rewrite
++        assert "Nobody is assigned to this task now, so it can be approved but not sent back." in gone["barWords"]
++    assert steps[4]["answer"] == {"ok": False, "why": NOBODY} and steps[4]["status"] == "review"
++    assert steps[5]["answer"] == {"ok": True} and steps[5]["status"] == "completed"
++
++
++# ------------------------------------------------------------ older saved files the review found still stuck
++
++def saved_from(tmp_path, steps):
++    """A workspace file as the window saves it, after `steps`."""
++    _, played = play(tmp_path, steps)
++    saved = {"version": 1, **played["closed"], "workflows": [], "events": [], "layouts": {}, "prefs": {"pinned": False},
++             "starter": {"at": 1, "keys": ["writer", "analyst", "scout"]}, "intro": None}
++    task = next(one for one in saved["tasks"] if any(it["task"] == one["id"] for it in saved["executions"]))
++    return saved, task
++
++
++def opened_task(played, task):
++    return next(one for one in played["opened"]["tasks"] if one["id"] == task["id"])
++
++
++@pytest.mark.parametrize("assigned", [True, False])
++def test_an_older_task_in_review_with_no_version_in_review_is_given_back(tmp_path, assigned):
++    # The earlier window's fault 7, as it saved it: the version in review deleted, the task left in review. Under this
++    # milestone's rule a start is refused while a task is in review, so it opened with no way on but Cancel or Delete.
++    saved, task = older(tmp_path, lambda task, v1, v2: None)
++    saved["artifacts"] = [one for one in saved["artifacts"] if not (one["task"] == task["id"] and one["state"] == "review")]
++    if not assigned:
++        saved["assignments"] = [one for one in saved["assignments"] if one["task"] != task["id"]]
++    steps, played = play(tmp_path, [{"do": "approve"}] + ([{"do": "start"}] if assigned else [{"do": "assign", "key": "analyst"}]), key="writer", older=saved)
++    assert opened_task(played, task)["status"] == ("assigned" if assigned else "created")
++    assert steps[0]["answer"] == {"ok": False, "why": NOTHING}
++    assert steps[1]["answer"]["ok"] is True and steps[1]["status"] == ("running" if assigned else "assigned")
++
++
++@pytest.mark.parametrize("was", ["failed", "assigned"])
++def test_an_older_task_whose_agent_went_after_it_failed_can_be_given_to_someone_again(tmp_path, was):
++    # Fault 6, as saved: a failed task with nobody assigned could not be given to anyone, started or cancelled.
++    saved, task = saved_from(tmp_path, [{"do": "run", "key": "writer"}, hear([FAILED])])
++    saved["assignments"] = [one for one in saved["assignments"] if one["task"] != task["id"]]
++    next(one for one in saved["tasks"] if one["id"] == task["id"])["status"] = was
++    steps, played = play(tmp_path, [{"do": "assign", "key": "analyst"}], key="writer", older=saved)
++    assert opened_task(played, task)["status"] == "created"
++    assert steps[0]["answer"] == {"ok": True} and steps[0]["status"] == "assigned"
++
++
++@pytest.mark.parametrize("assigned", [True, False])
++@pytest.mark.parametrize("sent_back", [False, True], ids=["run", "send-back"])
++def test_an_older_task_left_running_with_no_run_is_given_back(tmp_path, assigned, sent_back):
++    # Fault 6 again: the earlier window's Clear sample data left a sample agent's task running with no run.
++    saved, task = saved_from(tmp_path, (FIRST + [{"do": "sendBack", "note": "Shorter."}]) if sent_back else [{"do": "run", "key": "writer"}])
++    going = next(one for one in saved["executions"] if one["task"] == task["id"] and not one["ended"])
++    saved["executions"].remove(going)
++    if not assigned:
++        saved["assignments"] = [one for one in saved["assignments"] if one["task"] != task["id"]]
++    _, played = play(tmp_path, [], key="writer", older=saved)
++    assert opened_task(played, task)["status"] == ("assigned" if assigned else "created")
++
++
++def test_clearing_sample_data_never_leaves_a_task_in_review_with_nothing_to_review(tmp_path):
++    # A task of the user's own in an earlier version's sample Space keeps no result once that Space is cleared.
++    steps, _ = play(tmp_path, [{"do": "sampleSpace"}, {"do": "start"}, hear(finished()), {"do": "clearSample"}, {"do": "approve"}])
++    assert steps[2]["status"] == "review"
++    assert steps[3]["status"] == "assigned" and steps[3]["versions"] == [] and steps[3]["inReview"] is None
++    assert steps[4]["answer"] == {"ok": False, "why": NOTHING}
++
++
++def before_r1(saved):
++    """The same file as the window saved it before R1: no version kept the model's own words or where it came from, no run what it sent back."""
++    for one in saved["artifacts"]:
++        for key in ("answer", "code_wrote", "from", "why", "cut_off"):
++            one.pop(key, None)
++    for one in saved["executions"]:
++        one.pop("sentBack", None)
++    return saved
++
++
++def test_a_file_saved_before_r1_opens_unchanged_and_is_read_by_number(tmp_path):
++    saved, task = older(tmp_path, lambda task, v1, v2: None)
++    saved = before_r1(saved)
++    steps, played = play(tmp_path, [{"do": "sendBack", "note": "One line."}], key="writer", older=saved)
++    assert played["opened"] == {key: saved[key] for key in played["opened"]}
++    assert all("answer" not in one and "from" not in one for one in played["opened"]["artifacts"])
++    # Read as it always was: what was asked of version 1 is the next version's note, and Previous is the one before.
++    told = play(tmp_path, [{"do": "reopen"}], key="writer", older=saved)[0][0]["review"]
++    assert told["sentBack"] == ["Shorter.", ""] and told["previous"] == "Version 1" and told["sends"] == {"before": "", "before_why": "older"}
++    # Sent back under today's window, only the task and the note go, and the brief says why.
++    assert steps[0]["answer"]["ok"] is True
++    assert (played["briefs"][0]["before"], played["briefs"][0]["before_why"], played["briefs"][0]["note"]) == ("", "older", "One line.")
++
++
++def test_an_older_version_is_not_credited_with_the_note_of_a_later_try_again(tmp_path):
++    # Version 1 was saved before R1 and its rewrite deleted. The next version on file came of Try again with a note, which
++    # sent nothing of version 1: its note was read as what version 1 had been sent back with.
++    _, cut = ran_out()
++    saved, task = saved_from(tmp_path, [{"do": "run", "key": "writer"}, hear(cut), {"do": "start", "note": "Only the total."},
++                                        hear(finished("The total is 228 dollars.", note="Only the total.")), {"do": "deleteVersion", "version": "v1"}])
++    (retry,) = [one for one in saved["artifacts"] if one["task"] == task["id"]]
++    assert retry["note"] == "Only the total." and "from" not in retry
++    first = {key: one for key, one in retry.items() if key not in ("answer", "note")} | {"id": "an-older-version", "run": "a-run-no-longer-kept", "state": "earlier", "note": "", "created": retry["created"] - 5000}
++    saved["artifacts"].insert(saved["artifacts"].index(retry), first)
++    steps, _ = play(tmp_path, [{"do": "reopen"}], key="writer", older=saved)
++    assert steps[0]["review"]["sentBack"] == ["", ""]

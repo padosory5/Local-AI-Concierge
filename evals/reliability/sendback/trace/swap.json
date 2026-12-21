@@ -1,0 +1,89 @@
+{
+ "what": "each finished Web Scout run's kept notes held fixed; its answering call asked with the old way's earlier result and with the new way's",
+ "model": "",
+ "note_sets": 55,
+ "asked_the_model_once_each": true,
+ "own_way_sent_the_kept_message": "41 of 41",
+ "own_way_gave_the_kept_answer": "30 of 41",
+ "ended": {
+  "old": {
+   "Finished": 55
+  },
+  "new": {
+   "Finished": 55
+  }
+ },
+ "same_answer_both_ways": 13,
+ "main_held_a_run": {
+  "old": 2.564,
+  "new": 2.436
+ },
+ "new_holds_more": 5,
+ "old_holds_more": 5,
+ "acted_by_code": {
+  "old": 34,
+  "new": 38
+ },
+ "sites_in_brackets": {
+  "old": 0,
+  "new": 0
+ },
+ "by_case": {
+  "bills": {
+   "note_sets": 8,
+   "old_main_held_a_run": 0.25,
+   "new_main_held_a_run": 0.25,
+   "old_acted": 6,
+   "new_acted": 5,
+   "same_answer": 2
+  },
+  "closing": {
+   "note_sets": 8,
+   "old_main_held_a_run": 3.375,
+   "new_main_held_a_run": 3.625,
+   "old_acted": 8,
+   "new_acted": 8,
+   "same_answer": 1
+  },
+  "handbook": {
+   "note_sets": 7,
+   "old_main_held_a_run": 4.0,
+   "new_main_held_a_run": 4.0,
+   "old_acted": 6,
+   "new_acted": 6,
+   "same_answer": 3
+  },
+  "repair": {
+   "note_sets": 8,
+   "old_main_held_a_run": 0.0,
+   "new_main_held_a_run": 0.0,
+   "old_acted": 3,
+   "new_acted": 4,
+   "same_answer": 1
+  },
+  "suppliers": {
+   "note_sets": 8,
+   "old_main_held_a_run": 6.75,
+   "new_main_held_a_run": 6.75,
+   "old_acted": 4,
+   "new_acted": 5,
+   "same_answer": 4
+  },
+  "trip": {
+   "note_sets": 8,
+   "old_main_held_a_run": 0.25,
+   "new_main_held_a_run": 0.25,
+   "old_acted": 3,
+   "new_acted": 5,
+   "same_answer": 0
+  },
+  "wardsweb": {
+   "note_sets": 8,
+   "old_main_held_a_run": 3.5,
+   "new_main_held_a_run": 2.375,
+   "old_acted": 4,
+   "new_acted": 5,
+   "same_answer": 2
+  }
+ }
+}

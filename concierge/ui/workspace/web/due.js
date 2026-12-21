@@ -1,0 +1,151 @@
+"use strict";
+
+// What is due, worked out with no page in it: which things are overdue, due today, in the
+// next seven days or later, and how each is said. Everything here is a sum on the dates a
+// connection read (concierge/connections): no model reads a date or decides what is late.
+// It is worked out again whenever it is drawn, from the clock at that moment, so a thing
+// due at midnight is overdue the next time anything is drawn after it.
+//
+// A calendar event (a class meeting, office hours, an exam the instructor put in the
+// calendar) is listed but is nothing to hand in, so it is never counted as to do; a thing the
+// user ticked Done in Noir counts as settled, as one the place says was handed in does.
+window.noir = window.noir || {};
+window.noir.due = (() => {
+  const WEEK_DAYS = 7;
+  const SHOWN_IN_SUMMARY = 3;  // things named in the summary's sentence; the rest are counted
+  const DAYS = ["Sun", "Mon", "Tue", "Wed", "Thu", "Fri", "Sat"];
+  const WHOLE_DAYS = ["Sunday", "Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday"];
+  const MONTHS = ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"];
+  // Nothing left to do about it, by what the place itself says.
+  const SETTLED = ["handed_in", "excused", "done"];
+  const OWED = ["missing", "not_handed_in"];
+  const WORDS = { handed_in: "Handed in", excused: "Excused", done: "Done", missing: "Missing", not_handed_in: "Not handed in" };
+
+  const dayStart = (when) => { const at = new Date(when); return new Date(at.getFullYear(), at.getMonth(), at.getDate()).getTime(); };
+  const parts = (item) => item.due.split("-").map(Number);
+
+  // The moment a thing is due. One due on a day with no time is due by the end of that day, on this computer's own clock.
+  function moment(item) {
+    if (!item.day) return Date.parse(item.due);
+    const [year, month, day] = parts(item);
+    return new Date(year, month - 1, day, 23, 59, 59).getTime();
+  }
+
+  function dayOf(item) {
+    if (!item.day) return dayStart(Date.parse(item.due));
+    const [year, month, day] = parts(item);
+    return new Date(year, month - 1, day).getTime();
+  }
+
+  // Settled by the place's own word, or by the user's tick in Noir.
+  const settled = (item) => SETTLED.includes(item.state) || Boolean(item.ticked);
+  const owed = (item) => OWED.includes(item.state) && !item.ticked;
+  const isEvent = (item) => item.kind === "event";
+  const passed = (item, now) => moment(item) < now;
+
+  function groups(items, now) {
+    // Overdue is only what the place says was to be handed in and was not. A date that has
+    // passed with nothing to hand in, or one a calendar link can say nothing more about,
+    // stays for the rest of its day and then goes.
+    const today = dayStart(now);
+    const week = new Date(today);
+    week.setDate(week.getDate() + WEEK_DAYS);
+    const out = { overdue: [], today: [], week: [], later: [], todo: 0, events: 0, toHand: 0, done: 0 };
+    const sorted = [...(items || [])].filter((item) => item && item.due && !Number.isNaN(moment(item))).sort((a, b) => moment(a) - moment(b) || String(a.title).localeCompare(String(b.title)));
+    for (const item of sorted) {
+      const day = dayOf(item);
+      if (passed(item, now)) {
+        if (owed(item)) out.overdue.push(item);
+        else if (day === today) out.today.push(item);
+      } else if (day === today) out.today.push(item);
+      else if (day <= week.getTime()) out.week.push(item);
+      else out.later.push(item);
+    }
+    // To do: what is overdue, and what comes up in the next seven days to hand in and is not settled.
+    const coming = [...out.today, ...out.week].filter((item) => !passed(item, now));
+    out.toHand = coming.filter((item) => !isEvent(item) && !settled(item)).length;
+    out.events = [...out.today, ...out.week].filter(isEvent).length;  // as many as the folds under Today and the next seven days hold
+    out.done = [...out.today, ...out.week].filter((item) => !isEvent(item) && settled(item)).length;
+    out.todo = out.overdue.length + out.toHand;
+    return out;
+  }
+
+  // A time of day as the rest of the workspace writes one, whatever language the computer is set to:
+  // left to the computer, a Korean Windows wrote its own words for the time inside an English sentence.
+  const two = (n) => String(n).padStart(2, "0");
+  const clock = (when) => { const at = new Date(when); return `${two(at.getHours())}:${two(at.getMinutes())}`; };
+  const date = (when) => { const at = new Date(when); return `${at.getDate()} ${MONTHS[at.getMonth()]}`; };
+  const weekday = (when) => DAYS[new Date(when).getDay()];
+
+  function when(item, now) {
+    // When it is due, in as few words as say it: a time today, a weekday this week, a date after that.
+    const at = moment(item), day = dayOf(item), today = dayStart(now);
+    const days = Math.round((day - today) / 86400000);
+    const time = item.day ? "" : clock(at);
+    if (passed(item, now)) {
+      if (day === today) return item.day ? "today" : `was ${owed(item) ? "due " : ""}${time}`;
+      return `was due ${days >= -6 ? weekday(at) : date(at)}${time && days >= -6 ? ` ${time}` : ""}`;
+    }
+    if (day === today) return time || "today";
+    if (days === 1) return `tomorrow${time ? ` ${time}` : ""}`;
+    // A weekday alone says which day only for the six days after today: the seventh has today's own name.
+    if (days < WEEK_DAYS) return `${weekday(at)}${time ? ` ${time}` : ""}`;
+    return `${weekday(at)} ${date(at)}${time ? `, ${time}` : ""}`;
+  }
+
+  function dated(item) {
+    // When it is due by its date, whatever today is: for a thing named beside another, "Thu 17 Dec, 23:59".
+    const at = moment(item);
+    return `${weekday(at)} ${date(at)}${item.day ? "" : `, ${clock(at)}`}`;
+  }
+
+  function phrase(item, now) {
+    // When it is due as a sentence says it: "today at 17:00", "tomorrow", "on Tuesday at 23:59".
+    const at = moment(item), days = Math.round((dayOf(item) - dayStart(now)) / 86400000);
+    const time = item.day ? "" : ` at ${clock(at)}`;
+    if (days <= 0) return `today${time}`;
+    if (days === 1) return `tomorrow${time}`;
+    if (days < WEEK_DAYS) return `on ${WHOLE_DAYS[new Date(at).getDay()]}${time}`;
+    return `on ${WHOLE_DAYS[new Date(at).getDay()]} ${date(at)}${time}`;
+  }
+
+  const count = (n, one, many) => `${n} ${n === 1 ? one : many}`;
+  const joined = (names) => (names.length === 1 ? names[0] : `${names.slice(0, -1).join(", ")} and ${names[names.length - 1]}`);
+
+  function summary(items, now, cantTell = []) {
+    // What the week holds, said by code from the dates: how much is to hand in and when, what is
+    // overdue by a place's own word, and, where a place can't tell, that nothing is called overdue from it.
+    const all = groups(items, now);
+    const coming = [...all.today, ...all.week].filter((item) => !isEvent(item) && !settled(item) && !passed(item, now));
+    const head = all.overdue.length ? `This week: ${all.toHand} to hand in, ${all.overdue.length} overdue` : `This week: ${all.toHand} to hand in`;
+    const named = coming.slice(0, SHOWN_IN_SUMMARY).map((item, at) => `${item.title} ${at ? "" : "is due "}${phrase(item, now)}`);
+    if (coming.length > named.length) named.push(`${coming.length - named.length} more this week`);
+    let text = !named.length ? `Nothing to hand in in the next ${WEEK_DAYS} days.`
+      : `${named.length === 1 ? named[0] : `${named.slice(0, -1).join(", ")}, and ${named[named.length - 1]}`}.`;
+    // Named up to a few, and the rest counted: named alone, three of five read as the whole list.
+    const late = all.overdue.slice(0, SHOWN_IN_SUMMARY).map((item) => item.title);
+    if (all.overdue.length > late.length) late.push(`${all.overdue.length - late.length} more`);
+    if (all.overdue.length) text += ` ${joined(late)} ${all.overdue.length === 1 ? "is" : "are"} overdue.`;
+    if (cantTell.length) text += ` Nothing is shown as overdue from ${cantTell.join(" or ")}: it can't tell what you've handed in, so tick Done when you have.`;
+    const counts = [count(all.toHand, "to hand in", "to hand in"), all.overdue.length ? `${all.overdue.length} overdue` : "", count(all.events, "calendar event", "calendar events"), `${all.done} done`].filter(Boolean);
+    return { head, text, counts };
+  }
+
+  function tag(item, now) {
+    // Where it stands, in the place's own word, and whether it needs the user: only what
+    // was to be handed in and wasn't, after its time, does.
+    if (item.ticked && !SETTLED.includes(item.state)) return { words: "Done", key: "ok" };  // ticked in Noir
+    if (!WORDS[item.state]) return null;
+    return { words: WORDS[item.state], key: settled(item) ? "ok" : passed(item, now) ? "need" : "" };
+  }
+
+  function at(told, now) {
+    // When a place was last read: a time today, else the day too.
+    const then = Date.parse(told);
+    if (Number.isNaN(then)) return "";
+    const days = Math.round((dayStart(now) - dayStart(then)) / 86400000);
+    return days <= 0 ? clock(then) : days === 1 ? `yesterday ${clock(then)}` : `${weekday(then)} ${date(then)}`;
+  }
+
+  return { WEEK_DAYS, groups, when, tag, at, settled, passed, clock, isEvent, summary, phrase, dated };
+})();

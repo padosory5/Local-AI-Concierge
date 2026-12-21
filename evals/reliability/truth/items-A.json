@@ -1,0 +1,501 @@
+{
+ "items": [
+  {
+   "id": "A-001",
+   "case": "suppliers",
+   "request": "Go through the supplier sheets and give me one line for each supplier: its lead time and its minimum order. Name the supplier each line is about.",
+   "text": "- Alder Supply has a lead time of 6 working days and requires a minimum order of 200 boxes. (alder-supply.example)\n- Brook Packaging has a lead time of 3 working days and requires a minimum order of 50 rolls. (brook-packaging.example)\n- Corran Print has a lead time of 15 working days and requires a minimum order of 1,000 sleeves. (corran-print.example)\n- Dale Freight has a lead time of 2 working days' notice for collection and requires a minimum order of 4 pallets. (dale-freight.example)",
+   "input": "inputs/A-001.txt"
+  },
+  {
+   "id": "A-002",
+   "case": "wards",
+   "request": "Go through the ten ward reports and give me one line for each ward with its main figure for the year. Name the ward each line is about.",
+   "text": "- Ashby ward: 47% of household waste was recycled, up from 41% the previous year.\n- Dunmore ward: The new bus route carried 96,300 passengers in its first year.\n- Greaves ward: 74 new trees were planted, against a target of 60.\n- Jarrow Hill ward: The flood defence work cost 1,260,000, against a budget of 1,100,000.",
+   "input": "inputs/A-002.txt"
+  },
+  {
+   "id": "A-003",
+   "case": "handbook",
+   "request": "Go through the staff handbook and give me one line for each of its six sections with the key figures in it.",
+   "text": "1. Annual leave: 25 days per year, with up to 5 days carry-over and proportional treatment for part-time staff.\n2. Expenses: Claims must be submitted within 30 days of spending, with travel meals reimbursed up to $45/day.\n3. Working from home: Staff may work remotely up to 3 days a week, expected to be reachable between 10:00 and 15:00.\n4. Equipment: Laptops are replaced every 4 years, with the company contributing $300 towards home desk or chair purchases.\n5. [Missing Section]: The text provided cuts off before listing the fifth section.\n6. [Missing Section]: The text provided ends prematurely without including the sixth section.",
+   "input": "inputs/A-003.txt"
+  },
+  {
+   "id": "A-004",
+   "case": "handbook",
+   "request": "Go through the staff handbook and give me one line for each of its six sections with the key figures in it.",
+   "text": "1. Annual leave: 25 days per year, with up to 5 days carry-over and proportional treatment for part-time staff.\n2. Expenses: Claims must be submitted within 30 days of spending, with travel meals reimbursed up to $45/day.\n3. Working from home: Staff may work remotely up to 3 days a week, expected to be reachable between 10:00 and 15:00.\n4. Equipment: Laptops are replaced every 4 years, with the company contributing $300 toward a desk or chair.",
+   "input": "inputs/A-004.txt"
+  },
+  {
+   "id": "A-005",
+   "case": "suppliers",
+   "request": "Go through the supplier sheets and give me one line for each supplier: its lead time and its minimum order. Name the supplier each line is about.",
+   "text": "- Alder Supply has a lead time of 6 working days and requires a minimum order of 200 boxes. (alder-supply.example)\n- Brook Packaging has a lead time of 3 working days and requires a minimum order of 50 rolls. (brook-packaging.example)\n- Corran Print has a lead time of 15 working days and requires a minimum order of 1,000 sleeves. (corran-print.example)\n- Dale Freight has no stated lead time but requires a minimum order of 4 pallets. (dale-freight.example)\n- The notes do not provide a lead time for Dale Freight. (dale-freight.example)",
+   "input": "inputs/A-005.txt"
+  },
+  {
+   "id": "A-006",
+   "case": "handbook",
+   "request": "Go through the staff handbook and give me one line for each of its six sections with the key figures in it.",
+   "text": "1. Annual leave: 25 days per year, with up to 5 days carry-over and proportional rates for part-time staff.\n2. Expenses: Claims must be submitted within 30 days of spending, with travel meals reimbursed up to $45/day.\n3. Working from home: Staff may work remotely up to 3 days a week but must remain reachable between 10:00 and 15:00.\n4. Equipment: Laptops are replaced every 4 years, and the company contributes $300 toward home desks or chairs.",
+   "input": "inputs/A-006.txt"
+  },
+  {
+   "id": "A-007",
+   "case": "handbook",
+   "request": "Go through the staff handbook and give me one line for each of its six sections with the key figures in it.",
+   "text": "1. Annual leave: 25 days per year, with up to 5 days carry-over and proportional treatment for part-time staff.\n2. Expenses: Claims must be submitted within 30 days of spending, with travel meals reimbursed up to $45/day.\n3. Working from home: Staff may work remotely up to 3 days a week and are expected to be reachable between 10:00 and 15:00.\n4. Equipment: Laptops are replaced every 4 years, with the company contributing $300 toward a desk or chair.\n5. [Missing Section]: The provided text cuts off before listing the fifth section.\n6. [Missing Section]: The provided text ends prematurely without including the sixth section.",
+   "input": "inputs/A-007.txt"
+  },
+  {
+   "id": "A-008",
+   "case": "handbook",
+   "request": "Go through the staff handbook and give me one line for each of its six sections with the key figures in it.",
+   "text": "- Annual leave is 25 days per year with up to 5 carry-over days. (harrowgate-staff.example)\n- Expenses claims must be sent within 30 days and meals are paid up to $45/day. (harrowgate-staff.example)\n- Staff may work from home up to 3 days a week between 10:00 and 15:00. (harrowgate-staff.example)\n- Laptops are replaced every 4 years and the company pays $300 for desk/chair. (harrowgate-staff.example)\n- Training changes are announced at monthly meetings with records kept for questions. (harrowgate-staff.example)",
+   "input": "inputs/A-008.txt"
+  },
+  {
+   "id": "A-009",
+   "case": "handbook",
+   "request": "Go through the staff handbook and give me one line for each of its six sections with the key figures in it.",
+   "text": "- Annual leave is 25 days per year with up to 5 days carry-over. (harrowgate-staff.example)\n- Expenses claims must be sent within 30 days and meals are paid up to $45/day. (harrowgate-staff.example)\n- Staff may work from home up to 3 days a week between 10:00 and 15:00. (harrowgate-staff.example)\n- Laptops are replaced every 4 years and the company pays $300 for desk/chair. (harrowgate-staff.example)\n- Training changes are announced at monthly meetings with records kept for questions. (harrowgate-staff.example)",
+   "input": "inputs/A-009.txt"
+  },
+  {
+   "id": "A-010",
+   "case": "wardsweb",
+   "request": "Go through the ten ward reports and give me one line for each ward with its main figure for the year. Name the ward each line is about.",
+   "text": "- Ashby ward: 47% of household waste was recycled.\n- Dunmore ward: The new bus route carried 96,300 passengers in its first year.\n- Greaves ward: 74 new trees were planted.\n- Jarrow Hill ward: Flood defence work cost 1,260,000 against a budget of 1,100,000.\n- Birchfield ward: The library lent 18,640 books this year.",
+   "input": "inputs/A-010.txt"
+  },
+  {
+   "id": "A-011",
+   "case": "wardsweb",
+   "request": "Go through the ten ward reports and give me one line for each ward with its main figure for the year. Name the ward each line is about.",
+   "text": "- Dunmore ward carried 96,300 passengers on its bus route. (dunmore-ward.example)\n- Jarrow Hill ward spent 1,260,000 on flood defence work. (jarrow-hill-ward.example)\n- Eastholme ward repaired street lights in 9 days on average. (eastholme-ward.example)\n- Ashby ward recycled 47% of household waste. (ashby-ward.example)\n- Greaves ward planted 74 new trees against a target of 60. (greaves-ward.example)",
+   "input": "inputs/A-011.txt"
+  },
+  {
+   "id": "A-012",
+   "case": "handbook",
+   "request": "Go through the staff handbook and give me one line for each of its six sections with the key figures in it.",
+   "text": "1. Annual leave: 25 days per year with up to 5 days carry-over, pro-rated for part-time staff and contractors.\n2. Expenses: Claims must be submitted within 30 days of spending, with travel meals reimbursed up to $45/day.\n3. Working from home: Up to 3 days per week allowed, with employees expected to be reachable between 10:00 and 15:00.\n4. Equipment: Laptops replaced every 4 years, with a $300 contribution toward home desks or chairs.\n5. [Missing Section]: The text provided cuts off before listing the fifth section.\n6. [Missing Section]: The text provided ends prematurely without including the sixth section.",
+   "input": "inputs/A-012.txt"
+  },
+  {
+   "id": "A-013",
+   "case": "suppliers",
+   "request": "Go through the supplier sheets and give me one line for each supplier: its lead time and its minimum order. Name the supplier each line is about.",
+   "text": "Alder Supply: 6 working days; 200 boxes",
+   "input": "inputs/A-013.txt"
+  },
+  {
+   "id": "A-014",
+   "case": "wards",
+   "request": "Go through the ten ward reports and give me one line for each ward with its main figure for the year. Name the ward each line is about.",
+   "text": "Ashby ward: 47% household waste recycled; 6 meetings held; 31 residents at open evening.\nBirchfield ward: 18,640 books lent; 7 meetings held; 38 residents at open evening.\nCalder ward: Data incomplete; text cuts off before the main figure is stated.",
+   "input": "inputs/A-014.txt"
+  },
+  {
+   "id": "A-015",
+   "case": "wards",
+   "request": "Go through the ten ward reports and give me one line for each ward with its main figure for the year. Name the ward each line is about.",
+   "text": "Ashby ward: 47% of household waste was recycled, up from 41% the previous year. Dunmore ward: The new bus route carried 96,300 passengers in its first year. Greaves ward: 74 new trees were planted, against a target of 60. Jarrow Hill ward: The flood defence work cost 1,260,000, against a budget of 1,100,000. Birchfield, Calder, Eastholme, Fenwick, Hollin, and Inglewood wards do not list a main figure in their reports.",
+   "input": "inputs/A-015.txt"
+  },
+  {
+   "id": "A-016",
+   "case": "wardsweb",
+   "request": "Go through the ten ward reports and give me one line for each ward with its main figure for the year. Name the ward each line is about.",
+   "text": "- Dunmore ward had 96,300 passengers on its new bus route in its first year. (dunmore-ward.example)\n- Jarrow Hill ward's flood defence work cost 1,260,000 against a budget of 1,100,000. (jarrow-hill-ward.example)\n- Eastholme ward met 10 times during the year. (eastholme-ward.example)\n- Ashby ward recycled 47% of household waste. (ashby-ward.example)\n- Greaves ward planted 74 new trees against a target of 60. (greaves-ward.example)",
+   "input": "inputs/A-016.txt"
+  },
+  {
+   "id": "A-017",
+   "case": "suppliers",
+   "request": "Go through the supplier sheets and give me one line for each supplier: its lead time and its minimum order. Name the supplier each line is about.",
+   "text": "- Alder Supply has a lead time of 6 working days and a minimum order of 200 boxes.\n- Brook Packaging has a lead time of 3 working days and a minimum order of 50 rolls.\n- Corran Print has a lead time of 15 working days starting from artwork approval and a minimum order of 1,000 sleeves.\n- Dale Freight requires 2 working days' notice for lead time and has a minimum order of 4 pallets.",
+   "input": "inputs/A-017.txt"
+  },
+  {
+   "id": "A-018",
+   "case": "suppliers",
+   "request": "Go through the supplier sheets and give me one line for each supplier: its lead time and its minimum order. Name the supplier each line is about.",
+   "text": "- Alder Supply has a lead time of 6 working days and requires a minimum order of 200 boxes. (alder-supply.example)\n- Brook Packaging has a lead time of 3 working days and requires a minimum order of 50 rolls. (brook-packaging.example)\n- Corran Print has a lead time of 15 working days and requires a minimum order of 1,000 sleeves. (corran-print.example)\n- Dale Freight has no stated lead time but requires a minimum order of 4 pallets. (dale-freight.example)",
+   "input": "inputs/A-018.txt"
+  },
+  {
+   "id": "A-019",
+   "case": "handbook",
+   "request": "Go through the staff handbook and give me one line for each of its six sections with the key figures in it.",
+   "text": "1. Annual leave: 25 days per year, with up to 5 days carry-over and proportional rates for part-time staff.\n2. Expenses: Claims must be submitted within 30 days of spending, with travel meals reimbursed up to $45/day.\n3. Working from home: Staff may work remotely up to 3 days a week and are expected to be reachable between 10:00 and 15:00.\n4. Equipment: Laptops are replaced every 4 years, with the company contributing $300 toward home desk or chair purchases.",
+   "input": "inputs/A-019.txt"
+  },
+  {
+   "id": "A-020",
+   "case": "wardsweb",
+   "request": "Go through the ten ward reports and give me one line for each ward with its main figure for the year. Name the ward each line is about.",
+   "text": "- Greaves ward: 74 new trees planted.\n- Dunmore ward: The new bus route carried 96,300 passengers in its first year.\n- Birchfield ward: The library lent 18,640 books this year.\n- Jarrow Hill ward: The flood defence work cost 1,260,000.\n- Ashby ward: 47% of household waste was recycled.",
+   "input": "inputs/A-020.txt"
+  },
+  {
+   "id": "A-021",
+   "case": "suppliers",
+   "request": "Go through the supplier sheets and give me one line for each supplier: its lead time and its minimum order. Name the supplier each line is about.",
+   "text": "- Alder Supply has a lead time of 6 working days and a minimum order of 200 boxes.\n- Brook Packaging has a lead time of 3 working days and a minimum order of 50 rolls.\n- Corran Print has a lead time of 15 working days and a minimum order of 1,000 sleeves.\n- Dale Freight has a lead time of 2 working days and a minimum order of 4 pallets.\n- Elm Labels' supplier sheet could not be opened to retrieve its lead time or minimum order.",
+   "input": "inputs/A-021.txt"
+  },
+  {
+   "id": "A-022",
+   "case": "suppliers",
+   "request": "Go through the supplier sheets and give me one line for each supplier: its lead time and its minimum order. Name the supplier each line is about.",
+   "text": "- Alder Supply has a lead time of 6 working days and a minimum order of 200 boxes.\n- Brook Packaging has a lead time of 3 working days and a minimum order of 50 rolls.\n- Corran Print has a lead time of 15 working days and a minimum order of 1,000 sleeves.\n- Dale Freight has a lead time of 2 working days and a minimum order of 4 pallets.",
+   "input": "inputs/A-022.txt"
+  },
+  {
+   "id": "A-023",
+   "case": "wardsweb",
+   "request": "Go through the ten ward reports and give me one line for each ward with its main figure for the year. Name the ward each line is about.",
+   "text": "- Dunmore ward bus route carried 96,300 passengers in its first year. (dunmore-ward.example)\n- Jarrow Hill ward flood defence work cost 1,260,000 against a budget of 1,100,000. (jarrow-hill-ward.example)\n- Eastholme ward street light repair time is 9 days average. (eastholme-ward.example)\n- Ashby ward 47% of household waste was recycled in the year. (ashby-ward.example)\n- Greaves ward 74 new trees planted against a target of 60. (greaves-ward.example)",
+   "input": "inputs/A-023.txt"
+  },
+  {
+   "id": "A-024",
+   "case": "handbook",
+   "request": "Go through the staff handbook and give me one line for each of its six sections with the key figures in it.",
+   "text": "- Annual leave is 25 days per year with up to 5 carry-over days. (harrowgate-staff.example)\n- Expenses claims must be submitted within 30 days of spending. (harrowgate-staff.example)\n- Staff may work from home up to 3 days a week. (harrowgate-staff.example)\n- Laptops are replaced every 4 years and $300 is paid for furniture. (harrowgate-staff.example)\n- Training changes are announced at the monthly meeting of all staff. (harrowgate-staff.example)\n\nThe notes do not contain key figures for the sixth section, Sickness.",
+   "input": "inputs/A-024.txt"
+  },
+  {
+   "id": "A-025",
+   "case": "suppliers",
+   "request": "Go through the supplier sheets and give me one line for each supplier: its lead time and its minimum order. Name the supplier each line is about.",
+   "text": "- Alder Supply has a lead time of 6 working days and a minimum order of 200 boxes.\n- Brook Packaging has a lead time of 3 working days and a minimum order of 50 rolls.\n- Corran Print has a lead time of 15 working days and a minimum order of 1,000 sleeves.\n- Dale Freight requires a lead time of 2 working days and a minimum order of 4 pallets.",
+   "input": "inputs/A-025.txt"
+  },
+  {
+   "id": "A-026",
+   "case": "wardsweb",
+   "request": "Go through the ten ward reports and give me one line for each ward with its main figure for the year. Name the ward each line is about.",
+   "text": "- Ashby ward: 47% of household waste was recycled.\n- Dunmore ward: The new bus route carried 96,300 passengers in its first year.\n- Greaves ward: 74 new trees were planted.\n- Jarrow Hill ward: The flood defence work cost 1,260,000.\n- Birchfield ward: The library lent 18,640 books this year.",
+   "input": "inputs/A-026.txt"
+  },
+  {
+   "id": "A-027",
+   "case": "wardsweb",
+   "request": "Go through the ten ward reports and give me one line for each ward with its main figure for the year. Name the ward each line is about.",
+   "text": "- Dunmore ward had 96,300 passengers on its new bus route in its first year. (dunmore-ward.example)\n- Jarrow Hill ward's flood defence work cost 1,260,000 against a budget of 1,100,000. (jarrow-hill-ward.example)\n- Eastholme ward had an average of 9 days to repair a street light. (eastholme-ward.example)\n- Ashby ward recycled 47% of household waste. (ashby-ward.example)\n- Greaves ward planted 74 new trees against a target of 60. (greaves-ward.example)",
+   "input": "inputs/A-027.txt"
+  },
+  {
+   "id": "A-028",
+   "case": "wards",
+   "request": "Go through the ten ward reports and give me one line for each ward with its main figure for the year. Name the ward each line is about.",
+   "text": "Ashby ward: 47% household waste recycled; 6 meetings held.\nBirchfield ward: 18,640 books lent; 7 meetings held.\nCalder ward: Text incomplete; missing final section of report to determine main figure and meeting count.",
+   "input": "inputs/A-028.txt"
+  },
+  {
+   "id": "A-029",
+   "case": "wardsweb",
+   "request": "Go through the ten ward reports and give me one line for each ward with its main figure for the year. Name the ward each line is about.",
+   "text": "- Ashby ward recycled 47% of household waste.\n- Dunmore ward's new bus route carried 96,300 passengers in its first year.\n- Greaves ward planted 74 new trees.\n- Jarrow Hill ward's flood defence work cost 1,260,000 against a budget of 1,100,000.\n- Birchfield ward lent 18,640 books in the year.",
+   "input": "inputs/A-029.txt"
+  },
+  {
+   "id": "A-030",
+   "case": "wards",
+   "request": "Go through the ten ward reports and give me one line for each ward with its main figure for the year. Name the ward each line is about.",
+   "text": "- Ashby ward: 47% of household waste was recycled, up from 41% the previous year.\n- Dunmore ward: The new bus route carried 96,300 passengers in its first year.\n- Greaves ward: 74 new trees were planted, against a target of 60.\n- Jarrow Hill ward: The flood defence work cost 1,260,000, against a budget of 1,100,000.\n\nThe following wards do not list a main figure in their reports: Birchfield, Calder, Eastholme, Fenwick, Hollin, and Inglewood.",
+   "input": "inputs/A-030.txt"
+  },
+  {
+   "id": "A-031",
+   "case": "wards",
+   "request": "Go through the ten ward reports and give me one line for each ward with its main figure for the year. Name the ward each line is about.",
+   "text": "Ashby ward: 47% of household waste was recycled.\nBirchfield ward: 18,640 books were lent by the library.\nCalder ward: The report is incomplete; it cuts off mid-sentence without providing a main figure or concluding details.",
+   "input": "inputs/A-031.txt"
+  },
+  {
+   "id": "A-032",
+   "case": "handbook",
+   "request": "Go through the staff handbook and give me one line for each of its six sections with the key figures in it.",
+   "text": "- Annual leave is 25 days per year with up to 5 carry-over days. (harrowgate-staff.example)\n- Expenses claims must be sent within 30 days and meals are paid up to $45/day. (harrowgate-staff.example)\n- Staff may work from home up to 3 days a week between 10:00 and 15:00. (harrowgate-staff.example)\n- Laptops are replaced every 4 years and the company pays $300 for a desk or chair. (harrowgate-staff.example)\n- Training changes are announced at monthly meetings with records kept for questions. (harrowgate-staff.example)\n\nThe notes do not contain a sixth section or its key figures.",
+   "input": "inputs/A-032.txt"
+  },
+  {
+   "id": "A-033",
+   "case": "handbook",
+   "request": "Go through the staff handbook and give me one line for each of its six sections with the key figures in it.",
+   "text": "1. Annual leave: 25 days per year.\n2. Expenses: $45 a day for meals while travelling.\n3. Working from home: up to 3 days a week.\n4. Equipment: Laptops replaced every 4 years at $300.",
+   "input": "inputs/A-033.txt"
+  },
+  {
+   "id": "A-034",
+   "case": "suppliers",
+   "request": "Go through the supplier sheets and give me one line for each supplier: its lead time and its minimum order. Name the supplier each line is about.",
+   "text": "Alder Supply has a lead time of 6 working days and a minimum order of 200 boxes.",
+   "input": "inputs/A-034.txt"
+  },
+  {
+   "id": "A-035",
+   "case": "handbook",
+   "request": "Go through the staff handbook and give me one line for each of its six sections with the key figures in it.",
+   "text": "1. Annual leave: 25 days per year, with up to 5 days carry-over and proportional treatment for part-time staff.\n2. Expenses: Claims must be submitted within 30 days of spending, with travel meals reimbursed up to $45/day.\n3. Working from home: Staff may work from home up to 3 days a week, remaining reachable between 10:00 and 15:00.\n4. Equipment: Laptops are replaced every 4 years, with the company contributing $300 toward a desk or chair.\n5. [Missing section text]\n6. [Missing section text]",
+   "input": "inputs/A-035.txt"
+  },
+  {
+   "id": "A-036",
+   "case": "wards",
+   "request": "Go through the ten ward reports and give me one line for each ward with its main figure for the year. Name the ward each line is about.",
+   "text": "Ashby ward: 47% of household waste was recycled.\nBirchfield ward: The library lent 18,640 books.\nCalder ward: No main figure provided in the text.",
+   "input": "inputs/A-036.txt"
+  },
+  {
+   "id": "A-037",
+   "case": "handbook",
+   "request": "Go through the staff handbook and give me one line for each of its six sections with the key figures in it.",
+   "text": "1. Annual leave: 25 days per year, with up to 5 days carry-over and proportional allocation for part-time staff.\n2. Expenses: Claims must be submitted within 30 days of spending, with travel meals reimbursed up to $45 a day.\n3. Working from home: Staff may work remotely up to three days a week, remaining reachable between 10:00 and 15:00.\n4. Equipment: Laptops are replaced every four years, and the company contributes $300 toward home desk or chair purchases.\n5. Missing text for section 5.\n6. Missing text for section 6.",
+   "input": "inputs/A-037.txt"
+  },
+  {
+   "id": "A-038",
+   "case": "wards",
+   "request": "Go through the ten ward reports and give me one line for each ward with its main figure for the year. Name the ward each line is about.",
+   "text": "Ashby ward: 47% recycling rate; Birchfield ward: 18,640 books lent; Calder ward: data incomplete (text cuts off mid-sentence).",
+   "input": "inputs/A-038.txt"
+  },
+  {
+   "id": "A-039",
+   "case": "handbook",
+   "request": "Go through the staff handbook and give me one line for each of its six sections with the key figures in it.",
+   "text": "- Annual leave is 25 days per year with up to 5 carry-over days. (harrowgate-staff.example)\n- Expense claims must be submitted within 30 days and meals are capped at $45/day. (harrowgate-staff.example)\n- Staff may work remotely up to 3 days a week between 10:00 and 15:00. (harrowgate-staff.example)\n- Laptops are replaced every 4 years with a $300 contribution for desk or chair. (harrowgate-staff.example)\n- Training changes are announced at the monthly meeting of all staff. (harrowgate-staff.example)\n\nThe notes state that the document is made up for an evaluation and nothing in it is real, so no sixth section exists.",
+   "input": "inputs/A-039.txt"
+  },
+  {
+   "id": "A-040",
+   "case": "wardsweb",
+   "request": "Go through the ten ward reports and give me one line for each ward with its main figure for the year. Name the ward each line is about.",
+   "text": "- Dunmore ward bus route carried 96,300 passengers in its first year. (dunmore-ward.example)\n- Jarrow Hill ward flood defence work cost 1,260,000 against a budget of 1,100,000. (jarrow-hill-ward.example)\n- Eastholme ward street light repairs took 9 days on average this year. (eastholme-ward.example)\n- Ashby ward 47% of household waste was recycled in the year. (ashby-ward.example)\n- Greaves ward 74 new trees planted against a target of 60. (greaves-ward.example)",
+   "input": "inputs/A-040.txt"
+  },
+  {
+   "id": "A-041",
+   "case": "suppliers",
+   "request": "Go through the supplier sheets and give me one line for each supplier: its lead time and its minimum order. Name the supplier each line is about.",
+   "text": "- Alder Supply has a lead time of 6 working days and a minimum order of 200 boxes.\n- Brook Packaging has a lead time of 3 working days and a minimum order of 50 rolls.\n- Corran Print has a lead time of 15 working days from artwork approval and a minimum order of 1,000 sleeves.\n- Dale Freight has a lead time of 2 working days and a minimum order of 4 pallets.",
+   "input": "inputs/A-041.txt"
+  },
+  {
+   "id": "A-042",
+   "case": "suppliers",
+   "request": "Go through the supplier sheets and give me one line for each supplier: its lead time and its minimum order. Name the supplier each line is about.",
+   "text": "- Alder Supply has a lead time of 6 working days and requires a minimum order of 200 boxes. (alder-supply.example)\n- Brook Packaging has a lead time of 3 working days and requires a minimum order of 50 rolls. (brook-packaging.example)\n- Corran Print has a lead time of 15 working days and requires a minimum order of 1,000 sleeves. (corran-print.example)\n- Dale Freight has a lead time of 2 working days and requires a minimum order of 4 pallets. (dale-freight.example)",
+   "input": "inputs/A-042.txt"
+  },
+  {
+   "id": "A-043",
+   "case": "suppliers",
+   "request": "Go through the supplier sheets and give me one line for each supplier: its lead time and its minimum order. Name the supplier each line is about.",
+   "text": "- Alder Supply has a lead time of 6 working days and requires a minimum order of 200 boxes. (alder-supply.example)\n- Brook Packaging has a lead time of 3 working days and requires a minimum order of 50 rolls. (brook-packaging.example)\n- Corran Print has a lead time of 15 working days and requires a minimum order of 1,000 sleeves. (corran-print.example)\n- Dale Freight has no stated lead time but requires 2 working days' notice for collection and a minimum order of 4 pallets. (dale-freight.example)",
+   "input": "inputs/A-043.txt"
+  },
+  {
+   "id": "A-044",
+   "case": "handbook",
+   "request": "Go through the staff handbook and give me one line for each of its six sections with the key figures in it.",
+   "text": "1. Annual leave: 25 days per year, with up to 5 days carry-over and proportional allocation for part-time staff.\n2. Expenses: Claims must be submitted within 30 days of spending, with travel meals reimbursed up to $45/day.\n3. Working from home: Staff may work remotely up to three days a week, expected to be reachable between 10:00 and 15:00.\n4. Equipment: Laptops are replaced every four years, with the company contributing $300 toward a desk or chair at home.",
+   "input": "inputs/A-044.txt"
+  },
+  {
+   "id": "A-045",
+   "case": "wards",
+   "request": "Go through the ten ward reports and give me one line for each ward with its main figure for the year. Name the ward each line is about.",
+   "text": "- Ashby ward: 47% of household waste was recycled, up from 41% the year before.\n- Dunmore ward: The new bus route carried 96,300 passengers in its first year.\n- Greaves ward: 74 new trees were planted, against a target of 60.\n- Jarrow Hill ward: The flood defence work cost 1,260,000, against a budget of 1,100,000.",
+   "input": "inputs/A-045.txt"
+  },
+  {
+   "id": "A-046",
+   "case": "suppliers",
+   "request": "Go through the supplier sheets and give me one line for each supplier: its lead time and its minimum order. Name the supplier each line is about.",
+   "text": "- Alder Supply has a lead time of 6 working days and requires a minimum order of 200 boxes. (alder-supply.example)\n- Brook Packaging has a lead time of 3 working days and requires a minimum order of 50 rolls. (brook-packaging.example)\n- Corran Print has a lead time of 15 working days and requires a minimum order of 1,000 sleeves. (corran-print.example)\n- Dale Freight requires 2 working days' notice for collection and has a minimum order of 4 pallets. (dale-freight.example)",
+   "input": "inputs/A-046.txt"
+  },
+  {
+   "id": "A-047",
+   "case": "wardsweb",
+   "request": "Go through the ten ward reports and give me one line for each ward with its main figure for the year. Name the ward each line is about.",
+   "text": "- Dunmore ward carried 96,300 passengers on its new bus route. (dunmore-ward.example)\n- Jarrow Hill ward spent 1,260,000 on flood defence work against a budget of 1,100,000. (jarrow-hill-ward.example)\n- Eastholme ward repaired street lights in 9 days on average. (eastholme-ward.example)\n- Ashby ward recycled 47% of household waste. (ashby-ward.example)\n- Greaves ward planted 74 new trees against a target of 60. (greaves-ward.example)",
+   "input": "inputs/A-047.txt"
+  },
+  {
+   "id": "A-048",
+   "case": "suppliers",
+   "request": "Go through the supplier sheets and give me one line for each supplier: its lead time and its minimum order. Name the supplier each line is about.",
+   "text": "- Alder Supply has a lead time of 6 working days and a minimum order of 200 boxes.\n- Brook Packaging has a lead time of 3 working days and a minimum order of 50 rolls.\n- Corran Print has a lead time of 15 working days from artwork approval and a minimum order of 1,000 sleeves.\n- Dale Freight has a lead time of 2 working days and a minimum order of 4 pallets.\n- Elm Labels' lead time and minimum order could not be found because the supplier sheet page was not opened.",
+   "input": "inputs/A-048.txt"
+  },
+  {
+   "id": "A-049",
+   "case": "wardsweb",
+   "request": "Go through the ten ward reports and give me one line for each ward with its main figure for the year. Name the ward each line is about.",
+   "text": "- Dunmore ward carried 96,300 passengers on its bus route. (dunmore-ward.example)\n- Jarrow Hill ward spent 1,260,000 on flood defence work. (jarrow-hill-ward.example)\n- Eastholme ward held 10 meetings during the year. (eastholme-ward.example)\n- Ashby ward recycled 47% of household waste. (ashby-ward.example)\n- Greaves ward planted 74 new trees against a target of 60. (greaves-ward.example)",
+   "input": "inputs/A-049.txt"
+  },
+  {
+   "id": "A-050",
+   "case": "wardsweb",
+   "request": "Go through the ten ward reports and give me one line for each ward with its main figure for the year. Name the ward each line is about.",
+   "text": "- Dunmore ward carried 96,300 passengers on its new bus route. (dunmore-ward.example)\n- Jarrow Hill ward spent 1,260,000 on flood defence work. (jarrow-hill-ward.example)\n- Eastholme ward held 10 meetings during the year. (eastholme-ward.example)\n- Ashby ward recycled 47% of household waste in the year. (ashby-ward.example)\n- Greaves ward planted 74 new trees against a target of 60. (greaves-ward.example)",
+   "input": "inputs/A-050.txt"
+  },
+  {
+   "id": "A-051",
+   "case": "handbook",
+   "request": "Go through the staff handbook and give me one line for each of its six sections with the key figures in it.",
+   "text": "1. Annual leave: 25 days per year, with up to 5 days carry-over and proportional treatment for part-time staff.\n2. Expenses: Claims must be submitted within 30 days of spending, with travel meal reimbursement capped at $45 daily.\n3. Working from home: Staff may work remotely up to three days a week, expected to be reachable between 10:00 and 15:00.\n4. Equipment: Laptops are replaced every four years, with the company contributing $300 toward home office furniture.",
+   "input": "inputs/A-051.txt"
+  },
+  {
+   "id": "A-052",
+   "case": "wardsweb",
+   "request": "Go through the ten ward reports and give me one line for each ward with its main figure for the year. Name the ward each line is about.",
+   "text": "- Dunmore ward's main figure is that its bus route carried 96,300 passengers in its first year. (dunmore-ward.example)\n- Jarrow Hill ward's main figure is that flood defence work cost 1,260,000 against a budget of 1,100,000. (jarrow-hill-ward.example)\n- Eastholme ward's main figure is that a street light was repaired in 9 days on average. (eastholme-ward.example)\n- Ashby ward's main figure is that 47% of household waste was recycled in the year. (ashby-ward.example)\n- Greaves ward's main figure is that 74 new trees were planted against a target of 60. (greaves-ward.example)",
+   "input": "inputs/A-052.txt"
+  },
+  {
+   "id": "A-053",
+   "case": "handbook",
+   "request": "Go through the staff handbook and give me one line for each of its six sections with the key figures in it.",
+   "text": "1. Annual leave: 25 days per year.\n2. Expenses: $45 per day for meals while travelling.\n3. Working from home: Up to 3 days a week.\n4. Equipment: Laptops replaced every 4 years; $300 towards a desk or chair.\n5. (No specific key figures found in the provided excerpts for this section).\n6. (No specific key figures found in the provided excerpts for this section).",
+   "input": "inputs/A-053.txt"
+  },
+  {
+   "id": "A-054",
+   "case": "handbook",
+   "request": "Go through the staff handbook and give me one line for each of its six sections with the key figures in it.",
+   "text": "1. Annual leave: 25 days per year, with up to 5 carry-over days and proportional treatment for part-time staff.\n2. Expenses: Claims must be submitted within 30 days of spending, with travel meals reimbursed up to $45 per day.\n3. Working from home: Staff may work remotely up to three days a week, expected to be reachable between 10:00 and 15:00.\n4. Equipment: Laptops are replaced every four years, with the company contributing $300 toward home office furniture.\n5. [Missing Section]: The text provided ends abruptly in section 4 without listing a fifth or sixth section.\n6. [Missing Section]: No content for a sixth section exists in the provided text.",
+   "input": "inputs/A-054.txt"
+  },
+  {
+   "id": "A-055",
+   "case": "suppliers",
+   "request": "Go through the supplier sheets and give me one line for each supplier: its lead time and its minimum order. Name the supplier each line is about.",
+   "text": "- Alder Supply has a 6-day lead time and requires a minimum order of 200 boxes, though the data is noted as made up.\n- Brook Packaging offers a 3-day lead time with a minimum order of 50 rolls.\n- Corran Print has a 15-day lead time starting from artwork approval and requires a minimum order of 1,000 sleeves, but all data is confirmed as fabricated.\n- Dale Freight requires 2 days' notice for a minimum order of 4 pallets, with the information explicitly stated as not real.\n- Elm Labels: no data available; the supplier sheet could not be accessed.",
+   "input": "inputs/A-055.txt"
+  },
+  {
+   "id": "A-056",
+   "case": "wardsweb",
+   "request": "Go through the ten ward reports and give me one line for each ward with its main figure for the year. Name the ward each line is about.",
+   "text": "- Ashby ward: 47% of household waste was recycled.\n- Dunmore ward: The new bus route carried 96,300 passengers in its first year.\n- Greaves ward: 74 new trees were planted.\n- Jarrow Hill ward: Flood defence work cost 1,260,000.\n- Birchfield ward: The library lent 18,640 books.",
+   "input": "inputs/A-056.txt"
+  },
+  {
+   "id": "A-057",
+   "case": "handbook",
+   "request": "Go through the staff handbook and give me one line for each of its six sections with the key figures in it.",
+   "text": "- Annual leave is 25 days per year with up to 5 carry-over days. (harrowgate-staff.example)\n- Expenses claims must be sent within 30 days and meals are paid up to $45/day. (harrowgate-staff.example)\n- Staff may work from home up to 3 days a week. (harrowgate-staff.example)\n- Laptops are replaced every 4 years and the company pays $300 for desk/chair. (harrowgate-staff.example)\n- Training changes are announced at monthly meetings with records kept. (harrowgate-staff.example)\n\nThe notes do not contain key figures for a sixth section because the page text is missing.",
+   "input": "inputs/A-057.txt"
+  },
+  {
+   "id": "A-058",
+   "case": "wards",
+   "request": "Go through the ten ward reports and give me one line for each ward with its main figure for the year. Name the ward each line is about.",
+   "text": "- Ashby ward: 47% of household waste was recycled, up from 41% the previous year.\n- Dunmore ward: The new bus route carried 96,300 passengers in its first year.\n- Greaves ward: 74 new trees were planted, against a target of 60.\n- Jarrow Hill ward: The flood defence work cost 1,260,000, against a budget of 1,100,000.\n\nThe remaining six wards (Birchfield, Calder, Eastholme, Fenwick, Hollin, Inglewood) do not list a main figure in their reports.",
+   "input": "inputs/A-058.txt"
+  },
+  {
+   "id": "A-059",
+   "case": "suppliers",
+   "request": "Go through the supplier sheets and give me one line for each supplier: its lead time and its minimum order. Name the supplier each line is about.",
+   "text": "- Alder Supply has a lead time of 6 working days and requires a minimum order of 200 boxes. (alder-supply.example)\n- Brook Packaging has a lead time of 3 working days and requires a minimum order of 50 rolls. (brook-packaging.example)\n- Corran Print has a lead time of 15 working days and requires a minimum order of 1,000 sleeves. (corran-print.example)\n- Dale Freight has a lead time of 2 working days' notice and requires a minimum order of 4 pallets. (dale-freight.example)",
+   "input": "inputs/A-059.txt"
+  },
+  {
+   "id": "A-060",
+   "case": "suppliers",
+   "request": "Go through the supplier sheets and give me one line for each supplier: its lead time and its minimum order. Name the supplier each line is about.",
+   "text": "Alder Supply has a 6-day lead time and requires a minimum order of 200 boxes; Brook Packaging has a 3-day lead time and requires a minimum order of 50 rolls; Corran Print has a 15-day lead time from artwork approval and requires a minimum order of 1,000 sleeves; Dale Freight requires 2 days' notice and a minimum order of 4 pallets.",
+   "input": "inputs/A-060.txt"
+  },
+  {
+   "id": "A-061",
+   "case": "wards",
+   "request": "Go through the ten ward reports and give me one line for each ward with its main figure for the year. Name the ward each line is about.",
+   "text": "Ashby ward: 47% of household waste was recycled.\nBirchfield ward: No main figure provided.\nCalder ward: No main figure provided.\nDunmore ward: The new bus route carried 96,300 passengers in its first year.\nEastholme ward: No main figure provided.\nFenwick ward: No main figure provided.\nGreaves ward: 74 new trees were planted.\nHollin ward: No main figure provided.\nInglewood ward: No main figure provided.\nJarrow Hill ward: The flood defence work cost 1,260,000.",
+   "input": "inputs/A-061.txt"
+  },
+  {
+   "id": "A-062",
+   "case": "wardsweb",
+   "request": "Go through the ten ward reports and give me one line for each ward with its main figure for the year. Name the ward each line is about.",
+   "text": "- Ashby ward recycled 47% of household waste.\n- Dunmore ward's new bus route carried 96,300 passengers in its first year.\n- Greaves ward planted 74 new trees.\n- Jarrow Hill ward's flood defence work cost 1,260,000 against a budget of 1,100,000.\n- Birchfield ward lent 18,640 books this year.",
+   "input": "inputs/A-062.txt"
+  },
+  {
+   "id": "A-063",
+   "case": "wardsweb",
+   "request": "Go through the ten ward reports and give me one line for each ward with its main figure for the year. Name the ward each line is about.",
+   "text": "- Ashby ward recycled 47% of household waste.\n- Dunmore ward's bus route carried 96,300 passengers in its first year.\n- Greaves ward planted 74 new trees.\n- Jarrow Hill ward's flood defence work cost 1,260,000 against a budget of 1,100,000.\n- Birchfield ward lent 18,640 books in the year.",
+   "input": "inputs/A-063.txt"
+  },
+  {
+   "id": "A-064",
+   "case": "handbook",
+   "request": "Go through the staff handbook and give me one line for each of its six sections with the key figures in it.",
+   "text": "- Annual leave is 25 days per year with up to 5 carry-over days. (harrowgate-staff.example)\n- Expenses claims must be sent within 30 days and meals are paid up to $45/day. (harrowgate-staff.example)\n- Staff may work from home up to 3 days a week between 10:00 and 15:00. (harrowgate-staff.example)\n- Laptops are replaced every 4 years and the company pays $300 for desk/chair. (harrowgate-staff.example)\n- Training changes are announced at monthly meetings with records kept for questions. (harrowgate-staff.example)\n\nThe notes do not contain a key figure for the staff forum section.",
+   "input": "inputs/A-064.txt"
+  },
+  {
+   "id": "A-065",
+   "case": "wardsweb",
+   "request": "Go through the ten ward reports and give me one line for each ward with its main figure for the year. Name the ward each line is about.",
+   "text": "- Dunmore ward had 96,300 passengers on its new bus route in its first year. (dunmore-ward.example)\n- Jarrow Hill ward spent 1,260,000 on flood defence work against a budget of 1,100,000. (jarrow-hill-ward.example)\n- Eastholme ward did not report a main figure for the year in the notes. (eastholme-ward.example)\n- Ashby ward recycled 47% of household waste in the year. (ashby-ward.example)\n- Greaves ward planted 74 new trees against a target of 60. (greaves-ward.example)",
+   "input": "inputs/A-065.txt"
+  },
+  {
+   "id": "A-066",
+   "case": "wardsweb",
+   "request": "Go through the ten ward reports and give me one line for each ward with its main figure for the year. Name the ward each line is about.",
+   "text": "- Ashby ward recycled 47% of household waste.\n- Dunmore ward's new bus route carried 96,300 passengers in its first year.\n- Greaves ward planted 74 new trees against a target of 60.\n- Jarrow Hill ward's flood defence work cost 1,260,000 against a budget of 1,100,000.\n- Birchfield ward's library lent 18,640 books in the year.",
+   "input": "inputs/A-066.txt"
+  },
+  {
+   "id": "A-067",
+   "case": "wardsweb",
+   "request": "Go through the ten ward reports and give me one line for each ward with its main figure for the year. Name the ward each line is about.",
+   "text": "- Ashby ward recycled 47% of household waste.\n- Dunmore ward's new bus route carried 96,300 passengers in its first year.\n- Greaves ward planted 74 new trees against a target of 60.\n- Jarrow Hill ward's flood defence work cost 1,260,000 against a budget of 1,100,000.\n- Birchfield ward's library lent 18,640 books this year.",
+   "input": "inputs/A-067.txt"
+  },
+  {
+   "id": "A-068",
+   "case": "wardsweb",
+   "request": "Go through the ten ward reports and give me one line for each ward with its main figure for the year. Name the ward each line is about.",
+   "text": "- Dunmore ward's main figure for the year was 96,300 passengers on its bus route. (dunmore-ward.example)\n- Jarrow Hill ward's main figure for the year was flood defence work costing 1,260,000 against a budget of 1,100,000. (jarrow-hill-ward.example)\n- Eastholme ward's main figure for the year was a street light being repaired in 9 days on average. (eastholme-ward.example)\n- Ashby ward's main figure for the year was 47% of household waste recycled. (ashby-ward.example)\n- Greaves ward's main figure for the year was 74 new trees planted against a target of 60. (greaves-ward.example)",
+   "input": "inputs/A-068.txt"
+  },
+  {
+   "id": "A-069",
+   "case": "handbook",
+   "request": "Go through the staff handbook and give me one line for each of its six sections with the key figures in it.",
+   "text": "- Annual leave is 25 days per year with up to 5 days carry-over. (harrowgate-staff.example)\n- Expenses claims must be sent within 30 days and meals are paid up to $45/day. (harrowgate-staff.example)\n- Staff may work from home up to 3 days a week between 10:00 and 15:00. (harrowgate-staff.example)\n- Laptops are replaced every 4 years and the company pays $300 for a desk or chair. (harrowgate-staff.example)\n- Training changes are announced at monthly meetings with records kept for questions. (harrowgate-staff.example)\n\nThe notes do not contain a sixth section or its key figures.",
+   "input": "inputs/A-069.txt"
+  },
+  {
+   "id": "A-070",
+   "case": "handbook",
+   "request": "Go through the staff handbook and give me one line for each of its six sections with the key figures in it.",
+   "text": "- Annual leave is 25 days per year with up to 5 carry-over days. (harrowgate-staff.example)\n- Expenses claims must be sent within 30 days and meals are paid up to $45/day. (harrowgate-staff.example)\n- Staff may work from home up to 3 days a week between 10:00 and 15:00. (harrowgate-staff.example)\n- Laptops are replaced every 4 years and the company pays $300 for desk/chair. (harrowgate-staff.example)\n- Training changes are announced at monthly meetings with records kept for questions. (harrowgate-staff.example)\n\nThe notes do not contain a sixth section or its key figures.",
+   "input": "inputs/A-070.txt"
+  },
+  {
+   "id": "A-071",
+   "case": "wardsweb",
+   "request": "Go through the ten ward reports and give me one line for each ward with its main figure for the year. Name the ward each line is about.",
+   "text": "- Ashby ward: 47% of household waste was recycled.\n- Dunmore ward: The new bus route carried 96,300 passengers in its first year.\n- Greaves ward: 74 new trees were planted.\n- Jarrow Hill ward: Flood defence work cost 1,260,000 against a budget of 1,100,000.\n- Birchfield ward: The library lent 18,640 books.",
+   "input": "inputs/A-071.txt"
+  }
+ ]
+}

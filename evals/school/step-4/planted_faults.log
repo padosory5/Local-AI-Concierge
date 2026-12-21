@@ -1,0 +1,96 @@
+# Faults planted one at a time in a copy of the repository (evals/school/step-4/planted_faults.py), 20 December 2026.
+# 1. All 69 against the tests as first written:
+the tests pass in the copy with nothing planted
+caught  a quiz carries nowhere to read its instructions
+caught  an item's ref is not checked
+caught  a link for another site is read at the user's Canvas
+caught  anything that looks like a path is taken for a thing
+caught  the token is not sent for the instructions
+caught  a thing that is gone is said as a refused token
+caught  a refused token is said as a thing that is gone
+caught  scripts in the instructions are kept
+caught  list items run together
+caught  entities are left as written
+caught  a discussion's message is not read
+caught  a graded discussion's date is not read
+caught  a thing with no instructions is handed over empty
+MISSED  what is handed in is offered to pick
+caught  Canvas is declared to hand tasks nothing
+caught  the calendar link is said to hand tasks something
+caught  a way that gives nothing is told as giving
+caught  a way that gives nothing is asked to give
+caught  an item's ref is dropped
+caught  Noir's own can be changed
+caught  a folder outside the user's can be named
+caught  a new skill takes a shipped one's name
+caught  a skill with no words is saved
+caught  lists are kept when nothing is read whole
+caught  start on it's setting is lost
+caught  a skill is written in place, half there while it is
+caught  deleting takes the whole folder
+caught  Noir's own can be deleted
+caught  an added skill brings its folder along
+caught  an added skill can take a shipped one's name
+caught  an added skill writes over one the user has
+caught  what was left behind is not said
+caught  a loose SKILL.md's neighbours are called left behind
+caught  a practice run saves skills
+caught  a question is listed among the tasks
+caught  an answer is put up for review
+caught  an answer is counted among the Space's outputs
+caught  a question is counted as a task
+MISSED  a question asks for attention
+MISSED  a question is given every folder of the Space
+MISSED  an agent that may not read the folder is asked
+MISSED  a question nobody could start is left behind
+caught  a deleted question leaves its answer
+caught  a Space's course is kept with no name
+MISSED  a course's Space is found by its name in any place
+caught  the course sheet makes every course, ticked or not
+caught  a course Space's folder is given to every agent in it
+caught  a course Space's folder is not where results are kept
+caught  a course that has a Space is offered again
+caught  start on it opens in Home whatever the course
+caught  start on it fetches nothing
+MISSED  start on it is offered on what is done
+caught  a course Space's Due shows every course
+MISSED  the Brief takes Noir's own skill over the user's
+caught  the Brief chooses the first skill for what is due
+caught  choosing your own words drops what was written in
+caught  a refused fetch is added all the same
+caught  a thing with no ref is fetched anyway
+caught  an answer shows no sentence it rests on
+MISSED  an empty question is asked
+caught  a failed question is shown as answered
+caught  a question is deleted with no question asked
+caught  Noir's own skills offer Edit
+caught  a practice run offers to make skills
+caught  a copy loses start on it's setting
+caught  a skill is deleted with no question asked
+MISSED  Edit Space can't untie a course
+MISSED  Edit Space offers a course another Space has
+MISSED  ask about it is offered for a folder nobody may read and gives it with no question
+
+57 of 69 caught; missed: ['what is handed in is offered to pick', 'a question asks for attention', 'a question is given every folder of the Space', 'an agent that may not read the folder is asked', 'a question nobody could start is left behind', "a course's Space is found by its name in any place", 'start on it is offered on what is done', "the Brief takes Noir's own skill over the user's", 'an empty question is asked', "Edit Space can't untie a course", 'Edit Space offers a course another Space has', 'ask about it is offered for a folder nobody may read and gives it with no question']; not planted: none
+
+# 2. The 12 missed, and the fault the real window found, against the checks added for them:
+caught  what is handed in is offered to pick
+caught  a question asks for attention
+caught  a question is given every folder of the Space
+caught  an agent that may not read the folder is asked
+caught  a question nobody could start is left behind
+caught  a course's Space is found by its name in any place
+caught  start on it is offered on what is done
+caught  the Brief takes Noir's own skill over the user's
+caught  an empty question is asked
+MISSED  Edit Space can't untie a course
+caught  Edit Space offers a course another Space has
+caught  ask about it is offered for a folder nobody may read and gives it with no question
+caught  a question is counted as its agent's task
+
+12 of 13 caught; missed: ["Edit Space can't untie a course"]; not planted: none
+
+# 3. The due line as first built (found by the real window and measured by date_probe.py), against its test:
+caught  the due line puts the time beside the day
+
+71 planted: 70 caught. One changes nothing a user can reach: Edit Space's untie gives updateSpace undefined in place of null, and updateSpace drops a course that is either.

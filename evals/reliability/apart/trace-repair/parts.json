@@ -1,0 +1,23 @@
+{
+ "as kept": {
+  "read": 1278,
+  "written": 2818,
+  "done_reason": "length",
+  "valid_json": false,
+  "answer_starts": "{\n\"answer\": \"Based on the documents provided, here is the breakdown of your financial situation:\\n\\n**1. What the final invoice should come to:**\\nThe final invoice must be **$820**.\\n*   This includes the original labour ($360/day x 3 days = $1,080) plus the extra day for the rotted joist ($360), totaling $1,440 in labour. However, looking at the quote structure: Labour is $360/day for 3 days ($1"
+ },
+ "framing gone": {
+  "read": 1161,
+  "written": 1327,
+  "done_reason": "stop",
+  "valid_json": true,
+  "answer_starts": "Based on the documents provided, here is the breakdown of your financial situation:\n\n**1. What the final invoice should come to:**\nThe total cost for the work is **$820**.\n*   Labour: 4 days at $360/day ($1,440). (Note: The quote estimated 3 days, but the change note confirms an extra day was needed due to rotted timber).\n*   Materials: $740 (increased from the quoted $590 due to joist repair mate"
+ },
+ "one turn": {
+  "read": 1250,
+  "written": 1027,
+  "done_reason": "stop",
+  "valid_json": true,
+  "answer_starts": "Based on the documents provided, here is the breakdown of your financial situation:\n\n**1. What the final invoice should come to:**\nThe total cost for the work is **$820**.\n*   Labour: $360/day x 4 days (original 3 days + 1 extra day for the rotted joist) = $1,440.\n*   Materials: $740 (increased from the quoted $590 due to the rotted joist).\n*   Removal of old materials: Included in the quote at $8"
+ }
+}

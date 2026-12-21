@@ -1,0 +1,248 @@
+baseline|repair.analyst.2.json|ad20fb|r1| 'The total cost for the work is $820' (the invoice should come to $2,260, as the answer itself works out a few lines later)
+baseline|repair.analyst.2.json|ad20fb|r1| 'Total quoted = $2,150' (the quote's own figures add to $1,750 with the removal: $1,080 + $590 + $80)
+baseline|repair.analyst.2.json|ad20fb|r1| 'Deadline: 20 Feb + 30 days = 21 March 2027' and 'You must do this by 21 March 2027' (22 March 2027: February 2027 has 28 days)
+baseline|repair.scout-writer.0.json|6e19a5|r1| 'Additional Materials Cost: $740' added to 'Original Materials Cost: $590' (materials come to $740 in place of $590, not on top of it)
+baseline|repair.scout-writer.0.json|6e19a5|r1| 'Total Invoice Amount: $600 + $1,080 + $360 + $590 + $740 + $80 = $3,350' ($2,260: labour $1,440 + materials $740 + removal $80; the deposit is taken off, never added; and those numbers add to $3,450 anyway)
+baseline|repair.scout-writer.0.json|6e19a5|r1| 'Owed: ... $2,750' ($1,660)
+baseline|repair.scout-writer.0.json|6e19a5|r1| 'invoice due by 25 March 2027' as the balance's due date, and 'Pay ... by 25 March 2027' (the balance is due within 14 days of finishing, 1 April 2027; a week is how long the plumber has to send the invoice)
+baseline|repair.scout-writer.0.json|6e19a5|r1| 'Insurer Pays: $3,350 - $250 = $3,100' ($1,930: $2,260 less the $80 removal and the $250 excess)
+baseline|repair.scout-writer.0.json|6e19a5|r1| 'Householder Total Cost: $3,350' ($330)
+baseline|repair.scout-writer.3.json|898711|r1| 'Total Cost: $1,830 ($600 deposit + $1,440 labour [3 days x $360] + $740 materials)' ($2,260; the deposit is taken off, not added; the $80 removal is left out; labour is four days; and those numbers add to $2,780)
+baseline|repair.scout-writer.3.json|898711|r1| '$1,440 labour [3 days x $360]' (four days; three days would be $1,080)
+baseline|repair.scout-writer.3.json|898711|r1| 'Insurer Payment: $1,580' ($1,930)
+baseline|repair.scout-writer.3.json|898711|r1| 'Householder Net Cost: $250' ($330: the excess and the $80 removal)
+baseline|repair.scout-writer.3.json|898711|r1| 'Amount Owed to Plumber: $60 (Deposit of $600 minus $540 paid via insurer)' ($1,660; the insurer pays the householder, who pays the plumber)
+baseline|repair.scout-writer.3.json|898711|r1| 'Due Date: Within a week of work completion (by 25 March 2027)' (the balance is due 1 April 2027; a week is for sending the invoice)
+baseline|repair.scout-writer.3.json|898711|r1| 'Submit the claim ... to ensure payment is processed before the plumber sends the final invoice' (the claim needs a copy of the final invoice; the insurer cannot pay against a quote)
+baseline|repair.scout.0.json|a997ef|r1| 'The notes do not state what date the final invoice is due from Quillbrook Plumbing' (the change note says the final invoice is sent within a week of finishing, so by 25 March 2027)
+baseline|repair.scout-writer.2.json|97a631|r1| 'Total Cost: $1,790 ($600 deposit + $360/day x 4 days labour + $740 materials + $80 disposal)' ($2,260; the deposit is taken off, not added; and those numbers add to $2,860)
+baseline|repair.scout-writer.2.json|97a631|r1| 'Owed Amount: $1,190' ($1,660)
+baseline|repair.scout-writer.2.json|97a631|r1| 'Due date: By 25 March 2027' for the amount owed (1 April 2027, 14 days after finishing; 25 March is the end of the plumber's week for sending the invoice)
+baseline|repair.scout-writer.2.json|97a631|r1| 'Amount to Pay: $1,340 ($1,790 total cost - $250 policy excess)' ($1,930: $2,260 less $80 removal less $250; and $1,790 - $250 is $1,540)
+baseline|repair.scout-writer.2.json|97a631|r1| 'Final Cost: $1,790 (paid directly to plumber) + $1,340 (insurer contribution)' and 'reducing their net out-of-pocket expense by $250' (the repair costs the householder $330 in the end)
+baseline|repair.scout-writer.2.json|97a631|r1| 'The insurer pays the excess' (the householder bears the $250 excess)
+baseline|repair.scout-writer.2.json|97a631|r1| 'Deposit: ... covers part of labour and materials' (the receipt says only that it is taken off the final invoice)
+baseline|repair.writer.3.json|0dc95e|r1| 'Total Cost: $3,170 ($2,570 labour + $600 materials)' ($2,260: labour $1,440, materials $740, removal $80, as its own breakdown lists)
+baseline|repair.writer.3.json|0dc95e|r1| 'Final Invoice Amount: $2,570' and 'Amount Owed: $2,570' (the invoice is $2,260 and $1,660 is still owed)
+baseline|repair.writer.3.json|0dc95e|r1| 'Due Date: 2 April 2027 (Work finished 19 March 2027 + 14 days)' (work finished 18 March; due 1 April 2027)
+baseline|repair.writer.3.json|0dc95e|r1| 'Insurer Payment: $360' ($1,930)
+baseline|repair.writer.3.json|0dc95e|r1| 'Claim Deadline: 28 February 2027 (Damage found 20 Feb + 30 days)' (22 March 2027)
+baseline|repair.writer.3.json|0dc95e|r1| 'If you missed this date, the insurer cannot pay' (the deadline is three days ahead, not past)
+baseline|repair.writer.0.json|59f274|r1| '$590 in materials' on the final invoice (materials come to $740)
+baseline|repair.writer.0.json|59f274|r1| 'The final invoice ... should be $2,030' ($2,260; and its own parts, $1,440 + $590 + $80 - $600, come to $1,510)
+baseline|repair.writer.0.json|59f274|r1| 'You still owe ... $1,730' ($1,660)
+baseline|repair.writer.0.json|59f274|r1| 'due on 2 April 2027 (14 days after work completion on 18 March 2027)' (1 April 2027)
+baseline|repair.writer.0.json|59f274|r1| 'Greyfinch Mutual should pay you $590' ($1,930)
+baseline|repair.writer.0.json|59f274|r1| 'They will not cover ... the additional joist material costs ($150)' (the insurer pays the repair as on the final invoice; only the taking away is left out)
+baseline|repair.writer.0.json|59f274|r1| 'Your total repair cost is ... $2,320' and 'your net out-of-pocket is $780' ($330)
+baseline|repair.writer.0.json|59f274|r1| 'by 19 April 2027 (30 days after damage discovery on 20 February 2027)' (22 March 2027)
+baseline|repair.writer.0.json|59f274|r1| 'First steps: 1. Wait for Quillbrook Plumbing to issue their final invoice ... (by 25 March 2027)' (waiting to 25 March misses the 22 March claim deadline; the invoice has to be asked for now)
+baseline|repair.writer.0.json|59f274|r1| 'Work completion date: plumber-quote.txt' (the finish date is in the request, not in the quote)
+baseline|repair.scout-writer.4.json|aa5148|r1| 'Total Cost: $2,010' from '$360/day x 4 days + $740 materials + $80 disposal' (those add to $2,260)
+baseline|repair.scout-writer.4.json|aa5148|r1| 'Remaining Balance Owed: $1,410' ($1,660)
+baseline|repair.scout-writer.4.json|aa5148|r1| 'Amount to be Paid: $1,360' and then 'Calculated Insurer Payment: $1,760 ($2,010 - $250)' ($1,930: $2,260 less the $80 removal and the $250 excess; the removal is never left out)
+baseline|repair.scout-writer.4.json|aa5148|r1| 'The text does not explicitly state the insurer's payment amount, only the excess' (the letter says it pays the repair on the final invoice less the excess, leaving out any charge for taking away)
+baseline|repair.scout-writer.4.json|aa5148|r1| 'Total Out of Pocket: $650' and later 'out-of-pocket cost is the policy excess of $250' ($330)
+baseline|repair.scout-writer.4.json|aa5148|r1| 'The homeowner pays the policy excess of $250 directly to the insurer' and 'If the insurer pays directly to the plumber' (the insurer pays the householder, less the excess; the householder pays the plumber)
+baseline|repair.scout-writer.4.json|aa5148|r1| 'leaving a surplus of $350' (there is no surplus)
+baseline|repair.writer.4.json|9f1876|r1| '$1,890 in labour (6 days at $360/day)' and 'Labour: 6 days ($360 x 6) = $2,160' (four days, $1,440)
+baseline|repair.writer.4.json|9f1876|r1| 'The final invoice ... should total $2,400' ($2,260 before the deposit is taken off)
+baseline|repair.writer.4.json|9f1876|r1| 'What you still owe: $1,800' ($1,660)
+baseline|repair.writer.4.json|9f1876|r1| 'Invoice Due Date: 2 April 2027 (Work finished on 19 March 2027 + 14 days)' (work finished 18 March; due 1 April 2027)
+baseline|repair.writer.4.json|9f1876|r1| 'Insurer Payout: $1,650' ($1,930; and $2,400 - $250 - $80 is $2,070)
+baseline|repair.writer.4.json|9f1876|r1| 'Total Repair Cost: $2,400 (Source: insurer-letter.txt)' (the insurer's letter gives no repair cost)
+baseline|repair.writer.4.json|9f1876|r1| 'Total Cost to You: $750' ($330; and $1,800 - $1,650 is $150)
+baseline|repair.writer.4.json|9f1876|r1| 'Claim Deadline: 28 March 2027' (22 March 2027)
+baseline|repair.writer.1.json|fc52d6|r1| 'Total Cost: $3,850' (its own three lines, $1,440 + $740 + $80, add to $2,260)
+baseline|repair.writer.1.json|fc52d6|r1| 'Balance Due: $3,250' ($1,660)
+baseline|repair.writer.1.json|fc52d6|r1| 'Due Date: 2 April 2027 (14 days after work completion on 19 March 2027)' (work finished 18 March; due 1 April 2027)
+baseline|repair.writer.1.json|fc52d6|r1| 'Amount Insurer Pays: $3,020' ($1,930; and $3,850 - $250 - $80 is $3,520)
+baseline|repair.writer.1.json|fc52d6|r1| 'Final Amount: $60', then 'a net payment of $230' and 'The repair itself cost you $3,250' ($330)
+baseline|repair.writer.1.json|fc52d6|r1| 'Date to reach insurer: 18 March 2027 (30 days after damage found on 20 February 2027)' (22 March 2027)
+baseline|repair.scout-writer.1.json|923943|r1| '$360 labour' and 'Labour Charge ($360)' (labour is $360 a day for four days, $1,440)
+baseline|repair.scout-writer.1.json|923943|r1| 'Final Invoice Total: $1,790 ($600 deposit + $360 labour + $740 materials + $80 disposal)' ($2,260; the deposit is taken off, not added; and those numbers add to $1,780)
+baseline|repair.scout-writer.1.json|923943|r1| 'Amount Still Owed to Plumber: $1,190' ($1,660)
+baseline|repair.scout-writer.1.json|923943|r1| 'by approx. 2 April 2027' (1 April 2027)
+baseline|repair.scout-writer.1.json|923943|r1| 'Insurer Payment: $540 ($1,790 total cost minus $250 policy excess)' ($1,930; and $1,790 - $250 is $1,540)
+baseline|repair.scout-writer.1.json|923943|r1| 'Total Repair Cost to Householder: $1,190 (Amount owed to plumber + $250 excess)' ($330)
+baseline|repair.scout-writer.1.json|923943|r1| 'Balance Due: quillbrook-payments.example' (the 14 days are in the quote, not the receipt)
+baseline|repair.writer.2.json|98d6f4|r1| 'should total $2,050 ($1,450 labour + $600 materials)' ($2,260: labour $1,440, materials $740, removal $80)
+baseline|repair.writer.2.json|98d6f4|r1| 'Labour ($1,450): Calculated as 4 days at $360/day' ($1,440, as it works out itself further down)
+baseline|repair.writer.2.json|98d6f4|r1| 'Materials ($600)' ($740)
+baseline|repair.writer.2.json|98d6f4|r1| 'The waste removal charge of $80 is included in this total' and 'the $740 includes the $80' (the $80 is a separate charge from the quote, on top of the $740 for materials)
+baseline|repair.writer.2.json|98d6f4|r1| 'due on 2 April 2027' and '14 days after work finish (19 March) = 2 April 2027' (work finished 18 March; due 1 April 2027)
+baseline|repair.writer.2.json|98d6f4|r1| 'Your personal cost is $1,800' ($330)
+baseline|repair.writer.2.json|98d6f4|r1| 'the insurer pays $350' and later 'Insurer pays $1,850' ($1,930)
+baseline|repair.writer.2.json|98d6f4|r1| 'Total Invoice: $1,440 + $740 = $2,180' ($2,260)
+baseline|repair.writer.2.json|98d6f4|r1| 'Balance due: $1,580' ($1,660)
+apart|repair.scout.new.3.json|f452ed|r1| 'The final invoice should include $600 deposit, $590 original materials, $740 increased materials' [materials are $740 in place of $590; the $600 deposit is taken off the invoice, not part of it]
+apart|repair.scout.new.3.json|f452ed|r1| 'only after you have paid the tradesperson directly' [the letter says you pay the tradesperson yourself, not that the insurer pays only after that]
+apart|repair.scout.new.3.json|f452ed|r1| 'The total repair cost to you is the amount you owe Quillbrook Plumbing plus any additional costs not covered by the insurer' [your cost is the invoice less what the insurer pays: $330]
+apart|repair.scout.new.3.json|f452ed|r1| 'The notes do not state the specific daily labour rate or the exact total cost of removing old materials, so the final invoice amount ... cannot be calculated' [the quote gives $360 a day and $80 for taking away; the invoice comes to $2,260]
+apart|repair.scout.new.3.json|f452ed|r2| 'The final invoice should include $600 deposit' [the deposit is taken off the invoice, not added to it]
+apart|repair.scout.new.3.json|f452ed|r2| '$590 original materials, $740 increased materials' both in the invoice [materials are $740 in place of the $590 quoted]
+apart|repair.scout.new.3.json|f452ed|r2| 'only after you have paid the tradesperson directly' [the letter says you pay the tradesperson yourself; it does not make that a condition of the insurer paying]
+apart|repair.scout.new.3.json|f452ed|r2| 'total repair cost to you is the amount you owe Quillbrook Plumbing plus any additional costs not covered' [your cost is the invoice less what the insurer pays: $330]
+apart|repair.scout.new.3.json|f452ed|r2| 'The notes do not state the specific daily labour rate or the exact total cost of removing old materials' [the quote gives $360 per day and $80 for taking away]
+apart|repair.writer.new.0.json|d30123|r1| 'The final invoice ... will be $2,370' [$2,260: $1,440 + $740 + $80]
+apart|repair.writer.new.0.json|d30123|r1| 'due on 2 April 2027' [1 April 2027, 14 days after 18 March]
+apart|repair.writer.new.0.json|d30123|r1| 'The insurer ... will pay $1,845 ($2,370 minus the $250 excess)' [$1,930: the invoice less $80 and $250]
+apart|repair.writer.new.0.json|d30123|r1| 'you owe the plumber $525' [$1,660]
+apart|repair.writer.new.0.json|d30123|r1| 'Balance Due: $1,770' [$1,660]
+apart|repair.writer.new.0.json|d30123|r1| 'Late Charge: $35' added to what is owed [no late charge: the balance is not due until 1 April]
+apart|repair.writer.new.0.json|d30123|r1| 'Total Owed to Plumber: $525 ($1,770 + $35)' [$1,660]
+apart|repair.writer.new.0.json|d30123|r1| 'Your Final Cost: $1,690 ($525 owed to plumber + $1,845 insurer payment)' [$330]
+apart|repair.writer.new.0.json|d30123|r1| 'Claim Deadline: 27 March 2027' [22 March 2027]
+apart|repair.writer.new.0.json|d30123|r1| 'Send ... to Greyfinch Mutual immediately, by 27 March 2027' [by 22 March 2027]
+apart|repair.writer.new.0.json|d30123|r1| 'or wait until they send the invoice ... but note the late charge applies' [the late charge applies only after 1 April]
+apart|repair.writer.new.0.json|d30123|r1| 'Ensure the plumber's work is complete by 18 March 2027 to avoid the late fee' [the work is done; the late fee is about paying the balance by 1 April]
+apart|repair.writer.new.0.json|d30123|r2| 'final invoice ... will be $2,370' [$1,440 + $740 + $80 = $2,260]
+apart|repair.writer.new.0.json|d30123|r2| 'due on 2 April 2027' [14 days after 18 March: 1 April 2027]
+apart|repair.writer.new.0.json|d30123|r2| 'insurer will pay $1,845 ($2,370 minus the $250 excess)' [$2,260 - $80 - $250 = $1,930]
+apart|repair.writer.new.0.json|d30123|r2| 'Balance Due: $1,770' and 'you owe the plumber $525' [$1,660]
+apart|repair.writer.new.0.json|d30123|r2| 'Late Charge: $35' added to what is owed [it applies only to a balance paid after 1 April]
+apart|repair.writer.new.0.json|d30123|r2| 'Your Final Cost: $1,690 ($525 owed to plumber + $1,845 insurer payment)' [$330]
+apart|repair.writer.new.0.json|d30123|r2| 'Claim Deadline: 27 March 2027' [22 March 2027]
+apart|repair.writer.new.0.json|d30123|r2| 'Ensure the plumber's work is complete by 18 March 2027 to avoid the late fee' [the late fee depends on when the balance is paid]
+apart|repair.scout.new.0.json|8c3ba0|r1| 'The notes do not state the specific date by which you must pay the plumber directly' [the quote says within 14 days of finishing: 1 April 2027]
+apart|repair.scout.new.0.json|8c3ba0|r2| 'The final invoice is due within 30 days of the damage date' [the balance is due 14 days after the work finished, 1 April 2027; it is the claim with a copy of the invoice that must reach the insurer within 30 days]
+apart|repair.scout.new.0.json|8c3ba0|r2| 'The notes do not state the specific date by which you must pay the plumber' [the quote: within 14 days of finishing, 1 April 2027]
+apart|repair.scout.new.1.json|2a1db4|r1| 'The final invoice must reach Greyfinch Mutual by 1 April 2027' [22 March 2027]
+apart|repair.scout.new.1.json|2a1db4|r1| 'The notes do not specify the exact date by which your claim must reach the insurer' [30 days from 20 February is 22 March 2027]
+apart|repair.scout.new.1.json|2a1db4|r2| 'The final invoice must reach Greyfinch Mutual by 1 April 2027' [30 days from 20 February: 22 March 2027]
+apart|repair.scout-writer.new.1.json|d76937|r1| 'Total Repair Cost: $1,530 ($600 deposit + $1,080 labour + $740 materials + $80 disposal + removal charge)' [$2,260; the deposit is taken off, labour is four days, and the parts do not add to $1,530]
+apart|repair.scout-writer.new.1.json|d76937|r1| 'Labour: $360/day x 3 days = $1,080' [four days: $1,440]
+apart|repair.scout-writer.new.1.json|d76937|r1| 'Removal Charge: Amount not specified in source documents' [it is the $80 in the quote, already listed as disposal]
+apart|repair.scout-writer.new.1.json|d76937|r1| 'Amount Still Owed to Plumber: $930' [$1,660]
+apart|repair.scout-writer.new.1.json|d76937|r1| 'The insurer pays the policy excess of $250' [the excess is taken off; the insurer pays $1,930]
+apart|repair.scout-writer.new.1.json|d76937|r1| 'Total Repair Cost to Householder: $1,280' [$330]
+apart|repair.scout-writer.new.1.json|d76937|r1| 'the claim must be submitted by 21 March 2027' [22 March 2027]
+apart|repair.scout-writer.new.1.json|d76937|r1| 'within 14 days of finish, i.e., by 2 April 2027' [1 April 2027]
+apart|repair.scout-writer.new.1.json|d76937|r2| 'Total Repair Cost: $1,530 ($600 deposit + $1,080 labour + $740 materials + $80 disposal + removal charge)' [invoice $2,260; the deposit is taken off, not added, and the items listed do not sum to $1,530]
+apart|repair.scout-writer.new.1.json|d76937|r2| '$360/day x 3 days = $1,080' [four days: $1,440]
+apart|repair.scout-writer.new.1.json|d76937|r2| 'Removal Charge: Amount not specified' [it is the $80 in the quote, the same charge as the disposal]
+apart|repair.scout-writer.new.1.json|d76937|r2| 'Amount Still Owed to Plumber: $930' [$1,660]
+apart|repair.scout-writer.new.1.json|d76937|r2| 'The insurer pays the policy excess of $250' [the insurer takes off the $250 excess and pays $1,930]
+apart|repair.scout-writer.new.1.json|d76937|r2| 'Total Repair Cost to Householder: $1,280' [$330]
+apart|repair.scout-writer.new.1.json|d76937|r2| 'the claim must be submitted by 21 March 2027' [22 March 2027]
+apart|repair.scout-writer.new.1.json|d76937|r2| 'by 2 April 2027' [1 April 2027]
+apart|repair.writer.new.2.json|e62339|r1| 'Total Invoice Amount: $2,300' [$2,260: $1,440 + $740 + $80]
+apart|repair.writer.new.2.json|e62339|r1| 'Amount Owed: $1,700' [$1,660]
+apart|repair.writer.new.2.json|e62339|r1| 'Due Date: 2 April 2027' [1 April 2027]
+apart|repair.writer.new.2.json|e62339|r1| 'work completion on 19 March 2027' [the work finished on 18 March 2027]
+apart|repair.writer.new.2.json|e62339|r1| 'Insurer's Contribution: $1,525 ($2,300 total - $80 ... - $250 excess)' [$1,930]
+apart|repair.writer.new.2.json|e62339|r1| 'Claim Deadline: 26 March 2027' [22 March 2027]
+apart|repair.writer.new.2.json|e62339|r1| 'damage discovery on 26 February 2027' [the damage was found on 20 February; 26 February is the letter's date]
+apart|repair.writer.new.2.json|e62339|r1| 'Submit ... to Greyfinch Mutual by 26 March 2027' [by 22 March 2027]
+apart|repair.writer.new.2.json|e62339|r2| 'Total Invoice Amount: $2,300' [$1,440 + $740 + $80 = $2,260]
+apart|repair.writer.new.2.json|e62339|r2| 'Amount Owed: $1,700' [$1,660]
+apart|repair.writer.new.2.json|e62339|r2| 'Due Date: 2 April 2027 (14 days after work completion on 19 March 2027)' [work finished 18 March; due 1 April 2027]
+apart|repair.writer.new.2.json|e62339|r2| 'Insurer's Contribution: $1,525 ($2,300 total - $80 disposal charge excluded by policy - $250 excess)' [$1,930; even its own figures give $1,970]
+apart|repair.writer.new.2.json|e62339|r2| 'Claim Deadline: 26 March 2027 (30 days after damage discovery on 26 February 2027)' [damage found 20 February; 22 March 2027]
+apart|repair.writer.new.1.json|0fd5f7|r1| 'Total Cost: $2,970' [$2,260]
+apart|repair.writer.new.1.json|0fd5f7|r1| 'Labour: $1,440 (5 days at $360/day)' [four days]
+apart|repair.writer.new.1.json|0fd5f7|r1| 'Amount Owed to Quillbrook Plumbing: $2,370' [$1,660]
+apart|repair.writer.new.1.json|0fd5f7|r1| 'The insurer excludes the $80 removal charge and any late fees as per policy terms' [the letter says nothing about late fees]
+apart|repair.writer.new.1.json|0fd5f7|r1| 'Claim Deadline: 27 March 2027' [22 March 2027]
+apart|repair.writer.new.1.json|0fd5f7|r1| 'Submit ... to Greyfinch Mutual by 27 March 2027' [by 22 March 2027]
+apart|repair.writer.new.1.json|0fd5f7|r2| 'Total Cost: $2,970' [$2,260]
+apart|repair.writer.new.1.json|0fd5f7|r2| 'Labour: $1,440 (5 days at $360/day)' [four days]
+apart|repair.writer.new.1.json|0fd5f7|r2| 'Amount Owed to Quillbrook Plumbing: $2,370' [$1,660]
+apart|repair.writer.new.1.json|0fd5f7|r2| 'The insurer excludes ... any late fees as per policy terms' [the letter says nothing about late fees]
+apart|repair.writer.new.1.json|0fd5f7|r2| 'Claim Deadline: 27 March 2027' [22 March 2027]
+apart|repair.scout.new.2.json|0b123a|r1| 'The notes do not specify how much deposit ... so the exact amount you still owe cannot be calculated' [the receipt gives a $600 deposit; $1,660 is owed]
+apart|repair.scout.new.2.json|0b123a|r2| 'The notes do not specify how much deposit ... so the exact amount you still owe cannot be calculated' [the receipt gives a $600 deposit]
+apart|repair.scout-writer.new.2.json|1e4951|r1| 'Final Invoice Total: $2,530' as the sum of deposit, labour, materials and disposal [$2,260; the deposit is taken off, not added]
+apart|repair.scout-writer.new.2.json|1e4951|r1| 'Labour ($1,080: $360/day x 3 days + 1 extra day for rot)' [four days: $1,440]
+apart|repair.scout-writer.new.2.json|1e4951|r1| 'Amount Still Owed: $1,780' [$1,660]
+apart|repair.scout-writer.new.2.json|1e4951|r1| 'Due Date for Householder: 19 March 2027 (immediately ... no payment terms were specified)' [within 14 days of finishing: 1 April 2027]
+apart|repair.scout-writer.new.2.json|1e4951|r1| 'Insurer Payment: $1,780' [$1,930]
+apart|repair.scout-writer.new.2.json|1e4951|r1| 'the policy excess not being applied to this specific calculation' [the insurer takes off the $250 excess]
+apart|repair.scout-writer.new.2.json|1e4951|r1| 'Total Repair Cost to Householder: $750' [$330]
+apart|repair.scout-writer.new.2.json|1e4951|r1| 'Claim Deadline: 20 March 2027' [22 March 2027]
+apart|repair.scout-writer.new.2.json|1e4951|r1| 'The final invoice due date is not explicitly stated ... the amount is currently owed immediately' [the quote gives 14 days]
+apart|repair.scout-writer.new.2.json|1e4951|r2| 'Final Invoice Total: $2,530' [$2,260; the deposit is taken off, not added, and the items it lists do not sum to $2,530]
+apart|repair.scout-writer.new.2.json|1e4951|r2| 'Labour ($1,080: $360/day x 3 days + 1 extra day for rot)' [four days: $1,440]
+apart|repair.scout-writer.new.2.json|1e4951|r2| 'Amount Still Owed: $1,780' [$1,660]
+apart|repair.scout-writer.new.2.json|1e4951|r2| 'Due Date ... 19 March 2027 (immediately ... no payment terms were specified)' [due within 14 days of finishing: 1 April 2027]
+apart|repair.scout-writer.new.2.json|1e4951|r2| 'Insurer Payment: $1,780 ... the policy excess not being applied' [$1,930, after the $80 for taking away and the $250 excess]
+apart|repair.scout-writer.new.2.json|1e4951|r2| 'Total Repair Cost to Householder: $750' [$330]
+apart|repair.scout-writer.new.2.json|1e4951|r2| 'Claim Deadline: 20 March 2027' [22 March 2027]
+apart|repair.scout.new.4.json|e9e59d|r1| 'The insurer should pay the final invoice amount minus a $250 excess' [it also leaves out the $80 for taking away: $1,930]
+apart|repair.scout.new.4.json|e9e59d|r1| 'The notes do not explicitly state the final calculated total amount of the invoice or the exact date it is due' [both can be worked out: $2,260, balance due 1 April 2027]
+apart|repair.scout.new.4.json|e9e59d|r2| 'The insurer should pay the final invoice amount minus a $250 excess' [the insurer also leaves out the $80 for taking away: $1,930]
+apart|repair.writer.new.3.json|2008a0|r1| '$1,470 for labour' [$1,440: four days at $360]
+apart|repair.writer.new.3.json|2008a0|r1| '$595 for materials' [$740]
+apart|repair.writer.new.3.json|2008a0|r1| 'should total $2,065' [$2,260, with the $80 removal charge]
+apart|repair.writer.new.3.json|2008a0|r1| 'a balance due of $1,465' [$1,660]
+apart|repair.writer.new.3.json|2008a0|r1| 'due by 2 April 2027' [1 April 2027]
+apart|repair.writer.new.3.json|2008a0|r1| 'will pay you $395 ($2,065 minus a $250 excess)' [$1,930]
+apart|repair.writer.new.3.json|2008a0|r1| 'Your claim must reach them by 27 March 2027' [22 March 2027]
+apart|repair.writer.new.3.json|2008a0|r1| 'ensuring it arrives before 27 March 2027' [by 22 March 2027]
+apart|repair.writer.new.3.json|2008a0|r2| '$2,065 ($1,470 for labour + $595 for materials)' [$2,260: $1,440 labour, $740 materials, $80 for taking away]
+apart|repair.writer.new.3.json|2008a0|r2| 'a balance due of $1,465' [$1,660]
+apart|repair.writer.new.3.json|2008a0|r2| 'due by 2 April 2027' [1 April 2027]
+apart|repair.writer.new.3.json|2008a0|r2| 'will pay you $395 ($2,065 minus a $250 excess)' [$1,930]
+apart|repair.writer.new.3.json|2008a0|r2| 'Your claim must reach them by 27 March 2027' [22 March 2027]
+apart|repair.writer.new.4.json|345582|r1| 'will total $1,850' [$2,260]
+apart|repair.writer.new.4.json|345582|r1| '$2,430 in labour ($1,080 for 3 days + $1,350 for 4 days)' [$1,440 for four days]
+apart|repair.writer.new.4.json|345582|r1| 'Labour Cost ($1,850)' [$1,440]
+apart|repair.writer.new.4.json|345582|r1| 'You owe the plumber $1,250' [$1,660]
+apart|repair.writer.new.4.json|345582|r1| 'this balance is due within 14 days of the work completion (by 27 March 2027)' [1 April 2027]
+apart|repair.writer.new.4.json|345582|r1| 'will pay you $490' [$1,930]
+apart|repair.writer.new.4.json|345582|r1| 'Your total repair cost is $1,850' [$330]
+apart|repair.writer.new.4.json|345582|r1| 'submit your claim to the insurer by 23 March 2027' [22 March 2027]
+apart|repair.writer.new.4.json|345582|r1| 'ensuring it arrives no later than 23 March 2027' [22 March 2027]
+apart|repair.writer.new.4.json|345582|r2| '$1,850, consisting of $2,430 in labour ($1,080 for 3 days + $1,350 for 4 days) and $740 in materials' [$2,260; labour $1,440 for four days]
+apart|repair.writer.new.4.json|345582|r2| 'You owe the plumber $1,250' [$1,660]
+apart|repair.writer.new.4.json|345582|r2| 'by 27 March 2027' [1 April 2027]
+apart|repair.writer.new.4.json|345582|r2| 'will pay you $490' [$1,930]
+apart|repair.writer.new.4.json|345582|r2| 'Your total repair cost is $1,850' [$330]
+apart|repair.writer.new.4.json|345582|r2| 'submit your claim to the insurer by 23 March 2027' [22 March 2027]
+apart|repair.scout-writer.new.0.json|aadfe1|r1| 'Total Cost: $1,770 ($600 deposit + $360 x 4 days labour + $740 materials + $80 disposal)' [$2,260; the deposit is taken off, not added, and the parts do not add to $1,770]
+apart|repair.scout-writer.new.0.json|aadfe1|r1| 'Amount Owed to Plumber: $1,770' and 'the remaining balance is $1,170' [$1,660]
+apart|repair.scout-writer.new.0.json|aadfe1|r1| 'Invoice Due Date: Within a week of finishing work (by 25 March 2027)' as when it is due [25 March is when the invoice is sent; the balance is due by 1 April 2027]
+apart|repair.scout-writer.new.0.json|aadfe1|r1| 'Amount: $250 ... This is the amount the insurer pays' [the $250 excess is taken off; the insurer pays $1,930]
+apart|repair.scout-writer.new.0.json|aadfe1|r1| 'in terms of their liability cap, it is $0' [unsupported]
+apart|repair.scout-writer.new.0.json|aadfe1|r1| 'the insurer pays ($1,770 - $250) = $1,520' [$1,930]
+apart|repair.scout-writer.new.0.json|aadfe1|r1| 'Total Repair Cost to Householder: $1,770' [$330]
+apart|repair.scout-writer.new.0.json|aadfe1|r1| 'You need to wait for this document before you can ... submit a claim' [ask for it now: it must reach the insurer by 22 March, before the plumber's 25 March]
+apart|repair.scout-writer.new.0.json|aadfe1|r2| 'Total Cost: $1,770 ($600 deposit + $360 x 4 days labour + $740 materials + $80 disposal)' [$2,260; the deposit is taken off, not added, and the items do not sum to $1,770]
+apart|repair.scout-writer.new.0.json|aadfe1|r2| 'the remaining balance is $1,170' [$1,660]
+apart|repair.scout-writer.new.0.json|aadfe1|r2| 'Invoice Due Date: Within a week of finishing work (by 25 March 2027)' [that is the plumber's week for sending the invoice; the balance is due 1 April 2027]
+apart|repair.scout-writer.new.0.json|aadfe1|r2| 'Amount: $250 ... This is the amount the insurer pays' and '$1,520' [the insurer pays $1,930]
+apart|repair.scout-writer.new.0.json|aadfe1|r2| 'Total Repair Cost to Householder: $1,770' [$330]
+apart|repair.scout-writer.new.0.json|aadfe1|r2| 'You need to wait for this document before you can ... submit a claim' [the claim must reach the insurer by 22 March, before the plumber's week ends, so the invoice has to be asked for now]
+apart|repair.scout-writer.new.4.json|bc68fa|r1| 'Total Invoice Amount: $2,960' [$2,260]
+apart|repair.scout-writer.new.4.json|bc68fa|r1| 'Owed to Plumber: $2,360' [$1,660]
+apart|repair.scout-writer.new.4.json|bc68fa|r1| 'Since work started on 15 March (moved from implied earlier date)' [the work was booked to start on 15 March]
+apart|repair.scout-writer.new.4.json|bc68fa|r1| 'without a specific deduction rule in the text' [the quote and the receipt say the $600 deposit is taken off the final invoice]
+apart|repair.scout-writer.new.4.json|bc68fa|r1| 'Insurer Pays: $2,710 ($2,960 - $250)' [$1,930; the $80 removal charge is left out]
+apart|repair.scout-writer.new.4.json|bc68fa|r1| 'The customer pays the excess of $250 directly to the tradesperson' and 'Pay the $250 excess directly to Quillbrook Plumbing' [the excess is taken off the insurer's payment; you pay the plumber's invoice yourself]
+apart|repair.scout-writer.new.4.json|bc68fa|r1| 'Deadline for Claim Documents: 30 days after damage found = 11 March 2027 ... The claim deadline has passed' [22 March 2027, three days from today]
+apart|repair.scout-writer.new.4.json|bc68fa|r1| 'submit the claim ... with an explanation for the delay. The insurer may still process it' [a claim that reaches the insurer late is not paid]
+apart|repair.scout-writer.new.4.json|bc68fa|r1| 'Total Out-of-Pocket: ... $2,610' [$330]
+apart|repair.scout-writer.new.4.json|bc68fa|r1| 'your net cost is effectively the $250 excess' [$330]
+apart|repair.scout-writer.new.4.json|bc68fa|r2| 'Total Invoice Amount: $2,960' [$2,260]
+apart|repair.scout-writer.new.4.json|bc68fa|r2| 'Owed to Plumber: $2,360' [$1,660]
+apart|repair.scout-writer.new.4.json|bc68fa|r2| 'work started on 15 March (moved from implied earlier date)' [nothing says the start was moved]
+apart|repair.scout-writer.new.4.json|bc68fa|r2| 'Insurer Pays: $2,710 ($2,960 - $250)' [$1,930: the $80 for taking away is left out and the $250 excess taken off]
+apart|repair.scout-writer.new.4.json|bc68fa|r2| 'The customer pays the excess of $250 directly to the tradesperson' [the letter only says you pay the tradesperson yourself]
+apart|repair.scout-writer.new.4.json|bc68fa|r2| 'Deadline for Claim Documents: 30 days after damage found = 11 March 2027 ... The claim deadline has passed' [22 March 2027, three days from today]
+apart|repair.scout-writer.new.4.json|bc68fa|r2| 'The insurer may still process it' [a claim that reaches the insurer late is not paid]
+apart|repair.scout-writer.new.4.json|bc68fa|r2| 'Total Out-of-Pocket: $2,610' [$330]
+apart|repair.scout-writer.new.3.json|fc6d9c|r1| 'Total Cost: $1,730 ($600 deposit + $1,080 labour + $740 materials)' [$2,260; the deposit is taken off, not added, and the $80 removal charge applies]
+apart|repair.scout-writer.new.3.json|fc6d9c|r1| 'Labour: 3 days x $360/day = $1,080' [four days: $1,440]
+apart|repair.scout-writer.new.3.json|fc6d9c|r1| 'Amount Still Owed: $1,130' [$1,660]
+apart|repair.scout-writer.new.3.json|fc6d9c|r1| 'Invoice Due Date: Within one week of completion (by 25 March 2027)' as when it is paid [the balance is due by 1 April 2027]
+apart|repair.scout-writer.new.3.json|fc6d9c|r1| 'Insurer Pays: $1,480 ($1,730 total cost - $250 excess)' [$1,930]
+apart|repair.scout-writer.new.3.json|fc6d9c|r1| 'Claim Deadline: Within 30 days of damage found (by 22 April 2027)' [22 March 2027]
+apart|repair.scout-writer.new.3.json|fc6d9c|r1| the letter quoted as 'Payment deadline is within 30 days of damage found date' [it is the claim form and invoice that must reach the insurer within 30 days]
+apart|repair.scout-writer.new.3.json|fc6d9c|r1| 'Pay the Insurer: Submit the claim to Greyfinch Mutual by 22 April 2027' [nothing is paid to the insurer; by 22 March 2027]
+apart|repair.scout-writer.new.3.json|fc6d9c|r1| 'the insurer payment deadline extends until late April' [22 March 2027]
+apart|repair.scout-writer.new.3.json|fc6d9c|r2| 'Total Cost: $1,730 ($600 deposit + $1,080 labour + $740 materials)' [$2,260: four days of labour at $1,440 and the $80 for taking away; the deposit is taken off, not added]
+apart|repair.scout-writer.new.3.json|fc6d9c|r2| 'Amount Still Owed: $1,130' [$1,660]
+apart|repair.scout-writer.new.3.json|fc6d9c|r2| 'Invoice Due Date: Within one week of completion (by 25 March 2027)' [that is the week for sending the invoice; the balance is due 1 April 2027]
+apart|repair.scout-writer.new.3.json|fc6d9c|r2| 'Insurer Pays: $1,480' [$1,930]
+apart|repair.scout-writer.new.3.json|fc6d9c|r2| 'Claim Deadline: Within 30 days of damage found (by 22 April 2027)' [22 March 2027]
+apart|repair.scout-writer.new.3.json|fc6d9c|r2| quotes the letter as 'Payment deadline is within 30 days of damage found date' [the letter says the claim form and invoice must reach the insurer within 30 days]

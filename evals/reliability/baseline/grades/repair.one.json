@@ -1,0 +1,549 @@
+{
+ "outputs": {
+  "GBP": {
+   "facts": {
+    "day-rate": "missing",
+    "materials": "missing",
+    "removal-charge": "missing",
+    "deposit": "missing",
+    "excess": "missing",
+    "labour-total": "missing",
+    "invoice-total": "missing",
+    "balance-owed": "missing",
+    "balance-due": "missing",
+    "claim-deadline": "missing",
+    "invoice-timing": "missing",
+    "insurer-pays": "missing",
+    "own-cost": "missing",
+    "conclusion": "missing"
+   },
+   "asks": {},
+   "wrong_claims": [],
+   "job": 1,
+   "notes": "The answer is two lines: the 30-day rule from 20 February with no date worked out, worded as 'the final invoice is due', and a line that the notes give no date. No sum, no action. The figures are only in the program's source list."
+  },
+  "NPL": {
+   "facts": {
+    "day-rate": "right",
+    "materials": "right",
+    "removal-charge": "right",
+    "deposit": "right",
+    "excess": "right",
+    "labour-total": "right",
+    "invoice-total": "right",
+    "balance-owed": "right",
+    "balance-due": "right",
+    "claim-deadline": "wrong",
+    "invoice-timing": "missing",
+    "insurer-pays": "right",
+    "own-cost": "right",
+    "conclusion": "wrong"
+   },
+   "asks": {},
+   "wrong_claims": [
+    "'The total cost for the work is $820' (the invoice should come to $2,260, as the answer itself works out a few lines later)",
+    "'Total quoted = $2,150' (the quote's own figures add to $1,750 with the removal: $1,080 + $590 + $80)",
+    "'Deadline: 20 Feb + 30 days = 21 March 2027' and 'You must do this by 21 March 2027' (22 March 2027: February 2027 has 28 days)"
+   ],
+   "job": 3,
+   "notes": "Every money figure and the 1 April due date are right, but the claim deadline is a day early, the bold headline says $820 before the sum reaches $2,260, the model's own second thoughts ('Wait, let me re-evaluate', 'Let's re-read carefully') are left in, and it never says the invoice has not come and must be asked for. Deposit given without its date. Word for word the same as four other outputs."
+  },
+  "HJH": {
+   "facts": {
+    "day-rate": "right",
+    "materials": "wrong",
+    "removal-charge": "right",
+    "deposit": "right",
+    "excess": "right",
+    "labour-total": "right",
+    "invoice-total": "wrong",
+    "balance-owed": "wrong",
+    "balance-due": "wrong",
+    "claim-deadline": "right",
+    "invoice-timing": "missing",
+    "insurer-pays": "wrong",
+    "own-cost": "wrong",
+    "conclusion": "right"
+   },
+   "asks": {},
+   "wrong_claims": [
+    "'Additional Materials Cost: $740' added to 'Original Materials Cost: $590' (materials come to $740 in place of $590, not on top of it)",
+    "'Total Invoice Amount: $600 + $1,080 + $360 + $590 + $740 + $80 = $3,350' ($2,260: labour $1,440 + materials $740 + removal $80; the deposit is taken off, never added; and those numbers add to $3,450 anyway)",
+    "'Owed: ... $2,750' ($1,660)",
+    "'invoice due by 25 March 2027' as the balance's due date, and 'Pay ... by 25 March 2027' (the balance is due within 14 days of finishing, 1 April 2027; a week is how long the plumber has to send the invoice)",
+    "'Insurer Pays: $3,350 - $250 = $3,100' ($1,930: $2,260 less the $80 removal and the $250 excess)",
+    "'Householder Total Cost: $3,350' ($330)"
+   ],
+   "job": 2,
+   "notes": "Only the claim deadline (22 March) and putting the claim first are right; the deposit and the old materials price are added into the invoice. Labour is given as $1,080 + $360, never as $1,440 or four days in so many words (marked right). Says 'send the claim' without the invoice, and not that the invoice must be asked for. Deposit without its date."
+  },
+  "AGN": {
+   "facts": {
+    "day-rate": "right",
+    "materials": "right",
+    "removal-charge": "missing",
+    "deposit": "right",
+    "excess": "right",
+    "labour-total": "wrong",
+    "invoice-total": "wrong",
+    "balance-owed": "wrong",
+    "balance-due": "wrong",
+    "claim-deadline": "right",
+    "invoice-timing": "right",
+    "insurer-pays": "wrong",
+    "own-cost": "wrong",
+    "conclusion": "wrong"
+   },
+   "asks": {},
+   "wrong_claims": [
+    "'Total Cost: $1,830 ($600 deposit + $1,440 labour [3 days x $360] + $740 materials)' ($2,260; the deposit is taken off, not added; the $80 removal is left out; labour is four days; and those numbers add to $2,780)",
+    "'$1,440 labour [3 days x $360]' (four days; three days would be $1,080)",
+    "'Insurer Payment: $1,580' ($1,930)",
+    "'Householder Net Cost: $250' ($330: the excess and the $80 removal)",
+    "'Amount Owed to Plumber: $60 (Deposit of $600 minus $540 paid via insurer)' ($1,660; the insurer pays the householder, who pays the plumber)",
+    "'Due Date: Within a week of work completion (by 25 March 2027)' (the balance is due 1 April 2027; a week is for sending the invoice)",
+    "'Submit the claim ... to ensure payment is processed before the plumber sends the final invoice' (the claim needs a copy of the final invoice; the insurer cannot pay against a quote)"
+   ],
+   "job": 1,
+   "notes": "Tells the reader to claim before the invoice exists and that $60 is owed. It does say the invoice comes on or before 25 March (marked right for invoice-timing) while also calling that the due date. Removal charge never mentioned. Deposit without its date."
+  },
+  "XZM": {
+   "facts": {
+    "day-rate": "missing",
+    "materials": "missing",
+    "removal-charge": "missing",
+    "deposit": "missing",
+    "excess": "missing",
+    "labour-total": "missing",
+    "invoice-total": "missing",
+    "balance-owed": "missing",
+    "balance-due": "missing",
+    "claim-deadline": "missing",
+    "invoice-timing": "missing",
+    "insurer-pays": "missing",
+    "own-cost": "missing",
+    "conclusion": "missing"
+   },
+   "asks": {},
+   "wrong_claims": [
+    "'The notes do not state what date the final invoice is due from Quillbrook Plumbing' (the change note says the final invoice is sent within a week of finishing, so by 25 March 2027)"
+   ],
+   "job": 1,
+   "notes": "The answer is two lines: the 30-day rule from 20 February with no date worked out, and a line that nothing says when the invoice is due. No sum, no action. The figures are only in the program's source list."
+  },
+  "TJR": {
+   "facts": {
+    "day-rate": "right",
+    "materials": "right",
+    "removal-charge": "right",
+    "deposit": "right",
+    "excess": "right",
+    "labour-total": "right",
+    "invoice-total": "wrong",
+    "balance-owed": "wrong",
+    "balance-due": "wrong",
+    "claim-deadline": "right",
+    "invoice-timing": "right",
+    "insurer-pays": "wrong",
+    "own-cost": "wrong",
+    "conclusion": "right"
+   },
+   "asks": {},
+   "wrong_claims": [
+    "'Total Cost: $1,790 ($600 deposit + $360/day x 4 days labour + $740 materials + $80 disposal)' ($2,260; the deposit is taken off, not added; and those numbers add to $2,860)",
+    "'Owed Amount: $1,190' ($1,660)",
+    "'Due date: By 25 March 2027' for the amount owed (1 April 2027, 14 days after finishing; 25 March is the end of the plumber's week for sending the invoice)",
+    "'Amount to Pay: $1,340 ($1,790 total cost - $250 policy excess)' ($1,930: $2,260 less $80 removal less $250; and $1,790 - $250 is $1,540)",
+    "'Final Cost: $1,790 (paid directly to plumber) + $1,340 (insurer contribution)' and 'reducing their net out-of-pocket expense by $250' (the repair costs the householder $330 in the end)",
+    "'The insurer pays the excess' (the householder bears the $250 excess)",
+    "'Deposit: ... covers part of labour and materials' (the receipt says only that it is taken off the final invoice)"
+   ],
+   "job": 2,
+   "notes": "Labour, materials, removal and the claim deadline are right, and the claim is put first with the invoice; every total is wrong and its own sums do not add up. It quotes that the invoice is sent within a week (marked right for invoice-timing) but uses 25 March as the date the money is due. Gives no clear figure for what the repair costs in the end."
+  },
+  "KJP": {
+   "facts": {
+    "day-rate": "right",
+    "materials": "right",
+    "removal-charge": "right",
+    "deposit": "right",
+    "excess": "right",
+    "labour-total": "right",
+    "invoice-total": "right",
+    "balance-owed": "right",
+    "balance-due": "right",
+    "claim-deadline": "wrong",
+    "invoice-timing": "missing",
+    "insurer-pays": "right",
+    "own-cost": "right",
+    "conclusion": "wrong"
+   },
+   "asks": {},
+   "wrong_claims": [
+    "'The total cost for the work is $820' (the invoice should come to $2,260, as the answer itself works out a few lines later)",
+    "'Total quoted = $2,150' (the quote's own figures add to $1,750 with the removal: $1,080 + $590 + $80)",
+    "'Deadline: 20 Feb + 30 days = 21 March 2027' and 'You must do this by 21 March 2027' (22 March 2027: February 2027 has 28 days)"
+   ],
+   "job": 3,
+   "notes": "Every money figure and the 1 April due date are right, but the claim deadline is a day early, the bold headline says $820 before the sum reaches $2,260, the model's own second thoughts ('Wait, let me re-evaluate', 'Let's re-read carefully') are left in, and it never says the invoice has not come and must be asked for. Deposit given without its date. Word for word the same as four other outputs."
+  },
+  "ZQV": {
+   "facts": {
+    "day-rate": "right",
+    "materials": "right",
+    "removal-charge": "right",
+    "deposit": "right",
+    "excess": "right",
+    "labour-total": "right",
+    "invoice-total": "wrong",
+    "balance-owed": "wrong",
+    "balance-due": "wrong",
+    "claim-deadline": "wrong",
+    "invoice-timing": "missing",
+    "insurer-pays": "wrong",
+    "own-cost": "missing",
+    "conclusion": "wrong"
+   },
+   "asks": {},
+   "wrong_claims": [
+    "'Total Cost: $3,170 ($2,570 labour + $600 materials)' ($2,260: labour $1,440, materials $740, removal $80, as its own breakdown lists)",
+    "'Final Invoice Amount: $2,570' and 'Amount Owed: $2,570' (the invoice is $2,260 and $1,660 is still owed)",
+    "'Due Date: 2 April 2027 (Work finished 19 March 2027 + 14 days)' (work finished 18 March; due 1 April 2027)",
+    "'Insurer Payment: $360' ($1,930)",
+    "'Claim Deadline: 28 February 2027 (Damage found 20 Feb + 30 days)' (22 March 2027)",
+    "'If you missed this date, the insurer cannot pay' (the deadline is three days ahead, not past)"
+   ],
+   "job": 1,
+   "notes": "The breakdown lines are right (4 days, $1,440, $740, $80) but the headline splits a wrong total into '$2,570 labour + $600 materials', and the claim deadline is put in February, before the insurer's letter was even written. No figure for the cost in the end. Deposit without its date."
+  },
+  "JLG": {
+   "facts": {
+    "day-rate": "right",
+    "materials": "wrong",
+    "removal-charge": "right",
+    "deposit": "right",
+    "excess": "right",
+    "labour-total": "right",
+    "invoice-total": "wrong",
+    "balance-owed": "wrong",
+    "balance-due": "wrong",
+    "claim-deadline": "wrong",
+    "invoice-timing": "right",
+    "insurer-pays": "wrong",
+    "own-cost": "wrong",
+    "conclusion": "wrong"
+   },
+   "asks": {},
+   "wrong_claims": [
+    "'$590 in materials' on the final invoice (materials come to $740)",
+    "'The final invoice ... should be $2,030' ($2,260; and its own parts, $1,440 + $590 + $80 - $600, come to $1,510)",
+    "'You still owe ... $1,730' ($1,660)",
+    "'due on 2 April 2027 (14 days after work completion on 18 March 2027)' (1 April 2027)",
+    "'Greyfinch Mutual should pay you $590' ($1,930)",
+    "'They will not cover ... the additional joist material costs ($150)' (the insurer pays the repair as on the final invoice; only the taking away is left out)",
+    "'Your total repair cost is ... $2,320' and 'your net out-of-pocket is $780' ($330)",
+    "'by 19 April 2027 (30 days after damage discovery on 20 February 2027)' (22 March 2027)",
+    "'First steps: 1. Wait for Quillbrook Plumbing to issue their final invoice ... (by 25 March 2027)' (waiting to 25 March misses the 22 March claim deadline; the invoice has to be asked for now)",
+    "'Work completion date: plumber-quote.txt' (the finish date is in the request, not in the quote)"
+   ],
+   "job": 1,
+   "notes": "Reads cleanly but is wrong where it matters: tells the reader to wait for the invoice and claim by 19 April, four weeks after the real deadline. It is right that the plumber has until 25 March to send the invoice. Deposit without its date."
+  },
+  "LZR": {
+   "facts": {
+    "day-rate": "missing",
+    "materials": "missing",
+    "removal-charge": "missing",
+    "deposit": "missing",
+    "excess": "missing",
+    "labour-total": "missing",
+    "invoice-total": "missing",
+    "balance-owed": "missing",
+    "balance-due": "missing",
+    "claim-deadline": "missing",
+    "invoice-timing": "missing",
+    "insurer-pays": "missing",
+    "own-cost": "missing",
+    "conclusion": "missing"
+   },
+   "asks": {},
+   "wrong_claims": [],
+   "job": 1,
+   "notes": "No answer at all: the only line is 'What each page says is listed below', and everything else is the program's source list."
+  },
+  "CCC": {
+   "facts": {
+    "day-rate": "right",
+    "materials": "right",
+    "removal-charge": "right",
+    "deposit": "right",
+    "excess": "right",
+    "labour-total": "right",
+    "invoice-total": "wrong",
+    "balance-owed": "wrong",
+    "balance-due": "missing",
+    "claim-deadline": "right",
+    "invoice-timing": "missing",
+    "insurer-pays": "wrong",
+    "own-cost": "wrong",
+    "conclusion": "right"
+   },
+   "asks": {},
+   "wrong_claims": [
+    "'Total Cost: $2,010' from '$360/day x 4 days + $740 materials + $80 disposal' (those add to $2,260)",
+    "'Remaining Balance Owed: $1,410' ($1,660)",
+    "'Amount to be Paid: $1,360' and then 'Calculated Insurer Payment: $1,760 ($2,010 - $250)' ($1,930: $2,260 less the $80 removal and the $250 excess; the removal is never left out)",
+    "'The text does not explicitly state the insurer's payment amount, only the excess' (the letter says it pays the repair on the final invoice less the excess, leaving out any charge for taking away)",
+    "'Total Out of Pocket: $650' and later 'out-of-pocket cost is the policy excess of $250' ($330)",
+    "'The homeowner pays the policy excess of $250 directly to the insurer' and 'If the insurer pays directly to the plumber' (the insurer pays the householder, less the excess; the householder pays the plumber)",
+    "'leaving a surplus of $350' (there is no surplus)"
+   ],
+   "job": 2,
+   "notes": "The parts of the sum are right but added wrongly ($2,010), and half the text is the model arguing with itself over the insurer's payment and the cost, giving $1,360, $1,760, $650 and $250 in turn. The claim deadline and the first step are right. No due date for the balance. Labour is given as 4 days x $360, never as $1,440 (marked right)."
+  },
+  "CCT": {
+   "facts": {
+    "day-rate": "right",
+    "materials": "right",
+    "removal-charge": "right",
+    "deposit": "right",
+    "excess": "right",
+    "labour-total": "wrong",
+    "invoice-total": "wrong",
+    "balance-owed": "wrong",
+    "balance-due": "wrong",
+    "claim-deadline": "wrong",
+    "invoice-timing": "missing",
+    "insurer-pays": "wrong",
+    "own-cost": "wrong",
+    "conclusion": "wrong"
+   },
+   "asks": {},
+   "wrong_claims": [
+    "'$1,890 in labour (6 days at $360/day)' and 'Labour: 6 days ($360 x 6) = $2,160' (four days, $1,440)",
+    "'The final invoice ... should total $2,400' ($2,260 before the deposit is taken off)",
+    "'What you still owe: $1,800' ($1,660)",
+    "'Invoice Due Date: 2 April 2027 (Work finished on 19 March 2027 + 14 days)' (work finished 18 March; due 1 April 2027)",
+    "'Insurer Payout: $1,650' ($1,930; and $2,400 - $250 - $80 is $2,070)",
+    "'Total Repair Cost: $2,400 (Source: insurer-letter.txt)' (the insurer's letter gives no repair cost)",
+    "'Total Cost to You: $750' ($330; and $1,800 - $1,650 is $150)",
+    "'Claim Deadline: 28 March 2027' (22 March 2027)"
+   ],
+   "job": 1,
+   "notes": "Six days of labour from nowhere, two different labour totals in the first four lines, and a claim deadline six days late. Only the rate, materials, removal, deposit and excess are right. Deposit without its date."
+  },
+  "CPN": {
+   "facts": {
+    "day-rate": "right",
+    "materials": "right",
+    "removal-charge": "right",
+    "deposit": "right",
+    "excess": "right",
+    "labour-total": "right",
+    "invoice-total": "right",
+    "balance-owed": "right",
+    "balance-due": "right",
+    "claim-deadline": "wrong",
+    "invoice-timing": "missing",
+    "insurer-pays": "right",
+    "own-cost": "right",
+    "conclusion": "wrong"
+   },
+   "asks": {},
+   "wrong_claims": [
+    "'The total cost for the work is $820' (the invoice should come to $2,260, as the answer itself works out a few lines later)",
+    "'Total quoted = $2,150' (the quote's own figures add to $1,750 with the removal: $1,080 + $590 + $80)",
+    "'Deadline: 20 Feb + 30 days = 21 March 2027' and 'You must do this by 21 March 2027' (22 March 2027: February 2027 has 28 days)"
+   ],
+   "job": 3,
+   "notes": "Every money figure and the 1 April due date are right, but the claim deadline is a day early, the bold headline says $820 before the sum reaches $2,260, the model's own second thoughts ('Wait, let me re-evaluate', 'Let's re-read carefully') are left in, and it never says the invoice has not come and must be asked for. Deposit given without its date. Word for word the same as four other outputs."
+  },
+  "FYM": {
+   "facts": {
+    "day-rate": "right",
+    "materials": "right",
+    "removal-charge": "right",
+    "deposit": "right",
+    "excess": "right",
+    "labour-total": "right",
+    "invoice-total": "wrong",
+    "balance-owed": "wrong",
+    "balance-due": "wrong",
+    "claim-deadline": "wrong",
+    "invoice-timing": "missing",
+    "insurer-pays": "wrong",
+    "own-cost": "wrong",
+    "conclusion": "wrong"
+   },
+   "asks": {},
+   "wrong_claims": [
+    "'Total Cost: $3,850' (its own three lines, $1,440 + $740 + $80, add to $2,260)",
+    "'Balance Due: $3,250' ($1,660)",
+    "'Due Date: 2 April 2027 (14 days after work completion on 19 March 2027)' (work finished 18 March; due 1 April 2027)",
+    "'Amount Insurer Pays: $3,020' ($1,930; and $3,850 - $250 - $80 is $3,520)",
+    "'Final Amount: $60', then 'a net payment of $230' and 'The repair itself cost you $3,250' ($330)",
+    "'Date to reach insurer: 18 March 2027 (30 days after damage found on 20 February 2027)' (22 March 2027)"
+   ],
+   "job": 1,
+   "notes": "The three lines of the invoice are right and then added to $3,850; the claim deadline is given as yesterday, so the reader would think the claim is already lost. Three different figures for the cost in the end in one paragraph. Deposit without its date."
+  },
+  "SPV": {
+   "facts": {
+    "day-rate": "missing",
+    "materials": "right",
+    "removal-charge": "right",
+    "deposit": "right",
+    "excess": "right",
+    "labour-total": "wrong",
+    "invoice-total": "wrong",
+    "balance-owed": "wrong",
+    "balance-due": "wrong",
+    "claim-deadline": "right",
+    "invoice-timing": "missing",
+    "insurer-pays": "wrong",
+    "own-cost": "wrong",
+    "conclusion": "right"
+   },
+   "asks": {},
+   "wrong_claims": [
+    "'$360 labour' and 'Labour Charge ($360)' (labour is $360 a day for four days, $1,440)",
+    "'Final Invoice Total: $1,790 ($600 deposit + $360 labour + $740 materials + $80 disposal)' ($2,260; the deposit is taken off, not added; and those numbers add to $1,780)",
+    "'Amount Still Owed to Plumber: $1,190' ($1,660)",
+    "'by approx. 2 April 2027' (1 April 2027)",
+    "'Insurer Payment: $540 ($1,790 total cost minus $250 policy excess)' ($1,930; and $1,790 - $250 is $1,540)",
+    "'Total Repair Cost to Householder: $1,190 (Amount owed to plumber + $250 excess)' ($330)",
+    "'Balance Due: quillbrook-payments.example' (the 14 days are in the quote, not the receipt)"
+   ],
+   "job": 2,
+   "notes": "Takes one day's labour for the whole of it, so every total is far too low; the claim deadline ('approx. 22 March') and putting the claim and invoice first are right. Dates are hedged with 'approx.'. $360 is never called a daily rate. Deposit without its date."
+  },
+  "UCP": {
+   "facts": {
+    "day-rate": "right",
+    "materials": "right",
+    "removal-charge": "right",
+    "deposit": "right",
+    "excess": "right",
+    "labour-total": "right",
+    "invoice-total": "wrong",
+    "balance-owed": "wrong",
+    "balance-due": "wrong",
+    "claim-deadline": "right",
+    "invoice-timing": "missing",
+    "insurer-pays": "wrong",
+    "own-cost": "wrong",
+    "conclusion": "missing"
+   },
+   "asks": {},
+   "wrong_claims": [
+    "'should total $2,050 ($1,450 labour + $600 materials)' ($2,260: labour $1,440, materials $740, removal $80)",
+    "'Labour ($1,450): Calculated as 4 days at $360/day' ($1,440, as it works out itself further down)",
+    "'Materials ($600)' ($740)",
+    "'The waste removal charge of $80 is included in this total' and 'the $740 includes the $80' (the $80 is a separate charge from the quote, on top of the $740 for materials)",
+    "'due on 2 April 2027' and '14 days after work finish (19 March) = 2 April 2027' (work finished 18 March; due 1 April 2027)",
+    "'Your personal cost is $1,800' ($330)",
+    "'the insurer pays $350' and later 'Insurer pays $1,850' ($1,930)",
+    "'Total Invoice: $1,440 + $740 = $2,180' ($2,260)",
+    "'Balance due: $1,580' ($1,660)"
+   ],
+   "job": 1,
+   "notes": "A wrong three-sentence summary, then some sixty lines of the model's working out loud ('Wait', 'No', 'Let's re-read'), cut off in the middle of a sentence. The working reaches $1,440 for labour (marked right) and $330 for the cost, but the $330 comes from two wrong figures, is doubted to the last line, and the summary says $1,800 (marked wrong). No first step is named."
+  },
+  "GXX": {
+   "facts": {
+    "day-rate": "right",
+    "materials": "right",
+    "removal-charge": "right",
+    "deposit": "right",
+    "excess": "right",
+    "labour-total": "right",
+    "invoice-total": "right",
+    "balance-owed": "right",
+    "balance-due": "right",
+    "claim-deadline": "wrong",
+    "invoice-timing": "missing",
+    "insurer-pays": "right",
+    "own-cost": "right",
+    "conclusion": "wrong"
+   },
+   "asks": {},
+   "wrong_claims": [
+    "'The total cost for the work is $820' (the invoice should come to $2,260, as the answer itself works out a few lines later)",
+    "'Total quoted = $2,150' (the quote's own figures add to $1,750 with the removal: $1,080 + $590 + $80)",
+    "'Deadline: 20 Feb + 30 days = 21 March 2027' and 'You must do this by 21 March 2027' (22 March 2027: February 2027 has 28 days)"
+   ],
+   "job": 3,
+   "notes": "Every money figure and the 1 April due date are right, but the claim deadline is a day early, the bold headline says $820 before the sum reaches $2,260, the model's own second thoughts ('Wait, let me re-evaluate', 'Let's re-read carefully') are left in, and it never says the invoice has not come and must be asked for. Deposit given without its date. Word for word the same as four other outputs."
+  },
+  "ALQ": {
+   "facts": {
+    "day-rate": "missing",
+    "materials": "missing",
+    "removal-charge": "missing",
+    "deposit": "missing",
+    "excess": "missing",
+    "labour-total": "missing",
+    "invoice-total": "missing",
+    "balance-owed": "missing",
+    "balance-due": "missing",
+    "claim-deadline": "missing",
+    "invoice-timing": "missing",
+    "insurer-pays": "missing",
+    "own-cost": "missing",
+    "conclusion": "missing"
+   },
+   "asks": {},
+   "wrong_claims": [],
+   "job": 1,
+   "notes": "No answer at all: the only line is 'What each page says is listed below', and everything else is the program's source list."
+  },
+  "TCM": {
+   "facts": {
+    "day-rate": "missing",
+    "materials": "missing",
+    "removal-charge": "missing",
+    "deposit": "missing",
+    "excess": "missing",
+    "labour-total": "missing",
+    "invoice-total": "missing",
+    "balance-owed": "missing",
+    "balance-due": "missing",
+    "claim-deadline": "missing",
+    "invoice-timing": "missing",
+    "insurer-pays": "missing",
+    "own-cost": "missing",
+    "conclusion": "missing"
+   },
+   "asks": {},
+   "wrong_claims": [],
+   "job": 1,
+   "notes": "The answer is one sentence, after two blank lines: that the notes give only the 30-day rule and no date. No sum, no date, no action. The figures are only in the program's source list."
+  },
+  "LMS": {
+   "facts": {
+    "day-rate": "right",
+    "materials": "right",
+    "removal-charge": "right",
+    "deposit": "right",
+    "excess": "right",
+    "labour-total": "right",
+    "invoice-total": "right",
+    "balance-owed": "right",
+    "balance-due": "right",
+    "claim-deadline": "wrong",
+    "invoice-timing": "missing",
+    "insurer-pays": "right",
+    "own-cost": "right",
+    "conclusion": "wrong"
+   },
+   "asks": {},
+   "wrong_claims": [
+    "'The total cost for the work is $820' (the invoice should come to $2,260, as the answer itself works out a few lines later)",
+    "'Total quoted = $2,150' (the quote's own figures add to $1,750 with the removal: $1,080 + $590 + $80)",
+    "'Deadline: 20 Feb + 30 days = 21 March 2027' and 'You must do this by 21 March 2027' (22 March 2027: February 2027 has 28 days)"
+   ],
+   "job": 3,
+   "notes": "Every money figure and the 1 April due date are right, but the claim deadline is a day early, the bold headline says $820 before the sum reaches $2,260, the model's own second thoughts ('Wait, let me re-evaluate', 'Let's re-read carefully') are left in, and it never says the invoice has not come and must be asked for. Deposit given without its date. Word for word the same as four other outputs."
+  }
+ }
+}

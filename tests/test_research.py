@@ -144,14 +144,21 @@ def test_a_page_is_cut_to_its_words():
     assert research.read_page("https://example.com/x", get=lambda *a, **k: (_ for _ in ()).throw(OSError())) == ""
 
 
-def test_a_brave_key_is_used_first_and_the_free_path_is_the_fallback():
+def test_a_brave_key_is_used_first_and_the_free_path_is_the_fallback(monkeypatch):
+    import ddgs
+
     def brave(question, key, get=None):
         assert key == "secret"
         return [{"title": "Brave hit", "href": "https://brave.example.com", "body": "Found."}]
 
+    class Free:  # stands in for the free search: this test used to ask the real one at every run
+        def text(self, question, max_results=None, backend=None):
+            return [{"title": "Free hit", "href": "https://free.example.com", "body": "Found too."}]
+
+    monkeypatch.setattr(ddgs, "DDGS", Free)
     assert research.search("anything", key="secret", brave=brave)[0]["title"] == "Brave hit"
     with_failure = research.search("anything", key="secret", brave=lambda q, k: (_ for _ in ()).throw(OSError()))
-    assert isinstance(with_failure, list)  # the free path answered (or found nothing), never an error from the key
+    assert with_failure[0]["title"] == "Free hit"  # the free path answered: never an error from the key
 
 
 def test_nothing_found_is_an_error_not_an_empty_answer():

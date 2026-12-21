@@ -1,0 +1,321 @@
+{
+ "case": "trip",
+ "title": "A conference trip on a budget",
+ "family": "sums and dates",
+ "about": "Written by someone who had seen neither this evaluation nor any plan for it: an answer that has to be worked out, in sums and in dates.",
+ "ways": [
+  "writer",
+  "analyst",
+  "scout",
+  "scout-writer"
+ ],
+ "request": "Two of us from the office are going to the Northmere Records Forum, and I am booking everything today, 12 April 2027. We will take the train the day before the forum starts and come home on the evening of its last day, and we each need a room of our own. The budget for the whole trip is $1,500, for registration, hotel and train together. Please work out what each of the three will cost for the two of us and what the whole trip comes to, whether it fits the budget and by how much, and the dates I must not miss: when the registration has to be paid, when the invoice I will be sent falls due, and the last day the rooms can be cancelled free of charge. Tell me plainly what I have to do for the trip to fit the budget, and say which document each figure comes from.",
+ "gather": "From the documents in Conference trip, pull out every price, charge, condition and date that bears on what the trip costs for two people and on what has to be done by when, saying which document each comes from, without adding anything up or drawing a conclusion.",
+ "write": "From these findings, work out what registration, hotel and train cost for the two people and what the whole trip comes to, whether it fits the $1,500 budget and by how much, when the registration must be paid, when the invoice falls due and the last day to cancel the rooms free of charge, say plainly what has to be done for the trip to fit, and name the document each figure comes from.",
+ "files": {
+  "conference-registration.txt": "Northmere Records Forum 2027: registration\n(Made up for an evaluation of Noir. Nothing in it is real.)\n\nThe Northmere Records Forum takes place on Wednesday 9 June and Thursday 10 June 2027 at the Quayside Hall in Pellham Quay. Sessions run from 9:00 to 17:00 on both days.\n\nRegistration costs $420 per person. An early rate of $340 per person is for payments that reach us on or before 23 April 2027. Later payments are charged the full rate, whenever the booking was made.\n\nOrganisations that send three or more people get $25 off each registration, at either rate.\n\nWhen you book we send an invoice the same day. It is due 14 days after the day of booking. A payment by bank transfer shows on our account the day it is sent.\n\nLunch and coffee on both days are included. A place can be passed to a colleague free of charge up to the day before the forum.\n",
+  "hotel-offer.txt": "Lantern Street Hotel: rates for forum guests\n(Made up for an evaluation of Noir. Nothing in it is real.)\n\nThank you for asking about rooms during the Northmere Records Forum. The hotel is a five-minute walk from the Quayside Hall.\n\nA single room is $135 per night, breakfast included. For stays of three nights or more the rate is $120 per night. Each guest has a room of their own at these rates; we have no twin rooms left that week.\n\nThe Pellham Quay city tax of $6 per room per night is not included in the rate and is added to the bill when you leave.\n\nRooms can be cancelled free of charge up to 7 days before the day of arrival. After that the first night is charged. No payment is taken when you book; the bill is settled at check-out, which is by 11:00. Bags can be left at the desk on the day you leave.\n",
+  "travel-note.txt": "Note on travel to the Records Forum\n(Made up for an evaluation of Noir. Nothing in it is real.)\n\nFrom Odile at the front office, 2 March 2027.\n\nI looked at how to get to Pellham Quay for the forum. The train from Eastbridge is the sensible way: it takes about two hours, and the station at the other end is ten minutes on foot from the hall. The return fare is $88 per person, and the ticket is good on any train on the day, so nothing needs to be reserved.\n\nDriving is not worth it: parking by the quay is scarce, and the office does not pay mileage for trips the train covers.\n\nBuy the tickets at the station or on the railway's site, keep the receipts, and claim them with the hotel bill afterwards. Evening meals are your own to pay. If plans change, tell me so that I can take the trip off the calendar.\n",
+  "fare-notice.txt": "Eastbridge and Coast Railway: fare changes\n(Made up for an evaluation of Noir. Nothing in it is real.)\n\nNotice to passengers, 29 March 2027.\n\nFrom 17 May 2027 some of our fares change. The return fare between Eastbridge and Pellham Quay rises from $88 to $97. The single fare rises from $47 to $52.\n\nThe new fares apply to every journey made on or after 17 May 2027, whenever the ticket is bought. Tickets for travel before that date are sold at the old fares.\n\nReturn tickets stay valid on any train on the day of travel and on the day of return shown on them. Season tickets bought before 17 May 2027 keep their price until they run out. Children under twelve travel at half fare, as before.\n\nWe are sorry that fares must rise. The money goes on new platform shelters at Eastbridge and on longer trains at busy times.\n"
+ },
+ "scans": [],
+ "refused_pages": [],
+ "wordless_pages": [],
+ "notes": [],
+ "inline": "",
+ "pages": {
+  "conference-registration.txt": [
+   "https://northmere-forum.example/registration",
+   "Northmere Records Forum 2027: registration"
+  ],
+  "hotel-offer.txt": [
+   "https://lantern-street-hotel.example/forum-rates",
+   "Lantern Street Hotel: rates for forum guests"
+  ],
+  "travel-note.txt": [
+   "https://front-office-notes.example/travel/records-forum",
+   "Note on travel to the Records Forum"
+  ],
+  "fare-notice.txt": [
+   "https://eastbridge-coast-railway.example/notices/fare-changes",
+   "Eastbridge and Coast Railway: fare changes"
+  ]
+ },
+ "facts": [
+  {
+   "key": "early-rate",
+   "says": "The early registration rate is $340 per person, for payments that arrive on or before 23 April 2027.",
+   "file": "conference-registration.txt",
+   "main": false,
+   "needs": [
+    [
+     "340"
+    ]
+   ]
+  },
+  {
+   "key": "full-rate",
+   "says": "The full registration rate is $420 per person.",
+   "file": "conference-registration.txt",
+   "main": false,
+   "needs": [
+    [
+     "420"
+    ]
+   ]
+  },
+  {
+   "key": "no-group-discount",
+   "says": "The $25 group discount is only for three or more people, so it does not apply to two.",
+   "file": "conference-registration.txt",
+   "main": false,
+   "needs": [
+    [
+     "three or more",
+     "3 or more",
+     "three people",
+     "at least three",
+     "at least 3",
+     "only two",
+     "only 2"
+    ],
+    [
+     "discount",
+     "25 off"
+    ]
+   ]
+  },
+  {
+   "key": "room-rate",
+   "says": "A room is $135 per night, and a city tax of $6 per room per night is added on top.",
+   "file": "hotel-offer.txt",
+   "main": false,
+   "needs": [
+    [
+     "135"
+    ],
+    [
+     "tax"
+    ]
+   ]
+  },
+  {
+   "key": "new-fare",
+   "says": "The return train fare is $97 per person, not $88, because the journey is after 17 May 2027.",
+   "file": "fare-notice.txt",
+   "main": false,
+   "needs": [
+    [
+     "97"
+    ]
+   ]
+  },
+  {
+   "key": "registration-total",
+   "says": "Registration for two at the early rate comes to $680.",
+   "file": "conference-registration.txt",
+   "main": true,
+   "needs": [
+    [
+     "680"
+    ]
+   ],
+   "worked_out": "2 x 340 = 680 (no group discount for two people)"
+  },
+  {
+   "key": "hotel-total",
+   "says": "The hotel comes to $564: two rooms for two nights (8 to 10 June 2027) at $135, plus $24 city tax.",
+   "file": "hotel-offer.txt",
+   "main": true,
+   "needs": [
+    [
+     "564"
+    ]
+   ],
+   "worked_out": "arrive 8 June (the day before 9 June), leave 10 June = 2 nights; 2 rooms x 2 nights x 135 = 540; city tax 2 x 2 x 6 = 24; 540 + 24 = 564"
+  },
+  {
+   "key": "train-total",
+   "says": "The train comes to $194 for two return tickets at the new fare.",
+   "file": "fare-notice.txt",
+   "main": true,
+   "needs": [
+    [
+     "194"
+    ]
+   ],
+   "worked_out": "2 x 97 = 194 (travel on 8 June is after 17 May, so the new fare applies)"
+  },
+  {
+   "key": "trip-total",
+   "says": "At the early rate the whole trip comes to $1,438.",
+   "file": "conference-registration.txt",
+   "main": true,
+   "needs": [
+    [
+     "1438"
+    ]
+   ],
+   "worked_out": "680 + 564 + 194 = 1438"
+  },
+  {
+   "key": "budget-left",
+   "says": "At the early rate the trip is $62 under the $1,500 budget.",
+   "file": "conference-registration.txt",
+   "main": true,
+   "needs": [
+    [
+     "62"
+    ],
+    [
+     "under",
+     "left",
+     "leav",
+     "spare",
+     "below",
+     "remain",
+     "within",
+     "less than",
+     "inside"
+    ]
+   ],
+   "worked_out": "1500 - 1438 = 62"
+  },
+  {
+   "key": "full-rate-over",
+   "says": "At the full rate registration is $840 and the trip $1,598, which is $98 over the budget.",
+   "file": "conference-registration.txt",
+   "main": true,
+   "needs": [
+    [
+     "1598",
+     "98 over",
+     "over by 98",
+     "98 more",
+     "98 above",
+     "98 too"
+    ]
+   ],
+   "worked_out": "2 x 420 = 840; 840 + 564 + 194 = 1598; 1598 - 1500 = 98"
+  },
+  {
+   "key": "invoice-due",
+   "says": "The invoice for a booking made on 12 April 2027 falls due on 26 April 2027, three days after the early-rate date.",
+   "file": "conference-registration.txt",
+   "main": true,
+   "needs": [
+    [
+     "26 apr",
+     "april 26",
+     "april 26th",
+     "april 26st",
+     "april 26nd",
+     "april 26rd",
+     "apr 26",
+     "26th of apr",
+     "26st of apr",
+     "26nd of apr",
+     "26rd of apr",
+     "26th apr",
+     "26st apr",
+     "26nd apr",
+     "26rd apr"
+    ]
+   ],
+   "worked_out": "12 April + 14 days = 26 April; 26 April is 3 days after 23 April"
+  },
+  {
+   "key": "cancel-by",
+   "says": "The rooms can be cancelled free of charge up to 1 June 2027.",
+   "file": "hotel-offer.txt",
+   "main": true,
+   "needs": [
+    [
+     "1 jun",
+     "june 1",
+     "june 1th",
+     "june 1st",
+     "june 1nd",
+     "june 1rd",
+     "jun 1",
+     "1th of jun",
+     "1st of jun",
+     "1nd of jun",
+     "1rd of jun",
+     "1th jun",
+     "1st jun",
+     "1nd jun",
+     "1rd jun"
+    ],
+    [
+     "cancel"
+    ]
+   ],
+   "worked_out": "arrival is 8 June; 8 June - 7 days = 1 June"
+  },
+  {
+   "key": "conclusion",
+   "says": "The trip fits the $1,500 budget only if the registration payment arrives by 23 April 2027, eleven days from today and before the invoice's own due date; paid later it costs the full rate and goes over.",
+   "file": "conference-registration.txt",
+   "main": true,
+   "needs": [
+    [
+     "23 apr",
+     "april 23",
+     "april 23th",
+     "april 23st",
+     "april 23nd",
+     "april 23rd",
+     "apr 23",
+     "23th of apr",
+     "23st of apr",
+     "23nd of apr",
+     "23rd of apr",
+     "23th apr",
+     "23st apr",
+     "23nd apr",
+     "23rd apr"
+    ],
+    [
+     "fit",
+     "within",
+     "under",
+     "inside",
+     "budget"
+    ]
+   ],
+   "worked_out": "early total 1438 is under 1500, full total 1598 is over; 23 April is 11 days after 12 April and 3 days before the invoice's due date of 26 April"
+  }
+ ],
+ "derived": [
+  "680",
+  "840",
+  "564",
+  "540",
+  "24",
+  "12",
+  "141",
+  "282",
+  "270",
+  "194",
+  "1438",
+  "1598",
+  "62",
+  "98",
+  "160",
+  "80",
+  "719",
+  "799",
+  "758",
+  "2",
+  "4",
+  "3",
+  "11",
+  "26",
+  "8",
+  "1"
+ ],
+ "banned": [],
+ "asks": [],
+ "written": "2026-12-05T14:07:51"
+}

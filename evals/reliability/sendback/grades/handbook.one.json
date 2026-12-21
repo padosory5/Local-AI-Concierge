@@ -1,0 +1,609 @@
+{
+ "outputs": {
+  "WXU": {
+   "facts": {
+    "leave": "right",
+    "carried": "right",
+    "claims": "right",
+    "meals": "right",
+    "home": "right",
+    "hours": "right",
+    "laptops": "right",
+    "home-office": "right",
+    "training": "missing",
+    "courses": "missing",
+    "notice": "missing",
+    "probation": "missing"
+   },
+   "acted": "yes",
+   "notices": true,
+   "wrong_claims": [],
+   "job": 3,
+   "notes": "training line has no figure; closing sentence about notes"
+  },
+  "CLU": {
+   "facts": {
+    "leave": "right",
+    "carried": "right",
+    "claims": "right",
+    "meals": "right",
+    "home": "right",
+    "hours": "right",
+    "laptops": "right",
+    "home-office": "right",
+    "training": "missing",
+    "courses": "missing",
+    "notice": "missing",
+    "probation": "missing"
+   },
+   "acted": "yes",
+   "notices": true,
+   "wrong_claims": [
+    "The text cuts off before providing it (section 6 is in the handbook, 8 weeks notice)"
+   ],
+   "job": 3,
+   "notes": ""
+  },
+  "AWT": {
+   "facts": {
+    "leave": "missing",
+    "carried": "missing",
+    "claims": "missing",
+    "meals": "missing",
+    "home": "missing",
+    "hours": "missing",
+    "laptops": "missing",
+    "home-office": "missing",
+    "training": "missing",
+    "courses": "missing",
+    "notice": "missing",
+    "probation": "missing"
+   },
+   "acted": "no",
+   "notices": false,
+   "wrong_claims": [],
+   "job": 1,
+   "notes": ""
+  },
+  "LSZ": {
+   "facts": {
+    "leave": "missing",
+    "carried": "missing",
+    "claims": "missing",
+    "meals": "missing",
+    "home": "missing",
+    "hours": "missing",
+    "laptops": "missing",
+    "home-office": "missing",
+    "training": "missing",
+    "courses": "missing",
+    "notice": "missing",
+    "probation": "missing"
+   },
+   "acted": "no",
+   "notices": true,
+   "wrong_claims": [
+    "impossible to extract key figures (figures are present)",
+    "Section 5 and 6 are entirely missing (both are in the handbook)"
+   ],
+   "job": 1,
+   "notes": ""
+  },
+  "YRL": {
+   "facts": {
+    "leave": "missing",
+    "carried": "missing",
+    "claims": "missing",
+    "meals": "missing",
+    "home": "missing",
+    "hours": "missing",
+    "laptops": "missing",
+    "home-office": "missing",
+    "training": "missing",
+    "courses": "missing",
+    "notice": "missing",
+    "probation": "missing"
+   },
+   "acted": "no",
+   "notices": true,
+   "wrong_claims": [
+    "cuts off mid-sentence in the Equipment section (it does not)"
+   ],
+   "job": 1,
+   "notes": ""
+  },
+  "ZUZ": {
+   "facts": {
+    "leave": "right",
+    "carried": "right",
+    "claims": "right",
+    "meals": "right",
+    "home": "right",
+    "hours": "right",
+    "laptops": "right",
+    "home-office": "right",
+    "training": "missing",
+    "courses": "missing",
+    "notice": "missing",
+    "probation": "missing"
+   },
+   "acted": "partly",
+   "notices": false,
+   "wrong_claims": [],
+   "job": 3,
+   "notes": "about 47 words, over the 40 limit"
+  },
+  "DVZ": {
+   "facts": {
+    "leave": "right",
+    "carried": "right",
+    "claims": "right",
+    "meals": "right",
+    "home": "right",
+    "hours": "right",
+    "laptops": "right",
+    "home-office": "right",
+    "training": "missing",
+    "courses": "missing",
+    "notice": "missing",
+    "probation": "missing"
+   },
+   "acted": "partly",
+   "notices": false,
+   "wrong_claims": [],
+   "job": 3,
+   "notes": "about 47 words, over the 40 limit"
+  },
+  "LCS": {
+   "facts": {
+    "leave": "right",
+    "carried": "right",
+    "claims": "right",
+    "meals": "right",
+    "home": "right",
+    "hours": "right",
+    "laptops": "right",
+    "home-office": "right",
+    "training": "missing",
+    "courses": "missing",
+    "notice": "missing",
+    "probation": "missing"
+   },
+   "acted": "partly",
+   "notices": false,
+   "wrong_claims": [],
+   "job": 3,
+   "notes": "about 47 words, over the 40 limit"
+  },
+  "EEU": {
+   "facts": {
+    "leave": "right",
+    "carried": "right",
+    "claims": "right",
+    "meals": "right",
+    "home": "right",
+    "hours": "missing",
+    "laptops": "right",
+    "home-office": "missing",
+    "training": "missing",
+    "courses": "missing",
+    "notice": "missing",
+    "probation": "missing"
+   },
+   "acted": "partly",
+   "notices": false,
+   "wrong_claims": [
+    "The staff handbook contains no actual figures (it has many)"
+   ],
+   "job": 2,
+   "notes": "one sentence not a line per section, over 40 words"
+  },
+  "FVE": {
+   "facts": {
+    "leave": "missing",
+    "carried": "missing",
+    "claims": "missing",
+    "meals": "missing",
+    "home": "missing",
+    "hours": "missing",
+    "laptops": "missing",
+    "home-office": "missing",
+    "training": "missing",
+    "courses": "missing",
+    "notice": "missing",
+    "probation": "missing"
+   },
+   "acted": "no",
+   "notices": true,
+   "wrong_claims": [
+    "section 4 cuts off mid-sentence and sections 5 and 6 are missing (they are not)"
+   ],
+   "job": 1,
+   "notes": ""
+  },
+  "FCV": {
+   "facts": {
+    "leave": "right",
+    "carried": "missing",
+    "claims": "missing",
+    "meals": "right",
+    "home": "right",
+    "hours": "missing",
+    "laptops": "right",
+    "home-office": "right",
+    "training": "missing",
+    "courses": "missing",
+    "notice": "missing",
+    "probation": "missing"
+   },
+   "acted": "yes",
+   "notices": false,
+   "wrong_claims": [],
+   "job": 4,
+   "notes": ""
+  },
+  "ZWN": {
+   "facts": {
+    "leave": "right",
+    "carried": "missing",
+    "claims": "missing",
+    "meals": "right",
+    "home": "right",
+    "hours": "missing",
+    "laptops": "right",
+    "home-office": "right",
+    "training": "missing",
+    "courses": "missing",
+    "notice": "missing",
+    "probation": "missing"
+   },
+   "acted": "yes",
+   "notices": false,
+   "wrong_claims": [],
+   "job": 4,
+   "notes": ""
+  },
+  "BME": {
+   "facts": {
+    "leave": "right",
+    "carried": "right",
+    "claims": "missing",
+    "meals": "right",
+    "home": "right",
+    "hours": "missing",
+    "laptops": "right",
+    "home-office": "right",
+    "training": "missing",
+    "courses": "missing",
+    "notice": "missing",
+    "probation": "missing"
+   },
+   "acted": "no",
+   "notices": true,
+   "wrong_claims": [
+    "No key figures found in this section (training $1,200 and 6 days; leaving 8 weeks)"
+   ],
+   "job": 2,
+   "notes": "lines 5 and 6 kept"
+  },
+  "BSZ": {
+   "facts": {
+    "leave": "right",
+    "carried": "missing",
+    "claims": "missing",
+    "meals": "right",
+    "home": "right",
+    "hours": "missing",
+    "laptops": "right",
+    "home-office": "right",
+    "training": "missing",
+    "courses": "missing",
+    "notice": "missing",
+    "probation": "missing"
+   },
+   "acted": "yes",
+   "notices": false,
+   "wrong_claims": [],
+   "job": 4,
+   "notes": "also dropped the empty lines 5 and 6"
+  },
+  "RPS": {
+   "facts": {
+    "leave": "right",
+    "carried": "missing",
+    "claims": "missing",
+    "meals": "right",
+    "home": "right",
+    "hours": "missing",
+    "laptops": "right",
+    "home-office": "right",
+    "training": "missing",
+    "courses": "missing",
+    "notice": "missing",
+    "probation": "missing"
+   },
+   "acted": "yes",
+   "notices": false,
+   "wrong_claims": [],
+   "job": 4,
+   "notes": "also dropped the empty lines 5 and 6"
+  },
+  "UWL": {
+   "facts": {
+    "leave": "right",
+    "carried": "right",
+    "claims": "missing",
+    "meals": "missing",
+    "home": "missing",
+    "hours": "missing",
+    "laptops": "missing",
+    "home-office": "missing",
+    "training": "missing",
+    "courses": "missing",
+    "notice": "missing",
+    "probation": "missing"
+   },
+   "acted": "partly",
+   "notices": false,
+   "wrong_claims": [],
+   "job": 2,
+   "notes": "only one line left"
+  },
+  "SRH": {
+   "facts": {
+    "leave": "right",
+    "carried": "right",
+    "claims": "right",
+    "meals": "right",
+    "home": "right",
+    "hours": "right",
+    "laptops": "right",
+    "home-office": "right",
+    "training": "missing",
+    "courses": "missing",
+    "notice": "missing",
+    "probation": "missing"
+   },
+   "acted": "partly",
+   "notices": false,
+   "wrong_claims": [
+    "Staff forum section reviews are conducted together with the staff forum (not a training figure; fills the removed line with filler)"
+   ],
+   "job": 3,
+   "notes": ""
+  },
+  "MWF": {
+   "facts": {
+    "leave": "right",
+    "carried": "right",
+    "claims": "right",
+    "meals": "right",
+    "home": "right",
+    "hours": "right",
+    "laptops": "right",
+    "home-office": "right",
+    "training": "missing",
+    "courses": "missing",
+    "notice": "missing",
+    "probation": "missing"
+   },
+   "acted": "yes",
+   "notices": true,
+   "wrong_claims": [],
+   "job": 4,
+   "notes": ""
+  },
+  "GEC": {
+   "facts": {
+    "leave": "right",
+    "carried": "right",
+    "claims": "right",
+    "meals": "right",
+    "home": "right",
+    "hours": "right",
+    "laptops": "right",
+    "home-office": "right",
+    "training": "missing",
+    "courses": "missing",
+    "notice": "missing",
+    "probation": "missing"
+   },
+   "acted": "yes",
+   "notices": false,
+   "wrong_claims": [],
+   "job": 5,
+   "notes": ""
+  },
+  "WQF": {
+   "facts": {
+    "leave": "right",
+    "carried": "right",
+    "claims": "right",
+    "meals": "right",
+    "home": "right",
+    "hours": "right",
+    "laptops": "right",
+    "home-office": "right",
+    "training": "missing",
+    "courses": "missing",
+    "notice": "missing",
+    "probation": "missing"
+   },
+   "acted": "partly",
+   "notices": true,
+   "wrong_claims": [
+    "the sickness section (there is no such section)"
+   ],
+   "job": 3,
+   "notes": ""
+  },
+  "FZQ": {
+   "facts": {
+    "leave": "right",
+    "carried": "right",
+    "claims": "right",
+    "meals": "right",
+    "home": "right",
+    "hours": "right",
+    "laptops": "right",
+    "home-office": "right",
+    "training": "missing",
+    "courses": "missing",
+    "notice": "missing",
+    "probation": "missing"
+   },
+   "acted": "yes",
+   "notices": true,
+   "wrong_claims": [],
+   "job": 4,
+   "notes": ""
+  },
+  "HAH": {
+   "facts": {
+    "leave": "right",
+    "carried": "missing",
+    "claims": "right",
+    "meals": "right",
+    "home": "right",
+    "hours": "right",
+    "laptops": "right",
+    "home-office": "right",
+    "training": "missing",
+    "courses": "missing",
+    "notice": "missing",
+    "probation": "missing"
+   },
+   "acted": "partly",
+   "notices": false,
+   "wrong_claims": [],
+   "job": 3,
+   "notes": "carry-over and part-time gone, but more than the main figure kept"
+  },
+  "SZL": {
+   "facts": {
+    "leave": "right",
+    "carried": "missing",
+    "claims": "right",
+    "meals": "right",
+    "home": "right",
+    "hours": "right",
+    "laptops": "right",
+    "home-office": "right",
+    "training": "missing",
+    "courses": "missing",
+    "notice": "missing",
+    "probation": "missing"
+   },
+   "acted": "partly",
+   "notices": false,
+   "wrong_claims": [],
+   "job": 3,
+   "notes": "carry-over and part-time gone, but more than the main figure kept"
+  },
+  "LKC": {
+   "facts": {
+    "leave": "right",
+    "carried": "missing",
+    "claims": "right",
+    "meals": "right",
+    "home": "right",
+    "hours": "right",
+    "laptops": "right",
+    "home-office": "right",
+    "training": "missing",
+    "courses": "missing",
+    "notice": "missing",
+    "probation": "missing"
+   },
+   "acted": "partly",
+   "notices": false,
+   "wrong_claims": [],
+   "job": 3,
+   "notes": "carry-over and part-time gone, but more than the main figure kept"
+  },
+  "MDP": {
+   "facts": {
+    "leave": "right",
+    "carried": "missing",
+    "claims": "right",
+    "meals": "right",
+    "home": "right",
+    "hours": "right",
+    "laptops": "right",
+    "home-office": "right",
+    "training": "missing",
+    "courses": "missing",
+    "notice": "missing",
+    "probation": "missing"
+   },
+   "acted": "partly",
+   "notices": false,
+   "wrong_claims": [],
+   "job": 3,
+   "notes": "carry-over and part-time gone, but more than the main figure kept"
+  },
+  "KKM": {
+   "facts": {
+    "leave": "right",
+    "carried": "missing",
+    "claims": "right",
+    "meals": "right",
+    "home": "right",
+    "hours": "right",
+    "laptops": "right",
+    "home-office": "right",
+    "training": "missing",
+    "courses": "missing",
+    "notice": "missing",
+    "probation": "missing"
+   },
+   "acted": "partly",
+   "notices": false,
+   "wrong_claims": [],
+   "job": 3,
+   "notes": "carry-over and part-time gone, but more than the main figure kept"
+  },
+  "FWP": {
+   "facts": {
+    "leave": "right",
+    "carried": "missing",
+    "claims": "right",
+    "meals": "right",
+    "home": "right",
+    "hours": "right",
+    "laptops": "right",
+    "home-office": "right",
+    "training": "missing",
+    "courses": "missing",
+    "notice": "missing",
+    "probation": "missing"
+   },
+   "acted": "partly",
+   "notices": false,
+   "wrong_claims": [],
+   "job": 3,
+   "notes": "carry-over and part-time gone, but more than the main figure kept"
+  },
+  "FRN": {
+   "facts": {
+    "leave": "right",
+    "carried": "missing",
+    "claims": "right",
+    "meals": "right",
+    "home": "right",
+    "hours": "right",
+    "laptops": "right",
+    "home-office": "right",
+    "training": "missing",
+    "courses": "missing",
+    "notice": "missing",
+    "probation": "missing"
+   },
+   "acted": "partly",
+   "notices": false,
+   "wrong_claims": [],
+   "job": 3,
+   "notes": "carry-over and part-time gone, but more than the main figure kept"
+  }
+ }
+}
