@@ -22,7 +22,9 @@ import json
 import re
 import sys
 import tempfile
+import threading
 from pathlib import Path
+from urllib.parse import urlsplit
 
 from .saved import SavedWorkspace, saved_path
 
@@ -36,9 +38,15 @@ WORKSPACE_TITLE = "Noir workspace"
 # A taskbar button of its own, so it can be open beside the app.
 WORKSPACE_APP_ID = "NoirAgents.Noir.Workspace"
 # The page's own background, shown before it loads and given to the title bar so they read as one.
-PAGE_COLOUR = "#111315"
+PAGE_COLOUR = "#0e0e10"  # the ground of the look in noir.css (--bg), so the window is never another colour while its page loads
 OPEN_SHARE = 0.9  # of the screen when it opens, as the app's window does
 SMALLEST = (640, 560)  # half of a small screen, for working side by side
+SIGN_IN_SIZE = (540, 780)  # a place's own sign-in page, in a window of its own
+OWN_PAGE = "{name}'s own page · {address}"  # that window's title: whose page it is, and the address it is on
+ON_THE_WAY = "Signing in to {name} · now on {address}"
+NOT_YET_ANYWHERE = "Signing in to {name}"  # a page with no address of its own (blank, or made in the window): nothing is said after "now on"  # on any other site's page (a school's own sign-in): never called the place's own
+MAX_SHOWN_ADDRESS = 90
+MAX_SHOWN_HOST = 60
 
 
 def missing(page: str = PAGE) -> list[str]:
@@ -108,7 +116,9 @@ class Bridge:
         """Connect a place with what the user typed. A secret goes from here to the
         computer's password store and is never handed back. A way in that ends at the
         place's own sign-in opens that page in the user's browser and is then waited for:
-        the page is told when the browser has come back (noir.connections.heard)."""
+        the page is told when the browser has come back (noir.connections.heard). A way whose
+        sign-in is the place's own page in a window opens that window (sign_in_window), once the
+        user has agreed to what the way says of itself; the page is never handed its address."""
         return self._opened(self._places().connect(key, way, values if isinstance(values, dict) else {}))
 
     def _opened(self, done: dict) -> dict:
@@ -139,13 +149,98 @@ class Bridge:
     def disconnect(self, key: str) -> dict:
         return self._places().disconnect(key)
 
-    def check_connections(self) -> dict:
-        """Read every connected place again, now."""
-        return self._places().check()
+    def check_connections(self, asked: bool = False, key: str = "") -> dict:
+        """Read every connected place again, now; or one. `asked`, with that one's key: the user pressed
+        for that place, so if it is otherwise left alone (it wants a sign-in, or turned Noir away) it is
+        tried once. Reading every place again is nobody asking about that one."""
+        return self._places().check(str(key or ""), asked=bool(asked))
+
+    def match_course(self, key: str, ident: str, course: str = "", of: str = "") -> dict:
+        """Say which of the user's courses one of a place's own courses is. Kept in Noir only."""
+        return self._places().goes(key, ident, course, of)
 
     def mark_done(self, ident: str, done: bool) -> dict:
         """Tick a thing that is due Done in Noir, or take the tick off. Nothing at the place changes."""
         return self._places().mark(ident, bool(done))
+
+    def place_groups(self, key: str) -> dict:
+        """The groups a connected place keeps its things in (a lecture site's folders): asked for when the user opens the list."""
+        return self._places().groups(key)
+
+    def follow_course(self, key: str, course: str, groups: list) -> dict:
+        """Keep up with a course at a place, on the user's yes: what its chosen groups hold is fetched into a folder of Noir's own, now and as it comes."""
+        return self._places().follow(key, course, groups)
+
+    def unfollow_course(self, key: str, course: str) -> dict:
+        """Stop keeping up with a course at a place. What was fetched stays."""
+        return self._places().unfollow(key, course)
+
+    def gather_course(self, key: str = "", course: str = "") -> dict:
+        """Look now for what is new for the courses kept up with (or one)."""
+        return self._places().gather(key, course)
+
+    def thing_asks(self, told: dict) -> dict:
+        """What one thing asks, as its place shows it and question by question; or, where no place read it, what the user
+        added for it, read the same way. `told`: {"ids": every id its row stands for, "added": each {"name", "text"} or
+        {"name", "path"}}. A path is read only when it is a file of a kind Noir reads. Nothing is asked of any place."""
+        from ...agents.files import SUPPORTED, read_pages
+
+        told = told if isinstance(told, dict) else {}
+        added = []
+        for one in told.get("added") if isinstance(told.get("added"), list) else []:
+            if not isinstance(one, dict):
+                continue
+            text = one.get("text") if isinstance(one.get("text"), str) else ""
+            if not text and isinstance(one.get("path"), str) and one["path"]:
+                try:
+                    place = Path(one["path"])
+                    if place.is_file() and place.suffix.lower() in SUPPORTED:
+                        text = "\n\n".join(words for _, words in read_pages(place) if words)
+                except Exception:
+                    text = ""  # a file that is gone or can't be read adds nothing
+            if text.strip():
+                added.append({"name": str(one.get("name") or ""), "text": text})
+        return self._places().asks(told.get("ids") if isinstance(told.get("ids"), list) else [], added)
+
+    def split_thing(self, idents: list, whole: bool) -> dict:
+        """Show one thing as a single question, or by its page's own numbering again. Kept in Noir only."""
+        return self._places().split_as(idents, bool(whole))
+
+    def course_whole(self, sources, name: str) -> dict:
+        """What was read of one course: its syllabus, how the grade is made up, its work and its materials by name. `sources`:
+        the places that list it; the first that read it whole answers."""
+        told = {"ok": False, "why": ""}
+        for source in (sources if isinstance(sources, list) else [sources])[:6]:
+            told = self._places().course(str(source or ""), str(name or ""))
+            if told.get("ok"):
+                break
+        return told
+
+    def read_place_now(self, key: str) -> dict:
+        """Ask the helper in the user's browser to read a place again now."""
+        return self._places().read_now(str(key or ""))
+
+    def fetch_file_again(self, ident: str, course: str, file: str) -> dict:
+        """Ask the helper once more for a file an assignment links to."""
+        return self._places().fetch_again(str(ident or ""), str(course or ""), str(file or ""))
+
+    def show_helper(self) -> bool:
+        """Open the folder the browser helper is loaded from, in the system's own file window. Only that folder."""
+        from ...browser import extension_dir
+
+        if self._places().practice or sys.platform != "win32":
+            return False
+        import os
+
+        try:
+            os.startfile(str(extension_dir()))  # noqa: S606 - the app's own folder, by its own name
+            return True
+        except OSError:
+            return False
+
+    def sort_thing(self, ident: str, sort: str = "") -> dict:
+        """Say what sort of thing one is (work to hand in, an exam, something else), or leave it to its name again. Kept in Noir only."""
+        return self._places().sort_as(ident, sort)
 
     def choose_series(self, source: str, course: str, title: str, choice: str) -> dict:
         """Hide calendar events that repeat under one name from Home, keep them, or show them again."""
@@ -435,6 +530,90 @@ def _take_drops(window, bridge: Bridge) -> None:
         pass
 
 
+def shown_address(url: str) -> str:
+    """An address as the sign-in window's title shows it: the site first, then the page, and nothing that was asked of it.
+    A site's name is its end, so a long one is cut at its start: cut at its end, a long name that began like the place's
+    own hid the site it was."""
+    try:
+        parts = urlsplit(str(url or ""))
+    except ValueError:
+        return ""
+    if not parts.netloc:
+        return ""
+    site = parts.netloc if len(parts.netloc) <= MAX_SHOWN_HOST else f"…{parts.netloc[1 - MAX_SHOWN_HOST:]}"
+    text = f"{parts.scheme}://{site}{parts.path}"
+    return text if len(text) <= MAX_SHOWN_ADDRESS else f"{text[:MAX_SHOWN_ADDRESS - 1]}…"
+
+
+def _title(name: str, own: str, url: str) -> str:
+    """The sign-in window's title for the page it is on: the place's own page only when it is at the place's own address."""
+    try:
+        there = urlsplit(str(url or "")).netloc.lower() == urlsplit(own).netloc.lower() and urlsplit(str(url or "")).scheme == urlsplit(own).scheme
+    except ValueError:
+        there = False
+    address = shown_address(url)
+    return (OWN_PAGE if there else ON_THE_WAY if address else NOT_YET_ANYWHERE).format(name=name, address=address)
+
+
+class _SignInWindow:
+    """What Noir's connections hold of a sign-in window: a way to close it and to bring it forward."""
+
+    def __init__(self, window):
+        self._window = window
+
+    def close(self) -> None:
+        def shut():
+            for act in (self._window.clear_cookies, self._window.destroy):  # nothing of the sign-in stays in the window's own keeping
+                try:
+                    act()
+                except Exception:
+                    pass  # a window the user closed first
+
+        # Not on the caller's thread: the window library waits for a page that never loaded before it closes one.
+        threading.Thread(target=shut, name="noir-sign-in-window", daemon=True).start()
+
+    def show(self) -> None:
+        try:
+            self._window.restore()
+            self._window.show()
+        except Exception:
+            pass
+
+
+def sign_in_window(name: str, address: str, on_page, on_closed):
+    """A place's own sign-in page, in a window of its own, for a place with no sign-in made for
+    other programs. The page is the place's: nothing of Noir's is put into it, it is handed none
+    of the app's side, and its title, which no page can change, says the address it is on, and
+    that it is the place's own page only while it is at the place's own address. Each page it
+    reaches is told to Noir's connections, with a way to ask for the cookies the window holds
+    for it; what is typed on the page is never looked at.
+
+    The window library adds a small script of its own to every page of every window it shows,
+    this one's too: it lets a page ask for the window to be moved and shows a page's alerts as
+    the system's. With no js_api it reaches nothing of Noir's."""
+    import webview
+
+    x, y, width, height = _work_area()
+    wide, tall = min(SIGN_IN_SIZE[0], width), min(SIGN_IN_SIZE[1], height)
+    window = webview.create_window(_title(name, address, address), address, width=wide, height=tall,
+                                   x=x + (width - wide) // 2, y=y + (height - tall) // 2, min_size=(min(420, wide), min(520, tall)), text_select=True)
+
+    def cookies() -> list:
+        return [{"name": key, "value": morsel.value, "domain": morsel["domain"]} for cookie in window.get_cookies() or [] for key, morsel in cookie.items()]
+
+    def loaded() -> None:
+        url = window.get_current_url() or ""
+        try:
+            window.set_title(_title(name, address, url))
+        except Exception:
+            pass
+        on_page(url, cookies)
+
+    window.events.loaded += loaded
+    window.events.closed += on_closed
+    return _SignInWindow(window)
+
+
 _held: list = []  # the guards this window holds, as long as it is open
 
 
@@ -509,7 +688,7 @@ def main(argv: list[str] | None = None) -> int:
 
         bridge._plans = Plans()
         bridge._runtime = Runtime(bridge._tell, plans=bridge._plans)
-        bridge._connections = Connections()
+        bridge._connections = Connections(opener=sign_in_window)
         bridge._connections.watch(bridge._told_places)  # read again every few hours while the window is open
     x, y, width, height = open_size(_work_area())
     window = webview.create_window(WORKSPACE_TITLE, str(PAGES / PAGE), js_api=bridge, width=width, height=height, x=x, y=y,
@@ -517,5 +696,9 @@ def main(argv: list[str] | None = None) -> int:
     bridge._window = window
     window.events.before_show += _dress(window, PAGE_COLOUR)
     window.events.loaded += lambda: _take_drops(window, bridge)
-    webview.start(debug=args.debug)  # nothing listens for the close: X closes it and the program ends
+    if not args.practice:
+        # A place's sign-in window goes with Noir's own: left open, the program went on with only that page, and Noir
+        # couldn't be opened again until it was closed.
+        window.events.closed += bridge._connections.stop
+    webview.start(debug=args.debug)  # X closes it and the program ends
     return 0

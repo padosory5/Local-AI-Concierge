@@ -9,6 +9,15 @@
 // A calendar event (a class meeting, office hours, an exam the instructor put in the
 // calendar) is listed but is nothing to hand in, so it is never counted as to do; a thing the
 // user ticked Done in Noir counts as settled, as one the place says was handed in does.
+//
+// What sort of thing each is (`sort`: work to hand in, an exam, something else, a calendar event) is the
+// app's side's word, from the thing's name or the user's own correction (concierge/connections/sorts.py).
+// An exam is not counted as to hand in: it is counted as an exam coming. A grade a place says was posted
+// (`graded`, and `posted`: when Noir first saw it so) is told for the rest of that day and the next.
+//
+// A thing a place listed for the first time since the start of yesterday is new (`first`, kept
+// on the app's side for a place that is checked for the user): said first in the summary, since
+// what was just posted is what gets forgotten.
 window.noir = window.noir || {};
 window.noir.due = (() => {
   const WEEK_DAYS = 7;
@@ -40,7 +49,14 @@ window.noir.due = (() => {
   // Settled by the place's own word, or by the user's tick in Noir.
   const settled = (item) => SETTLED.includes(item.state) || Boolean(item.ticked);
   const owed = (item) => OWED.includes(item.state) && !item.ticked;
-  const isEvent = (item) => item.kind === "event";
+  // A calendar event, by the app's side's word for what sort of thing it is; by its kind, for a listing that says none.
+  const isEvent = (item) => (item.sort ? item.sort === "event" : item.kind === "event");
+  const isExam = (item) => item.sort === "exam";
+  const isOther = (item) => item.sort === "other";  // neither work to hand in nor an exam (a roll call, a survey): still to do, and counted apart
+  const SORTS = { hand_in: "To hand in", exam: "Exam", other: "Other", event: "Calendar event" };
+  // The word a row wears for its sort: only where it is not the usual. "To hand in" on every row beside "Not handed in"
+  // read as the same thing said twice (the first look at the real window).
+  const sortWord = (item) => (item.sort === "exam" || item.sort === "other" ? SORTS[item.sort] : "");
   const passed = (item, now) => moment(item) < now;
 
   function groups(items, now) {
@@ -50,7 +66,7 @@ window.noir.due = (() => {
     const today = dayStart(now);
     const week = new Date(today);
     week.setDate(week.getDate() + WEEK_DAYS);
-    const out = { overdue: [], today: [], week: [], later: [], todo: 0, events: 0, toHand: 0, done: 0 };
+    const out = { overdue: [], today: [], week: [], later: [], todo: 0, events: 0, toHand: 0, exams: 0, others: 0, done: 0 };
     const sorted = [...(items || [])].filter((item) => item && item.due && !Number.isNaN(moment(item))).sort((a, b) => moment(a) - moment(b) || String(a.title).localeCompare(String(b.title)));
     for (const item of sorted) {
       const day = dayOf(item);
@@ -63,10 +79,13 @@ window.noir.due = (() => {
     }
     // To do: what is overdue, and what comes up in the next seven days to hand in and is not settled.
     const coming = [...out.today, ...out.week].filter((item) => !passed(item, now));
-    out.toHand = coming.filter((item) => !isEvent(item) && !settled(item)).length;
+    // Not what the list itself calls "Other": counted here, Home said one more to hand in than the Assignments page showed.
+    out.toHand = coming.filter((item) => !isEvent(item) && !isExam(item) && !isOther(item) && !settled(item)).length;
+    out.others = coming.filter((item) => isOther(item) && !isEvent(item) && !settled(item)).length;
+    out.exams = coming.filter((item) => isExam(item) && !settled(item)).length;  // an exam to sit is nothing to hand in, and is still to come
     out.events = [...out.today, ...out.week].filter(isEvent).length;  // as many as the folds under Today and the next seven days hold
     out.done = [...out.today, ...out.week].filter((item) => !isEvent(item) && settled(item)).length;
-    out.todo = out.overdue.length + out.toHand;
+    out.todo = out.overdue.length + out.toHand + out.exams + out.others;
     return out;
   }
 
@@ -112,12 +131,68 @@ window.noir.due = (() => {
   const count = (n, one, many) => `${n} ${n === 1 ? one : many}`;
   const joined = (names) => (names.length === 1 ? names[0] : `${names.slice(0, -1).join(", ")} and ${names[names.length - 1]}`);
 
-  function summary(items, now, cantTell = []) {
-    // What the week holds, said by code from the dates: how much is to hand in and when, what is
-    // overdue by a place's own word, and, where a place can't tell, that nothing is called overdue from it.
+  function isNew(item, now) {
+    // First listed since the start of yesterday, and still something to do: what was handed in already is no news.
+    const then = Date.parse(item.first || "");
+    if (Number.isNaN(then) || settled(item) || isEvent(item)) return false;
+    const yesterday = new Date(dayStart(now));
+    yesterday.setDate(yesterday.getDate() - 1);
+    return then >= yesterday.getTime();
+  }
+
+  // When a thing was first seen: "today 09:12", "yesterday 16:40". What is no moment is said as nothing.
+  const seen = (told, now) => {
+    const then = Date.parse(told || "");
+    return Number.isNaN(then) ? "" : `${dayStart(then) >= dayStart(now) ? "today" : "yesterday"} ${clock(then)}`;
+  };
+
+  function news(items, now, names = {}) {
+    // What is new, by the place that told of it: a row both places list is the other place's, and names this one beside it.
+    const by = new Map();
+    for (const item of items || []) {
+      if (!isNew(item, now)) continue;
+      const from = (item.also && item.also[0]) || names[item.source] || "";
+      by.set(from, [...(by.get(from) || []), item.title]);
+    }
+    return [...by.entries()].map(([from, titles]) => {
+      const named = titles.slice(0, SHOWN_IN_SUMMARY);
+      if (titles.length > named.length) named.push(`${titles.length - named.length} more`);
+      return `New${from ? ` on ${from}` : ""} since yesterday: ${joined(named)}.`;
+    });
+  }
+
+  function grades(items, undated, now) {
+    // The grades a place says were posted, that Noir first saw so since the start of yesterday: the newest first.
+    const yesterday = new Date(dayStart(now));
+    yesterday.setDate(yesterday.getDate() - 1);
+    return [...(items || []), ...(undated || [])].filter((item) => item && item.graded && Date.parse(item.posted || "") >= yesterday.getTime())
+      .sort((a, b) => Date.parse(b.posted) - Date.parse(a.posted) || String(a.title).localeCompare(String(b.title)));
+  }
+
+  function gradeNews(items, undated, now) {
+    // "Grades posted today: Midterm 1 in BIO 201 and Problem set 8 in MATH 240." Only that they were: no score is kept. The day
+    // is said once where it is the same for all of them, and with each where it is not; and so is the course, where several
+    // are all one course's ("Grades posted today in BIO 201: Midterm 1 and Problem set 8."): the real window said "Midterm 1
+    // in CIVE 310 and Problem set 4 in CIVE 310".
+    const posted = grades(items, undated, now);
+    if (!posted.length) return null;
+    const day = (item) => (dayStart(Date.parse(item.posted)) >= dayStart(now) ? "today" : "yesterday");
+    const one = posted.every((item) => day(item) === day(posted[0])) ? day(posted[0]) : "";
+    const course = posted.length > 1 && posted[0].course && posted.every((item) => item.course === posted[0].course) ? posted[0].course : "";
+    const named = posted.slice(0, SHOWN_IN_SUMMARY).map((item) => `${item.title}${item.course && !course ? ` in ${item.course}` : ""}${one ? "" : ` ${day(item)}`}`);
+    if (posted.length > named.length) named.push(`${posted.length - named.length} more`);
+    return { text: `${posted.length === 1 ? "Grade" : "Grades"} posted${one ? ` ${one}` : ""}${course ? ` in ${course}` : ""}: ${joined(named)}.`, items: posted };
+  }
+
+  function summary(items, now, cantTell = [], names = {}, undated = []) {
+    // What the week holds, said by code from the dates: what is new first, then how much is to hand in and when, the exams
+    // coming, what is overdue by a place's own word, and, where a place can't tell, that nothing is called overdue from it.
     const all = groups(items, now);
-    const coming = [...all.today, ...all.week].filter((item) => !isEvent(item) && !settled(item) && !passed(item, now));
-    const head = all.overdue.length ? `This week: ${all.toHand} to hand in, ${all.overdue.length} overdue` : `This week: ${all.toHand} to hand in`;
+    const unsettled = [...all.today, ...all.week].filter((item) => !isEvent(item) && !settled(item) && !passed(item, now));
+    const coming = unsettled.filter((item) => !isExam(item) && !isOther(item));
+    const sits = unsettled.filter(isExam);
+    const parts = [`${all.toHand} to hand in`, sits.length ? count(sits.length, "exam", "exams") : "", all.overdue.length ? `${all.overdue.length} overdue` : ""].filter(Boolean);
+    const head = `This week: ${parts.length === 2 && sits.length ? parts.join(" and ") : parts.join(", ")}`;
     const named = coming.slice(0, SHOWN_IN_SUMMARY).map((item, at) => `${item.title} ${at ? "" : "is due "}${phrase(item, now)}`);
     if (coming.length > named.length) named.push(`${coming.length - named.length} more this week`);
     let text = !named.length ? `Nothing to hand in in the next ${WEEK_DAYS} days.`
@@ -125,10 +200,18 @@ window.noir.due = (() => {
     // Named up to a few, and the rest counted: named alone, three of five read as the whole list.
     const late = all.overdue.slice(0, SHOWN_IN_SUMMARY).map((item) => item.title);
     if (all.overdue.length > late.length) late.push(`${all.overdue.length - late.length} more`);
+    // The exams, each with when: "Quiz 6 is on Thursday at 14:00."
+    const sat = sits.slice(0, SHOWN_IN_SUMMARY).map((item, at) => `${item.title} ${at ? "" : "is "}${phrase(item, now)}`);
+    if (sits.length > sat.length) sat.push(`${sits.length - sat.length} more`);
+    if (sits.length) text += ` ${sat.length === 1 ? sat[0] : `${sat.slice(0, -1).join(", ")}, and ${sat[sat.length - 1]}`}.`;
     if (all.overdue.length) text += ` ${joined(late)} ${all.overdue.length === 1 ? "is" : "are"} overdue.`;
     if (cantTell.length) text += ` Nothing is shown as overdue from ${cantTell.join(" or ")}: it can't tell what you've handed in, so tick Done when you have.`;
-    const counts = [count(all.toHand, "to hand in", "to hand in"), all.overdue.length ? `${all.overdue.length} overdue` : "", count(all.events, "calendar event", "calendar events"), `${all.done} done`].filter(Boolean);
-    return { head, text, counts };
+    const fresh = news(items, now, names);
+    if (fresh.length) text = `${fresh.join(" ")} ${text}`;
+    const posted = gradeNews(items, undated, now);
+    // The head is Home's line under its headline and the text the sentence under that. The four tiles of numbers that
+    // stood here went with the Ink look (22 December 2026): the head says them, and the grades are in Home's side.
+    return { head, text, grades: posted };
   }
 
   function tag(item, now) {
@@ -147,5 +230,5 @@ window.noir.due = (() => {
     return days <= 0 ? clock(then) : days === 1 ? `yesterday ${clock(then)}` : `${weekday(then)} ${date(then)}`;
   }
 
-  return { WEEK_DAYS, groups, when, tag, at, settled, passed, clock, isEvent, summary, phrase, dated };
+  return { WEEK_DAYS, groups, when, tag, at, settled, passed, clock, isEvent, isExam, SORTS, sortWord, summary, phrase, dated, isNew, seen, news, grades, gradeNews, owed };
 })();

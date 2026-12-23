@@ -25,7 +25,8 @@ window.noir.brief = (() => {
   const chosen = () => (at && at.agent ? store.agent(at.agent) : null);
   const verdict = (agent) => (agent && at.verdicts[agent.id]) || null;
 
-  function open({ space = "", text = "", agent = "", materials = [], written = "", starts = "", fetch = null } = {}) {
+  function open({ space = "", text = "", agent = "", materials = [], written = "", starts = "", fetch = null, about = null } = {}) {
+    // `about`: the thing a course site lists that this was opened for; the task made here is kept with it.
     // `written`: what the opener wrote in (a thing that is due: what, for which course, by when), kept under a skill's words.
     // `starts`: the skill made for it is chosen by that setting of its own once the skills are listed. `fetch`: the thing's
     // own words, fetched from the connected place on this press (one read), or said why they aren't there.
@@ -34,7 +35,7 @@ window.noir.brief = (() => {
     if (at) close(true);
     const where = store.space(space) ? space : (store.all("spaces").find((one) => one.home) || spaces[0]).id;
     at = { space: where, text: text || written, agent: agent && store.membership(where, agent) ? agent : "", picked: Boolean(agent && store.membership(where, agent)), materials: giving.add([], materials), verdicts: {}, checked: false, pasting: false, from: null, busy: false,
-      skill: null, keep: false, folder: store.space(where).keeps || "", written, starts, fetching: null };
+      skill: null, keep: false, folder: store.space(where).keeps || "", written, starts, fetching: null, about };
     build();
     check(true);
     look();
@@ -340,7 +341,7 @@ window.noir.brief = (() => {
     const space = at.space;
     const who = chosen();
     const keeps = Boolean(at.skill && at.skill.keeps && at.keep);
-    const result = await giving.give({ space, text: at.text, agent: at.agent, materials: at.materials, start, skill: giving.fromSkill(at.skill, keeps), folder: keeps ? at.folder : "" });
+    const result = await giving.give({ space, text: at.text, agent: at.agent, materials: at.materials, start, skill: giving.fromSkill(at.skill, keeps), folder: keeps ? at.folder : "", about: at.about });
     if (!result.task) { at.busy = false; return; }
     close(true);
     // The next step is on the screen: the task where it lives, running or waiting for Start.

@@ -117,7 +117,8 @@ def test_the_page_is_told_how_a_sign_in_stands_and_never_its_address_or_a_secret
         assert CLIENT_SECRET not in text and "oauth2" not in text and "made-up-pass" not in text and "made-up-renewing" not in text and "state=" not in text, name
     # What a place hands a task is declared, so the page needs no word of its own for it.
     declared = next(one for one in told["connected"]["connections"] if one["key"] == "panopto")
-    assert declared["gives"] == {"what": "Captions", "listed": PLACE.gives.listed, "paste": PLACE.gives.paste, "placeholder": PLACE.gives.placeholder}
+    assert declared["gives"] == {"what": "Captions", "listed": PLACE.gives.listed, "paste": PLACE.gives.paste, "placeholder": PLACE.gives.placeholder,
+                                 "grouped": "Panopto folder", "follows": PLACE.gives.follows}
     assert told["both"]["due"]["sources"] and [one["key"] for one in told["both"]["due"]["sources"]] == ["canvas"]
 
 
@@ -218,7 +219,7 @@ def test_beside_a_place_that_knows_what_is_due_this_one_is_no_source_of_it(playe
     both = played["signedOut"]["both"]
     assert both["source"] == f"Canvas · read {AT}" and both["checks"] == 1
     assert both["cards"] == [["Canvas", "Connected", ["Read again", "Change", "Disconnect"]], ["Panopto", "Connected", ["Change", "Disconnect"]],
-                             ["Gradescope", "Nothing added", ["Paste a course's list"]]]
+                             ["Gradescope", "Not connected", ["Sign in to Gradescope", "Paste a course's list"]]]
 
 
 # ---------------------------------------------------------------- the Brief
@@ -305,7 +306,8 @@ def test_the_pages_know_no_place_by_name_and_keep_nothing_of_one():
     # Of a place, the Brief asks the app's side three things and nothing else.
     assert set(re.findall(r"api\(?\)?\.(connections|material|fetch_material|connect|disconnect|sign_in_place|stop_connecting|check_connections)\b", brief)) == {"connections", "material", "fetch_material"}
     # What is typed into the form is read out of the boxes only inside the call that hands it over, and the sign-in's address is never the page's.
-    assert page.count(".value]") == 1 and "done.open" not in page.replace("done.opened", "") and 'setting.kind === "secret"' in page and SECRET == "secret"
+    # (Twice: the form, and the sheet on which a way says what it is before it opens anything.)
+    assert page.count(".value]") == 2 and "done.open" not in page.replace("done.opened", "") and 'setting.kind === "secret"' in page and SECRET == "secret"
 
 
 def test_the_stylesheet_has_what_the_form_and_the_list_are_drawn_with():

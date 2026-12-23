@@ -134,13 +134,16 @@ def test_a_failure_nobody_tried_again_is_not_pushed_out_by_newer_work(played):
     assert "reading.shown(over, MAX_FINISHED, stillStands)" in ops and "store.stillFailed(run) ||" in ops
 
 
-def test_a_narrow_or_short_window_keeps_the_agents_and_what_each_is_doing():
+def test_the_agents_left_the_side_list_and_what_each_is_doing_is_on_this_screen():
     css = (WEB / "noir.css").read_text(encoding="utf-8")
     app = (WEB / "app.js").read_text(encoding="utf-8")
-    # Folded to faces, the list kept no sign of who was working or asking but a tooltip: each face carries its glyph.
-    assert "side-agent-mark" in app and ".side-agent-mark { display: grid;" in css
-    # In a short window the list was squeezed to one row with a scroll bar of its own: the whole side list scrolls instead.
-    assert "@media (max-height: 700px)" in css
+    ops = (WEB / "ops.js").read_text(encoding="utf-8")
+    # Until 22 December 2026 every agent was listed in the side list with what it was doing, and a narrow or short window had
+    # rules to keep that readable. The side list is four tabs now (the user's decision), so those rules went with the list:
+    # what each agent is doing is the head of its column here, on the screen the Workflow tab opens.
+    assert "side-agent" not in app and "side-agent" not in css
+    assert '["operations", "Workflow"]' in app and "col-state" in ops and ".col-state.asking { color: var(--attention); }" in css
+    assert "agentNow" in ops  # still worked out in one place, for the screens that say it
 
 
 def test_a_face_asks_only_for_the_user_and_keeps_its_beat():

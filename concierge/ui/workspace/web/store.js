@@ -75,6 +75,9 @@ window.noir.store = (() => {
     incomplete: "It ran out of room after the task was cancelled, so what it wrote was not kept as a version." };
   // A task in review whose agent went can be approved but not sent back, since nobody can be given it (r1-design 2.3).
   // Asked of a Space where nobody may read its documents.
+  const NO_DRAFTER = "Nobody in this Space works on text, so nobody can write a draft. Add an agent that does.";
+  const NOTHING_TO_DRAFT_FROM = "Nothing here says what it asks. Add its instructions first: a draft is written from them.";
+  const NOT_YOURS_TO_CHANGE = "Only the draft that waits for you can be changed.";
   const NO_ASKER = "Nobody here can answer from documents yet. Give an agent that reads folders a folder of this Space first.";
   const NOBODY_ASSIGNED = "Nobody is assigned to this task now, so it can't be sent back. It can still be approved.";
   const CLOSED = "Noir was closed while this was running.";
@@ -471,13 +474,14 @@ window.noir.store = (() => {
   // and a completed or cancelled one is over (r1-design 2.2). A running one is left only by a run that never was.
   const letGo = (item) => ["assigned", "running", "incomplete", "failed"].includes(item.status);
 
-  function createTask({ space: spaceId, title, description = "", priority = "normal", suggested = "", brief = "", skill = null, question = false }) {
+  function createTask({ space: spaceId, title, description = "", priority = "normal", suggested = "", brief = "", skill = null, question = false, about = null }) {
+    // `about`: the thing a course site lists that this is about (an assignment, an exam), as it was known then.
     // `brief` is everything that was asked, exactly as it was written: the title is only what the task goes by.
     // `skill`: the skill it was started from, as it stood then (its name, whether what goes with the task is read
     // whole, what to gather, whether the result is one to keep as a file), so the task is the same whatever becomes of the skill.
     const made = insert("tasks", { id: fresh(), space: spaceId, title: title.trim() || "Untitled task", description: description.trim(), priority: PRIORITIES[priority] ? priority : "normal", status: "created", created: Date.now(),
       ...(suggested ? { suggested } : {}), ...(brief.trim() ? { brief: brief.trim() } : {}), ...(skill && skill.id ? { skill: { id: skill.id, name: skill.name || skill.id, reads: skill.reads || "", gather: skill.gather || [], keeps: skill.keeps || "" } } : {}),
-      ...(question ? { question: true } : {}) });
+      ...(question ? { question: true } : {}), ...(about && about.id ? { about: aboutThing(about) } : {}) });
     changed(question ? null : { kind: "task", text: `Created the task “${made.title}”`, space: spaceId, ref: { type: "task", id: made.id } });
     return made;
   }
@@ -538,11 +542,14 @@ window.noir.store = (() => {
     changed({ kind: "task", text: `Cancelled “${one.title}”`, space: one.space, ref: { type: "task", id } });
   }
 
-  function createResource({ space: spaceId, name, kind = "folder", where = "", sample = false, shipped = "", starter = "" }) {
+  function createResource({ space: spaceId, name, kind = "folder", where = "", sample = false, shipped = "", starter = "", about = null, from = null }) {
     // `sample`: content that came with the app and is not the user's. `shipped`: a folder
     // of the app's own, found afresh when it is read. `starter`: whose first task it came with.
+    // `about`: the thing a course site lists that it was added for (its instructions). `from`: the
+    // connected place it is filled from by itself, and for which course (a course's lectures).
     const made = insert("resources", { id: fresh(), space: spaceId, name: name.trim() || "Untitled", kind: RESOURCE_KINDS[kind] ? kind : "note", where: where.trim(), added: Date.now(),
-      ...(sample ? { sample: true } : {}), ...(shipped ? { shipped } : {}), ...(starter ? { starter } : {}) });
+      ...(sample ? { sample: true } : {}), ...(shipped ? { shipped } : {}), ...(starter ? { starter } : {}), ...(about && about.id ? { about: aboutThing(about) } : {}),
+      ...(from && from.key ? { from: { key: String(from.key), course: String(from.course || "") } } : {}) });
     changed({ kind: "resource", text: `Added the resource ${made.name}`, space: spaceId, ref: { type: "resource", id: made.id } });
     return made;
   }
@@ -694,6 +701,10 @@ window.noir.store = (() => {
       task: what.brief ? { title: what.brief, description: "" } : { title: what.title, description: what.description },
       // A task started from a skill that reads all of what goes with it: the engine reads a long text whole, part by part.
       ...(what.skill && what.skill.reads ? { reads: what.skill.reads, gather: what.skill.gather || [] } : {}),
+      // A first draft of an assignment: the days its lectures are chosen between, and, sent back, the draft as it stood,
+      // part by part, with whose each part is. The engine gives the user's own parts back word for word.
+      ...(what.draft ? { draft: { since: what.draft.since || "", until: what.draft.until || "", ...(what.draft.questions && what.draft.questions.length ? { questions: what.draft.questions } : {}),
+        ...(back && back.draft ? { before: back.draft.parts.map((part) => ({ part: part.part, answer: part.answer, by: part.by })) } : {}) } } : {}),
       resources: attached(taskId).map((one) => ({ name: one.name, kind: one.kind, where: placeOf(one), allowed: may.includes(one.id) })),
     });
     if (!answer.ok) {  // the engine wouldn't take it: nothing ran, so nothing is left behind
@@ -721,28 +732,181 @@ window.noir.store = (() => {
       .filter((one) => one.folders.length);
   }
 
-  async function ask(spaceId, text, agentId = "") {
+  // A thing a course site lists (an assignment, an exam), as what was added or asked about it keeps it: its id there, with its
+  // name and course, since an id moves when a course is renamed or a second place lists the thing.
+  // The day a thing is due, on this computer's calendar: "" where it has no date.
+  const dayOfThing = (thing) => {
+    if (!thing || !thing.due) return "";
+    if (thing.day) return String(thing.due).slice(0, 10);
+    const at = new Date(thing.due);
+    return Number.isNaN(at.getTime()) ? "" : `${at.getFullYear()}-${String(at.getMonth() + 1).padStart(2, "0")}-${String(at.getDate()).padStart(2, "0")}`;
+  };
+  const aboutThing = (thing) => ({ id: String(thing.id), title: String(thing.title || ""), course: String(thing.course || ""), ...(thing.day && typeof thing.day === "string" ? { day: thing.day } : dayOfThing(thing) ? { day: dayOfThing(thing) } : {}) });
+  // The same thing under another id (its other place's, once the first is disconnected) is known by its name and its course.
+  // The name as the app's side pairs two places' names: capitals, spaces and punctuation set aside, but not between two
+  // digits ("HW 1.2" is not "HW 12"). By capitals and spacing alone, what was added on "Lab Report #3" was lost when that
+  // row became the other place's "Lab report 3".
+  const nameKey = (title) => {
+    let out = "";
+    let gap = false;
+    for (const ch of String(title || "").normalize("NFC").toLowerCase()) {
+      if (/[\p{L}\p{N}\p{M}]/u.test(ch)) {
+        if (gap && /\p{Nd}$/u.test(out) && /\p{Nd}/u.test(ch)) out += ".";
+        out += ch;
+        gap = false;
+      } else gap = true;
+    }
+    return out;
+  };
+  // And by its day, where both have one: a weekly quiz of one name is a different thing each week, and by name and course
+  // alone what was pasted for the first showed under every later one, and a question about one was listed under all.
+  const isAbout = (about, thing) => Boolean(about && thing) && ([thing.id, ...(thing.merged || [])].includes(about.id)
+    || (Boolean(nameKey(about.title)) && nameKey(about.title) === nameKey(thing.title) && courseKey(about.course) === courseKey(thing.course)
+      && (!about.day || !dayOfThing(thing) || about.day === dayOfThing(thing))));
+  // What was added for it in a Space (its instructions, as a file or as pasted words), the questions asked about it, and the tasks started on it.
+  const materialOf = (spaceId, thing) => state.resources.filter((one) => one.space === spaceId && isAbout(one.about, thing));
+  const questionsAbout = (thing) => state.tasks.filter((one) => one.question && isAbout(one.about, thing)).reverse();
+  const worksOn = (thing) => state.tasks.filter((one) => !one.question && isAbout(one.about, thing)).reverse();
+
+  function answerers(spaceId, thing) {
+    // Who can answer a question about one thing, and from what. Two ways, kept apart (`from`): "added", from what was added for
+    // the thing (its instructions), by an agent that works on text; and "folders", from the folders an agent that reads folders
+    // may read here (the course's lectures). The first there is, is the one asked unless the user chooses the other.
+    // One agent was first asked with both at once. Played with the real engine and built-in model (21 Dec 2026, the probes in
+    // evals/school/coursework): with the instructions beside a folder of lectures, "Which zone is it about?" was answered "the
+    // excerpts do not contain information about Problem set 5", three times of three, the folder's agent being told to answer
+    // only from its numbered excerpts; with the instructions kept as files in a folder it reads, the long lecture took every
+    // excerpt and 3 of 6 questions were right. Each way alone is asked what it reads well.
+    const material = materialOf(spaceId, thing).filter((one) => one.kind !== "folder");
+    const added = material.length ? members(spaceId).filter((one) => one.capabilities.includes("text")).map((one) => ({ from: "added", agent: one, folders: [], material })) : [];
+    return [...added, ...askers(spaceId).map((one) => ({ ...one, from: "folders", material: [] }))];
+  }
+
+  const NOTHING_TO_ANSWER_FROM = "There is nothing here to answer from yet. Add this assignment's instructions, or give an agent that reads folders a folder of this Space.";
+
+  function answererFor(spaceId, thing, from = "", agentId = "") {
+    // The one a question would go to, of those that can answer it that way: the one named, else the first that is free,
+    // else the first. The page says who that is before anything is asked: said as the first of them whatever it was at,
+    // the line named an agent on this computer while the question went to one that runs on a plan.
+    const every = thing ? answerers(spaceId, thing) : askers(spaceId);
+    const way = thing && every.some((one) => one.from === from) ? from : thing && every[0] ? every[0].from : "";
+    const all = thing ? every.filter((one) => one.from === way) : every;
+    return all.find((each) => each.agent.id === agentId) || all.find((each) => !each.agent.paused && !state.executions.some((run) => run.agent === each.agent.id && !run.ended)) || all[0] || null;
+  }
+
+  async function ask(spaceId, text, agentId = "", thing = null, from = "") {
+    // `thing`: the question is about one thing a course site lists. It is kept with it. `from` says which way it is answered
+    // ("added": from what was added for that thing, which then goes with the question and is given to the agent that answers,
+    // in this Space, as anything it reads is; "folders": from the folders an agent may read here). With none said, the first there is.
     const words = String(text || "").trim();
     if (!words) return { ok: false, why: "Write the question first." };
-    const all = askers(spaceId);
-    const one = all.find((each) => each.agent.id === agentId) || all.find((each) => !each.agent.paused && !state.executions.some((run) => run.agent === each.agent.id && !run.ended)) || all[0];
-    if (!one) return { ok: false, why: NO_ASKER };
+    const one = answererFor(spaceId, thing, from, agentId);
+    if (!one) return { ok: false, why: thing ? NOTHING_TO_ANSWER_FROM : NO_ASKER };
     // What it goes by in a small place, its first sentence, as any task's; the whole question is what the engine is handed.
     const { title, description } = window.noir.giving ? window.noir.giving.titleOf(words) : { title: words.slice(0, 80), description: "" };
     let made = null;
+    const given = [];  // what this question gave the agent to read, to be taken back if nothing runs
+    const tie = membership(spaceId, one.agent.id);
     quietly(() => {
-      made = createTask({ space: spaceId, title, description, brief: words, question: true });
+      made = createTask({ space: spaceId, title, description, brief: words, question: true, about: thing });
       insert("assignments", { id: fresh(), task: made.id, agent: one.agent.id, assigned: Date.now() });
       made.status = "assigned";
-      for (const folder of one.folders) insert("attachments", { id: fresh(), resource: folder.id, task: made.id });
+      for (const piece of one.material || []) if (tie && !tie.resources.includes(piece.id)) { tie.resources.push(piece.id); given.push(piece.id); }  // may read it, here only
+      for (const given of [...one.folders, ...(one.material || [])]) insert("attachments", { id: fresh(), resource: given.id, task: made.id });
     });
     const started = await startTask(made.id);
     if (!started.ok) {
       // Nothing ran: the question is not left behind as a task nobody started. Why is said where it was asked.
-      quietly(() => { state.assignments = state.assignments.filter((tie) => tie.task !== made.id); state.attachments = state.attachments.filter((tie) => tie.task !== made.id); state.tasks = state.tasks.filter((item) => item !== made); });
+      // Nor is what it would have read left given: the agent read nothing.
+      quietly(() => {
+        state.assignments = state.assignments.filter((each) => each.task !== made.id); state.attachments = state.attachments.filter((each) => each.task !== made.id); state.tasks = state.tasks.filter((item) => item !== made);
+        if (tie) tie.resources = tie.resources.filter((id) => !given.includes(id));
+      });
       return started;
     }
     return { ok: true, task: made };
+  }
+
+  // ------------------------------------------------------------ a first draft of an assignment
+  //
+  // A draft is a task like any other, about one thing a course site lists, done by an agent of the course's Space
+  // that works on text. It is given, in that Space, what was added for the thing (its instructions) and the Space's
+  // folders, and the engine's own code chooses which of their files the draft rests on. The engine writes it in one
+  // call and flags what code can decide (concierge/drafting.py). It comes back as parts and is put up for review
+  // like any result. Nothing here reads a file, chooses a lecture or judges a draft.
+
+  const drafters = (spaceId) => members(spaceId).filter((one) => one.capabilities.includes("text"));
+  function drafterFor(spaceId, agentId = "") {
+    // Who a draft would go to: the one named, else one that runs on a plan and is free, else one on a plan, else the
+    // first that works on text (which the engine then refuses, with why: a draft is written on a plan's model).
+    const all = drafters(spaceId);
+    const busy = (one) => one.paused || state.executions.some((run) => run.agent === one.id && !run.ended);
+    return all.find((one) => one.id === agentId) || all.find((one) => isPlan(one.model) && !busy(one)) || all.find((one) => isPlan(one.model)) || all[0] || null;
+  }
+  const draftsOf = (thing) => state.tasks.filter((one) => one.draft && isAbout(one.about, thing)).reverse();
+  // What a draft is given: what was added for the thing, and the folders of its Space.
+  const draftGiven = (spaceId, thing) => [...materialOf(spaceId, thing).filter((one) => one.kind !== "folder"), ...resourcesIn(spaceId).filter((one) => one.kind === "folder")];
+
+  async function draft(spaceId, thing, { since = "", agentId = "", questions = [] } = {}) {
+    // Start a first draft of one thing, or start its draft again where the last try made none. What the agent is given
+    // for it, in this Space, is said by the page before this is called; it is given here, and taken back if nothing runs.
+    // `since`: the day the one before it of its kind was due, where one is listed. `questions`: the labels of the page's own
+    // questions, where the app's side found them, so the writer answers each by its own number.
+    const given = draftGiven(spaceId, thing);
+    if (!given.some((one) => one.kind !== "folder")) return { ok: false, why: NOTHING_TO_DRAFT_FROM };
+    let made = draftsOf(thing).find((one) => one.space === spaceId && one.status !== "completed" && one.status !== "cancelled") || null;
+    const who = (made && assignee(made.id)) || drafterFor(spaceId, agentId);
+    if (!who) return { ok: false, why: NO_DRAFTER };
+    const tie = membership(spaceId, who.id);
+    const isNew = !made;
+    const mine = [];  // what this start gave the agent to read, to be taken back if nothing runs
+    quietly(() => {
+      if (!made) made = createTask({ space: spaceId, title: thing.title, brief: `A first draft of ${thing.title}${thing.course ? `, for ${thing.course}` : ""}.`, about: thing });
+      const labels = (Array.isArray(questions) ? questions : []).map((one) => String(one || "").slice(0, 24)).filter(Boolean).slice(0, 60);
+      made.draft = { since: String(since || ""), until: dayOfThing(thing), ...(labels.length ? { questions: labels } : {}) };
+      if (!assignee(made.id)) { insert("assignments", { id: fresh(), task: made.id, agent: who.id, assigned: Date.now() }); if (made.status === "created") made.status = "assigned"; }
+      for (const piece of given) {
+        if (tie && !tie.resources.includes(piece.id)) { tie.resources.push(piece.id); mine.push(piece.id); }  // may read it, here only
+        if (!state.attachments.some((each) => each.task === made.id && each.resource === piece.id)) insert("attachments", { id: fresh(), resource: piece.id, task: made.id });
+      }
+    });
+    const started = await startTask(made.id);
+    if (!started.ok) {
+      // Nothing ran: a draft nobody started is not left behind, nor is what it would have read left given.
+      quietly(() => {
+        if (isNew) { state.assignments = state.assignments.filter((each) => each.task !== made.id); state.attachments = state.attachments.filter((each) => each.task !== made.id); state.tasks = state.tasks.filter((item) => item !== made); }
+        if (tie) tie.resources = tie.resources.filter((id) => !mine.includes(id));
+      });
+      return started;
+    }
+    return { ok: true, task: made };
+  }
+
+  function editPart(versionId, at, text) {
+    // The user's own words in a draft. Only the version that waits for them can be changed, and what Noir wrote is kept
+    // as it wrote it: the first change makes a version of the user's own from it, which waits in its place, and later
+    // changes are made to that one. The part is theirs from then on: when the draft is sent back, the engine gives it
+    // back word for word, and what code flagged about Noir's words there no longer applies.
+    const one = artifact(versionId);
+    const words = String(text || "").trim();
+    if (!one || !one.draft || !one.draft.parts[at] || inReview(one.task) !== one) return { ok: false, why: NOT_YOURS_TO_CHANGE };
+    if (!words) return { ok: false, why: "Write the part first. To drop it, tell Noir what to change." };
+    if (words === one.draft.parts[at].answer) return { ok: true, version: one };
+    let mine = one;
+    if (!one.edited) {
+      one.state = "earlier";
+      mine = insert("artifacts", { id: fresh(), space: one.space, task: one.task, agent: "", by: "You", run: "", name: one.name, text: "", sources: one.sources || [], created: Date.now(),
+        state: "review", material: one.material || [], note: "", way: one.way || "", seconds: 0, answer: "", from: one.id, edited: true,
+        draft: { ...one.draft, parts: one.draft.parts.map((part) => ({ ...part })), flags: (one.draft.flags || []).map((flag) => ({ ...flag })) } });
+    }
+    const part = mine.draft.parts[at];
+    Object.assign(part, { answer: words, by: part.by === "you" ? "you" : "changed", unsure: false, why: "" });
+    mine.draft.flags = mine.draft.flags.filter((flag) => flag.part !== part.part);
+    mine.answer = mine.draft.parts.map((each) => each.answer).filter(Boolean).join("\n\n");
+    mine.text = window.noir.giving ? window.noir.giving.draftText(mine.draft) : mine.answer;
+    const what = task(one.task);
+    changed(mine === one ? null : { kind: "task", text: `You changed the draft of “${what ? what.title : one.name}”`, space: one.space, ref: { type: "artifact", id: mine.id } });
+    return { ok: true, version: mine };
   }
 
   function heard(event) {
@@ -833,6 +997,7 @@ window.noir.store = (() => {
         state: how === "finished" ? (what && what.question ? "answer" : "review") : "incomplete", material: event.material || [], note: run.note || "", way: run.way || "", seconds: run.seconds,
         ...(typeof event.answer === "string" ? { answer: event.answer } : {}), ...(event.code_wrote ? { code_wrote: true } : {}), ...(run.sentBack ? { from: run.sentBack } : {}),
         ...(event.parts ? { parts: event.parts } : {}),  // noted part by part: how many parts the engine read it in
+        ...(event.draft ? { draft: event.draft } : {}),  // a first draft: its parts, whose each is, what it rests on, what code flagged
         ...(how === "incomplete" ? { why: run.why, cut_off: run.cut_off } : {}) });
     }
     // A send-back that does not finish puts the version it took back in review, so it is never left earlier and hidden.
@@ -979,7 +1144,7 @@ window.noir.store = (() => {
 
   return {
     CAPABILITIES, EXECUTION, MODELS, isPlan, runsOn, PRIORITIES, RESOURCE_KINDS, SPACE_COLOURS, LIFECYCLE, TASK_STATUS, AGENT_STATUS, SECTIONS, SPANS,
-    AFTER_CANCEL, NOBODY_ASSIGNED, NO_ASKER, questionsIn, askers, ask, spaceFor, courseKey,
+    AFTER_CANCEL, NOBODY_ASSIGNED, NO_ASKER, NOTHING_TO_ANSWER_FROM, NO_DRAFTER, NOTHING_TO_DRAFT_FROM, drafters, drafterFor, draftsOf, draftGiven, draft, editPart, dayOfThing, questionsIn, askers, ask, answererFor, spaceFor, courseKey, aboutThing, isAbout, materialOf, questionsAbout, worksOn, answerers,
     start, on: (listener) => listeners.push(listener), isReady: () => ready, isKept: () => kept, inApp: () => Boolean(api), api: () => api,
     runtime: () => runtime, checkRuntime, canStart, startTask, heard, answerRun, stopRun, approve, sendBack, deleteArtifact, inReview, rewriteOf, sentWith, keptAs,
     RUNS_KEPT, quietly, starter: () => state.starter, setStarter, intro: () => state.intro, setIntro, placeOf, taskState,

@@ -95,7 +95,8 @@ def test_the_sheet_says_who_goes_in_and_what_they_may_read_and_makes_only_what_i
 def test_a_course_space_shows_what_is_due_in_it_and_home_leads_there(played):
     made = played["courseSpaces"]
     panel = made["coursePanel"]
-    assert panel["head"] == "Due in BIO 201" and panel["rows"] == ["Lab report 3Missing", "Quiz 6Not handed in"]
+    # A row's name with what sort of thing it is, and where it stands as a cell of its own (a column, in a wide window).
+    assert panel["head"] == "Due in BIO 201" and panel["rows"] == ["Lab report 3", "Quiz 6Exam"] and panel["stands"] == ["Missing", "Not handed in"]
     assert not any("BIO 201" in sub for sub in panel["subs"])  # in its own Space the course is not said again
     assert [label for label in panel["buttons"] if label] == ["Start on it", "Open"] * 2
     assert made["homeRow"] == ["BIO 201", "Start on it", "Open"] and made["went"][-1].startswith("space/") and made["noPanel"] is True

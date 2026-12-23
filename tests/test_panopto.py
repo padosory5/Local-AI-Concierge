@@ -285,7 +285,8 @@ def test_nothing_is_kept_until_the_browser_comes_back_and_then_the_secrets_are_i
     now = home.state()
     assert now == {"connected": True, "way": "client", "label": "API client", "reads": CATALOG["panopto"].way("client").reads, "states": False, "due": False, "signs_in": True,
                    "gives": True, "shown": {"address": "school.panopto.test", "client": CLIENT_ID}, "since": "2026-12-20T09:30:00Z", "checked": "", "found": "signed in",
-                   "error": "", "count": 0, "pasted": False, "lists": [], "signing": None}
+                   "error": "", "count": 0, "pasted": False, "lists": [], "signing": None,
+                   "window": False, "out": False, "stopped": False, "every": 0, "courses": []}
     # The code was exchanged once, at the user's own Panopto, with the client's ID and secret in the request's body as Panopto's own example sends them.
     (exchange,) = home.door.asked
     assert exchange["method"] == "POST" and exchange["url"] == f"{BASE}/Panopto/oauth2/connect/token"
@@ -639,7 +640,7 @@ def test_panopto_is_never_read_on_a_timer_and_is_no_source_of_what_is_due(signed
     asked = len(home.door.asked)
     told = home.places.check()
     assert home.places.check("panopto") == told and len(home.door.asked) == asked
-    assert told["due"] == {"items": [], "sources": [], "repeats": [], "hidden": []} and home.state()["checked"] == "" and home.state()["error"] == ""
+    assert told["due"] == {"items": [], "undated": [], "standing": [], "sources": [], "repeats": [], "hidden": []} and home.state()["checked"] == "" and home.state()["error"] == ""
 
 
 # ---------------------------------------------------------------- one lecture's captions

@@ -120,7 +120,7 @@ window.noir.courses = (() => {
     const due = window.noir.due;
     const when = due.when(item, Date.now());
     const words = [`${item.title}${item.course ? `, for ${item.course}` : ""}.`, when ? `Due ${when.replace(/^was due /, "")}${due.passed(item, Date.now()) ? ", which has passed" : ""}.` : ""].filter(Boolean).join(" ");
-    window.noir.brief.open({ space: where ? where.id : "", written: words, starts: "due",
+    window.noir.brief.open({ space: where ? where.id : "", written: words, starts: "due", about: item,
       fetch: place ? { key: place.key, name: place.name, what: item.ref || "", gives: Boolean(place.state && place.state.gives), pasted: Boolean(place.pastes) } : null });
   }
 

@@ -1,0 +1,703 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Noir · Readout</title>
+<style>
+@font-face { font-family: "Instrument Serif"; src: url("../../concierge/ui/web/fonts/InstrumentSerif-Regular.woff2"); }
+@font-face { font-family: "Instrument Serif"; font-style: italic; src: url("../../concierge/ui/web/fonts/InstrumentSerif-Italic.woff2"); }
+
+/* The colours and what each one is for:
+   amber  needs you, and nothing else
+   mint   Noir is working on it right now, and nothing else
+   green  a quiet tick for done
+   Every figure is in the same face as the words around it, with digits of one width so columns line up. */
+:root {
+  --bg: #0a101d;
+  --rail: #070c16;
+  --side: #090e1a;
+  --panel: #0e1627;
+  --panel2: #141f36;
+  --field: #0c1423;
+  --line: rgba(176, 196, 236, .13);
+  --line2: rgba(176, 196, 236, .26);
+  --ink: #ece8dc;
+  --ink2: #aab4c5;
+  --ink3: #8e9ab0;
+  --mint: #8df2d0;
+  --done: #6fc5aa;
+  --amber: #ffb24d;
+  --text: "Segoe UI Variable Text", "Segoe UI Variable", "Segoe UI", sans-serif;
+  --display: "Segoe UI Variable Display", "Segoe UI Variable", "Segoe UI", sans-serif;
+}
+* { box-sizing: border-box; }
+html, body { margin: 0; width: 100vw; height: 100vh; overflow: hidden; }
+body { background: var(--bg); color: var(--ink); font: 14px/1.45 var(--text); font-variant-numeric: tabular-nums; -webkit-font-smoothing: antialiased; }
+h1, h2, h3, h4, p, ol, ul, dl, dd { margin: 0; padding: 0; }
+ol, ul { list-style: none; }
+button { font: inherit; color: inherit; cursor: default; }
+b { font-weight: 600; }
+
+/* ---------- the frame: the four tabs at the left, the screen beside them ---------- */
+.app { display: grid; grid-template-columns: 200px minmax(0, 1fr); grid-template-rows: minmax(0, 1fr); width: 100vw; height: 100vh; }
+.rail { background: var(--rail); border-right: 1px solid var(--line); padding-top: 22px; }
+.brand { font: 400 34px/1 "Instrument Serif", Georgia, serif; padding: 0 24px 24px; color: var(--ink); }
+.rail a { display: block; height: 42px; line-height: 42px; padding: 0 22px; border-left: 2px solid transparent; color: var(--ink2); text-decoration: none; font-size: 15px; }
+body.s-home .rail a[href="#home"],
+body.s-assignments .rail a[href="#assignments"],
+body.s-workflow .rail a[href="#workflow"],
+body.s-settings .rail a[href="#settings"] { color: var(--ink); font-weight: 600; border-left-color: var(--ink); background: rgba(236, 232, 220, .06); }
+
+main { min-width: 0; min-height: 0; overflow: hidden; container: main / inline-size; }
+.screen { display: none; width: 100%; height: 100%; }
+body.s-home #home, body.s-assignments #assignments, body.s-workflow #workflow, body.s-settings #settings { display: grid; }
+
+/* ---------- the small parts every screen shares ---------- */
+.defs { position: absolute; width: 0; height: 0; }
+.hd { font: 650 15px/1 var(--text); color: var(--ink); }
+.lab { font: 600 13px/1 var(--text); letter-spacing: .05em; text-transform: uppercase; color: var(--ink3); }
+.led { flex: none; display: inline-block; width: 9px; height: 9px; border-radius: 50%; }
+.led.done { background: var(--done); opacity: .75; }
+.led.work { background: var(--mint); box-shadow: 0 0 0 3px rgba(141, 242, 208, .16); }
+.led.wait { border: 1.5px solid var(--ink3); }
+.led.you { background: var(--amber); }
+.tick { flex: none; width: 12px; height: 12px; color: var(--done); }
+.tag { display: inline-block; margin-left: 9px; padding: 2px 7px 3px; border: 1px solid var(--line2); border-radius: 3px; font: 600 13px/1.1 var(--text); color: var(--ink2); vertical-align: 1px; }
+.btn { height: 34px; padding: 0 16px; border: 1px solid var(--line2); background: transparent; color: var(--ink); border-radius: 5px; font: 500 14px/1 var(--text); white-space: nowrap; }
+.btn.main { height: 42px; padding: 0 28px; border: 0; background: var(--ink); color: #0a101d; font-weight: 650; font-size: 15px; }
+.btn.call { border-color: rgba(255, 178, 77, .75); color: var(--amber); font-weight: 600; min-width: 112px; height: 36px; }
+/* One button a screen is the main one, and Hand it in looks the same wherever it is. */
+.btn.call.fill, .acts-col .btn.main { background: var(--amber); border: 1px solid var(--amber); color: #0a101d; }
+.ask { display: flex; align-items: center; height: 48px; padding: 0 18px; background: var(--field); border: 1px solid var(--line2); border-radius: 6px; color: var(--ink3); font-size: 15px; }
+
+/* ---------- Home ---------- */
+#home { grid-template-rows: auto auto minmax(0, 1fr) auto; padding: 26px 32px 24px; }
+.h-top { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: baseline; gap: 4px 24px; }
+.h-top .day { font-size: 15px; color: var(--ink2); }
+.h-top .read { font-size: 13px; color: var(--ink3); }
+.h-say { margin: 12px 0 24px; font: 400 28px/1.25 var(--display); color: var(--ink2); letter-spacing: -.005em; }
+.h-say strong { font-weight: 650; color: var(--ink); }
+.h-say em { font-style: normal; color: var(--amber); }
+.h-grid { display: grid; grid-template-columns: minmax(0, 1fr) 380px; grid-template-rows: auto minmax(0, 1fr); column-gap: 40px; row-gap: 26px; min-height: 0; }
+
+/* Needs you and New since yesterday share one set of lines: a head, then three rows of one height. */
+.needs { display: grid; grid-template-rows: 46px repeat(3, 1fr); border: 1px solid rgba(255, 178, 77, .5); border-left: 4px solid var(--amber); border-radius: 6px; background: rgba(255, 178, 77, .07); padding: 0 20px 2px; }
+.needs .hd { align-self: center; color: var(--amber); }
+.need { display: grid; grid-template-columns: 9px minmax(0, 1fr) auto; column-gap: 14px; align-items: center; padding: 17px 0; border-top: 1px solid rgba(255, 178, 77, .2); }
+.need h3 { font: 600 17px/1.3 var(--text); color: var(--ink); }
+.need p { margin-top: 3px; font-size: 13.5px; color: var(--ink2); }
+
+.news { display: grid; grid-template-rows: 47px repeat(3, minmax(0, 1fr)); padding-bottom: 3px; min-height: 0; }
+.news .hd { align-self: center; }
+.news .item { display: flex; flex-direction: column; justify-content: center; border-top: 1px solid var(--line); min-height: 0; }
+.news .hd + .item { border-top-color: var(--line2); }
+.news h4 { font: 600 14.5px/1.3 var(--text); color: var(--ink); }
+.news p { margin-top: 3px; font-size: 13.5px; color: var(--ink2); }
+.news p b { color: var(--ink); }
+
+.block { display: flex; flex-direction: column; min-height: 0; }
+.block > .hd { padding-bottom: 13px; border-bottom: 1px solid var(--line2); }
+.week .rows { flex: 1; display: grid; grid-template-rows: 36px repeat(5, minmax(0, 1fr)); min-height: 0; }
+.wk { display: grid; grid-template-columns: 118px minmax(0, 1fr) 96px 78px 200px; align-items: center; border-bottom: 1px solid var(--line); font-size: 14.5px; min-height: 0; }
+.wk:last-child { border-bottom: 0; }
+.wk.head { font: 600 13px/1 var(--text); letter-spacing: .05em; text-transform: uppercase; color: var(--ink3); }
+.wk .when { display: grid; grid-template-columns: 52px auto; justify-content: start; color: var(--ink2); }
+.wk .when b { font-weight: 500; color: var(--ink); }
+.wk .what { min-width: 0; padding-right: 12px; font-weight: 600; color: var(--ink); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.wk .course { color: var(--ink2); white-space: nowrap; }
+.wk .worth { text-align: right; padding-right: 28px; color: var(--ink); }
+.wk .where { display: flex; align-items: center; gap: 9px; color: var(--ink2); white-space: nowrap; }
+.wk .where i { flex: none; width: 9px; }
+.wk.head .course, .wk.head .worth, .wk.head .where { color: var(--ink3); }
+
+.stand .rows { flex: 1; display: grid; grid-template-rows: repeat(3, minmax(0, 1fr)); min-height: 0; }
+.stand .row { display: grid; grid-template-columns: minmax(0, 1fr) auto 34px; column-gap: 14px; align-items: baseline; align-content: center; min-height: 0; }
+.stand .course { font: 600 15px/1 var(--text); color: var(--ink); }
+.stand .pct { font: 600 22px/1 var(--display); color: var(--ink); }
+.stand .grade { font: 600 15px/1 var(--text); color: var(--ink2); text-align: right; }
+.stand .meter { grid-column: 1 / -1; height: 3px; margin-top: 13px; background: var(--line); border-radius: 2px; }
+.stand .meter i { display: block; height: 100%; border-radius: 2px; background: var(--ink2); }
+.stand .m914 { width: 91.4%; }
+.stand .m880 { width: 88%; }
+.stand .m935 { width: 93.5%; }
+.stand .small { padding-top: 13px; border-top: 1px solid var(--line); font-size: 13px; line-height: 1.3; color: var(--ink3); }
+#home > .ask { margin-top: 22px; }
+
+/* ---------- Assignments ---------- */
+#assignments { grid-template-columns: 304px minmax(0, 1fr); }
+.a-list { border-right: 1px solid var(--line); background: var(--side); padding-top: 24px; min-height: 0; overflow: hidden; }
+.a-group { padding-bottom: 12px; margin-bottom: 22px; border-bottom: 1px solid var(--line); }
+.a-group:last-child { border-bottom: 0; margin-bottom: 0; }
+.course-head { display: flex; justify-content: space-between; align-items: baseline; padding: 0 22px 0 24px; }
+.course-head h2 { font: 700 16px/1 var(--text); letter-spacing: .01em; color: var(--ink); }
+.course-head .std { font-size: 14px; line-height: 1; color: var(--ink2); }
+.course-head .std b { margin-left: 8px; color: var(--ink); }
+.about { display: inline-block; margin: 9px 0 8px 24px; font-size: 13px; color: var(--ink3); text-decoration: underline; text-decoration-color: rgba(142, 154, 176, .5); text-underline-offset: 3px; }
+.a-row { display: grid; grid-template-columns: minmax(0, 1fr) auto; column-gap: 10px; align-items: center; height: 53px; padding: 0 22px; border-left: 2px solid transparent; }
+.a-row .name { font: 500 14.5px/1.25 var(--text); color: var(--ink); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.a-row .st { display: flex; align-items: center; gap: 7px; margin-top: 2px; font-size: 13px; line-height: 1.3; color: var(--ink2); }
+.a-row .st .led { width: 7px; height: 7px; box-shadow: 0 0 0 2px rgba(141, 242, 208, .16); }
+.a-row .when { font-size: 13.5px; color: var(--ink2); text-align: right; white-space: nowrap; }
+.a-row .when.score { color: var(--ink); font-weight: 600; }
+.a-row.open { background: rgba(236, 232, 220, .075); border-left-color: var(--ink); }
+.a-row.open .name { font-weight: 650; }
+.a-row.open .when { color: var(--ink); }
+
+.a-open { display: grid; grid-template-rows: auto auto auto minmax(0, 1fr) auto; padding: 24px 32px 24px; min-width: 0; min-height: 0; }
+.a-open h1 { font: 650 28px/1.15 var(--display); letter-spacing: -.01em; }
+.fields { display: grid; grid-template-columns: 140px 200px minmax(0, 1fr) 240px; margin-top: 14px; border-top: 1px solid var(--line); border-bottom: 1px solid var(--line); }
+.fields > div { min-width: 0; padding: 12px 16px; border-left: 1px solid var(--line); }
+.fields > div:first-child { border-left: 0; padding-left: 0; }
+.fields .val { margin-top: 8px; font-size: 15px; line-height: 1.35; color: var(--ink); white-space: nowrap; }
+.fields .val small { font-size: 13.5px; color: var(--ink2); }
+.rule { display: flex; flex-wrap: wrap; align-items: baseline; gap: 6px 10px; margin-top: 13px; font-size: 13.5px; color: var(--ink2); }
+.rule q { color: var(--ink); quotes: "“" "”"; }
+.rule .gap { flex: none; width: 22px; }
+.rule .level { font: 600 13.5px/1 var(--text); color: var(--ink); border: 1px solid var(--line2); border-radius: 4px; padding: 5px 10px; }
+
+/* The draft, and at its foot the one way to change it. */
+.sheet { display: flex; flex-direction: column; margin-top: 16px; min-height: 0; background: var(--panel); border: 1px solid var(--line2); border-radius: 6px; overflow: hidden; }
+.sheet-head { flex: none; display: flex; justify-content: space-between; align-items: flex-end; height: 46px; padding: 0 20px; border-bottom: 1px solid var(--line2); }
+.tabs { display: flex; gap: 28px; }
+.tabs span { display: inline-block; padding: 0 1px 13px; font: 500 14.5px/1 var(--text); color: var(--ink3); border-bottom: 2px solid transparent; margin-bottom: -1px; white-space: nowrap; }
+.tabs span.on { color: var(--ink); font-weight: 650; border-bottom-color: var(--ink); }
+.sheet-head .ver { padding-bottom: 15px; font-size: 13.5px; line-height: 1; color: var(--ink2); white-space: nowrap; }
+.part { display: grid; grid-template-columns: 104px minmax(0, 1fr); align-items: center; min-height: 0; padding: 0 20px; border-top: 1px solid var(--line); }
+.sheet-head + .part { border-top: 0; }
+.part.full { flex: 5 1 0; }
+.part.full.long { flex: 6.6 1 0; }
+.part.folded { flex: none; height: 40px; }
+.part .no { display: flex; flex-direction: column; align-items: flex-start; gap: 8px; }
+.part.folded .no { grid-column: 1 / -1; flex-direction: row; align-items: center; gap: 0; }
+.part.folded .no b { width: 104px; }
+.part .no b { font: 600 14px/1 var(--text); color: var(--ink2); }
+.sure { display: inline-flex; align-items: center; gap: 6px; font: 500 13px/1 var(--text); color: var(--ink3); }
+.unsure-mark { font: 650 13px/1 var(--text); color: var(--amber); border: 1px solid rgba(255, 178, 77, .7); border-radius: 3px; padding: 4px 7px 5px; }
+.part .says { font: 400 16.5px/1.45 var(--text); color: #f6f2e8; }
+.part .from { margin-top: 4px; font-size: 13px; color: var(--ink3); }
+.part.unsure { background: rgba(255, 178, 77, .07); box-shadow: inset 3px 0 0 var(--amber); }
+.part.unsure .no b { color: var(--ink); }
+.sheet-foot { flex: none; padding: 12px 20px 16px; border-top: 1px solid var(--line2); background: rgba(4, 8, 15, .45); }
+.picked { font-size: 13.5px; color: var(--ink2); }
+.sheet-foot .ask { margin-top: 10px; height: 42px; font-size: 14.5px; }
+
+.band { display: grid; grid-template-columns: minmax(0, 1fr) 452px; column-gap: 40px; align-items: start; margin-top: 18px; }
+.talk .hd { margin-bottom: 12px; }
+.said { display: grid; grid-template-columns: 46px minmax(0, 1fr); column-gap: 8px; align-items: baseline; }
+.said + .said { margin-top: 6px; }
+.said .who { font: 600 13px/1.5 var(--text); color: var(--ink3); }
+.said p { font-size: 14px; line-height: 1.5; color: var(--ink); }
+.said.you p { color: var(--ink2); }
+.said .src { display: block; margin-top: 2px; font-size: 13px; color: var(--ink3); }
+.said .src u { color: var(--ink2); text-decoration-color: var(--line2); text-underline-offset: 3px; }
+.acts-col { display: grid; grid-template-columns: 1fr 1.4fr; column-gap: 10px; row-gap: 10px; }
+.acts-col .btn { height: 42px; }
+.acts-col .fine { grid-column: 1 / -1; font-size: 13px; line-height: 1.45; color: var(--ink3); }
+
+/* ---------- Workflow ---------- */
+#workflow { grid-template-rows: auto minmax(0, 1fr); }
+.w-top { padding: 22px 32px 20px; border-bottom: 1px solid var(--line); }
+.w-top .ask { height: 52px; }
+.w-top .eg { margin-left: auto; padding-left: 20px; font-size: 13.5px; color: var(--ink3); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.w-body { display: grid; grid-template-columns: 304px minmax(0, 1fr); min-height: 0; }
+.jobs { border-right: 1px solid var(--line); background: var(--side); padding-top: 22px; min-height: 0; overflow: hidden; }
+.jobs > .hd { padding: 0 24px 15px; }
+.job { padding: 15px 20px 16px 22px; border-left: 2px solid transparent; border-top: 1px solid var(--line); }
+.job h4 { font: 600 15px/1.3 var(--text); color: var(--ink); }
+.job p { margin-top: 2px; font-size: 13.5px; line-height: 1.45; color: var(--ink2); }
+.job .st { display: flex; align-items: center; gap: 8px; margin-top: 7px; }
+.job .st .led { margin: 0 1.5px; }
+.job .st.work { color: var(--ink); }
+.job .st.you { color: var(--amber); font-weight: 600; }
+.job .sum { margin-top: 7px; font-size: 13px; color: var(--ink3); }
+.job.open { background: rgba(236, 232, 220, .075); border-left-color: var(--ink); }
+.job:last-child { border-bottom: 1px solid var(--line); }
+
+.w-open { display: flex; flex-direction: column; padding: 22px 32px 22px 26px; min-width: 0; min-height: 0; }
+.w-head { flex: none; display: flex; flex-wrap: wrap; align-items: baseline; gap: 4px 16px; margin-bottom: 10px; }
+.w-head h1 { font: 650 26px/1.15 var(--display); letter-spacing: -.01em; }
+.w-head .meta { font-size: 14px; color: var(--ink2); }
+.rack { flex: 1; min-height: 0; display: grid; grid-template-rows: minmax(0, 1fr) minmax(0, 1fr) minmax(0, 1.16fr) minmax(0, 1fr) 64px; }
+.step { display: grid; grid-template-columns: 30px minmax(0, 1fr); min-height: 0; }
+.path { position: relative; }
+.path .led { position: absolute; left: 6px; top: calc(50% - 5px); width: 10px; height: 10px; }
+.path::before, .path::after { content: ""; position: absolute; left: 10.5px; width: 1px; background: var(--ink3); opacity: .7; }
+.path::before { top: 0; height: calc(50% - 12px); }
+.path::after { top: calc(50% + 12px); bottom: 0; }
+.step:first-child .path::before { display: none; }
+.step.work .path::after, .step.wait .path::before, .step.wait .path::after, .step.then .path::before { background: repeating-linear-gradient(to bottom, var(--ink3) 0 2px, transparent 2px 6px); }
+/* The one thing that moves: the lamp of the step that is working breathes slowly. */
+@keyframes breathe { 0%, 100% { box-shadow: 0 0 0 3px rgba(141, 242, 208, .18); } 50% { box-shadow: 0 0 0 6px rgba(141, 242, 208, .08); } }
+.step.work .path .led { animation: breathe 2.8s ease-in-out infinite; }
+@media (prefers-reduced-motion: reduce) { .step.work .path .led { animation: none; } }
+
+/* A step is a plain row. Only the one that is working is a lit card. */
+.unit { display: grid; grid-template-columns: 112px 164px minmax(0, 1fr) auto; align-items: center; min-height: 0; padding-right: 20px; border: 1px solid transparent; border-radius: 6px; }
+.unit .seat { display: grid; place-items: center; }
+.unit .who h3 { font: 650 17px/1.2 var(--display); color: var(--ink); }
+.unit .who .role { margin-top: 4px; font-size: 13.5px; color: var(--ink2); }
+.unit .did p { padding-right: 18px; font-size: 14.5px; line-height: 1.45; color: var(--ink2); text-wrap: balance; }
+.unit .did small { display: block; margin-top: 4px; font-size: 13px; color: var(--ink3); }
+.unit .did p + small { margin-top: 4px; }
+.unit .state { display: flex; align-items: center; justify-content: flex-end; gap: 8px; min-width: 156px; font-size: 14px; color: var(--ink2); white-space: nowrap; }
+.unit .state b { color: var(--ink); }
+.step.work .unit { margin: 6px 0; background: var(--panel2); border-color: rgba(141, 242, 208, .42); }
+.step.work .unit .did p { font-size: 16px; font-weight: 500; color: var(--ink); }
+.step.work .unit .did small { color: var(--ink2); }
+.step.work .unit .state { color: var(--ink); font-weight: 600; }
+.step.wait .unit .who h3 { color: var(--ink2); }
+.step.wait .unit .who .role { color: var(--ink3); }
+.step.wait .unit .seat span { opacity: .55; }
+.step.wait .unit .state { color: var(--ink3); }
+.step.then .path .led { top: calc(50% - 1px); }
+.step.then .path::before { height: calc(50% - 8px); }
+.step.then .path::after { display: none; }
+.step.then .unit { grid-template-columns: 112px minmax(0, 1fr) auto; margin-top: 8px; border: 1px dashed var(--line2); }
+.step.then .unit .then-word { text-align: center; font-size: 13.5px; color: var(--ink3); }
+.step.then .unit b { font: 500 14.5px/1 var(--text); color: var(--ink2); }
+.step.then .unit small { font-size: 13.5px; color: var(--ink3); }
+.facts { flex: none; display: flex; align-items: center; gap: 12px; margin-top: 16px; padding-top: 16px; border-top: 1px solid var(--line); font-size: 14.5px; color: var(--ink2); }
+.facts b { color: var(--ink); }
+.facts .btn { margin-left: auto; height: 38px; padding: 0 20px; display: flex; align-items: center; gap: 10px; font-weight: 600; }
+.facts .btn i { width: 9px; height: 9px; background: var(--ink); border-radius: 1px; }
+
+/* ---------- Settings ---------- */
+#settings { grid-template-rows: auto minmax(0, 1fr) auto; padding: 26px 40px 24px; }
+#settings h1 { font: 650 26px/1.15 var(--display); letter-spacing: -.01em; margin-bottom: 18px; }
+.sets { display: grid; grid-template-rows: 1.32fr 1.18fr .92fr 1.5fr .72fr; border-top: 1px solid var(--line2); min-height: 0; }
+/* Each section's name, its first line and its button sit on one line. */
+.set { display: grid; grid-template-columns: 240px minmax(0, 1fr) auto; column-gap: 24px; align-content: center; align-items: start; min-height: 0; border-bottom: 1px solid var(--line); }
+.set > h2 { font: 650 16px/22px var(--text); color: var(--ink); }
+.set > h2 small { display: block; font: 400 13.5px/20px var(--text); color: var(--ink3); }
+.set .body { min-width: 0; font-size: 14.5px; line-height: 22px; color: var(--ink); }
+.set .body p + ul, .set .body ul + p { margin-top: 10px; }
+.set .small { font-size: 13px; color: var(--ink3); }
+.set .acts { display: flex; gap: 10px; margin-top: -6px; }
+.sites { display: flex; flex-wrap: wrap; align-items: center; gap: 6px 28px; }
+.sites li { display: flex; align-items: center; gap: 8px; white-space: nowrap; }
+.sites .needs-you { color: var(--amber); font-weight: 600; }
+.kv { display: grid; grid-template-columns: 190px minmax(0, 1fr); row-gap: 7px; }
+.kv dt { color: var(--ink2); }
+.set.lv > h2 { margin-top: 5px; }
+.levels { grid-column: 2 / 4; display: grid; row-gap: 10px; }
+.level-row { display: grid; grid-template-columns: 96px 340px minmax(0, 1fr); column-gap: 20px; align-items: center; }
+.level-row .code { font: 600 14.5px/1 var(--text); color: var(--ink); }
+.switch3 { display: grid; grid-template-columns: 1fr 1.3fr 1fr; height: 32px; border: 1px solid var(--line2); border-radius: 5px; overflow: hidden; background: var(--field); }
+.switch3 span { display: grid; place-items: center; font-size: 13.5px; line-height: 1; color: var(--ink3); border-left: 1px solid var(--line); white-space: nowrap; }
+.switch3 span:first-child { border-left: 0; }
+.switch3 span.on { background: var(--ink); color: #0a101d; font-weight: 650; border-left-color: transparent; }
+.switch3 span.on + span { border-left-color: transparent; }
+.level-row .syl { font-size: 13.5px; line-height: 1.4; color: var(--ink2); }
+.level-row .syl q { color: var(--ink); quotes: "“" "”"; }
+.toggles { display: flex; flex-wrap: wrap; gap: 8px 52px; }
+.toggles span { display: flex; align-items: center; gap: 12px; }
+/* On is a filled track with the knob at the right, so it shows without reading the word. */
+.toggles i { position: relative; flex: none; width: 36px; height: 20px; border-radius: 10px; background: var(--ink); }
+.toggles i::after { content: ""; position: absolute; right: 3px; top: 3px; width: 14px; height: 14px; border-radius: 50%; background: #0a101d; }
+.toggles b { margin-left: -4px; font: 500 13.5px/1 var(--text); color: var(--ink2); }
+.last { padding-top: 16px; font-size: 13px; color: var(--ink3); }
+.last u { text-decoration-color: rgba(142, 154, 176, .5); text-underline-offset: 3px; }
+
+/* ---------- a narrower window: the same screens, closer together ---------- */
+@container main (max-width: 1020px) {
+  #home { padding: 22px 24px 20px; }
+  .h-say { margin: 10px 0 18px; font-size: 23px; }
+  .h-grid { grid-template-columns: minmax(0, 1fr) 236px; column-gap: 26px; row-gap: 22px; }
+  .needs { padding: 0 16px 2px; }
+  .need h3 { font-size: 15.5px; }
+  .btn.call { min-width: 96px; }
+  .wk { grid-template-columns: 90px minmax(0, 1fr) 70px 56px 132px; font-size: 14px; }
+  .wk.head { letter-spacing: 0; }
+  .wk .when { grid-template-columns: 44px auto; }
+  .wk .worth { padding-right: 10px; }
+  .wk .where { gap: 7px; font-size: 13.5px; }
+  .wk .where i { width: 7px; height: 7px; }
+  .stand .pct { font-size: 19px; }
+
+  #assignments { grid-template-columns: 244px minmax(0, 1fr); }
+  .course-head { padding: 0 14px 0 16px; }
+  .about { margin-left: 16px; }
+  .a-row { padding: 0 14px; }
+  .a-open { padding: 20px 22px; }
+  .fields { grid-template-columns: 1fr 1fr; }
+  .fields > div:nth-child(n+3) { border-top: 1px solid var(--line); }
+  .fields > div:nth-child(3) { border-left: 0; padding-left: 0; }
+  .fields .val { white-space: normal; }
+  .rule .gap { display: none; }
+  .sheet-head .ver { display: none; }
+  .part { grid-template-columns: 84px minmax(0, 1fr); padding: 0 14px; }
+  .part.folded .no b { width: 84px; }
+  .part .says { font-size: 15px; line-height: 1.4; }
+  .sheet-foot { padding: 10px 14px 12px; }
+  .band { grid-template-columns: minmax(0, 1fr) 236px; column-gap: 22px; }
+  .acts-col { grid-template-columns: 1fr; }
+  .acts-col .btn.main { grid-row: 1; }
+
+  .w-top { padding: 18px 24px; }
+  .w-top .eg { display: none; }
+  .w-body { grid-template-columns: 236px minmax(0, 1fr); }
+  .jobs > .hd { padding-left: 18px; }
+  .job { padding-left: 16px; padding-right: 12px; }
+  .w-open { padding: 18px 22px 18px 14px; }
+  .step:not(.then) .unit { grid-template-columns: 78px minmax(0, 1fr) auto; grid-template-areas: "seat who state" "seat did did"; align-content: center; row-gap: 6px; padding-right: 12px; }
+  .step:not(.then) .unit .seat { grid-area: seat; }
+  .step:not(.then) .unit .who { grid-area: who; }
+  .step:not(.then) .unit .did { grid-area: did; }
+  .step:not(.then) .unit .state { grid-area: state; min-width: 0; }
+  .unit .who .role { display: inline; }
+  .unit .face { --s: 1.5 !important; }
+  .step.then .unit { grid-template-columns: 78px minmax(0, 1fr) auto; padding-right: 12px; }
+  .facts { flex-wrap: wrap; row-gap: 10px; }
+
+  #settings { padding: 22px 24px 20px; }
+  .sets { grid-template-rows: 1.5fr 1.1fr 1.15fr 2fr .7fr; }
+  .switch3 { max-width: 340px; }
+  .set { grid-template-columns: 150px minmax(0, 1fr); column-gap: 18px; }
+  .set .acts { grid-column: 2; margin-top: 10px; }
+  .set .acts:empty { display: none; }
+  .levels { grid-column: 2; }
+  .level-row { grid-template-columns: 76px minmax(0, 1fr); column-gap: 14px; row-gap: 4px; }
+  .level-row .syl { grid-column: 2; }
+  .kv { grid-template-columns: 158px minmax(0, 1fr); }
+  .toggles { column-gap: 30px; }
+}
+</style>
+</head>
+<body class="s-home">
+<script>
+(function () {
+  var screens = ["home", "assignments", "workflow", "settings"];
+  function show() {
+    var name = (location.hash || "").replace("#", "");
+    if (screens.indexOf(name) < 0) name = "home";
+    document.body.className = "s-" + name;
+  }
+  show();
+  window.addEventListener("hashchange", show);
+})();
+</script>
+
+<svg class="defs" aria-hidden="true"><symbol id="tick" viewBox="0 0 12 12"><path d="M2 6.4l2.9 2.9L10 3.4" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></symbol></svg>
+
+<div class="app">
+  <nav class="rail">
+    <div class="brand">Noir</div>
+    <a href="#home">Home</a>
+    <a href="#assignments">Assignments</a>
+    <a href="#workflow">Workflow</a>
+    <a href="#settings">Settings</a>
+  </nav>
+
+  <main>
+
+    <!-- ====================== Home ====================== -->
+    <section class="screen" id="home">
+      <header class="h-top">
+        <div class="day">Tuesday 12 January · week 2 of winter quarter</div>
+        <div class="read">Canvas read 14:05 · next 14:35</div>
+      </header>
+
+      <p class="h-say"><strong><em>3</em> things need you.</strong> 5 due this week, 1 of them a quiz. Nothing is overdue.</p>
+
+      <div class="h-grid">
+        <section class="needs">
+          <h2 class="hd">Needs you</h2>
+          <div class="need">
+            <i class="led you"></i>
+            <div>
+              <h3>Problem set 2 is ready to look at</h3>
+              <p>CIVE 310 · due Thu 23:59 · 4% of your grade</p>
+            </div>
+            <button class="btn call">Open</button>
+          </div>
+          <div class="need">
+            <i class="led you"></i>
+            <div>
+              <h3>Reading response 2 is finished. Hand it in by today 23:59</h3>
+              <p>ENGL 110</p>
+            </div>
+            <button class="btn call fill">Hand it in</button>
+          </div>
+          <div class="need">
+            <i class="led you"></i>
+            <div>
+              <h3>Pearson MyLab wants you to sign in</h3>
+              <p>MATH 240’s homework is there</p>
+            </div>
+            <button class="btn call">Sign in</button>
+          </div>
+        </section>
+
+        <section class="news">
+          <h2 class="hd">New since yesterday</h2>
+          <div class="item"><h4>Lab 2 was posted</h4><p>CIVE 310 · Noir is preparing it</p></div>
+          <div class="item"><h4>Grade posted: Quiz 1</h4><p>MATH 240 · <b>18 / 20</b></p></div>
+          <div class="item"><h4>Midterm 1 moved to Fri 5 Feb</h4><p>MATH 240</p></div>
+        </section>
+
+        <section class="week block">
+          <h2 class="hd">This week</h2>
+          <div class="rows">
+            <div class="wk head"><span>When</span><span>What</span><span class="course">Course</span><span class="worth">Worth</span><span class="where"><i></i>Where it stands</span></div>
+            <div class="wk"><span class="when"><b>Today</b><span>23:59</span></span><span class="what">Reading response 2</span><span class="course">ENGL 110</span><span class="worth">2%</span><span class="where"><i></i>Ready to hand in</span></div>
+            <div class="wk"><span class="when"><b>Wed</b><span>17:00</span></span><span class="what">Homework 3</span><span class="course">MATH 240</span><span class="worth">1.5%</span><span class="where"><i></i>Do it on Pearson</span></div>
+            <div class="wk"><span class="when"><b>Thu</b><span>23:59</span></span><span class="what">Problem set 2</span><span class="course">CIVE 310</span><span class="worth">4%</span><span class="where"><i></i>Draft ready</span></div>
+            <div class="wk"><span class="when"><b>Fri</b><span>14:00</span></span><span class="what">Quiz 2<span class="tag">Quiz</span></span><span class="course">MATH 240</span><span class="worth">3%</span><span class="where"><i></i>Study guide ready</span></div>
+            <div class="wk"><span class="when"><b>Sun</b><span>23:59</span></span><span class="what">Lab 2</span><span class="course">CIVE 310</span><span class="worth">5%</span><span class="where"><i class="led work"></i>Being prepared</span></div>
+          </div>
+        </section>
+
+        <section class="stand block">
+          <h2 class="hd">Where you stand</h2>
+          <div class="rows">
+            <div class="row"><span class="course">CIVE 310</span><span class="pct">91.4%</span><span class="grade">A-</span><span class="meter"><i class="m914"></i></span></div>
+            <div class="row"><span class="course">ENGL 110</span><span class="pct">88.0%</span><span class="grade">B+</span><span class="meter"><i class="m880"></i></span></div>
+            <div class="row"><span class="course">MATH 240</span><span class="pct">93.5%</span><span class="grade">A</span><span class="meter"><i class="m935"></i></span></div>
+          </div>
+          <p class="small">by each course’s own scale · from Canvas 14:05</p>
+        </section>
+      </div>
+
+      <div class="ask">Ask Noir anything about your courses</div>
+    </section>
+
+    <!-- ====================== Assignments ====================== -->
+    <section class="screen" id="assignments">
+      <aside class="a-list">
+        <div class="a-group">
+          <div class="course-head"><h2>CIVE 310</h2><span class="std">91.4%<b>A-</b></span></div>
+          <a class="about">About this course</a>
+          <div class="a-row open"><div><div class="name">Problem set 2</div><div class="st">Draft ready</div></div><div class="when">Thu 23:59</div></div>
+          <div class="a-row"><div><div class="name">Lab 2</div><div class="st"><i class="led work"></i>Being prepared</div></div><div class="when">Sun 23:59</div></div>
+          <div class="a-row"><div><div class="name">Midterm 1</div><div class="st">Exam</div></div><div class="when">Fri 5 Feb</div></div>
+          <div class="a-row"><div><div class="name">Problem set 1</div><div class="st">Handed in</div></div><div class="when score">47 / 50</div></div>
+        </div>
+        <div class="a-group">
+          <div class="course-head"><h2>ENGL 110</h2><span class="std">88.0%<b>B+</b></span></div>
+          <a class="about">About this course</a>
+          <div class="a-row"><div><div class="name">Reading response 2</div><div class="st">Ready to hand in</div></div><div class="when">Today 23:59</div></div>
+          <div class="a-row"><div><div class="name">Essay 1</div><div class="st">Not started</div></div><div class="when">Mon 25 Jan</div></div>
+        </div>
+        <div class="a-group">
+          <div class="course-head"><h2>MATH 240</h2><span class="std">93.5%<b>A</b></span></div>
+          <a class="about">About this course</a>
+          <div class="a-row"><div><div class="name">Homework 3</div><div class="st">On Pearson</div></div><div class="when">Wed 17:00</div></div>
+          <div class="a-row"><div><div class="name">Quiz 2</div><div class="st">Quiz</div></div><div class="when">Fri 14:00</div></div>
+          <div class="a-row"><div><div class="name">Quiz 1</div></div><div class="when score">18 / 20</div></div>
+        </div>
+      </aside>
+
+      <section class="a-open">
+        <h1>Problem set 2</h1>
+        <div class="fields">
+          <div><div class="lab">Course</div><div class="val">CIVE 310</div></div>
+          <div><div class="lab">Due</div><div class="val">Thu 14 Jan, 23:59</div></div>
+          <div><div class="lab">Worth</div><div class="val">4% <small>(homework is 30% of the grade)</small></div></div>
+          <div><div class="lab">Hand in</div><div class="val">on Gradescope, one PDF</div></div>
+        </div>
+        <div class="rule">
+          <span>The course’s rule on AI, from the syllabus:</span><q>Allowed if you say how you used it.</q>
+          <span class="gap"></span>
+          <span>Noir’s level here:</span><span class="level">Draft it</span>
+        </div>
+
+        <div class="sheet">
+          <div class="sheet-head">
+            <div class="tabs"><span>What it asks</span><span class="on">Draft</span></div>
+            <div class="ver">Version 3 · five parts · you edited version 2</div>
+          </div>
+          <div class="part full">
+            <div class="no"><b>Part 1</b><span class="sure"><svg class="tick"><use href="#tick"/></svg>Sure</span></div>
+            <div><p class="says">Average day demand is 18,000 m³.</p><p class="from">from Lecture 9 and the problem’s table</p></div>
+          </div>
+          <div class="part full">
+            <div class="no"><b>Part 2</b><span class="sure"><svg class="tick"><use href="#tick"/></svg>Sure</span></div>
+            <div><p class="says">Equalising storage is 22% of that: 0.22 × 18,000 = 3,960 m³.</p><p class="from">from Lecture 9</p></div>
+          </div>
+          <div class="part folded">
+            <div class="no"><b>Part 3</b><span class="sure"><svg class="tick"><use href="#tick"/></svg>Sure</span></div>
+          </div>
+          <div class="part full long unsure">
+            <div class="no"><b>Part 4</b><span class="unsure-mark">Unsure</span></div>
+            <div><p class="says">The lecture sized this on the average day. The problem says peak day. Check which one your instructor means.</p><p class="from">from Lecture 10</p></div>
+          </div>
+          <div class="part folded">
+            <div class="no"><b>Part 5</b><span class="sure"><svg class="tick"><use href="#tick"/></svg>Sure</span></div>
+          </div>
+          <div class="sheet-foot">
+            <p class="picked">You changed 3 sentences in version 2. Noir picked up: shorter sentences, units after every number.</p>
+            <div class="ask">Tell Noir what to change</div>
+          </div>
+        </div>
+
+        <div class="band">
+          <div class="talk">
+            <h2 class="hd">Ask about it</h2>
+            <div class="said you"><span class="who">You</span><p>why 22 percent in part 2?</p></div>
+            <div class="said"><span class="who">Noir</span><p>Lecture 9 sizes equalising storage as 22% of the average day’s demand.<span class="src">source: <u>Lecture 9</u></span></p></div>
+          </div>
+          <div class="acts-col">
+            <button class="btn">Keep as a file</button>
+            <button class="btn main">Hand it in</button>
+            <p class="fine">Opens Gradescope in your browser with the file ready. You press Submit.</p>
+          </div>
+        </div>
+      </section>
+    </section>
+
+    <!-- ====================== Workflow ====================== -->
+    <section class="screen" id="workflow">
+      <div class="w-top">
+        <div class="ask"><span>Ask Noir to do something</span><span class="eg">for example: “Make flashcards for MATH 240, week 2”</span></div>
+      </div>
+      <div class="w-body">
+        <aside class="jobs">
+          <h2 class="hd">Jobs</h2>
+          <div class="job open">
+            <h4>Preparing Lab 2</h4><p>CIVE 310</p>
+            <p class="st work"><i class="led work"></i>Working, started 14:06</p>
+          </div>
+          <div class="job">
+            <h4>Problem set 2</h4><p>CIVE 310</p>
+            <p class="st you"><i class="led you"></i>Ready for you, 11:40</p>
+          </div>
+          <div class="job">
+            <h4>Study guide for Quiz 2</h4><p>MATH 240</p>
+            <p class="st you"><i class="led you"></i>Ready for you, 09:15</p>
+          </div>
+          <div class="job">
+            <h4>Flashcards, MATH 240 week 2</h4><p>You asked</p>
+            <p class="st"><svg class="tick"><use href="#tick"/></svg>Done yesterday</p>
+          </div>
+          <div class="job">
+            <h4>Reading the quarter</h4><p>3 courses</p>
+            <p class="st"><svg class="tick"><use href="#tick"/></svg>Done Monday</p>
+            <p class="sum">3 syllabi, 41 assignments, 58 files, 12 lectures</p>
+          </div>
+        </aside>
+
+        <section class="w-open">
+          <header class="w-head">
+            <h1>Preparing Lab 2</h1>
+            <div class="meta">CIVE 310 · working, started 14:06</div>
+          </header>
+
+          <ol class="rack">
+            <li class="step done">
+              <div class="path"><i class="led done"></i></div>
+              <div class="unit">
+                <div class="seat"><span data-face="Web Scout" data-pose="idle" data-scale="2"></span></div>
+                <div class="who"><h3>Web Scout</h3><div class="role">Collect</div></div>
+                <div class="did"><p>The instructions, the rubric, 2 attached files, 1 linked page</p><small>on this computer</small></div>
+                <div class="state"><svg class="tick"><use href="#tick"/></svg><span>Done · <b>0:08</b></span></div>
+              </div>
+            </li>
+            <li class="step done">
+              <div class="path"><i class="led done"></i></div>
+              <div class="unit">
+                <div class="seat"><span data-face="Research Analyst" data-pose="idle" data-scale="2"></span></div>
+                <div class="who"><h3>Research Analyst</h3><div class="role">Read the lectures</div></div>
+                <div class="did"><p>Lectures 10 and 11 noted in 14 parts. 3 passages matter</p><small>on this computer</small></div>
+                <div class="state"><svg class="tick"><use href="#tick"/></svg><span>Done · <b>0:41</b></span></div>
+              </div>
+            </li>
+            <li class="step work">
+              <div class="path"><i class="led work"></i></div>
+              <div class="unit">
+                <div class="seat"><span data-face="Writer" data-pose="work" data-scale="2"></span></div>
+                <div class="who"><h3>Writer</h3><div class="role">Plan and draft</div></div>
+                <div class="did"><p>Writing part 3 of 5</p><small>on your ChatGPT plan</small></div>
+                <div class="state">Working · 1:12 so far</div>
+              </div>
+            </li>
+            <li class="step wait">
+              <div class="path"><i class="led wait"></i></div>
+              <div class="unit">
+                <div class="seat"><span data-face="Checker" data-pose="idle" data-scale="2"></span></div>
+                <div class="who"><h3>Checker</h3><div class="role">Check</div></div>
+                <div class="did"><small>on your plan, sums in code</small></div>
+                <div class="state">Waiting its turn</div>
+              </div>
+            </li>
+            <li class="step then">
+              <div class="path"><i class="led wait"></i></div>
+              <div class="unit"><span class="then-word">Then</span><b>For you to look at</b><small>not reached yet</small></div>
+            </li>
+          </ol>
+
+          <div class="facts">
+            <span>So far <b>18,400</b> tokens on your plan · about <b>61,000</b> kept on this computer</span>
+            <button class="btn"><i></i>Stop</button>
+          </div>
+        </section>
+      </div>
+    </section>
+
+    <!-- ====================== Settings ====================== -->
+    <section class="screen" id="settings">
+      <h1>Settings</h1>
+      <div class="sets">
+        <section class="set">
+          <h2>Your school</h2>
+          <div class="body">
+            <p>Reading through your browser (Chrome) · signed in as you · read 14:05, next 14:35</p>
+            <ul class="sites">
+              <li><svg class="tick"><use href="#tick"/></svg>Canvas</li>
+              <li><svg class="tick"><use href="#tick"/></svg>Gradescope</li>
+              <li><svg class="tick"><use href="#tick"/></svg>Panopto</li>
+              <li class="needs-you"><i class="led you"></i>Pearson MyLab: needs your sign-in</li>
+            </ul>
+            <p class="small">Noir only reads. It never hands anything in or changes anything.</p>
+          </div>
+          <div class="acts"><button class="btn">Read now</button></div>
+        </section>
+
+        <section class="set">
+          <h2>The AI that does the work</h2>
+          <div class="body">
+            <dl class="kv">
+              <dt>Planning and drafting</dt><dd>Your ChatGPT plan</dd>
+              <dt>Small jobs</dt><dd>On this computer</dd>
+              <dt>This week</dt><dd><b>212,000</b> tokens on your plan · about <b>640,000</b> kept here</dd>
+            </dl>
+          </div>
+          <div class="acts"></div>
+        </section>
+
+        <section class="set">
+          <h2>How you write</h2>
+          <div class="body">
+            <p>Learned from 14 edits and 3 things you wrote: short sentences, the answer first, units after every number.</p>
+          </div>
+          <div class="acts"><button class="btn">See what Noir learned</button><button class="btn">Forget it</button></div>
+        </section>
+
+        <section class="set lv">
+          <h2>How much Noir does<small>course by course</small></h2>
+          <div class="body levels">
+            <div class="level-row"><span class="code">CIVE 310</span><span class="switch3"><span>Guide</span><span>Draft with me</span><span class="on">Draft it</span></span><span class="syl">syllabus: <q>allowed if you say how you used it</q></span></div>
+            <div class="level-row"><span class="code">ENGL 110</span><span class="switch3"><span class="on">Guide</span><span>Draft with me</span><span>Draft it</span></span><span class="syl">syllabus: <q>your own writing only</q></span></div>
+            <div class="level-row"><span class="code">MATH 240</span><span class="switch3"><span>Guide</span><span class="on">Draft with me</span><span>Draft it</span></span><span class="syl">syllabus: no rule found</span></div>
+          </div>
+        </section>
+
+        <section class="set">
+          <h2>In the background</h2>
+          <div class="body toggles">
+            <span>Start with Windows <i></i><b>On</b></span>
+            <span>Notifications <i></i><b>On</b></span>
+          </div>
+          <div class="acts"></div>
+        </section>
+      </div>
+      <p class="last">Advanced: <u>skills</u> · <u>other ways to connect</u></p>
+    </section>
+
+  </main>
+</div>
+
+<script src="../../concierge/ui/workspace/web/parts.js"></script>
+<script src="../../concierge/ui/workspace/web/cast.js"></script>
+<script src="shared/faces.js"></script>
+</body>
+</html>

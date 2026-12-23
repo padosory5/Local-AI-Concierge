@@ -31,7 +31,7 @@ import re
 from datetime import datetime, timedelta, timezone
 from urllib.parse import parse_qs, urlencode, urlsplit
 
-from .shape import ADDRESS, SECRET, TEXT, Connection, ConnectionProblem, Gives, Reach, Setting, SignedOut, Way, moment
+from .shape import ADDRESS, SECRET, TEXT, Connection, ConnectionProblem, Gives, NothingThere, Reach, Setting, SignedOut, Way, moment
 
 KEY = "panopto"
 CLIENT = "client"
@@ -46,6 +46,9 @@ TIMEOUT = 30  # seconds for one request
 EARLY = 60  # seconds before a pass runs out that it is renewed
 LISTED = 12  # lectures shown to pick from
 HOPS = 3  # redirects followed for one download, all of them at the user's own address
+FOLDER_PAGES = 4  # pages of one folder's lectures asked for
+WATCHED_PAGES = 8  # pages of the watched lectures asked for, to say which folders there are
+FOLDER_MOST = 120  # lectures of one folder kept up with
 MAX_CAPTION_BYTES = 4_000_000
 MAX_NAME = 160
 LOOPBACK = "127.0.0.1"  # a stand-in on this computer, the one address taken without https
@@ -61,6 +64,8 @@ BAD_CLIENT = "Panopto didn't accept that Client ID and Client Secret. Copy both 
 CODE_REFUSED = "Panopto didn't accept the sign-in. Try again: the page may have waited too long."
 SIGN_IN_AGAIN = "Panopto no longer accepts Noir's sign-in. Sign in again on the Connections page."
 NOT_LISTED = "Panopto won't list what this account has watched. Paste a lecture's link instead."
+FOLDER_NOT_LISTED = "Panopto won't list that folder for this account."
+NOT_A_FOLDER = "That isn't one of Panopto's folders."
 NOT_ALLOWED = "Panopto says this account may not open that through an API client. You can still download the captions in Panopto and add the file."
 NOT_FOUND = "Panopto has no lecture at that link for this account."
 NOT_A_LECTURE = "That doesn't look like a lecture's link. Open the lecture in Panopto and copy what the address bar shows."
@@ -229,10 +234,10 @@ def _api(reach: Reach, path: str, params: dict | None = None, refused: str = NOT
     _usual(reply, base)
     if reply.status_code == 401:
         raise SignedOut(SIGN_IN_AGAIN)
-    if reply.status_code == 403:
-        raise ConnectionProblem(refused)
+    if reply.status_code == 403:  # its own answer, and no trouble: this account isn't shown it
+        raise NothingThere(refused)
     if reply.status_code == 404:
-        raise ConnectionProblem(missing)
+        raise NothingThere(missing)
     if reply.status_code != 200:
         raise ConnectionProblem(NOT_PANOPTO.format(host=_host(base)))
     return _json(reply, base)
@@ -278,17 +283,68 @@ def _lecture(row: dict) -> dict:
     except (TypeError, ValueError):
         minutes = 0
     folder = row.get("FolderDetails") if isinstance(row.get("FolderDetails"), dict) else {}
+    group = str(folder.get("Id") or "").lower()
     return {"id": str(row.get("Id") or "").lower(), "name": " ".join(str(row.get("Name") or "").split())[:MAX_NAME] or "(no name)",
-            "when": _when(row.get("StartTime") or row.get("CreatedDate")), "minutes": minutes, "folder": " ".join(str(folder.get("Name") or "").split())[:MAX_NAME]}
+            "when": _when(row.get("StartTime") or row.get("CreatedDate")), "minutes": minutes, "folder": " ".join(str(folder.get("Name") or "").split())[:MAX_NAME],
+            **({"group": group} if GUID.fullmatch(group) else {})}
+
+
+def _watched(reach: Reach, pages: int = 1) -> list[dict]:
+    """The lectures this account has watched, the newest first: a page of Panopto's list, or page after page until one
+    brings nothing new."""
+    found: list[dict] = []
+    for page in range(pages):
+        told = _api(reach, "/users/me/sessions/viewed", {"sortField": "CreatedDate", "sortOrder": "Desc", "pageNumber": page, "includeCompleted": "true"}, refused=NOT_LISTED, missing=NOT_LISTED)
+        rows = told.get("Results") if isinstance(told, dict) else None
+        if not isinstance(rows, list):
+            raise ConnectionProblem(NOT_PANOPTO.format(host=_host(reach.values["address"])))
+        seen = {one["id"] for one in found}
+        fresh = [one for one in (_lecture(row) for row in rows if isinstance(row, dict) and GUID.fullmatch(str(row.get("Id") or ""))) if one["id"] not in seen]
+        found += fresh
+        if not fresh:
+            break
+    return found
 
 
 def listed(way: str, reach: Reach) -> list[dict]:
-    """The lectures this account has watched, the newest first."""
-    told = _api(reach, "/users/me/sessions/viewed", {"sortField": "CreatedDate", "sortOrder": "Desc", "pageNumber": 0, "includeCompleted": "true"}, refused=NOT_LISTED, missing=NOT_LISTED)
-    rows = told.get("Results") if isinstance(told, dict) else None
-    if not isinstance(rows, list):
-        raise ConnectionProblem(NOT_PANOPTO.format(host=_host(reach.values["address"])))
-    return [_lecture(row) for row in rows if isinstance(row, dict) and GUID.fullmatch(str(row.get("Id") or ""))][:LISTED]
+    """The lectures this account has watched, the newest first: as many as fit to pick one from."""
+    return _watched(reach)[:LISTED]
+
+
+def groups(way: str, reach: Reach) -> list[dict]:
+    """The folders of the lectures this account has watched: where a course's lectures are kept, with how many of each were
+    watched. Of everything watched, not of the few newest: with a dozen of one course's watched last, another course's
+    folder was not offered, and there is no other way to name one."""
+    found: dict[str, dict] = {}
+    for one in _watched(reach, WATCHED_PAGES):
+        if one.get("group"):
+            found.setdefault(one["group"], {"id": one["group"], "name": one["folder"] or "(no name)", "count": 0})["count"] += 1
+    return list(found.values())
+
+
+def within(way: str, group: str, reach: Reach) -> dict:
+    """Every lecture in one folder, the newest first. Where Panopto won't list a folder for this account, the ones it has
+    watched there, said as only some (`partly`)."""
+    if not GUID.fullmatch(str(group or "")):
+        raise ConnectionProblem(NOT_A_FOLDER)
+    group = str(group).lower()
+    found, partly = [], False
+    try:
+        for page in range(FOLDER_PAGES):
+            told = _api(reach, f"/folders/{group}/sessions", {"sortField": "Date", "sortOrder": "Desc", "pageNumber": page}, refused=FOLDER_NOT_LISTED, missing=FOLDER_NOT_LISTED)
+            rows = told.get("Results") if isinstance(told, dict) else None
+            if not isinstance(rows, list):
+                raise NothingThere(FOLDER_NOT_LISTED)
+            fresh = [_lecture(row) for row in rows if isinstance(row, dict) and GUID.fullmatch(str(row.get("Id") or ""))]
+            found += [one for one in fresh if one["id"] not in {each["id"] for each in found}]
+            if not rows or not fresh:
+                break
+    except NothingThere:
+        # The folder itself can't be listed by this account: what it has watched there still can. Only on Panopto's own
+        # no: any trouble (a 503, an answer that took too long) was taken for that, and a whole folder was said to be
+        # "only the ones you've watched".
+        found, partly = [one for one in _watched(reach, WATCHED_PAGES) if one.get("group") == group], True
+    return {"items": found[:FOLDER_MOST], "partly": partly}
 
 
 def _words(reply) -> str:
@@ -339,7 +395,7 @@ def fetch(way: str, what: str, reach: Reach) -> dict:
     urls = told.get("Urls") if isinstance(told.get("Urls"), dict) else {}
     link = str(urls.get("CaptionDownloadUrl") or "").strip()
     if not link:
-        raise ConnectionProblem(NO_CAPTIONS.format(name=one["name"]))
+        raise NothingThere(NO_CAPTIONS.format(name=one["name"]))
     link = f"{base}{link}" if link.startswith("/") and not link.startswith("//") else link
     if not _there(base, link):  # the pass goes nowhere but the address the user gave
         raise ConnectionProblem(CAPTIONS_REFUSED.format(name=one["name"]))
@@ -355,7 +411,7 @@ def fetch(way: str, what: str, reach: Reach) -> dict:
             text = _download(reach, link, {}, cookies)
             ext, count = _captions(text)
     if not ext:
-        raise ConnectionProblem(CAPTIONS_REFUSED.format(name=one["name"]))
+        raise NothingThere(CAPTIONS_REFUSED.format(name=one["name"]))
     return dict(one, text=text, ext=ext, words=count)
 
 
@@ -374,9 +430,11 @@ class _Made:
 
 def practice(now: datetime):
     """A made-up Panopto for a practice run: it answers like the real one and nothing is fetched."""
+    folder = "00000000-0000-4000-9000-000000000001"
+
     def lecture(n: int, name: str, days: int, minutes: int, captions: bool = True) -> dict:
         ident = f"00000000-0000-4000-8000-{n:012d}"
-        return {"Id": ident, "Name": name, "Duration": minutes * 60, "StartTime": moment(now - timedelta(days=days)), "FolderDetails": {"Name": "A made-up course"},
+        return {"Id": ident, "Name": name, "Duration": minutes * 60, "StartTime": moment(now - timedelta(days=days)), "FolderDetails": {"Id": folder, "Name": "A made-up course"},
                 "Urls": {"CaptionDownloadUrl": f"/Panopto/Pages/Transcription/GenerateSRT.ashx?id={ident}" if captions else None}}
 
     lectures = [lecture(1, "Lecture 9: Water supply networks", 2, 50), lecture(2, "Lecture 8: Pumps and head loss", 4, 48), lecture(3, "Guest talk: Site visit briefing", 9, 35, captions=False)]
@@ -391,6 +449,8 @@ def practice(now: datetime):
             return _Made({"access_token": "practice", "expires_in": 3600, "refresh_token": "practice"})
         if path.endswith("/users/me/sessions/viewed"):
             return _Made({"Results": lectures})
+        if path.endswith(f"/folders/{folder}/sessions"):
+            return _Made({"Results": lectures if not (params or {}).get("pageNumber") else []})
         if "/api/v1/sessions/" in path:
             one = next((each for each in lectures if each["Id"] == path.rsplit("/", 1)[-1]), None)
             return _Made(one) if one else _Made({}, code=404)
@@ -402,12 +462,15 @@ def practice(now: datetime):
 
 
 DECLARATION = Connection(
-    key=KEY, name="Panopto", about=ABOUT, leaves=LEAVES, practice=practice, begin=begin, finish=finish, listed=listed, fetch=fetch,
+    key=KEY, name="Panopto", about=ABOUT, leaves=LEAVES, practice=practice, begin=begin, finish=finish, listed=listed, fetch=fetch, groups=groups, within=within,
     gives=Gives(what="Captions", listed="Lectures you've watched, newest first", paste="Or paste a lecture's link",
-                placeholder="https://yourschool.hosted.panopto.com/Panopto/Pages/Viewer.aspx?id=…"),
+                placeholder="https://yourschool.hosted.panopto.com/Panopto/Pages/Viewer.aspx?id=…", grouped="Panopto folder",
+                follows="The captions of every lecture in the folders you choose, and of new ones as they are recorded: looked for when Noir opens and every few hours "
+                        "while it is open. They are kept on this computer, in Noir's own folder. Nothing in Panopto is changed."),
     ways=(
         Way(CLIENT, "API client", "You make an API client in Panopto, then sign in there.",
-            reads="The captions of a lecture you pick, and the list of lectures you've watched. Only when you ask: nothing is read on a timer.",
+            reads="The captions of a lecture you pick, and the list of lectures you've watched. Only when you ask: nothing is read on a timer, "
+                  "unless you have Noir keep up with a course's lectures, and then only the folders you chose for it.",
             due=False, signs_in=True, holds=("refresh",),
             settings=(Setting("address", "Your school's Panopto address", ADDRESS, where="What the address bar shows while a lecture is open.", placeholder="yourschool.hosted.panopto.com"),
                       Setting("client", "Client ID", TEXT, where="Panopto shows it once the API client is made.",

@@ -1,0 +1,16 @@
+{
+  "manifest_version": 3,
+  "name": "Noir helper",
+  "version": "0.2.0",
+  "description": "Reads your courses on a school site you allow, with the sign-in this browser already has, and hands what it read to Noir on this computer. It changes nothing there and sends nothing anywhere else.",
+  "key": "MIIBIjANBgkqhkiG9w0BAQEFAAOCAQ8AMIIBCgKCAQEA0asU8BFnRc40Sm1kPoQm7X1I0YU7Cl98JQaMce3/c1sfx/oZxlpF7DfkzzTpkxd/Xnt8KvKOJ4G2fRVCYk5eyhaclKFdOF3D3Dym7d9YPtFCO3+kPB+Q+LGLLkL3rJEMwKfWFUk7cvlLnybIQCC6zJ73ismk83oMvCm1I71ftG5JX52tI7Em+qV6B5CA0LphbxZnGFG26tl0p7K+8xppUVmftxCo5fhsqK0ZyD1z4Be36oqYSRavnr7AqGmXkclRZ0cIg4p7VmhN2U9GwJ3nYmrlkUjT9qqfDlk8gDTkVkM+6Yg5AewuEO5XAJJMNBerwofQfWIEVQM9FDkYUNZU6QIDAQAB",
+  "action": {
+    "default_title": "Noir helper",
+    "default_popup": "popup.html"
+  },
+  "background": {
+    "service_worker": "background.js"
+  },
+  "permissions": ["nativeMessaging", "alarms", "storage", "activeTab"],
+  "optional_host_permissions": ["https://*/*"]
+}

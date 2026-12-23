@@ -4,6 +4,7 @@ said in words that hold no secret. Canvas is played by a stand-in: no test reach
 internet, and none touches the computer's real password store."""
 
 import json
+import sys
 from datetime import datetime, timedelta, timezone
 
 import keyring
@@ -12,7 +13,7 @@ import requests
 from keyring.backend import KeyringBackend
 
 from concierge import connections
-from concierge.connections import CATALOG, KEY_STORE, NEEDED, NO_STORE, NOT_KNOWN, NOT_UNDERSTOOD, PRACTICE, SECRET_GONE, Connections, MemoryKeys, PasswordStore, canvas
+from concierge.connections import CATALOG, CHECK_SECONDS, KEY_STORE, NEEDED, NO_STORE, NOT_KNOWN, NOT_UNDERSTOOD, PRACTICE, SECRET_GONE, Connections, MemoryKeys, PasswordStore, canvas
 from concierge.connections.shape import (ADDRESS, DONE, EXCUSED, HANDED_IN, MISSING, NOT_HANDED_IN, NOTHING, SECRET, SETTING_KINDS, STATES, ConnectionProblem,
                                          item, moment)
 
@@ -96,11 +97,25 @@ def test_every_connection_is_declared_whole_and_asks_only_for_what_it_reads_with
         for way in place.ways:
             assert way.label and way.about and way.reads
             if way.pasted:  # nothing is reached and nothing is asked for: the user pastes what the place's own page shows them
-                assert not way.settings and not way.signs_in and place.pastes and place.paste and not (place.check or place.read)
+                assert not way.settings and not way.signs_in and not way.holds and not way.window and not way.consent and place.pastes and place.paste
+                continue
+            if way.helper:
+                # Read by a helper in the user's own browser: nothing is typed, Noir asks the place nothing with a key of its own, and the
+                # way says what it is before anything is set up. What it reads is on this computer already when Noir reads it.
+                assert not way.settings and not way.signs_in and not way.window and way.states and way.news
+                assert way.consent and way.consent.warning and way.consent.agree and way.consent.go and way.consent.told
+                assert place.read and place.asks and place.course and place.wants and place.same and place.practice_handed
                 continue
             assert way.settings
             assert all(setting.kind in SETTING_KINDS and setting.label and setting.where for setting in way.settings)
-            assert any(setting.kind == SECRET for setting in way.settings)  # nothing is read without the user's own key to it
+            if way.window:
+                # Signed in to on the place's own page, in a window Noir opens: no secret is typed here, the sign-in that page
+                # is given is what Noir holds, and the way says what it is before anything opens.
+                assert way.signs_in and way.holds and not any(setting.kind == SECRET for setting in way.settings)
+                assert way.consent and way.consent.warning and way.consent.agree and way.consent.go and way.consent.told
+                assert place.begin and place.finish and place.arrived and place.read
+                continue
+            assert not way.consent and any(setting.kind == SECRET for setting in way.settings)  # nothing is read without the user's own key to it
             # A way reads what is due, or the place hands a task something; a way that signs in has both halves of a sign-in.
             assert (place.check and place.read) if way.due else (place.gives and place.listed and place.fetch)
             assert (place.begin and place.finish) if way.signs_in else not way.holds
@@ -153,7 +168,7 @@ def test_a_calendar_link_is_a_secure_file_ending_in_ics():
 
 def test_the_planner_list_comes_out_as_items_with_where_each_stands():
     school = School()
-    items = canvas.read("token", {"address": "canvas.school.test", "token": TOKEN}, NOW, school)
+    items = canvas.read("token", {"address": "canvas.school.test", "token": TOKEN}, NOW, school)["items"]
     told = {one["title"]: one for one in items}
     assert list(told) == ["Lab report 3", "Paper handed in at the desk", "Problem set 9", "Reading response", "Quiz 6", "Field trip form", "Review session", "Bring calculator", "Elsewhere"]
     assert [told[name]["state"] for name in told] == [MISSING, HANDED_IN, NOT_HANDED_IN, HANDED_IN, HANDED_IN, EXCUSED, NOTHING, DONE, NOT_HANDED_IN]
@@ -173,13 +188,53 @@ def test_what_is_asked_of_canvas_is_two_lists_with_the_token_and_only_at_the_sch
     assert all(one["headers"] == {"Authorization": f"Bearer {TOKEN}"} for one in school.asked)
     here = NOW.astimezone().date()  # a day more each way than is kept, from this computer's own date
     assert school.asked[0]["params"] == {"start_date": (here - timedelta(days=15)).isoformat(), "end_date": (here + timedelta(days=29)).isoformat(), "per_page": 100}
-    assert school.asked[2]["params"] == {"enrollment_state": "active", "per_page": 100}
+    # The courses' own list is asked for the user's totals with it: nothing more is asked of Canvas for a standing.
+    assert school.asked[2]["params"] == {"enrollment_state": "active", "include[]": "total_scores", "per_page": 100}
+
+
+def stands(score, grade, kind="student"):
+    return [{"type": kind, "computed_current_score": score, "computed_current_grade": grade}]
+
+
+def test_where_the_user_stands_in_a_course_is_canvases_own_sum_and_nothing_is_worked_out():
+    rows = [{"id": 1, "course_code": "BIO 201", "enrollments": stands(91.42, "A-")}, {"id": 2, "name": "Calculus II", "enrollments": stands(88, None)},
+            {"id": 3, "course_code": "ENGL 110", "enrollments": stands(None, "Pass")},
+            {"id": 4, "course_code": "HIST 101", "enrollments": stands(None, None)},          # a course that hides its totals from students
+            {"id": 5, "course_code": "CHEM 110", "enrollments": stands(97.0, "A", "ta")},     # not the user's own standing: they help teach it
+            {"id": 6, "course_code": "PHYS 121"}, {"id": 7, "course_code": "ART 100", "enrollments": "none"},
+            {"id": 8, "course_code": "MUS 105", "enrollments": stands(True, ["A"])}, {"id": 9, "course_code": "GEOG 200", "enrollments": stands("91", "")}]
+    assert canvas.standing_in(rows) == [{"course": "BIO 201", "score": "91.4", "grade": "A-"}, {"course": "Calculus II", "score": "88.0", "grade": ""},
+                                        {"course": "ENGL 110", "score": "", "grade": "Pass"}]
+    # Enrolled as Canvas's other list writes it, and a course with nothing in it: neither stops the read.
+    assert canvas.standing_in([{"id": 1, "course_code": "BIO 201", "enrollments": stands(70.26, "C-", "StudentEnrollment")}, {"id": 2}]) == [{"course": "BIO 201", "score": "70.3", "grade": "C-"}]
+
+
+def test_a_token_read_lists_the_standing_with_when_it_was_read_and_a_calendar_link_tells_none(tmp_path, monkeypatch):
+    graded = [{**COURSES[0], "enrollments": stands(91.4, "A-")}, {**COURSES[1], "enrollments": stands(93.5, "A")}, *COURSES[2:]]
+    monkeypatch.setattr(sys.modules[__name__], "COURSES", graded)
+    here = made(tmp_path)
+    assert here.connect("canvas", "token", {"address": BASE, "token": TOKEN})["ok"] is True
+    listed = here.listing()["due"]
+    assert listed["standing"] == [{"course": "BIO 201", "score": "91.4", "grade": "A-", "source": "canvas", "name": "Canvas", "checked": moment(NOW)},
+                                  {"course": "Calculus II", "score": "93.5", "grade": "A", "source": "canvas", "name": "Canvas", "checked": moment(NOW)}]
+    assert len(listed["items"]) == 9 and TOKEN not in json.dumps(listed)
+    # Kept with what was read, and listed again when the file is opened; a file changed by hand stops nothing.
+    kept = json.loads((tmp_path / "connections.json").read_text(encoding="utf-8"))
+    assert kept["connections"]["canvas"]["standing"] == [{"course": "BIO 201", "score": "91.4", "grade": "A-"}, {"course": "Calculus II", "score": "93.5", "grade": "A"}]
+    kept["connections"]["canvas"]["standing"] = [{"course": "BIO 201", "score": "<b>91</b>", "grade": 4}, {"course": "", "score": "91.0", "grade": "A"}, "nonsense",
+                                                 {"course": "MATH 240", "score": "101.5", "grade": "A+ with distinction and more words than a grade has"}]
+    (tmp_path / "connections.json").write_text(json.dumps(kept), encoding="utf-8")
+    assert [(one["course"], one["score"], one["grade"]) for one in made(tmp_path).listing()["due"]["standing"]] == [("MATH 240", "101.5", "A+ with dist")]
+    # The calendar link gives dates only: connected that way instead, nothing is said of a standing.
+    (tmp_path / "other").mkdir()
+    there = made(tmp_path / "other", get=feed_get())
+    assert there.connect("canvas", "feed", {"link": LINK})["ok"] is True and there.listing()["due"]["standing"] == []
 
 
 def test_a_next_page_is_asked_for_at_the_schools_own_address_whatever_host_the_reply_names():
     # A school reached by a name of its own names another host in its replies: the list is still read whole, and the token goes nowhere else.
     school = School(next_at="https://elsewhere.test")
-    items = canvas.read("token", {"address": BASE, "token": TOKEN}, NOW, school)
+    items = canvas.read("token", {"address": BASE, "token": TOKEN}, NOW, school)["items"]
     assert [one["url"] for one in school.asked] == [f"{BASE}/api/v1/planner/items", f"{BASE}/api/v1/planner/items?page=2&per_page=100", f"{BASE}/api/v1/courses"]
     assert len(items) == 9 and all(one["headers"] == {"Authorization": f"Bearer {TOKEN}"} for one in school.asked)
 
@@ -190,7 +245,7 @@ def test_json_behind_the_guard_canvas_sometimes_puts_before_it_is_read():
             reply = super().__call__(url, headers, params)
             return Reply(None, reply.status_code, reply.headers, text="while(1);" + reply.text)
 
-    assert len(canvas.read("token", {"address": BASE, "token": TOKEN}, NOW, Guarded())) == 9
+    assert len(canvas.read("token", {"address": BASE, "token": TOKEN}, NOW, Guarded())["items"]) == 9
     school = School()
     school.instead = Reply(None, 200, text="while(1);{ half")
     with pytest.raises(ConnectionProblem) as told:
@@ -308,15 +363,16 @@ def test_connecting_tries_the_place_first_keeps_the_secret_in_the_password_store
     keys, school = MemoryKeys(), School()
     here = made(tmp_path, school, keys)
     before = here.listing()
-    assert before["connections"][0]["state"]["connected"] is False and before["due"] == {"items": [], "sources": [], "repeats": [], "hidden": []} and before["practice"] is False
+    assert before["connections"][0]["state"]["connected"] is False and before["due"] == {"items": [], "undated": [], "standing": [], "sources": [], "repeats": [], "hidden": []} and before["practice"] is False
     done = here.connect("canvas", "token", {"address": " canvas.school.test/courses ", "token": f"  {TOKEN} "})
     assert done["ok"] is True and done["found"] == "4 courses"
     state = done["listing"]["connections"][0]["state"]
     assert state == {"connected": True, "way": "token", "label": "Access token", "reads": CATALOG["canvas"].way("token").reads, "states": True,
                      "shown": {"address": "canvas.school.test"}, "since": moment(NOW), "checked": moment(NOW), "found": "4 courses", "error": "", "count": 9, "pasted": False, "lists": [],
-                     "due": True, "signs_in": False, "gives": True, "signing": None}
+                     "due": True, "signs_in": False, "gives": True, "signing": None,
+                     "window": False, "out": False, "stopped": False, "every": CHECK_SECONDS, "courses": []}
     assert [one["title"] for one in done["listing"]["due"]["items"]][:2] == ["Lab report 3", "Paper handed in at the desk"]
-    assert done["listing"]["due"]["sources"] == [{"key": "canvas", "name": "Canvas", "way": "Access token", "states": True, "checked": moment(NOW), "error": "", "pasted": False}]
+    assert done["listing"]["due"]["sources"] == [{"key": "canvas", "name": "Canvas", "way": "Access token", "states": True, "checked": moment(NOW), "error": "", "pasted": False, "beside": False}]
     # The secret is in the password store and nowhere else: not in the file, not in anything a page is told.
     assert keys.held == {"canvas:token": TOKEN}
     assert TOKEN not in (tmp_path / "connections.json").read_text(encoding="utf-8") and TOKEN not in json.dumps(done) and TOKEN not in json.dumps(here.listing())
@@ -390,7 +446,7 @@ def test_disconnecting_forgets_the_secret_and_what_was_read(tmp_path):
     here = made(tmp_path, School(), keys)
     here.connect("canvas", "token", {"address": BASE, "token": TOKEN})
     told = here.disconnect("canvas")
-    assert keys.held == {} and told["due"] == {"items": [], "sources": [], "repeats": [], "hidden": []} and told["connections"][0]["state"]["connected"] is False
+    assert keys.held == {} and told["due"] == {"items": [], "undated": [], "standing": [], "sources": [], "repeats": [], "hidden": []} and told["connections"][0]["state"]["connected"] is False
     assert json.loads((tmp_path / "connections.json").read_text(encoding="utf-8")) == {"version": 1, "connections": {}}
     assert here.disconnect("canvas") == told == here.disconnect("nothing known")
     assert made(tmp_path, School(), keys).listing()["connections"][0]["state"]["connected"] is False
@@ -439,7 +495,7 @@ def test_a_file_changed_by_hand_does_not_stop_the_window(tmp_path):
     (tmp_path / "connections.json").write_text(json.dumps({"version": 1, "connections": {"canvas": {
         "way": "token", "values": "none", "items": [good, "not an item", {"title": "no date"}, {"id": 1, "title": "x", "due": 5, "state": ""}, None]}}}), encoding="utf-8")
     told = made(tmp_path).listing()
-    assert told["due"]["items"] == [good] and told["connections"][0]["state"]["count"] == 1 and told["connections"][0]["state"]["shown"] == {"address": ""}
+    assert told["due"]["items"] == [{**good, "sort": "hand_in"}] and told["connections"][0]["state"]["count"] == 1 and told["connections"][0]["state"]["shown"] == {"address": ""}
     (tmp_path / "connections.json").write_text(json.dumps({"version": 1, "connections": {"canvas": {"way": "feed", "items": "many"}}}), encoding="utf-8")
     assert made(tmp_path).listing()["due"]["items"] == []
 

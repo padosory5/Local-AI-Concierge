@@ -113,11 +113,13 @@ window.noir.reading = (() => {
     // from before stages were told is a plain list of its steps, each done.
     const plan = run.stages || [];
     const named = (key) => (plan.find((one) => one.key === key) || {}).label || "";
+    // Who does a stage, where the engine says: "code" is this computer's own code with no model, and no face is shown there.
+    const by = (key) => (plan.find((one) => one.key === key) || {}).by || "";
     const rows = [];
     for (const step of run.steps || []) {
       const key = step.stage || "";
       let row = key && rows.length && rows[rows.length - 1].key === key ? rows[rows.length - 1] : null;
-      if (!row) { row = { key, label: named(key) || step.text, planned: Boolean(named(key)), lines: [], at: typeof step.at === "number" ? step.at : null, when: step.when }; rows.push(row); }
+      if (!row) { row = { key, label: named(key) || step.text, planned: Boolean(named(key)), by: by(key), lines: [], at: typeof step.at === "number" ? step.at : null, when: step.when }; rows.push(row); }
       row.lines.push({ text: step.text, detail: step.detail || null, when: step.when, at: typeof step.at === "number" ? step.at : null });
       if ("answer" in step) row.answered = step.when;
     }
@@ -141,7 +143,7 @@ window.noir.reading = (() => {
     });
     const seen = new Set(rows.map((row) => row.key));
     // The rest of the plan: to come while it runs, not reached if it ended early, and left out of a run that finished without it.
-    const rest = plan.filter((one) => !seen.has(one.key)).map((one) => ({ key: one.key, label: one.label, planned: true, lines: [], state: one.key === stuck ? "failed" : ended ? "unreached" : "next", seconds: null, since: null }));
+    const rest = plan.filter((one) => !seen.has(one.key)).map((one) => ({ key: one.key, label: one.label, planned: true, by: one.by || "", lines: [], state: one.key === stuck ? "failed" : ended ? "unreached" : "next", seconds: null, since: null }));
     const all = rows.concat(ended && how === "done" ? [] : rest);
     const current = rows.length ? rows[rows.length - 1] : null;
     const reached = plan.filter((one) => seen.has(one.key)).length;
@@ -166,7 +168,7 @@ window.noir.reading = (() => {
     const nodes = view.rows.map((row, index) => {
       const you = row.key === "ask";
       const node = { id: String(index), key: row.key, you, label: row.label, status: row.key === "queue" && row.state === "now" ? "queued" : NODE[row.state],
-        seconds: row.seconds, since: row.since, at: row.at, lines: row.lines, kids: [], line: "", planned: row.planned };
+        seconds: row.seconds, since: row.since, at: row.at, lines: row.lines, kids: [], line: "", planned: row.planned, by: row.by || "" };
       const pages = new Map();
       const page = (item, at) => {
         if (!pages.has(item.address)) { const kid = { page: true, status: "upcoming", text: site(item.address), title: item.title || "", address: item.address, sub: "", at, picked: at }; pages.set(item.address, kid); node.kids.push(kid); }
@@ -181,6 +183,8 @@ window.noir.reading = (() => {
         else if (detail.kind === "passages") node.kids.push(...detail.items.map((one) => ({ status: "done", text: one.file, sub: one.text, at: line.at, passage: true })));
         else if (detail.kind === "sent") node.kids.push({ status: "told", text: `Sent “${detail.note}”`, at: line.at, sent: detail.note });
         else if (detail.kind === "results") node.kids.push({ status: "told", ...said, detail });
+        // What code's checks of a draft flagged, each in its own sentence: for the user to look at, and nothing the run changed.
+        else if (detail.kind === "flags") node.kids.push(...detail.items.map((says) => ({ status: "told", text: says, at: line.at, flag: true })));
         else if (detail.kind === "picked") detail.items.forEach((item) => page(item, line.at));
         else if (detail.kind === "page") {
           const kid = page(detail, line.at);
@@ -217,6 +221,17 @@ window.noir.reading = (() => {
     else if (run.state === "failed" || run.state === "stopped") Object.assign(review, { status: "skipped" });
     else if (held === "review") Object.assign(review, { status: "asking", line: `Version ${version ? version.number : 1} is ready to read.`, since: run.ended });
     else if (held === "cancelled") Object.assign(review, { status: "skipped", line: "Cancelled" });
+    else if (held === "earlier" && yours(result)) {
+      // The user changed it themselves: nothing was sent back. What stands in its place is their own version, and this
+      // step is said by where that one stands.
+      const mine = yours(result);
+      const own = versions(result.task).find((one) => one.artifact.id === mine.id);
+      const where = standing(mine);
+      if (where === "review") Object.assign(review, { status: "asking", line: `Version ${own ? own.number : 2}, with your changes, is ready to read.`, since: mine.created, version: mine.id });
+      else if (where === "approved") Object.assign(review, { status: "done", line: "Approved", version: mine.id });
+      else if (where === "earlier") Object.assign(review, { status: "done", line: own && own.sentBack ? `Sent back: ${own.sentBack}` : "Sent back" });
+      else Object.assign(review, { status: "done", line: where === "cancelled" ? "Cancelled" : "Kept" });
+    }
     else if (held === "earlier") {
       // What was asked of the next version is on the run that sent this one back, whether or not that run has finished.
       const note = version ? version.sentBack : "";
@@ -228,6 +243,10 @@ window.noir.reading = (() => {
     if (!run.question) nodes.push(review);  // a question's answer waits for no decision: there is no review to draw
     return { run: run.id, nodes, state: view.state, ended: view.ended, now: view.now, since: view.since, total: view.total, words: view.words, result };
   }
+
+  // The user's own version of a result: the one made when they changed a part of a draft themselves (store.editPart).
+  // It has no run of its own, so the run that made the result it was changed from speaks for it.
+  const yours = (result) => (result ? store.all("artifacts").find((one) => one.edited && one.from === result.id) || null : null);
 
   function part(run, id) {
     // One node of a run, or one thing under it, by the id the screen gave it.
@@ -350,5 +369,5 @@ window.noir.reading = (() => {
     return [...runs.filter(first), ...runs.filter((run) => !first(run))].slice(0, max);
   }
 
-  return { blocks, inline, lead, diff, count, trail, flow, part, site, versions, of, shown, standing, word, STANDING, MAX_DIFF_WORDS, sourcesOf };
+  return { blocks, inline, lead, diff, count, trail, flow, part, site, versions, of, shown, standing, word, STANDING, MAX_DIFF_WORDS, sourcesOf, yours };
 })();

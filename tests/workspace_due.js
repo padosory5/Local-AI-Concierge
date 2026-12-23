@@ -121,12 +121,24 @@ function formOf(asked) {
 const type = (asked, label, text) => { find(root(asked.body), (one) => one.tag === "field").find((field) => field.label === label).control.value = text; };
 const choose = (asked, way) => find(root(asked.body), (one) => one.tag === "choices")[0].onChange(way);
 
-function panelOf(panel) {
+// A row's tags, in the order a row is read: New, where it stands (its grade, its score, the place's own word), what sort of thing
+// it is, the places that list it, and what Noir has made of it. On the page the first and the sort are beside its name and the
+// rest are a cell of their own (due-status), so a wide window lays them out as a column.
+function tagsOf(row) {
+  const named = find(row, has("due-title"))[0].kids.slice(1);
+  const stands = (find(row, has("due-status"))[0] || { kids: [] }).kids;
+  const place = (one) => Boolean(one["@data-place"]), noir = has("noir");
+  return [...named.filter(has("new")), ...stands.filter((one) => !place(one) && !noir(one)), ...named.filter((one) => !has("new")(one)), ...stands.filter(place), ...stands.filter(noir)];
+}
+
+function panelOf(panel, from = null) {
   if (!panel) return null;
   const out = { cls: panel.cls, title: words(find(panel, (one) => one.tag === "h2")[0]), badge: find(panel, has("badge")).map(words)[0] || "", source: words(find(panel, has("due-source"))[0]),
     groups: [], notes: quiet(panel), empty: find(panel, has("empty")).map(words), more: find(panel, has("due-more")).map(words)[0] || "", refresh: find(panel, has("icon-btn")).map((one) => [one.title, one.disabled ? "off" : "on"]) };
-  const summary = find(panel, has("due-summary"))[0];
-  out.summary = summary ? summary.kids.map(words) : null;
+  // The week in code's words is Home's own headline now (connections.week): its first line, and the sentence under it. A course's
+  // panel has none.
+  const week = from && !out.title.startsWith("Due in ") ? from.week() : null;
+  out.summary = week ? [week.head, week.text] : null;
   out.offers = find(panel, has("due-offer")).map((one) => ({ text: words(find(one, has("due-what"))[0]), buttons: buttons(one).map(words) }));
   out.hidden = find(panel, has("due-hidden")).map((one) => [words(one.kids[0]), buttons(one).map(words)]);
   out.folds = [];
@@ -137,7 +149,7 @@ function panelOf(panel) {
     if (has("due-row")(kid)) {
       const title = find(kid, has("due-title"))[0];
       const tick = buttons(kid).find(has("due-tick"));
-      const tags = title.kids.slice(1);
+      const tags = tagsOf(kid);
       out.groups[out.groups.length - 1].rows.push({ title: words(title.kids[0]), tag: tags.find((one) => !has("from")(one)) ? [tags.find((one) => !has("from")(one)).cls, words(tags.find((one) => !has("from")(one)))] : null,
         from: tags.filter(has("from")).map(words)[0] || "", sub: words(find(kid, has("due-sub"))[0]), done: has("done")(kid),
         tick: tick ? tick["@aria-pressed"] : null, buttons: buttons(kid).filter((one) => !has("due-tick")(one)).map(words) });
@@ -172,7 +184,7 @@ function open(first, inApp = true, spaces = []) {
   // The store's own rule for a course's Space, as store.js has it (workspace_school.js plays store.js itself): one course whichever place lists it.
   const courseKey = (name) => String(name || "").normalize("NFC").toLowerCase().split(/\s+/).join("");
   const spaceFor = (source, name) => { const all = spaces.filter((one) => courseKey(one.course.name) === courseKey(name)); return all.find((one) => !one.course.source || !source || one.course.source === source) || all[0] || null; };
-  const window = { noir: { store: { api: () => api, inApp: () => Boolean(api), courseKey, spaceFor }, courses: { line: () => null, startOn() {} }, kit: kit(rec), app: { render() { rec.renders += 1; }, go: (to) => rec.went.push(to) }, models: { cards: () => [], ensure() {} } } };
+  const window = { noir: { store: { api: () => api, inApp: () => Boolean(api), courseKey, spaceFor, draftsOf: () => [] }, courses: { line: () => null, startOn() {} }, kit: kit(rec), app: { render() { rec.renders += 1; }, go: (to) => rec.went.push(to) }, models: { cards: () => [], ensure() {} } } };
   const context = vm.createContext({ window, Date: Clock, console });
   DUE.runInContext(context);
   PAGE.runInContext(context);
@@ -201,7 +213,7 @@ async function nothingConnected() {
   const first = pageOf(connections.page());  // before the app's side has answered
   const [panel, count] = [connections.duePanel(), connections.dueCount()];
   await settle();
-  return { first, page: pageOf(connections.page()), panel: panelOf(panel), count: countOf(count), later: [panelOf(connections.duePanel()), countOf(connections.dueCount())], calls: rec.calls, renders: rec.renders };
+  return { first, page: pageOf(connections.page()), panel: panelOf(panel, connections), count: countOf(count), later: [panelOf(connections.duePanel(), connections), countOf(connections.dueCount())], calls: rec.calls, renders: rec.renders };
 }
 
 async function connecting() {
@@ -228,10 +240,10 @@ async function connecting() {
   out.accepted = { closes: (await asked.actions[1].run()) !== false, toasts: [...rec.toasts], drewAgain: rec.renders > before };
   out.calls = rec.calls;
   out.page = pageOf(connections.page());
-  out.panel = panelOf(connections.duePanel());
+  out.panel = panelOf(connections.duePanel(), connections);
   out.count = countOf(connections.dueCount());
   for (const fold of buttons(root([connections.duePanel()])).filter(has("due-events"))) fold.run();
-  out.unfolded = panelOf(connections.duePanel());
+  out.unfolded = panelOf(connections.duePanel(), connections);
   for (const fold of buttons(root([connections.duePanel()])).filter(has("due-events"))) fold.run();  // folded again, as it was
   // Changing it: what is not a secret is filled in, a secret never is.
   press(root(connections.page()), "Change");
@@ -248,7 +260,7 @@ async function reopened() {
   rec.answers.check = () => new Promise((done) => { finish = done; });
   connections.page();
   await settle();
-  const out = { calls: copy(rec.calls), reading: { card: pageOf(connections.page()).cards[0].buttons, panel: panelOf(connections.duePanel()) } };
+  const out = { calls: copy(rec.calls), reading: { card: pageOf(connections.page()).cards[0].buttons, panel: panelOf(connections.duePanel(), connections) } };
   press(root(connections.page()), "Reading…");  // pressed while it reads: not asked twice
   press(root([connections.duePanel()]), "");
   await settle();
@@ -257,32 +269,32 @@ async function reopened() {
   failed.connections[0].state.error = failed.due.sources[0].error = "Your school's Canvas is having trouble right now.";
   finish(failed);
   await settle();
-  out.failed = { card: pageOf(connections.page()).cards[0], panel: panelOf(connections.duePanel()) };
+  out.failed = { card: pageOf(connections.page()).cards[0], panel: panelOf(connections.duePanel(), connections) };
   // Later rows unfold and fold; a row's Open goes to the app's side with its own link.
   const panel = root([connections.duePanel()]);
   press(panel, "and 2 more after that");
-  out.unfolded = panelOf(connections.duePanel());
+  out.unfolded = panelOf(connections.duePanel(), connections);
   press(root([connections.duePanel()]), "Show less");
-  out.folded = panelOf(connections.duePanel()).more;
+  out.folded = panelOf(connections.duePanel(), connections).more;
   buttons(panel).filter((one) => words(one) === "Open").forEach((one) => one.run());
   out.opened = rec.calls.filter((call) => call[0] === "open_link");
   connections.dueCount().run();
   out.went = rec.went;
   // After midnight nothing new is read, and what was due last night is overdue the next time anything is drawn.
   clock = AFTER_MIDNIGHT;
-  out.afterMidnight = { panel: panelOf(connections.duePanel()), count: countOf(connections.dueCount()) };
+  out.afterMidnight = { panel: panelOf(connections.duePanel(), connections), count: countOf(connections.dueCount()) };
   clock = NOW;
   // Read again by hand, and it comes back whole.
   rec.answers.check = withItems(TOLD.token, ITEMS.filter(Boolean).slice(0, 1));
   press(root(connections.page()), "Read again");
   await settle();
-  out.readAgain = { panel: panelOf(connections.duePanel()), count: countOf(connections.dueCount()) };
+  out.readAgain = { panel: panelOf(connections.duePanel(), connections), count: countOf(connections.dueCount()) };
   // What the app's side says by itself, hours later, is drawn; anything that is no listing is passed over.
   const renders = rec.renders;
   connections.heard(withItems(TOLD.feed));
   connections.heard(null);
   connections.heard({ connections: "none" });
-  out.heard = { page: pageOf(connections.page()).cards[0], panel: panelOf(connections.duePanel()), drewAgain: rec.renders - renders };
+  out.heard = { page: pageOf(connections.page()).cards[0], panel: panelOf(connections.duePanel(), connections), drewAgain: rec.renders - renders };
   // Disconnecting asks first. A no changes nothing; a yes goes to the app's side.
   rec.yes = false;
   await press(root(connections.page()), "Disconnect");
@@ -290,7 +302,7 @@ async function reopened() {
   rec.yes = true;
   rec.answers.disconnect = copy(TOLD.before);
   await press(root(connections.page()), "Disconnect");
-  out.disconnect = { asked: rec.confirms, calls: rec.calls.filter((call) => call[0] === "disconnect"), page: pageOf(connections.page()).cards[0], panel: panelOf(connections.duePanel()), count: countOf(connections.dueCount()) };
+  out.disconnect = { asked: rec.confirms, calls: rec.calls.filter((call) => call[0] === "disconnect"), page: pageOf(connections.page()).cards[0], panel: panelOf(connections.duePanel(), connections), count: countOf(connections.dueCount()) };
   return out;
 }
 
@@ -300,7 +312,7 @@ async function nothingDue() {
   connections.page();
   await settle();
   const outside = open(TOLD.before, false);
-  return { empty: panelOf(connections.duePanel()), count: countOf(connections.dueCount()), outside: { page: pageOf(outside.connections.page()), panel: panelOf(outside.connections.duePanel()), count: countOf(outside.connections.dueCount()) } };
+  return { empty: panelOf(connections.duePanel(), connections), count: countOf(connections.dueCount()), outside: { page: pageOf(outside.connections.page()), panel: panelOf(outside.connections.duePanel(), outside.connections), count: countOf(outside.connections.dueCount()) } };
 }
 
 async function openFold(connections, label) {
@@ -314,18 +326,18 @@ async function stepFive() {
   const { rec, connections } = open(TOLD.calendar);
   connections.page();
   await settle();
-  const out = { home: panelOf(connections.duePanel()), course: panelOf(connections.duePanel({ name: "BIO 201", source: "canvas" })) };
+  const out = { home: panelOf(connections.duePanel(), connections), course: panelOf(connections.duePanel({ name: "BIO 201", source: "canvas" }), connections) };
   await openFold(connections, out.home.groups.find((one) => one.fold).fold);
-  out.unfolded = panelOf(connections.duePanel());
+  out.unfolded = panelOf(connections.duePanel(), connections);
   // Hide the series: asked of the app's side, and the listing it hands back is drawn.
   rec.answers.series = { ok: true, listing: copy(TOLD.hidden) };
   await press(root([connections.duePanel()]), "Hide it from Home");
   await settle();
-  out.hid = { calls: rec.calls.filter((call) => call[0] === "choose_series"), home: panelOf(connections.duePanel()), course: panelOf(connections.duePanel({ name: "BIO 201", source: "canvas" })) };
+  out.hid = { calls: rec.calls.filter((call) => call[0] === "choose_series"), home: panelOf(connections.duePanel(), connections), course: panelOf(connections.duePanel({ name: "BIO 201", source: "canvas" }), connections) };
   rec.answers.series = { ok: true, listing: copy(TOLD.shown) };
   await press(root([connections.duePanel()]), "Show again");
   await settle();
-  out.shownAgain = { call: rec.calls.filter((call) => call[0] === "choose_series").slice(-1)[0], home: panelOf(connections.duePanel()) };
+  out.shownAgain = { call: rec.calls.filter((call) => call[0] === "choose_series").slice(-1)[0], home: panelOf(connections.duePanel(), connections) };
   // The paste sheet, from the place's own card.
   const page = root(connections.page());
   out.card = pageOf(connections.page()).cards.find((card) => card.buttons.some(([label]) => label.startsWith("Paste")));
@@ -359,21 +371,21 @@ async function stepFive() {
   rec.answers.keep = { ...copy(TOLD.preview), listing: copy(TOLD.pasted) };
   out.sheet.kept = { closes: (await asked.actions[1].run()) !== false, toasts: rec.toasts.slice(-1) };
   out.sheet.calls = rec.calls.filter((call) => call[0] === "paste_list");
-  out.pasted = { home: panelOf(connections.duePanel()), card: pageOf(connections.page()).cards.find((card) => card.name === out.card.name),
-    course: panelOf(connections.duePanel({ name: "BIO 201", source: "canvas" })) };
+  out.pasted = { home: panelOf(connections.duePanel(), connections), card: pageOf(connections.page()).cards.find((card) => card.name === out.card.name),
+    course: panelOf(connections.duePanel({ name: "BIO 201", source: "canvas" }), connections) };
   // A tick: asked of the app's side, and drawn from what it hands back.
   rec.answers.mark = { ok: true, listing: copy(TOLD.ticked) };
   const tickable = buttons(root([connections.duePanel()])).filter(has("due-tick"));
   out.ticks = tickable.length;
   await tickable[0].run();
   await settle();
-  out.ticked = { calls: rec.calls.filter((call) => call[0] === "mark_done"), home: panelOf(connections.duePanel()) };
+  out.ticked = { calls: rec.calls.filter((call) => call[0] === "mark_done"), home: panelOf(connections.duePanel(), connections) };
   // Two rows of one name the places date differently: each says where it is from, and where else it is.
   {
     const two = open(TOLD.twins);
     two.connections.page();
     await settle();
-    out.twins = panelOf(two.connections.duePanel()).groups.flatMap((group) => group.rows).filter((one) => one.title === "Quiz 6");
+    out.twins = panelOf(two.connections.duePanel(), two.connections).groups.flatMap((group) => group.rows).filter((one) => one.title === "Quiz 6");
   }
   // Removing a list asks first.
   rec.yes = false;
@@ -412,8 +424,8 @@ async function reviewed() {
     await asked.actions[1].run();
     out.pasteAgain.kept = rec.calls.filter((call) => call[0] === "paste_list").slice(-1)[0];
     // A course's own panel says only what its own places can and can't tell.
-    out.chem = panelOf(connections.duePanel({ name: "CHEM 101", source: "gradescope" }));
-    out.bio = panelOf(connections.duePanel({ name: "BIO 201", source: "canvas" }));
+    out.chem = panelOf(connections.duePanel({ name: "CHEM 101", source: "gradescope" }), connections);
+    out.bio = panelOf(connections.duePanel({ name: "BIO 201", source: "canvas" }), connections);
     // A pasted Gradescope row the paste called not handed in, ticked: still has its box, and pressing it takes the tick off.
     rec.answers.mark = { ok: true, listing: copy(TOLD.two) };
     const panel = root([connections.duePanel()]);
@@ -428,7 +440,7 @@ async function reviewed() {
     const { rec, connections } = open(TOLD.calendar, true, spaces);
     connections.page();
     await settle();
-    out[name] = panelOf(connections.duePanel()).offers;
+    out[name] = panelOf(connections.duePanel(), connections).offers;
     if (name === "noSpace") {
       rec.answers.series = { ok: true, listing: copy(TOLD.calendar) };
       await press(root([connections.duePanel()]), "Keep it");
@@ -440,7 +452,7 @@ async function reviewed() {
     const { connections } = open(TOLD.pastedOnly);
     connections.page();
     await settle();
-    out.pastedOnly = panelOf(connections.duePanel());
+    out.pastedOnly = panelOf(connections.duePanel(), connections);
   }
   // What a paste was read as, with several already listed, some too long past to list, and more lines with no date than are named.
   {
@@ -513,7 +525,7 @@ async function secondReview() {
     const { connections } = open(TOLD.joined);
     connections.page();
     await settle();
-    out.joined = panelOf(connections.duePanel({ name: "ENGL 110", source: "canvas" }));
+    out.joined = panelOf(connections.duePanel({ name: "ENGL 110", source: "canvas" }), connections);
   }
   {
     const listing = copy(TOLD.two);
@@ -521,19 +533,19 @@ async function secondReview() {
     const { connections } = open(listing);
     connections.page();
     await settle();
-    out.troubled = { chem: panelOf(connections.duePanel({ name: "CHEM 101", source: "gradescope" })).notes, math: panelOf(connections.duePanel({ name: "MATH 240", source: "canvas" })).notes };
+    out.troubled = { chem: panelOf(connections.duePanel({ name: "CHEM 101", source: "gradescope" }), connections).notes, math: panelOf(connections.duePanel({ name: "MATH 240", source: "canvas" }), connections).notes };
   }
   {
     const { connections } = open(TOLD.times);
     connections.page();
     await settle();
-    out.times = { chem: panelOf(connections.duePanel({ name: "CHEM 101", source: "gradescope" })).source, home: panelOf(connections.duePanel()).source };
+    out.times = { chem: panelOf(connections.duePanel({ name: "CHEM 101", source: "gradescope" }), connections).source, home: panelOf(connections.duePanel(), connections).source };
   }
   {
     const { connections } = open(TOLD.removed);
     connections.page();
     await settle();
-    out.times.removed = panelOf(connections.duePanel()).source;
+    out.times.removed = panelOf(connections.duePanel(), connections).source;
   }
   // Once the place a list joined is disconnected, the paste sheet doesn't offer that place's course as its own.
   {
@@ -550,13 +562,13 @@ async function secondReview() {
     const { connections } = open(listing);
     connections.page();
     await settle();
-    out.neverRead = panelOf(connections.duePanel()).empty;
+    out.neverRead = panelOf(connections.duePanel(), connections).empty;
     const alone = withItems(TOLD.feed, []);
     alone.due.sources[0].checked = "";
     const other = open(alone);
     other.connections.page();
     await settle();
-    out.nothingRead = panelOf(other.connections.duePanel()).empty;
+    out.nothingRead = panelOf(other.connections.duePanel(), other.connections).empty;
   }
   // What a paste was read as, from the engine itself: one too long past, said with how far back is listed.
   {
@@ -585,7 +597,7 @@ async function secondReview() {
     const { connections } = open(TOLD.pasted, true, [{ id: "s1", name: "Biology", course: { name: "bio  201", source: "gradescope" } }]);
     connections.page();
     await settle();
-    out.spaced = panelOf(connections.duePanel()).groups.flatMap((group) => group.rows).filter((one) => one.sub.startsWith("BIO 201")).map((one) => [one.title, one.buttons]);
+    out.spaced = panelOf(connections.duePanel(), connections).groups.flatMap((group) => group.rows).filter((one) => one.sub.startsWith("BIO 201")).map((one) => [one.title, one.buttons]);
   }
   return out;
 }

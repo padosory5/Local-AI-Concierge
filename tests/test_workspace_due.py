@@ -189,10 +189,12 @@ def test_with_nothing_connected_the_page_offers_each_place_and_nothing_is_said_t
     reached = [place for place in CATALOG.values() if not place.pastes]
     assert told["page"]["cards"][:2] == [{"name": place.name, "status": ["status off", "Not connected"], "facts": [["Leaves this computer", place.leaves]],
                                           "quiet": [["part-quiet", place.about]], "buttons": [[f"Connect {place.name}", "on"]]} for place in reached]
-    # A place read from a pasted list has nothing to connect: what to paste, and that nothing of it is reached.
+    # A place with a pasted way and another beside it offers each, with what it does and what to weigh: the choice is the user's.
     pasted = CATALOG["gradescope"]
-    assert told["page"]["cards"][2] == {"name": "Gradescope", "status": ["status off", "Nothing added"], "facts": [["Noir reads", pasted.ways[0].reads], ["Leaves this computer", pasted.leaves]],
-                                        "quiet": [["part-quiet", pasted.about], ["part-quiet", pasted.ways[0].note]], "buttons": [["Paste a course's list", "on"]]}
+    check, paste = pasted.way("check"), pasted.way("paste")
+    assert told["page"]["cards"][2] == {"name": "Gradescope", "status": ["status off", "Not connected"], "facts": [["Leaves this computer", pasted.leaves]],
+                                        "quiet": [["part-quiet", pasted.about], ["part-quiet", check.about], ["part-quiet", check.note], ["part-quiet", paste.about], ["part-quiet", paste.note]],
+                                        "buttons": [["Sign in to Gradescope", "on"], ["Paste a course's list", "on"]]}
     assert told["page"]["notices"] == [PRACTICE]
     assert told["panel"] is None and told["count"] is None and told["later"] == [None, None]
     assert told["calls"] == [["connections"]]  # asked once, and nothing is read from a place that isn't connected
@@ -246,8 +248,9 @@ def test_home_lists_what_is_due_by_when_with_where_each_stands(played):
     assert {name for name, row in drawn.items() if row["tag"] and row["tag"][0] == "due-tag need"} == set(OVERDUE)
     # The summary: how much is to hand in this week and when, what is overdue, in code's words.
     assert panel["summary"] == ["This week: 3 to hand in, 3 overdue",
-                                "Problem set 9 is due today at 23:59, Quiz 6 tomorrow at 14:00, and Essay draft on Saturday 26 Dec at 23:59. Old essay, Lab report 3 and Missed this morning are overdue.",
-                                "3 to hand in · 3 overdue · 3 calendar events · 4 done"]  # every event folded under Today and the next seven days
+                                "Problem set 9 is due today at 23:59, Quiz 6 tomorrow at 14:00, and Essay draft on Saturday 26 Dec at 23:59. Old essay, Lab report 3 and Missed this morning are overdue."]
+    # The four tiles of numbers that stood under it went with the second pass at the look (22 December 2026): its first line says them.
+    assert not [one for one in ("due-tile", "due-summary", "due-grades") if one in (WEB / "connections.js").read_text(encoding="utf-8")]
     assert played["connecting"]["count"] == {"cls": "count link asking", "words": "6 due", "title": "To do in the next 7 days, with what is overdue. The list is on Home."}
 
 
@@ -314,23 +317,28 @@ def test_the_page_knows_no_place_by_name_keeps_nothing_and_has_no_clock_of_its_o
     for text in (page, sums):
         assert not re.search(r"canvas|panopto|instructure|gradescope", text, re.I)  # a place is its declaration, never a name in the page
         assert not re.search(r"localStorage|sessionStorage|document\.cookie|indexedDB|setTimeout|setInterval|fetch\(|XMLHttpRequest", text)
-    # Of the store, the page uses the way to the app's side, reads which Space a course has, and the store's own rule for when two
-    # names are one course: it writes nothing there, so nothing of a connection can reach workspace.json from this page.
-    assert set(re.findall(r"\bstore\.(\w+)", page)) == {"api", "inApp", "spaceFor", "courseKey"} and "store" not in sums
+    # Of the store, the page uses the way to the app's side, reads which Space a course has, the store's own rule for when two
+    # names are one course, and whether Noir has a draft of a thing (being written, ready, checked): it writes nothing there, so
+    # nothing of a connection can reach workspace.json from this page.
+    assert set(re.findall(r"\bstore\.(\w+)", page)) == {"api", "inApp", "spaceFor", "courseKey", "draftsOf", "runOf", "inReview"} and "store" not in sums
     assert set(re.findall(r"\bapi\(\)\.(\w+)", page)) == {"connections", "check_connections", "connect", "disconnect", "open_link", "sign_in_place", "stop_connecting",
-                                                          "mark_done", "choose_series", "paste_list", "remove_list"}
+                                                          "mark_done", "choose_series", "paste_list", "remove_list", "match_course", "sort_thing",
+                                                          # the card of a place read by the helper in the user's browser: read now, and show its folder
+                                                          "read_place_now", "show_helper"}
     assert 'setting.kind === "secret"' in page and SECRET == "secret"
     # What is typed is read out of the boxes only inside the call that hands it over.
-    assert page.count(".value]") == 1 and "await api().connect(one.key, way, Object.fromEntries(" in page
+    assert page.count(".value]") == 2 and "await api().connect(one.key, way, Object.fromEntries(" in page and "await api().connect(one.key, way.key, { ...Object.fromEntries(" in page
 
 
 def test_the_window_loads_the_sums_before_the_page_and_shows_the_page_in_its_lists():
     index = (WEB / "index.html").read_text(encoding="utf-8")
     order = re.findall(r'<script src="(\w+\.js)">', index)
     assert order.index("store.js") < order.index("due.js") < order.index("kit.js") < order.index("connections.js") < order.index("ops.js") < order.index("pages.js")
-    assert '["connections", "Connections"]' in (WEB / "app.js").read_text(encoding="utf-8") and '["connections", "Connections"]' in (WEB / "command.js").read_text(encoding="utf-8")
+    # Since the tabs of 22 December 2026 the Connections page is no longer in the side list: it is one of the words across the top
+    # of Settings (tests/test_workspace_shell.py plays that), and Home still draws what is due.
     pages = (WEB / "pages.js").read_text(encoding="utf-8")
-    assert "connections: () => window.noir.connections.page()" in pages and "window.noir.connections.duePanel()" in pages
+    assert '["connections", "Connections"]' in (WEB / "app.js").read_text(encoding="utf-8")
+    assert "connections: () => window.noir.connections.page()" in pages and "connections().duePanel()" in pages
     assert "window.noir.connections.dueCount()" in (WEB / "ops.js").read_text(encoding="utf-8")
     kit = (WEB / "kit.js").read_text(encoding="utf-8")
     assert all(f"    {name}: " in kit for name in ("connections", "refresh", "due"))
@@ -355,7 +363,7 @@ def test_a_window_given_no_connections_has_a_practice_runs(tmp_path, monkeypatch
     done = bridge.connect("canvas", "token", {"address": "canvas.school.test", "token": "anything"})  # the internet is shut in a test: nothing is fetched
     assert done["ok"] is True and len(done["listing"]["due"]["items"]) == 6 and isinstance(bridge._connections._keys, MemoryKeys)
     assert bridge.check_connections()["due"]["sources"][0]["name"] == "Canvas"
-    assert bridge.disconnect("canvas")["due"] == {"items": [], "sources": [], "repeats": [], "hidden": []} and list(tmp_path.iterdir()) == []
+    assert bridge.disconnect("canvas")["due"] == {"items": [], "undated": [], "standing": [], "sources": [], "repeats": [], "hidden": []} and list(tmp_path.iterdir()) == []
 
 
 def test_the_window_hands_what_was_typed_to_noirs_connections_and_nothing_of_it_to_the_workspace(tmp_path):
@@ -406,8 +414,9 @@ def test_what_was_read_with_nobody_asking_is_told_to_the_page(tmp_path):
 def test_the_real_window_is_given_noirs_own_connections_and_a_practice_one_is_not():
     text = Path(workspace.__file__).read_text(encoding="utf-8")
     real = text[text.index("    if not args.practice:"):]
-    assert "bridge._connections = Connections()" in real and "bridge._connections.watch(bridge._told_places)" in real
-    assert text.count("Connections()") == 1  # only there: a practice run and every test keep away from the password store
+    assert "bridge._connections = Connections(opener=sign_in_window)" in real and "bridge._connections.watch(bridge._told_places)" in real
+    # Only there: a practice run and every test keep away from the password store, and open no sign-in window.
+    assert text.count("Connections(opener=sign_in_window)") == 1 and "Connections()" not in text and text.count("def sign_in_window(") == 1
 
 
 # ---------------------------------------------------------------- step 5: the week's summary, repeats, Done, pasted lists
@@ -425,7 +434,7 @@ def test_a_class_that_repeats_is_offered_for_hiding_from_home_and_hiding_it_is_t
     hid = five["hid"]
     assert hid["calls"] == [["choose_series", "canvas", "BIO 201", "Lecture", "hide"]]
     assert hid["home"]["offers"] == [] and hid["home"]["hidden"] == [["Hidden from Home: Lecture, BIO 201 (6)", ["Show again"]]]
-    assert all(group["fold"] == "" for group in hid["home"]["groups"]) and hid["home"]["summary"][2] == "4 to hand in · 0 calendar events · 0 done"
+    assert all(group["fold"] == "" for group in hid["home"]["groups"]) and hid["home"]["summary"][0] == "This week: 3 to hand in and 1 exam"  # hidden classes change no count
     # The course's own Space still lists them, folded.
     assert hid["course"]["title"] == "Due in BIO 201" and [group["fold"] for group in hid["course"]["groups"]] == ["3 calendar events"]
     # Shown again is kept on purpose: back in the list, and not offered again.
@@ -435,11 +444,11 @@ def test_a_class_that_repeats_is_offered_for_hiding_from_home_and_hiding_it_is_t
 
 def test_the_summary_says_how_much_is_to_hand_in_and_when_and_that_a_calendar_link_cant_say_what_is_overdue(played):
     said = played["stepFive"]["home"]["summary"]
-    assert said == ["This week: 4 to hand in",
-                    "Problem set 9 is due today at 23:59, Reading response on Monday at 09:00, Quiz 6 on Tuesday at 14:00, and 1 more this week. "
-                    "Nothing is shown as overdue from Canvas's calendar link: it can't tell what you've handed in, so tick Done when you have.",
-                    "4 to hand in · 3 calendar events · 0 done"]
-    assert played["stepFive"]["home"]["badge"] == "4 to do"  # the lectures are not to do
+    # A quiz is an exam to sit, by its name: counted apart from what is to hand in, and said in a sentence of its own.
+    assert said == ["This week: 3 to hand in and 1 exam",
+                    "Problem set 9 is due today at 23:59, Reading response on Monday at 09:00, and Essay draft on Wednesday at 23:59. Quiz 6 is on Tuesday at 14:00. "
+                    "Nothing is shown as overdue from Canvas's calendar link: it can't tell what you've handed in, so tick Done when you have."]
+    assert played["stepFive"]["home"]["badge"] == "4 to do"  # the lectures are not to do; the exam is
 
 
 def test_a_place_read_from_a_paste_has_a_sheet_that_reads_it_before_anything_is_kept(played):
@@ -447,7 +456,7 @@ def test_a_place_read_from_a_paste_has_a_sheet_that_reads_it_before_anything_is_
     pasted = CATALOG["gradescope"]
     sheet = five["sheet"]
     assert sheet["title"] == "Add from Gradescope" and sheet["fields"] == ["Which course is this?", "The list"] and sheet["placeholder"] == pasted.pastes.placeholder
-    assert sheet["quiet"] == [["part-quiet", pasted.ways[0].note], ["part-quiet", pasted.pastes.stale]] and sheet["actions"] == ["Cancel", "Add them"]
+    assert sheet["quiet"] == [["part-quiet", pasted.way("paste").note], ["part-quiet", pasted.pastes.stale]] and sheet["actions"] == ["Cancel", "Add them"]
     # The courses another place names come first, so the list joins the course it is; another course is typed.
     assert sheet["options"] == [["BIO 201", "BIO 201"], ["ENGL 110", "ENGL 110"], ["MATH 240", "MATH 240"], ["\u0000other", "Another course"]] and sheet["value"] == "BIO 201"
     assert sheet["namedHidden"] is True and sheet["another"]["namedHidden"] is False and sheet["another"]["read"] == []
@@ -485,14 +494,14 @@ def test_done_is_ticked_on_the_apps_side_and_drawn_from_what_it_hands_back(playe
     assert ticked["calls"] == [["mark_done", "canvas:feed:event-assignment-2", True]]
     row = rows(ticked["home"])["Problem set 9"]
     assert row["tag"] == ["due-tag ok", "Done"] and row["done"] is True and row["tick"] == "true" and row["buttons"] == []
-    assert ticked["home"]["summary"][2] == "4 to hand in · 3 calendar events · 2 done" and ticked["home"]["badge"] == "4 to do"
+    assert ticked["home"]["summary"][0] == "This week: 3 to hand in and 1 exam" and ticked["home"]["badge"] == "4 to do"
 
 
 def test_removing_a_pasted_list_asks_first(played):
     five = played["stepFive"]
     assert five["removeOnNo"] == 0
     assert five["removed"]["asked"] == {"title": "Remove BIO 201's list?", "text": "What was pasted for BIO 201 is no longer listed. Nothing changes at Gradescope.", "yes": "Remove", "danger": True}
-    assert five["removed"]["calls"] == [["remove_list", "gradescope", "BIO 201"]] and five["removed"]["card"]["status"] == ["status off", "Nothing added"]
+    assert five["removed"]["calls"] == [["remove_list", "gradescope", "BIO 201"]] and five["removed"]["card"]["status"] == ["status off", "Not connected"]
 
 
 def test_two_rows_of_one_name_dated_differently_each_say_where_they_are_from_and_where_else(played):
@@ -546,7 +555,8 @@ def test_the_summary_says_each_week_in_its_own_words(played):
     assert said["five"]["text"].endswith(" One, Two, Three and 2 more are overdue.") and said["five"]["head"] == "This week: 0 to hand in, 5 overdue"
     assert said["passedToday"]["text"] == "Evening task is due today at 20:00." and said["passedToday"]["head"] == "This week: 1 to hand in"
     assert said["stale"]["text"] == "Nothing to hand in in the next 7 days." and played["reviewed"]["staleGroups"] == {"overdue": 0, "todo": 0}  # ticked: not overdue
-    assert "3 calendar events" in said["events"]["counts"]  # the same count as the folds under Today and the next seven days
+    # A calendar event is never work to hand in: a week of them alone has nothing to hand in.
+    assert said["events"]["text"] == "Nothing to hand in in the next 7 days." and set(said["events"]) == {"head", "text", "grades"}
     assert played["reviewed"]["dated"] == {"whole": "Tue 22 Dec", "timed": "Tue 22 Dec, 17:00"}
 
 

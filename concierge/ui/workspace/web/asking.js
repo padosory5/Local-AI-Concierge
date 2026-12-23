@@ -63,7 +63,11 @@ window.noir.asking = (() => {
     if (run && run.approval) return el("div", "ask-item", head, blocks().question(run));
     if (run) return el("div", "ask-item", head, blocks().trail(run, "line"), button("btn small", "Stop", () => store.stopRun(run.id)));
     if (result) {
-      const sources = reading.sourcesOf(result).slice(0, 4).map((one) => el("div", "ask-source", el("span", "ask-quote", `“${one.title}”`), el("span", "block-meta", one.where),
+      // The same sentence of the same file is shown once: an answer that used two passages of one file named one sentence
+      // for both, and the row stood there twice (the real window, 21 Dec 2026).
+      const said = new Set();
+      const once = reading.sourcesOf(result).filter((one) => !said.has(`${one.where}\n${one.title}`) && said.add(`${one.where}\n${one.title}`));
+      const sources = once.slice(0, 4).map((one) => el("div", "ask-source", el("span", "ask-quote", `“${one.title}”`), el("span", "block-meta", one.where),
         one.open ? button("btn small", "Open", () => review().open(one.open), one.web ? "Open in your browser" : "Open the file in its own program") : null));
       return el("div", "ask-item", head, review().prose(result.text), ...sources);
     }
@@ -83,5 +87,5 @@ window.noir.asking = (() => {
     store.deleteTask(task.id);
   }
 
-  return { panel, SHOWN };
+  return { panel, answer, SHOWN };
 })();

@@ -4123,8 +4123,9 @@ breaks is fixed. Each break is written here as it comes, with what was done abou
 - **Pasting a Gradescope list is too much work for what it is for** (the user, 21 December 2026). In
   their words: "if people can just copy and paste it into it they would just rather check for
   themselves", and the purpose is "to make people check the stuffs that they forgot". They asked whether
-  a browser in the background could check it every day, or see when it changes. Nothing is built for
-  that yet. A look the same day at how others do it, from their store listings and not tried:
+  a browser in the background could check it every day, or see when it changes. Nothing was built for
+  that when this was written. A look the same day at how others do it, from their store listings and
+  not tried:
   - Several browser extensions made for students read Gradescope with the sign-in the browser already
     has. One says it checks every 30 minutes, and another that it opens assignment pages in the
     background.
@@ -4132,7 +4133,8 @@ breaks is fixed. Each break is written here as it comes, with what was done abou
   - Gradescope itself still has no calendar link, and sends no email when an assignment is posted.
   So the only way to check it with nobody pasting is to read Gradescope's pages with the user's own
   sign-in, which its Terms as read on 20 December do not allow. The ways and their costs were put to the
-  user, and the choice is theirs. Pasting stays as the way that needs no sign-in.
+  user, and the choice was theirs: they chose the check, which is the next section. Pasting stays as
+  the way that needs no sign-in.
 
 - **Committed** (21 December 2026, at the user's word: "lets push it into main"). Everything to here
   went in as two commits on `feature/orchestration-stage-5`, the code with its tests and then the
@@ -4146,6 +4148,1530 @@ breaks is fixed. Each break is written here as it comes, with what was done abou
   before asking: no token, no address of a school, no email address and no computer name; the evidence
   is made-up material and pictures of the app's own window, and 1,456 of its files hold the path of
   this computer's user folder.
+
+- **Merged** (21 December 2026). The user pushed and merged it themselves as pull request #16, with
+  one commit of their own that added `runs_index.json`. `main` is at that merge, and the work after it
+  starts on a new branch from `main`.
+
+## The school pilot: Gradescope checked for the user (built 21 December 2026)
+
+The user found pasting a Gradescope list too much work for something meant to catch what was
+forgotten (the end of step 5). They were told the ways and what each costs, said "Draw the stills",
+were shown five (the card with both ways, what Noir says before anything opens, Gradescope's own
+sign-in in a window, Home with what is new, a sign-in that ended), and said "Build it". It is built
+on `feature/gradescope-check`, uncommitted. Pasting stays, as the way that needs no sign-in.
+
+**What it rests on, and what is not known.**
+- Gradescope has no way in made for a student's program, and its terms as read on 20 December do
+  not allow reading its pages with one. The user was told before they chose, and the app says so
+  before anything opens.
+- How its pages are built is taken from an open-source reader (`nyuoss/gradescope-api`): the
+  account page lists courses in boxes under term headings, and a course's page is a table whose
+  rows hold the assignment's name, where it stands, and the due moment.
+- **No page of a real account was seen, and nothing was tried on the real Gradescope**: only the
+  user can sign in.
+
+**What a connection can declare now** (`concierge/connections/shape.py`). The page still knows no
+place by name (a test holds the page scripts to that).
+- `Consent`: what a way says before anything opens (`title`, `told`, `warning`, `agree`, `go`,
+  `waiting`). A way that has one is not begun until `agreed` is exactly true (`AGREE_FIRST`), and
+  when they agreed is kept with the connection.
+- `Way.window`: the sign-in is on the place's own page, in a window Noir opens. `Way.news`: what
+  the way lists for the first time is told as new.
+- `Setting.usual`: what a setting is when nothing is typed (Gradescope's own address).
+- `Connection.arrived`: whether a page the window reached is worth trying ("sure" for a page only
+  someone signed in is shown, "maybe", or not at all). `Connection.beside`: the place's things are
+  put beside another place's, as a pasted list's are.
+- `TurnedAway`: the place refused the check itself. Like `SignedOut` it marks the card.
+
+**Gradescope has two ways in** (`concierge/connections/gradescope.py`): "Check it for me" (`CHECK`)
+and "Paste a course's list" (`PASTE`, as step 5 built it). Each takes the other's place and says so
+first: the paste sheet says it ends the check (the preview's `ends`), and the check's sheet says it
+takes the place of the lists pasted. A Done tick stays with its assignment either way (below).
+
+**Before anything opens.** The sheet is drawn from `CONSENT`:
+- what Noir reads: the list of courses, and each assignment's name, due date and whether it's
+  handed in;
+- that the password is typed on Gradescope's own page, and Noir keeps the sign-in and never the
+  password;
+- how often it checks, and what it never does (open submissions, keep scores, change anything);
+- what happens if Gradescope asks to prove you're human;
+- the warning: "Gradescope's terms don't allow reading its pages with a program. Other student
+  tools do it, but it's your account, so the choice is yours."
+
+Nothing opens until the box is ticked. "Which Gradescope" is filled in. Only Gradescope's own sites
+(`SITES`) are taken, only https, and only a name every reader of an address takes the same way
+(`HOST`): a backslash in it was one site to Noir and another to the window. The usual port is
+dropped and no other is taken: kept with a port, the address never matched the pages the window
+reached, and a sign-in was never noticed.
+
+**The sign-in** (`Connections._open`, `_page`, `_tried`; `sign_in_window` in `ui/workspace/__init__.py`).
+- The window shows Gradescope's page and nothing of Noir's. Its title, which no page can change,
+  says the address it is on, and calls it "Gradescope's own page" only while it is at Gradescope's
+  own address (`OWN_PAGE`). On a school's own sign-in it reads "Signing in to Gradescope · now on
+  ..." (`ON_THE_WAY`). A long site name is cut at its start, since its end is the site.
+- The window is handed none of the app's side. The window library adds a small script of its own
+  to every page of every window (it lets a page ask for the window to be moved, and shows a page's
+  alerts as the system's). It reaches nothing of Noir's.
+- The password is typed there and never reaches Noir. Each such window starts with no cookies (the
+  window library's private mode) and clears them as it closes. It closes with Noir's own window.
+- At each page the window loads, `arrived` decides. Another site's page, or a sign-in page
+  (`SIGN_IN_PATHS`), is passed by with nothing of it looked at. On a page of Gradescope's own the
+  window's cookies are asked for, and only Gradescope's own are taken (`_ours`).
+- Of those, only the sign-in itself is tried, kept or ever sent: three cookies by their names
+  (`SIGN_IN_COOKIES`), with one GET of `/account` (`finish`). Never a tracker's cookie, and never
+  one that says a check for a person was passed: carrying that would be getting past the check. By
+  its name nobody can tell such a cookie from a part of the sign-in (a "session", a "token"), so no
+  other name is tried at all. A second try with every cookie named like a sign-in was built and
+  taken out: it sent trackers' cookies along, and one that a web firewall sets once its check is
+  passed.
+- A sign-in Gradescope takes is kept in the computer's password store as `gradescope:session` and
+  nowhere else. Windows' store takes about 1,280 characters an entry, so a longer one is kept in
+  parts (`PasswordStore`, `PART_CHARS`, `PARTS`). The window then closes by itself and the courses
+  are read at once.
+- Not signed in yet: Noir goes on waiting. A sign-in that Gradescope shows as signed in but won't
+  take from Noir ends it with why (`NOT_TAKEN`) and nothing kept. That is what the user would see
+  if the real sign-in is more than those three cookies.
+- The card says "Waiting for your sign-in", with Show the sign-in window and Stop waiting. Closing
+  the window ends the wait, and so do ten minutes (`SIGN_IN_SECONDS`). Nothing is kept either way,
+  and a place connected before stays as it was. The page is never handed the window's address.
+- Signed in again the same way, what was read before stays, so what was posted meanwhile is told
+  as new. Signing in again shows no sheet: the yes was given.
+
+**A check** (`gradescope.read`).
+- One GET of `/account`, then one of each course's page (`/courses/<id>`), half a second apart
+  (`PAUSE_SECONDS`), with the kept sign-in and nothing else. Nothing is ever posted.
+- No other page is asked for. A redirect is followed only to the same page written another way
+  (and from `/account` to the front page), up to `HOPS`. One to the sign-in means signed out; one
+  to another site is refused (`MOVED`) and the sign-in is never carried there; one to any other
+  page of Gradescope's is not followed.
+- It says what it is (`USER_AGENT`: "NoirAgents (a student's own assignment check)") and never
+  calls itself a browser.
+- Courses the user teaches are passed over. The courses of the two newest terms are read
+  (`TERMS_READ`), at most `MAX_COURSES`.
+- A sign-in Gradescope changes as it answers is kept at once (`Reach.keep`), but only from a check
+  that was shown a signed-in page and was not then sent to the sign-in, and only while that
+  sign-in still stands: signed out, or signed in again, while Gradescope was answering, what comes
+  back is dropped.
+- A 401 or a sign-in page is signed out (`SIGN_IN_AGAIN`): the card says "Needs your sign-in", and
+  Home says so over what was read before, with "Sign in again".
+- A 403, or a page that asks to prove one is a person (`PERSON_CHECKS`), is being turned away
+  (`TURNED_AWAY`): the card says "Stopped". Nothing tries to get past it.
+- Either way nothing is asked on the timer until the user asks about that place (Check now on its
+  card or on its line on Home) and a check then works. Reading every place again is nobody asking
+  about that one (`check(key, asked)`).
+- A page that lists no course is said (`NO_COURSES`) and never read as "nothing is due".
+- Only the rows of the course's own list are read (the table named `LIST_ID`): a course's page has
+  another table, for the dialog a file is handed in through. Where a page has no list of that
+  name, rows are read wherever they are, each only if it is marked as an assignment's (its due
+  date, a link to it, or its button).
+- A course's page that nothing was read from is an empty course only where Gradescope itself says
+  so. Where the course's box on the account page says how many assignments it has (`said`, from
+  "3 assignments"), that decides: none is an empty course, and some with nothing read is a page
+  that couldn't be read. Where the box says nothing, only the course's own list with no row in it
+  is an empty course. Rows of that list Noir can't read (`odd`) are never "nothing".
+- A page is a course's page when it has a way to sign out, the course's own list, or an assignment
+  read from it. A sign-in page at a course's address is signed out, whatever else is on it.
+- A course whose page is gone, leads elsewhere or couldn't be read keeps what was read of it, and
+  its line says "couldn't be read this time". With no course readable the check fails
+  (`NOT_AS_EXPECTED`), the last list stays and its time is not moved on.
+- From a row: the name, the due moment (its `datetime` with its own zone, else its words), and
+  where it stands: no submission, submitted, a score (read only as handed in; the score is not
+  kept), or a name that leads to a submission. A name with no due date is counted and left out.
+- The pages are read by a small reader of the app's own (`_Reader`, `_tree`), which never raises:
+  a page past `MAX_PAGE_CHARS`, or nested past `_MAX_DEPTH`, reads as nothing.
+- When: as the window opens, every `CHECK_SECONDS` (three hours) while it is open, and at Check
+  now. Never while Noir is closed.
+
+**What is new** (`Way.news`, `first` on an item; `due.isNew`, `due.news`).
+- A thing the check lists for the first time is marked with when. Not at the first read, where
+  everything is, and not for a course read for the first time later (one just joined, or one whose
+  page couldn't be read until now): a whole course at once is no news.
+- The page calls it new while that moment is since the start of yesterday and it is still to do.
+  Home's summary leads with it ("New on Gradescope since yesterday: Problem set 11."), and the row
+  has a New tag and "first seen today 14:05".
+
+**The same thing under another id** (`_followed`). A checked thing's id holds its course's name,
+and a day where two things share a name, so it moves when a course is renamed, and when a namesake
+course or assignment comes or goes. Each read finds such things again: the same course of
+Gradescope's own and the same name, due at the same moment; else the only one of that course and
+name left on each side, its date having moved. Its Done tick goes with it and it is not new. A
+pasted thing, which has no course of Gradescope's own, is found by its name and its due alone,
+among everything listed, and only when one thing answers to that. So ticks survive a change of way:
+- Signing in over pasted lists keeps what was ticked there aside (`was`, never listed) until a
+  check that read every course: used at a check that read only some, a tick went with its course
+  unread, or went to another course's thing of that name and hour. It is kept through a sign-in
+  again.
+- Pasting over the check keeps the ticked things of the other courses aside the same way, until
+  each one's own list is pasted: lists are pasted a course at a time. A list pasted under another
+  name than Gradescope's, for a course never matched, takes a kept-aside tick by name and due
+  alone, and only for a thing that was the only one of its name and hour among everything the
+  check listed (`alone`), onto the one pasted thing that answers to it.
+- What is kept aside stays through a second change of way, while its tick stands.
+Never a guess between two, and never by name and due alone for a place whose ids are its own.
+
+**Courses** (`Connections._goes`, `goes`; `Bridge.match_course`). A Gradescope course goes with one
+of the user's courses by their own choice on the card, else when its short or full name is that
+course's but for spaces and capitals (`course_key`). Never by a guess. Its things are then listed
+under that course, and one both places list is one row ("Canvas · Gradescope"), as with a pasted
+list. A Gradescope thing that is not handed in can be ticked Done.
+
+**In the window** (`web/connections.js`, `web/due.js`).
+- Gradescope's card offers both ways. Connected by the check, it shows "Last checked today 14:05 ·
+  next check about 17:05 · 2 courses, 6 assignments", each course with what it goes with (a choice
+  where nothing matched), Check now, Paste a list instead, and Sign out, which asks first and then
+  forgets the sign-in and what was read.
+- Home's Due panel has a line for a place that needs a sign-in or stopped, with its one button.
+
+**What differs from the stills.**
+- The address is in the sign-in window's title bar, and "Noir is waiting" with Stop waiting is on
+  the card in Noir's window, not under the page: nothing of Noir's is put into Gradescope's page.
+- "Which Gradescope" is on the sheet, filled in.
+- Home's header keeps its words ("Canvas, Gradescope · read 14:05").
+- A place that turns Noir away is not asked again until Check now.
+- A thing Canvas listed first that then appears on Gradescope is told as new on Gradescope.
+
+A practice run signs in at once to a made-up Gradescope (`practice_holds` says what its window
+would hold), opens no window and keeps nothing.
+
+**Checked** (21 December 2026):
+- Tests: `tests/test_gradescope_check.py` (260: Gradescope is played by a stand-in, and the
+  sign-in window by a stand-in window) and `tests/test_workspace_gradescope.py` (16: the card, the
+  sheet, Home and what is new, played with Node by `tests/workspace_gradescope.js` on listings the
+  real `Connections` made).
+- Older tests were changed only where the design changed them: what a way may declare, a state's
+  new fields, Gradescope's card offering two ways, the Bridge's `match_course`, the sheet's own
+  settings, and where `main()` makes its `Connections`.
+- Faults planted one at a time, in a copy of the repository
+  (`evals/school/gradescope-check/planted_faults.py`):
+  - As first built, 150 of 153 were caught (`planted_faults.log`). The three missed became tests: an
+    address with a user's name in it, signing in over a pasted list keeping the list's own time, and
+    everything told as new at a first read.
+  - After the first review's fixes, 191 of 198 (`planted_faults-after-review.log`). Five of the
+    seven missed got tighter tests. One showed two lines of the fix doing one job, and they were
+    made one. One was a planted change that altered nothing, and was replaced by the one meant.
+  - After the second review's fixes, 216 of 219 (`planted_faults-final.log`). The three missed
+    became tests and were caught (`planted_faults-final-again.log`): a cookie whose value no header
+    can carry, a course whose page lists only names with no due date, and nonsense kept aside in a
+    file changed by hand.
+  - After the third read's fixes, 22 of the 25 planted in what that round changed
+    (`planted_faults-third-read.log`). Two of the three missed became tests. The third showed a
+    guard that could never matter: it was taken out, and the fault beside it planted in its place.
+  - Then all of them on the final code: 235 of 235 (`planted_faults-last.log`).
+- An independent review by a fresh agent (read-only) found 15 things. Each was played by a test
+  that failed first, 30 cases in all, and then fixed:
+  - *The sign-in.* A sign-in Gradescope changed during a check was written back to the password
+    store after Sign out, or after a paste took the check's place; a slow check could write an ended
+    sign-in over a new one. A backslash in the address was Gradescope to Noir and another site to
+    the window. Cookies were kept unless their names were on a list of trackers. A redirect inside
+    Gradescope was followed to any page.
+  - *Ticks and what is new.* Ticks were lost when a check took a pasted list's place under another
+    course name, with nothing said. When a namesake course or assignment came or went, or a course
+    was renamed, ids moved: old things were told as new and their ticks dropped.
+  - *What a page means.* A signed-in page Noir recognised nothing on was read as "nothing due". A
+    course page with nothing on it emptied its course. A due date Windows can't place stopped a
+    whole check. An address in the file that is no address stopped every listing.
+  - *Asking.* An asked try that failed another way took the "stopped" mark off, so the timer asked
+    again. "Read again" on another place's card counted as asking a stopped Gradescope.
+  - *The window.* The title said "Gradescope's own page" on a school's sign-in, and a long site name
+    was cut at its end. Closing Noir's window with the sign-in window open left the program running.
+    Giving up a sign-in with a pasted list connected said "Gradescope is connected."
+  - One it found can't be changed: the window library's own script in the sign-in window's pages. It
+    is said above.
+- A second review, of those fixes only, found eight more: three that mattered and five small. Each
+  was played by a test that failed first (28 cases), then fixed:
+  - The second try for a sign-in sent every cookie named like one, trackers' among them. It is gone:
+    only the three named cookies are ever tried. (Reading that code again before the review came
+    back, I had found a web firewall's "passed the check" cookie getting through the same way.)
+  - With every course's page something else, nothing was said: no error, a fresh "last checked",
+    and nothing new could be told. The rule that kept a course's things when its page was empty
+    was in the wrong place and went by what Noir had before. It now goes by what Gradescope says
+    (above), and it no longer keeps showing assignments an instructor took down.
+  - From the check to pasted lists, only the first course pasted kept its ticks.
+  - Smaller: ticks kept aside from a pasted list were used at the first check whatever it read; a
+    course page on its way to the sign-in could hand Noir a sign-in to keep; things kept aside as a
+    number in a file changed by hand stopped every check; an address `urlsplit` refuses got the wrong
+    sentence, and one typed with a port was kept with it; the title ended "now on" with nothing after.
+- A third read, of the second round's fixes only, by a fresh agent (read-only). Six of the nine
+  fixes held: the cookies, the practice run, addresses, a changed sign-in, what is kept aside never
+  being listed (400 random sequences of its own found no fault), and the title. It found five
+  things, each played by a test that failed first (22 cases), then fixed:
+  - Any table on a course's page counted as the course's list, and a row of any table as one of its
+    rows. So a course with nothing posted could read as "couldn't be read" at every check, with its
+    first assignment never told as new, and a whole term of empty courses failed at sign-in. The
+    tests' made-up page had hidden it: its extra row stood outside any table.
+  - The same way, a page with any table and nothing read was an empty course whatever its box
+    said: a course's things went with no error and came back later as New, and a sign-in page with
+    a table in it was never taken for signed out. One change closed both: only the course's own
+    list is read, and the box's number decides where it has one (above).
+  - From the check to pasted lists, a tick was not carried when the list was pasted under the
+    course site's name for a course never matched with Gradescope's. It stayed aside for good.
+  - Things kept aside were dropped when the way changed a second time.
+  - Five tests of ticks passed only on a computer eight hours behind UTC: the made-up page wrote
+    its times in that zone, and a pasted time is read as the computer's own. They now write the
+    pasted time in the computer's own zone. A page play drew a pasted list hours after its paste,
+    which read "pasted yesterday" where the day had turned.
+- The real window, bridge and `Connections`, on a temporary data folder, against a made-up
+  Gradescope and a made-up calendar link on 127.0.0.1
+  (`evals/school/gradescope-check/real_window.py`, `real_window.json`, sixteen pictures; 13 checks,
+  2 after reopening and 2 in a third window, all holding, played again after each round of fixes;
+  since the third, its course pages have the hand-in dialog's table too). Noir's password store was memory, and
+  the sign-in window was the real one, driven by script with a made-up password. What it showed:
+  - Both ways on the card. The sheet, and nothing opened or asked while the box was unticked.
+  - Gradescope's own page in a window of its own, with its address in the title. A wrong password
+    left Noir waiting, with nothing kept.
+  - Signed in: the window closed by itself, and the card said "Checking for you". Of the four
+    cookies the stand-in handed out (the sign-in, two trackers', and one saying a check for a person
+    was passed), only the sign-in was kept, and only it was ever sent. The password and the sign-in
+    were in no file and nowhere on the page.
+  - Each course on the card, one matched by its name and one chosen. Home listed both places, each
+    thing once. A tick, and Open written down.
+  - An assignment posted at the stand-in was told as new at the next check, first in Home's summary.
+  - One course's page shown as something else: that course's line said "couldn't be read this
+    time", its things stayed listed, and the next check read it again.
+  - The sign-in ended at the stand-in: "Needs your sign-in" on the card and on Home, the list
+    still shown. Signed in again in a new window that began with no cookies, with no sheet.
+  - Turned away: "Stopped", nothing asked again until Check now, and the check for a person was
+    never answered.
+  - Pasting instead said what it ends. Opened again: still checking. Signed out after its question:
+    nothing of Gradescope's left in the password store or the file.
+  - A third window: on a made-up school's page whose own title says "Gradescope", the window's
+    title read "Signing in to Gradescope · now on ..." and Noir asked nothing. Noir's own window
+    closed with the sign-in window open: both went and the program ended.
+  - Over the whole play Noir asked Gradescope only for `/account`, `/courses/101` and
+    `/courses/102`, and posted nothing. No error on the page.
+- Both Gradescope test files, and the due and page tests of steps 1 to 5, pass with the computer's
+  clock in its own zone, UTC and US Eastern. The engine's file also passes in Japan's. The page
+  plays could not be run there: on Windows, Node and Python read no zone setting east of UTC the
+  same way.
+- No model was asked anything. The whole suite: 2,708 passed and 1 strict xfail (R0's redirect
+  finding). Both prompt pins hold. The replay of the
+  1,942 kept runs is byte for byte step 5's (`evals/reliability/replay-gradescope-check/`, and
+  after the reviews' fixes `replay-gradescope-check-round2/` and `-round3/`). Every `LAYOUT` switch is inline,
+  `events.py` and `execution.py` were not touched, and no earlier evidence file changed.
+
+Known and left:
+- **Nothing was tried on a real Gradescope.** How its pages are built, which cookies are its
+  sign-in, how long a sign-in lasts, and whether it takes one from a program that says what it is
+  are all untried. A page that changed reads as "couldn't be read", which is said, never as
+  nothing due.
+- The sign-in is taken to be three cookies by name, from what other tools use. If the real one
+  needs another, signing in ends with "couldn't take the sign-in" and the name has to be added.
+- Whether a course's box counts assignments a student isn't shown yet is not known. If it does,
+  such a course says "couldn't be read this time" at every check until its list shows one, that
+  first one is not told as new, and a tick kept aside waits on it. Nothing is lost or shown as
+  "nothing due" meanwhile.
+- The name of the course's own list (`assignments-student-table`) is from the open-source reader.
+  If the real page names it otherwise, rows are read only where they are marked as an assignment's.
+- A school whose sign-in goes through Google may refuse a window inside an app. Signing in again
+  is the whole school sign-in each time.
+- The window library's own script is in every page of the sign-in window. It reaches nothing of
+  Noir's, and it can't be switched off.
+- Nothing is checked while Noir is closed, and nothing tells the user outside the window. "Next
+  check about" is the last check plus three hours.
+- "New since yesterday" goes by when Noir first saw a thing, not by when it was posted.
+- A tick carried between pasting and checking needs the same name and the same due moment, and a
+  pasted time is read as this computer's own. Where two things answer to it, it is put on neither.
+  A tick kept aside waits for a check that reads every course, so a course whose page never reads
+  holds it back; for the other direction it waits until that course's list is pasted.
+- A tick taken by name and hour onto a list pasted under another name can land on another
+  course's thing, if that course posted one of the same name and hour after the last check.
+- A thing renamed and re-dated at once, or one of two same-named things in a course when both
+  moved, is a new thing: its tick goes and it is told as new.
+- Only the two newest terms' courses are read, at most twelve.
+- The third round's fixes were read by nobody but me, and each round of fixes so far was found
+  to add something.
+- No page play was run in a time zone east of UTC.
+- No real mouse or keys were used, and the play typed a made-up password by script. Code's lines
+  are English.
+
+## The school pilot: assignments, grades and what the course has covered (built 21 December 2026)
+
+After the Gradescope check the user asked for the next thing (21 December 2026). In their words:
+- "a tab where I can see the assignments and questions for each";
+- since Noir reaches Canvas, Panopto and Gradescope "it should understand what the user is learning and the
+  lecture contents that we have learned in class", and help with "the user's questions based on the assignment
+  or else";
+- Gradescope "is where professors post exam scores", so Noir "should be able to identify if this is a assignment
+  or an exam score post or other things";
+- all of it "summarized inside home", with a word when "grades are posted";
+- and "as you make through this check it yourself", fixing what displays wrongly.
+
+They were shown two stills (the Assignments page; Home with exams and grades) and four recommendations, and
+said "Build it":
+1. "Questions for each" are the user's own questions, kept under each assignment with Noir's answers.
+2. Of a grade, only that it was posted, with a way to open it where it is. No score is kept or shown.
+3. A course's lectures are read from its Panopto folders by themselves, after one yes for each course.
+4. Answers are written on this computer, unless the agent that answers is set to a plan (its "Runs on").
+
+It is built on `feature/gradescope-check`, uncommitted. **Nothing was tried on a real Gradescope, a real
+Panopto or a real Canvas token.** `events.py` and `execution.py` were not touched.
+
+**What sort of thing it is** (`concierge/connections/sorts.py`). Every listed thing says its `sort`: `hand_in`,
+`exam`, `other`, or `event` for a calendar event that is none of those.
+- Code decides, from the name (`sort_of`), and no model is asked:
+  - a roll call, a survey, a regrade request is `other` (`OTHER_WORDS`);
+  - an exam, a test or a quiz is `exam` (`EXAM_WORDS`), unless the name says it is work about one
+    (`NOT_AN_EXAM`: a worksheet, corrections, a project called final);
+  - a name none of them places is work to hand in.
+- A place's own word settles it where it has one (`PLACE_SAYS`: what Canvas files as a quiz).
+- A calendar event is an exam only when its name says so and nothing in it says it is a class meeting about
+  one (`MEETS`: "Midterm review session"). Otherwise it stays an event.
+- The words are English and Korean only.
+- The probe (`evals/school/coursework/kind_probe.py`): on 60 made-up names the built-in model got 52 right, and
+  called eight pieces of real work "other". Code got 60, but the names and the word lists were both mine, so
+  that says little about names I didn't think of.
+- The user can put any one right, from the menu on the open thing (`Connections.sort_as`, the Bridge's
+  `sort_thing`). Their word is kept as `marks["sorts"]` in `connections.json`, under every id the row stands
+  for, and follows a thing whose id moved. With no word, the name decides again. Only a calendar event can be
+  called one. Nothing at the place knows of it.
+
+**Grades: only that one was posted.**
+- Gradescope's check reads it from a row's status: a score there, or the word "graded" (`_graded`). The
+  score is read past. No number of it is in a file, a listing or a page (tests and the real-window play look
+  for the made-up scores everywhere).
+- Canvas's planner says it for the token way (`submissions.graded`).
+- A thing says `graded`, and `posted`: the moment Noir first saw it so. That is the news.
+- It is never stamped at the first read that looked for grades (the place's kept `grades`), nor for a course
+  read for the first time: a term's old grades all at once are no news.
+- A row both places list is graded when either says so. It says which place told of the grade (`graded_at`)
+  and keeps the way to the thing at the other place (`links`), both worked out at each listing and never kept.
+- A thing whose grade was posted in the last `GRADE_DAYS` (7) is listed however long ago it was due
+  (`_lately_graded`). Work is often graded weeks after it was handed in, which is further back than anything
+  is listed: as first built, such a grade was stamped in the file and told to nobody.
+- A practice run stamps its made-up grades as just posted, so there is something to see. Only there.
+- A pasted Gradescope list tells no grade.
+
+**Things with no date.** Gradescope lists some things with no due date: an exam whose scores were posted, a
+roll call. The check used to count them and leave them out. It now keeps them apart (`loose` on the place's
+state, their ids ending `:nodate`), and a listing hands them over as `due.undated`. They are never on the Due
+list and can't be ticked Done or started on. The Assignments page lists them with "No date".
+- One found again under another id is the same thing (`_refound`): its course was renamed, a namesake course
+  came or went, or it was given a date or lost it. It keeps its grade's stamp and the user's word for it. The
+  rule is the dated things': the only one of that course of the place's own and that name gone, and the only
+  one come.
+- Two of one name with no date are told apart only by their order on the page. Among them a grade is news
+  only when more of them are graded than were.
+
+**Home** (`due.summary`, `web/connections.js`).
+- Exams are counted apart from work to hand in: "This week: 4 to hand in, 2 exams, 1 overdue", then the work
+  by name and when, then "Quiz 3 is on Friday at 14:00, and Midterm 2 on Saturday at 10:00."
+- A thing sorted Other (a roll call, a survey) is counted apart too. It is not work to hand in, it is still
+  listed on its day with its tag, and it is still to do.
+- Four tiles: To hand in, Exams coming, Grades posted, Overdue. Under them, only what there is some of ("1
+  other thing · 5 calendar events"). "N to do" is what is overdue, to hand in, exams coming and other things.
+- A grade first seen since the start of yesterday is news. Home has a line for it: "Grades posted today in
+  CIVE 310: Midterm 1 and Problem set 4." The day and the course are said once where all share them.
+- Its button opens the place when the grades are all on one page of it ("Open in Gradescope"): the place
+  that told of the grade, where a row is two places'. Otherwise it is "See them", which opens the Assignments
+  page on its Grades filter. "All assignments, and your questions about each" always opens on All.
+- While the window is open, grades that come with a check are said once, in one toast, wherever the user is.
+  Never for what was there when the window opened. A grade is known by every id its row stands for, and by
+  its name with the moment it was first seen, so a row that becomes another place's is not said again.
+- A row of both places whose own place gave no link (a calendar's entry) opens at the other.
+- A row wears its sort only when it is Exam or Other. "Handed in" gives way to "Grade posted"; "Missing" and
+  "Not handed in" never do.
+
+**The Assignments page** (`web/coursework.js`, the route `coursework`: under Home in the side list, and in
+the command list). It names no place, course or sort of its own (a test holds it to that).
+- *The list*, at the left: everything the places list that is no class meeting, course by course, with the
+  filters All, To hand in, Exams and Grades. In a course, what is overdue comes first, then what is coming
+  (the soonest at the top), then what has passed (the newest first), then what has no date.
+- *The thing open*, at the right. At first it is the first of that order, so what was forgotten is what is
+  seen. Its head says where it stands and at which places, with "Open in" each place that has a way to it,
+  Start on it, Mark done, and its sort as a menu.
+- *What it asks* ("What it covers" for an exam): what the user added for it, as a file, as pasted words, or
+  fetched from its place where the place hands that over (Canvas by token). Each is a resource of the
+  course's Space that says what it is `about` (the thing's id, name, course and the day it is due). Nobody is
+  given it until a question needs it.
+- *Your questions*: the questions asked about it, newest first, each with its answer. Six show (`SHOWN`), and
+  the rest fold away.
+- *What the course has covered*: the course's lectures, where a connected place hands those over.
+- A thing is found again under its other place's id, or by its name in the same course (`store.isAbout`), so
+  what was added stays with it when one place is disconnected. The name is compared as the app's side pairs
+  two places' names (capitals, spaces and punctuation aside, but not between two digits). Where
+  both have a day, the days must agree: a weekly quiz of one name is a different thing each week.
+- A course with no Space gets one sentence and "Make a Space for it". A thing whose place names no course
+  has no Space to keep anything in, and says so.
+
+**A question about one thing** (`store.answerers`, `store.ask`). A question is a task of the kind step 4
+built, kept with its thing (`about`) and never put up for review. It is answered one of two ways, never both
+at once:
+- *From what was added* (the chip reads "Instructions", or "What it covers"): by an agent of the Space that
+  works on text, handed the added notes and files. It is given them, in that Space, when first asked.
+- *From the folders* (the chip names them, "Lectures · Panopto"): by the Space's reader of documents, from
+  the folders it may read there, with the sentence each answer rests on.
+- Where both are there, "Answer from" offers the choice, what was added first. The line under the box says
+  what the answer comes from, who writes it, and where that agent runs; for an agent on a plan, that the
+  question and what it reads go to the company. Who that is, is who would be asked (`store.answererFor`: the
+  first agent of that way that is free).
+- A question the engine refuses is not left behind, and what it gave its agent to read is taken back.
+- The same sentence of the same file is drawn once under an answer.
+
+Why two ways: as first built, one agent was handed both, and the real engine answered from neither well. The
+probes are kept in `evals/school/coursework/` (the real engine and built-in model, made-up material):
+- The instructions as a note beside a folder of lectures (`ask_probe.py`): "Which zone is it about?" came back
+  "The provided excerpts do not contain information about Problem set 5", 3 times of 3. The folder's way
+  tells the model to answer only from its numbered excerpts.
+- The instructions as files in a folder the agent reads (`ask_probe-as-files.py`): 3 of 6 questions right, and
+  1 or 2 of 6 with the assignment named in the question. The long lecture took the excerpts.
+- Each way alone (`ask_probe-each-way-alone.py`): 9 of 10 from the instructions, one of them hedged, and 8 of
+  8 from the lectures.
+
+The engine was not changed for any of this.
+
+**Keeping up with a course's lectures** (`Connections.groups`, `follow`, `unfollow`, `gather`).
+- A place can declare that it keeps its things in groups, and what keeping up with a course reads
+  (`Gives.grouped`, `Gives.follows`, `Connection.groups`, `Connection.within`). Panopto's groups are its
+  folders.
+- Nothing is asked of the place until the user presses "Read them from Panopto" on a thing of that course.
+  The sheet then lists the folders of every lecture they have watched (Panopto's watched list, page by page
+  up to `WATCHED_PAGES`), and says what is read, where it is kept, who may read it and where that agent runs.
+  That yes is for one course.
+- A folder is ticked to begin with only when it is named for the course as whole words ("BIO 201 Fall 2026",
+  "bio201 (last year)"). By any letters shared, "BIO 20" ticked "BIO 205 Genetics".
+- Every lecture in those folders is then fetched, once: the folder's list (`GET
+  /api/v1/folders/{id}/sessions`), then each lecture's captions as "From Panopto" fetches one. Nothing in
+  Panopto is changed.
+- They are kept in `fetched/panopto/<course>/` in the data folder, each named by the day it was on this
+  computer's clock and its name.
+- A folder Panopto won't list for the account gives the lectures watched there, said as only those
+  (`partly`). Only on Panopto's own no (`NothingThere`, in `shape.py`: a 403 or a 404). Any other trouble with
+  a folder is trouble, said on the course's line, and nothing is fetched.
+- A lecture with no captions is noted and tried again a day later (`RETRY_NONE_SECONDS`). At most
+  `GATHER_MOST` are fetched at one look, and the rest are said as still to fetch.
+- Trouble fetching one lecture (the place didn't answer, answered badly, or the file couldn't be kept) is
+  said on the line, and that lecture is asked for again at the next look. After `GIVE_UP_AFTER` in a row
+  nothing more is asked that time.
+- Noir looks again when the window opens, after each timed read of the places, at "Look now", and when the
+  user signs in to the place again. One gathering runs at a time; one asked for meanwhile waits its turn
+  (`_wanted`), and its line says "Fetching now" too.
+- A course stopped, or its folders chosen again, while its lectures are fetched: no lecture more is asked
+  for (`_still`).
+- The folder joins the course's Space once, as "Lectures · Panopto", and only the Space's reader of
+  documents is given it.
+- "Stop reading them" asks first. What was fetched stays, as it does when the place is disconnected.
+- A practice run refuses (`PRACTICE_FOLLOW`): it keeps nothing.
+
+**What differs from the stills.**
+- A question is answered one of two ways, with the "Answer from" choice. The still had one box.
+- A row wears its sort only when it is Exam or Other.
+- An exam's part is headed "What it covers".
+- Grades of one course name the course once.
+- A thing sorted Other is counted apart, under the tiles ("1 other thing").
+- A row of two places has "Open in" each of them.
+
+**What looking at the window changed.** The user asked for it to be checked as it was built. A look at the
+practice window, the page play's own words, and four plays of the real window were read, and each of these
+was put right:
+- What is overdue was listed after what is coming.
+- "To hand in" stood on every row, beside "Not handed in".
+- A graded thing said "Handed in" and "Grade posted" both, and the open thing's head said the grade twice.
+- A practice run had no posted grade to show.
+- The sheet said "panopto folder".
+- An exam was asked for its "instructions".
+- "0 calendar events · 0 done" stood under the tiles.
+- Three grades at once were three toasts, and "X today and Y today".
+- Two grades of one course named the course twice.
+- The lectures' button said only "Stop".
+- A lecture's file was named by the day in UTC: one at five in the evening on the west coast was the next
+  day's.
+- One sentence of one lecture stood twice under an answer.
+- And the two ways of answering, above.
+
+**An independent review** (a fresh agent, read-only, 21 December 2026, with reproductions of its own against
+the tests' stand-ins). It reported 16 things. Each was played by a test that failed first, and then fixed
+or left with its reason:
+- *Grades.* A grade posted on work due more than two weeks ago was never told, which is the usual case. An
+  old grade on a thing with no date was told as posted today when the thing's id moved, and the user's word
+  for the thing was lost. For a row of both places, the only button led to the course site's calendar, where
+  nothing knows of a grade. A grade's toast was said again when its row changed id.
+- *Lectures.* A second course chosen while the first was being fetched was never looked at, and "Look now"
+  did nothing. "Stop reading them" did not stop the fetching. One bad answer for a lecture was kept as "no
+  captions yet" for a day. Any trouble with a folder was taken for one Panopto won't list. After signing in
+  again, the course's line went on saying to. Only the folders of the twelve newest lectures watched were
+  offered. Folders were ticked by any letters shared.
+- *Questions.* The line under the box named the first agent while the question went to another. A question
+  the engine refused left its agent able to read what it would have been given. Things of one name in a
+  course shared their instructions and questions. What was added was lost when a row came apart and the two
+  places punctuated the name differently.
+- *Home.* A thing sorted Other was counted and named as work to hand in. "All assignments" opened on the
+  Grades filter after "See them" had been pressed.
+- *The tests.* Two checks could not fail, and one test held less than its name said. All three were put
+  right.
+- It found sound: no score kept or shown anywhere (scores written six ways), nothing asked of Panopto before
+  the user's press, grades not told when they should not be, 800 randomly spoiled files stopping nothing,
+  and eight threads following, stopping and listing for four seconds with no fault.
+
+**Checked** (21 December 2026):
+- Tests: `tests/test_coursework.py` (42: the engine, with Gradescope, Canvas and Panopto played by
+  stand-ins) and `tests/test_workspace_coursework.py` (29: Home, the page, what is added, questions
+  and lectures, played with Node by `tests/workspace_coursework.js` on listings one real `Connections` made
+  behind stand-ins of all three places, and on the real `Runtime`'s events for an answer, a failure and a
+  text answer).
+- Older tests were changed only where the design changed them: a practice run's grade has its stamp, a row
+  wears its sort only when Exam or Other, zero counts are not said under the tiles, the summary counts exams
+  apart, the Bridge's methods, the side list.
+- The connection and page tests pass with the computer's clock in its own zone, UTC and US Eastern
+  (731 in each).
+- Faults planted one at a time, in a copy of the repository
+  (`evals/school/coursework/planted_faults.py`), each run against the tests of the connections and the window:
+  - As first built, 126 of 151 were caught (`planted_faults-first.log`). Each of the 25 missed was a gap in
+    what the tests set up, and all but one became a test.
+  - After the review's fixes, with each fix taken out again as a fault of its own, and the lines the fixes
+    rewrote planted where they are now: 182 of 185 (`planted_faults.log`). Two of the three missed got
+    tighter tests and were then caught (`planted_faults-again.log`).
+  - One is left: a place's followed courses surviving a sign-in by another way. Panopto has one way in, so
+    nothing a user can do reaches it.
+  - Taking the review's fixes out one piece at a time also showed a guard that did nothing (in `_refound`),
+    which was taken out.
+- The real window, bridge, `Connections`, engine and built-in model, on a temporary data folder, against a
+  made-up Canvas calendar link, Gradescope and Panopto on 127.0.0.1
+  (`evals/school/coursework/real_window.py`, `real_window.json`, thirteen pictures; 8 checks and 2 after
+  reopening, all holding; played four times as built, and twice more after the review's fixes, the last on
+  the final code). Noir's password store was memory, Open was written down, and Gradescope's sign-in window
+  was not opened here: the play handed Noir the
+  made-up sign-in as that window would. What it showed:
+  - Home: "This week: 4 to hand in, 2 exams, 1 overdue", the four tiles, "1 other thing · 5 calendar events"
+    under them, "8 to do", and no grade as news at the first read. Seven "Lecture" events were offered for
+    hiding and were not on the Assignments page.
+  - A Space for each of three courses, then the page: Lab report 2 (overdue) first and open, "Attendance
+    week 9" as Other, "Quiz 3" and the calendar's "Midterm 2" as Exams, "Problem set 5" once for Canvas and
+    Gradescope.
+  - Instructions pasted for Problem set 5: kept in CIVE 310 with it, given to nobody.
+  - Nothing asked of Panopto until the sheet, which asked only for the watched list. After the yes, three
+    lectures' captions fetched once
+    in 0.6 s into the course's folder, a guest talk noted as having none, every request a GET, and the
+    folder in the Space for Research Analyst alone.
+  - "What do I have to hand in for this, and where?", from the instructions: Writer, 2.6 s, "Submit a single
+    PDF containing all calculation steps to Gradescope by the deadline."
+  - "How did the lecture work out equalising storage?", from the lectures: Research Analyst, 0.9 s, "22
+    percent of 18,000 cubic metres, which equals 3,960", with its sentence and Lecture 9's file.
+  - "What are the three parts of storage, and how much equalising storage did the lecture work out?", from
+    the lectures, 0.6 s: the three parts right, then "The lecture did not calculate or state how much", which
+    is wrong. The answer's first lines said why: only a part of each of the three files was read (below).
+  - Afterwards Writer may read only the pasted instructions and Research Analyst only the lectures, and
+    nothing waited for review.
+  - Two grades put up at the stand-in (a problem set's score, and an exam listed with no date): one toast at
+    the next check, "Grades posted today in CIVE 310: Midterm 1 and Problem set 4.", the same line on Home
+    with "Open in Gradescope" (written down, the course's page), the tile at 2, both rows under the Grades
+    filter. None of the four made-up score numbers was in a file, a listing or the page.
+  - The sort menu: Attendance week 9 called "To hand in", kept in `connections.json`, then "Go by its name
+    again", which left no mark.
+  - No secret in a file or on the page, no error on the page.
+  - Opened again: the instructions, the three questions with their answers, the lectures, the grades and the
+    user's word for Quiz 3 as they stood. Panopto was asked for the folder's list and for no lecture again.
+- No plan was asked anything. The built-in model answered three questions in each play of the window, and the
+  probes' questions. The whole suite: 2,779 passed and 1 strict xfail (R0's redirect finding). Both prompt pins
+  hold. The replay of the 1,942 kept runs is byte for byte the Gradescope check's
+  (`evals/reliability/replay-coursework/`). Every `LAYOUT` switch is inline, `events.py` and `execution.py`
+  were not touched, and no earlier evidence file changed.
+
+Known and left:
+- **Nothing was tried on a real Gradescope, a real Panopto or a real Canvas token.** How a real Gradescope
+  row shows a score is from the open-source reader. Panopto's list of a folder's lectures is from its public
+  API description; a student account may be refused it, and then only watched lectures are found.
+- What sort a thing is comes from its name alone. An exam named "Assessment 2" is work to hand in until the
+  user says otherwise. The words are English and Korean.
+- A grade is told only by Gradescope's check and Canvas's token way. The calendar link and a pasted list
+  tell none.
+- A grade is news by when Noir first saw it, not by when it was posted. Nothing is checked while Noir is
+  closed, and nothing tells the user outside the window.
+- A thing graded long after it was due is listed for seven days from when Noir saw the grade, and then goes.
+  Canvas is not asked that far back, so this is Gradescope's check alone.
+- Noir can't say what a grade was, or that one changed after a regrade: no score is kept.
+- An answer from the instructions is the built-in model's reading, and nothing checks it. In one play it
+  added "the deadline is the date specified in your course schedule". The date Noir knows is not handed to
+  the model with the question.
+- An answer from the lectures is the engine's documents way as it is. A question that speaks of "each",
+  "all", "these" or "the three ..." is read as being about every file (`execution.WHOLE`), and then each
+  lecture is read only in part by the built-in model: that is why the play's first lecture question was half
+  wrong. The answer says so in its first lines. A plan's model reads far more (the reader's "Runs on").
+- A question is asked of the instructions or of the lectures, not of both. One that needs both ("which
+  lecture helps with question 2?") has no good way yet.
+- An agent answers one question at a time: one asked while it works is refused, with why under the box.
+- Only folders of lectures the user has watched are offered, so a course none of whose lectures was watched
+  can't be ticked yet. Only the newest 120 lectures of a folder are kept up with (`FOLDER_MOST`), and nothing
+  says so past that.
+- A folder ticked by mistake can be stopped, but what it fetched stays in the course's folder until the user
+  takes that folder out of the Space. Chosen again after a Stop, each lecture is asked for again; nothing is
+  written twice.
+- Two things of one name in a course due on the same day share what was added for them. What was added for a
+  thing whose date then moves, while its id changes too, is no longer found under it; it stays in the Space.
+- A lecture is fetched once. Captions Panopto corrects later are not fetched again, and machine captions
+  keep their errors.
+- Lecture notes (step 3's skill) are not made from fetched lectures by themselves.
+- What an exam covers is only what the user adds. Nothing works it out from the lectures' dates.
+- What was fetched or added stays in Noir's folder and the Space when its thing is no longer listed.
+- In this play Gradescope's sign-in window was not opened, Windows' file dialog was not used, and no real
+  mouse or keys were. Code's lines are English.
+- The review's fixes were read by nobody but me, and each round of fixes so far was found to add something.
+
+## A simpler Noir that knows the quarter (decided 22 December 2026: a plan, five looks and a check, nothing else built)
+
+On 22 December 2026 the user asked for two things, and for a plan to review:
+- Trim the app. In their words there are "way too much functions and tabs", and only the essential tabs
+  should show, with overlapping features gone.
+- One Canvas sign-in in place of the separate connections. After it Noir reads each course whole
+  (assignments, syllabus, grading scale, the materials, the outside sites they link to), prepares each new
+  assignment "as soon as it comes out", and hands it in on their yes. They said the app is "all about making
+  assignments autonomous and learning with the user with their courses", and that "it has to work".
+
+**Their answers to the first plan**, the same day:
+1. The tabs are Home, Assignments, Workflow and Settings. Courses live inside Assignments. Workflow "is
+   where agents get along and do the assignments or things that the user asks".
+2. Noir only reads at the school: "nothing submitting or changing stuffs inside that course".
+3. Planning and drafting are done by cloud models, with agents saving tokens as in Noir's first version.
+4. Noir may read their scores.
+5. "Humanizing" means their own tone, learned from what they write in the app and from how they change
+   Noir's drafts. Handing in: Noir opens the hand-in page in their default browser with the answer in it,
+   and they press Submit.
+6. Their school signs in mostly through Google (Microsoft too), with a Duo push.
+7. Noir may run in the background.
+They also asked for "a renewal on the UI" after the trim, with proposals.
+
+**The plan** is `reports/plan-simpler-noir-one-sign-in.md`, in its third version. In short:
+- Four tabs. Pages are hidden first and deleted later, and nothing in the engine is removed. The new look
+  comes with the trim, in one pass.
+- Noir reads the school through a small extension in the user's own browser, with the sign-in that browser
+  already has. Google refuses sign-ins from a browser inside an app, so there is no sign-in in Noir at all.
+  The helper talks to Noir by the browser's own channel for desktop programs (native messaging), and the
+  addresses it may touch are fixed in its own code.
+- The calendar link stays connected underneath, as the floor for dates. The other ways in (the token,
+  Panopto's own connection, the Gradescope check, pasting) stay under Advanced.
+- What I said I won't build: rewriting work so that a checker can't tell AI wrote it, or anything that
+  fakes how a document was written; taking quizzes or exams; Noir pressing Submit; getting past a check
+  for a person.
+- Told to the user, and theirs to decide: Instructure's Acceptable Use Policy (12 August 2025) and API
+  Policy (25 November 2026) forbid reading Canvas with a program outside its supported interfaces,
+  whichever way it is done.
+
+**What a review changed.** Two critics (fresh agents, read-only: the helper, and the work) tried to break
+the second version, against the browsers' documentation, Canvas's open source and this project's own
+measurements. They reported 34 problems. I read the first three below at Canvas's source myself. What
+changed in the plan:
+- *Some reads leave a mark.* Asking Canvas for one assignment by itself counts as the student viewing it
+  (`assignments_api_controller.rb`), and a file download is logged and can tick a "view this item"
+  requirement (`files_controller.rb`). So Noir reads lists only, and downloads a file only for an assignment
+  it is preparing, saying that it shows as opened.
+- *Filling is a write.* In Canvas's newer assignment page, text put in the box is saved at Canvas as a
+  draft a second later (`TextEntry.jsx`), and a chosen file is uploaded at once. The button is to say so.
+  Quizzes, timed work and Gradescope's online assignments are never filled: clipboard only.
+- *The sign-in does not survive a restart.* Canvas's session cookie has no expiry date, and the helper
+  can't walk a school's sign-in. After a restart Noir reads through the helper only once the user has
+  opened Canvas, and Home says when it last read.
+- *Four agents in a row.* The hand-off of 4 December can't carry that line (a step that takes a result
+  can't read a folder or a long text in parts, nothing sends such a draft back, and the window doesn't reach
+  it), and 5b measured that a second agent did not make results better. The plan now has code collect, one
+  Writer call on the plan write the draft in parts, and code flag. This was put back to the user as their
+  call, since their answer 1 pictured agents working together. They had both tried and chose the one
+  Writer call on 22 December (Which plan, and which line of work, further down).
+- *Token saving.* Notes in place of lectures save little against the 13,000 tokens every plan call reads
+  anyway. The saving is in few calls. No "about N saved" figure is shown: `usage.saved_estimate` would count
+  a lecture noted in nine parts as nine plan calls.
+- *Hidden text.* A page's lines can't start an action, but they can bend a draft's words. Text hidden by
+  its style is to be found in code, shown to the user and never passed to a model, and that assignment is
+  set to Guide: such text is usually the instructor saying AI is not wanted.
+- *Every course starts at Guide* until the user has confirmed its rule on AI.
+- *The dates.* For 4 January: the look and the four tabs, the helper and the course reader for Canvas, and
+  one job from start to end. The rest comes after.
+- Also said now: the store's rules may refuse such an extension, so the helper is for the pilot; a
+  folder-loaded helper needs the browser's Developer mode left on; a school can manage the profile and
+  block it; formulas kept as pictures, scans and PowerPoint files are not read today; the user's own
+  sentences go to the plan's company with each draft request, which until now went only to the built-in
+  model; an editable draft cuts across the three rules R1 put in the store, and is to be designed first.
+
+**Five looks** are in `reports/ui-proposals/`, each one HTML file with its four screens (Home,
+Assignments, Workflow, Settings) drawn from one sheet of made-up content (`shared/content.md`), with the
+agents' real faces (`shared/faces.js`) and stills made by the installed Edge with no window
+(`shared/render.sh`, `stills/`, and one sheet a design in `sheets/`):
+- **Ink**: today's dark look finished. Near-black, a serif headline, a side list, pale lilac for what
+  needs the user.
+- **Paper**: off-white, hairlines in place of boxes, tabs across the top, terracotta for what needs the user.
+- **Soft**: pale lilac ground, white rounded cards, violet, and orange for what needs the user.
+- **Readout**: navy, a table with named columns, amber for what needs the user.
+- **Klein**: a poster. Blue rail, yellow block, condensed capitals.
+Five designers drew them apart, and two judges (a student's eye, a builder's eye) scored them: Paper 8.3,
+Ink 7.8, Soft 7.6, Readout 6.2, Klein 5.6 of 10. The top four were polished against the judges' defects;
+Klein is as first drawn. I looked at every still of the four and fixed three small things (one main button
+a screen, Hand it in looking the same on both screens, no half-filled progress mark). I recommended Ink,
+with Paper as the light one. **The user picked Ink the same day** (their whole answer: "Ink"), and the window
+was changed to it (the next section).
+
+**The step 0 check** is `evals/school/real-school-check/`: a tiny browser extension (`helper/`: Manifest V3,
+the permissions `activeTab` and `scripting` only) that the user runs once on their real school, since no
+reader here has ever met a real site. On their press it puts `probe.js` into the tab they are looking at.
+The probe asks a short fixed list of the site's own list addresses, one at a time, every one a GET on that
+same site, and makes a report of shapes only: counts, statuses, milliseconds, the names of fields, and words
+from fixed lists. No name, text, id, score, date or address of anything read goes into it, and nothing is
+sent anywhere: the user chooses whether to save the report as a file. It has a list of its own for Canvas,
+for Gradescope and for Panopto, and reads nothing on any other site. A second button asks the browser to
+let it reach that one site and has the background part ask one question, which is how Noir's real helper
+would have to read.
+
+**As it stands (22 December 2026): verified here, and ready for the user to run.**
+- *Reviewed.* Three fresh agents read it (is its report useful, does it keep anything private, does it load
+  and run) and reported 21 things. A fourth fixed them, and I then read the whole fixed helper myself. What
+  changed, in short:
+  - Canvas must answer its first question as Canvas does before any field is named.
+  - A linked tool's kind is told by its address alone.
+  - The background part gives the browser's permission back by itself, at once and again within five minutes.
+  - Counts about lateness and missing work are gone.
+  - Between terms the finished courses are asked for once.
+  - A Panopto caption is really tried, within three questions.
+  - The first screen says which site the tab is on.
+- *Refused, on purpose:* opening one assignment, one page or one file, since Canvas marks those as viewed.
+- *Tests.* 64 of its own (`tests/test_real_school_check.py`, played with Node by `tests/real_school_check.js`).
+  The fixer planted 35 faults, all caught.
+- *A real browser.* `play.js` loads the helper exactly as it is into a throwaway, headless Chrome 159 and
+  Edge 159, each with an empty profile and no way to any site but a made-up Canvas, Gradescope and Panopto
+  on this computer. It presses the helper's own toolbar button, Check this site and Save the report, and holds
+  the made-up school's record of what it was asked against the report. All 60 checks hold (`play.json`):
+  every question a GET on the same site with the page's sign-in, within each site's ceiling, nothing of the
+  made-up school's names or numbers in a report, and the helper let reach no site afterwards.
+- *What the play found.* Pressing "Check reading in the background" closes the helper's little window when
+  the browser asks its question, in both browsers. So the README tells the user to save first, expect that,
+  open the helper again and press "Finish the background check".
+- *What nothing here can show:* a real school's answers, Brave, and a yes to the browser's own question,
+  which no program can give. That is what the user's run is for.
+
+Known and left:
+- Of the plan, the check, the first part of step 1 (the next section) and step 3, the draft job (its own
+  section, further down), are built. The user has not run the check yet, and step 2 waits for that.
+- The plan's facts about the browsers and about Canvas are the critics' reading of public pages; three were
+  read again at the source by me, and none was tried.
+- The four looks not taken still show four agents in a row on Workflow, as the second version had it, and
+  so do the sheets in `sheets/`. Ink's Workflow was drawn again on 22 December for the one Writer call
+  (the next sections).
+- The proposals fit a 1440 by 900 window. Ink, Paper and Soft were given rules for a narrower one; only
+  the full size was looked at by me.
+- The polish of the four looks was cut off by the usage limit before its agents reported. What they left
+  was whole, and I checked it by eye.
+- The Gradescope check and the Assignments build above are still uncommitted, and this plan replaces their
+  screens before either was tried on a real site.
+
+## The Ink look and the four tabs (step 1 of the plan, begun 22 December 2026)
+
+The user's answer to "which look" was one word: "Ink". The same turn changed the window to it. It is built on
+`feature/gradescope-check`, uncommitted. Nothing in the engine, `events.py` or `execution.py` was touched, and
+no page was deleted: pages are hidden first, as the plan says. The side list, the top bar and Home as the
+sections above describe them are replaced by what is here.
+
+**The look** (`web/noir.css`, to `reports/ui-proposals/ink.html`).
+- The colours are the tokens at the top of the stylesheet: a near-black ground (`--bg`), a darker side list
+  (`--side-bg`), two lifted surfaces, lines of white at 9 and 18 percent, and print no fainter than about
+  7 to 1 (`--text-3`).
+- Pale lilac (`--attention`) is what needs the user and nothing else. It took amber's place under the same
+  rule. What is working is white (`--success`). Red is still trouble.
+- Headlines are Instrument Serif, shipped beside the page with its licence (`web/fonts/`), so nothing is
+  fetched. The window's own ground (`PAGE_COLOUR`) is the page's.
+- Buttons are quiet outlines, and a page's main action is white. Lilac is only on a press that is the user's
+  own to make: a question's yes, Review, Approve, a place's Sign in again.
+
+**The side list** (`web/app.js`).
+- The name and four tabs: Home, Assignments, Workflow, Settings (`NAV`). Workflow is the screen that was
+  Operations, and keeps its route, `operations`.
+- The agents and the Spaces are no longer listed there. What each agent is doing is the head of its column
+  on Workflow.
+- There is no bar across the top. The crumbs, the "Search or run a command" button and the New menu went with
+  it. Ctrl K does nothing now. Ctrl J still opens the task sheet.
+- The foot speaks only when something is off: "Tasks can't be started", or that a practice run or a preview
+  keeps nothing. Folded to icons, each line is a dot with its words as a tooltip.
+- The window always opens on Home. It used to open on Operations, or on Home while the introduction was
+  still to be seen.
+
+**The pages that left the list are still there**, each under a tab (`UNDER`, `tabOf`):
+- Connections, Agents, Skills and Spaces under Settings;
+- the list of every run, and a result's review, under Workflow;
+- a course's own Space under Assignments.
+The tab stays lit while one is open, and the page starts with the way back (`back`). Settings ends with
+"Advanced", which leads to each. The old empty Workflows page is not offered.
+
+**Home** (`pages.js`).
+- The day, then one sentence in the serif, in code's words: "3 things need you." or "Nothing needs you."
+  Under it is the week's first line ("This week: 3 to hand in and 1 exam."), from the same `due.summary` the
+  Due panel uses (`connections.week`). The panel's own copy of that line is folded away on Home.
+- The count is what waits on the user in the workspace (`store.attention`: a question, a result to review, an
+  answer that ran out of room, a failure, a task nobody has), and each place that wants its sign-in again or
+  stopped being checked.
+- "Needs you" lists the first kind, each with its own buttons. A place's line, with its button, stays in the
+  Due panel under it.
+- While something runs, one line says so and leads to Workflow.
+- Then the Due panel as it was. With nothing connected there is one card instead, "Start with your school",
+  which leads to Connections. Until the app's side has said what is connected, neither is drawn.
+- Gone from Home: the four counts of agents and tasks, My Spaces, Recent activity, Working now, and the
+  introduction card.
+
+**Settings** has three parts and the Advanced line.
+- "Your school": the places Noir reads, each with its way in, one that needs a sign-in in lilac, and "Noir
+  only reads there. It never hands anything in or changes anything."
+- "The AI that does the work": the built-in model or why it can't be reached, the plans in use, and what each
+  agent runs on.
+- "This workspace": where it is kept, what is in it, Delete everything, and the starter agents that can be
+  added back.
+- Gone: the list of keys, and "Show the introduction again".
+
+**What the chosen still draws and is not built.** Nothing is drawn that has no work behind it, and a test
+holds Home and Settings to that.
+- Assignments and Workflow keep their layouts of 21 and 4 December, in Ink's colours and type. The still's
+  Workflow (a list of jobs, and the open job's steps with a face at each) and its Assignments (a draft in
+  parts, each sure or unsure) waited for steps 2 and 3 of the plan. Since the draft job (further down) the
+  Assignments page has the draft in parts, in its own layout of 21 December, and Workflow says which steps
+  Noir's own code did; Workflow is still the columns of 4 December.
+- Home has no box to ask Noir anything, no "Where you stand" and no "New since yesterday" of its own. A grade
+  that was posted is still said in the Due panel.
+- Settings has no "How you write", "How much Noir does" or "In the background".
+
+**What the plan says leaves, and has not left yet.**
+- The panel at the right for what is selected, the task sheet, and drag and drop.
+- The starter agents' three sample tasks and "Personal Workspace". A new workspace still gets them, and the
+  tasks show under Workflow's "Not started".
+- The introduction card, which is drawn only on that Space's own page now.
+- `command.js` is still loaded, and nothing opens it.
+
+**Checked** (22 December 2026):
+- `tests/test_workspace_shell.py` (14 tests). The real `app.js` and `pages.js` are played with Node by
+  `tests/workspace_shell.js`, with every page script the window loads, in the page's own order. No earlier
+  harness played `app.js` itself. The listings are the real practice `Connections`' and the real `Plans`',
+  and the events of the one finished run are the real `Runtime`'s. A null handed to the side list or the
+  screen is an error there, since a real page would draw the word "null".
+- Three older tests were changed where the design changed them: Connections is under Settings and no longer
+  in the side list (`test_workspace_due.py`), the agents left the side list (`test_workspace_ops.py`), and
+  the command list no longer names Assignments (`test_workspace_coursework.py`).
+- 34 faults planted one at a time (`evals/ui/ink/planted_faults.py`, its record `planted_faults.log`). The
+  first play caught 33. The one missed showed that nothing held Home while the app's side had not yet
+  answered. That became a test, and all 34 are caught.
+- The real window (`evals/ui/ink/real_window.py`, `real_window.json`, twelve pictures taken by the window of
+  itself). It is a practice window as `--practice` makes it, on a temporary data folder, with a made-up
+  Canvas connected by the call the page's own form makes. No model is asked anything. Its 13 checks hold:
+  - it opens on Home with four tabs and no top bar;
+  - with nothing connected Home has the one card;
+  - the serif drawn is the shipped one, and the ground is Ink's;
+  - connected, the headline says the week and the list is under it;
+  - each tab draws and lights itself;
+  - each page under a tab opens with its way back;
+  - at 1100 by 760 and at the smallest size (640 by 560) nothing runs off the side;
+  - no error on the page, and nothing opened in a browser.
+- What looking at the pictures changed: "Tasks can't be started" was said twice on Home; Workflow's first
+  line wrapped after its last word; its icon was the old rows; a made-up plan's name began in lower case; and
+  folded to icons the foot was two dots with no words.
+- The whole suite: 2,857 passed and 1 strict xfail (R0's redirect finding). Both prompt pins hold. The replay
+  of the 1,942 kept runs is byte for byte the Assignments build's (`evals/reliability/replay-ink/`). Every `LAYOUT` switch is inline, and no earlier evidence file changed.
+
+Known and left:
+- **Only the shell, Home and Settings are Ink's own layouts.** Assignments, Workflow and every page under a
+  tab are the earlier pages in the new colours and type.
+- Many small labels are still 11 to 12.5 pixels. The chosen look has none under 13.
+- A new workspace still starts with three sample tasks in "Personal Workspace".
+- Clicking most things still opens the panel at the right, which the plan removes.
+- A row in "Needs you" that is not a result to review opens Workflow with the task's panel beside it.
+- A course's Space is under Assignments, and nothing on the Assignments page leads to it yet but the thing
+  open there.
+- The real-window play used the practice run's made-up Canvas, so a place that needs its sign-in, a result
+  waiting for review and a run in progress were shown by the Node play only.
+- No real mouse or keys were used. Code's lines are English.
+- The friend who works on the UI side has the Notion page of 21 December, which describes the window before
+  this change.
+
+## Which plan, and which line of work (measured 22 December 2026)
+
+The plan of 22 December left two questions with the user: which plan Noir writes on, ChatGPT or Claude, and
+whether an assignment is drafted by one Writer call or by four agents in a row. Their answer to both was "try
+both and let me know what works better". It was measured the same day. Nothing in the engine, the window,
+`events.py` or `execution.py` changed, no default was set, and nothing is committed.
+
+**What was run** (`evals/school/plan-compare/compare.py`, through Noir's own `plans.PlanModel`, so through the
+companies' own apps):
+- Two made-up assignments, each with an answer sheet written before any run (`criteria.json`):
+  - a problem set on step 3's made-up lecture (8,093 words): three questions to work out with new numbers,
+    one that needs the student's own lab reading, and one that points at a lecture that was not given;
+  - a discussion post of 180 to 220 words on a made-up reading, with two sample posts by the student to
+    write like.
+- Four ways, on each plan:
+  - `one`: code collects the instructions and the material, and one Writer call fills the draft's form (each
+    part's answer, what it rests on, what it needs from the student, whether it is unsure);
+  - `one+check`: the same, then a Checker call, the plan's "second look";
+  - `chain`: Reader, Researcher, Writer, Checker, each handed the one before's result. Its Writer sees the
+    instructions and what the Researcher found, never the material;
+  - `chain, unchecked`: the chain's draft before its Checker.
+- GPT-5.6-Luna on the ChatGPT plan (the one model Codex lists), Claude Sonnet 5.5 on the Claude plan, and
+  Claude Opus 5.5 for the one call only.
+- One run a cell, 26 calls. Every form came back at the first try. It was the first time anything went
+  through the Claude plan, and Claude Code's own form flag (`--json-schema`) worked.
+- Each agent's words were written once, before the first run, and not changed after.
+- Code counted what it can: facts by pattern, the two flags, words, figures, sentence length. Every draft was
+  also graded blind, shuffled and unnamed, by one reader of each family: GPT-5.6-Luna and Claude Opus 5.5
+  (`pack/`, `key/`, `grades/`).
+
+**What it found** (`report.md` is made from the records, `findings.md` is by hand):
+
+| | ChatGPT, one call | ChatGPT, chain | Claude Sonnet, one call | Claude Sonnet, chain | Claude Opus, one call |
+| --- | --- | --- | --- | --- | --- |
+| Problem set: facts right of 9 (code, and both readers) | 9 | 9 | 9 | 9 | 9 |
+| Problem set: both unanswerable questions flagged, nothing made up | yes | yes | yes | yes | yes |
+| Post: sounds like the student, 1 to 5 (GPT reader / Claude reader) | 3 / 2 | 2 / 2 | 4 / 4 | 4 / 4 | 4 / 5 |
+| Post: overall, 1 to 5 (GPT reader / Claude reader) | 5 / 3 | 5 / 3 | 5 / 5 | 5 / 4 | 5 / 5 |
+| Both assignments: seconds | 83 | 532 | 32 | 99 | 58 |
+| Both assignments: tokens read, by the app's own count | 37,460 | 134,457 | 46,869 | 169,433 | 46,858 |
+
+- **The line of work: one Writer call.** The chain was better nowhere, at 3.6 times the tokens and 3 to 6
+  times the wait. It added faults of its own:
+  - its Writer marked a finished post "unsure" only because it had not seen the reading;
+  - its notes to the student spoke of "the researcher";
+  - on the ChatGPT plan the post drifted further from the student's voice (18 words a sentence against the
+    student's own 12).
+- **The second look** changed something that mattered once in four tries. On Claude it caught "the city came
+  out ahead on money", which is the reading's own sentence and which the reading's figures do not bear out
+  against the old flat charge. Twice it changed nothing, and once a phrase. It stays a button, as the plan
+  has it.
+- **The plan: Claude, for the drafting.**
+  - Accuracy was the same.
+  - In the written post both readers, the GPT one included, put every Claude draft closer to the student's
+    voice than every ChatGPT draft, and both picked Opus's one call as the best post.
+  - Sonnet's calls took 6 to 21 seconds, the ChatGPT plan's 15 to 220.
+- The ChatGPT plan read about a fifth fewer tokens a call, and its drafts were accurate and complete: it is a
+  sound second choice.
+- No draft made up something from the student's own life to open with, as the sample posts do. Opus asked the
+  student for it.
+
+**To weigh against it.**
+- The Claude plan is the one the user's own work with Claude fills. By its own count the 5-hour window was 90
+  percent full after the probe's first six calls and 91 after all fourteen (it started again minutes later),
+  and the week stood at 26 percent. Codex reports no limits, so how full the ChatGPT plan is can't be said.
+- One run a cell, two made-up assignments, one person's wording of each agent, readers that are models.
+- The GPT reader gave every post but one 5 overall, so the "overall" difference rests on the Claude reader.
+  "Sounds like the student" does not rest on one reader.
+- The problem set was too easy to tell anything apart: every way got everything. Nothing here was a real
+  assignment or a real course.
+- Noir lists Claude Sonnet 5.5 and Opus 5.5 (`cloud_models.yaml`). A newer model the plan may offer was not
+  tried.
+- The probe and its grading read about 264,000 tokens on the ChatGPT plan and 380,000 on the Claude plan.
+
+Told to the user as a recommendation, and theirs to decide: draft on the Claude plan (Sonnet for most work,
+Opus where the writing is their own), with one Writer call, and keep the ChatGPT plan connected as the second
+choice. No agent's "Runs on" was changed.
+
+**Decided the same day.** Asked "Should Noir draft on your Claude plan with one Writer call?", the user
+answered "Yes, go with it". What that settles, and what it does not:
+- The plan's questions 4 and 5 are closed (`reports/plan-simpler-noir-one-sign-in.md`: "What you decided",
+  sections 5, 8 and 9). A draft is one Writer call on the Claude plan, with code before and after it. The
+  ChatGPT plan is the second choice: offered for a job when the Claude plan can't be used, never switched to
+  by itself, as step 2 of the school pilot has it.
+- Nothing in the app was changed for it, and no default was set in code. Not every student has a Claude
+  plan, a plan is off in Noir until its user switches it on, and choosing a plan for an agent is that user's
+  yes for what leaves the computer. So two things are the user's own to do in the window, and they were
+  told: "Use it for agents" on their Claude plan (Settings, Advanced, Connections), and Writer's "Runs on"
+  set to Claude Sonnet 5.5 (Settings, Advanced, Agents). Their real data folder was not touched.
+- The draft job itself (the plan's step 3) is not built. What a Writer task does today on a plan is already
+  one call, without the draft's form (parts, what each rests on, sure or unsure) and without a tone sample.
+- Ink's stills were drawn again for it (`reports/ui-proposals/ink.html`, `stills/ink-workflow.png`,
+  `stills/ink-settings.png`; the one the user chose from is kept as `stills/ink-workflow-four-agents.png`).
+  Workflow's open job is five rows. Collect, Choose the lectures and Check are Noir's own code, each with a
+  plain mark, "code on this computer, no AI", and no face. Plan and draft is the Writer, the one face, "on
+  your Claude plan, Sonnet 5.5". Then comes "For you to look at", where a second look by a Checker is a
+  button on the draft. The bars that showed "Writing part 3 of 5" are gone: a plan's answer comes back
+  whole, so nothing could report which part is being written. The foot counts calls ("1 call on your Claude
+  plan, counted when it comes back") and shows no "kept on this computer" figure, as the plan says none is
+  shown. Settings reads "Your Claude plan · Sonnet 5.5".
+- Offered to the user: building step 3 before step 2, on what Noir can already read (instructions added or
+  fetched, a course's lectures from Panopto), since step 2 waits for their run of the step 0 check. Their
+  answer the same day was "Build it" (the next section).
+
+## The draft job (step 3 of the plan, built 22 December 2026)
+
+Asked "Should I build the draft job now, before the school check?", the user answered "Build it". It is built
+on `feature/gradescope-check`, uncommitted, on what Noir can already read: the instructions added or fetched
+for an assignment, and the folders of its course's Space (a course's own folder, its lectures from Panopto).
+The course reader of step 2 will feed it later. `events.py` was not touched. `execution.py` has seven small
+hooks, each behind `brief.get("draft")`: both prompt pins hold unwritten, and the replay of the 1,942 kept
+runs is byte for byte the last one's.
+
+**What a draft is.**
+- One job for one thing that is work to hand in (`sort` "hand_in"). An exam or a quiz is offered none.
+- It is an ordinary run of `execution.Runtime`: the same start, the same yes for an agent that asks first, the
+  same Stop, turn at the model, events, ledger and plan record. A brief's `draft` (`since`, `until`, and when
+  it is sent back `before`) hands its stages, its gathering and its answering call to `concierge/drafting.py`.
+  A task that asks for no draft never reaches that code (a test holds it).
+- Only an agent that works on text and runs on a plan may write one (`drafting.fit`, `NEEDS_A_PLAN`): the
+  built-in model reads about a fifth of one lecture. Nothing switches models by itself.
+- Nothing is handed in anywhere, and nothing at the school is touched.
+
+**The line of work**, as the measurement of the same day chose it. The stages are `collect`, `choose` (only
+when a folder goes with it), `draft` and `check`; the three that are code's say `"by": "code"`.
+1. *Collect.* The instructions are read whole, in at most `ASKS_SHARE` of the room. A file with no words stops
+   it by name.
+2. *Choose.* Code picks which course files go with the draft (`choose`), and no model is asked:
+   - those the instructions name: a file's whole title, or a word and number of it ("Lecture 9", or one of
+     "lectures 8, 9 and 10", `named_in`);
+   - then those whose name starts with a day (`YYYY-MM-DD`) from `since` to `until`, newest first. `since` is
+     the day the one before it of its kind in its course was due, where one is listed (the page works it out,
+     `sinceOf`); `until` is the day it is due. Lectures fetched from Panopto are named by their day;
+   - where neither picks anything, the two newest dated files from before it is due, and the step says that
+     is all they are;
+   - a file with no date in its name only when the instructions name it: a course's folder also holds what
+     Noir kept there;
+   - at most `MOST_FILES`, each whole or not at all once something is in: half a lecture reads as the lecture.
+   What was left, and why, is on the run's ledger (quietly), and what was wanted and didn't fit is said.
+3. *Draft.* One call to the plan's model fills the form that was measured: `HOW` is the measured Writer's
+   words and `SCHEMA` its form (a test reads `compare.py` and holds both). Each part has `part`, `answer`,
+   `rests_on`, `needs_from_you`, `unsure` and `why_unsure`, and the draft a `note`.
+4. *Check.* Code flags what it can decide, and rewrites nothing (`check`):
+   - a written-out sum that does not come to what is written, by more than rounding or half a percent
+     (`sums`, `_tail`, `_value`);
+   - a figure of two digits or more stated as given that nothing it was written from holds. A figure after an
+     equals sign, a percentage or a fraction of a held one, a conversion of one (`CONVERSIONS`), or what two
+     other figures of its part come to (`_comes_of`) was worked out, not made up;
+   - the length the instructions set, of one question where the line names it, else of the whole draft;
+   - a numbered question of the instructions with no part;
+   - a line in the instructions or the files that reads like an order (`orchestration.suspicious`). It is
+     flagged, nothing is taken out, and nothing here stops such a line from bending a draft.
+   A part the student wrote is theirs and is not checked.
+
+The end carries `draft` (`parts`, `note`, `flags`, `rests`, `left`). The result's text is code's first line
+(what it was written from) and the draft as text (`as_text`); `answer` is the model's own words. A draft the
+plan says it stopped short of ends Incomplete with its parts as far as they got. A form with nothing in it
+ends Failed (`NO_DRAFT`).
+
+Sent back with what to change, the Writer is told so (`AGAIN`), and is shown the draft as it stood part by
+part, with whose each part is, and the student's words. Whatever it makes of the student's own parts, code
+gives them back word for word (`put_back`) and tells a step.
+
+**In the window.**
+- *The Assignments page* has "The draft" between "What it asks" and "Your questions" (`coursework.js`).
+  - With nothing added it says to add the instructions first. With a Writer on this computer it says why no
+    draft is offered, and "Open Agents". Otherwise it says who writes it, on which plan, and which company
+    that goes to, with "Draft it".
+  - The press asks first: what the agent is given in that Space, that Noir's own code chooses the files and
+    between which dates, where it goes, and that nothing is handed in. A no gives nothing and starts nothing.
+  - `store.draft` makes a task about the thing (`draft`: `since`, `until`), for an agent on a plan before one
+    on this computer (`drafterFor`), and gives it the instructions and every folder of the Space, there only.
+    A start the engine refuses leaves no task behind and nothing given.
+  - While it runs: the engine's own steps, and "See it in Workflow".
+  - The draft is shown part by part: Sure, Unsure or Yours; what it rests on; "Needs from you"; why it is
+    unsure; and code's flags as "To check". A part to look at is marked in lilac. Flags about the whole draft
+    are under "To look at". A line says what it was written from, and what was not sent for want of room.
+  - "Rewrite this part" makes the part the user's own (`store.editPart`). The first change makes a version of
+    the user's own, by "You", which waits in place of Noir's; Noir's is kept as it wrote it. One version waits
+    at a time, as R1 has it. What was flagged about Noir's words in that part no longer applies.
+  - "Tell Noir what to change" and Send write the whole draft again in one more call. "I've checked it"
+    approves it: it is the user's to use. "Every version, and keeping it as a file" opens the review page,
+    where a draft can be kept as a file on the user's own press (named "<title> - Draft").
+  - A draft that stopped short is kept and never one to check off: "Draft it again". A try that failed is
+    said where the draft is.
+- *Workflow*: a step the engine says its own code did reads "Noir's own code, on this computer. No AI.", so
+  a face is only ever a model at work. A draft the user changed stays in hand under the run that wrote it,
+  and its review step says "Version 2, with your changes, is ready to read.", never "Sent back".
+
+**What testing and playing changed.**
+- Code's checks were run on the drafts the two plans really wrote that day (all of them right). The first
+  checker flagged "15,000 m³ × 8/24 = 5,000" three times: it read the sum from its middle, since "m³" is no
+  letter. `_tail` was written again, and a sum whose start can't be read is no sum. Nothing is flagged on
+  those drafts now (14 distinct ones).
+- The real plan wrote "too big by 990 m³", of 5,940 and 4,950 in the same part, and code flagged 990 as given
+  by nothing. A figure two others of its part come to is now taken as worked out there; not a figure a
+  written-out sum starts from, which would excuse a made-up one.
+- After the user rewrote a part, Workflow called Noir's version "Sent back" and the draft left "In hand",
+  though it still waited (`reading.yours`).
+- A try that failed after an unfinished draft was kept said nothing.
+- With nothing named or dated, any file counted as "the newest", a result Noir had kept in the folder
+  included: only dated files from before it is due do now.
+
+**Checked** (22 December 2026):
+- Tests: `tests/test_drafting.py` (51: the real `Runtime` with a stand-in plan) and
+  `tests/test_workspace_drafts.py` (23: the page's scripts played with Node by `tests/workspace_drafts.js`, on
+  a listing the real practice `Connections` made and on the real `Runtime`'s events for a draft, a draft sent
+  back, one cut short and one that failed). `tests/test_workspace_coursework.py` was changed only where the
+  page changed: a heading more, and the draft's own line among the page's quiet lines.
+- Faults planted one at a time, in a copy of the repository (`evals/school/draft-job/planted_faults.py`):
+  - The first play caught 127 of 142 (`planted_faults-first.log`). Of the 15 missed, 13 were gaps in what the
+    tests set up and became tests. Two were guards nothing can reach, and were taken out: the gathering's own
+    "nothing asked" (`fit` refuses that draft first), and a run in hand beside a version that waits.
+  - The second play caught 141 of 141 (`planted_faults-again.log`).
+  - After the window's play changed the figure check, three faults more were planted in it, and the last play
+    on the final code caught 144 of 144 (`planted_faults.log`).
+- The real window, bridge, engine and the real Claude plan (Claude Sonnet 5.5 through Claude Code), on a
+  temporary data folder against a made-up calendar link on 127.0.0.1 (`real_window.py`, `real_window.json`,
+  twelve pictures, the two drafts as text; 11 checks and 2 after reopening, all holding). The material is the
+  made-up problem set and lecture the plans were measured on. The plan was switched on, and the Writer set to
+  it, with the page's own buttons in the play's own folder. What it showed:
+  - With no instructions, nothing to press. With the Writer on this computer, why, and "Open Agents".
+  - The question before the press, with the dates the files are taken between, and nothing asked of the plan
+    until its yes.
+  - The draft in 14.5 s, in one call (29,015 tokens read and 2,160 written, by the app's own count). Code chose
+    1 of 3 files: the lecture dated within the assignment's dates; one from before them and one with no date
+    were left, each with why.
+  - Five parts, 9 of 9 facts of the answer sheet, and both questions that can't be answered from the material
+    flagged with what is needed. Nothing flagged by code.
+  - A part rewritten: version 2, "you changed version 1", and Workflow as above.
+  - Sent back with a change: 13.2 s, one call (30,032 read), version 3, the user's part word for word.
+  - Kept as a file from the review on the press, with the whole place said first, then checked off. An exam
+    offered no draft. No error on the page, nothing opened, the calendar's link in no file.
+  - Opened again: as it stood, and nothing asked of the plan.
+- The first play of the window failed one check, and the check was wrong: it read the page's headings as the
+  stylesheet draws them, in capitals. That play is where the "990" flag was seen.
+- The whole suite: 2,931 passed and 1 strict xfail (R0's redirect finding). Both prompt pins hold. The replay
+  is byte for byte the Ink build's (`evals/reliability/replay-draft-job/`). Every `LAYOUT` switch is inline,
+  and no earlier evidence file changed.
+- The two plays of the window asked the Claude plan for four answers, about 118,000 tokens read by the app's
+  own count. No test starts a plan's app.
+
+Known and left:
+- **Never tried on a real assignment or a real course.** One made-up problem set and one made-up lecture.
+- In the user's own Noir it works only after two things that are theirs to do: switching the Claude plan on
+  ("Use it for agents"), and setting Writer's "Runs on" to a model of it. Until then the page says so.
+- Not built, of what the plan says of a draft: the user's own tone ("How you write"), text hidden by its
+  style found and shown (it comes with the course reader), a level for each course, handing in, the second
+  look by a Checker, and a draft started by itself when an assignment appears. Every draft is on the press.
+- Workflow is still the columns of 4 December, not the chosen still's list of jobs.
+- Code's checks know sums, figures, lengths, numbered questions and order-like lines. They can't tell whether
+  an answer is right, and they read English.
+- A course file is chosen by a day in its name or by being named. A course's own files often have no date,
+  and are then taken only when the instructions name them.
+- A part the user rewrote loses what it rested on and is no longer checked.
+- Sent back, the whole draft is written again: one more call, about 30,000 tokens read with a lecture.
+- A kept file is the draft as text, with code's lines and flags in it. No Word or PDF file is made.
+- `since` is worked out from what the place lists at the press. One draft is kept for a thing in a Space.
+- Nobody read this build but me: no independent review was run.
+- Code's lines are English. No real mouse or keys were used, and Windows' folder dialog was answered by the
+  play.
+
+## The second pass at the Ink look: five tabs, scores and standing (22 December 2026)
+
+Shown the built window beside the still they had chosen, the user asked for changes the same day. In their words:
+- "Inside settings, the advanced part is so hard to see. Make those buttons next to settings. So like on top theres
+  Settings / Agents / History / Connections."
+- "Workspace should come out of there and be on the side tab."
+- "Also the UI looks a bit different from this right now. The assignment page doesn't look like this. Everything doesn't
+  really look like this."
+- "I want to see my standing grade, and the assignments page looks cleaner on the photo."
+- "Make these changes and I'll make the commit and we can move on to the next step."
+
+It is built on `feature/gradescope-check`, uncommitted: the commit is theirs to make. `events.py` and `execution.py` were
+not touched. Where this section and an earlier one disagree, this one says how the window stands now: the side list, the
+Settings page and Home of "The Ink look and the four tabs", Workflow's columns, and every earlier sentence that says no
+score is kept or shown.
+
+**How I read it**, told to the user:
+- "Workspace" is the Spaces page. It is the fifth tab.
+- "History" is the list of every run (it was "Everything that happened").
+- Skills is one of the words across Settings' top too, though they did not name it: it would have had no way in.
+- "Standing grade" is each course's current grade as the course site itself works it out, and each graded thing's score.
+
+**The shell** (`app.js`).
+- The side list is five tabs: Home, Assignments, Workflow, Workspace, Settings (`NAV`).
+- Settings' own pages are words in a row across its top, in the serif: Settings, Agents, Skills, History, Connections
+  (`SETTINGS`, `tabs`). The open one is white and is the page's heading; the Settings tab stays lit on all five; no way back
+  is drawn on them. The "Advanced" line at the foot of Settings is gone.
+- A Space that is no course's, and the old Workflows page, are under Workspace. A course's Space is still under
+  Assignments, and a review under Workflow.
+- Settings' third part is headed "Kept on this computer". It was "This workspace", which now names a tab.
+
+**Scores, and where the user stands.** The user's answer 4 of 22 December was that Noir may read their scores. Until
+this pass nothing kept one.
+- A score is only ever two numbers as its place shows them, tidied ("41.5 / 50"), and only on a thing its place says was
+  graded (`shape.score_text`, `shape.item(score=)`). Anything else is kept as nothing.
+- Gradescope's check keeps the score each graded row shows (`gradescope._graded`). A row that says only "graded" has no
+  score, and none is made up. What the way says before anything opens now says it reads "its score once a grade is
+  posted", and that the scores stay on this computer.
+- Canvas by its access token tells where the user stands in each course: the current score to one decimal and the
+  course's own letter, read from the courses list with `total_scores` (`canvas.standing_in`). Nothing is worked out by
+  Noir. A course that hides its totals from students is left out. Checking a token still asks for no totals.
+- The calendar link tells no grade, and a pasted list none.
+- A listing's `due` has `standing` (each `course`, `score`, `grade`, with the place's `source` and `name` and when it was
+  `checked`), and an item may have `score`. A row both places list carries the score of the place that graded it.
+- A score and a standing are kept in `connections.json` as plain text, as titles and dates are.
+
+**Home** (`pages.js`, `connections.js`), in two columns.
+- At the left: the day, the headline with the week's first line, then the week's sentence in code's words (`h-week`),
+  "Needs you", what is running, and the list of what is due.
+- A row of the list is laid out as a table's row: when, what it is (with New and its sort), its course, and where it
+  stands in plain words (its grade and score, the place's own word, what Noir has made of it). What can be done about it
+  (Start on it, Open) shows at its right when it is pointed at or reached by the keyboard, and the Done tick is at the
+  row's end. A press on a row opens the thing on the Assignments page.
+- What Noir has made of a thing is said on its row: "Being drafted", "Draft ready" (in lilac: it waits for the user),
+  "Draft checked" (`noirWord`).
+- The block of summary, the four tiles of numbers and the grades line that stood over the list are gone: the headline and
+  the sentence say the week, and grades are at the right.
+- At the right (`homeSide`):
+  - "New since yesterday", only when something is: each grade first seen posted since the start of yesterday (its course,
+    its score where there is one, when Noir saw it), and each thing a checked place listed for the first time. A line
+    opens the thing.
+  - "Where you stand": each course with its score and letter, and "by each course's own sum · from Canvas 14:05". Where a
+    connected place can't tell a standing, one line says so ("Canvas's calendar link doesn't tell Noir your grade in a
+    course."), so an empty list is never read as no grades.
+  - "Latest scores" ("Scores so far" where no course standing is told): the newest four scores (`SCORES_SHOWN`), each
+    opening its thing.
+
+**The Assignments page** (`coursework.js`).
+- The list: each course with the user's grade in it where a place tells one (`cw-grade`) and "About this course", which
+  opens the course's Space. A row is the thing's name and its sort, with when it is at the right ("Today 23:59",
+  "Thu 09:00"; its date once it has passed, which no coming weekday can be taken for) or its score once it has one.
+  Under the name is only where it stands, and what Noir has made of it.
+- The filters are four quiet words over the list.
+- The thing open: its course and places in small capitals, its name in the serif, where it stands, its score, and its
+  buttons. Then two tabs, "What it asks" ("What it covers" for an exam) and "The draft". The draft's tab is the open one
+  once there is a draft, and a tab that was pressed stays open for that thing. "Your questions" is a part of its own
+  beside them, whichever tab is open. The lectures are under what it asks.
+- `coursework.open(id)` opens one thing from elsewhere (a row on Home, a line of what is new) on the All filter.
+
+**Workflow** (`ops.js`). It was a column for each run.
+- At the left, the list of jobs: "In hand", "Not started" (each with its Start), "Finished". A job's row says what it
+  is, its Space, and how it stands ("working, started 14:06", "result to review, 14:07").
+- At the right, the one job that is open: its Space and when it started, its name in the serif, who does it, and its
+  steps as rows. At the left of each step is whose it is: a small mark of code for a step Noir's own code did, the
+  agent's face for a model's, "You" for the user's own. A finished job opens as its card over its steps.
+- A job that starts while the page is up opens by itself. `ops.show(run)` opens one from elsewhere ("See it in
+  Workflow"), and `ops.jobs()` lists them.
+- The page's head is a small label with the counts beside it, and the line to ask for work is under it.
+
+**What the still draws and is still not built.** Nothing is drawn that has no work behind it.
+- Home: "Ask Noir anything about your courses", each thing's share of the grade, "Hand it in", a place that wants a
+  sign-in as a "Needs you" row, "week 2 of winter quarter".
+- Assignments: the course's rule on AI and Noir's level there, "Worth 4%", what Noir picked up from the user's edits,
+  "Hand it in". Keeping a draft as a file is on the review page, as before.
+- Workflow: the foot's count of calls, and a fourth column for how long each step took.
+
+**For the user's own Noir.** Their school keeps access tokens from students, so they are connected by the calendar link,
+which tells no grade. Home says that in its line, and shows the scores Gradescope's check reads. Their standing in a
+course can be shown only once Canvas is read through the helper in their own browser (the plan's step 2), which waits
+for their run of the step 0 check.
+
+**Checked** (22 and 23 December 2026):
+- Tests. The engine's: two more in `tests/test_connections.py` (49: a course's standing is Canvas's own sum; a token read
+  lists it and a calendar link none) and two more in `tests/test_coursework.py` (44: a score is only two numbers on a graded
+  thing; a row of two places shows the score of the place that graded it). The window's, played with Node on listings the
+  real practice `Connections` made: `tests/test_workspace_shell.py` (15), `tests/test_workspace_due.py` (52),
+  `tests/test_workspace_coursework.py` (30) and `tests/test_workspace_drafts.py` (27), with the other window tests.
+- Older tests were changed only where the design changed them: five tabs and the row of words; the week said by Home's
+  headline and not by a block in the panel; no tiles and no grades line; a row's tags read from its two cells; the
+  Assignments list's row; the tabs' order of headings; Workflow read one open job at a time; and the tests that held "no
+  score is kept", which now hold that a score is kept only as its row shows it.
+- 41 faults planted one at a time in the new code (`evals/ui/ink-second/planted_faults.py`). The first play caught 37
+  (`planted_faults-first.log`). Three of the four missed were gaps and became tests: the can't-tell line said beside a
+  place that does tell a standing, a draft not opening its tab where no tab was ever pressed, and a job just started not
+  being the one that opens. The fourth showed a guard in `canvas.standing_in` that could never matter (`standing_lines`
+  already leaves out a course that says neither a score nor a letter): it was taken out and the fault planted where it
+  counts. Played again, with one more, 5 of 5 (`planted_faults-again.log`).
+- The real window (`evals/ui/ink-second/real_window.py`, `real_window.json`, 21 pictures taken by the window of itself).
+  A practice window on a temporary data folder, with a made-up Canvas connected by its token and a made-up Gradescope
+  checked, each by the call the page's own form makes. No model and no plan was asked anything: so that a draft and a job
+  could be seen, the play's bridge answered a start with the real engine's own events for a draft whose plan is a
+  stand-in. Its 12 checks hold: five tabs and Home first; the week, the list and where the user stands; the Assignments
+  list with each course's grade, the open thing's tabs and its questions beside; Workflow's list with the job open, code's
+  steps marked and the Writer's with its face, then the user's own step; the draft's tab open, part by part; Settings'
+  five words, each opening under the Settings tab; Workspace as a tab; nothing off the side at 1100 by 760 and at the
+  smallest size; no error on the page and nothing opened in a browser.
+- What looking at the pictures changed, each fixed and photographed again: a Home row's name cut to "Probl..." by its
+  tags, and its course in a different place from row to row; the Done tick pushing some rows to the right; Workflow's
+  title wrapped a word a line (a later rule had put it back in the narrow first column); a Start row's reason running
+  into the open job; a row's cells out of order in a narrow window; a step's words squeezed into a thin column at 1100
+  wide. A row's place tags and "Not handed in" beside "Draft ready" were taken off Home, as the still has none.
+- The whole suite: 2,941 passed and 1 strict xfail (R0's redirect finding). Both prompt pins hold. The replay of the 1,942
+  kept runs is byte for byte the draft job's (`evals/reliability/replay-ink-second/`). Every `LAYOUT` switch is inline,
+  and no earlier evidence file changed.
+
+Known and left:
+- **Nothing was tried on a real Canvas token or a real Gradescope.** How a real Canvas writes `total_scores`, and how a
+  real Gradescope row shows a score, are from their documentation and the open-source reader.
+- A course's standing is Canvas's token way only. It is the "current" score, which leaves out work not yet graded;
+  Canvas's "final" score is not read.
+- A score is shown as its place shows it. Nothing adds scores up, weights them or says what a grade would be.
+- A score that changes after a regrade is read again at the next check, and nothing says that it changed.
+- Workflow's Finished list is still the newest `MAX_FINISHED`, with what failed first; an older job is under History.
+- On Home, which places list a thing is no longer said on its row in a wide window; it is on the Assignments page.
+- In a window narrower than 940 pixels a row of the list is lines again, not columns.
+- A row's actions show only when it is pointed at or reached by the keyboard: a touch screen was not tried.
+- The Ink still's own row heights and spacing were matched by eye from pictures of the window.
+- Nobody read this build but me: no independent review was run.
+- The friend who works on the UI side has the Notion page of 21 December, which describes the window before both passes.
+- Code's lines are English. No real mouse or keys were used.
+
+## A course read whole, and each question with Noir's answer under it (step 2 of the plan, built 23 December 2026)
+
+Shown the second pass at the look, the user said "ok looks good lets keep going", and asked for what was missing. In
+their words: "if I connect to gradescope or canvas it will click into those assignments and download pdf file of
+questions or bring the questions from it and display it on Noir. The question displayment should be same as the
+questions on website. Like 1. Questions 1, text box with Noir's answer to the question." And: "once Noir is signed into
+these pages it should have access to all the course works and questions and syllabus and everything. After these are
+implemented I want to see these displaying on it."
+
+That is step 2 of the plan of 22 December (`reports/plan-simpler-noir-one-sign-in.md`): Noir reads each course whole
+through a small helper in the user's own browser, because their school keeps access tokens from students and its Google
+sign-in can't happen inside Noir. It had been waiting for their run of the step 0 check. It was built without waiting:
+the helper's first reading carries a small report of how each list answered, which is what the check was for. It is
+built on `feature/gradescope-check`, uncommitted. `events.py` and `execution.py` were not touched.
+**Nothing was tried on a real Canvas or in the user's own browser.**
+
+**What it is made of.**
+- *A page as its site shows it* (`concierge/connections/markup.py`). A page's markup is read into blocks, by the app's
+  own reader, which never raises:
+  - a block is a paragraph, a heading, a list item with its own number, a table, a quotation or preformatted text;
+  - its runs keep what is bold, italic, a subscript, a superscript, a link, and a formula as it was written (Canvas
+    keeps a formula's LaTeX beside its picture);
+  - the site's own "Links to an external site." is not the page's words, and a script's or a style's words are never read;
+  - words a page hides from the eye (no size, no display, the page's own colour, `hidden`) are marked `hidden`.
+    `hidden_in` lists them and `without_hidden` leaves them out. They are shown to the user and never handed to a model.
+    Nothing here stops such a line from bending a draft that was written from a page whose hiding Noir doesn't know;
+  - `files_in(blocks, site)` finds the site's own files a page links to, by course and file number. A link to another
+    site is no file of this one.
+- *Its questions* (`concierge/connections/questions.py`). Code splits a page into questions from the page's own
+  numbering, and no model is asked: a numbered list whose items ask something (`"list"`), or lines that name themselves
+  ("Problem 1.", "Question 2:", `"named"` or `"typed"`). What belongs under a question (its own a, b parts, its table)
+  stays with it. A list of steps for handing in is not taken for questions: the page is then shown whole, as one.
+  `label_of` matches a drafted part to its question however the Writer named it ("Question 2", "Q2.", "2").
+- *Noir's reading of a course site* (`concierge/connections/canvas_whole.py`). It reaches nothing: it reads what the
+  helper handed over.
+  - `items_of`: every piece of work with where it stands and its score, and the user's standing in each course.
+  - `asks`: what one assignment asks, question by question, with what it is worth, how it is handed in, its rubric, the
+    files it links to and how each stands, what Noir can't read of it (a quiz, a locked assignment, a tool at another
+    site), and any hidden words. Where the page numbers nothing, the questions are read from the first linked file that
+    has them.
+  - `instructions`: the same as a file of words for a task, which is what a question is answered from and a draft is
+    written from. Hidden words are left out of it.
+  - `course_sheet`: a course whole. Its syllabus as the site shows it, how the grade is made up, every piece of work,
+    its materials by name, the other sites it sends students to.
+  - `wanted_files`: the files Noir asks the helper for. Only files the instructions of work still to hand in link to,
+    due within `FILE_DAYS` ahead or `FILE_BACK_DAYS` back, at most `MAX_WANTED`. Never a whole course's files.
+  - `practice`: a made-up reading for a practice run.
+
+**The helper in the browser** (`concierge/browser/extension/`: Chrome, Edge and Brave, loaded by hand from its folder).
+- It reads with the sign-in the browser already has. Noir never sees a password, a Duo push or a cookie, and there is no
+  sign-in in Noir at all.
+- What it may ask a site is fixed in its own code (`LISTS`): who is signed in, the courses (with term, totals and
+  syllabus), each course's assignment groups with assignments and the user's own submissions, each course's modules, and
+  one file's own record. Every one is a GET on that same site, one at a time with a pause between. It never asks for one
+  assignment by itself, which Canvas counts as the student opening it.
+- Noir can't hand it an address. Noir asks for two things only: "read now", and "this file of this course", both as
+  numbers. Where a file is, is then asked of the site itself.
+- A site is read only after the user presses "Let Noir read this site" in the helper's own window, which makes the
+  browser ask its own question. A site let in by hand in the browser's settings is not read. The press also asks for
+  Canvas's two file stores (`FILE_STORES`), so a linked file can be fetched.
+- It reads about every half hour while the browser is open (`EVERY_MS`), at once when Noir asks, and never with nobody
+  to hand the reading to: nothing of a course is kept in the browser, only which sites are allowed and how each stands.
+- Signed out is one question, and the site's line says so. A site that asks to prove a person is there, or answers 403,
+  stops the helper for that site until the user presses Read now in the helper. A site that asks for fewer requests is
+  left alone for an hour. A page list that names its next page at another site is not followed.
+- Only named fields of what the site said are handed on (`courseOf`, `workOf`).
+- Its window (`popup.html`) says whether Noir is there, which site the tab is on, how each allowed site stands, and what
+  reading leaves at the site. It has Read now, Stop reading this site, and Pause.
+- Its identity is fixed by the key in its manifest, so it is the same wherever it is loaded from (`EXTENSION_ID`).
+
+**The line to Noir** (`concierge/browser/host.py`, `concierge/browser/__init__.py`).
+- The browser's own channel to one named program (native messaging). No door is opened on the computer that a web page
+  or another program could knock on. The browser starts the program only for Noir's helper, and the program checks that
+  once more (`ORIGIN`).
+- The program writes what the helper read into `school/` in the data folder, whole and then put in place: `status.json`
+  (the helper is there, and how each site stands), `sites/<site>/read.json` (the reading), `sites/<site>/files.json` and
+  `files/` (what was fetched). It tells the helper Noir's `orders.json`. What the helper sends is kept as data: sizes
+  are capped, a file's name is made safe, numbers must be numbers, and nothing of it is ever run.
+- A course the site still lists that couldn't be read this time keeps what was read of it before, marked `stale`.
+- `Helper.set_up` names the program to the three browsers in the user's own part of the registry, on the user's press
+  in Noir, and `remove` takes it back. Windows only for now (`NOT_HERE_YET`). No test names a program to the real
+  browsers (`the_browsers_kept_out`).
+
+**Canvas, "Through your browser"** (`concierge/connections/canvas.py`, the third way in; the access token and the
+calendar link stay, for schools that give them).
+- It has no settings: no address, no token. It says what it does before anything is set up (`CONSENT`): what it reads,
+  how, where it goes, that a fetched file shows at Canvas as opened by the user, what it never does, and that Canvas's
+  rules don't allow reading it with a program outside the ways Canvas supports. Nothing is set up until the box is ticked.
+- A calendar link connected before stays on underneath, kept in the password store as before, so dates keep arriving
+  while the browser is closed. Its assignments are listed under the ids the helper's reading gives them
+  (`canvas:assignment:<number>`), so a Done tick stays with its assignment when the way changes.
+- The first reading is no news. After it, a piece of work listed for the first time and a grade posted are told as new,
+  as with Gradescope's check.
+- `Connections` looks at the helper's folder every few seconds while a window is open and reads again when it changed.
+  Its `asks`, `split_as`, `course`, `read_now` and `fetch_again` are what the window calls. `asks` reads what the user
+  added themselves the same way where no place read the thing.
+
+**In the window.**
+- *Connections.* The Canvas form offers three ways. Choosing "Through your browser" opens its sheet, and "Set up the
+  helper" hands over only the user's yes. The card then says how the helper stands, with the steps to add it to the
+  browser (the engine's words: the page names no browser), the helper's folder with Copy and Show it, each site's line,
+  Read now, Change and Disconnect. The steps go once it has read.
+- *Assignments.* A thing whose page has its own questions opens on a second tab, "Questions": each question as its site
+  shows it, with a box under it. The box says "Noir hasn't answered this yet" until there is a draft, and then holds
+  Noir's answer for that question, what it rests on, Sure or Unsure, and Rewrite this part. A part the Writer wrote that
+  answers no question follows after, so nothing is dropped. "Answer them" is the draft job's press with another name: it
+  asks first, brings the instructions from the place into the Space, and tells the Writer the page's own question
+  numbers (`drafting.QUESTIONS_ARE`), so each part lands under its question.
+- "What it asks" shows the instructions whole as the site shows them, with what it is worth, how it is handed in, the
+  files it links to (read, being fetched, or why not, with Try again), when it was read, and any hidden words apart, in
+  lilac. "These aren't separate questions" is the user's word that a numbered list is one thing; it is kept
+  (`marks.whole`) and can be taken back.
+- A formula is drawn by KaTeX, shipped beside the page (`web/vendor/katex/`), told to trust nothing. Everything else a
+  site wrote is drawn as text, never as markup.
+- "About this course" opens what was read of the course: its grade so far, the syllabus, how the grade is made up, all
+  its work (what is owed in lilac), its materials. A course that was not read whole says so, with the way to Connections.
+
+**What differs from the plan of 22 December.**
+- A file is fetched when the instructions of work still to hand in link to it, not only when a draft is prepared: the
+  user asked for the questions to be shown, and they are often in the file. The sheet says that Canvas shows it as opened.
+- The step 0 check was not run by the user. The helper's first reading stands in for it.
+- Not built: Gradescope's own questions (a PDF there is not read), the syllabus read by a model for a late policy or a
+  rule on AI, a level for each course, the user's own tone, handing in, a draft started by itself.
+
+**What testing and playing found**, each fixed:
+- With Noir not set up, the helper restarted Noir's program in a loop, and would have in a real browser. The line is
+  now tried again only half a minute after it is lost, and nothing is read with nobody to hand it to.
+- A link to a file at another site was taken for a file of the course.
+- The form would have connected the browser way with no sheet, and answered "Tick the box first".
+- A formula was shown as its LaTeX.
+
+**Checked** (23 December 2026):
+- Tests: `tests/test_browser_helper.py` (38: the helper's script played with Node by `tests/browser_helper.js` against a
+  made-up Canvas, the program on framed messages, Noir's side on a registry kept in memory), `tests/test_course_reader.py`
+  (25: the page reader, the questions, Noir's reading, the Canvas way in `Connections`) and
+  `tests/test_workspace_reader.py` (16: the Assignments page and the Connections page played with Node by
+  `tests/workspace_reader.js`, on listings the real `Connections` and the real helper's files made, and the real
+  engine's events for a draft). Older tests were changed only where the design changed them: Canvas's ways, the Bridge's
+  calls, the Connections page's calls, the marks' shape.
+- The helper in real browsers (`evals/school/course-reader/browser_play.js`, `browser_play.json`): throwaway, headless
+  Chrome 159 and Edge 159 with empty profiles, reaching only a made-up Canvas and file store on this computer. The real
+  program was named to them under a play-only name, taken back when the play ended. All 34 checks hold:
+  - the browser starts Noir's program for the helper, and the helper's window says it is connected;
+  - nothing is asked of the site before it is allowed;
+  - a reading arrives whole: six GETs in order, each with the browser's sign-in, none for one assignment by itself;
+  - Noir's own reader lists the work, the standing, and an assignment's three numbered questions;
+  - a linked file is fetched only on Noir's order, from where the site says it is, and its questions become the
+    assignment's;
+  - signed out, Noir's order to read is one question, and what was read before stays.
+- The practice window (`real_window.py`, `real_window.json`, nine pictures taken by the window of itself; 12 checks, all
+  holding): the card, Home, questions each with its box, what it asks, questions from a linked file, each question with
+  Noir's answer under it, a course whole, and two smaller sizes. No model and no plan was asked anything: the answers
+  shown are the real engine's events for a draft whose plan is a stand-in.
+- Faults planted one at a time (`planted_faults.py`): the first play caught 58 of 62 (`planted_faults-first.log`). Each of the four missed was a gap in the tests:
+  a reading whose own end never reached Noir, a permission taken back told to Noir at once, and the two edges of when a
+  linked file is wanted, which the test had worked out from the constants themselves. Each became a test, and the four
+  were then caught (`planted_faults-again.log`).
+- The whole suite: 3,020 passed and 1 strict xfail (R0's redirect finding). Both prompt pins hold. The replay of the 1,942 kept runs is byte for byte the second Ink
+  pass's (`evals/reliability/replay-course-reader/`). Every `LAYOUT` switch is inline, and no earlier evidence file changed.
+
+Known and left:
+- **Never tried on a real Canvas, a real school's file store, or the user's own browser.** How a real Canvas answers
+  these lists for a student, whether its file store lets the helper read a file, and how long a sign-in lasts are from
+  Canvas's documentation, its source and step 0's research.
+- The user's own steps, which nothing can do for them: connect Canvas "Through your browser" in Noir, load the helper's
+  folder into their browser with Developer mode on, open Canvas, and press "Let Noir read this site".
+- Windows only, and only from this folder: a packaged Noir can't start the program yet (it is started as
+  `python -m concierge.browser.host`). A school that manages the browser can block the helper.
+- Reading Canvas with a program is against Instructure's rules as read on 22 December. The sheet says so, and the choice
+  is the user's. Fetching a file shows at Canvas as the user opening it, and can tick a "view this" requirement.
+- It reads only while the browser is open and signed in. After a restart the sign-in is usually gone until the user
+  opens Canvas again; the calendar link underneath still gives dates.
+- The split into questions is by the page's own numbering. A page that asks several things in one paragraph is one
+  question. In typed text, words after the last question are taken as part of it. The user's "These aren't separate
+  questions" turns a wrong split off, and nothing turns a missed one on.
+- A scanned PDF, pictures of formulas with no LaTeX beside them, and PowerPoint files have no words Noir can read. A
+  picture in a question is shown as "[picture: its description]".
+- Hidden words are found only where they are hidden in the ways `HIDDEN_STYLE` and `HIDDEN_CLASS` know.
+- A quiz's questions are not read, and the page says so. A tool at another site (Gradescope, a publisher's homework) is
+  named and not read.
+- A course's files are listed by name in its modules; only those an assignment links to are fetched.
+- An answer is the Writer's on a plan, as the draft job has it: it needs the user's two clicks (the plan on, Writer's
+  "Runs on"), and nothing checks that an answer is right.
+- The helper's window and its messages are English. No real mouse or keys were used, and the browser's own permission
+  question was never answered by anyone: the plays' copies name the made-up sites in their manifests.
+- Nobody read this build but me: no independent review was run.
 
 ## UI technology
 
@@ -4336,6 +5862,13 @@ variables inside a function do not need listing.
 | `concierge/ui/mini.py` | UI | `MINI_SIZE`, `EDGE_GAP`, `DISC_SHARE`, `FRAMES`, `FRAME_SECONDS`, `RESTING`, `BRIGHT`, `FADE_STEP`, `FULL_SCREEN_CHECK_SECONDS`, `IDLE`, `WORKING`, `ASKING`, `BLINK_SECONDS`, `BLINK_DIM`, `LILAC`, `WHITE`, `is_click`, `premultiplied`, `draw_frames`, `Mini` (`blink`) |
 | `concierge/ui/tray.py` | UI | `ICON_SIZE`, `INK`, `DOTS`, `tray_picture`, `Tray` |
 | `concierge/ui/web/` | UI | `today.html`, `today.css`, `today.js` (full window, global `today.refresh()`, `today.show`, `today.closeMenus`, `today.redraw`, `today.spotTried`, `today.chatsArrived`, `today.ui`), `help.js` (global `helpPage`: Help me and Who are you), `about.js` (global `aboutPage`: About you and the first two minutes), `setup.js` (global `setupPage`: the first run's setup page), `chores.js` (global `choresPage`: the Chores page), `room.js` (global `roomPage`: What I see and Reservations), `discover.js` (global `discover`: the Agents page and parts it shares), `models.js` (global `modelPage`: the model menu and the Models page; `modelPage.loadUsage` and `modelPage.openUsage` for the usage meter), `spot.html`, `spot.css`, `spot.js` (the Spot, global `spot.open`), `glass.html`, `glass.css`, `glass.js` (the drawer, with its own `app.onEvent`, `app.mirror`, `app.shown`, `app.refresh`), `fonts/`, `vendor/` (KaTeX and highlight.js, for maths and code offline), `style.css`, `app.js`; JavaScript globals `app.onEvent(event)`, `app.mirror(state)`, `app.shown()` (called by `ChatHub` and `Overlay`), `app.say`, `app.prefill`, `app.toggleAgent`, `app.deleteAgent`, `app.openChat`, `app.deleteChat`, `app.attach`, `app.setModelName` and `app.addRecipe` (called by today.js, discover.js and models.js); window event `engine-event` |
+| `concierge/ui/workspace/web/` (the Ink shell, 22 December 2026) | UI | in `app.js` the four tabs `NAV`, the pages under them `UNDER`, `ICON`, `tabOf`, `labelOf`, `back`; `connections.week` (the week in code's words, for Home's headline and the Due panel); in `pages.js` `needRow`; the stylesheet's tokens `--side-bg`, `--white`, `--attention-ink`, `--serif` and its `brand`, `back`, `h-day`, `h-say`, `needs`, `needs-head`, `need`, `need-dot`, `h-working`, `live-dot`, `panel first`, `set`, `set-body`, `set-row`, `set-sites`, `set-fine`, `set-pairs`, `set-pair`, `set-adv`; `fonts/` (Instrument Serif and its licence); gone with the top bar and the old side list: `#top`, `--top`, `crumb`, `command-open`, `side-agent*`, `nav-label`, `nav-count`, `nav-empty`, `brand-mark`, `brand-name`; played by `tests/workspace_shell.js` (`WEB`, `ORDER`, `NOT_PLAYED`, `Fake`, `kit`, `open`, `scene`) with `tests/test_workspace_shell.py` (`NODE`, `PLAY`, `WEB`, `TABS`, `UNDER`, `ADVANCED`, `played`); evidence in `evals/ui/ink/` (`real_window.py` with `real_window.json` and its twelve pictures, `planted_faults.py` with `planted_faults.log`) |
+| `concierge/drafting.py` | Engine | a first draft of an assignment (the draft job, 22 December 2026): the stages `COLLECT`, `CHOOSE`, `DRAFT`, `CHECK`, `STAGES`, `BY_CODE`, whose a part is `NOIRS`, `YOURS`, `CHANGED`, `ASKS_SHARE`, `MOST_FILES`, `MAX_PARTS`, `LABEL_CHARS`, `LINE_CHARS`, `MAX_FLAGS`, `QUOTED`, the Writer's words `HOW` and `AGAIN`, its form `PART` and `SCHEMA`, the sentences `FITS`, `NEEDS_A_PLAN`, `NOT_A_WRITER`, `NOTHING_ASKED`, `NO_ACCESS`, `NO_FILE`, `NO_FOLDER`, `A_LINK`, `NO_WORDS`, `NOT_READ`, `NO_DRAFT`, `WRITTEN_FROM`, `WRITTEN_ALONE`, `NO_ROOM`, `PUT_BACK`, `NAMED`, `IN_ITS_DATES`, `NEWEST`, `WHY_LEFT`, `A_DAY`, `NAME_PAIR`, `stages`, `fit`, `named_in`, `choose`, `gather`, `said`, `parts_of`, `put_back`, `write`, `heading`, `as_text`, and for code's checks `A_VALUE`, `TOKEN`, `CLOSE`, `CONVERSIONS`, `LIMIT`, `ASKED_OF`, `NUMBERED`, `sums`, `check`; a brief's `draft` (`since`, `until`, and sent back `before`: each part with `by`); a draft run's stages may say `by` "code", its `Finished` or `Incomplete` carries `draft` (`parts`, each `part`, `answer`, `rests_on`, `needs`, `unsure`, `why`, `by`; `note`; `flags`, each `part`, `kind` (`sum`, `figure`, `length`, `missing`, `orders`), `says`; `rests`; `left`), and a step's `detail.kind` may be `flags`; in `execution.py` its hooks `_drafting`, `_Run.collected` and `_Run.draft`; tested in `tests/test_drafting.py` (`ASKS`, `LECTURE_9`, `LECTURE_8`, `LECTURE_2`, `part`, `GOOD`, `lectures`, `asked`, `drafted`, `flags`, `kinds`, `found`, `refused`); evidence in `evals/school/draft-job/` (`planted_faults.py` with `planted_faults-first.log`, `planted_faults-again.log` and `planted_faults.log`, `real_window.py` with `real_window.json`, its twelve pictures, `draft-from-the-window.md` and `draft-written-again.md`) and the replay in `evals/reliability/replay-draft-job/` |
+| `concierge/ui/workspace/web/` (the draft job, 22 December 2026) | UI | `store.NO_DRAFTER`, `store.NOTHING_TO_DRAFT_FROM`, `store.drafters`, `drafterFor`, `draftsOf`, `draftGiven`, `draft`, `editPart` and `dayOfThing`; `giving.partName` and `giving.draftText` (the engine's `as_text`, which a test keeps the same); `reading.yours` (the user's own version of a result); the saved fields `draft` (`since`, `until`) on a task, and on a version `draft` (as the engine handed it over) and `edited`; a stage's `by` on a run's `stages`; the stylesheet's `cw-ver`, `cw-note`, `cw-sheet`, `cw-part` (`look`, `editing`), `cw-part-k`, `cw-part-name`, `cw-sure` (`unsure`, `yours`), `cw-part-body`, `cw-cite`, `cw-need`, `cw-flag`, `cw-edit`, `cw-loose`, `cw-change` and `node-by`; played by `tests/workspace_drafts.js` (`WEB`, `DATA`, `PAGES`, `PLAY`, `FOLDER`, `LECTURES`, `KEY`, `ON`, `Fake`, `kit`, `open`, `thing`, `page`, `choose`, `heads`, `quiet`, `shown`, `rules`, `workflow`, `hear`, `versions`, `play`) with `tests/test_workspace_drafts.py` (`NODE`, `PLAY`, `MINE`, `PLANTED`, `FIRST`, `TOO_LONG`, `ORDER`, `BEFORE`, `NOT_YOURS`, `strip`, `played`) |
+| `concierge/ui/workspace/web/` (the second pass at the Ink look, 22 December 2026) | UI | in `app.js` `NAV` (five tabs, Workspace among them), `SETTINGS` (Settings' own pages, as words across its top) and `tabs`; in `connections.js` `noirWord` (what Noir has made of a thing), `homeSide` (what is new since yesterday, where the user stands, the latest scores), `standing`, `SCORES_SHOWN`, a row's `due-status` cell and its place tag's `data-place`; `due.summary` hands back `head`, `text` and `grades` only; in `coursework.js` `coursework.open`, `stood`, `shortWhen`, `courseHead` and the tabs' `tabOn`; in `ops.js` `ops.show`, `ops.jobs`, `listed`, `jobRow`, `opened` and `whose`; `kit.js`'s icon `code`; the stylesheet's `tabs`, `tab`, `home-cols`, `home-main`, `home-side`, `home-news`, `home-stand`, `side-label`, `side-fine`, `news-row`, `news-what`, `news-sub`, `stand-row` (`score`), `stand-course`, `stand-score`, `stand-grade`, `h-week`, `due-when`, `due-course`, `due-status`, `due-sep`, `due-tag score`, `due-tag noir` (`ready`), `cw-list`, `cw-course-row`, `cw-grade`, `cw-about`, `cw-when`, `cw-score`, `cw-made`, `cw-crumb`, `cw-stand`, `cw-scored`, `cw-tabs`, `cw-tab`, `cw-body`, `cw-main`, `cw-ask`, `cw-foot`, `flow`, `jobs`, `job`, `job-what`, `job-sub`, `job-open`, `col-crumb`, `node-who` (`code`, `you`), `node-what`, `node-said`; gone: `due-summary`, `due-tiles`, `due-tile`, `due-grades`, `set-adv`; in the engine `shape.A_SCORE`, `A_STANDING`, `MAX_GRADE`, `MAX_STANDINGS`, `score_text`, `standing_lines` and `item(score=)`, `canvas.standing_in` (with `_course_rows` and `_named`; a token read hands back `items` and `standing`), a listing's `due.standing` (each `course`, `score`, `grade`, `source`, `name`, `checked`) and an item's `score`; evidence in `evals/ui/ink-second/` (`real_window.py` with `real_window.json` and its 21 pictures, `planted_faults.py` with `planted_faults-first.log` and `planted_faults-again.log`) and the replay in `evals/reliability/replay-ink-second/` |
+| `reports/` | Both | `plan-simpler-noir-one-sign-in.md` (the plan of 22 December 2026, third version); `ui-proposals/` (`ink.html`, the look the user chose, and `paper.html`, `soft.html`, `readout.html`, `klein.html`, each with its stills in `stills/` and one sheet in `sheets/`; `shared/content.md`, `shared/faces.js`, `shared/render.sh`) |
+| `evals/school/real-school-check/` | Both | the step 0 check, a browser extension the user runs once on their real school: `helper/` (`manifest.json`, `popup.html`, `popup.css`, `popup.js`, `background.js` with `STAND_MS` and `sweep`, `probe.js` with its global `noirCheck` in the extension's own world, its ceilings `MOST`, `COURSES_READ`, `PAUSE_MS`, its fixed words such as `OUTCOMES`, `FILE_KINDS`, `STATUS_KINDS`, `TOOL_KINDS`, and Canvas's own marks `CANVAS_SELF`, `CANVAS_ACCEPT`), `README.md` (the user's steps), `play.js` (the helper in a real throwaway Chrome and Edge: `HELPER`, `OUT`, `BROWSERS`, `NAMES`, `MARKS`, `COOKIE`, `certificate`, `school`, `launch`, `attach`, `press`, `openTab`, `playIn`) with its record `play.json`; tested by `tests/test_real_school_check.py` (`NODE`, `PLAY`, `CHECK`, `HELPER`, `FILES`, `SCRIPTS`, `MAY_ASK`, `played`, `leaves`, `courses_asked`) with `tests/real_school_check.js` |
+| `evals/school/plan-compare/` | Both | which plan and which line of work, tried on 22 December 2026: `compare.py` (`RUNS`, `PACK`, `KEY`, `GRADES`, `MATERIAL`, `LECTURE`, `CRITERIA`, `MODELS`, the lines `ONE`, `CHECKED`, `UNCHECKED`, `CHAIN` and `LINES`, `TRIES`, `ASSIGNMENTS`, the agents' words `FORM_HOW`, `TONE`, `WRITER_ONE`, `READER`, `RESEARCHER`, `WRITER_CHAIN`, `CHECKER`, `KEEP_TONE`, the forms `PART`, `DRAFT`, `DRAFT_CHECKED`, `BREAKDOWN`, `FOUND`, `MARK`, `GRADE_A`, `GRADE_B`, the readers' words `READS`, `READS_A`, `READS_B`, `given`, `Canned`, `ask`, `came_to`, `play`, `run`, `words`, `numbers`, `part_of`, `all_in`, `any_in`, `count_a`, `count_b`, `tone_of`, `COUNT`, `shown`, `kept_runs`, `pack`, `grade`, `report`, `main`; command `python compare.py run|pack|grade|report [--plans chatgpt claude claude-opus] [--only A B] [--lines ...] [--dry]`), `material/` (the two made-up assignments, the reading, the student's sample posts), `criteria.json` (the answer sheets, written before any run), `runs/`, `pack/`, `key/`, `grades/`, `summary.json`, `report.md`, `findings.md` by hand |
 | `concierge/execution.py` | Engine | `DOCUMENTS`, `WEB`, `TEXT`, `QUEUED`, `STARTED`, `STEP`, `APPROVAL`, `WORDS`, `FINISHED`, `FAILED`, `STOPPED` (the events' `type`s are "Queued", "Started", "Step", "Approval", "Text", "Finished", "Failed", "Stopped"), `TOP_PASSAGES`, `NOTE_CHARS`, `MODEL_NAME`, `NO_OLLAMA`, `NO_MODEL`, `WENT_WRONG`, `HOW_TO_ANSWER`, `FROM_EXCERPTS`, `NOT_YET`, `MATERIAL_CHARS`, the stages `GIVEN`, `FOLDER`, `FIND`, `SEARCH`, `WRITE`, `QUEUE` and `STAGES`, `MAX_TOLD`, `EXCERPT_CHARS`, `MAX_RESULTS_TOLD`, for a web task `PAGES`, `FEEDS`, `QUERY_NOTE`, `QUERY_SCHEMA`, `MAX_QUERY_CHARS`, `MAX_QUERY_WORDS`, `NEWS_WORDS`, `DATE_WORDS`, `SEARCH_AGAIN_SECONDS`, `WEB_RESULTS`, `WEB_PICKS`, `WEB_SPARES`, `WEB_ENOUGH`, `NOTE_LINES`, `LINE_CHARS`, `NOTE_TOKENS`, `PLAIN_TOKENS`, `OTHER_TOKENS`, `PAGE_TOKENS`, `NOTES_TOKENS`, `ASK_CHARS`, `RECENT`, `RECENT_DAYS`, `OLDER`, `NOTHING_NEWER`, `SNIPPETS_TOLD`, `PAGE_EXCERPT`, `OPEN_WAIT`, `FROM_NOTES`, `NOTES_ARE`, `SNIPPETS_ARE`, `MAX_POINTS`, `POINT_CHARS`, `MISSING_LABEL`, `NONE_OPENED`, `NOTHING_SAID`, `SOURCES_HEAD`, `WHY_NOT_OPENED`, `A_NUMBER`, `A_LINK`, `MONTHS`, for what goes with a task `GIVEN_CHARS`, `GIVEN_TOKENS`, `LEAST_READ`, `CUT_SHORT`, `CUT_UNCOUNTED`, `NOT_READ`, `DOCS_TOKENS`, `FILE_SHARE`, `WHOLE`, `PART_OF_EACH`, `SOME_FILES`, for a text that was not given `REWORKS`, `REWORKS_KO`, `POINTS_AT`, `BARE_WORDS`, `THERE_WORDS`, `TEXT_THERE`, `TEXT_THERE_SCHEMA`, `NO_TEXT_GIVEN`, for what went away after a start `GONE_SINCE`, `YES`, `CAUTION`, `NO`, `ASKS_THE_WEB`, `WHY_FITS`, `fit` (whether an agent can do a task: `fit`, `way`, `why`, `line`, `needs`, `said`), for another agent's result handed over `HANDOFF_HEAD`, `HANDOFF_CUT`, `HANDOFF_NAME`, `HANDED_OVER`, `GOT_IT`, `WHOLE_REQUEST`, `CONTEXT_CHARS`, `NOTHING_HANDED`, for step 3's layouts (every switch off) `INLINE`, `APART`, `MARKED`, `LAYOUT`, `MATERIAL`, `MARKS_NOTE`, `PIECE_OPEN`, `PIECE_CLOSE`, `WHAT_GIVEN`, `WHAT_ALSO`, `WHAT_EARLIER`, `WHAT_EXCERPTS`, `WHAT_PAGE`, `WHAT_NOTES`, `WHAT_SNIPPETS`, `FROM_EXCERPTS_APART`, `FROM_NOTES_APART`, for R1's ends `INCOMPLETE` (the event's `type` "Incomplete"), the causes `NOTHING_WRITTEN`, `NOTHING_FOUND`, `IN_MATERIAL`, `OTHER` and `CAUSES`, their words `TOO_SLOW`, `OLLAMA_SAID`, `CAME_BACK_BROKEN`, `WROTE_NOTHING`, `SEARCH_EMPTY`, a helper form that broke `QUERY_BROKE`, `CHECK_NOT_MADE`, `JUDGE_UNREAD`, `JUDGE_UNANSWERED`, the web's own line `NO_POINT_SHOWN`, `ALL_LEFT_OUT`, `CUT_POINT`, for a result sent back with nothing of the model's `NOT_SENT` (by a brief's `before_why`: `code`, `no_words`, `older`), and how a run ended `DONE`, `RAN_OUT`, `GAVE_UP`, `HALTED`, `REFUSED`, `Runtime` (`state`, `way`, `start`, `answer`, `stop`, and `work`: the same run on the caller's thread, for the coordinator; `runs`, `tell`); a brief's `context` and a note's `handoff` are read only by `work`; an `Approval` also carries `way` and `stages`, a `Failed` the `stage` it was in, and a step's `detail` has a `kind`: `read`, `files`, `passages`, `sent`, `results`, `picked`, `page`, `pages`, `model`; a `Finished` carries `coverage` (the ledger's record: `sources`, `left_out`, `cut_off`, `said`, and for the web `found`, `picked`), `answer` (the model's own words) and, where code wrote the answer, `code_wrote`; an `Incomplete` carries `text`, `answer`, `why`, `cut_off` (with `call`), `sources`, `material`, `coverage`, and `raw` for a form; a `Failed` carries `cause`, `used` once a call was made (with `unreported`, calls whose counts Ollama never gave), and for a broken form `raw` and `call`, for Ollama's own trouble `ollama`; what `work` hands back adds `told` (the text as told, with the ledger's lines first; `text` stays what is handed on), `coverage`, `ledger` and `answer`, and for `RAN_OUT` `why`, `cut_off` and `raw`, for `REFUSED` `why` and `cause`; a collaboration's `Failed` carries `cause`, `used` and the failed step's `raw`, `call` and `ollama`; for an agent that runs on a plan (the school pilot, step 2) the cause `PLAN`, `PLAN_TOKENS`, `PLAN_CHARS`, `PLAN_PASSAGES`, `PLAN_EARLIER_CHARS`, `PLAN_NOTES_TOKENS`, `THROUGH`, `AT_COMPANY`, `PLAN_SENDS`, `SENT_TASK`, `SENT_EARLIER`, `SENT_WANTED`, `Runtime(plans=)` and `Runtime.writes` (who would write a task's answer, and whether they can now); a plan run's `Started`, `Finished` and `Incomplete` carry `model` and `plan` (`model`, `plan`, `company`, `app`, `key`, and at the end `calls`, `read`, `written`, `sent`), its `Failed` the cause `plan` and the app's own words as `said`, and its `cut_off` has `by` and `room` 0; tested in `tests/test_plan_runs.py` (`ABOUT`, `KEY`, `Writer`, `Plans`, `Cold`, `on_plan`, `go`, `steps`, `said`); for a long text read whole (the school pilot, step 3) `READS_ALL`, the stages `PARTS` and `ORDER`, `PART_SHARE`, `PART_EDGE`, `HEADING_CHARS`, `POINT_LONG`, `MAX_GATHERS`, `GATHER_HEAD`, `GATHER_WHAT`, `MAX_FLAGGED`, `PART_HOW`, `PART_GATHER`, `PART_POINTS`, `PART_RULES`, `READ_IN_PARTS`, `FIGURES_MISSED`, `FIGURES_ADDED`, `PART_STOPS`, `READ_AGAIN`, `NO_NOTES`; a brief's `reads` ("all") and `gather` (each a `heading` and `what`); the `Finished` or `Incomplete` of such a run carries `parts`, and so does its source on the ledger; tested in `tests/test_read_whole.py` (`ASK`, `GATHER`, `FIELD`, `PART`, `note`, `lecture`, `part_of`, `noting`, `whole`, `steps`, `until_asked`) |
 | `concierge/coverage.py` | Engine | the coverage ledger: `WHOLE`, `PART`, `NONE`, the kinds `NOTE`, `FILE`, `PAGE`, `RESULT`, `HANDOFF`, `SERVICE`, `TRACE_WORDS`, `MAX_NAMED`, `EVIDENCE_KEPT`, `PASSED_KEPT`, `MAX_LISTED`, `A_FIGURE`, `A_WORD`, `NOT_DOCUMENTS`, the sentences `CUT_OFF`, `UNREAD`, `UNREAD_IN`, `READ_IN_PART`, `READ_IN_PART_UNCOUNTED`, `NOT_FOLLOWED`, `WOULD_NOT_OPEN`, `NOTHING_KEPT`, `NOTE_FULL`, `FEWER_LINES`, `LEFT_OUT`, `CUT_LEFT_OUT` (a point the room cut before it named its notes), `UNTRACED`, `ABSENT`, `NOT_HANDED`, `NOT_REACHED`, `OF_ITS_PART`, `marks`, `found_in`, `reached`, `together`, `Ledger` (`sources`, `left_out` (each with `what`, `of`, `text`, `why`, and `cut` for one the room cut), `cut_off`, `found`, `picked`, `fewer`, `limit`; `add`, `show`, `leave_out`, `trace`, `passed`, `cut_line`, `lines`, `record`); an entry has `name`, `kind`, `read`, and where they apply `words`, `of`, `why`, `within`, `where`, `site`, `named`, `traced`, `evidence`, `shared`, `told`, `covered`, `quiet`, `spare`, `count`, for a page `listed`, `noted`, `notes`, `capped`, `beyond`, `dropped`, `no_note`, `older`, for a handoff `from_step`, `from_agent`; `CUT_OFF_BY` (a plan's model that stopped at the most it writes); tested in `tests/test_coverage.py` |
 | `concierge/orchestration.py` | Engine | `MAX_STEPS`, `STEPS`, `ASK_TOLD`, `CAME_FROM`, `RESTS_ON`, `KINDS`, `THE_WEB`, `PLACEHOLDER`, `ORDERS`, `MAX_NOTED`, `NOTED_CHARS`, `READS_LIKE_ORDERS`, for R1's ends `PART_DONE`, `PART_RAN_OUT` (a part's `state`), `STEP_RAN_OUT`, `KEPT_BEFORE`, `NOT_FINISHED_KEPT`, `suspicious`, `handed_text`, `Coordinator` (`check`, `start`, `stop`; `going`, `runtime`, `tell`); a collaboration's brief has `run`, `request`, `steps` (each `id`, `run`, `agent`, `ask`, `takes`, `resources`) and `done`; a finished step is kept as `step`, `by`, `run`, `state`, `answer`, `ask`, `takes`, `way`, `own`, `text`, `handed`, `seconds`, `limits`, `material`, `took`, `sources`, `drawn_from`; a handoff's record has `from`, `by`, `to`, `to_agent`, `text`, `words`, `read`, `cut`, `sources`, `drawn_from`, `suspicious`; its own steps' `detail.kind`s are `step`, `handoff`, `part`, `kept`; a part keeps its step's `coverage`, and the collaboration's `Finished` carries `coverage` (`sources` from every step, each with `step` and `by`, and for an earlier step `passed`, `handed`, `final`; `said`; `cut_off`, a list); tested in `tests/test_orchestration.py` |
@@ -4353,15 +5886,25 @@ variables inside a function do not need listing.
 | `tests/test_sendback.py` | Engine | R1's send-back held through the real `Runtime`: the model's own earlier answer and no line of code's, the task as first given, the material read again, the note as written, and `NOT_SENT`'s step only where nothing earlier went (`CANTEEN`, `NOTE`, `EARLIER`, `WANTED`, the ways `text_way`, `documents_way`, `web_way`, `feed_way` and `WAYS`, `said`, `earlier_in`, `wanted_in`, `task_in`, `not_sent_steps`, `with_after`, `EARLIER_AND_NOTE`, `NOTE_ONLY`); what the window sends is played by `tests/test_workspace_sendback.py` (`STARTER`, `node`, `kept_whole`, `same_task`, `lease`, `code_wrote`, `excerpt_numbers_only`, `made_before_r1`, `answered`, `ALL`, `FAILED`) with `tests/workspace_sendback.js` |
 | `tests/test_workspace_states.py` | UI | R1's window held (milestone 3): the page scripts played by `tests/workspace_states.js` on the engine's real events, a step at a time (its steps: `run`, `start`, `hear`, `answer`, `stop`, `sendBack`, `approve`, `cancel`, `refuse`, `assign`, `deleteVersion`, `deleteTask`, `deleteAgent`, `removeAgent`, `sample`, `sampleSpace`, `sampleOwn`, `clearSample`, `reopen`, `press`, `write`, `enter`, `go`, `leave`, `dialog`; a `press` takes `nth` for a later button of the same label; with `"drawn": true` the page is drawn only as the app draws it and each step says what it `drew`; a card it reads has `key`, `panel` and `head`, and the review page `pressed`, the tabs that are pressed; `NOIR_WEB` names another copy of the page's scripts), with the rules checked after every step and on the workspace as opened (`wrong`, `openedWrong`): an incomplete answer first and in a send-back, stopped and failed send-backs, a fresh start refused, cancel and an end after it, the window closed, deleting, an agent removed, the review page as the user has it (`page=True`, `onPage`), older saved files, and what the two reviews of the milestone, the third look and the fourth reader found (`PLAY`, `TRIP`, `WAITS`, `NOTHING`, `AFTER_CANCEL`, `CLOSED`, `FAILED`, `STOPPED`, `FIRST`, `NOBODY`, `SEND`, `AFTER`, `WEB`, `AGAIN`, `GONE_SPACE`, `SHORTER`, `BOX`, `APPROVAL`, `REWRITTEN`, `ON_PAGE`, `WALKED_AWAY`, `play`, `hear`, `finished`, `ran_out`, `versions`, `runs`, `older`, `labels`, `saved_from`, `opened_task`, `before_r1`); evidence of the real window in `evals/reliability/r1-window/` (the plays of 6 December, `real_window.py`; `after-review/`, the play of 17 December, `real_window_after.py`, and of 19 December, `real_window_round2.py`, with its second play's record `real_window_round4.json`; `review/`, the reviews, with `review.md`, the second one's reports, the third look's (`third-look.md`) and the fourth reader's (`fourth-look.md`) in `second/`, and the planted faults `planted-faults-first-round.py`, `second/planted-faults.py` and `second/planted-faults-round4.py`, with what each came to in `second/planted-faults.txt` and `second/planted-faults-round4.txt`) and the replays in `evals/reliability/replay-r1-window/`, `replay-r1-window-review/`, `replay-r1-window-round2/` and `replay-r1-window-round4/` |
 | `tests/test_task_layouts.py` | Engine | step 3's switches: every call held to `tests/pinned/task_prompts_step1.json` with them off, and each switch changing only its own calls (`STEP1`, `WAYS`, `kind_of`, `recorded`, `READ_LESS`) |
-| `concierge/connections/shape.py` | Engine | what a connection declares and the one shape of a thing due: `ADDRESS`, `SECRET`, the states `HANDED_IN`, `NOT_HANDED_IN`, `MISSING`, `EXCUSED`, `DONE`, `NOTHING` and `STATES`, `MAX_TITLE`, `MAX_COURSE`, `ConnectionProblem`, for a place signed in to at the place itself and one that hands a task something (the Panopto connection) `TEXT`, `SETTING_KINDS`, `Gives` (`what`, `listed`, `paste`, `placeholder`), `Reach` (`values`, `now`, `door`, `held`, `keep`), `SignedOut`, `Setting` (`slot`, `label`, `kind`, `where`, `placeholder`, `before`, `copy`), `Way` (`key`, `label`, `about`, `reads`, `settings`, `states`, `note`, `due`, `signs_in`, `holds`, `gives`: whether this way can hand a task anything), `Connection` (`key`, `name`, `about`, `leaves`, `ways`, `check`, `read`, `practice`, `begin`, `finish`, `gives`, `listed`, `fetch`; `way`), for a place read from a list the user pastes (the school pilot, step 5) `Pastes` (`what`, `how`, `placeholder`, `stale`), `Way.pasted`, `Connection.pastes` and `Connection.paste`, `moment`, `item` (an item has `id`, `source`, `title`, `course`, `due`, `day`, `kind`, `link`, `state`, and `ref` where the place can hand over its instructions) |
-| `concierge/connections/canvas.py` | Engine | `KEY`, `TOKEN`, `FEED`, `TIMEOUT`, `BACK_DAYS`, `AHEAD_DAYS`, `PER_PAGE`, `MAX_PAGES`, `GUARD`, `MAX_ITEMS`, `MAX_FEED_CHARS`, `LOOPBACK`, `NOT_DUE`, `KINDS`, the sentences `NOT_AN_ADDRESS`, `NOT_SECURE`, `NO_TOKEN`, `UNREACHED`, `TOO_SLOW`, `REFUSED`, `NOT_ALLOWED`, `BUSY`, `TROUBLED`, `MOVED`, `NOT_CANVAS`, `NOT_A_LINK`, `NOT_A_FEED`, `FEED_GONE`, `DECLARATION_ABOUT`, `LEAVES`, `address_of`, `feed_link`, `from_planner`, `from_feed`, `count`, `check`, `read`, `practice`, `DECLARATION`; for what it hands a task (the school pilot, step 4) `INSTRUCTED`, `REF`, `IN_A_LINK`, `LISTED`, `MAX_INSTRUCTIONS`, `WEEKDAYS`, `NOT_A_THING`, `ANOTHER_SITE`, `THING_GONE`, `NO_INSTRUCTIONS`, `GIVES`, `listed`, `fetch`; tested in `tests/test_canvas_instructions.py` (`THINGS`, `Instructed`, `school`) |
-| `concierge/connections/gradescope.py` | Engine | a course's Gradescope list read from what the user pastes (the school pilot, step 5): `KEY`, `PASTE`, `MAX_PASTE_CHARS`, `MAX_ITEMS`, `MAX_LEFT`, `MONTHS`, `DATES`, `SCORE`, `NOT_SUBMITTED`, `SUBMITTED`, `NOT_NAMES`, `ABOUT`, `LEAVES`, `NOTHING_DATED`, `TOO_LONG`, `PASTES`, `MAX_YEARS`, `course_part`, `read_list`, `DECLARATION`; an item's id is its course (`course_part`) and name, the day for two of one name, and the time for two on one day; tested in `tests/test_due_together.py` (`LOCAL`, `local`, `TABLE`, `canvas_thing`, `pasted_thing`, `NAMES`, `made`, `meetings`, `calendar`, `feed_of`, `moving`, `due_of`, `gradescope_back`, `canvas_ahead`); evidence in `evals/school/step-5/` (`planted_faults.py` with `planted_faults.log`, `planted_faults-again.log`, `planted_faults-review.log`, `planted_faults-review-again.log`, `planted_faults-second-review.log`, `planted_faults-second-review-again.log`, `planted_faults-third-review.log`, `real_window.py` with `real_window.json`, its eight pictures, `first-play/` and `after-first-review/`) |
-| `concierge/connections/panopto.py` | Engine | a lecture's captions read straight from Panopto: `KEY`, `CLIENT`, `PORT`, `PATH`, `CORS`, `SCOPE`, `TIMEOUT`, `EARLY`, `LISTED`, `HOPS`, `MAX_CAPTION_BYTES`, `MAX_NAME`, `LOOPBACK`, `GUID`, the sentences `NOT_AN_ADDRESS`, `NOT_SECURE`, `NO_CLIENT`, `NO_SECRET`, `UNREACHED`, `TOO_SLOW`, `BAD_CLIENT`, `CODE_REFUSED`, `SIGN_IN_AGAIN`, `NOT_LISTED`, `NOT_ALLOWED`, `NOT_FOUND`, `NOT_A_LECTURE`, `ANOTHER_SITE`, `NO_CAPTIONS`, `CAPTIONS_REFUSED`, `BUSY`, `TROUBLED`, `MOVED`, `NOT_PANOPTO`, `SIGNED_IN`, `ABOUT`, `LEAVES`, `address_of`, `redirect`, `lecture_id`, `begin`, `finish`, `listed`, `fetch`, `practice`, `DECLARATION`; its secrets in the password store as `panopto:secret` and `panopto:refresh`; tested in `tests/test_panopto.py` (`NOW`, `BASE`, `CLIENT_ID`, `CLIENT_SECRET`, `CODE`, `COOKIE`, `L9`, `L8`, `GUEST`, `GONE`, `SHUT`, `TYPED`, `SAID`, `SRT`, `LOGIN_PAGE`, `Reply`, `lecture`, `Panopto`, `free_port`, `browser`, `listening`, `until`, `Home`, `SECRETS`, `holds_a_secret`) and, in the window, `tests/test_workspace_panopto.py` (`NODE`, `PLAY`, `WEB`, `PLACE`, `WAY`, `AT`, `WAITING`, `ADDERS`, `LABELS`, `local`, `facts`) with `tests/workspace_panopto.js`; evidence in `evals/school/panopto/` (`planted_faults.py` with `planted_faults.log`, `real_window.py` with `real_window.json` and its pictures) |
-| `concierge/connections/__init__.py` | Engine | `CATALOG`, `FILE_NAME`, `VERSION`, `KEY_STORE`, `CHECK_SECONDS`, `PRACTICE`, `NOT_KNOWN`, `NEEDED`, `NO_STORE`, `SECRET_GONE`, `NOT_UNDERSTOOD`, `PasswordStore` and `MemoryKeys` (`get`, `set`, `forget`), `connections_path`, for a sign-in at the place itself `SIGN_IN_SECONDS`, `ANSWER_SECONDS`, `LET_GO_SECONDS`, `PORT_BUSY`, `NOBODY_CAME`, `DECLINED`, `CAME_BACK`, `CAME_BACK_BADLY`, `NOT_THIS_ONE`, `PAGE`, `Wait` (`port`, `over`, `start`, `close`), for what a place hands a task `FETCHED`, `MAX_FETCHED_NAME`, `NOT_CONNECTED`, `NOTHING_TO_GIVE`, `NOT_BY_THIS_WAY`, `NOT_KEPT`, `Connections` (`listing`, `connect`, `disconnect`, `check`, `watch`, `hear`, `stop`, `sign_in`, `stop_connecting`, `material`, `fetch`; `practice`); a listing has `practice`, `note`, `connections` (each as declared, with `gives` and `pastes`, and its `state`: `connected`, `way`, `label`, `reads`, `states`, `due`, `signs_in`, `gives`, `shown`, `since`, `checked`, `found`, `error`, `count`, `signing` (`way`, `waiting`, `why`), and for a pasted place `pasted` and `lists` (`course`, `when`, `count`, `of`)) and `due` (`items`, `sources` with `pasted`, `repeats`, `hidden`); for what is due put together (the school pilot, step 5) `REPEATS`, `MAX_MARKS`, `MAX_RULES`, `SETTLED`, `PASTE_IT`, `NO_COURSE`, `NOTHING_PASTED`, `NOT_READ_PASTE`, `NOT_LISTED`, `Connections.mark`, `series`, `paste` (its preview: `found`, `items`, `matched`, `differ`, `left`, `unread`, `old`, `back`, `replaces`), `course_key` (when two names are one course), `WORKED_OUT` and `unpaste`; an item may have `ticked`, `hidden`, `also`, `merged`, `twin`, `pasted` and `of`; the user's choices are `marks` in `connections.json` (`done`, `hidden`, `kept`), written only once something was chosen; what a place handed a task is kept in `fetched/<place>/` in the data folder; kept as `connections.json` in the data folder, its secrets in the password store as `<place>:<slot>`; tested in `tests/test_connections.py` (`NOW`, `BASE`, `TOKEN`, `LINK`, `at`, `Reply`, `row`, `ROWS`, `COURSES`, `School`, `made`, `FEED`, `feed_get`); evidence in `evals/school/step-1/` (`real_window.py` with `real_window.json` and its nine pictures, `planted_faults.py`) |
+| `concierge/connections/shape.py` | Engine | what a connection declares and the one shape of a thing due: `ADDRESS`, `SECRET`, the states `HANDED_IN`, `NOT_HANDED_IN`, `MISSING`, `EXCUSED`, `DONE`, `NOTHING` and `STATES`, `MAX_TITLE`, `MAX_COURSE`, `ConnectionProblem`, for a place signed in to at the place itself and one that hands a task something (the Panopto connection) `TEXT`, `SETTING_KINDS`, `Gives` (`what`, `listed`, `paste`, `placeholder`), `Reach` (`values`, `now`, `door`, `held`, `keep`), `SignedOut`, `Setting` (`slot`, `label`, `kind`, `where`, `placeholder`, `before`, `copy`), `Way` (`key`, `label`, `about`, `reads`, `settings`, `states`, `note`, `due`, `signs_in`, `holds`, `gives`: whether this way can hand a task anything), `Connection` (`key`, `name`, `about`, `leaves`, `ways`, `check`, `read`, `practice`, `begin`, `finish`, `gives`, `listed`, `fetch`; `way`), for a place read from a list the user pastes (the school pilot, step 5) `Pastes` (`what`, `how`, `placeholder`, `stale`), `Way.pasted`, `Connection.pastes` and `Connection.paste`, for a place checked for the user through a sign-in on its own page (Gradescope checked for the user) `TurnedAway`, `Consent` (`title`, `told`, `warning`, `agree`, `go`, `waiting`), `Setting.usual`, `Way.window`, `Way.consent`, `Way.news`, `Connection.beside`, `Connection.arrived` and `Connection.practice_holds`, `moment`, `item` (an item has `id`, `source`, `title`, `course`, `due`, `day`, `kind`, `link`, `state`, `ref` where the place can hand over its instructions, and for a place read course by course `own`, which of its courses the thing is from); for a place that keeps its things in groups, and a grade a place says was posted (assignments, grades and what the course has covered) `Gives.grouped`, `Gives.follows`, `Connection.groups`, `Connection.within`, `item(graded=)` and `NothingThere` (the place has nothing to hand over for this one thing, which is no trouble of its own); an item may say `graded` |
+| `concierge/connections/canvas.py` | Engine | `KEY`, `TOKEN`, `FEED`, `TIMEOUT`, `BACK_DAYS`, `AHEAD_DAYS`, `PER_PAGE`, `MAX_PAGES`, `GUARD`, `MAX_ITEMS`, `MAX_FEED_CHARS`, `LOOPBACK`, `NOT_DUE`, `KINDS`, the sentences `NOT_AN_ADDRESS`, `NOT_SECURE`, `NO_TOKEN`, `UNREACHED`, `TOO_SLOW`, `REFUSED`, `NOT_ALLOWED`, `BUSY`, `TROUBLED`, `MOVED`, `NOT_CANVAS`, `NOT_A_LINK`, `NOT_A_FEED`, `FEED_GONE`, `DECLARATION_ABOUT`, `LEAVES`, `address_of`, `feed_link`, `from_planner`, `from_feed`, `count`, `check`, `read`, `practice`, `DECLARATION`; for what it hands a task (the school pilot, step 4) `INSTRUCTED`, `REF`, `IN_A_LINK`, `LISTED`, `MAX_INSTRUCTIONS`, `WEEKDAYS`, `NOT_A_THING`, `ANOTHER_SITE`, `THING_GONE`, `NO_INSTRUCTIONS`, `GIVES`, `listed`, `fetch`; tested in `tests/test_canvas_instructions.py` (`THINGS`, `Instructed`, `school`); a planner row's `submissions.graded` is read as the item's `graded` |
+| `concierge/connections/gradescope.py` | Engine | a course's Gradescope list read from what the user pastes (the school pilot, step 5): `KEY`, `PASTE`, `MAX_PASTE_CHARS`, `MAX_ITEMS`, `MAX_LEFT`, `MONTHS`, `DATES`, `SCORE`, `NOT_SUBMITTED`, `SUBMITTED`, `NOT_NAMES`, `ABOUT`, `LEAVES`, `NOTHING_DATED`, `TOO_LONG`, `PASTES`, `MAX_YEARS`, `course_part`, `read_list`, `DECLARATION`; an item's id is its course (`course_part`) and name, the day for two of one name, and the time for two on one day; for the check made for the user (Gradescope checked for the user) `CHECK`, `SITE`, `SITES`, `LOOPBACK`, `TIMEOUT`, `HOPS`, `TERMS_READ`, `MAX_COURSES`, `MAX_PAGE_CHARS`, `MAX_SESSION_CHARS`, `PAUSE_SECONDS`, `USER_AGENT`, `HOST`, `SIGN_IN_PATHS`, `PERSON_CHECKS`, `SIGN_IN_COOKIES` (the only cookies ever tried, kept or sent), `COOKIE_VALUE`, `COURSE_LINK`, `COUNTED`, `LIST_ID` (the name of a course's own list on its page), `SUBMISSION_LINK`, `SCORE_IN`, `STAMP`, `TERM`, `SEASONS`, the sentences `NOT_AN_ADDRESS`, `NOT_SECURE`, `UNREACHED`, `TOO_SLOW`, `SIGN_IN_AGAIN`, `TURNED_AWAY`, `BUSY`, `TROUBLED`, `MOVED`, `NOT_AS_EXPECTED`, `NO_COURSES`, `TOO_BIG`, `address_of`, `courses_in`, `assignments_in`, `begin`, `arrived`, `finish`, `read`, `practice`, `practice_holds`, `CONSENT`; a course as read has `said` (how many assignments its box says), a course's page `table` and `odd`; its sign-in in the password store as `gradescope:session`; tested in `tests/test_gradescope_check.py` (`NOW`, `BASE`, `SESSION`, `COOKIES`, `LOGIN_PAGE`, `PERSON_PAGE`, `BIO`, `MATH`, `stamp`, `due_of`, `row`, `course_page`, `box`, `account_page`, `Reply`, `Site`, `reading`, `Window`, `Home`, `canvas_state`, `on_canvas`, and for what the reviews found `Slow`, `during_a_check`, `SlowForTheOld`, `NOT_THE_SIGN_IN`, `with_counts`, `SOMETHING_ELSE`, `ODD_ROWS`, `pasted_then_signed_in`, `ticked`, `pasted_as`, `UPLOAD`, `OTHER_TABLE`, `SHELL`) and, in the window, `tests/test_workspace_gradescope.py` (`NODE`, `PLAY`, `WEB`, `PASTE`, `PLACE`, `WAY`, `SHEET`, `OFFERED`, `CHECKED`, `WAITING`, `COURSES`, `IN_THE_WINDOW`, `clock`, `listings`, `played`) with `tests/workspace_gradescope.js`; evidence in `evals/school/gradescope-check/` (`planted_faults.py` with `planted_faults.log`, `planted_faults-after-review.log`, `planted_faults-final.log`, `planted_faults-final-again.log`, `planted_faults-third-read.log` and `planted_faults-last.log`, `real_window.py` with `real_window.json` and its sixteen pictures); the pasted way is tested in `tests/test_due_together.py` (`LOCAL`, `local`, `TABLE`, `canvas_thing`, `pasted_thing`, `NAMES`, `made`, `meetings`, `calendar`, `feed_of`, `moving`, `due_of`, `gradescope_back`, `canvas_ahead`); evidence in `evals/school/step-5/` (`planted_faults.py` with `planted_faults.log`, `planted_faults-again.log`, `planted_faults-review.log`, `planted_faults-review-again.log`, `planted_faults-second-review.log`, `planted_faults-second-review-again.log`, `planted_faults-third-review.log`, `real_window.py` with `real_window.json`, its eight pictures, `first-play/` and `after-first-review/`); for grades and things with no date: a course's page as read has `scored` (for each row, whether a grade was posted) and `loose` (the rows with no date, each with whether one was), a check hands back `loose`, and an undated thing's id ends `:nodate` |
+| `concierge/connections/panopto.py` | Engine | a lecture's captions read straight from Panopto: `KEY`, `CLIENT`, `PORT`, `PATH`, `CORS`, `SCOPE`, `TIMEOUT`, `EARLY`, `LISTED`, `HOPS`, `MAX_CAPTION_BYTES`, `MAX_NAME`, `LOOPBACK`, `GUID`, the sentences `NOT_AN_ADDRESS`, `NOT_SECURE`, `NO_CLIENT`, `NO_SECRET`, `UNREACHED`, `TOO_SLOW`, `BAD_CLIENT`, `CODE_REFUSED`, `SIGN_IN_AGAIN`, `NOT_LISTED`, `NOT_ALLOWED`, `NOT_FOUND`, `NOT_A_LECTURE`, `ANOTHER_SITE`, `NO_CAPTIONS`, `CAPTIONS_REFUSED`, `BUSY`, `TROUBLED`, `MOVED`, `NOT_PANOPTO`, `SIGNED_IN`, `ABOUT`, `LEAVES`, `address_of`, `redirect`, `lecture_id`, `begin`, `finish`, `listed`, `fetch`, `practice`, `DECLARATION`; its secrets in the password store as `panopto:secret` and `panopto:refresh`; tested in `tests/test_panopto.py` (`NOW`, `BASE`, `CLIENT_ID`, `CLIENT_SECRET`, `CODE`, `COOKIE`, `L9`, `L8`, `GUEST`, `GONE`, `SHUT`, `TYPED`, `SAID`, `SRT`, `LOGIN_PAGE`, `Reply`, `lecture`, `Panopto`, `free_port`, `browser`, `listening`, `until`, `Home`, `SECRETS`, `holds_a_secret`) and, in the window, `tests/test_workspace_panopto.py` (`NODE`, `PLAY`, `WEB`, `PLACE`, `WAY`, `AT`, `WAITING`, `ADDERS`, `LABELS`, `local`, `facts`) with `tests/workspace_panopto.js`; evidence in `evals/school/panopto/` (`planted_faults.py` with `planted_faults.log`, `real_window.py` with `real_window.json` and its pictures); for a course's lectures kept up with `FOLDER_PAGES`, `FOLDER_MOST`, `WATCHED_PAGES`, `FOLDER_NOT_LISTED`, `NOT_A_FOLDER`, `groups` (the folders of the lectures watched: `id`, `name`, `count`) and `within` (every lecture in one folder: `items`, `partly`) |
+| `concierge/connections/sorts.py` | Engine | what sort of thing a course site lists, told from its name (assignments, grades and what the course has covered): `TO_HAND_IN`, `EXAM`, `OTHER`, `EVENT`, `CHOICES`, `PLACE_SAYS`, `OTHER_WORDS`, `EXAM_WORDS`, `NOT_AN_EXAM`, `MEETS`, `sort_of`; tested in `tests/test_coursework.py` (`WORK`, `EXAMS`, `OTHERS`, `FOLDER`, `OTHER_FOLDER`, `L7`, `L6`, `Folders`, `lectures`, `by_title`, `undated`, `followed`, `course_files`, `day_of`, and for what the review found `MIDTERM`, `graded`, `TakenBack`, `Slow`, `idle`, `slow`, `Flaky`, `Watched`); evidence in `evals/school/coursework/` (`kind_probe.py` with `kind_probe.json`, `ask_probe.py`, `ask_probe-as-files.py` and `ask_probe-each-way-alone.py` with their records, `real_window.py` with `real_window.json`, its thirteen pictures and `answers-from-the-window.md`, `planted_faults.py` with `planted_faults-first.log`, `planted_faults.log` and `planted_faults-again.log`) |
+| `concierge/connections/__init__.py` | Engine | `CATALOG`, `FILE_NAME`, `VERSION`, `KEY_STORE`, `CHECK_SECONDS`, `PRACTICE`, `NOT_KNOWN`, `NEEDED`, `NO_STORE`, `SECRET_GONE`, `NOT_UNDERSTOOD`, `PasswordStore` and `MemoryKeys` (`get`, `set`, `forget`), `connections_path`, for a sign-in at the place itself `SIGN_IN_SECONDS`, `ANSWER_SECONDS`, `LET_GO_SECONDS`, `PORT_BUSY`, `NOBODY_CAME`, `DECLINED`, `CAME_BACK`, `CAME_BACK_BADLY`, `NOT_THIS_ONE`, `PAGE`, `Wait` (`port`, `over`, `start`, `close`), for what a place hands a task `FETCHED`, `MAX_FETCHED_NAME`, `NOT_CONNECTED`, `NOTHING_TO_GIVE`, `NOT_BY_THIS_WAY`, `NOT_KEPT`, `Connections` (`listing`, `connect`, `disconnect`, `check`, `watch`, `hear`, `stop`, `sign_in`, `stop_connecting`, `material`, `fetch`; `practice`); a listing has `practice`, `note`, `connections` (each as declared, with `gives` and `pastes`, and its `state`: `connected`, `way`, `label`, `reads`, `states`, `due`, `signs_in`, `gives`, `shown`, `since`, `checked`, `found`, `error`, `count`, `signing` (`way`, `waiting`, `why`), and for a pasted place `pasted` and `lists` (`course`, `when`, `count`, `of`)) and `due` (`items`, `sources` with `pasted`, `repeats`, `hidden`); for what is due put together (the school pilot, step 5) `REPEATS`, `MAX_MARKS`, `MAX_RULES`, `SETTLED`, `PASTE_IT`, `NO_COURSE`, `NOTHING_PASTED`, `NOT_READ_PASTE`, `NOT_LISTED`, `Connections.mark`, `series`, `paste` (its preview: `found`, `items`, `matched`, `differ`, `left`, `unread`, `old`, `back`, `replaces`), `course_key` (when two names are one course), `WORKED_OUT` and `unpaste`; an item may have `ticked`, `hidden`, `also`, `merged`, `twin`, `pasted` and `of`; for a place checked for the user (Gradescope checked for the user) `PART_CHARS`, `PARTS`, `MAX_PARTS` (a long secret kept in parts), `AGREE_FIRST`, `NO_WINDOW`, `NOT_TAKEN`, `Connections(opener=)`, `Connections.goes`, `check(key, asked=)` (asking counts only for the place named); a way as listed adds `window`, `consent` and each setting's `usual`; a state adds `window`, `stopped`, `every`, `courses` (`id`, `name`, `full`, `term`, `unread`, `left`, `count`, and `goes`: `course`, `of`, `auto`) and `signing.window`; a due source may say `beside`, `out` and `stopped`; an item may have `ticks`, `own` and `first`; a paste's preview adds `ends`; kept with such a connection `courses`, `goes`, `agreed` and `was` (ticked things kept aside, unlisted, when one way takes the other's place: until a check that read every course, or until their course's list is pasted; one kept from a check says `alone`, whether it was the only thing of its name and hour the check listed); the user's choices are `marks` in `connections.json` (`done`, `hidden`, `kept`), written only once something was chosen; what a place handed a task is kept in `fetched/<place>/` in the data folder; kept as `connections.json` in the data folder, its secrets in the password store as `<place>:<slot>`; tested in `tests/test_connections.py` (`NOW`, `BASE`, `TOKEN`, `LINK`, `at`, `Reply`, `row`, `ROWS`, `COURSES`, `School`, `made`, `FEED`, `feed_get`); evidence in `evals/school/step-1/` (`real_window.py` with `real_window.json` and its nine pictures, `planted_faults.py`); for what sort a thing is, grades, things with no date and a course's lectures kept up with (assignments, grades and what the course has covered) `GATHER_MOST`, `RETRY_NONE_SECONDS`, `GIVE_UP_AFTER`, `GRADE_DAYS`, `MAX_GROUPS`, `MAX_FOLLOWS`, `PRACTICE_FOLLOW`, `WHICH_COURSE`, `PICK_A_GROUP`, `NOT_FOLLOWED`, `CANT_FOLLOW`, `NOT_A_SORT`, `Connections.sort_as`, `groups`, `follow`, `unfollow` and `gather`; a listing's `due` adds `undated`; an item says its `sort` (and `sorted` where the user said it) and may say `graded` and `posted`, and a row of two places `graded_at` and `links` (each `source`, `link`); a state may hold `loose`, `grades` and `follows` (listed as `course`, `groups`, `count`, `none`, `checked`, `error`, `partly`, `left`, `folder`, `busy`); a place as listed says `gives.grouped` and `gives.follows`; the user's own sorts are `marks.sorts`; what is fetched for a followed course is kept in `fetched/<place>/<course>/` |
 | `concierge/plans.py` | Engine | a model for each agent, through a plan the user pays for (the school pilot, step 2): `LOCAL`, `FILE_NAME`, `ANSWER_SECONDS`, `POLL_SECONDS`, `END_SECONDS`, `SAID_CHARS`, `COMPANIES`, `NOT_INHERITED`, `INHERITED`, `WRITER`, `AS_ASSISTANT`, `IN_WORDS`, `LEAVES`, the sentences `NOT_KNOWN`, `NOT_INSTALLED`, `NOT_SIGNED_IN`, `NOT_IN_USE`, `NO_SUCH_MODEL`, `NOT_STARTED`, `TOO_SLOW`, `SAID`, `SAID_NOTHING`, `PRACTICE`, `PRACTICE_MODEL`, `NO_PLANS`, `PlanTrouble` (`said`, `refused`), `Stopped`, `plans_path`, `clean_env`, `accounts`, `strict`, `as_one`, `PlanModel` (`about`, `chat`, `chat_json`, `last_tokens`, `last_reason`, `last_content`, `calls`), `Plans` (`use`, `listing`, `sign_in`, `get`, `is_plan`, `state`, `writer`; `practice`); an agent's `model` is `local` or `<app>:<model>`; a listing has `practice`, `note` and `plans` (each `id`, `name`, `plan`, `app`, `company`, `installed`, `signed_in`, `used`, `models` (`key`, `name`), `leaves`, `sign_in`, `today`, `limits`); kept as `plans.json` in the data folder (`used`); tested in `tests/test_plans.py` (`GPT`, `SONNET`, `App`, `Process`, `Apps`, `codex`, `claude`) with `the_plans_apps_kept_out` in `tests/conftest.py`; evidence in `evals/school/step-2/` (`plan_probe.py`, `engine_play.py` with `engine_play-first.json` and `engine_play-branches.json`, `real_window.py` with `real_window.json` and its pictures, `planted_faults.py`) |
 | `concierge/skills/__init__.py` | Engine | skills as data (the school pilot, step 3): `SHIPPED`, `FILE_NAME`, `ID`, `MAX_ID`, `MAX_NAME`, `MAX_ABOUT`, `MAX_ASK`, `MAX_FILE_BYTES`, `MAX_SKILLS`, `MAX_GATHERS`, `GATHER_HEAD`, `GATHER_WHAT`, `READS_ALL`, `KEEPS_FILE`, `STARTS_DUE`, `FRONT`, `Skill` (`id`, `name`, `about`, `ask`, `reads`, `keeps`, `gather`, `shipped`, `starts`; `told`), `skills_dir`, `read`, `load`, `listing` (`skills`, `where`), and for skills made in the app (step 4) `PRACTICE`, `NO_NAME`, `NO_ASK`, `TOO_LONG`, `NOT_YOURS`, `NOT_FOUND`, `NOT_WRITTEN`, `NOT_A_SKILL`, `TAKEN_SHIPPED`, `TAKEN`, `LEFT_BEHIND`, `TOO_MANY`, `save`, `remove`, `add`; a skill's `metadata` keys `noir-title`, `noir-reads`, `noir-keeps`, `noir-gather`, `noir-starts`; the app's own in `skills/shipped/` (`lecture-notes/SKILL.md`, `what-it-asks/SKILL.md`), the user's as folders in `skills` in the data folder; tested in `tests/test_skills.py` (`GOOD`, `skill`) and `tests/test_skills_made.py` (`FORM`, `mine`); evidence in `evals/school/step-3/` (`notes_probe.py` with its records and notes, `lecture.txt`, `engine_play.py` with `engine_play.json` and `built-notes-*.md`, `real_window.py` with `real_window.json`, its nine pictures and `kept-notes-from-the-window.md`, `planted_faults.py` with `planted_faults.log`) |
 | `concierge/keeping.py` | Both | a result kept as a file on the user's own press: `MAX_NAME`, `MAX_TEXT_BYTES`, `MAX_BESIDE`, `MAX_BESIDE_MB`, `NOT_IN_A_NAME`, `WINDOWS_OWN_NAMES`, `SYSTEM_FOLDERS`, the sentences `NO_FOLDER`, `NOT_THERE`, `NOT_ALLOWED`, `NOTHING_TO_KEEP`, `TOO_BIG`, `NOT_WRITTEN`, `PRACTICE`, `NOT_COPIED`, `TOO_BIG_TO_COPY`, `GONE`, `file_name`, `where`, `keep` (hands back `path`, `folder`, `also`, `left`); tested in `tests/test_keeping.py` |
-| `concierge/ui/workspace/__init__.py` | UI | `PAGES`, `PAGE`, `WORKSPACE_TITLE`, `WORKSPACE_APP_ID`, `PAGE_COLOUR`, `OPEN_SHARE`, `SMALLEST`, `SAMPLES`, `NO_RUNTIME`, `missing`, `open_size`, `Bridge` (a page calls its `load`, `save`, `pick`, `pick_files`, `describe`, `fit`, `samples`, `open_link`, `open_file`, `runtime`, `start`, `answer`, `stop`, and for Noir's connections `connections`, `connect`, `disconnect`, `check_connections`, `sign_in_place`, `stop_connecting`, `material`, `fetch_material` (`connect` and `sign_in_place` open a place's own sign-in in the browser and hand the page `opened`, never its address); it calls the page's `noir.store.heard(event)`, for files dropped on the window `noir.brief.dropped(told)`, and for places read again with nobody asking `noir.connections.heard(listing)`; for what agents run on `models`, `use_plan`, `sign_in_plan`, `get_plan`, and `fit` adds `writes` (`name`, `plan`, `company`) for an agent on a usable plan; for skills and a result kept as a file `skills`, `keep_where`, `keep_result`, and for skills made in the app `save_skill`, `delete_skill`, `add_skill`, and for what is due put together `mark_done`, `choose_series`, `paste_list`, `remove_list`), `main`, and `first_workspace` (one window per data folder); sample documents in `samples/studies/`; command `python -m concierge.ui.workspace [--practice] [--check] [--debug]` |
+| `concierge/ui/workspace/__init__.py` | UI | `PAGES`, `PAGE`, `WORKSPACE_TITLE`, `WORKSPACE_APP_ID`, `PAGE_COLOUR`, `OPEN_SHARE`, `SMALLEST`, `SAMPLES`, `NO_RUNTIME`, `missing`, `open_size`, `Bridge` (a page calls its `load`, `save`, `pick`, `pick_files`, `describe`, `fit`, `samples`, `open_link`, `open_file`, `runtime`, `start`, `answer`, `stop`, and for Noir's connections `connections`, `connect`, `disconnect`, `check_connections`, `sign_in_place`, `stop_connecting`, `material`, `fetch_material` (`connect` and `sign_in_place` open a place's own sign-in in the browser and hand the page `opened`, never its address); it calls the page's `noir.store.heard(event)`, for files dropped on the window `noir.brief.dropped(told)`, and for places read again with nobody asking `noir.connections.heard(listing)`; for what agents run on `models`, `use_plan`, `sign_in_plan`, `get_plan`, and `fit` adds `writes` (`name`, `plan`, `company`) for an agent on a usable plan; for skills and a result kept as a file `skills`, `keep_where`, `keep_result`, and for skills made in the app `save_skill`, `delete_skill`, `add_skill`, and for what is due put together `mark_done`, `choose_series`, `paste_list`, `remove_list`, and for a place checked for the user `match_course` and `check_connections(asked, key)`), `main`, `first_workspace` (one window per data folder), and for a place's own sign-in page in a window of its own `SIGN_IN_SIZE`, `OWN_PAGE`, `ON_THE_WAY`, `NOT_YET_ANYWHERE`, `MAX_SHOWN_ADDRESS`, `MAX_SHOWN_HOST`, `shown_address` and `sign_in_window`; sample documents in `samples/studies/`; command `python -m concierge.ui.workspace [--practice] [--check] [--debug]`, and for the Assignments page `sort_thing`, `place_groups`, `follow_course`, `unfollow_course` and `gather_course` |
 | `concierge/ui/workspace/saved.py` | UI | `FILE_NAME`, `MAX_BYTES`, `saved_path`, `SavedWorkspace` (`kept`, `read`, `write`) |
 | `concierge/ui/workspace/cast.py` | UI | `PARTS_FILE`, `SIZE`, `FIXED`, `HAIRS`, `COATS`, `STYLES`, `EYES`, `MOUTHS`, `PROPS`, `POSES`, `FRINGE`, `Grid`, `back`, `body`, `head`, `eyes`, `mouth`, `prop`, `parts`, `compose`, `inks`, `as_script`, `sheet`, `main`; command `python -m concierge.ui.workspace.cast [sheet.png]` |
-| `concierge/ui/workspace/web/` | UI | `index.html`, `noir.css`, `parts.js` (global `castParts`, written by cast.py); one JavaScript global `noir`, a part from each script: `cast.js` (`noir.cast`: `dress`, `pose`, `look`, `pick`), `store.js` (`noir.store`: the catalogs `CAPABILITIES`, `EXECUTION`, `MODELS`, `PRIORITIES`, `RESOURCE_KINDS`, `SPACE_COLOURS`, `LIFECYCLE`, `TASK_STATUS`, `AGENT_STATUS`, `SECTIONS`, `SPANS`; the questions and the changes listed at its end, among them `runtime`, `canStart`, `startTask`, `heard`, `answerRun`, `stopRun`, `approve`, `sendBack`, for R1's window `inReview` (a task's one version in review), `rewriteOf` (the send-back of it that did not finish), `sentWith`, `deleteArtifact` and the sentences `AFTER_CANCEL` and `NOBODY_ASSIGNED`, and for the starters `quietly`, `starter`, `setStarter`, `intro`, `setIntro`, `placeOf`, `taskState` for what a task is said to be, and `RUNS_KEPT`; `stillFailed` for a failure nobody has tried again; saved on a run `sentBack` (the version a send-back took), `stages`, `began`, `last`, `stuck` (the stage a failure was in), `coverage` (a `Finished` or `Incomplete` event's whole ledger, drawn nowhere), for an answer that ran out of room the state `incomplete` with `why`, `cut_off` and `raw`, for a failure `cause`, `used`, `call`, `raw` and `ollama`, and on each of its steps `stage`, `detail`, `at`; saved fields `material`, `note` and `way` on a result, with `answer` and `code_wrote` from its `Finished` and `from`, the version it was sent back from (R1, milestone 2), and on a version that ran out of room the state `incomplete` with `why` and `cut_off` (milestone 3; a task's status can be `incomplete` too), `starter` and `intro` on the workspace, `home` on a Space, `look`, `template` and `starter` on an agent, `suggested` and `brief` (what was asked, whole) on a task, `sample`, `shipped` and `starter` on a resource), `giving.js` (`noir.giving`: `MAX_TITLE`, `LONG_PASTE`, `LONG_LINES`, `titleOf`, `isLong`, `words`, `pasted`, `fromSpace`, `fromComputer`, `add`, `briefFor`, `busy`, `rank`, `grants`, `give`), `brief.js` (`noir.brief`: `open`, `close`, `dropped`, `isOpen`), `starter.js` (`noir.starter`: `TEMPLATES`, `ORDER`, `SPACE`, `WELCOME`, `CLOSING`, `STEPS`, `FIRST`, `provision`, `addMissing`, `missing`, `restore`, `agentOf`, `taskOf`, `home`, `step`, `status`, `next`, `skip`, `skipAll`, `close`, `restart`, `run`, `useFolder`, `suggestion`), `guide.js` (`noir.guide`: `card`), `reading.js` (`noir.reading`: `blocks`, `inline`, `diff`, `count`, `trail`, `flow`, `part`, `site`, `versions`, `of`, `lead`, `shown`, `standing`, `word` and `STANDING` for what a version is said to be, `MAX_DIFF_WORDS`), `review.js` (`noir.review`: `page` (of a task, and of one version by its id), `prose`, `open`, `ask` (a version asked for by its id, which `app.review` calls)), `kit.js` (`noir.kit`: `el`, `button`, `icon`, `glyph`, `sync`, `seconds`, `since`, `status`, `avatar` (its working face keeps time by `BEAT`), `field`, `input`, `textarea`, `select`, `choices`, `toast`, `dialog`, `confirm`, `menu`, `draggable`, `droppable`), `blocks.js` (`noir.blocks`: `agent`, `task`, `resource`, `output`, `spaceCard`, `spacePlace`, `more`, `give`, `startRow`, `retryNote`, `question`, `trail`, `told`, `selectable`, `askBar`, `can`), `forms.js` (`noir.forms`: `space`, `agent`, `task`, `resource`, `addAgents`, `collaborate`), `inspector.js` (`noir.inspector`: `render`, `leave`, `record`), `ops.js` (`noir.ops`: `page`, `inspect`, `agentNow`, `inHand`, `standing`, `stillStands`, `WORDS`, `MAX_KIDS`, `MAX_FINISHED`), `due.js` (`noir.due`: `WEEK_DAYS`, `groups`, `when`, `tag`, `at`, `settled`, `passed`, `clock`, and for step 5 `isEvent`, `summary`, `phrase`, `dated`; the stylesheet's `due-summary`, `due-tick`, `due-events`, `due-offer`, `due-hidden`, `due-tag from`, `paste-course`, `paste-found`, `paste-items`, `conn-list`), `connections.js` (`noir.connections`: `page`, `duePanel`, `dueCount`, `heard`, `told`, `courseOf`; the route `connections`), `pages.js` (`noir.pages`: `render`, `runs`), `command.js` (`noir.command`: `open`, `close`, `isOpen`), `app.js` (`noir.app`: `go`, `select`, `open`, `review`, `render`, `route`, `selected`; the route `review/<task>` and `review/<task>/<version>`); saved as `workspace.json` in the data folder; played without a page by `tests/workspace_starters.js`, `tests/workspace_review.js`, `tests/workspace_progress.js`, `tests/workspace_brief.js`, `tests/workspace_ops.js`, `tests/workspace_ledger.js`, `tests/workspace_sendback.js`, `tests/workspace_states.js` and `tests/workspace_due.js` (with `tests/test_workspace_due.py`: `NODE`, `PLAY`, `WEB`, `CANVAS`, `OVERDUE`, `TODAY`, `WEEK`, `LATER`, `EVENTS`, `without_events`, `PASTE`, `READS_AT`, `played`, `titles`, `rows`, `Window`; its plays `stepFive` and `reviewed`); `models.js` (`noir.models`: `cards`, `options`, `on`, `says`, `leaves`, `whyNot`, `ready`, `ensure`, `look`, `heard`, `told`), for something fetched from a connected place `giving.fromPlace` and the material's `source` "place" (with `from`, `what`, `words`, `minutes`), and the stylesheet's `conn-make`, `conn-copy`, `place-row`, `place-item`, `place-when`, `place-link`, with `store.isPlan`, `store.runsOn` (what an agent runs on: `plan`, `key`, `label`, `name`, `through`, `company`), `blocks.onThisComputer`, the saved fields `on` (`name`, `plan`, `company`) on an agent whose `model` is a plan's key, and `plan` and `said` on a run; played by `tests/workspace_models.js` with `tests/test_workspace_models.py` (`NODE`, `PLAY`, `WEB`, `KEY`, `ON`, `LIMIT`, `LOCAL`, `PLAN`, `heard_from`, `told`, `played`, `cards`, `brief_for`); for a task started from a skill and a result kept as a file (the school pilot, step 3) `store.keptAs`, `giving.fromSkill`, `giving.keptName`, `giving.beside`, `giving.fileText`, `giving.keptIn`, `giving.lastPart`, `WRITES` in `ops.js`, and the saved fields `skill` (`id`, `name`, `reads`, `gather`, `keeps`) on a task, `keeps` (a folder) on a Space, `parts` and `kept` (`path`, `also`, `when`) on a result; played by `tests/workspace_keep.js` with `tests/test_workspace_keep.py` (`NODE`, `PLAY`, `FOLDER`, `LECTURE`, `NAME`, `PATH`, `BESIDE`, `HEAD`, `TABS`, `SKILL`, `played`); for a Space for each course, Start on it, asking a Space and skills made in the app (the school pilot, step 4) `courses.js` (`noir.courses`: `list`, `missing`, `crew`, `sheet`, `make`, `line`, `startOn`), `asking.js` (`noir.asking`: `panel`, `SHOWN`), `skills.js` (`noir.skills`: `page`, `form`, `fromTask`, `told`, `load`; the route `skills`), `store.questionsIn`, `store.askers`, `store.ask`, `store.spaceFor`, `store.courseKey` (the engine's `course_key`, for the page), `store.NO_ASKER`, `reading.sourcesOf`, `connections.duePanel(course)`, `brief.open`'s `written`, `starts` and `fetch`, and the saved fields `course` (`source`, `name`) on a Space, `question` on a task (and on its run), and the state `answer` on a question's result; played by `tests/workspace_school.js` with `tests/test_workspace_school.py` (`NODE`, `PLAY`, `WEB`, `FOLDER`, `ASKS`, `strip`, `played`); evidence in `evals/school/step-4/` (`ask_probe.py` with `ask_probe.json`, `date_probe.py` with `date_probe-three-ways.json` and `date_probe-as-built-now.json`, `real_window.py` with `real_window.json`, its nine pictures, `answer-from-the-window.md` and `what-it-asks-from-the-window.md`, `planted_faults.py` with `planted_faults.log`); the engine's side of a task is tested in `tests/test_execution.py`, `tests/test_web_task.py`, `tests/test_web_pages.py` and `tests/test_task_material.py` |
+| `concierge/ui/workspace/web/` | UI | `index.html`, `noir.css`, `parts.js` (global `castParts`, written by cast.py); one JavaScript global `noir`, a part from each script: `cast.js` (`noir.cast`: `dress`, `pose`, `look`, `pick`), `store.js` (`noir.store`: the catalogs `CAPABILITIES`, `EXECUTION`, `MODELS`, `PRIORITIES`, `RESOURCE_KINDS`, `SPACE_COLOURS`, `LIFECYCLE`, `TASK_STATUS`, `AGENT_STATUS`, `SECTIONS`, `SPANS`; the questions and the changes listed at its end, among them `runtime`, `canStart`, `startTask`, `heard`, `answerRun`, `stopRun`, `approve`, `sendBack`, for R1's window `inReview` (a task's one version in review), `rewriteOf` (the send-back of it that did not finish), `sentWith`, `deleteArtifact` and the sentences `AFTER_CANCEL` and `NOBODY_ASSIGNED`, and for the starters `quietly`, `starter`, `setStarter`, `intro`, `setIntro`, `placeOf`, `taskState` for what a task is said to be, and `RUNS_KEPT`; `stillFailed` for a failure nobody has tried again; saved on a run `sentBack` (the version a send-back took), `stages`, `began`, `last`, `stuck` (the stage a failure was in), `coverage` (a `Finished` or `Incomplete` event's whole ledger, drawn nowhere), for an answer that ran out of room the state `incomplete` with `why`, `cut_off` and `raw`, for a failure `cause`, `used`, `call`, `raw` and `ollama`, and on each of its steps `stage`, `detail`, `at`; saved fields `material`, `note` and `way` on a result, with `answer` and `code_wrote` from its `Finished` and `from`, the version it was sent back from (R1, milestone 2), and on a version that ran out of room the state `incomplete` with `why` and `cut_off` (milestone 3; a task's status can be `incomplete` too), `starter` and `intro` on the workspace, `home` on a Space, `look`, `template` and `starter` on an agent, `suggested` and `brief` (what was asked, whole) on a task, `sample`, `shipped` and `starter` on a resource), `giving.js` (`noir.giving`: `MAX_TITLE`, `LONG_PASTE`, `LONG_LINES`, `titleOf`, `isLong`, `words`, `pasted`, `fromSpace`, `fromComputer`, `add`, `briefFor`, `busy`, `rank`, `grants`, `give`), `brief.js` (`noir.brief`: `open`, `close`, `dropped`, `isOpen`), `starter.js` (`noir.starter`: `TEMPLATES`, `ORDER`, `SPACE`, `WELCOME`, `CLOSING`, `STEPS`, `FIRST`, `provision`, `addMissing`, `missing`, `restore`, `agentOf`, `taskOf`, `home`, `step`, `status`, `next`, `skip`, `skipAll`, `close`, `restart`, `run`, `useFolder`, `suggestion`), `guide.js` (`noir.guide`: `card`), `reading.js` (`noir.reading`: `blocks`, `inline`, `diff`, `count`, `trail`, `flow`, `part`, `site`, `versions`, `of`, `lead`, `shown`, `standing`, `word` and `STANDING` for what a version is said to be, `MAX_DIFF_WORDS`), `review.js` (`noir.review`: `page` (of a task, and of one version by its id), `prose`, `open`, `ask` (a version asked for by its id, which `app.review` calls)), `kit.js` (`noir.kit`: `el`, `button`, `icon`, `glyph`, `sync`, `seconds`, `since`, `status`, `avatar` (its working face keeps time by `BEAT`), `field`, `input`, `textarea`, `select`, `choices`, `toast`, `dialog`, `confirm`, `menu`, `draggable`, `droppable`), `blocks.js` (`noir.blocks`: `agent`, `task`, `resource`, `output`, `spaceCard`, `spacePlace`, `more`, `give`, `startRow`, `retryNote`, `question`, `trail`, `told`, `selectable`, `askBar`, `can`), `forms.js` (`noir.forms`: `space`, `agent`, `task`, `resource`, `addAgents`, `collaborate`), `inspector.js` (`noir.inspector`: `render`, `leave`, `record`), `ops.js` (`noir.ops`: `page`, `inspect`, `agentNow`, `inHand`, `standing`, `stillStands`, `WORDS`, `MAX_KIDS`, `MAX_FINISHED`), `due.js` (`noir.due`: `WEEK_DAYS`, `groups`, `when`, `tag`, `at`, `settled`, `passed`, `clock`, and for step 5 `isEvent`, `summary`, `phrase`, `dated`; the stylesheet's `due-summary`, `due-tick`, `due-events`, `due-offer`, `due-hidden`, `due-tag from`, `paste-course`, `paste-found`, `paste-items`, `conn-list`, and for a place checked for the user `isNew`, `seen`, `news`, and the stylesheet's `due-tag new`, `conn-ways`, `conn-way`, `conn-way-name`, `conn-told`, `conn-weigh`, `conn-goes`), `connections.js` (`noir.connections`: `page`, `duePanel`, `dueCount`, `heard`, `told`, `courseOf`; the route `connections`), `pages.js` (`noir.pages`: `render`, `runs`), `command.js` (`noir.command`: `open`, `close`, `isOpen`), `app.js` (`noir.app`: `go`, `select`, `open`, `review`, `render`, `route`, `selected`; the route `review/<task>` and `review/<task>/<version>`); saved as `workspace.json` in the data folder; played without a page by `tests/workspace_starters.js`, `tests/workspace_review.js`, `tests/workspace_progress.js`, `tests/workspace_brief.js`, `tests/workspace_ops.js`, `tests/workspace_ledger.js`, `tests/workspace_sendback.js`, `tests/workspace_states.js` and `tests/workspace_due.js` (with `tests/test_workspace_due.py`: `NODE`, `PLAY`, `WEB`, `CANVAS`, `OVERDUE`, `TODAY`, `WEEK`, `LATER`, `EVENTS`, `without_events`, `PASTE`, `READS_AT`, `played`, `titles`, `rows`, `Window`; its plays `stepFive` and `reviewed`); `models.js` (`noir.models`: `cards`, `options`, `on`, `says`, `leaves`, `whyNot`, `ready`, `ensure`, `look`, `heard`, `told`), for something fetched from a connected place `giving.fromPlace` and the material's `source` "place" (with `from`, `what`, `words`, `minutes`), and the stylesheet's `conn-make`, `conn-copy`, `place-row`, `place-item`, `place-when`, `place-link`, with `store.isPlan`, `store.runsOn` (what an agent runs on: `plan`, `key`, `label`, `name`, `through`, `company`), `blocks.onThisComputer`, the saved fields `on` (`name`, `plan`, `company`) on an agent whose `model` is a plan's key, and `plan` and `said` on a run; played by `tests/workspace_models.js` with `tests/test_workspace_models.py` (`NODE`, `PLAY`, `WEB`, `KEY`, `ON`, `LIMIT`, `LOCAL`, `PLAN`, `heard_from`, `told`, `played`, `cards`, `brief_for`); for a task started from a skill and a result kept as a file (the school pilot, step 3) `store.keptAs`, `giving.fromSkill`, `giving.keptName`, `giving.beside`, `giving.fileText`, `giving.keptIn`, `giving.lastPart`, `WRITES` in `ops.js`, and the saved fields `skill` (`id`, `name`, `reads`, `gather`, `keeps`) on a task, `keeps` (a folder) on a Space, `parts` and `kept` (`path`, `also`, `when`) on a result; played by `tests/workspace_keep.js` with `tests/test_workspace_keep.py` (`NODE`, `PLAY`, `FOLDER`, `LECTURE`, `NAME`, `PATH`, `BESIDE`, `HEAD`, `TABS`, `SKILL`, `played`); for a Space for each course, Start on it, asking a Space and skills made in the app (the school pilot, step 4) `courses.js` (`noir.courses`: `list`, `missing`, `crew`, `sheet`, `make`, `line`, `startOn`), `asking.js` (`noir.asking`: `panel`, `SHOWN`), `skills.js` (`noir.skills`: `page`, `form`, `fromTask`, `told`, `load`; the route `skills`), `store.questionsIn`, `store.askers`, `store.ask`, `store.spaceFor`, `store.courseKey` (the engine's `course_key`, for the page), `store.NO_ASKER`, `reading.sourcesOf`, `connections.duePanel(course)`, `brief.open`'s `written`, `starts` and `fetch`, and the saved fields `course` (`source`, `name`) on a Space, `question` on a task (and on its run), and the state `answer` on a question's result; played by `tests/workspace_school.js` with `tests/test_workspace_school.py` (`NODE`, `PLAY`, `WEB`, `FOLDER`, `ASKS`, `strip`, `played`); evidence in `evals/school/step-4/` (`ask_probe.py` with `ask_probe.json`, `date_probe.py` with `date_probe-three-ways.json` and `date_probe-as-built-now.json`, `real_window.py` with `real_window.json`, its nine pictures, `answer-from-the-window.md` and `what-it-asks-from-the-window.md`, `planted_faults.py` with `planted_faults.log`); the engine's side of a task is tested in `tests/test_execution.py`, `tests/test_web_task.py`, `tests/test_web_pages.py` and `tests/test_task_material.py`; for the Assignments page (assignments, grades and what the course has covered) `coursework.js` (`noir.coursework`: `page`, `show`, `things`, `ordered`, `standing`, `SHOWN`; the route `coursework`), `due.isExam`, `due.SORTS`, `due.sortWord`, `due.grades`, `due.gradeNews`, `due.owed`, `due.groups`' `others` and `due.summary`'s `tiles`, `rest` and `grades`, `connections.sortAs`, `tick`, `tickable`, `whereOf`, `placeName`, `gradeTag`, `check` and `reading`, `store.aboutThing`, `isAbout`, `materialOf`, `questionsAbout`, `worksOn`, `answerers` (each `from` "added" or "folders"), `answererFor` (the one a question would go to), `NOTHING_TO_ANSWER_FROM` and `store.ask`'s `thing` and `from`, the saved fields `about` (`id`, `title`, `course`, `day`) on a resource and on a task and `from` (`key`, `course`) on a lectures folder, and the stylesheet's `due-tiles`, `due-tile`, `due-grades`, `due-tag sort` and `cw-*`; played by `tests/workspace_coursework.js` with `tests/test_workspace_coursework.py` (`NODE`, `PLAY`, `WEB`, `LECTURES`, `LAB`, `PRELAB`, `NOTES`, `QUIZ`, `READING`, `SET_9`, `SET_10`, `CANT_TELL`, `GRADES`, `POSTED`, `LAB_ID`, `PRELAB_ID`, `LAB_DAY`, `NOTE`, `NOTHING`, `Door`, `clock`, `when`, `due`, `at`, `weekday`, `strip`, `listings`, `played`) |
+| `concierge/browser/host.py` | Engine | the small program the browser starts for the helper (a course read whole, 23 December 2026): `EXTENSION_ID`, `ORIGIN`, `KINDS`, `MAX_MESSAGE`, `MAX_REPLY`, `MAX_COURSE_BYTES`, `MAX_COURSES`, `MAX_FILE_BYTES`, `MAX_ORDERED`, `LOOK_SECONDS`, `SEEN_SECONDS`, `A_SITE`, `A_NUMBER`, `NOT_IN_A_NAME`, `now`, `site_dir`, `safe_name`, `write_whole`, `read_json`, `Host` (`orders`, `tell_orders`, `hear`, `watch`; `pending`, `status`, `told`), `read_message`, `write_message`, `main`; run as `python -m concierge.browser.host <folder> <the helper's origin>`; what the helper says is `hello`, `status`, `course`, `read` and `file`, and what it is told `orders` (`read`, `files`: each `site`, `course`, `file`) and `kept`; kept in `school/` in the data folder as `status.json` (`seen`, `version`, `sites`, `paused`), `orders.json` (`read`, `files`, `at`), `sites/<site>/read.json` (`version`, `site`, `kind`, `read`, `helper`, `courses`, `report`), `sites/<site>/files.json` and `sites/<site>/files/<course>/<file>-<name>` |
+| `concierge/browser/__init__.py` | Engine | Noir's side of the helper: `HOST_NAME`, `FOLDER`, `SHIPPED`, `SEEN_SECONDS`, `MAX_WANTED`, `BROWSERS`, `NOT_HERE_YET`, `NOT_SET_UP`, `STEPS`, `STATES`, `extension_dir`, `Registry` and `MemoryRegistry` (`set`, `get`, `delete`), `Helper` (`is_set_up`, `set_up`, `remove`, `status`, `handed`, `changed`, `want`, `again`; `folder`, `practice`), `PracticeHelper`; a status has `here`, `set_up`, `folder`, `steps`, `there`, `seen`, `version`, `old`, `paused` and `sites` (each `host`, `kind`, `state`, `says`, `at`, `why`); tested in `tests/test_browser_helper.py` (`NODE`, `PLAY`, `HELPER`, `SITE`, `ALLOWED`, `STORE`, `NOW`, `MAY_ASK`, `work`, `COURSES`, `LISTS`, `CANVAS`, `READ`, `WAITING`, `FILE`, `PLAYS`, `played`, `asked`, `handed`, `state`, `framed`, `said`, `course`, `helper`) with `tests/browser_helper.js` (`SCRIPT`, `SITE`, `ID`, `canvas`, `play`; `NOIR_HELPER` names another copy of the helper to play) and `the_browsers_kept_out` in `tests/conftest.py` |
+| `concierge/browser/extension/` | Engine | the helper the user loads into Chrome, Edge or Brave: `manifest.json` (its `key` fixes its identity), `background.js` (`HOST`, `VERSION`, `KIND`, `EVERY_MS`, `SLOW_MS`, `PAUSE_MS`, `TIMEOUT_MS`, `RELINK_MS`, `PER_PAGE`, `MOST_PAGES`, `MOST_COURSES`, `MOST_FILE_BYTES`, `MOST_TEXT`, `GUARD`, `A_NUMBER`, `PERSON_CHECK`, `SLOWED`, `FILE_STORES`, `LISTS`, `STOPS`, `secure`, `kept`, `note`, `allowed`, `drop`, `link`, `send`, `standing`, `say`, `heard`, `ask`, `following`, `listed`, `workOf`, `courseOf`, `read`, `file`, `queue`, `work`; kept in the browser: `sites` (each `kind`, `state`, `at`, `why`, `read`, `tried`, `next`), `paused`, `ordered`, `asked`), `popup.html`, `popup.css`, `popup.js` (`SAYS`, `NEEDS`, `siteCard`, `offer`, `draw`; it tells the background `noir`: `state`, `asking`, `allowed`, `read`, `forget`, `pause`) |
+| `concierge/connections/markup.py` | Engine | a page's markup read into blocks: `MAX_MARKUP`, `MAX_BLOCKS`, `MAX_RUN`, `MAX_CELLS`, the kinds `P`, `HEAD`, `ITEM`, `PRE`, `QUOTE`, `TABLE`, `BLOCK_TAGS`, `HEAD_TAGS`, `INLINE`, `NOT_SHOWN`, `VOID`, `SITE_OWN`, `HIDDEN_STYLE`, `HIDDEN_CLASS`, `A_FILE`, `ROMAN`, `blocks_of`, `from_text`, `line_of`, `text_of`, `hidden_in`, `without_hidden`, `files_in`; a block has `kind`, `level`, `runs` (or a table's `rows`), and for a list item `n`; a run has `t` and may have `b`, `i`, `u`, `sub`, `sup`, `code`, `math`, `img`, `href`, `hidden` |
+| `concierge/connections/questions.py` | Engine | a page split into its own questions: `MAX_QUESTIONS`, `MAX_LABEL`, `NAMED`, `TYPED`, `ASKS`, `STEP`, `split` (hands back `intro`, `questions` (each `label`, `blocks`), `after`, `found`: "list", "named", "typed" or ""), `label_of`, `called` |
+| `concierge/connections/canvas_whole.py` | Engine | Noir's reading of what the helper handed over: `KEY`, `BROWSER`, `AHEAD_DAYS`, `FILE_DAYS`, `FILE_BACK_DAYS`, `MAX_WANTED`, `MAX_FILE_CHARS`, `MAX_SHEET`, `READABLE`, `WEEKDAYS`, `NOT_READ_YET`, `NOT_THERE`, `NO_INSTRUCTIONS`, `A_QUIZ`, `LOCKED`, `ELSEWHERE`, `HOW`, `NOTHING_OWED`, `ITEM_ID`, `REF`, `usable`, `site_of`, `course_name`, `read_at`, `items_of`, `asks`, `instructions`, `listed`, `wanted_files`, `course_sheet`, `courses_of`, `found_in`, `practice`; what a thing asks has `ok`, `title`, `course`, `intro`, `questions`, `after`, `found`, `from`, `files` (each `course`, `file`, `name`, `href`, `state`: read, waiting, unreadable or failed), `hidden`, `cant`, `how`, `nothing_owed`, `points`, `attempts`, `group`, `worth`, `rubric`, `link`, `read`; a course sheet has `name`, `full`, `term`, `standing`, `syllabus`, `hidden`, `weighted`, `groups`, `work`, `modules`, `links`, `trouble`, `read`, `link`; tested in `tests/test_course_reader.py` (`NOW`, `SITE`, `PAGE`, `read`, `handed_over`, `home`, `canvas_state`) |
+| `concierge/connections/` (a course read whole) | Engine | in `shape.py` `Way.helper`, `Reach.handed`, and `Connection.asks`, `course`, `wants`, `same` and `practice_handed`; in `canvas.py` the way `BROWSER` ("Through your browser"), `STALE_HOURS`, `FEED_ASSIGNMENT`, `CONSENT`, `asks`, `course`, `wants`, `same` (a browser-way read hands back `items`, `loose`, `standing`, `read` and `mark`); in `__init__.py` `HELPER_LOOK_SECONDS`, `NOTHING_ASKED`, `NO_COURSE_READ`, `MAX_ADDED_CHARS`, `Connections(helper=)`, `Connections.asks`, `split_as`, `course`, `read_now` and `fetch_again`; a way as listed says `helper`, a state of that way holds `helper` (the helper's status, and `mark`), and the user's word that a list is not questions is `marks.whole`; an item of that way has the id `canvas:assignment:<number>` and the ref `<course>/assignments/<number>` |
+| `concierge/drafting.py` (a course read whole) | Engine | `QUESTIONS_ARE`, `labels_of`, and `said(labels=)`; a brief's `draft.questions` (the page's own question labels) |
+| `concierge/ui/workspace/` (a course read whole) | UI | the Bridge's `thing_asks`, `split_thing`, `course_whole`, `read_place_now`, `fetch_file_again` and `show_helper`; in `web/coursework.js` `coursework.labelOf` (the engine's `label_of`, which a test keeps the same), `formula`, `piece`, `pieces`, `siteBlock`, `site`, `questionRow`, `addedFor`, `asksOf`, `splitAs`, `again`, `fileRow`, `asksPart`, `bringable`, `bring`, `noAnswer`, `answered`, `coursePage`, `STANDS`; in `web/connections.js` `helperCard`; `store.draft`'s `questions`, and the saved field `draft.questions` on a task; `web/vendor/katex/` (the maths library and its fonts, shipped beside the page); the stylesheet's `site`, `site-p`, `site-h`, `site-li`, `site-n`, `site-math` (`drawn`), `site-img`, `site-pre`, `site-table`, `site-facts`, `site-read`, `site-hidden`, `site-hid`, `site-cant`, `cw-q`, `cw-qn`, `cw-qb`, `cw-qa`, `cw-part none`, `cw-about on`, `cw-course-page`, `cw-work` (`need`), `cw-work-when`, `cw-work-what`, `cw-work-part`, `cw-work-state`, `cw-module`, `conn-steps`; played by `tests/workspace_reader.js` (`WEB`, `DATA`, `PAGES`, `PLAY`, `KEY`, `ON`, `Fake`, `kit`, `open`, `thing`, `page`, `tabs`, `turnTo`, `kinds`, `rows`, `asksTab`, `hear`, `play`) with `tests/test_workspace_reader.py` (`NODE`, `PLAY`, `WEB`, `NOW`, `ANSWERS`, `ODD`, `NAMES`, `played`); evidence in `evals/school/course-reader/` (`browser_play.js` with `browser_play.json`, `real_window.py` with `real_window.json` and its nine pictures, `planted_faults.py` with its logs) and the replay in `evals/reliability/replay-course-reader/` |

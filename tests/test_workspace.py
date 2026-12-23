@@ -75,7 +75,8 @@ def test_the_page_asks_this_side_only_for_what_it_has(tmp_path):
     bridge = Bridge(SavedWorkspace(tmp_path / "workspace.json"))
     has = {name for name in dir(bridge) if not name.startswith("_")}
     assert has == {"load", "save", "pick", "pick_files", "describe", "fit", "samples", "open_link", "open_file", "runtime", "start", "answer", "stop",
-                   "connections", "connect", "disconnect", "check_connections", "sign_in_place", "stop_connecting", "material", "fetch_material", "mark_done", "choose_series", "paste_list", "remove_list",
+                   "connections", "connect", "disconnect", "check_connections", "sign_in_place", "stop_connecting", "material", "fetch_material", "mark_done", "choose_series", "paste_list", "remove_list", "match_course", "sort_thing", "place_groups", "follow_course", "unfollow_course", "gather_course",
+                   "thing_asks", "split_thing", "course_whole", "read_place_now", "fetch_file_again", "show_helper",
                    "models", "use_plan", "sign_in_plan", "get_plan",
                    "skills", "keep_where", "keep_result", "save_skill", "delete_skill", "add_skill"}
     asked = set()

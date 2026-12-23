@@ -128,7 +128,8 @@ window.noir.review = (() => {
     // Not keeping one is as much a choice, so Approve stays, without it.
     const api = store.api();
     const version = view.shown.artifact;
-    if (!(view.task.skill && view.task.skill.keeps === "file") || !api || !api.keep_result || !view.space) return null;
+    // A first draft of an assignment is one to keep as well: it is the file the user works on and hands in.
+    if (!((view.task.skill && view.task.skill.keeps === "file") || view.task.draft) || !api || !api.keep_result || !view.space) return null;
     if (version.kept) {
       const show = button("btn-link", "Open it", async () => { if (!(await api.open_file(version.kept.path))) toast("It isn't where it was written any more."); });
       return { line: el("p", "review-keep", `Kept as ${version.kept.path}`, show, askAbout(view, version.kept)), button: () => null };

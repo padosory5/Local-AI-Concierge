@@ -55,6 +55,16 @@ def the_internet_kept_out(monkeypatch):
 
 
 @pytest.fixture(autouse=True)
+def the_browsers_kept_out(monkeypatch):
+    """No test names a program to the real browsers. Setting the browser helper up writes where Chrome, Edge and Brave look
+    for the programs an extension may start: on a developer's computer that is their own browser. A test's helper writes to
+    a stand-in kept in memory instead, unless it brings its own."""
+    from concierge import browser
+
+    monkeypatch.setattr(browser, "Registry", browser.MemoryRegistry)
+
+
+@pytest.fixture(autouse=True)
 def the_plans_apps_kept_out(monkeypatch):
     """No test starts Codex or Claude Code. They are real programs on a developer's computer,
     signed in to a real plan: a test that forgot its stand-in would spend it, and send its

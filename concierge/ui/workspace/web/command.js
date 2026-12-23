@@ -34,7 +34,7 @@ window.noir.command = (() => {
     add("Spaces", store.all("spaces").filter((one) => has(one.name, one.description)).slice(0, 6).map((one) => ({ lead: icon("spaces"), label: one.name, hint: one.description, run: () => app().go(`space/${one.id}`) })));
     if (wanted) add("Tasks", store.all("tasks").filter((one) => !one.question && has(one.title, one.description)).slice(0, 6).map((one) => ({ lead: icon("task"), label: one.title, hint: store.TASK_STATUS[one.status], run: () => app().open({ type: "task", id: one.id, space: one.space }) })));
     add("Help", [{ lead: icon("play"), label: "Show the introduction", hint: "Meet the starter agents", run: () => { window.noir.starter.restart(); app().go("home"); } }].filter((item) => has(item.label, "getting started tutorial welcome starter")));
-    add("Go to", [["home", "Home"], ["agents", "Agents"], ["spaces", "Spaces"], ["workflows", "Workflows"], ["activity", "Activity"], ["connections", "Connections"], ["settings", "Settings"]]
+    add("Go to", [["home", "Home"], ["coursework", "Assignments"], ["agents", "Agents"], ["spaces", "Spaces"], ["workflows", "Workflows"], ["activity", "Activity"], ["connections", "Connections"], ["settings", "Settings"]]
       .filter(([, label]) => has(label)).map(([route, label]) => ({ lead: icon(route), label, run: () => app().go(route) })));
     return out;
   }

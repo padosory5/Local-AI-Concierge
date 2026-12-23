@@ -456,10 +456,22 @@ class _Run:
         self.long: list[tuple[str, str, str, str]] | None = None
         self.parts: list[tuple[str, str]] = []
         self.whole: list[str] = []  # code's sentence for each: that it was read whole, and in how many parts
+        # A first draft of an assignment (concierge/drafting.py): what was collected and chosen for it, and the draft
+        # itself as parts with code's flags, which goes with the result as `draft`.
+        self.collected: dict = {}
+        self.draft: dict | None = None
 
 
 def _agent(brief: dict) -> dict:
     return brief.get("agent") or {}
+
+
+def _drafting():
+    """The draft of an assignment (concierge/drafting.py), which is built on this module and so
+    is reached from here only when a brief asks for one (`draft`). Every other brief is read
+    exactly as it was."""
+    from . import drafting
+    return drafting
 
 
 def _words(brief: dict) -> str:
@@ -558,6 +570,8 @@ def fit(brief: dict) -> dict:
     this agent lacks it, so another agent can be suggested; `line` is `why` in a few words,
     for a list of agents; `said` is one line for the run's own record when it starts
     under a caution. Code decides all of it."""
+    if brief.get("draft"):
+        return _drafting().fit(brief)
     agent = _agent(brief)
     name = agent.get("name") or "It"
     can = [key for key in agent.get("capabilities") or [] if key in (TEXT, DOCUMENTS, WEB)]
@@ -1172,6 +1186,8 @@ class Runtime:
     def _plan(self, run: _Run, way: str) -> list[dict]:
         """The stages this run will go through, in order. Waiting its turn for the model is
         not here: it is told if it happens."""
+        if run.brief.get("draft"):
+            return _drafting().stages(run.brief)
         if run.long:
             return [{"key": key, "label": STAGES[key]} for key in (GIVEN, PARTS, ORDER)]
         given = any(one.get("kind") in ("note", "file") for one in run.brief.get("resources") or [])
@@ -1223,7 +1239,9 @@ class Runtime:
             elif self._not_sent(run):  # sent back with nothing of the model's to send: said, never left to look like a slip
                 self._step(run, self._not_sent(run))
             run.way = way
-            if run.long:
+            if run.brief.get("draft"):
+                _drafting().gather(self, run)
+            elif run.long:
                 self._gather_whole(run)
             else:
                 self._gather(run)
@@ -1237,7 +1255,10 @@ class Runtime:
             try:
                 if run.stopped.is_set():
                     raise _Stop
-                text, sources = self._from_parts(run) if run.long else {DOCUMENTS: self._from_documents, WEB: self._from_web, TEXT: self._from_text}[way](run)
+                if run.brief.get("draft"):
+                    text, sources = _drafting().write(self, run)
+                else:
+                    text, sources = self._from_parts(run) if run.long else {DOCUMENTS: self._from_documents, WEB: self._from_web, TEXT: self._from_text}[way](run)
             finally:
                 self._turn.release()
             if run.stopped.is_set():
@@ -1263,6 +1284,8 @@ class Runtime:
             wrote = {"code_wrote": True} if run.code_wrote else {}
             if run.parts:  # noted part by part: how many, for the window to say what a send-back does
                 wrote["parts"] = len(run.parts)
+            if run.draft:  # a first draft: its parts, with whose each is, what it rests on and what code flagged
+                wrote["draft"] = run.draft
             if about:  # written at a company: who wrote, what its app counted, and what was sent, by name
                 who = {"model": about["model"], "plan": {**about, **run.sent, "sent": list(dict.fromkeys(run.sent_what))}}
             if run.ledger.cut_off:

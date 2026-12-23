@@ -91,12 +91,13 @@ def test_a_paste_with_nothing_dated_or_far_too_long_is_said_with_what_to_do(past
     assert str(told.value) == why
 
 
-def test_gradescope_is_declared_as_a_place_nothing_reaches():
+def test_gradescope_has_a_way_that_reaches_nothing_beside_the_one_that_checks_it():
     place = CATALOG["gradescope"]
-    (way,) = place.ways
-    assert way.pasted and not way.settings and not way.gives and way.states and way.due
-    assert not (place.check or place.read or place.begin or place.listed or place.fetch) and place.paste is gradescope.read_list
-    assert "terms forbid" in way.note and "through Canvas" in way.note and "Nothing" in place.leaves and place.pastes.stale
+    check, way = place.ways
+    assert check.key == gradescope.CHECK and check.window and not check.pasted  # the way that signs in is held in tests/test_gradescope_check.py
+    assert way.pasted and not way.settings and not way.gives and way.states and way.due and not way.holds
+    assert not (place.check or place.listed or place.fetch) and place.paste is gradescope.read_list and place.beside
+    assert "Nothing is reached" in way.note and "through Canvas" in way.note and "A pasted list: nothing" in place.leaves and place.pastes.stale
 
 
 # ---------------------------------------------------------------- a thing two places list
@@ -349,7 +350,7 @@ def test_a_series_hidden_from_home_is_marked_kept_and_shown_again_on_purpose(tmp
 def test_a_file_whose_marks_were_changed_by_hand_does_not_stop_the_window(tmp_path):
     (tmp_path / "connections.json").write_text(json.dumps({"version": 1, "connections": {}, "marks": {"done": {"a": 1, "b": "x"}, "hidden": [["a"], ["a", "b", "c"], "x"], "kept": "no"}}), encoding="utf-8")
     here = made(tmp_path)
-    assert here._marks == {"done": {"b": "x"}, "hidden": [["a", "b", "c"]], "kept": []}
+    assert here._marks == {"done": {"b": "x"}, "hidden": [["a", "b", "c"]], "kept": [], "sorts": {}, "whole": []}
     (tmp_path / "connections.json").write_text(json.dumps({"version": 1, "connections": {"gradescope": {"way": "paste", "lists": "no", "items": []}}, "marks": []}), encoding="utf-8")
     assert made(tmp_path).listing()["connections"][2]["state"]["lists"] == []
 

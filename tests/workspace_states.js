@@ -292,7 +292,13 @@ function see(noir, taskId, label, pick, last = null) {
     seen.note = find(drawn[0], (one) => one.cls === "review-note").flatMap(buttons);
     seen.page = buttons(new Fake("page", "", flat(drawn)));  // every button on it, the version tabs included
   }
-  const page = new Fake("page", "", flat(ops.page()));
+  // Workflow lists every job and draws the one that is open (22 December 2026): each of this task's jobs is opened in turn, and
+  // the card of one that is over is read as it is drawn there.
+  const mine = new Set(store.all("executions").filter((one) => one.task === taskId).map((one) => one.id));
+  const drawnOpen = [];
+  for (const id of ops.jobs().filter((one) => mine.has(one))) { ops.show(id); drawnOpen.push(...flat(ops.page())); }
+  ops.show("");
+  const page = new Fake("page", "", drawnOpen);
   for (const card of find(page, (one) => one.tag === "div" && one.cls.startsWith("outc ") && one.dataset.type === "step")) {
     const run = store.all("executions").find((one) => one.id === card.dataset.id.split(":")[0]);
     if (run && run.task === taskId) {

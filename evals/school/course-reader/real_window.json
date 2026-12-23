@@ -1,0 +1,1020 @@
+{
+ "pictures": {
+  "1-connections-read-through-the-browser.png": {
+   "drawn by the window": true,
+   "size": [
+    2303,
+    1242
+   ],
+   "share in the page's own colours": 0.94,
+   "kept": true
+  },
+  "2-home.png": {
+   "drawn by the window": true,
+   "size": [
+    2303,
+    1242
+   ],
+   "share in the page's own colours": 0.95,
+   "kept": true
+  },
+  "3-questions-each-with-its-box.png": {
+   "drawn by the window": true,
+   "size": [
+    2303,
+    1242
+   ],
+   "share in the page's own colours": 0.94,
+   "kept": true
+  },
+  "4-what-it-asks-as-the-site-shows-it.png": {
+   "drawn by the window": true,
+   "size": [
+    2303,
+    1242
+   ],
+   "share in the page's own colours": 0.95,
+   "kept": true
+  },
+  "5-questions-from-a-linked-file.png": {
+   "drawn by the window": true,
+   "size": [
+    2303,
+    1242
+   ],
+   "share in the page's own colours": 0.94,
+   "kept": true
+  },
+  "6-each-question-with-noirs-answer.png": {
+   "drawn by the window": true,
+   "size": [
+    2303,
+    1242
+   ],
+   "share in the page's own colours": 0.94,
+   "kept": true
+  },
+  "7-a-course-whole.png": {
+   "drawn by the window": true,
+   "size": [
+    2303,
+    1242
+   ],
+   "share in the page's own colours": 0.94,
+   "kept": true
+  },
+  "8-questions-1100x760.png": {
+   "drawn by the window": true,
+   "size": [
+    1375,
+    950
+   ],
+   "share in the page's own colours": 0.92,
+   "kept": true
+  },
+  "8-questions-640x560.png": {
+   "drawn by the window": true,
+   "size": [
+    800,
+    700
+   ],
+   "share in the page's own colours": 0.94,
+   "kept": true
+  }
+ },
+ "checks": {
+  "the page is ready": {
+   "holds": true
+  },
+  "nothing is set up until the box is ticked, and then Canvas is read through the browser": {
+   "holds": true,
+   "seen": {
+    "refused": "Tick the box first: nothing opens until you have.",
+    "ok": true,
+    "spaces": [
+     "Personal Workspace",
+     "BIO 201",
+     "ENGL 110",
+     "MATH 240"
+    ]
+   }
+  },
+  "the card says it is read through the browser, with the helper there and its site read": {
+   "holds": true,
+   "seen": {
+    "card": [
+     "Canvas\nReading through your browser",
+     "Panopto\nNot connected",
+     "Gradescope\nNot connected",
+     "This computer\nReady",
+     "Your ChatGPT plan\nOn",
+     "Your Claude plan\nNot signed in"
+    ],
+    "cardFacts": [
+     "Connected by\nThrough your browser",
+     "Noir reads\nEvery course's assignments with their instructions and questions, whether you handed each in and your score, your grade in each course where Canvas shows it, the syllabus, how the grade is made up and the course's materials by name. Read by a helper in your browser, about every half hour while the browser is open.",
+     "Leaves this computer\nRequests go to your school's Canvas and nowhere else. Nothing of yours is sent to it, and nothing there is changed.",
+     "The helper\nIn your browser now, version 0.2.0",
+     "canvas.practice.example\nRead · 02:02",
+     "Last read\n02:02 · 7 pieces of work",
+     "Leaves this computer\nRequests go to your school's Panopto and nowhere else: the sign-in, the list of lectures you've watched, and the captions of the one you pick. Nothing of yours is sent to it, and nothing there is changed.",
+     "Leaves this computer\nChecked for you: Noir asks Gradescope for your course pages, with the sign-in you made on its own page. A pasted list: nothing, Noir reads only what you paste.",
+     "Leaves this computer\nNothing",
+     "Used by\nWriter, Research Analyst, Web Scout",
+     "Through\nCodex, OpenAI's own app",
+     "Leaves this computer\nWhen an agent runs on it, the task and what goes with the task are sent to OpenAI, through Codex. Search words, page notes and everything else stay on this computer.",
+     "Offers\nA made-up model",
+     "Used by\nNo agent yet. Choose it under Runs on, on an agent's form.",
+     "Used today\nNothing yet",
+     "Through\nClaude Code, Anthropic's own app",
+     "Leaves this computer\nWhen an agent runs on it, the task and what goes with the task are sent to Anthropic, through Claude Code. Search words, page notes and everything else stay on this computer."
+    ],
+    "steps": [],
+    "errors": []
+   }
+  },
+  "Home lists the work and says where the user stands in each course": {
+   "holds": true,
+   "seen": {
+    "say": "Nothing needs you.\nThis week: 2 to hand in, 1 exam, 1 overdue.",
+    "week": "Problem set 9 is due today at 23:59, and Essay draft on Sunday at 23:59. Quiz 6 is on Saturday at 14:00. Lab report 3 is overdue.",
+    "rows": 5,
+    "stand": [
+     "BIO 201\n91.4%\nA-",
+     "ENGL 110\n88.0%\nB+",
+     "MATH 240\n93.5%\nA",
+     "Problem set 8\nMATH 240\n19 / 20",
+     "Lab report 2\nBIO 201\n18 / 20"
+    ],
+    "news": [
+     "Grade posted: Lab report 2\nBIO 201 · 18 / 20 · seen today 02:02",
+     "Grade posted: Problem set 8\nMATH 240 · 19 / 20 · seen today 02:02"
+    ],
+    "errors": []
+   }
+  },
+  "an assignment opens on its questions, each as the site shows it with the box Noir's answer goes in": {
+   "holds": true,
+   "seen": {
+    "title": "Problem set 9",
+    "cwTabs": [
+     "What it asks",
+     "Questions"
+    ],
+    "cwOn": [
+     "Questions"
+    ],
+    "questions": [
+     "1.\n\nFind the derivative of \n𝑓\n(\n𝑥\n)\n=\n𝑥\n3\nsin\n⁡\n𝑥\nf(x)=x\n3\nsinx.",
+     "2.\n\nA tank holds 500 m3 of water and drains at 12 m3 an hour. How long until it holds 140 m3?",
+     "3.\n\nExplain, in two or three sentences, why the chain rule is needed for composite functions.\n\na.\nGive one example.\nb.\nSay what goes wrong without it.",
+     "4.\n\nUse the table to estimate the rate of change at t = 2.\n\nt (s)\theight (m)\n1\t4.9\n2\t19.6\n3\t44.1"
+    ],
+    "boxes": [
+     "Noir hasn't answered this yet.",
+     "Noir hasn't answered this yet.",
+     "Noir hasn't answered this yet.",
+     "Noir hasn't answered this yet."
+    ],
+    "tables": 1,
+    "formulas": [
+     "𝑓\n(\n𝑥\n)\n=\n𝑥\n3\nsin\n⁡\n𝑥\nf(x)=x\n3\nsinx"
+    ],
+    "subs": 3,
+    "errors": []
+   }
+  },
+  "what it asks is shown as the site shows it: its numbers, its table and formula, what it is worth and how it is handed in": {
+   "holds": true,
+   "seen": {
+    "cwOn": [
+     "What it asks"
+    ],
+    "facts": "20 points · handed in as a file · Problem sets · about 50% of the grade so far",
+    "site": "Answer every question and show your working. Hand in one PDF.\n\n1.\n\nFind the derivative of \n𝑓\n(\n𝑥\n)\n=\n𝑥\n3\nsin\n⁡\n𝑥\nf(x)=x\n3\nsinx.\n\n2.\n\nA tank holds 500 m3 of water and drains at 12 m3 an hour. How long until it holds 140 m3?\n\n3.\n\nExplain, in two or three sentences, why the chain rule is needed for composite functions.\n\na.\nGive one example.\nb.\nSay what goes wrong without it.\n4.\n\nUse the table to estimate the rate of change at t = 2.\n\nt (s)\theight (m)\n1\t4.9\n2\t19.6\n3\t44.1\n\nLate work loses 10% a day.",
+    "read": "As Canvas shows it, read 02:02. These aren't separate questions",
+    "errors": []
+   }
+  },
+  "where the questions are in a file the instructions link to, they are read from that file, and the file says how it stands": {
+   "holds": true,
+   "seen": {
+    "questions": [
+     "1.\n\nState your hypothesis for how the mass of a core changes with the sugar concentration.",
+     "2.\n\nPlot the percentage change in mass against concentration. Label both axes.",
+     "3.\n\nFrom your plot, estimate the concentration at which the mass does not change. What does it tell you about the cells?",
+     "4.\n\nName two sources of error and how each would change your result."
+    ],
+    "files": [
+     "Lab 3 handout.pdf\nread, 75 words\nOpen in Canvas"
+    ],
+    "site": "Write up the osmosis lab from week 8. The questions are in the handout: Lab 3 handout.pdf\n\nHand in as a PDF on the course site.\n\nLab 3: Osmosis in potato cores\n\nBefore you start, read section 7.3.\n\n1.\n\nState your hypothesis for how the mass of a core changes with the sugar concentration.\n\n2.\n\nPlot the percentage change in mass against concentration. Label both axes.\n\n3.\n\nFrom your plot, estimate the concentration at which the mass does not change. What does it tell you about the cells?\n\n4.\n\nName two sources of error and how each would change your result.",
+    "errors": []
+   }
+  },
+  "a quiz has no draft, and says its questions can't be read": {
+   "holds": true,
+   "seen": {
+    "cwTabs": [
+     "What it covers"
+    ],
+    "cant": [
+     "Canvas shows a quiz's questions only while you take it, so Noir can't read them."
+    ],
+    "errors": []
+   }
+  },
+  "pressed, each question has Noir's answer in the box under it, with what it rests on and where it was unsure": {
+   "holds": true,
+   "seen": {
+    "asked before the press": "Draft Problem set 9?\n\nWriter will be given, in MATH 240: its instructions as Canvas shows them. They go to OpenAI, where A made-up model writes the draft in one call, through your ChatGPT plan. Nothing is handed in. The draft waits here for you to check.\n\nCancel\nDraft it",
+    "cwOn": [
+     "Questions"
+    ],
+    "questions": [
+     "1.\n\nFind the derivative of \n𝑓\n(\n𝑥\n)\n=\n𝑥\n3\nsin\n⁡\n𝑥\nf(x)=x\n3\nsinx.",
+     "2.\n\nA tank holds 500 m3 of water and drains at 12 m3 an hour. How long until it holds 140 m3?",
+     "3.\n\nExplain, in two or three sentences, why the chain rule is needed for composite functions.\n\na.\nGive one example.\nb.\nSay what goes wrong without it.",
+     "4.\n\nUse the table to estimate the rate of change at t = 2.\n\nt (s)\theight (m)\n1\t4.9\n2\t19.6\n3\t44.1"
+    ],
+    "boxes": [
+     "NOIR'S ANSWER\nSure\n\nf'(x) = 3x² sin x + x³ cos x, by the product rule: the derivative of x³ times sin x, plus x³ times the derivative of sin x.\n\nfrom the question itself\n\nRewrite this part",
+     "NOIR'S ANSWER\nSure\n\n(500 − 140) / 12 = 30 hours.\n\nfrom the question's own figures\n\nRewrite this part",
+     "NOIR'S ANSWER\nSure\n\nA composite function is one function inside another, so a small change in x first changes the inner function and that change then moves the outer one. The chain rule multiplies the two rates.\n\n(a) For sin(x²), the derivative is cos(x²) · 2x.\n\n(b) Without it one would write cos(x²), which leaves out how fast x² itself changes.\n\nfrom the question itself\n\nRewrite this part",
+     "NOIR'S ANSWER\nUnsure\n\nAbout 19.6 m/s: (44.1 − 4.9) / (3 − 1) = 19.6, the average rate either side of t = 2.\n\nfrom the table in the question\n\nUnsure: The table has only three points, so this is an estimate of the rate at t = 2.\n\nRewrite this part"
+    ],
+    "names": [
+     "NOIR'S ANSWER",
+     "NOIR'S ANSWER",
+     "NOIR'S ANSWER",
+     "NOIR'S ANSWER"
+    ],
+    "loose": 0,
+    "errors": []
+   }
+  },
+  "About this course shows what Noir read of it: its syllabus as the site shows it, how the grade is made up, all its work, its materials": {
+   "holds": true,
+   "seen": {
+    "sheetTitle": "Introductory Biology",
+    "grade": "Your grade so far\n91.4% A-",
+    "sheetHeads": [
+     "SYLLABUS",
+     "HOW THE GRADE IS MADE UP",
+     "ALL ITS WORK",
+     "MATERIALS",
+     "OTHER SITES IT USES"
+    ],
+    "work": [
+     "Fri 11 Dec\nLab report 2\nLabs\n18 / 20",
+     "Mon 21 Dec\nLab report 3\nLabs\nMissing",
+     "Sat 26 Dec\nQuiz 6\nQuizzes"
+    ],
+    "errors": []
+   }
+  },
+  "in a smaller window nothing runs off the side": {
+   "holds": true,
+   "seen": {
+    "1100 by 760": true,
+    "the smallest it can be": true
+   }
+  },
+  "no error on the page, and nothing was opened in a browser": {
+   "holds": true,
+   "seen": {
+    "links": [],
+    "errors": []
+   }
+  }
+ },
+ "seen": {
+  "connections": {
+   "route": "connections",
+   "lit": [
+    "Settings"
+   ],
+   "say": "",
+   "week": "",
+   "rows": 0,
+   "stand": [],
+   "news": [],
+   "card": [
+    "Canvas\nReading through your browser",
+    "Panopto\nNot connected",
+    "Gradescope\nNot connected",
+    "This computer\nReady",
+    "Your ChatGPT plan\nOn",
+    "Your Claude plan\nNot signed in"
+   ],
+   "cardFacts": [
+    "Connected by\nThrough your browser",
+    "Noir reads\nEvery course's assignments with their instructions and questions, whether you handed each in and your score, your grade in each course where Canvas shows it, the syllabus, how the grade is made up and the course's materials by name. Read by a helper in your browser, about every half hour while the browser is open.",
+    "Leaves this computer\nRequests go to your school's Canvas and nowhere else. Nothing of yours is sent to it, and nothing there is changed.",
+    "The helper\nIn your browser now, version 0.2.0",
+    "canvas.practice.example\nRead · 02:02",
+    "Last read\n02:02 · 7 pieces of work",
+    "Leaves this computer\nRequests go to your school's Panopto and nowhere else: the sign-in, the list of lectures you've watched, and the captions of the one you pick. Nothing of yours is sent to it, and nothing there is changed.",
+    "Leaves this computer\nChecked for you: Noir asks Gradescope for your course pages, with the sign-in you made on its own page. A pasted list: nothing, Noir reads only what you paste.",
+    "Leaves this computer\nNothing",
+    "Used by\nWriter, Research Analyst, Web Scout",
+    "Through\nCodex, OpenAI's own app",
+    "Leaves this computer\nWhen an agent runs on it, the task and what goes with the task are sent to OpenAI, through Codex. Search words, page notes and everything else stay on this computer.",
+    "Offers\nA made-up model",
+    "Used by\nNo agent yet. Choose it under Runs on, on an agent's form.",
+    "Used today\nNothing yet",
+    "Through\nClaude Code, Anthropic's own app",
+    "Leaves this computer\nWhen an agent runs on it, the task and what goes with the task are sent to Anthropic, through Claude Code. Search words, page notes and everything else stay on this computer."
+   ],
+   "steps": [],
+   "courses": [],
+   "cwRows": 0,
+   "title": "",
+   "stood": "",
+   "cwTabs": [],
+   "cwOn": [],
+   "questions": [],
+   "boxes": [],
+   "names": [],
+   "loose": 0,
+   "site": "",
+   "facts": "",
+   "tables": 0,
+   "formulas": [],
+   "subs": 0,
+   "files": [],
+   "cant": [],
+   "read": "",
+   "sheetHeads": [],
+   "work": [],
+   "sheetTitle": "",
+   "grade": "",
+   "errors": [],
+   "wide": false,
+   "size": [
+    1828,
+    956
+   ]
+  },
+  "home": {
+   "route": "home",
+   "lit": [
+    "Home"
+   ],
+   "say": "Nothing needs you.\nThis week: 2 to hand in, 1 exam, 1 overdue.",
+   "week": "Problem set 9 is due today at 23:59, and Essay draft on Sunday at 23:59. Quiz 6 is on Saturday at 14:00. Lab report 3 is overdue.",
+   "rows": 5,
+   "stand": [
+    "BIO 201\n91.4%\nA-",
+    "ENGL 110\n88.0%\nB+",
+    "MATH 240\n93.5%\nA",
+    "Problem set 8\nMATH 240\n19 / 20",
+    "Lab report 2\nBIO 201\n18 / 20"
+   ],
+   "news": [
+    "Grade posted: Lab report 2\nBIO 201 · 18 / 20 · seen today 02:02",
+    "Grade posted: Problem set 8\nMATH 240 · 19 / 20 · seen today 02:02"
+   ],
+   "card": [],
+   "cardFacts": [],
+   "steps": [],
+   "courses": [],
+   "cwRows": 0,
+   "title": "",
+   "stood": "",
+   "cwTabs": [],
+   "cwOn": [],
+   "questions": [],
+   "boxes": [],
+   "names": [],
+   "loose": 0,
+   "site": "",
+   "facts": "",
+   "tables": 0,
+   "formulas": [],
+   "subs": 0,
+   "files": [],
+   "cant": [],
+   "read": "",
+   "sheetHeads": [],
+   "work": [],
+   "sheetTitle": "",
+   "grade": "",
+   "errors": [],
+   "wide": false,
+   "size": [
+    1828,
+    956
+   ]
+  },
+  "questions, before Noir answers": {
+   "route": "coursework",
+   "lit": [
+    "Assignments"
+   ],
+   "say": "",
+   "week": "",
+   "rows": 0,
+   "stand": [],
+   "news": [],
+   "card": [],
+   "cardFacts": [],
+   "steps": [],
+   "courses": [
+    "BIO 201\n91.4% A-",
+    "ENGL 110\n88.0% B+",
+    "MATH 240\n93.5% A"
+   ],
+   "cwRows": 7,
+   "title": "Problem set 9",
+   "stood": "Due today at 23:59 · Not handed in",
+   "cwTabs": [
+    "What it asks",
+    "Questions"
+   ],
+   "cwOn": [
+    "Questions"
+   ],
+   "questions": [
+    "1.\n\nFind the derivative of \n𝑓\n(\n𝑥\n)\n=\n𝑥\n3\nsin\n⁡\n𝑥\nf(x)=x\n3\nsinx.",
+    "2.\n\nA tank holds 500 m3 of water and drains at 12 m3 an hour. How long until it holds 140 m3?",
+    "3.\n\nExplain, in two or three sentences, why the chain rule is needed for composite functions.\n\na.\nGive one example.\nb.\nSay what goes wrong without it.",
+    "4.\n\nUse the table to estimate the rate of change at t = 2.\n\nt (s)\theight (m)\n1\t4.9\n2\t19.6\n3\t44.1"
+   ],
+   "boxes": [
+    "Noir hasn't answered this yet.",
+    "Noir hasn't answered this yet.",
+    "Noir hasn't answered this yet.",
+    "Noir hasn't answered this yet."
+   ],
+   "names": [],
+   "loose": 0,
+   "site": "",
+   "facts": "",
+   "tables": 1,
+   "formulas": [
+    "𝑓\n(\n𝑥\n)\n=\n𝑥\n3\nsin\n⁡\n𝑥\nf(x)=x\n3\nsinx"
+   ],
+   "subs": 3,
+   "files": [],
+   "cant": [],
+   "read": "",
+   "sheetHeads": [],
+   "work": [],
+   "sheetTitle": "",
+   "grade": "",
+   "errors": [],
+   "wide": false,
+   "size": [
+    1828,
+    956
+   ]
+  },
+  "what it asks": {
+   "route": "coursework",
+   "lit": [
+    "Assignments"
+   ],
+   "say": "",
+   "week": "",
+   "rows": 0,
+   "stand": [],
+   "news": [],
+   "card": [],
+   "cardFacts": [],
+   "steps": [],
+   "courses": [
+    "BIO 201\n91.4% A-",
+    "ENGL 110\n88.0% B+",
+    "MATH 240\n93.5% A"
+   ],
+   "cwRows": 7,
+   "title": "Problem set 9",
+   "stood": "Due today at 23:59 · Not handed in",
+   "cwTabs": [
+    "What it asks",
+    "Questions"
+   ],
+   "cwOn": [
+    "What it asks"
+   ],
+   "questions": [],
+   "boxes": [],
+   "names": [],
+   "loose": 0,
+   "site": "Answer every question and show your working. Hand in one PDF.\n\n1.\n\nFind the derivative of \n𝑓\n(\n𝑥\n)\n=\n𝑥\n3\nsin\n⁡\n𝑥\nf(x)=x\n3\nsinx.\n\n2.\n\nA tank holds 500 m3 of water and drains at 12 m3 an hour. How long until it holds 140 m3?\n\n3.\n\nExplain, in two or three sentences, why the chain rule is needed for composite functions.\n\na.\nGive one example.\nb.\nSay what goes wrong without it.\n4.\n\nUse the table to estimate the rate of change at t = 2.\n\nt (s)\theight (m)\n1\t4.9\n2\t19.6\n3\t44.1\n\nLate work loses 10% a day.",
+   "facts": "20 points · handed in as a file · Problem sets · about 50% of the grade so far",
+   "tables": 1,
+   "formulas": [
+    "𝑓\n(\n𝑥\n)\n=\n𝑥\n3\nsin\n⁡\n𝑥\nf(x)=x\n3\nsinx"
+   ],
+   "subs": 3,
+   "files": [],
+   "cant": [],
+   "read": "As Canvas shows it, read 02:02. These aren't separate questions",
+   "sheetHeads": [],
+   "work": [],
+   "sheetTitle": "",
+   "grade": "",
+   "errors": [],
+   "wide": false,
+   "size": [
+    1828,
+    956
+   ]
+  },
+  "questions from a linked file": {
+   "route": "coursework",
+   "lit": [
+    "Assignments"
+   ],
+   "say": "",
+   "week": "",
+   "rows": 0,
+   "stand": [],
+   "news": [],
+   "card": [],
+   "cardFacts": [],
+   "steps": [],
+   "courses": [
+    "BIO 201\n91.4% A-",
+    "ENGL 110\n88.0% B+",
+    "MATH 240\n93.5% A"
+   ],
+   "cwRows": 7,
+   "title": "Lab report 3",
+   "stood": "Was due Mon 23:59 · Missing",
+   "cwTabs": [
+    "What it asks",
+    "Questions"
+   ],
+   "cwOn": [
+    "Questions"
+   ],
+   "questions": [
+    "1.\n\nState your hypothesis for how the mass of a core changes with the sugar concentration.",
+    "2.\n\nPlot the percentage change in mass against concentration. Label both axes.",
+    "3.\n\nFrom your plot, estimate the concentration at which the mass does not change. What does it tell you about the cells?",
+    "4.\n\nName two sources of error and how each would change your result."
+   ],
+   "boxes": [
+    "Noir hasn't answered this yet.",
+    "Noir hasn't answered this yet.",
+    "Noir hasn't answered this yet.",
+    "Noir hasn't answered this yet."
+   ],
+   "names": [],
+   "loose": 0,
+   "site": "",
+   "facts": "",
+   "tables": 0,
+   "formulas": [],
+   "subs": 0,
+   "files": [],
+   "cant": [],
+   "read": "",
+   "sheetHeads": [],
+   "work": [],
+   "sheetTitle": "",
+   "grade": "",
+   "errors": [],
+   "wide": false,
+   "size": [
+    1828,
+    956
+   ]
+  },
+  "a linked file, what it asks": {
+   "route": "coursework",
+   "lit": [
+    "Assignments"
+   ],
+   "say": "",
+   "week": "",
+   "rows": 0,
+   "stand": [],
+   "news": [],
+   "card": [],
+   "cardFacts": [],
+   "steps": [],
+   "courses": [
+    "BIO 201\n91.4% A-",
+    "ENGL 110\n88.0% B+",
+    "MATH 240\n93.5% A"
+   ],
+   "cwRows": 7,
+   "title": "Lab report 3",
+   "stood": "Was due Mon 23:59 · Missing",
+   "cwTabs": [
+    "What it asks",
+    "Questions"
+   ],
+   "cwOn": [
+    "What it asks"
+   ],
+   "questions": [],
+   "boxes": [],
+   "names": [],
+   "loose": 0,
+   "site": "Write up the osmosis lab from week 8. The questions are in the handout: Lab 3 handout.pdf\n\nHand in as a PDF on the course site.\n\nLab 3: Osmosis in potato cores\n\nBefore you start, read section 7.3.\n\n1.\n\nState your hypothesis for how the mass of a core changes with the sugar concentration.\n\n2.\n\nPlot the percentage change in mass against concentration. Label both axes.\n\n3.\n\nFrom your plot, estimate the concentration at which the mass does not change. What does it tell you about the cells?\n\n4.\n\nName two sources of error and how each would change your result.",
+   "facts": "20 points · handed in as a file · Labs, 30% of the grade · about 15% of the grade so far",
+   "tables": 0,
+   "formulas": [],
+   "subs": 0,
+   "files": [
+    "Lab 3 handout.pdf\nread, 75 words\nOpen in Canvas"
+   ],
+   "cant": [],
+   "read": "As Canvas shows it, read 02:02. These aren't separate questions",
+   "sheetHeads": [],
+   "work": [],
+   "sheetTitle": "",
+   "grade": "",
+   "errors": [],
+   "wide": false,
+   "size": [
+    1828,
+    956
+   ]
+  },
+  "a quiz": {
+   "route": "coursework",
+   "lit": [
+    "Assignments"
+   ],
+   "say": "",
+   "week": "",
+   "rows": 0,
+   "stand": [],
+   "news": [],
+   "card": [],
+   "cardFacts": [],
+   "steps": [],
+   "courses": [
+    "BIO 201\n91.4% A-",
+    "ENGL 110\n88.0% B+",
+    "MATH 240\n93.5% A"
+   ],
+   "cwRows": 7,
+   "title": "Quiz 6",
+   "stood": "On Saturday at 14:00 · Not handed in",
+   "cwTabs": [
+    "What it covers"
+   ],
+   "cwOn": [
+    "What it covers"
+   ],
+   "questions": [],
+   "boxes": [],
+   "names": [],
+   "loose": 0,
+   "site": "Covers lectures 14 to 16. Twenty minutes, one attempt.",
+   "facts": "10 points · handed in as a quiz in Canvas · Quizzes, 20% of the grade · about 20% of the grade so far · 1 attempt",
+   "tables": 0,
+   "formulas": [],
+   "subs": 0,
+   "files": [],
+   "cant": [
+    "Canvas shows a quiz's questions only while you take it, so Noir can't read them."
+   ],
+   "read": "As Canvas shows it, read 02:02.",
+   "sheetHeads": [],
+   "work": [],
+   "sheetTitle": "",
+   "grade": "",
+   "errors": [],
+   "wide": false,
+   "size": [
+    1828,
+    956
+   ]
+  },
+  "each question with Noir's answer": {
+   "route": "coursework",
+   "lit": [
+    "Assignments"
+   ],
+   "say": "",
+   "week": "",
+   "rows": 0,
+   "stand": [],
+   "news": [],
+   "card": [],
+   "cardFacts": [],
+   "steps": [],
+   "courses": [
+    "BIO 201\n91.4% A-",
+    "ENGL 110\n88.0% B+",
+    "MATH 240\n93.5% A"
+   ],
+   "cwRows": 7,
+   "title": "Problem set 9",
+   "stood": "Due today at 23:59 · Not handed in",
+   "cwTabs": [
+    "What it asks",
+    "Questions"
+   ],
+   "cwOn": [
+    "Questions"
+   ],
+   "questions": [
+    "1.\n\nFind the derivative of \n𝑓\n(\n𝑥\n)\n=\n𝑥\n3\nsin\n⁡\n𝑥\nf(x)=x\n3\nsinx.",
+    "2.\n\nA tank holds 500 m3 of water and drains at 12 m3 an hour. How long until it holds 140 m3?",
+    "3.\n\nExplain, in two or three sentences, why the chain rule is needed for composite functions.\n\na.\nGive one example.\nb.\nSay what goes wrong without it.",
+    "4.\n\nUse the table to estimate the rate of change at t = 2.\n\nt (s)\theight (m)\n1\t4.9\n2\t19.6\n3\t44.1"
+   ],
+   "boxes": [
+    "NOIR'S ANSWER\nSure\n\nf'(x) = 3x² sin x + x³ cos x, by the product rule: the derivative of x³ times sin x, plus x³ times the derivative of sin x.\n\nfrom the question itself\n\nRewrite this part",
+    "NOIR'S ANSWER\nSure\n\n(500 − 140) / 12 = 30 hours.\n\nfrom the question's own figures\n\nRewrite this part",
+    "NOIR'S ANSWER\nSure\n\nA composite function is one function inside another, so a small change in x first changes the inner function and that change then moves the outer one. The chain rule multiplies the two rates.\n\n(a) For sin(x²), the derivative is cos(x²) · 2x.\n\n(b) Without it one would write cos(x²), which leaves out how fast x² itself changes.\n\nfrom the question itself\n\nRewrite this part",
+    "NOIR'S ANSWER\nUnsure\n\nAbout 19.6 m/s: (44.1 − 4.9) / (3 − 1) = 19.6, the average rate either side of t = 2.\n\nfrom the table in the question\n\nUnsure: The table has only three points, so this is an estimate of the rate at t = 2.\n\nRewrite this part"
+   ],
+   "names": [
+    "NOIR'S ANSWER",
+    "NOIR'S ANSWER",
+    "NOIR'S ANSWER",
+    "NOIR'S ANSWER"
+   ],
+   "loose": 0,
+   "site": "",
+   "facts": "",
+   "tables": 1,
+   "formulas": [
+    "𝑓\n(\n𝑥\n)\n=\n𝑥\n3\nsin\n⁡\n𝑥\nf(x)=x\n3\nsinx"
+   ],
+   "subs": 3,
+   "files": [],
+   "cant": [],
+   "read": "",
+   "sheetHeads": [],
+   "work": [],
+   "sheetTitle": "",
+   "grade": "",
+   "errors": [],
+   "wide": false,
+   "size": [
+    1828,
+    956
+   ]
+  },
+  "a course whole": {
+   "route": "coursework",
+   "lit": [
+    "Assignments"
+   ],
+   "say": "",
+   "week": "",
+   "rows": 0,
+   "stand": [],
+   "news": [],
+   "card": [],
+   "cardFacts": [],
+   "steps": [],
+   "courses": [
+    "BIO 201\n91.4% A-",
+    "ENGL 110\n88.0% B+",
+    "MATH 240\n93.5% A"
+   ],
+   "cwRows": 7,
+   "title": "Introductory Biology",
+   "stood": "",
+   "cwTabs": [],
+   "cwOn": [],
+   "questions": [],
+   "boxes": [],
+   "names": [],
+   "loose": 0,
+   "site": "BIO 201: Introductory Biology\n\nLectures Monday, Wednesday and Friday at 10:00. Labs on Thursday.\n\nGrading\nPart\tShare\nLabs\t30%\nQuizzes\t20%\nExams\t50%\nLate work\n\nLabs lose 10% a day for up to three days. No late quizzes.\n\nWorking together\n\nTalk through the labs with your partner, and write your own report. Ask before using an AI tool for anything you hand in.",
+   "facts": "",
+   "tables": 2,
+   "formulas": [],
+   "subs": 0,
+   "files": [
+    "Lecture 15 slides\nfile\nOpen",
+    "Lab 3 handout\nfile\nOpen",
+    "Lecture recordings\nexternal tool\nOpen",
+    "Lecture recordings\npractice.hosted.panopto.com\nOpen"
+   ],
+   "cant": [],
+   "read": "As Canvas shows it, read 02:02.",
+   "sheetHeads": [
+    "SYLLABUS",
+    "HOW THE GRADE IS MADE UP",
+    "ALL ITS WORK",
+    "MATERIALS",
+    "OTHER SITES IT USES"
+   ],
+   "work": [
+    "Fri 11 Dec\nLab report 2\nLabs\n18 / 20",
+    "Mon 21 Dec\nLab report 3\nLabs\nMissing",
+    "Sat 26 Dec\nQuiz 6\nQuizzes"
+   ],
+   "sheetTitle": "Introductory Biology",
+   "grade": "Your grade so far\n91.4% A-",
+   "errors": [],
+   "wide": false,
+   "size": [
+    1828,
+    956
+   ]
+  },
+  "questions at 1100 by 760": {
+   "route": "coursework",
+   "lit": [
+    "Assignments"
+   ],
+   "say": "",
+   "week": "",
+   "rows": 0,
+   "stand": [],
+   "news": [],
+   "card": [],
+   "cardFacts": [],
+   "steps": [],
+   "courses": [
+    "BIO 201\n91.4% A-",
+    "ENGL 110\n88.0% B+",
+    "MATH 240\n93.5% A"
+   ],
+   "cwRows": 7,
+   "title": "Problem set 9",
+   "stood": "Due today at 23:59 · Not handed in",
+   "cwTabs": [
+    "What it asks",
+    "Questions"
+   ],
+   "cwOn": [
+    "Questions"
+   ],
+   "questions": [
+    "1.\n\nFind the derivative of \n𝑓\n(\n𝑥\n)\n=\n𝑥\n3\nsin\n⁡\n𝑥\nf(x)=x\n3\nsinx.",
+    "2.\n\nA tank holds 500 m3 of water and drains at 12 m3 an hour. How long until it holds 140 m3?",
+    "3.\n\nExplain, in two or three sentences, why the chain rule is needed for composite functions.\n\na.\nGive one example.\nb.\nSay what goes wrong without it.",
+    "4.\n\nUse the table to estimate the rate of change at t = 2.\n\nt (s)\theight (m)\n1\t4.9\n2\t19.6\n3\t44.1"
+   ],
+   "boxes": [
+    "NOIR'S ANSWER\nSure\n\nf'(x) = 3x² sin x + x³ cos x, by the product rule: the derivative of x³ times sin x, plus x³ times the derivative of sin x.\n\nfrom the question itself\n\nRewrite this part",
+    "NOIR'S ANSWER\nSure\n\n(500 − 140) / 12 = 30 hours.\n\nfrom the question's own figures\n\nRewrite this part",
+    "NOIR'S ANSWER\nSure\n\nA composite function is one function inside another, so a small change in x first changes the inner function and that change then moves the outer one. The chain rule multiplies the two rates.\n\n(a) For sin(x²), the derivative is cos(x²) · 2x.\n\n(b) Without it one would write cos(x²), which leaves out how fast x² itself changes.\n\nfrom the question itself\n\nRewrite this part",
+    "NOIR'S ANSWER\nUnsure\n\nAbout 19.6 m/s: (44.1 − 4.9) / (3 − 1) = 19.6, the average rate either side of t = 2.\n\nfrom the table in the question\n\nUnsure: The table has only three points, so this is an estimate of the rate at t = 2.\n\nRewrite this part"
+   ],
+   "names": [
+    "NOIR'S ANSWER",
+    "NOIR'S ANSWER",
+    "NOIR'S ANSWER",
+    "NOIR'S ANSWER"
+   ],
+   "loose": 0,
+   "site": "",
+   "facts": "",
+   "tables": 1,
+   "formulas": [
+    "𝑓\n(\n𝑥\n)\n=\n𝑥\n3\nsin\n⁡\n𝑥\nf(x)=x\n3\nsinx"
+   ],
+   "subs": 3,
+   "files": [],
+   "cant": [],
+   "read": "",
+   "sheetHeads": [],
+   "work": [],
+   "sheetTitle": "",
+   "grade": "",
+   "errors": [],
+   "wide": false,
+   "size": [
+    1086,
+    723
+   ]
+  },
+  "sizes 1100 by 760": {
+   "wide": false,
+   "size": [
+    1086,
+    723
+   ],
+   "cwOn": [
+    "Questions"
+   ],
+   "errors": [],
+   "questions": 4
+  },
+  "questions at the smallest it can be": {
+   "route": "coursework",
+   "lit": [
+    ""
+   ],
+   "say": "",
+   "week": "",
+   "rows": 0,
+   "stand": [],
+   "news": [],
+   "card": [],
+   "cardFacts": [],
+   "steps": [],
+   "courses": [
+    "BIO 201\n91.4% A-",
+    "ENGL 110\n88.0% B+",
+    "MATH 240\n93.5% A"
+   ],
+   "cwRows": 7,
+   "title": "Problem set 9",
+   "stood": "Due today at 23:59 · Not handed in",
+   "cwTabs": [
+    "What it asks",
+    "Questions"
+   ],
+   "cwOn": [
+    "Questions"
+   ],
+   "questions": [
+    "1.\n\nFind the derivative of \n𝑓\n(\n𝑥\n)\n=\n𝑥\n3\nsin\n⁡\n𝑥\nf(x)=x\n3\nsinx.",
+    "2.\n\nA tank holds 500 m3 of water and drains at 12 m3 an hour. How long until it holds 140 m3?",
+    "3.\n\nExplain, in two or three sentences, why the chain rule is needed for composite functions.\n\na.\nGive one example.\nb.\nSay what goes wrong without it.",
+    "4.\n\nUse the table to estimate the rate of change at t = 2.\n\nt (s)\theight (m)\n1\t4.9\n2\t19.6\n3\t44.1"
+   ],
+   "boxes": [
+    "NOIR'S ANSWER\nSure\n\nf'(x) = 3x² sin x + x³ cos x, by the product rule: the derivative of x³ times sin x, plus x³ times the derivative of sin x.\n\nfrom the question itself\n\nRewrite this part",
+    "NOIR'S ANSWER\nSure\n\n(500 − 140) / 12 = 30 hours.\n\nfrom the question's own figures\n\nRewrite this part",
+    "NOIR'S ANSWER\nSure\n\nA composite function is one function inside another, so a small change in x first changes the inner function and that change then moves the outer one. The chain rule multiplies the two rates.\n\n(a) For sin(x²), the derivative is cos(x²) · 2x.\n\n(b) Without it one would write cos(x²), which leaves out how fast x² itself changes.\n\nfrom the question itself\n\nRewrite this part",
+    "NOIR'S ANSWER\nUnsure\n\nAbout 19.6 m/s: (44.1 − 4.9) / (3 − 1) = 19.6, the average rate either side of t = 2.\n\nfrom the table in the question\n\nUnsure: The table has only three points, so this is an estimate of the rate at t = 2.\n\nRewrite this part"
+   ],
+   "names": [
+    "NOIR'S ANSWER",
+    "NOIR'S ANSWER",
+    "NOIR'S ANSWER",
+    "NOIR'S ANSWER"
+   ],
+   "loose": 0,
+   "site": "",
+   "facts": "",
+   "tables": 1,
+   "formulas": [
+    "𝑓\n(\n𝑥\n)\n=\n𝑥\n3\nsin\n⁡\n𝑥\nf(x)=x\n3\nsinx"
+   ],
+   "subs": 3,
+   "files": [],
+   "cant": [],
+   "read": "",
+   "sheetHeads": [],
+   "work": [],
+   "sheetTitle": "",
+   "grade": "",
+   "errors": [],
+   "wide": false,
+   "size": [
+    626,
+    523
+   ]
+  },
+  "sizes the smallest it can be": {
+   "wide": false,
+   "size": [
+    626,
+    523
+   ],
+   "cwOn": [
+    "Questions"
+   ],
+   "errors": [],
+   "questions": 4
+  }
+ },
+ "set up": {
+  "refused": "Tick the box first: nothing opens until you have.",
+  "ok": true,
+  "spaces": [
+   "Personal Workspace",
+   "BIO 201",
+   "ENGL 110",
+   "MATH 240"
+  ]
+ },
+ "asked before the press": "Draft Problem set 9?\n\nWriter will be given, in MATH 240: its instructions as Canvas shows them. They go to OpenAI, where A made-up model writes the draft in one call, through your ChatGPT plan. Nothing is handed in. The draft waits here for you to check.\n\nCancel\nDraft it",
+ "sent to the writer": [
+  {
+   "task": {
+    "title": "A first draft of Problem set 9, for MATH 240.",
+    "description": ""
+   },
+   "draft": {
+    "since": "2026-12-16",
+    "until": "2026-12-23",
+    "questions": [
+     "1",
+     "2",
+     "3",
+     "4"
+    ]
+   },
+   "resources": [
+    {
+     "name": "Problem set 9 instructions",
+     "kind": "note",
+     "allowed": true
+    }
+   ]
+  }
+ ],
+ "ran to its end": true,
+ "every check holds": true
+}

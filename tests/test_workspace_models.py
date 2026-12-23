@@ -5,6 +5,7 @@ by concierge.plans.Plans and a run's events by the real Runtime, each with a com
 by a stand-in. Where Node isn't installed these tests are skipped."""
 
 import json
+import re
 import shutil
 import subprocess
 from pathlib import Path
@@ -218,7 +219,9 @@ def test_a_result_says_who_wrote_it_and_what_was_sent_as_the_engine_wrote_it_dow
     assert went["run"] == {"state": "review", "model": "GPT Made-up", "plan": finished["plan"]}
     review = " ".join(went["review"].split())
     assert "Sent to OpenAI the task, and who the agent is Draft Codex read 13,482 tokens and wrote 393, by its own count." in review
-    assert "GPT Made-up · wrote through your ChatGPT plan" in review and "on this computer" not in review
+    # How long it took is said between the two only when it comes to a tenth of a second: on a busy computer the made-up run did
+    # (22 December 2026), and this line failed once in the whole suite. Who wrote it is what is held here.
+    assert re.search(r"GPT Made-up( · [\d.]+ s)? · wrote through your ChatGPT plan", review) and "on this computer" not in review
     assert "Writing the answer at OpenAI: GPT Made-up, through your ChatGPT plan" in review  # the engine's own step, in the trail
     # What the plan used today is the engine's count: asked for again once after a run the plan wrote, however often the page is drawn.
     assert went["askedAfterARun"] == [["models", False]]

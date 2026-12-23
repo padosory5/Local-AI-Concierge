@@ -163,7 +163,7 @@ async function courseSpaces() {
   // What is due, in a course's Space, and on Home with the way to the course's Space.
   const bioSpace = made.find((one) => one.name === "BIO 201");
   const panel = w.connections.duePanel(bioSpace.course);
-  out.coursePanel = { head: words(find(panel, (one) => one.tag === "h2")), rows: said(panel, "due-title"), subs: said(panel, "due-sub"), buttons: labels(panel) };
+  out.coursePanel = { head: words(find(panel, (one) => one.tag === "h2")), rows: said(panel, "due-title"), stands: said(panel, "due-status"), subs: said(panel, "due-sub"), buttons: labels(panel) };
   const homePanel = w.connections.duePanel();
   out.homeRows = find(homePanel, (one) => one.cls.split(" ").includes("due-row")).map((row) => ({ text: words(row), buttons: labels(row) }));
   const lab = find(homePanel, (one) => one.cls.split(" ").includes("due-row")).find((row) => words(row).startsWith("Lab report 3"));

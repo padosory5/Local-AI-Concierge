@@ -1,0 +1,1528 @@
+{
+ "home": "C:\\Users\\pados\\AppData\\Local\\Temp\\noir-gradescope-check-pvdilvez",
+ "the stand-in": "http://127.0.0.1:64809",
+ "first": {
+  "part": "first",
+  "steps": [
+   {
+    "what": "Sign in to Gradescope",
+    "seen": "pressed"
+   },
+   {
+    "what": "Open Gradescope's sign-in, the box not ticked",
+    "seen": "pressed"
+   },
+   {
+    "what": "the stand-in's address, in Which Gradescope",
+    "seen": "http://127.0.0.1:64809"
+   },
+   {
+    "what": "tick the box",
+    "seen": true
+   },
+   {
+    "what": "Open Gradescope's sign-in",
+    "seen": "pressed"
+   },
+   {
+    "what": "a wrong made-up password, typed into the stand-in's page",
+    "seen": "sent"
+   },
+   {
+    "what": "the made-up password, typed into the stand-in's page",
+    "seen": "sent"
+   },
+   {
+    "what": "MATH 240 is Math for engineers",
+    "seen": "Math for engineers"
+   },
+   {
+    "what": "tick Pre-lab questions 4",
+    "seen": "pressed"
+   },
+   {
+    "what": "Open Quiz 5",
+    "seen": "pressed"
+   },
+   {
+    "what": "Check now",
+    "seen": "pressed"
+   },
+   {
+    "what": "Check now",
+    "seen": "pressed"
+   },
+   {
+    "what": "Check now",
+    "seen": "pressed"
+   },
+   {
+    "what": "Check now",
+    "seen": "pressed"
+   },
+   {
+    "what": "Sign in again, on Home",
+    "seen": "pressed"
+   },
+   {
+    "what": "the made-up password again",
+    "seen": "sent"
+   },
+   {
+    "what": "Check now",
+    "seen": "pressed"
+   },
+   {
+    "what": "Check now, on Home",
+    "seen": "pressed"
+   },
+   {
+    "what": "Paste a list instead",
+    "seen": "pressed"
+   },
+   {
+    "what": "paste a list",
+    "seen": "pasted"
+   },
+   {
+    "what": "Cancel",
+    "seen": "pressed"
+   }
+  ],
+  "pictures": {
+   "1_the_card_with_both_ways.png": {
+    "drawn by the window": true,
+    "share in the page's own colours": 0.93,
+    "share that is dark": 0.97,
+    "share that is white": 0.0,
+    "kept": true
+   },
+   "2_the_sheet_before_anything_opens.png": {
+    "drawn by the window": true,
+    "share in the page's own colours": 0.18,
+    "share that is dark": 0.97,
+    "share that is white": 0.0,
+    "kept": true
+   },
+   "3_the_card_waits.png": {
+    "drawn by the window": true,
+    "share in the page's own colours": 0.94,
+    "share that is dark": 0.97,
+    "share that is white": 0.0,
+    "kept": true
+   },
+   "4_gradescopes_own_page_in_a_window_of_its_own.png": {
+    "drawn by the window": true,
+    "share in the page's own colours": 0.0,
+    "share that is dark": 0.07,
+    "share that is white": 0.91,
+    "kept": true
+   },
+   "5_checking_for_you_with_each_course.png": {
+    "drawn by the window": true,
+    "share in the page's own colours": 0.94,
+    "share that is dark": 0.97,
+    "share that is white": 0.0,
+    "kept": true
+   },
+   "6_home_with_both_places_each_thing_once.png": {
+    "drawn by the window": true,
+    "share in the page's own colours": 0.95,
+    "share that is dark": 0.98,
+    "share that is white": 0.0,
+    "kept": true
+   },
+   "7_new_on_gradescope_said_first.png": {
+    "drawn by the window": true,
+    "share in the page's own colours": 0.95,
+    "share that is dark": 0.98,
+    "share that is white": 0.0,
+    "kept": true
+   },
+   "7b_one_course_could_not_be_read.png": {
+    "drawn by the window": true,
+    "share in the page's own colours": 0.94,
+    "share that is dark": 0.97,
+    "share that is white": 0.0,
+    "kept": true
+   },
+   "8_needs_your_sign_in.png": {
+    "drawn by the window": true,
+    "share in the page's own colours": 0.95,
+    "share that is dark": 0.97,
+    "share that is white": 0.0,
+    "kept": true
+   },
+   "9_home_says_so_over_the_list.png": {
+    "drawn by the window": true,
+    "share in the page's own colours": 0.94,
+    "share that is dark": 0.98,
+    "share that is white": 0.0,
+    "kept": true
+   },
+   "10_stopped_and_not_worked_around.png": {
+    "drawn by the window": true,
+    "share in the page's own colours": 0.94,
+    "share that is dark": 0.97,
+    "share that is white": 0.0,
+    "kept": true
+   },
+   "11_pasting_instead_says_what_it_ends.png": {
+    "drawn by the window": true,
+    "share in the page's own colours": 0.2,
+    "share that is dark": 0.98,
+    "share that is white": 0.0,
+    "kept": true
+   }
+  },
+  "checks": {
+   "1. both ways offered": {
+    "card": {
+     "status": "Not connected",
+     "facts": [
+      [
+       "Leaves this computer",
+       "Checked for you: Noir asks Gradescope for your course pages, with the sign-in you made on its own page. A pasted list: nothing, Noir reads only what you paste."
+      ]
+     ],
+     "quiet": [
+      "Assignments your instructors post on Gradescope: checked for you once you sign in there, or read from a list you paste.",
+      "You sign in once on Gradescope's own page. Noir then looks at your courses when it opens and every few hours, and tells you what is new and what is due.",
+      "Gradescope's terms don't allow reading its pages with a program, so this is yours to choose. Pasting a list needs no sign-in.",
+      "You copy a course's list of assignments in Gradescope and paste it into Noir. No sign-in, and it doesn't update by itself.",
+      "Nothing is reached and no sign-in is kept: Noir reads only what you paste. Work your instructor linked to Canvas with a date already comes through Canvas."
+     ],
+     "notices": [],
+     "buttons": [
+      "Sign in to Gradescope",
+      "Paste a course's list"
+     ],
+     "ways": [
+      "Check it for me",
+      "Pasted list"
+     ],
+     "lists": []
+    },
+    "asked of Gradescope": [],
+    "holds": true
+   },
+   "2. the sheet, and no tick": {
+    "sheet": {
+     "title": "Check Gradescope for me",
+     "facts": [
+      [
+       "Noir reads",
+       "Your list of courses, and each assignment's name, due date and whether it's handed in. Nothing else."
+      ],
+      [
+       "Signing in",
+       "You type your password on Gradescope's own page, in a window whose title shows the address it is on. Noir keeps the sign-in that page is given, in this computer's password store, and never the password."
+      ],
+      [
+       "How often",
+       "When Noir opens, and about every 3 hours while it is open. Never while it is closed."
+      ],
+      [
+       "Never",
+       "It never opens your submissions, keeps your scores, or changes anything at Gradescope."
+      ],
+      [
+       "If it's stopped",
+       "If Gradescope asks to prove you're human, Noir stops and tells you. It doesn't try to get past it."
+      ]
+     ],
+     "warning": "Gradescope's terms don't allow reading its pages with a program. Other student tools do it, but it's your account, so the choice is yours.",
+     "agree": "I understand, and I want Noir to check for me",
+     "ticked": false,
+     "address": "https://www.gradescope.com",
+     "said": [],
+     "buttons": [
+      "Cancel",
+      "Open Gradescope's sign-in"
+     ]
+    },
+    "said without the tick": [
+     "Tick the box first: nothing opens until you have."
+    ],
+    "windows": 1,
+    "asked of Gradescope": [],
+    "holds": true
+   },
+   "3. the sign-in window": {
+    "opened": true,
+    "its title": "Gradescope's own page · http://127.0.0.1:64809/login",
+    "toast": "Sign in on Gradescope's own page, in the window that opened.",
+    "card": {
+     "status": "Waiting for your sign-in",
+     "facts": [
+      [
+       "Leaves this computer",
+       "Checked for you: Noir asks Gradescope for your course pages, with the sign-in you made on its own page. A pasted list: nothing, Noir reads only what you paste."
+      ]
+     ],
+     "quiet": [
+      "Assignments your instructors post on Gradescope: checked for you once you sign in there, or read from a list you paste."
+     ],
+     "notices": [
+      "Sign in on Gradescope's own page, in the window that opened: its title shows the address it is on. Noir is waiting, and the window closes by itself once you're signed in. Nothing is kept until you have."
+     ],
+     "buttons": [
+      "Show the sign-in window",
+      "Stop waiting"
+     ],
+     "ways": [],
+     "lists": []
+    },
+    "asked by the window": [
+     {
+      "method": "GET",
+      "path": "/login",
+      "by": "the sign-in window",
+      "signed in": false,
+      "cookies": []
+     },
+     {
+      "method": "GET",
+      "path": "/favicon.ico",
+      "by": "the sign-in window",
+      "signed in": false,
+      "cookies": []
+     }
+    ],
+    "asked by Noir": [],
+    "kept": [
+     "canvas:link"
+    ],
+    "sheet closed": true,
+    "holds": true
+   },
+   "4. a wrong password": {
+    "its title": "Gradescope's own page · http://127.0.0.1:64809/login",
+    "card": "Waiting for your sign-in",
+    "asked by Noir": [],
+    "kept": [
+     "canvas:link"
+    ],
+    "windows": 2,
+    "holds": true
+   },
+   "5. signed in": {
+    "connected": true,
+    "toast": "Gradescope is connected.",
+    "card": {
+     "status": "Checking for you",
+     "facts": [
+      [
+       "Connected by",
+       "Check it for me · 127.0.0.1:64809"
+      ],
+      [
+       "Noir reads",
+       "Your list of courses, and each assignment's name, due date and whether it's handed in. Never a submission, and no score is kept."
+      ],
+      [
+       "Leaves this computer",
+       "Checked for you: Noir asks Gradescope for your course pages, with the sign-in you made on its own page. A pasted list: nothing, Noir reads only what you paste."
+      ],
+      [
+       "Last checked",
+       "15:19 · next check about 18:19 · 2 courses, 6 assignments"
+      ]
+     ],
+     "quiet": [],
+     "notices": [],
+     "buttons": [
+      "Check now",
+      "Paste a list instead",
+      "Sign out"
+     ],
+     "ways": [],
+     "lists": [
+      {
+       "name": "BIO 201",
+       "said": "4 assignments · 1 with no due date",
+       "value": "BIO 201",
+       "options": [
+        "BIO 201",
+        "ENGL 110",
+        "Math for engineers",
+        "A course of its own"
+       ]
+      },
+      {
+       "name": "MATH 240",
+       "said": "2 assignments",
+       "value": "\u0000ask",
+       "options": [
+        "Which of your courses is this?",
+        "BIO 201",
+        "ENGL 110",
+        "Math for engineers",
+        "A course of its own"
+       ]
+      }
+     ]
+    },
+    "what the password store holds for it": [
+     "_gradescope_session"
+    ],
+    "asked by Noir": [
+     {
+      "method": "GET",
+      "path": "/account",
+      "by": "Noir's check",
+      "signed in": true,
+      "cookies": [
+       "_gradescope_session"
+      ]
+     },
+     {
+      "method": "GET",
+      "path": "/account",
+      "by": "Noir's check",
+      "signed in": true,
+      "cookies": [
+       "_gradescope_session"
+      ]
+     },
+     {
+      "method": "GET",
+      "path": "/courses/101",
+      "by": "Noir's check",
+      "signed in": true,
+      "cookies": [
+       "_gradescope_session"
+      ]
+     },
+     {
+      "method": "GET",
+      "path": "/courses/102",
+      "by": "Noir's check",
+      "signed in": true,
+      "cookies": [
+       "_gradescope_session"
+      ]
+     }
+    ],
+    "the sign-in in a file": [],
+    "the password in a file": [],
+    "on the page": [],
+    "the password in the password store": [],
+    "windows": 1,
+    "kept on disk": [
+     "agreed",
+     "checked",
+     "courses",
+     "error",
+     "found",
+     "goes",
+     "items",
+     "since",
+     "values",
+     "way"
+    ],
+    "holds": true
+   },
+   "6. the courses, and Home": {
+    "Problem set 9 before": [
+     {
+      "title": "Problem set 9",
+      "tags": [
+       "Not handed in",
+       "Gradescope"
+      ],
+      "sub": "MATH 240 · 23:59",
+      "tick": "false",
+      "buttons": [
+       "Start on it",
+       "Open"
+      ]
+     },
+     {
+      "title": "Problem set 9",
+      "tags": [],
+      "sub": "Math for engineers · today",
+      "tick": "false",
+      "buttons": [
+       "Start on it"
+      ]
+     }
+    ],
+    "card": [
+     {
+      "name": "BIO 201",
+      "said": "4 assignments · 1 with no due date",
+      "value": "BIO 201",
+      "options": [
+       "BIO 201",
+       "ENGL 110",
+       "Math for engineers",
+       "A course of its own"
+      ]
+     },
+     {
+      "name": "MATH 240",
+      "said": "2 assignments",
+      "value": "Math for engineers",
+      "options": [
+       "BIO 201",
+       "ENGL 110",
+       "Math for engineers",
+       "A course of its own"
+      ]
+     }
+    ],
+    "summary": [
+     "This week: 5 to hand in",
+     "Problem set 9 is due today at 23:59, Pre-lab questions 4 tomorrow at 17:00, Lab report 3 on Wednesday at 23:59, and 2 more this week. Nothing is shown as overdue from Canvas's calendar link: it can't tell what you've handed in, so tick Done when you have.",
+     "5 to hand in · 0 calendar events · 2 done"
+    ],
+    "rows": [
+     {
+      "title": "Problem set 9",
+      "tags": [
+       "Not handed in",
+       "Canvas · Gradescope"
+      ],
+      "sub": "Math for engineers · 23:59",
+      "tick": "false",
+      "buttons": [
+       "Start on it"
+      ]
+     },
+     {
+      "title": "Pre-lab questions 4",
+      "tags": [
+       "Not handed in",
+       "Gradescope"
+      ],
+      "sub": "BIO 201 · tomorrow 17:00",
+      "tick": "false",
+      "buttons": [
+       "Start on it",
+       "Open"
+      ]
+     },
+     {
+      "title": "Lab report 3",
+      "tags": [
+       "Not handed in",
+       "Canvas · Gradescope"
+      ],
+      "sub": "BIO 201 · Wed 23:59",
+      "tick": "false",
+      "buttons": [
+       "Start on it"
+      ]
+     },
+     {
+      "title": "Quiz 5",
+      "tags": [
+       "Handed in",
+       "Gradescope"
+      ],
+      "sub": "BIO 201 · Thu 23:59",
+      "tick": null,
+      "buttons": [
+       "Open"
+      ]
+     },
+     {
+      "title": "Essay draft",
+      "tags": [],
+      "sub": "ENGL 110 · Thu",
+      "tick": "false",
+      "buttons": [
+       "Start on it"
+      ]
+     },
+     {
+      "title": "Field notes",
+      "tags": [
+       "Handed in",
+       "Gradescope"
+      ],
+      "sub": "BIO 201 · Sat 23:59",
+      "tick": null,
+      "buttons": [
+       "Open"
+      ]
+     },
+     {
+      "title": "Problem set 10",
+      "tags": [
+       "Not handed in",
+       "Gradescope"
+      ],
+      "sub": "Math for engineers · Sun 23:59",
+      "tick": "false",
+      "buttons": [
+       "Start on it",
+       "Open"
+      ]
+     }
+    ],
+    "kept": {
+     "102": {
+      "course": "Math for engineers",
+      "of": "canvas"
+     }
+    },
+    "holds": true
+   },
+   "7. a tick, and Open": {
+    "row": [
+     {
+      "title": "Pre-lab questions 4",
+      "tags": [
+       "Done",
+       "Gradescope"
+      ],
+      "sub": "BIO 201 · tomorrow 17:00",
+      "tick": "true",
+      "buttons": [
+       "Open"
+      ]
+     }
+    ],
+    "links opened": [
+     "http://127.0.0.1:64809/courses/101"
+    ],
+    "marks": {
+     "gradescope:bio201:pre lab questions 4": "2026-12-21T23:19:14Z"
+    },
+    "holds": true
+   },
+   "8. what is new": {
+    "summary": [
+     "This week: 5 to hand in",
+     "New on Gradescope since yesterday: Problem set 11. Problem set 9 is due today at 23:59, Lab report 3 on Wednesday at 23:59, Essay draft on Thursday, and 2 more this week. Nothing is shown as overdue from Canvas's calendar link: it can't tell what you've handed in, so tick Done when you have.",
+     "5 to hand in · 0 calendar events · 3 done"
+    ],
+    "row": [
+     {
+      "title": "Problem set 11",
+      "tags": [
+       "New",
+       "Not handed in",
+       "Gradescope"
+      ],
+      "sub": "Math for engineers · Fri 23:59 · first seen today 15:19",
+      "tick": "false",
+      "buttons": [
+       "Start on it",
+       "Open"
+      ]
+     }
+    ],
+    "rows marked new": [
+     "Problem set 11"
+    ],
+    "holds": true
+   },
+   "8b. a course's page that is something else": {
+    "card": {
+     "status": "Checking for you",
+     "facts": [
+      [
+       "Connected by",
+       "Check it for me · 127.0.0.1:64809"
+      ],
+      [
+       "Noir reads",
+       "Your list of courses, and each assignment's name, due date and whether it's handed in. Never a submission, and no score is kept."
+      ],
+      [
+       "Leaves this computer",
+       "Checked for you: Noir asks Gradescope for your course pages, with the sign-in you made on its own page. A pasted list: nothing, Noir reads only what you paste."
+      ],
+      [
+       "Last checked",
+       "15:19 · next check about 18:19 · 2 courses, 7 assignments"
+      ]
+     ],
+     "quiet": [],
+     "notices": [],
+     "buttons": [
+      "Check now",
+      "Paste a list instead",
+      "Sign out"
+     ],
+     "ways": [],
+     "lists": [
+      {
+       "name": "BIO 201",
+       "said": "4 assignments · 1 with no due date",
+       "value": "BIO 201",
+       "options": [
+        "BIO 201",
+        "ENGL 110",
+        "Math for engineers",
+        "A course of its own"
+       ]
+      },
+      {
+       "name": "MATH 240",
+       "said": "3 assignments · couldn't be read this time",
+       "value": "Math for engineers",
+       "options": [
+        "BIO 201",
+        "ENGL 110",
+        "Math for engineers",
+        "A course of its own"
+       ]
+      }
+     ]
+    },
+    "its things still listed": [
+     "Problem set 9",
+     "Problem set 11",
+     "Problem set 10"
+    ],
+    "card after": [
+     {
+      "name": "BIO 201",
+      "said": "4 assignments · 1 with no due date",
+      "value": "BIO 201",
+      "options": [
+       "BIO 201",
+       "ENGL 110",
+       "Math for engineers",
+       "A course of its own"
+      ]
+     },
+     {
+      "name": "MATH 240",
+      "said": "3 assignments",
+      "value": "Math for engineers",
+      "options": [
+       "BIO 201",
+       "ENGL 110",
+       "Math for engineers",
+       "A course of its own"
+      ]
+     }
+    ],
+    "holds": true
+   },
+   "9. signed out, and in again": {
+    "card": {
+     "status": "Needs your sign-in",
+     "facts": [
+      [
+       "Connected by",
+       "Check it for me · 127.0.0.1:64809"
+      ],
+      [
+       "Noir reads",
+       "Your list of courses, and each assignment's name, due date and whether it's handed in. Never a submission, and no score is kept."
+      ],
+      [
+       "Leaves this computer",
+       "Checked for you: Noir asks Gradescope for your course pages, with the sign-in you made on its own page. A pasted list: nothing, Noir reads only what you paste."
+      ],
+      [
+       "Last checked",
+       "15:19 · 2 courses, 7 assignments"
+      ]
+     ],
+     "quiet": [
+      "Gradescope no longer takes the sign-in Noir kept, so it needs you to sign in again. What is listed is from the last good check, 15:19."
+     ],
+     "notices": [],
+     "buttons": [
+      "Sign in again",
+      "Paste a list instead",
+      "Sign out"
+     ],
+     "ways": [],
+     "lists": [
+      {
+       "name": "BIO 201",
+       "said": "4 assignments · 1 with no due date",
+       "value": "BIO 201",
+       "options": [
+        "BIO 201",
+        "ENGL 110",
+        "Math for engineers",
+        "A course of its own"
+       ]
+      },
+      {
+       "name": "MATH 240",
+       "said": "3 assignments",
+       "value": "Math for engineers",
+       "options": [
+        "BIO 201",
+        "ENGL 110",
+        "Math for engineers",
+        "A course of its own"
+       ]
+      }
+     ]
+    },
+    "on Home": [
+     "Gradescope no longer takes the sign-in Noir kept, so it needs you to sign in again. This is what was read 15:19.Sign in again"
+    ],
+    "rows still listed": 8,
+    "the new window's first requests": [
+     {
+      "method": "GET",
+      "path": "/login",
+      "by": "the sign-in window",
+      "signed in": false,
+      "cookies": []
+     }
+    ],
+    "no sheet again": true,
+    "back": true,
+    "card after": "Checking for you",
+    "the old sign-in anywhere": [],
+    "holds": true
+   },
+   "10. turned away": {
+    "card": {
+     "status": "Stopped",
+     "facts": [
+      [
+       "Connected by",
+       "Check it for me · 127.0.0.1:64809"
+      ],
+      [
+       "Noir reads",
+       "Your list of courses, and each assignment's name, due date and whether it's handed in. Never a submission, and no score is kept."
+      ],
+      [
+       "Leaves this computer",
+       "Checked for you: Noir asks Gradescope for your course pages, with the sign-in you made on its own page. A pasted list: nothing, Noir reads only what you paste."
+      ],
+      [
+       "Last checked",
+       "15:19 · 2 courses, 7 assignments"
+      ]
+     ],
+     "quiet": [
+      "Gradescope turned Noir's check away. It may be asking to prove you're human, and Noir doesn't try to get past that, so it has stopped checking. Look at Gradescope yourself for now. Check now tries once more, and pasting a list still works. What is listed is from the last good check, 15:19."
+     ],
+     "notices": [],
+     "buttons": [
+      "Check now",
+      "Paste a list instead",
+      "Sign out"
+     ],
+     "ways": [],
+     "lists": [
+      {
+       "name": "BIO 201",
+       "said": "4 assignments · 1 with no due date",
+       "value": "BIO 201",
+       "options": [
+        "BIO 201",
+        "ENGL 110",
+        "Math for engineers",
+        "A course of its own"
+       ]
+      },
+      {
+       "name": "MATH 240",
+       "said": "3 assignments",
+       "value": "Math for engineers",
+       "options": [
+        "BIO 201",
+        "ENGL 110",
+        "Math for engineers",
+        "A course of its own"
+       ]
+      }
+     ]
+    },
+    "on Home": [
+     "Gradescope turned Noir's check away. It may be asking to prove you're human, and Noir doesn't try to get past that, so it has stopped checking. Look at Gradescope yourself for now. Check now tries once more, and pasting a list still works. This is what was read 15:19.Check now"
+    ],
+    "asked while stopped": 0,
+    "the request that was turned away": {
+     "method": "GET",
+     "path": "/account",
+     "by": "Noir's check",
+     "signed in": true,
+     "cookies": [
+      "_gradescope_session"
+     ]
+    },
+    "card after": "Checking for you",
+    "holds": true
+   },
+   "11. pasting instead": {
+    "read": [
+     "Found 1 assignment with a due date.",
+     "Add them ends “Check it for me”: Noir forgets the sign-in it kept and stops checking. What is listed is then only what you paste.",
+     "Lab report 3 · Wed 23:59",
+     "1 is already on Canvas (Lab report 3), so it's shown once."
+    ],
+    "way": "check",
+    "holds": true
+   },
+   "12. what else": {
+    "errors": [],
+    "what Noir asked for": [
+     [
+      "GET",
+      "/account"
+     ],
+     [
+      "GET",
+      "/courses/101"
+     ],
+     [
+      "GET",
+      "/courses/102"
+     ]
+    ],
+    "times": 22,
+    "what was posted, and by whom": [
+     [
+      "the sign-in window",
+      "/login"
+     ],
+     [
+      "the sign-in window",
+      "/login"
+     ],
+     [
+      "the sign-in window",
+      "/login"
+     ]
+    ],
+    "any other cookie sent by Noir": [],
+    "secrets in a file": [],
+    "holds": true
+   }
+  },
+  "connected before the window opened": {
+   "ok": true,
+   "found": "3 dates in your calendar"
+  },
+  "errors on the page": [],
+  "ran to its end": true,
+  "every check holds": true,
+  "links opened": [
+   "http://127.0.0.1:64809/courses/101"
+  ],
+  "asked of the stand-in": [
+   {
+    "method": "GET",
+    "path": "the calendar link",
+    "by": "Noir's calendar read",
+    "signed in": false,
+    "cookies": []
+   },
+   {
+    "method": "GET",
+    "path": "the calendar link",
+    "by": "Noir's calendar read",
+    "signed in": false,
+    "cookies": []
+   },
+   {
+    "method": "GET",
+    "path": "the calendar link",
+    "by": "Noir's calendar read",
+    "signed in": false,
+    "cookies": []
+   },
+   {
+    "method": "GET",
+    "path": "/login",
+    "by": "the sign-in window",
+    "signed in": false,
+    "cookies": []
+   },
+   {
+    "method": "GET",
+    "path": "/favicon.ico",
+    "by": "the sign-in window",
+    "signed in": false,
+    "cookies": []
+   },
+   {
+    "method": "POST",
+    "path": "/login",
+    "by": "the sign-in window",
+    "signed in": false,
+    "cookies": [],
+    "a password was typed": true,
+    "it was the made-up one": false
+   },
+   {
+    "method": "GET",
+    "path": "/login",
+    "by": "the sign-in window",
+    "signed in": false,
+    "cookies": []
+   },
+   {
+    "method": "POST",
+    "path": "/login",
+    "by": "the sign-in window",
+    "signed in": false,
+    "cookies": [],
+    "a password was typed": true,
+    "it was the made-up one": true
+   },
+   {
+    "method": "GET",
+    "path": "/account",
+    "by": "the sign-in window",
+    "signed in": true,
+    "cookies": [
+     "_clck",
+     "_ga",
+     "_gradescope_session",
+     "cf_clearance"
+    ]
+   },
+   {
+    "method": "GET",
+    "path": "/account",
+    "by": "Noir's check",
+    "signed in": true,
+    "cookies": [
+     "_gradescope_session"
+    ]
+   },
+   {
+    "method": "GET",
+    "path": "/account",
+    "by": "Noir's check",
+    "signed in": true,
+    "cookies": [
+     "_gradescope_session"
+    ]
+   },
+   {
+    "method": "GET",
+    "path": "/courses/101",
+    "by": "Noir's check",
+    "signed in": true,
+    "cookies": [
+     "_gradescope_session"
+    ]
+   },
+   {
+    "method": "GET",
+    "path": "/courses/102",
+    "by": "Noir's check",
+    "signed in": true,
+    "cookies": [
+     "_gradescope_session"
+    ]
+   },
+   {
+    "method": "GET",
+    "path": "/account",
+    "by": "Noir's check",
+    "signed in": true,
+    "cookies": [
+     "_gradescope_session"
+    ]
+   },
+   {
+    "method": "GET",
+    "path": "/courses/101",
+    "by": "Noir's check",
+    "signed in": true,
+    "cookies": [
+     "_gradescope_session"
+    ]
+   },
+   {
+    "method": "GET",
+    "path": "/courses/102",
+    "by": "Noir's check",
+    "signed in": true,
+    "cookies": [
+     "_gradescope_session"
+    ]
+   },
+   {
+    "method": "GET",
+    "path": "/account",
+    "by": "Noir's check",
+    "signed in": true,
+    "cookies": [
+     "_gradescope_session"
+    ]
+   },
+   {
+    "method": "GET",
+    "path": "/courses/101",
+    "by": "Noir's check",
+    "signed in": true,
+    "cookies": [
+     "_gradescope_session"
+    ]
+   },
+   {
+    "method": "GET",
+    "path": "/courses/102",
+    "by": "Noir's check",
+    "signed in": true,
+    "cookies": [
+     "_gradescope_session"
+    ]
+   },
+   {
+    "method": "GET",
+    "path": "/account",
+    "by": "Noir's check",
+    "signed in": true,
+    "cookies": [
+     "_gradescope_session"
+    ]
+   },
+   {
+    "method": "GET",
+    "path": "/courses/101",
+    "by": "Noir's check",
+    "signed in": true,
+    "cookies": [
+     "_gradescope_session"
+    ]
+   },
+   {
+    "method": "GET",
+    "path": "/courses/102",
+    "by": "Noir's check",
+    "signed in": true,
+    "cookies": [
+     "_gradescope_session"
+    ]
+   },
+   {
+    "method": "GET",
+    "path": "/account",
+    "by": "Noir's check",
+    "signed in": false,
+    "cookies": [
+     "_gradescope_session"
+    ]
+   },
+   {
+    "method": "GET",
+    "path": "/login",
+    "by": "the sign-in window",
+    "signed in": false,
+    "cookies": []
+   },
+   {
+    "method": "POST",
+    "path": "/login",
+    "by": "the sign-in window",
+    "signed in": false,
+    "cookies": [],
+    "a password was typed": true,
+    "it was the made-up one": true
+   },
+   {
+    "method": "GET",
+    "path": "/account",
+    "by": "the sign-in window",
+    "signed in": true,
+    "cookies": [
+     "_clck",
+     "_ga",
+     "_gradescope_session",
+     "cf_clearance"
+    ]
+   },
+   {
+    "method": "GET",
+    "path": "/account",
+    "by": "Noir's check",
+    "signed in": true,
+    "cookies": [
+     "_gradescope_session"
+    ]
+   },
+   {
+    "method": "GET",
+    "path": "/account",
+    "by": "Noir's check",
+    "signed in": true,
+    "cookies": [
+     "_gradescope_session"
+    ]
+   },
+   {
+    "method": "GET",
+    "path": "/courses/101",
+    "by": "Noir's check",
+    "signed in": true,
+    "cookies": [
+     "_gradescope_session"
+    ]
+   },
+   {
+    "method": "GET",
+    "path": "/courses/102",
+    "by": "Noir's check",
+    "signed in": true,
+    "cookies": [
+     "_gradescope_session"
+    ]
+   },
+   {
+    "method": "GET",
+    "path": "/account",
+    "by": "Noir's check",
+    "signed in": true,
+    "cookies": [
+     "_gradescope_session"
+    ]
+   },
+   {
+    "method": "GET",
+    "path": "/account",
+    "by": "Noir's check",
+    "signed in": true,
+    "cookies": [
+     "_gradescope_session"
+    ]
+   },
+   {
+    "method": "GET",
+    "path": "/courses/101",
+    "by": "Noir's check",
+    "signed in": true,
+    "cookies": [
+     "_gradescope_session"
+    ]
+   },
+   {
+    "method": "GET",
+    "path": "/courses/102",
+    "by": "Noir's check",
+    "signed in": true,
+    "cookies": [
+     "_gradescope_session"
+    ]
+   }
+  ]
+ },
+ "again": {
+  "part": "again",
+  "steps": [
+   {
+    "what": "Sign out",
+    "seen": "pressed"
+   },
+   {
+    "what": "Sign out, in the question",
+    "seen": "pressed"
+   }
+  ],
+  "pictures": {
+   "12_opened_again_still_checking.png": {
+    "drawn by the window": true,
+    "share in the page's own colours": 0.95,
+    "share that is dark": 0.98,
+    "share that is white": 0.0,
+    "kept": true
+   },
+   "13_signing_out_asks_first.png": {
+    "drawn by the window": true,
+    "share in the page's own colours": 0.07,
+    "share that is dark": 0.98,
+    "share that is white": 0.0,
+    "kept": true
+   },
+   "14_signed_out_only_the_calendar_is_listed.png": {
+    "drawn by the window": true,
+    "share in the page's own colours": 0.95,
+    "share that is dark": 0.97,
+    "share that is white": 0.0,
+    "kept": true
+   }
+  },
+  "checks": {
+   "1. opened again": {
+    "card": {
+     "status": "Checking for you",
+     "facts": [
+      [
+       "Connected by",
+       "Check it for me · 127.0.0.1:64809"
+      ],
+      [
+       "Noir reads",
+       "Your list of courses, and each assignment's name, due date and whether it's handed in. Never a submission, and no score is kept."
+      ],
+      [
+       "Leaves this computer",
+       "Checked for you: Noir asks Gradescope for your course pages, with the sign-in you made on its own page. A pasted list: nothing, Noir reads only what you paste."
+      ],
+      [
+       "Last checked",
+       "15:19 · next check about 18:19 · 2 courses, 7 assignments"
+      ]
+     ],
+     "quiet": [],
+     "notices": [],
+     "buttons": [
+      "Check now",
+      "Paste a list instead",
+      "Sign out"
+     ],
+     "ways": [],
+     "lists": [
+      {
+       "name": "BIO 201",
+       "said": "4 assignments · 1 with no due date",
+       "value": "BIO 201",
+       "options": [
+        "BIO 201",
+        "ENGL 110",
+        "Math for engineers",
+        "A course of its own"
+       ]
+      },
+      {
+       "name": "MATH 240",
+       "said": "3 assignments",
+       "value": "Math for engineers",
+       "options": [
+        "BIO 201",
+        "ENGL 110",
+        "Math for engineers",
+        "A course of its own"
+       ]
+      }
+     ]
+    },
+    "asked by Noir": [
+     {
+      "method": "GET",
+      "path": "/account",
+      "by": "Noir's check",
+      "signed in": true,
+      "cookies": [
+       "_gradescope_session"
+      ]
+     },
+     {
+      "method": "GET",
+      "path": "/courses/101",
+      "by": "Noir's check",
+      "signed in": true,
+      "cookies": [
+       "_gradescope_session"
+      ]
+     },
+     {
+      "method": "GET",
+      "path": "/courses/102",
+      "by": "Noir's check",
+      "signed in": true,
+      "cookies": [
+       "_gradescope_session"
+      ]
+     }
+    ],
+    "windows": 1,
+    "Pre-lab questions 4": [
+     {
+      "title": "Pre-lab questions 4",
+      "tags": [
+       "Done",
+       "Gradescope"
+      ],
+      "sub": "BIO 201 · tomorrow 17:00",
+      "tick": "true",
+      "buttons": [
+       "Open"
+      ]
+     }
+    ],
+    "Problem set 11": [
+     {
+      "title": "Problem set 11",
+      "tags": [
+       "New",
+       "Not handed in",
+       "Gradescope"
+      ],
+      "sub": "Math for engineers · Fri 23:59 · first seen today 15:19",
+      "tick": "false",
+      "buttons": [
+       "Start on it",
+       "Open"
+      ]
+     }
+    ],
+    "holds": true
+   },
+   "2. signed out": {
+    "asked first": [
+     "Noir forgets the sign-in it kept and stops checking, and what it read is no longer listed. Nothing changes at Gradescope."
+    ],
+    "card": {
+     "status": "Not connected",
+     "facts": [
+      [
+       "Leaves this computer",
+       "Checked for you: Noir asks Gradescope for your course pages, with the sign-in you made on its own page. A pasted list: nothing, Noir reads only what you paste."
+      ]
+     ],
+     "quiet": [
+      "Assignments your instructors post on Gradescope: checked for you once you sign in there, or read from a list you paste.",
+      "You sign in once on Gradescope's own page. Noir then looks at your courses when it opens and every few hours, and tells you what is new and what is due.",
+      "Gradescope's terms don't allow reading its pages with a program, so this is yours to choose. Pasting a list needs no sign-in.",
+      "You copy a course's list of assignments in Gradescope and paste it into Noir. No sign-in, and it doesn't update by itself.",
+      "Nothing is reached and no sign-in is kept: Noir reads only what you paste. Work your instructor linked to Canvas with a date already comes through Canvas."
+     ],
+     "notices": [],
+     "buttons": [
+      "Sign in to Gradescope",
+      "Paste a course's list"
+     ],
+     "ways": [
+      "Check it for me",
+      "Pasted list"
+     ],
+     "lists": []
+    },
+    "kept": [
+     "canvas:link"
+    ],
+    "on disk": [
+     "canvas"
+    ],
+    "rows": [
+     [
+      "Problem set 9",
+      []
+     ],
+     [
+      "Lab report 3",
+      []
+     ],
+     [
+      "Essay draft",
+      []
+     ]
+    ],
+    "posted": [],
+    "errors": [],
+    "holds": true
+   }
+  },
+  "errors on the page": [],
+  "ran to its end": true,
+  "every check holds": true,
+  "links opened": [],
+  "asked of the stand-in": [
+   {
+    "method": "GET",
+    "path": "the calendar link",
+    "by": "Noir's calendar read",
+    "signed in": false,
+    "cookies": []
+   },
+   {
+    "method": "GET",
+    "path": "/account",
+    "by": "Noir's check",
+    "signed in": true,
+    "cookies": [
+     "_gradescope_session"
+    ]
+   },
+   {
+    "method": "GET",
+    "path": "/courses/101",
+    "by": "Noir's check",
+    "signed in": true,
+    "cookies": [
+     "_gradescope_session"
+    ]
+   },
+   {
+    "method": "GET",
+    "path": "/courses/102",
+    "by": "Noir's check",
+    "signed in": true,
+    "cookies": [
+     "_gradescope_session"
+    ]
+   }
+  ]
+ },
+ "closing": {
+  "part": "closing",
+  "steps": [
+   {
+    "what": "Sign in to Gradescope",
+    "seen": "pressed"
+   },
+   {
+    "what": "Open Gradescope's sign-in",
+    "seen": "pressed"
+   }
+  ],
+  "pictures": {
+   "15_on_a_schools_own_page_the_title_says_where.png": {
+    "drawn by the window": true,
+    "share in the page's own colours": 0.0,
+    "share that is dark": 0.08,
+    "share that is white": 0.91,
+    "kept": true
+   }
+  },
+  "checks": {
+   "1. another site's page": {
+    "at Gradescope's own": "Gradescope's own page · http://127.0.0.1:64809/login",
+    "at the school's": "Signing in to Gradescope · now on http://127.0.0.1:56753/sso/login",
+    "asked by Noir": [],
+    "kept": [
+     "canvas:link"
+    ],
+    "holds": true
+   },
+   "2. Noir's window closed": {
+    "card before": "Waiting for your sign-in",
+    "windows left": 0,
+    "kept": [
+     "canvas:link"
+    ],
+    "asked by Noir": [],
+    "holds": true
+   }
+  },
+  "ran to its end": true,
+  "every check holds": true,
+  "links opened": [],
+  "asked of the stand-in": [
+   {
+    "method": "GET",
+    "path": "the calendar link",
+    "by": "Noir's calendar read",
+    "signed in": false,
+    "cookies": []
+   },
+   {
+    "method": "GET",
+    "path": "/login",
+    "by": "the sign-in window",
+    "signed in": false,
+    "cookies": []
+   },
+   {
+    "method": "GET",
+    "path": "/favicon.ico",
+    "by": "the sign-in window",
+    "signed in": false,
+    "cookies": []
+   }
+  ]
+ }
+}

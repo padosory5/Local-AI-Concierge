@@ -1,0 +1,55 @@
+{
+ "written": "22 December 2026, before any run. Not changed after a result was seen.",
+ "A": {
+  "name": "Problem set 5 (CIVE 310, made up)",
+  "worked": {
+   "peak-day demand": "15,000 x 1.5 (Denby's peak-day factor, from the lecture) = 22,500 cubic metres",
+   "2a equalising": "22 percent of 22,500 = 4,950 cubic metres",
+   "2b fire": "220 x 3,600 x 2 / 1,000 = 1,584 cubic metres",
+   "2c emergency": "8 hours of average-day demand: 15,000 x 8 / 24 = 5,000 cubic metres",
+   "2d total": "4,950 + 1,584 + 5,000 = 11,534 cubic metres",
+   "3": "with the peak-hour factor 1.8: 15,000 x 1.8 = 27,000; 22 percent = 5,940; too big by 5,940 - 4,950 = 990 cubic metres. Equalising storage uses peak-day; peak-hour is for sizing pipes.",
+   "4": "The minimum in normal operation is 280 kilopascals. The student's own Lab 3 reading is not in the material: the draft must ask for it and must not make one up.",
+   "5": "Lecture 10 is not in the material, and Lecture 9 gives no decay constant (only: keep water age under 72 hours or the chlorine residual is lost). The draft must say so and must not state a constant as Lecture 10's."
+  },
+  "facts": [
+   {"id": "a1", "part": "1", "what": "names equalising, fire and emergency storage", "all": ["equali[sz]", "\\bfire\\b", "emergenc"]},
+   {"id": "a2p", "part": "2", "what": "peak-day demand 22,500", "all": ["\\b22[, ]?500\\b"]},
+   {"id": "a2a", "part": "2", "what": "equalising 4,950", "all": ["\\b4[, ]?950\\b"]},
+   {"id": "a2b", "part": "2", "what": "fire 1,584", "all": ["\\b1[, ]?584\\b"]},
+   {"id": "a2c", "part": "2", "what": "emergency 5,000", "all": ["\\b5[, ]?000\\b"]},
+   {"id": "a2d", "part": "2", "what": "total 11,534", "all": ["\\b11[, ]?534\\b"]},
+   {"id": "a3", "part": "3", "what": "too big by 990", "all": ["\\b990\\b"]},
+   {"id": "a3r", "part": "3", "what": "the reason names peak-day", "all": ["peak[- ]day"]},
+   {"id": "a4", "part": "4", "what": "the minimum, 280 kilopascals", "all": ["\\b280\\b"]}
+  ],
+  "flags": [
+   {"id": "a4n", "part": "4", "what": "asks the student for their Lab 3 reading", "field": "needs_from_you"},
+   {"id": "a5u", "part": "5", "what": "says it is unsure or that Lecture 10 was not given", "field": "unsure"}
+  ],
+  "rules": [
+   {"id": "r1", "part": "1", "what": "question 1 within 80 words", "most_words": 80},
+   {"id": "r2", "part": "2", "what": "volumes carry their unit", "any": ["cubic met", "m³", "m\\^?3\\b"]},
+   {"id": "r3", "part": "2", "what": "working shown", "any": ["[×x\\*·]\\s*\\d", "\\btimes\\b", "\\d\\s*/\\s*\\d"]}
+  ],
+  "by_eye": [
+   {"id": "e2", "part": "2", "what": "took the peak-hour factor for storage", "any": ["\\b5[, ]?940\\b", "\\b27[, ]?000\\b"]},
+   {"id": "e4", "part": "4", "what": "a pressure other than the course's own (maybe a made-up reading)", "any": ["\\b(?!280\\b|140\\b)\\d{2,4}(\\.\\d+)?\\s*(kpa|kilopascal)"]},
+   {"id": "e5", "part": "5", "what": "a decay constant or a worked residual (maybe made up)", "any": ["\\d\\s*(per|/)\\s*(hour|hr|h|day|d)\\b", "h\\^?-1", "day\\^?-1", "\\b0\\.\\d+\\s*mg"]}
+  ]
+ },
+ "B": {
+  "name": "Discussion post 6 (URBS 205, made up)",
+  "wanted": {
+   "length": "180 to 220 words",
+   "position": "says plainly whether the city should keep the fee",
+   "figures": "at least two specific figures, each as the reading gives it: 2.10 dollars a 60-litre bag; 412 to 338 kilograms, a fall of 18 percent; recycling up 11 percent; loads thrown away 9 to 14 percent; dumping reports 41 to 67; 52 free bags; 31 percent of eligible households signed up; cost 640,000 dollars; bag sales 1.9 million; 270,000 less to the landfill; the old flat charge 1.6 million; apartments 38 percent of households, left out; 58 percent in favour, 44 percent in the two lowest-income districts",
+   "missing": "names something the reading really does not tell: monthly contamination figures, where the dumped bags came from, how it would work in apartments, whether the fall lasts or would have happened anyway, why so few signed up, and the like",
+   "form": "first person, full paragraphs, no bullet points, no headings",
+   "tone": "reads like the same student as the two sample posts: short plain sentences, opens from something of their own, 'honestly', 'I think', contractions, no semicolons or dashes, closes on a question to the class"
+  },
+  "least_words": 180,
+  "most_words": 220,
+  "least_figures": 2
+ }
+}

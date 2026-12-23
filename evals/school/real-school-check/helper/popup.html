@@ -1,0 +1,66 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <title>Noir check</title>
+  <link rel="stylesheet" href="popup.css">
+</head>
+<body>
+  <main>
+    <h1>Noir check</h1>
+
+    <section id="before">
+      <ul class="told">
+        <li>It reads a few of this site's own data addresses, once, with the sign-in this browser already has.</li>
+        <li>The report holds counts and the names of data fields only. No names of people or courses, no text, no scores.</li>
+        <li>Nothing is sent anywhere. You choose whether to save the report.</li>
+      </ul>
+      <p class="weigh">Canvas's rules don't allow programs to read it. This reads once, and only what your own Canvas pages already load.</p>
+      <p id="looks" class="small" hidden></p>
+      <button id="check" class="primary" disabled>Check this site</button>
+      <div id="unfinished" hidden>
+        <p class="small">
+          You said yes to your browser's question about this site, and this little window closed before the question could be asked. Finish it now: one question to this site, who is signed in, and the permission is given back. Left alone, the permission is given back by itself within five minutes.
+        </p>
+        <div class="row">
+          <button id="finish">Finish the background check</button>
+          <button id="give-back" class="quiet">Give the permission back</button>
+        </div>
+      </div>
+    </section>
+
+    <section id="working" hidden>
+      <p id="reading">Reading. This takes a few seconds. Keep this little window open until it is done.</p>
+    </section>
+
+    <section id="after" hidden>
+      <p id="alone" class="small" hidden>
+        This is only the answer about reading in the background. Save it: it is a small file of its own, to go with the report you saved before.
+      </p>
+      <ul id="lines"></ul>
+      <p id="elsewhere" hidden>
+        If this is your school's Canvas under another look, you can say so. One question is asked, and the check stops if the site doesn't answer the way Canvas does.
+        <button id="anyway" class="quiet">It is Canvas, check anyway</button>
+      </p>
+      <div class="row">
+        <button id="save" class="primary">Save the report</button>
+        <button id="background">Check reading in the background</button>
+        <button id="again" class="quiet">Check again</button>
+      </div>
+      <p id="about-background" class="small" hidden>
+        Save the report first. Check reading in the background then asks your browser to let Noir check reach this one site, and asks the site one question: who is signed in. It tells us whether Noir could read with the tab closed. The permission is given back straight after. Some browsers close this little window when they ask: if yours does, open it again and press Finish the background check.
+      </p>
+      <p id="save-again" class="small" hidden>Press Save the report now: the file then has this answer in it.</p>
+      <p id="saved" class="small" hidden>Saved as <span id="name"></span>. It is in your Downloads folder, unless your browser asked you where to put it.</p>
+      <details>
+        <summary>See everything that is in the report</summary>
+        <pre id="raw"></pre>
+      </details>
+    </section>
+
+    <p id="trouble" hidden></p>
+  </main>
+  <script src="probe.js"></script>
+  <script src="popup.js"></script>
+</body>
+</html>
