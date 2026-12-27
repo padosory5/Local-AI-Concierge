@@ -1,0 +1,1662 @@
+{
+ "pictures": {
+  "1-the-list-as-it-first-stands.png": {
+   "drawn by the window": true,
+   "size": [
+    2303,
+    1242
+   ],
+   "share in the page's own colours": 0.95,
+   "kept": true
+  },
+  "2-what-is-done-opened.png": {
+   "drawn by the window": true,
+   "size": [
+    2303,
+    1242
+   ],
+   "share in the page's own colours": 0.95,
+   "kept": true
+  },
+  "3-a-course-folded-away.png": {
+   "drawn by the window": true,
+   "size": [
+    2303,
+    1242
+   ],
+   "share in the page's own colours": 0.95,
+   "kept": true
+  },
+  "4-the-grades-filter.png": {
+   "drawn by the window": true,
+   "size": [
+    2303,
+    1242
+   ],
+   "share in the page's own colours": 0.96,
+   "kept": true
+  },
+  "5-the-higher-of-two-ways.png": {
+   "drawn by the window": true,
+   "size": [
+    2303,
+    1242
+   ],
+   "share in the page's own colours": 0.94,
+   "kept": true
+  },
+  "6-a-score-the-site-already-keeps.png": {
+   "drawn by the window": true,
+   "size": [
+    2303,
+    1242
+   ],
+   "share in the page's own colours": 0.95,
+   "kept": true
+  },
+  "7-at-1100-by-760.png": {
+   "drawn by the window": true,
+   "size": [
+    1375,
+    950
+   ],
+   "share in the page's own colours": 0.92,
+   "kept": true
+  },
+  "7-at-720-by-640.png": {
+   "drawn by the window": true,
+   "size": [
+    900,
+    800
+   ],
+   "share in the page's own colours": 0.93,
+   "kept": true
+  }
+ },
+ "checks": {
+  "the page is ready": {
+   "holds": true
+  },
+  "both places connect": {
+   "holds": true
+  },
+  "each course is a line that says what waits, and only what is to do is open under it": {
+   "holds": true,
+   "seen": [
+    {
+     "course": "BIO 201",
+     "under": "",
+     "open": true,
+     "says": "1 overdue · 3 to do · 3 new grades",
+     "need": true,
+     "grade": "91.4% A-",
+     "groups": [
+      "To do 3 (open)",
+      "Done 4"
+     ],
+     "rows": [
+      "Lab report 3",
+      "Pre-lab questions 4",
+      "Quiz 6"
+     ]
+    },
+    {
+     "course": "ENGL 110",
+     "under": "",
+     "open": true,
+     "says": "1 to do · next Sun 23:59",
+     "need": false,
+     "grade": "88.0% B+",
+     "groups": [
+      "To do 1 (open)",
+      "Done 1"
+     ],
+     "rows": [
+      "Essay draft"
+     ]
+    },
+    {
+     "course": "MATH 240",
+     "under": "",
+     "open": true,
+     "says": "2 to do · 4 new grades",
+     "need": false,
+     "grade": "92.7%Noir’s estimate",
+     "groups": [
+      "To do 2 (open)",
+      "Done 4"
+     ],
+     "rows": [
+      "Problem set 9",
+      "Problem set 10"
+     ]
+    },
+    {
+     "course": "CHEM 238",
+     "under": "Spring 2027coming up",
+     "open": true,
+     "says": "1 to do · next Thu 14 Jan",
+     "need": false,
+     "grade": "",
+     "groups": [
+      "To do 1 (open)"
+     ],
+     "rows": [
+      "Introduction survey"
+     ]
+    }
+   ]
+  },
+  "of sixteen things seven are seen, each on one line, and the list needs no scrolling": {
+   "holds": true,
+   "seen": {
+    "listed": 16,
+    "rows": 7,
+    "tallest": 34,
+    "scrolls": false,
+    "needs": [
+     "Lab report 3"
+    ],
+    "open": "Lab report 3"
+   }
+  },
+  "a course of the term to come stands after this term's, under that term's own name": {
+   "holds": true,
+   "seen": {
+    "heads": [
+     "Spring 2027coming up"
+    ],
+    "term": "Fall 2026",
+    "under": {
+     "BIO 201": "",
+     "ENGL 110": "",
+     "MATH 240": "",
+     "CHEM 238": "Spring 2027coming up"
+    }
+   }
+  },
+  "each course's grade says whose number it is": {
+   "holds": true,
+   "seen": {
+    "BIO 201": "91.4% A-",
+    "ENGL 110": "88.0% B+",
+    "MATH 240": "92.7%Noir’s estimate",
+    "CHEM 238": ""
+   }
+  },
+  "what is done opens at a press, each with its score, and is put away again": {
+   "holds": true,
+   "seen": {
+    "groups": [
+     "To do 3 (open)",
+     "Done 4 (open)"
+    ],
+    "rows": [
+     "Lab report 3",
+     "Pre-lab questions 4",
+     "Quiz 6",
+     "Field notes",
+     "Lab report 2",
+     "Midterm bubble",
+     "Midterm 1"
+    ]
+   }
+  },
+  "put away again": {
+   "holds": true,
+   "seen": 7
+  },
+  "a course folds away at a press, and its line still says what waits": {
+   "holds": true,
+   "seen": {
+    "course": "BIO 201",
+    "under": "",
+    "open": false,
+    "says": "1 overdue · 3 to do · 3 new grades",
+    "need": true,
+    "grade": "91.4% A-",
+    "groups": [],
+    "rows": []
+   }
+  },
+  "it stays as it was left when the page is come back to": {
+   "holds": true,
+   "seen": {
+    "course": "BIO 201",
+    "under": "",
+    "open": false,
+    "says": "1 overdue · 3 to do · 3 new grades",
+    "need": true,
+    "grade": "91.4% A-",
+    "groups": [],
+    "rows": []
+   }
+  },
+  "a filter shows what it finds without another press, and a course's line stays about the whole course": {
+   "holds": true,
+   "seen": [
+    {
+     "course": "BIO 201",
+     "under": "",
+     "open": true,
+     "says": "1 overdue · 3 to do · 3 new grades",
+     "need": true,
+     "grade": "91.4% A-",
+     "groups": [
+      "Done 3 (open)"
+     ],
+     "rows": [
+      "Lab report 2",
+      "Midterm bubble",
+      "Midterm 1"
+     ]
+    },
+    {
+     "course": "ENGL 110",
+     "under": "",
+     "open": false,
+     "says": "1 to do · next Sun 23:59",
+     "need": false,
+     "grade": "88.0% B+",
+     "groups": [],
+     "rows": []
+    },
+    {
+     "course": "MATH 240",
+     "under": "",
+     "open": true,
+     "says": "2 to do · 4 new grades",
+     "need": false,
+     "grade": "92.7%Noir’s estimate",
+     "groups": [
+      "Done 4 (open)"
+     ],
+     "rows": [
+      "Problem set 8",
+      "Problem set 8",
+      "Midterm 1",
+      "Midterm 2"
+     ]
+    }
+   ]
+  },
+  "a row pressed opens that thing, and the list stays as it was": {
+   "holds": true,
+   "seen": {
+    "open": "Problem set 9",
+    "rows": 7
+   }
+  },
+  "Home says the grade Noir worked out as its estimate, and the site's own totals as they were": {
+   "holds": true,
+   "seen": {
+    "stand": [
+     "BIO 20191.4%A-",
+     "ENGL 11088.0%B+",
+     "MATH 240Noir’s estimate92.7%",
+     "Problem set 8MATH 2409 / 10",
+     "Problem set 8MATH 24019 / 20",
+     "Lab report 2BIO 20118 / 20",
+     "Midterm bubbleBIO 20144 / 50"
+    ],
+    "goes": [
+     "MATH 240Noir’s estimate92.7%"
+    ]
+   }
+  },
+  "the course's page says the syllabus lists two ways, which one is the higher, and what the other gives": {
+   "holds": true,
+   "seen": {
+    "grade": "Noir’s estimate92.7%",
+    "top": [
+     "From 2 scores, by the syllabus's Grading scheme 2, the higher of its 2, with 1 score from Gradescope. A rule only your instructor keeps is not in it."
+    ],
+    "schemes": "Your syllabus lists 2 ways to work the grade out, and the higher one counts. So far that is Grading scheme 2: 92.7%. Grading scheme 1 would give 89.9%."
+   }
+  },
+  "a part of which only the best score counts says so, and the score left out is listed as not counted": {
+   "holds": true,
+   "seen": {
+    "parts": [
+     "Problem sets40%95.0%19 / 20 · 1 score from Canvas",
+     "Best midterm20%88.0%88 / 100 · 1 score from Gradescope · only the best counts",
+     "Final40%no score yet"
+    ],
+    "dropped": [
+     "Midterm 1Gradescope78 / 100not countedMove it to another partProblem setsBest midtermFinal"
+    ],
+    "scores": [
+     "Problem set 8Canvas19 / 20Gradescope shows 9 / 10",
+     "Midterm 1Gradescope78 / 100not countedMove it to another partProblem setsBest midtermFinal",
+     "Midterm 2Gradescope88 / 100Move it to another partProblem setsBest midtermFinal"
+    ]
+   }
+  },
+  "a score of a part the site keeps itself is not added, the site's own total stands, and one line says so": {
+   "holds": true,
+   "seen": {
+    "grade": "Your grade so far91.4% A-",
+    "held": "1 score at Gradescope is not added: Canvas keeps that part's scores itself, so this is a mark it already has. Show them",
+    "parts": [
+     "Labs30%90.0%18 / 20 · 1 score from Canvas",
+     "Quizzes20%no score yet",
+     "Exams50%88.0%44 / 50 · 1 score from Canvas"
+    ],
+    "scores": []
+   }
+  },
+  "it is shown at a press, with the way to say it is a mark the site lacks": {
+   "holds": true,
+   "seen": [
+    "Midterm 1Gradescope41.5 / 50Which part is it in?LabsQuizzesExams"
+   ]
+  },
+  "in a smaller window nothing runs off the side and a row is still one line": {
+   "holds": true,
+   "seen": {
+    "1100x760": true,
+    "720x640": true
+   }
+  },
+  "no error on the page, and nothing was opened in a browser": {
+   "holds": true,
+   "seen": {
+    "links": [],
+    "errors": []
+   }
+  }
+ },
+ "seen": {
+  "first": {
+   "route": "coursework",
+   "folds": [
+    {
+     "course": "BIO 201",
+     "under": "",
+     "open": true,
+     "says": "1 overdue · 3 to do · 3 new grades",
+     "need": true,
+     "grade": "91.4% A-",
+     "groups": [
+      "To do 3 (open)",
+      "Done 4"
+     ],
+     "rows": [
+      "Lab report 3",
+      "Pre-lab questions 4",
+      "Quiz 6"
+     ]
+    },
+    {
+     "course": "ENGL 110",
+     "under": "",
+     "open": true,
+     "says": "1 to do · next Sun 23:59",
+     "need": false,
+     "grade": "88.0% B+",
+     "groups": [
+      "To do 1 (open)",
+      "Done 1"
+     ],
+     "rows": [
+      "Essay draft"
+     ]
+    },
+    {
+     "course": "MATH 240",
+     "under": "",
+     "open": true,
+     "says": "2 to do · 4 new grades",
+     "need": false,
+     "grade": "92.7%Noir’s estimate",
+     "groups": [
+      "To do 2 (open)",
+      "Done 4"
+     ],
+     "rows": [
+      "Problem set 9",
+      "Problem set 10"
+     ]
+    },
+    {
+     "course": "CHEM 238",
+     "under": "Spring 2027coming up",
+     "open": true,
+     "says": "1 to do · next Thu 14 Jan",
+     "need": false,
+     "grade": "",
+     "groups": [
+      "To do 1 (open)"
+     ],
+     "rows": [
+      "Introduction survey"
+     ]
+    }
+   ],
+   "rows": 7,
+   "tallest": 34,
+   "needs": [
+    "Lab report 3"
+   ],
+   "listed": 16,
+   "chips": [
+    "All",
+    "To hand in",
+    "Exams",
+    "Grades"
+   ],
+   "term": "Fall 2026",
+   "heads": [
+    "Spring 2027coming up"
+   ],
+   "scrolls": false,
+   "open": "Lab report 3",
+   "stand": [],
+   "goes": [],
+   "title": "",
+   "grade": "",
+   "top": [],
+   "schemes": "",
+   "parts": [],
+   "scores": [],
+   "dropped": [],
+   "held": "",
+   "quiet": [],
+   "errors": [],
+   "wide": false,
+   "size": [
+    1828,
+    956
+   ]
+  },
+  "done opened": {
+   "route": "coursework",
+   "folds": [
+    {
+     "course": "BIO 201",
+     "under": "",
+     "open": true,
+     "says": "1 overdue · 3 to do · 3 new grades",
+     "need": true,
+     "grade": "91.4% A-",
+     "groups": [
+      "To do 3 (open)",
+      "Done 4 (open)"
+     ],
+     "rows": [
+      "Lab report 3",
+      "Pre-lab questions 4",
+      "Quiz 6",
+      "Field notes",
+      "Lab report 2",
+      "Midterm bubble",
+      "Midterm 1"
+     ]
+    },
+    {
+     "course": "ENGL 110",
+     "under": "",
+     "open": true,
+     "says": "1 to do · next Sun 23:59",
+     "need": false,
+     "grade": "88.0% B+",
+     "groups": [
+      "To do 1 (open)",
+      "Done 1"
+     ],
+     "rows": [
+      "Essay draft"
+     ]
+    },
+    {
+     "course": "MATH 240",
+     "under": "",
+     "open": true,
+     "says": "2 to do · 4 new grades",
+     "need": false,
+     "grade": "92.7%Noir’s estimate",
+     "groups": [
+      "To do 2 (open)",
+      "Done 4"
+     ],
+     "rows": [
+      "Problem set 9",
+      "Problem set 10"
+     ]
+    },
+    {
+     "course": "CHEM 238",
+     "under": "Spring 2027coming up",
+     "open": true,
+     "says": "1 to do · next Thu 14 Jan",
+     "need": false,
+     "grade": "",
+     "groups": [
+      "To do 1 (open)"
+     ],
+     "rows": [
+      "Introduction survey"
+     ]
+    }
+   ],
+   "rows": 11,
+   "tallest": 34,
+   "needs": [
+    "Lab report 3"
+   ],
+   "listed": 16,
+   "chips": [
+    "All",
+    "To hand in",
+    "Exams",
+    "Grades"
+   ],
+   "term": "Fall 2026",
+   "heads": [
+    "Spring 2027coming up"
+   ],
+   "scrolls": false,
+   "open": "Lab report 3",
+   "stand": [],
+   "goes": [],
+   "title": "",
+   "grade": "",
+   "top": [],
+   "schemes": "",
+   "parts": [],
+   "scores": [],
+   "dropped": [],
+   "held": "",
+   "quiet": [],
+   "errors": [],
+   "wide": false,
+   "size": [
+    1828,
+    956
+   ]
+  },
+  "done shut": {
+   "route": "coursework",
+   "folds": [
+    {
+     "course": "BIO 201",
+     "under": "",
+     "open": true,
+     "says": "1 overdue · 3 to do · 3 new grades",
+     "need": true,
+     "grade": "91.4% A-",
+     "groups": [
+      "To do 3 (open)",
+      "Done 4"
+     ],
+     "rows": [
+      "Lab report 3",
+      "Pre-lab questions 4",
+      "Quiz 6"
+     ]
+    },
+    {
+     "course": "ENGL 110",
+     "under": "",
+     "open": true,
+     "says": "1 to do · next Sun 23:59",
+     "need": false,
+     "grade": "88.0% B+",
+     "groups": [
+      "To do 1 (open)",
+      "Done 1"
+     ],
+     "rows": [
+      "Essay draft"
+     ]
+    },
+    {
+     "course": "MATH 240",
+     "under": "",
+     "open": true,
+     "says": "2 to do · 4 new grades",
+     "need": false,
+     "grade": "92.7%Noir’s estimate",
+     "groups": [
+      "To do 2 (open)",
+      "Done 4"
+     ],
+     "rows": [
+      "Problem set 9",
+      "Problem set 10"
+     ]
+    },
+    {
+     "course": "CHEM 238",
+     "under": "Spring 2027coming up",
+     "open": true,
+     "says": "1 to do · next Thu 14 Jan",
+     "need": false,
+     "grade": "",
+     "groups": [
+      "To do 1 (open)"
+     ],
+     "rows": [
+      "Introduction survey"
+     ]
+    }
+   ],
+   "rows": 7,
+   "tallest": 34,
+   "needs": [
+    "Lab report 3"
+   ],
+   "listed": 16,
+   "chips": [
+    "All",
+    "To hand in",
+    "Exams",
+    "Grades"
+   ],
+   "term": "Fall 2026",
+   "heads": [
+    "Spring 2027coming up"
+   ],
+   "scrolls": false,
+   "open": "Lab report 3",
+   "stand": [],
+   "goes": [],
+   "title": "",
+   "grade": "",
+   "top": [],
+   "schemes": "",
+   "parts": [],
+   "scores": [],
+   "dropped": [],
+   "held": "",
+   "quiet": [],
+   "errors": [],
+   "wide": false,
+   "size": [
+    1828,
+    956
+   ]
+  },
+  "folded": {
+   "route": "coursework",
+   "folds": [
+    {
+     "course": "BIO 201",
+     "under": "",
+     "open": false,
+     "says": "1 overdue · 3 to do · 3 new grades",
+     "need": true,
+     "grade": "91.4% A-",
+     "groups": [],
+     "rows": []
+    },
+    {
+     "course": "ENGL 110",
+     "under": "",
+     "open": true,
+     "says": "1 to do · next Sun 23:59",
+     "need": false,
+     "grade": "88.0% B+",
+     "groups": [
+      "To do 1 (open)",
+      "Done 1"
+     ],
+     "rows": [
+      "Essay draft"
+     ]
+    },
+    {
+     "course": "MATH 240",
+     "under": "",
+     "open": true,
+     "says": "2 to do · 4 new grades",
+     "need": false,
+     "grade": "92.7%Noir’s estimate",
+     "groups": [
+      "To do 2 (open)",
+      "Done 4"
+     ],
+     "rows": [
+      "Problem set 9",
+      "Problem set 10"
+     ]
+    },
+    {
+     "course": "CHEM 238",
+     "under": "Spring 2027coming up",
+     "open": true,
+     "says": "1 to do · next Thu 14 Jan",
+     "need": false,
+     "grade": "",
+     "groups": [
+      "To do 1 (open)"
+     ],
+     "rows": [
+      "Introduction survey"
+     ]
+    }
+   ],
+   "rows": 4,
+   "tallest": 34,
+   "needs": [],
+   "listed": 16,
+   "chips": [
+    "All",
+    "To hand in",
+    "Exams",
+    "Grades"
+   ],
+   "term": "Fall 2026",
+   "heads": [
+    "Spring 2027coming up"
+   ],
+   "scrolls": false,
+   "open": "Lab report 3",
+   "stand": [],
+   "goes": [],
+   "title": "",
+   "grade": "",
+   "top": [],
+   "schemes": "",
+   "parts": [],
+   "scores": [],
+   "dropped": [],
+   "held": "",
+   "quiet": [],
+   "errors": [],
+   "wide": false,
+   "size": [
+    1828,
+    956
+   ]
+  },
+  "back again": {
+   "route": "coursework",
+   "folds": [
+    {
+     "course": "BIO 201",
+     "under": "",
+     "open": false,
+     "says": "1 overdue · 3 to do · 3 new grades",
+     "need": true,
+     "grade": "91.4% A-",
+     "groups": [],
+     "rows": []
+    },
+    {
+     "course": "ENGL 110",
+     "under": "",
+     "open": true,
+     "says": "1 to do · next Sun 23:59",
+     "need": false,
+     "grade": "88.0% B+",
+     "groups": [
+      "To do 1 (open)",
+      "Done 1"
+     ],
+     "rows": [
+      "Essay draft"
+     ]
+    },
+    {
+     "course": "MATH 240",
+     "under": "",
+     "open": true,
+     "says": "2 to do · 4 new grades",
+     "need": false,
+     "grade": "92.7%Noir’s estimate",
+     "groups": [
+      "To do 2 (open)",
+      "Done 4"
+     ],
+     "rows": [
+      "Problem set 9",
+      "Problem set 10"
+     ]
+    },
+    {
+     "course": "CHEM 238",
+     "under": "Spring 2027coming up",
+     "open": true,
+     "says": "1 to do · next Thu 14 Jan",
+     "need": false,
+     "grade": "",
+     "groups": [
+      "To do 1 (open)"
+     ],
+     "rows": [
+      "Introduction survey"
+     ]
+    }
+   ],
+   "rows": 4,
+   "tallest": 34,
+   "needs": [],
+   "listed": 16,
+   "chips": [
+    "All",
+    "To hand in",
+    "Exams",
+    "Grades"
+   ],
+   "term": "Fall 2026",
+   "heads": [
+    "Spring 2027coming up"
+   ],
+   "scrolls": false,
+   "open": "Lab report 3",
+   "stand": [],
+   "goes": [],
+   "title": "",
+   "grade": "",
+   "top": [],
+   "schemes": "",
+   "parts": [],
+   "scores": [],
+   "dropped": [],
+   "held": "",
+   "quiet": [],
+   "errors": [],
+   "wide": false,
+   "size": [
+    1828,
+    956
+   ]
+  },
+  "grades": {
+   "route": "coursework",
+   "folds": [
+    {
+     "course": "BIO 201",
+     "under": "",
+     "open": true,
+     "says": "1 overdue · 3 to do · 3 new grades",
+     "need": true,
+     "grade": "91.4% A-",
+     "groups": [
+      "Done 3 (open)"
+     ],
+     "rows": [
+      "Lab report 2",
+      "Midterm bubble",
+      "Midterm 1"
+     ]
+    },
+    {
+     "course": "ENGL 110",
+     "under": "",
+     "open": false,
+     "says": "1 to do · next Sun 23:59",
+     "need": false,
+     "grade": "88.0% B+",
+     "groups": [],
+     "rows": []
+    },
+    {
+     "course": "MATH 240",
+     "under": "",
+     "open": true,
+     "says": "2 to do · 4 new grades",
+     "need": false,
+     "grade": "92.7%Noir’s estimate",
+     "groups": [
+      "Done 4 (open)"
+     ],
+     "rows": [
+      "Problem set 8",
+      "Problem set 8",
+      "Midterm 1",
+      "Midterm 2"
+     ]
+    }
+   ],
+   "rows": 7,
+   "tallest": 34,
+   "needs": [],
+   "listed": 16,
+   "chips": [
+    "All",
+    "To hand in",
+    "Exams",
+    "Grades"
+   ],
+   "term": "Fall 2026",
+   "heads": [],
+   "scrolls": false,
+   "open": "Problem set 8",
+   "stand": [],
+   "goes": [],
+   "title": "",
+   "grade": "",
+   "top": [],
+   "schemes": "",
+   "parts": [],
+   "scores": [],
+   "dropped": [],
+   "held": "",
+   "quiet": [],
+   "errors": [],
+   "wide": false,
+   "size": [
+    1828,
+    956
+   ]
+  },
+  "opened": {
+   "route": "coursework",
+   "folds": [
+    {
+     "course": "BIO 201",
+     "under": "",
+     "open": true,
+     "says": "1 overdue · 3 to do · 3 new grades",
+     "need": true,
+     "grade": "91.4% A-",
+     "groups": [
+      "To do 3 (open)",
+      "Done 4"
+     ],
+     "rows": [
+      "Lab report 3",
+      "Pre-lab questions 4",
+      "Quiz 6"
+     ]
+    },
+    {
+     "course": "ENGL 110",
+     "under": "",
+     "open": true,
+     "says": "1 to do · next Sun 23:59",
+     "need": false,
+     "grade": "88.0% B+",
+     "groups": [
+      "To do 1 (open)",
+      "Done 1"
+     ],
+     "rows": [
+      "Essay draft"
+     ]
+    },
+    {
+     "course": "MATH 240",
+     "under": "",
+     "open": true,
+     "says": "2 to do · 4 new grades",
+     "need": false,
+     "grade": "92.7%Noir’s estimate",
+     "groups": [
+      "To do 2 (open)",
+      "Done 4"
+     ],
+     "rows": [
+      "Problem set 9",
+      "Problem set 10"
+     ]
+    },
+    {
+     "course": "CHEM 238",
+     "under": "Spring 2027coming up",
+     "open": true,
+     "says": "1 to do · next Thu 14 Jan",
+     "need": false,
+     "grade": "",
+     "groups": [
+      "To do 1 (open)"
+     ],
+     "rows": [
+      "Introduction survey"
+     ]
+    }
+   ],
+   "rows": 7,
+   "tallest": 34,
+   "needs": [
+    "Lab report 3"
+   ],
+   "listed": 16,
+   "chips": [
+    "All",
+    "To hand in",
+    "Exams",
+    "Grades"
+   ],
+   "term": "Fall 2026",
+   "heads": [
+    "Spring 2027coming up"
+   ],
+   "scrolls": false,
+   "open": "Problem set 9",
+   "stand": [],
+   "goes": [],
+   "title": "",
+   "grade": "",
+   "top": [],
+   "schemes": "",
+   "parts": [],
+   "scores": [],
+   "dropped": [],
+   "held": "",
+   "quiet": [],
+   "errors": [],
+   "wide": false,
+   "size": [
+    1828,
+    956
+   ]
+  },
+  "home": {
+   "route": "home",
+   "folds": [],
+   "rows": 0,
+   "tallest": 0,
+   "needs": [],
+   "listed": 16,
+   "chips": [],
+   "term": "",
+   "heads": [],
+   "scrolls": null,
+   "open": "",
+   "stand": [
+    "BIO 20191.4%A-",
+    "ENGL 11088.0%B+",
+    "MATH 240Noir’s estimate92.7%",
+    "Problem set 8MATH 2409 / 10",
+    "Problem set 8MATH 24019 / 20",
+    "Lab report 2BIO 20118 / 20",
+    "Midterm bubbleBIO 20144 / 50"
+   ],
+   "goes": [
+    "MATH 240Noir’s estimate92.7%"
+   ],
+   "title": "",
+   "grade": "",
+   "top": [],
+   "schemes": "",
+   "parts": [],
+   "scores": [],
+   "dropped": [],
+   "held": "",
+   "quiet": [],
+   "errors": [],
+   "wide": false,
+   "size": [
+    1828,
+    956
+   ]
+  },
+  "two ways": {
+   "route": "coursework",
+   "folds": [
+    {
+     "course": "BIO 201",
+     "under": "",
+     "open": true,
+     "says": "1 overdue · 3 to do · 3 new grades",
+     "need": true,
+     "grade": "91.4% A-",
+     "groups": [
+      "To do 3 (open)",
+      "Done 4"
+     ],
+     "rows": [
+      "Lab report 3",
+      "Pre-lab questions 4",
+      "Quiz 6"
+     ]
+    },
+    {
+     "course": "ENGL 110",
+     "under": "",
+     "open": true,
+     "says": "1 to do · next Sun 23:59",
+     "need": false,
+     "grade": "88.0% B+",
+     "groups": [
+      "To do 1 (open)",
+      "Done 1"
+     ],
+     "rows": [
+      "Essay draft"
+     ]
+    },
+    {
+     "course": "MATH 240",
+     "under": "",
+     "open": true,
+     "says": "2 to do · 4 new grades",
+     "need": false,
+     "grade": "92.7%Noir’s estimate",
+     "groups": [
+      "To do 2 (open)",
+      "Done 4"
+     ],
+     "rows": [
+      "Problem set 9",
+      "Problem set 10"
+     ]
+    },
+    {
+     "course": "CHEM 238",
+     "under": "Spring 2027coming up",
+     "open": true,
+     "says": "1 to do · next Thu 14 Jan",
+     "need": false,
+     "grade": "",
+     "groups": [
+      "To do 1 (open)"
+     ],
+     "rows": [
+      "Introduction survey"
+     ]
+    }
+   ],
+   "rows": 7,
+   "tallest": 34,
+   "needs": [
+    "Lab report 3"
+   ],
+   "listed": 16,
+   "chips": [
+    "All",
+    "To hand in",
+    "Exams",
+    "Grades"
+   ],
+   "term": "Fall 2026",
+   "heads": [
+    "Spring 2027coming up"
+   ],
+   "scrolls": false,
+   "open": "Calculus II",
+   "stand": [],
+   "goes": [],
+   "title": "Calculus II",
+   "grade": "Noir’s estimate92.7%",
+   "top": [
+    "From 2 scores, by the syllabus's Grading scheme 2, the higher of its 2, with 1 score from Gradescope. A rule only your instructor keeps is not in it."
+   ],
+   "schemes": "Your syllabus lists 2 ways to work the grade out, and the higher one counts. So far that is Grading scheme 2: 92.7%. Grading scheme 1 would give 89.9%.",
+   "parts": [
+    "Problem sets40%95.0%19 / 20 · 1 score from Canvas",
+    "Best midterm20%88.0%88 / 100 · 1 score from Gradescope · only the best counts",
+    "Final40%no score yet"
+   ],
+   "scores": [
+    "Problem set 8Canvas19 / 20Gradescope shows 9 / 10",
+    "Midterm 1Gradescope78 / 100not countedMove it to another partProblem setsBest midtermFinal",
+    "Midterm 2Gradescope88 / 100Move it to another partProblem setsBest midtermFinal"
+   ],
+   "dropped": [
+    "Midterm 1Gradescope78 / 100not countedMove it to another partProblem setsBest midtermFinal"
+   ],
+   "held": "",
+   "quiet": [
+    "Its menu at Canvas: Home, Syllabus, Assignments, Grades, Modules.",
+    "Its work is handed in: 2 pieces at Canvas.",
+    "As Canvas shows it, read 21:24."
+   ],
+   "errors": [],
+   "wide": false,
+   "size": [
+    1828,
+    956
+   ]
+  },
+  "held": {
+   "route": "coursework",
+   "folds": [
+    {
+     "course": "BIO 201",
+     "under": "",
+     "open": true,
+     "says": "1 overdue · 3 to do · 3 new grades",
+     "need": true,
+     "grade": "91.4% A-",
+     "groups": [
+      "To do 3 (open)",
+      "Done 4"
+     ],
+     "rows": [
+      "Lab report 3",
+      "Pre-lab questions 4",
+      "Quiz 6"
+     ]
+    },
+    {
+     "course": "ENGL 110",
+     "under": "",
+     "open": true,
+     "says": "1 to do · next Sun 23:59",
+     "need": false,
+     "grade": "88.0% B+",
+     "groups": [
+      "To do 1 (open)",
+      "Done 1"
+     ],
+     "rows": [
+      "Essay draft"
+     ]
+    },
+    {
+     "course": "MATH 240",
+     "under": "",
+     "open": true,
+     "says": "2 to do · 4 new grades",
+     "need": false,
+     "grade": "92.7%Noir’s estimate",
+     "groups": [
+      "To do 2 (open)",
+      "Done 4"
+     ],
+     "rows": [
+      "Problem set 9",
+      "Problem set 10"
+     ]
+    },
+    {
+     "course": "CHEM 238",
+     "under": "Spring 2027coming up",
+     "open": true,
+     "says": "1 to do · next Thu 14 Jan",
+     "need": false,
+     "grade": "",
+     "groups": [
+      "To do 1 (open)"
+     ],
+     "rows": [
+      "Introduction survey"
+     ]
+    }
+   ],
+   "rows": 7,
+   "tallest": 34,
+   "needs": [
+    "Lab report 3"
+   ],
+   "listed": 16,
+   "chips": [
+    "All",
+    "To hand in",
+    "Exams",
+    "Grades"
+   ],
+   "term": "Fall 2026",
+   "heads": [
+    "Spring 2027coming up"
+   ],
+   "scrolls": false,
+   "open": "Introductory Biology",
+   "stand": [],
+   "goes": [],
+   "title": "Introductory Biology",
+   "grade": "Your grade so far91.4% A-",
+   "top": [],
+   "schemes": "",
+   "parts": [
+    "Labs30%90.0%18 / 20 · 1 score from Canvas",
+    "Quizzes20%no score yet",
+    "Exams50%88.0%44 / 50 · 1 score from Canvas"
+   ],
+   "scores": [],
+   "dropped": [],
+   "held": "1 score at Gradescope is not added: Canvas keeps that part's scores itself, so this is a mark it already has. Show them",
+   "quiet": [
+    "By Canvas's own weights.",
+    "1 score at Gradescope is not added: Canvas keeps that part's scores itself, so this is a mark it already has. Show them",
+    "Every score counted here is in Canvas's own total, which stands.",
+    "Its menu at Canvas: Home, Syllabus, Assignments, Grades, Modules.",
+    "Its work is handed in: 3 pieces at Canvas and 1 piece nowhere online (on paper, or in class).",
+    "As Canvas shows it, read 21:24."
+   ],
+   "errors": [],
+   "wide": false,
+   "size": [
+    1828,
+    956
+   ]
+  },
+  "held shown": {
+   "route": "coursework",
+   "folds": [
+    {
+     "course": "BIO 201",
+     "under": "",
+     "open": true,
+     "says": "1 overdue · 3 to do · 3 new grades",
+     "need": true,
+     "grade": "91.4% A-",
+     "groups": [
+      "To do 3 (open)",
+      "Done 4"
+     ],
+     "rows": [
+      "Lab report 3",
+      "Pre-lab questions 4",
+      "Quiz 6"
+     ]
+    },
+    {
+     "course": "ENGL 110",
+     "under": "",
+     "open": true,
+     "says": "1 to do · next Sun 23:59",
+     "need": false,
+     "grade": "88.0% B+",
+     "groups": [
+      "To do 1 (open)",
+      "Done 1"
+     ],
+     "rows": [
+      "Essay draft"
+     ]
+    },
+    {
+     "course": "MATH 240",
+     "under": "",
+     "open": true,
+     "says": "2 to do · 4 new grades",
+     "need": false,
+     "grade": "92.7%Noir’s estimate",
+     "groups": [
+      "To do 2 (open)",
+      "Done 4"
+     ],
+     "rows": [
+      "Problem set 9",
+      "Problem set 10"
+     ]
+    },
+    {
+     "course": "CHEM 238",
+     "under": "Spring 2027coming up",
+     "open": true,
+     "says": "1 to do · next Thu 14 Jan",
+     "need": false,
+     "grade": "",
+     "groups": [
+      "To do 1 (open)"
+     ],
+     "rows": [
+      "Introduction survey"
+     ]
+    }
+   ],
+   "rows": 7,
+   "tallest": 34,
+   "needs": [
+    "Lab report 3"
+   ],
+   "listed": 16,
+   "chips": [
+    "All",
+    "To hand in",
+    "Exams",
+    "Grades"
+   ],
+   "term": "Fall 2026",
+   "heads": [
+    "Spring 2027coming up"
+   ],
+   "scrolls": false,
+   "open": "Introductory Biology",
+   "stand": [],
+   "goes": [],
+   "title": "Introductory Biology",
+   "grade": "Your grade so far91.4% A-",
+   "top": [],
+   "schemes": "",
+   "parts": [
+    "Labs30%90.0%18 / 20 · 1 score from Canvas",
+    "Quizzes20%no score yet",
+    "Exams50%88.0%44 / 50 · 1 score from Canvas"
+   ],
+   "scores": [
+    "Midterm 1Gradescope41.5 / 50Which part is it in?LabsQuizzesExams"
+   ],
+   "dropped": [],
+   "held": "1 score at Gradescope is not added: Canvas keeps that part's scores itself, so this is a mark it already has. Hide themMidterm 1Gradescope41.5 / 50Which part is it in?LabsQuizzesExams",
+   "quiet": [
+    "By Canvas's own weights.",
+    "1 score at Gradescope is not added: Canvas keeps that part's scores itself, so this is a mark it already has. Hide them",
+    "Every score counted here is in Canvas's own total, which stands.",
+    "Its menu at Canvas: Home, Syllabus, Assignments, Grades, Modules.",
+    "Its work is handed in: 3 pieces at Canvas and 1 piece nowhere online (on paper, or in class).",
+    "As Canvas shows it, read 21:24."
+   ],
+   "errors": [],
+   "wide": false,
+   "size": [
+    1828,
+    956
+   ]
+  },
+  "sizes 1100x760": {
+   "route": "coursework",
+   "folds": [
+    {
+     "course": "BIO 201",
+     "under": "",
+     "open": true,
+     "says": "1 overdue · 3 to do · 3 new grades",
+     "need": true,
+     "grade": "91.4% A-",
+     "groups": [
+      "To do 3 (open)",
+      "Done 4"
+     ],
+     "rows": [
+      "Lab report 3",
+      "Pre-lab questions 4",
+      "Quiz 6"
+     ]
+    },
+    {
+     "course": "ENGL 110",
+     "under": "",
+     "open": true,
+     "says": "1 to do · next Sun 23:59",
+     "need": false,
+     "grade": "88.0% B+",
+     "groups": [
+      "To do 1 (open)",
+      "Done 1"
+     ],
+     "rows": [
+      "Essay draft"
+     ]
+    },
+    {
+     "course": "MATH 240",
+     "under": "",
+     "open": true,
+     "says": "2 to do · 4 new grades",
+     "need": false,
+     "grade": "92.7%Noir’s estimate",
+     "groups": [
+      "To do 2 (open)",
+      "Done 4"
+     ],
+     "rows": [
+      "Problem set 9",
+      "Problem set 10"
+     ]
+    },
+    {
+     "course": "CHEM 238",
+     "under": "Spring 2027coming up",
+     "open": true,
+     "says": "1 to do · next Thu 14 Jan",
+     "need": false,
+     "grade": "",
+     "groups": [
+      "To do 1 (open)"
+     ],
+     "rows": [
+      "Introduction survey"
+     ]
+    }
+   ],
+   "rows": 7,
+   "tallest": 34,
+   "needs": [
+    "Lab report 3"
+   ],
+   "listed": 16,
+   "chips": [
+    "All",
+    "To hand in",
+    "Exams",
+    "Grades"
+   ],
+   "term": "Fall 2026",
+   "heads": [
+    "Spring 2027coming up"
+   ],
+   "scrolls": false,
+   "open": "Introductory Biology",
+   "stand": [],
+   "goes": [],
+   "title": "Introductory Biology",
+   "grade": "Your grade so far91.4% A-",
+   "top": [],
+   "schemes": "",
+   "parts": [
+    "Labs30%90.0%18 / 20 · 1 score from Canvas",
+    "Quizzes20%no score yet",
+    "Exams50%88.0%44 / 50 · 1 score from Canvas"
+   ],
+   "scores": [],
+   "dropped": [],
+   "held": "1 score at Gradescope is not added: Canvas keeps that part's scores itself, so this is a mark it already has. Show them",
+   "quiet": [
+    "By Canvas's own weights.",
+    "1 score at Gradescope is not added: Canvas keeps that part's scores itself, so this is a mark it already has. Show them",
+    "Every score counted here is in Canvas's own total, which stands.",
+    "Its menu at Canvas: Home, Syllabus, Assignments, Grades, Modules.",
+    "Its work is handed in: 3 pieces at Canvas and 1 piece nowhere online (on paper, or in class).",
+    "As Canvas shows it, read 21:24."
+   ],
+   "errors": [],
+   "wide": false,
+   "size": [
+    1086,
+    723
+   ]
+  },
+  "sizes 720x640": {
+   "route": "coursework",
+   "folds": [
+    {
+     "course": "BIO 201",
+     "under": "",
+     "open": true,
+     "says": "1 overdue · 3 to do · 3 new grades",
+     "need": true,
+     "grade": "91.4% A-",
+     "groups": [
+      "To do 3 (open)",
+      "Done 4"
+     ],
+     "rows": [
+      "Lab report 3",
+      "Pre-lab questions 4",
+      "Quiz 6"
+     ]
+    },
+    {
+     "course": "ENGL 110",
+     "under": "",
+     "open": true,
+     "says": "1 to do · next Sun 23:59",
+     "need": false,
+     "grade": "88.0% B+",
+     "groups": [
+      "To do 1 (open)",
+      "Done 1"
+     ],
+     "rows": [
+      "Essay draft"
+     ]
+    },
+    {
+     "course": "MATH 240",
+     "under": "",
+     "open": true,
+     "says": "2 to do · 4 new grades",
+     "need": false,
+     "grade": "92.7%Noir’s estimate",
+     "groups": [
+      "To do 2 (open)",
+      "Done 4"
+     ],
+     "rows": [
+      "Problem set 9",
+      "Problem set 10"
+     ]
+    },
+    {
+     "course": "CHEM 238",
+     "under": "Spring 2027coming up",
+     "open": true,
+     "says": "1 to do · next Thu 14 Jan",
+     "need": false,
+     "grade": "",
+     "groups": [
+      "To do 1 (open)"
+     ],
+     "rows": [
+      "Introduction survey"
+     ]
+    }
+   ],
+   "rows": 7,
+   "tallest": 34,
+   "needs": [
+    "Lab report 3"
+   ],
+   "listed": 16,
+   "chips": [
+    "All",
+    "To hand in",
+    "Exams",
+    "Grades"
+   ],
+   "term": "Fall 2026",
+   "heads": [
+    "Spring 2027coming up"
+   ],
+   "scrolls": false,
+   "open": "Introductory Biology",
+   "stand": [],
+   "goes": [],
+   "title": "Introductory Biology",
+   "grade": "Your grade so far91.4% A-",
+   "top": [],
+   "schemes": "",
+   "parts": [
+    "Labs30%90.0%18 / 20 · 1 score from Canvas",
+    "Quizzes20%no score yet",
+    "Exams50%88.0%44 / 50 · 1 score from Canvas"
+   ],
+   "scores": [],
+   "dropped": [],
+   "held": "1 score at Gradescope is not added: Canvas keeps that part's scores itself, so this is a mark it already has. Show them",
+   "quiet": [
+    "By Canvas's own weights.",
+    "1 score at Gradescope is not added: Canvas keeps that part's scores itself, so this is a mark it already has. Show them",
+    "Every score counted here is in Canvas's own total, which stands.",
+    "Its menu at Canvas: Home, Syllabus, Assignments, Grades, Modules.",
+    "Its work is handed in: 3 pieces at Canvas and 1 piece nowhere online (on paper, or in class).",
+    "As Canvas shows it, read 21:24."
+   ],
+   "errors": [],
+   "wide": false,
+   "size": [
+    706,
+    603
+   ]
+  }
+ },
+ "ran to its end": true,
+ "every check holds": true
+}

@@ -1,0 +1,46 @@
+caught  tabs are not forgotten before the setting is made
+caught  a page still loading is asked from
+caught  a page of nowhere is asked from
+caught  a 429 is not slow
+caught  a list that mentions a captcha stops it
+caught  a server's trouble is not unreached
+caught  a list that is no list is taken
+caught  a course restricted by its dates is read
+caught  a stop at a course's work goes on
+caught  a stop at a course's materials goes on
+caught  someone the site doesn't name is signed in
+caught  a quiz by how it is handed in is not said
+caught  a file at the site itself is refused
+MISSED  an empty file is kept
+caught  a stop while a file is asked for goes on
+caught  a file that did not load is kept
+caught  a file's stream is left open
+caught  any address is opened in the sign-in window
+caught  the setting is taken as made on its word alone
+caught  the card is not told when the window has closed
+caught  a first sign-in that didn't take leaves how it went
+caught  files are asked for after a reading that failed
+caught  a stop while files are fetched goes on
+caught  another browser than the one signed in to is read with
+caught  Noir closing leaves the sign-in window open
+caught  asked about, Noir's browser is not told to read
+caught  a kept link's host is not looked at again when the link changed
+caught  a window open does not start Noir's browser reading
+caught  Noir closing leaves its browser's sign-in window
+caught  what Noir's browser read is not picked up by itself
+caught  checking the sign-in is not said
+MISSED  Sign in again is offered while its window is open
+caught  signed out, the card does not say it needs the sign-in
+caught  a site that will be tried again is said to need the user
+caught  while it reads the card does not say so
+caught  turned away, the card says it reads by itself
+caught  the next reading is promised while signed out
+caught  Read now can be pressed while the sign-in window is open
+caught  a secret's box is filled in from the site
+caught  connected by this way the toast speaks of the user's browser
+caught  a reading by Noir's browser does not ask again what a thing asks
+caught  a reading by Noir's browser does not draw the Assignments page again
+40 of 42 caught
+missed: ['an empty file is kept', 'Sign in again is offered while its window is open']
+not planted (the line isn't there once): []
+every file as it was: True

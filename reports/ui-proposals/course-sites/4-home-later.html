@@ -1,0 +1,11 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><title>Still</title>
+<link rel="stylesheet" href="../../../concierge/ui/workspace/web/noir.css"><link rel="stylesheet" href="still.css"></head><body>
+<aside id="sidebar"></aside><main id="content"></main>
+<div id="layer" hidden></div><div id="toast" hidden></div><div id="ghost" hidden></div>
+<script src="../../../concierge/ui/workspace/web/parts.js"></script><script src="../../../concierge/ui/workspace/web/cast.js"></script><script src="../../../concierge/ui/workspace/web/store.js"></script><script src="../../../concierge/ui/workspace/web/reading.js"></script><script src="../../../concierge/ui/workspace/web/due.js"></script><script src="../../../concierge/ui/workspace/web/kit.js"></script><script src="shared.js"></script><script src="list.js"></script>
+<script>
+side("home");
+home("Tuesday 19 January", "Nothing needs you.", "This week: 3 to hand in.", "Essay 1 outline is due tonight at 23:59, Field memo 1 tomorrow at 23:59, and Problem set 3 on Friday.",
+  [due1("Tue 23:59", "Essay 1 outline", "Essays", "ENGL 110", "Draft checked"), due1("Wed 23:59", "Field memo 1", "Memos", "CIVE 310", "Not handed in"), due1("Fri 22 Jan", "Problem set 3", "Weekly problems", "MATH 240", "Only on its website", "from")],
+  [el("section", "home-news", label("New since yesterday"), news("Problem set 5 was posted", "MATH 240 \u00b7 its website \u00b7 due Fri 5 Feb", "Draft it"), news("Midterm 1 moved to Fri 5 Feb", "MATH 240 \u00b7 its website said Wed 3 Feb before"), news("Problem set 2 was graded", "CIVE 310 \u00b7 Canvas \u00b7 23 / 25"))]);
+</script></body></html>

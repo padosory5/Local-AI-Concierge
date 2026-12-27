@@ -1,0 +1,289 @@
+{
+ "what": "Noir's own helper filling made-up hand-in pages in throwaway browsers, through its real program",
+ "browsers": {
+  "chrome": {
+   "browser": "Chrome/159.0.8154.113",
+   "window": "Noir helper 0.6.0 Connected to Noir on this computer. Open your school's Canvas in this tab, sign in, and press the helper's button again. Pause: do nothing until I switch this off What it does, and what it leaves",
+   "older": {
+    "how": "filled",
+    "box": "<p>I'd keep the <strong>late hours</strong>. About 310 people a night come in after 11.</p><ol start=\"2\"><li>Who lost the Saturday hours?</li></ol>",
+    "shown": true,
+    "strip": "NoirVersion 2 of Site note 2 is in the box below. Read it, then press Submit yourself. Noir can't.Hide",
+    "fired": [
+     "input",
+     "change"
+    ],
+    "ran": 0,
+    "hash": "#submit"
+   },
+   "newer": {
+    "how": "filled",
+    "box": "<p>I'd keep the <strong>late hours</strong>. About 310 people a night come in after 11.</p><ol start=\"2\"><li>Who lost the Saturday hours?</li></ol>",
+    "shown": true,
+    "strip": "NoirVersion 2 of Site note 2 is in the box below. Read it, then press Submit yourself. Noir can't.Hide",
+    "fired": [],
+    "ran": 0,
+    "hash": "#submit"
+   },
+   "left": {
+    "a box with something in it": {
+     "how": "written",
+     "box": "<p>My own start.</p>",
+     "strip": "NoirSomething is written in the box already, so Noir left it alone. Your answer is copied: press Ctrl V where you want it.Hide"
+    },
+    "timed work": {
+     "how": "timed",
+     "box": "",
+     "strip": "NoirThis page has a timer on it. Noir puts nothing into timed work.Hide"
+    },
+    "a page that leads to another assignment": {
+     "how": "other",
+     "box": "",
+     "strip": ""
+    },
+    "somebody else signed in": {
+     "how": "person",
+     "box": "",
+     "strip": "NoirSomeone else is signed in here than in Noir, so Noir puts nothing in.Hide"
+    }
+   },
+   "odd": {
+    "box": "<p>Plain window.ran = 1words</p>",
+    "ran": 0
+   }
+  },
+  "edge": {
+   "browser": "Edg/159.0.4402.78",
+   "window": "Noir helper 0.6.0 Connected to Noir on this computer. Open your school's Canvas in this tab, sign in, and press the helper's button again. Pause: do nothing until I switch this off What it does, and what it leaves",
+   "older": {
+    "how": "filled",
+    "box": "<p>I'd keep the <strong>late hours</strong>. About 310 people a night come in after 11.</p><ol start=\"2\"><li>Who lost the Saturday hours?</li></ol>",
+    "shown": true,
+    "strip": "NoirVersion 2 of Site note 2 is in the box below. Read it, then press Submit yourself. Noir can't.Hide",
+    "fired": [
+     "input",
+     "change"
+    ],
+    "ran": 0,
+    "hash": "#submit"
+   },
+   "newer": {
+    "how": "filled",
+    "box": "<p>I'd keep the <strong>late hours</strong>. About 310 people a night come in after 11.</p><ol start=\"2\"><li>Who lost the Saturday hours?</li></ol>",
+    "shown": true,
+    "strip": "NoirVersion 2 of Site note 2 is in the box below. Read it, then press Submit yourself. Noir can't.Hide",
+    "fired": [],
+    "ran": 0,
+    "hash": "#submit"
+   },
+   "left": {
+    "a box with something in it": {
+     "how": "written",
+     "box": "<p>My own start.</p>",
+     "strip": "NoirSomething is written in the box already, so Noir left it alone. Your answer is copied: press Ctrl V where you want it.Hide"
+    },
+    "timed work": {
+     "how": "timed",
+     "box": "",
+     "strip": "NoirThis page has a timer on it. Noir puts nothing into timed work.Hide"
+    },
+    "a page that leads to another assignment": {
+     "how": "other",
+     "box": "",
+     "strip": ""
+    },
+    "somebody else signed in": {
+     "how": "person",
+     "box": "",
+     "strip": "NoirSomeone else is signed in here than in Noir, so Noir puts nothing in.Hide"
+    }
+   },
+   "odd": {
+    "box": "<p>Plain window.ran = 1words</p>",
+    "ran": 0
+   }
+  }
+ },
+ "checks": [
+  {
+   "browser": "chrome",
+   "check": "let in only to fill, it asks the school nothing",
+   "holds": true
+  },
+  {
+   "browser": "edge",
+   "check": "let in only to fill, it asks the school nothing",
+   "holds": true
+  },
+  {
+   "browser": "chrome",
+   "check": "the older page opens on its box and has the answer in it, formatting kept",
+   "holds": true
+  },
+  {
+   "browser": "chrome",
+   "check": "the page's own editor heard of it",
+   "holds": true
+  },
+  {
+   "browser": "chrome",
+   "check": "the strip says which version it is and that only they press Submit",
+   "holds": true
+  },
+  {
+   "browser": "chrome",
+   "check": "Hide puts the strip away",
+   "holds": true
+  },
+  {
+   "browser": "chrome",
+   "check": "of the school it asked one thing, who is signed in",
+   "holds": true
+  },
+  {
+   "browser": "edge",
+   "check": "the older page opens on its box and has the answer in it, formatting kept",
+   "holds": true
+  },
+  {
+   "browser": "edge",
+   "check": "the page's own editor heard of it",
+   "holds": true
+  },
+  {
+   "browser": "edge",
+   "check": "the strip says which version it is and that only they press Submit",
+   "holds": true
+  },
+  {
+   "browser": "edge",
+   "check": "Hide puts the strip away",
+   "holds": true
+  },
+  {
+   "browser": "edge",
+   "check": "of the school it asked one thing, who is signed in",
+   "holds": true
+  },
+  {
+   "browser": "chrome",
+   "check": "an order is carried out once",
+   "holds": true
+  },
+  {
+   "browser": "edge",
+   "check": "an order is carried out once",
+   "holds": true
+  },
+  {
+   "browser": "chrome",
+   "check": "with no box yet it waits, and says so on the page",
+   "holds": true
+  },
+  {
+   "browser": "edge",
+   "check": "with no box yet it waits, and says so on the page",
+   "holds": true
+  },
+  {
+   "browser": "chrome",
+   "check": "once the student opens the box, the answer goes in, with no editor object to ask",
+   "holds": true
+  },
+  {
+   "browser": "edge",
+   "check": "once the student opens the box, the answer goes in, with no editor object to ask",
+   "holds": true
+  },
+  {
+   "browser": "chrome",
+   "check": "the newer page then saved a draft by itself, as the sheet says it may",
+   "holds": true
+  },
+  {
+   "browser": "edge",
+   "check": "the newer page then saved a draft by itself, as the sheet says it may",
+   "holds": true
+  },
+  {
+   "browser": "chrome",
+   "check": "a box with something in it is left alone",
+   "holds": true
+  },
+  {
+   "browser": "edge",
+   "check": "a box with something in it is left alone",
+   "holds": true
+  },
+  {
+   "browser": "chrome",
+   "check": "timed work is left alone",
+   "holds": true
+  },
+  {
+   "browser": "edge",
+   "check": "timed work is left alone",
+   "holds": true
+  },
+  {
+   "browser": "chrome",
+   "check": "a page that leads to another assignment is left alone",
+   "holds": true
+  },
+  {
+   "browser": "edge",
+   "check": "a page that leads to another assignment is left alone",
+   "holds": true
+  },
+  {
+   "browser": "chrome",
+   "check": "somebody else signed in is left alone",
+   "holds": true
+  },
+  {
+   "browser": "edge",
+   "check": "somebody else signed in is left alone",
+   "holds": true
+  },
+  {
+   "browser": "chrome",
+   "check": "a page with another title gets nothing",
+   "holds": true
+  },
+  {
+   "browser": "edge",
+   "check": "a page with another title gets nothing",
+   "holds": true
+  },
+  {
+   "browser": "chrome",
+   "check": "nothing that runs or styles goes in with the words",
+   "holds": true
+  },
+  {
+   "browser": "chrome",
+   "check": "nothing was submitted anywhere, and nothing but the newer page's own draft was ever sent",
+   "holds": true
+  },
+  {
+   "browser": "chrome",
+   "check": "nothing of the answer is kept in the browser",
+   "holds": true
+  },
+  {
+   "browser": "edge",
+   "check": "nothing that runs or styles goes in with the words",
+   "holds": true
+  },
+  {
+   "browser": "edge",
+   "check": "nothing was submitted anywhere, and nothing but the newer page's own draft was ever sent",
+   "holds": true
+  },
+  {
+   "browser": "edge",
+   "check": "nothing of the answer is kept in the browser",
+   "holds": true
+  }
+ ]
+}

@@ -1,0 +1,522 @@
+{
+ "pictures": {
+  "1-home.png": {
+   "drawn by the window": true,
+   "size": [
+    1800,
+    1125
+   ],
+   "share in the page's own colours": 0.92,
+   "kept": true
+  },
+  "2-the-list.png": {
+   "drawn by the window": true,
+   "size": [
+    1800,
+    1125
+   ],
+   "share in the page's own colours": 0.93,
+   "kept": true
+  },
+  "3-one-space.png": {
+   "drawn by the window": true,
+   "size": [
+    1800,
+    1125
+   ],
+   "share in the page's own colours": 0.13,
+   "kept": true
+  },
+  "4-the-rule.png": {
+   "drawn by the window": true,
+   "size": [
+    1800,
+    1125
+   ],
+   "share in the page's own colours": 0.9,
+   "kept": true
+  },
+  "5-typed-while-drawn.png": {
+   "drawn by the window": true,
+   "size": [
+    1800,
+    1125
+   ],
+   "share in the page's own colours": 0.91,
+   "kept": true
+  },
+  "6-the-draft.png": {
+   "drawn by the window": true,
+   "size": [
+    1800,
+    1125
+   ],
+   "share in the page's own colours": 0.9,
+   "kept": true
+  },
+  "7-what-goes.png": {
+   "drawn by the window": true,
+   "size": [
+    1800,
+    1125
+   ],
+   "share in the page's own colours": 0.27,
+   "kept": true
+  },
+  "8-not-saved.png": {
+   "drawn by the window": true,
+   "size": [
+    1800,
+    1125
+   ],
+   "share in the page's own colours": 0.92,
+   "kept": true
+  },
+  "9-smaller.png": {
+   "drawn by the window": true,
+   "size": [
+    1250,
+    875
+   ],
+   "share in the page's own colours": 0.89,
+   "kept": true
+  }
+ },
+ "checks": {
+  "Two courses' Homework 5 are told apart, and what is overdue is said": {
+   "holds": true,
+   "seen": "Homework 5 in MATH 240 is due on Monday at 23:59, and Homework 5 in BIO 201 on Tuesday at 23:59. Homework 4 is overdue."
+  },
+  "A course that lacks work from weeks ago says so": {
+   "holds": true,
+   "seen": [
+    [
+     "BIO 201",
+     "1 to do · next Tue 23:59"
+    ],
+    [
+     "ENGL 110",
+     "1 not handed in"
+    ],
+    [
+     "MATH 240",
+     "1 overdue · 2 to do"
+    ]
+   ]
+  },
+  "The course with only older work can be given a Space, and only it is offered": {
+   "holds": true,
+   "seen": {
+    "title": "A Space for ENGL 110",
+    "rows": [
+     "ENGL 110"
+    ],
+    "foot": [
+     "Cancel",
+     "Make the Space"
+    ],
+    "paper": [],
+    "inside": true
+   }
+  },
+  "A ban written as a list is shown with the line it hangs from": {
+   "holds": true,
+   "seen": [
+    "You may NOT: Use ChatGPT to write your answers. Post the exams."
+   ]
+  },
+  "Every letter typed while the page was drawn again is in the box, and the cursor never left it": {
+   "holds": true,
+   "seen": {
+    "wanted": "Which part is hardest to see?",
+    "value": "Which part is hardest to see?",
+    "drawn": 18,
+    "letters": 29,
+    "kept": 29,
+    "anew": true
+   }
+  },
+  "One press drafted it, by the engine's own account": {
+   "holds": true,
+   "seen": {
+    "state": "review",
+    "error": "",
+    "text": "A first draft, written from Homework 5 instructions alone: no course file went with it.\n\n## 1a\n\n```py\nd = (x**2 + y**2)**0.5\n```\n\nRests on: the passage\n\n## 1b\n\nThe price ($/unit) falls while the cost ($/unit) rises, so $n-1$ runs are enough.\n\nRests on: the passage\n\n## Part 2\n\nIt fails when 2x + 3 = 11 has no answer in the range.\n\nRests on: the passage",
+    "seconds": 1,
+    "model": "Claude Sonnet 5.5"
+   }
+  },
+  "Two pieces under the first question and one under the second, and nothing called a wrong sum": {
+   "holds": true,
+   "seen": [
+    [
+     [
+      "1A Sure d = (x**2 + y**2)**0.5 from the passage Rewrite this part",
+      "1B Sure The price ($/unit) falls while the cost ($/unit) rises, so 𝑛 − 1 n−1 runs are eno"
+     ],
+     [
+      "NOIR'S ANSWER Sure It fails when 2x + 3 = 11 has no answer in the range. from the passage "
+     ]
+    ],
+    []
+   ]
+  },
+  "What would be handed in keeps its power and its prices, headed as it was asked": {
+   "holds": true,
+   "seen": {
+    "title": "Hand in Homework 5",
+    "rows": [],
+    "foot": [
+     "Not now",
+     "Open the hand-in page"
+    ],
+    "paper": [
+     "Question 1a d = (x**2 + y**2)**0.5",
+     "Question 1b The price ($/unit) falls while the cost ($/unit) rises, so 𝑛 − 1 n−1 runs are enough.",
+     "Question 2 It fails when 2x + 3 = 11 has no answer in the range."
+    ],
+    "inside": true
+   }
+  },
+  "The sheet is inside the window": {
+   "holds": true
+  },
+  "What can't be saved is said on Home and in the side list": {
+   "holds": true,
+   "seen": [
+    [
+     "Your last changes couldn't be saved on this computer. Noir tries again at your next one."
+    ],
+    "Not saved"
+   ]
+  },
+  "Once there is room it is saved, all of it, and nothing more is said": {
+   "holds": true,
+   "seen": [
+    [],
+    6
+   ]
+  },
+  "Nothing runs off the side at a smaller size, and no error on the page": {
+   "holds": true,
+   "seen": [
+    986,
+    663
+   ]
+  }
+ },
+ "seen": {
+  "home": {
+   "say": "1 thing is overdue. This week: 2 to hand in, 1 overdue.",
+   "week": "Homework 5 in MATH 240 is due on Monday at 23:59, and Homework 5 in BIO 201 on Tuesday at 23:59. Homework 4 is overdue.",
+   "notice": [],
+   "foot": "",
+   "courses": [],
+   "groups": [],
+   "title": "",
+   "quote": [],
+   "parts": [],
+   "flags": [],
+   "dialog": null,
+   "errors": [],
+   "wide": false,
+   "size": [
+    1426,
+    863
+   ]
+  },
+  "the list": {
+   "say": "",
+   "week": "",
+   "notice": [],
+   "foot": "",
+   "courses": [
+    [
+     "BIO 201",
+     "1 to do · next Tue 23:59"
+    ],
+    [
+     "ENGL 110",
+     "1 not handed in"
+    ],
+    [
+     "MATH 240",
+     "1 overdue · 2 to do"
+    ]
+   ],
+   "groups": [
+    "TO DO 1",
+    "TO DO 2"
+   ],
+   "title": "Homework 4",
+   "quote": [],
+   "parts": [],
+   "flags": [],
+   "dialog": null,
+   "errors": [],
+   "wide": false,
+   "size": [
+    1426,
+    863
+   ]
+  },
+  "one Space": {
+   "say": "",
+   "week": "",
+   "notice": [],
+   "foot": "",
+   "courses": [
+    [
+     "BIO 201",
+     "1 to do · next Tue 23:59"
+    ],
+    [
+     "ENGL 110",
+     "1 not handed in"
+    ],
+    [
+     "MATH 240",
+     "1 overdue · 2 to do"
+    ]
+   ],
+   "groups": [
+    "TO DO 1",
+    "TO DO 2"
+   ],
+   "title": "Homework 4",
+   "quote": [],
+   "parts": [],
+   "flags": [],
+   "dialog": {
+    "title": "A Space for ENGL 110",
+    "rows": [
+     "ENGL 110"
+    ],
+    "foot": [
+     "Cancel",
+     "Make the Space"
+    ],
+    "paper": [],
+    "inside": true
+   },
+   "errors": [],
+   "wide": false,
+   "size": [
+    1426,
+    863
+   ]
+  },
+  "the rule": {
+   "say": "",
+   "week": "",
+   "notice": [],
+   "foot": "",
+   "courses": [
+    [
+     "BIO 201",
+     "1 to do · next Tue 23:59"
+    ],
+    [
+     "ENGL 110",
+     "1 not handed in"
+    ],
+    [
+     "MATH 240",
+     "1 overdue · 2 to do"
+    ]
+   ],
+   "groups": [
+    "TO DO 1",
+    "TO DO 2"
+   ],
+   "title": "Cells",
+   "quote": [
+    "You may NOT: Use ChatGPT to write your answers. Post the exams."
+   ],
+   "parts": [],
+   "flags": [],
+   "dialog": null,
+   "errors": [],
+   "wide": false,
+   "size": [
+    1426,
+    863
+   ]
+  },
+  "typed": {
+   "wanted": "Which part is hardest to see?",
+   "value": "Which part is hardest to see?",
+   "drawn": 18,
+   "letters": 29,
+   "kept": 29,
+   "anew": true
+  },
+  "the run": {
+   "state": "review",
+   "error": "",
+   "text": "A first draft, written from Homework 5 instructions alone: no course file went with it.\n\n## 1a\n\n```py\nd = (x**2 + y**2)**0.5\n```\n\nRests on: the passage\n\n## 1b\n\nThe price ($/unit) falls while the cost ($/unit) rises, so $n-1$ runs are enough.\n\nRests on: the passage\n\n## Part 2\n\nIt fails when 2x + 3 = 11 has no answer in the range.\n\nRests on: the passage",
+   "seconds": 1,
+   "model": "Claude Sonnet 5.5"
+  },
+  "the draft": {
+   "say": "",
+   "week": "",
+   "notice": [],
+   "foot": "",
+   "courses": [
+    [
+     "BIO 201",
+     "1 to do · next Tue 23:59"
+    ],
+    [
+     "ENGL 110",
+     "1 not handed in"
+    ],
+    [
+     "MATH 240",
+     "1 overdue · 2 to do"
+    ]
+   ],
+   "groups": [
+    "TO DO 1",
+    "TO DO 2"
+   ],
+   "title": "Homework 5",
+   "quote": [],
+   "parts": [
+    [
+     "1A Sure d = (x**2 + y**2)**0.5 from the passage Rewrite this part",
+     "1B Sure The price ($/unit) falls while the cost ($/unit) rises, so 𝑛 − 1 n−1 runs are eno"
+    ],
+    [
+     "NOIR'S ANSWER Sure It fails when 2x + 3 = 11 has no answer in the range. from the passage "
+    ]
+   ],
+   "flags": [],
+   "dialog": null,
+   "errors": [],
+   "wide": false,
+   "size": [
+    1426,
+    863
+   ]
+  },
+  "what goes": {
+   "say": "",
+   "week": "",
+   "notice": [],
+   "foot": "",
+   "courses": [
+    [
+     "BIO 201",
+     "1 to do · next Tue 23:59"
+    ],
+    [
+     "ENGL 110",
+     "1 not handed in"
+    ],
+    [
+     "MATH 240",
+     "1 overdue · 2 to do"
+    ]
+   ],
+   "groups": [
+    "TO DO 1",
+    "TO DO 2"
+   ],
+   "title": "Homework 5",
+   "quote": [],
+   "parts": [
+    [
+     "1A Sure d = (x**2 + y**2)**0.5 from the passage Rewrite this part",
+     "1B Sure The price ($/unit) falls while the cost ($/unit) rises, so 𝑛 − 1 n−1 runs are eno"
+    ],
+    [
+     "NOIR'S ANSWER Sure It fails when 2x + 3 = 11 has no answer in the range. from the passage "
+    ]
+   ],
+   "flags": [],
+   "dialog": {
+    "title": "Hand in Homework 5",
+    "rows": [],
+    "foot": [
+     "Not now",
+     "Open the hand-in page"
+    ],
+    "paper": [
+     "Question 1a d = (x**2 + y**2)**0.5",
+     "Question 1b The price ($/unit) falls while the cost ($/unit) rises, so 𝑛 − 1 n−1 runs are enough.",
+     "Question 2 It fails when 2x + 3 = 11 has no answer in the range."
+    ],
+    "inside": true
+   },
+   "errors": [],
+   "wide": false,
+   "size": [
+    1426,
+    863
+   ]
+  },
+  "not saved": {
+   "say": "1 thing is overdue. This week: 2 to hand in, 1 overdue.",
+   "week": "Homework 5 in MATH 240 is due on Monday at 23:59, and Homework 5 in BIO 201 on Tuesday at 23:59. Homework 4 is overdue.",
+   "notice": [
+    "Your last changes couldn't be saved on this computer. Noir tries again at your next one."
+   ],
+   "foot": "Not saved",
+   "courses": [],
+   "groups": [],
+   "title": "",
+   "quote": [],
+   "parts": [],
+   "flags": [],
+   "dialog": null,
+   "errors": [],
+   "wide": false,
+   "size": [
+    1426,
+    863
+   ]
+  },
+  "saved again": {
+   "say": "1 thing is overdue. This week: 2 to hand in, 1 overdue.",
+   "week": "Homework 5 in MATH 240 is due on Monday at 23:59, and Homework 5 in BIO 201 on Tuesday at 23:59. Homework 4 is overdue.",
+   "notice": [],
+   "foot": "",
+   "courses": [],
+   "groups": [],
+   "title": "",
+   "quote": [],
+   "parts": [],
+   "flags": [],
+   "dialog": null,
+   "errors": [],
+   "wide": false,
+   "size": [
+    1426,
+    863
+   ]
+  },
+  "smaller": {
+   "say": "1 thing is overdue. This week: 2 to hand in, 1 overdue.",
+   "week": "Homework 5 in MATH 240 is due on Monday at 23:59, and Homework 5 in BIO 201 on Tuesday at 23:59. Homework 4 is overdue.",
+   "notice": [],
+   "foot": "",
+   "courses": [],
+   "groups": [],
+   "title": "",
+   "quote": [],
+   "parts": [],
+   "flags": [],
+   "dialog": null,
+   "errors": [],
+   "wide": false,
+   "size": [
+    986,
+    663
+   ]
+  }
+ },
+ "asked of the made-up plan": 1,
+ "at": "2026-12-27T07:53:37Z"
+}

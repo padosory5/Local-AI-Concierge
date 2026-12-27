@@ -1,0 +1,16 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><title>Still</title>
+<link rel="stylesheet" href="../../../concierge/ui/workspace/web/noir.css"><link rel="stylesheet" href="still.css"></head><body>
+<aside id="sidebar"></aside><main id="content"></main>
+<div id="layer" hidden></div><div id="toast" hidden></div><div id="ghost" hidden></div>
+<script src="../../../concierge/ui/workspace/web/parts.js"></script><script src="../../../concierge/ui/workspace/web/cast.js"></script><script src="../../../concierge/ui/workspace/web/store.js"></script><script src="../../../concierge/ui/workspace/web/reading.js"></script><script src="../../../concierge/ui/workspace/web/due.js"></script><script src="../../../concierge/ui/workspace/web/kit.js"></script><script src="shared.js"></script><script src="list.js"></script>
+<script>
+side("coursework");
+note();
+const step = (n, ...what) => el("div", "hin-step", el("b", "", String(n)), el("span", "", ...what));
+sheet("Your answer is copied", [
+  el("p", "dialog-text", "The hand-in page for Site note 2 is open in your browser. Three things are left, all of them yours:"),
+  el("div", "hin-steps", step(1, "Press ", el("b", "", "Start Assignment"), " if the page shows it."), step(2, "Click in the box and press ", el("kbd", "", "Ctrl"), " ", el("kbd", "", "V"), "."), step(3, "Read it, then press ", el("b", "", "Submit"), ".")),
+  el("div", "hin-acts", button("btn small", "Copy it again", no), button("btn small", "Open the page again", no)),
+  el("div", "hin-offer", el("div", "", el("b", "", "Want step 2 done for you?"), el("span", "", "Noir's helper for your browser can put the answer in the box. You set it up once. It can't press Submit.")), button("btn small", "Show me how", no)),
+], el("span", "dialog-note", "Noir looks at Canvas again soon, and tells you when it's there."), el("span", "spring"), button("btn primary", "Done", no));
+</script></body></html>

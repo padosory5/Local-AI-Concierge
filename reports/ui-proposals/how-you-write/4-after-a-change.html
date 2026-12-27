@@ -1,0 +1,31 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><title>Still</title>
+<link rel="stylesheet" href="../../../concierge/ui/workspace/web/noir.css"><link rel="stylesheet" href="still.css"></head><body>
+<aside id="sidebar"></aside><main id="content"></main>
+<div id="layer" hidden></div><div id="toast" hidden></div><div id="ghost" hidden></div>
+<script src="../../../concierge/ui/workspace/web/parts.js"></script><script src="../../../concierge/ui/workspace/web/cast.js"></script><script src="../../../concierge/ui/workspace/web/store.js"></script><script src="../../../concierge/ui/workspace/web/reading.js"></script><script src="../../../concierge/ui/workspace/web/due.js"></script><script src="../../../concierge/ui/workspace/web/kit.js"></script><script src="shared.js"></script>
+<script>
+side("coursework");
+const course = (name, grade, says, need, ...rows) => el("div", "", el("div", "cw-course-head", el("div", "cw-course-row", el("button", "cw-fold cw-course-fold", icon("down", 12), el("span", "cw-course", name)), el("span", "cw-grade", grade)),
+  el("div", "cw-course-line", el("span", `cw-course-says${need ? " need" : ""}`, says), el("button", "btn-link cw-about", "About"))), rows.length ? el("div", "cw-course-body", el("button", "cw-fold cw-group todo", icon("down", 10), el("span", "cw-group-name", "To do"), el("span", "cw-group-n", String(rows.length))), ...rows) : null);
+const row = (name, when, made = "", on = false) => el("button", `cw-row${on ? " on" : ""}`, el("span", "cw-name", el("span", "cw-title", name), made ? el("span", "cw-made ready", made) : null, el("span", "cw-when", when)));
+const list = el("div", "cw-list", el("div", "cw-filters", ...["All", "To hand in", "Exams", "Grades"].map((one, at) => button(`cw-chip${at ? "" : " on"}`, one, no))),
+  course("ENGL 110", "93.0%", "2 to do \u00b7 next Thu 23:59", false, row("Reading response 2", "Thu 23:59", "Draft", true), row("Essay 1 outline", "19 Jan")),
+  course("CIVE 310", "88.4%", "1 to do \u00b7 next Fri 23:59", false, row("Problem set 2", "Fri 23:59")), course("URBS 205", "96.1%", "Nothing to do", false));
+const q = (n, asks) => el("div", "cw-q", el("span", "cw-qn", `${n}.`), el("div", "cw-qb", el("p", "site-p", asks)));
+const part = (whose, tag, ...body) => el("div", "cw-part", el("div", "cw-part-k", el("span", "cw-part-name", whose), tag), el("div", "cw-part-body", ...body));
+const sure = () => el("span", "cw-sure", icon("check", 12), "Sure");
+const prose = (text) => el("div", "prose", el("p", "", text));
+const sheet = el("div", "cw-sheet",
+  el("div", "cw-qa", q(1, "What does the narrator want her brother to understand?"),
+    part("Your answer", el("span", "cw-sure yours", "Yours"), prose("She wants him to see that she noticed. He thinks the watch is about money, and she lets him think that for most of the story. I don't think she's angry. She just wants him to say it first."), button("btn-link cw-edit", "Rewrite this part", no)),
+    el("div", "picked", icon("check", 14), el("span", "", el("b", "", "Noir picked this up: "), "you took out \u201cmoreover\u201d again, so it stays out of your drafts."), button("btn small", "Not me", no))),
+  el("div", "cw-qa", q(2, "Pick one object in the story and say what it stands for."),
+    part("Noir's answer", sure(), prose("I'd pick the watch. It shows up three times, and each time somebody is lying about where it came from. By the end it isn't really about the father anymore. It's about who gets to tell the story."),
+      el("p", "cw-cite", "from the story: \u201cHe turned the watch over so I couldn't see the name\u201d"), button("btn-link cw-edit", "Rewrite this part", no))));
+const detail = el("div", "cw-detail", el("div", "cw-top", el("div", "cw-top-what", el("h2", "", "Reading response 2"), el("div", "due-sub", el("span", "cw-crumb", "ENGL 110 \u00b7 Canvas"), el("span", "cw-stand", "Due Thu 14 Jan, 23:59")))),
+  el("div", "cw-tabs", button("cw-tab cw-head", "What it asks", no), button("cw-tab cw-head on", "Questions", no)),
+  el("div", "cw-body", el("div", "cw-main", el("div", "cw-ver", el("b", "", "Version 2"), el("span", "", "\u00b7 you changed version 1"), button("btn-link", "Every version, and keeping it as a file", no)), sheet,
+      el("p", "part-quiet", "Written to sound like you, from 3 things you wrote and 3 changes you keep making. ", button("btn-link", "How you write", no))),
+    el("aside", "cw-ask", el("div", "cw-head", "Your questions"), el("p", "part-quiet", "Ask about this assignment. Answered from its instructions."), el("div", "ask-line", Object.assign(el("input", "input"), { placeholder: "Ask Noir" }), button("btn small", "Ask", no)))));
+show(el("div", "page coursework", el("div", "page-head", el("h1", "", "Assignments")), el("div", "cw", list, detail)));
+</script></body></html>

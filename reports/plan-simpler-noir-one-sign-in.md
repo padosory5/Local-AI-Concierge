@@ -410,13 +410,248 @@ After 4 January, in this order unless you say otherwise:
 
 - Gradescope and Panopto through the helper, and other linked sites. Until then the ways that exist
   keep working (the Gradescope check, Panopto's own connection).
-- Running in the background by the clock, with the queue and the daily budget.
-- How you write: the card, after the test with your past writing.
-- Hand it in: the page filled, on the pages that were tested.
+  **The first part is built (24 December):** the Gradescope check brings in the PDFs instructors attach, and any PDF's questions
+  are shown as they look, with a box for Noir's answer under each. Next here are
+  the public pages a course links to. What it does and leaves out is in CLAUDE.md under "An assignment's PDF shown as it looks". **Those are
+  designed (26 December)**, waiting for your word: the end of this section.
+  **Panopto is built (24 December)**, through its own API and not the browser, as you chose. It is at the end of this section.
+- Running in the background by the clock, with the queue and the daily budget. **Designed on 24 December as "Automatic drafts", nothing
+  built:** the design and its pictures are at the end of this section.
+- How you write: the card, after the test with your past writing. **Built on 25 December:** the design is at the end of this section.
+- Hand it in: the page filled, on the pages that were tested. **Built on 25 December,** and tried on made-up pages only: at the end of this section.
 - A second look by a Checker, if its measurement says it earns its cost.
 
 One thing about the dates: over the winter break a new quarter's courses are often not published yet.
 Step 0 will show whether any course is open for Noir to read before 4 January.
+
+### Lectures from Panopto (you chose Panopto's own way; built 24 December)
+
+**You chose A, "Panopto's own way", and it is built.** The form fills in your school's Panopto from your courses' own links. After one
+sign-in Noir finds each course's folder by its name, asks only where several fit equally well, and reads the captions as lectures
+come. Each course's page lists its lectures with Make notes on your press, and a new one is said on Home. One thing is wider than what
+you were shown: the yes also covers the next terms' courses as they begin, so you press nothing again in January; the form says so. It
+works on your real Panopto (24 December): you signed in, and your lectures showed up. What follows is the design as you chose from it.
+
+**What was looked at.** Six open-source tools that read Panopto with a browser's sign-in (yt-dlp among them), Panopto's
+Acceptable Use Policy and the description of its API, three universities' help pages, and Canvas's source. What they say:
+
+- A course's lectures are one list, asked by the folder; a lecture's captions are one download. None of that plays a
+  lecture: the tools that report one as watched do it by a request of its own, which Noir would never send.
+- The Panopto line in a Canvas course's menu opens that course's own folder. A folder is named after the course.
+- Panopto's Acceptable Use Policy (1 February 2026) doesn't allow automated systems, or any way in but its "publicly
+  supported interfaces". Its API, which a person reaches with an API client they make, is such an interface.
+- Whether Panopto counts a captions download, and where, was not found.
+
+**A. Panopto's own way** (an API client; built on 20 December). To add: the address found in the courses Noir has read; each
+course's folder found by its name, and asked about only where no one folder fits; one yes for all of this term's courses.
+Unknown until tried: whether a student's API client is given captions at your school.
+
+**B. Through Noir's own browser.** Noir opens the course's Panopto line in Canvas with the sign-in it has, which signs it in to
+Panopto and names the folder, then asks for the list and the captions. Nothing to set up. It is against Panopto's rules,
+it uses addresses Panopto doesn't document, Canvas records that you opened Panopto in that course, and it finds
+nothing where a course's menu has no Panopto line. `evals/school/lectures/probe.py` tried the way through in a
+throwaway Chrome and Edge with no window, against a made-up Canvas and Panopto: it works in both (`probe.json`). That
+says what a browser does, not how the real sites answer.
+
+**The same in both.** A course's page has its lectures: day, name, length, "No captions yet", and Make notes (the Lecture notes
+skill, on your press only) or Read the notes. A new lecture is said on Home under New since yesterday. Your questions and
+drafts use them as they do today. Never the video, and nothing changed at Panopto.
+
+**Recommended: A**, because it reads the same lectures and is allowed; B only for a school that has no API Clients page, and
+only if you want it. Canvas and Gradescope had no allowed way for you; Panopto has one. The pictures are
+`reports/ui-proposals/lectures/two-ways.png` and `course.png`.
+
+### Automatic drafts (designed 24 December; you chose "Always ask me first")
+
+**What was built instead, the same day** ("The other way", below). Nothing is ever drafted unless you press.
+
+- **Home** says what was posted, with "Draft it" beside it. The first press in a course says what goes where. After that it is one press.
+- **Closing the window** asks once whether Noir should stay by the clock. If it does, it goes on reading your school.
+- **Windows notices** say when work or a grade is posted, when a draft of yours is ready, and when a school sign-in has run out.
+- **Settings** has both switches: staying by the clock, and starting with Windows (off until you turn it on).
+
+What follows is the design you did not take, kept as it was. It is not to be built without your word.
+
+You chose this to be drawn next. Pictures: `reports/ui-proposals/automatic-drafts/` (turning it on for a course, Home the next morning, its settings).
+
+**What it does.** A course asks you first until you turn it on, on that course's own page. Turned on, Noir drafts each new piece of work
+to hand in once it is posted, through the same Draft job you press today: same Writer, same one call, same checks, nothing handed in.
+
+- **Turning it on** takes one sheet per course and term. It shows the lines about AI Noir found in the syllabus (found by code, by their
+  words, so it can miss one, and says so), what would be drafted now and later, what leaves the computer, and one box to tick: this
+  course allows it. This takes the place of the three levels in section 6: a course either asks you first or drafts by itself.
+- **What is drafted**: work to hand in, not handed in, whose instructions Noir could read, and that read the same twice in a row (half
+  an hour apart), since instructors edit right after posting. **Never** a quiz or an exam, and never one whose instructions hold hidden
+  text: that one is shown to you with why. Where the instructions change after a draft, that is said; nothing is redrafted by itself.
+- **How much**: at most 2 a day (yours to set), what is due soonest first, and none once your plan is 80% full by the plan's own
+  number. What doesn't fit waits for the next day and says so, with "Draft now". What you start yourself goes first and isn't counted.
+- **When**: while Noir is open or by the clock. X hides the window and Noir stays by the clock, with Open, Pause and Quit there. What to
+  draft is worked out from what is listed and not drafted yet, not from a timetable, so nothing is missed while the computer is off.
+- **Trouble**: one more try an hour later, which counts, and then it is said on Home. A plan that is signed out or full waits, and says
+  so. Nothing moves to your other plan by itself.
+- **Being told**: on Home, and with one Windows notification: "A first draft of Problem set 2 is waiting". Never "done".
+
+**What others do** (read 24 December). Claude Code's desktop app, AnythingLLM and ChatGPT's Codex each run scheduled work only while
+their app runs. Claude Code's makes up the latest missed run at the next start; AnythingLLM skips what was missed. What may run is
+settled beforehand, since nobody is there to answer. None of the pages names a limit on how much of a plan such work may use.
+
+**The rule to weigh.** Anthropic's Consumer Terms (section 3) don't allow automated access "except when" it is by an API key or
+"where we otherwise explicitly permit it". Its Claude Code pages describe running it from scripts and scheduled jobs, let people sign in
+to the unmodified app with their own plan, and say such calls count against the plan's normal limits; plan limits "assume ordinary,
+individual usage". No page says outright that a program of your own may start it with nobody pressing on a personal plan. So a few
+drafts a day on your own plan is close to what they describe, and not clearly allowed. **Handing Noir to other students is another
+matter**: a product that runs Claude Code falls under their Commercial Terms, and an API key is the clear way. That is true of the
+Draft button too, and has to be settled before Noir is given to anyone.
+
+**The other way**, if you would rather not: every course asks you first. When something is posted, Noir gets everything ready on this
+computer and Home and a notification say "Reading response 1 was posted" with "Draft it". One press, and no draft runs unasked.
+
+**Before it runs unattended** the twelve planted lines this project keeps are played against your plan's model (section 5). That is
+about 200,000 tokens of your Claude plan, and is asked about first.
+
+**To find out first**: whether Noir's page goes on working while its window is hidden, since the page is what keeps the workspace. If
+it doesn't, the jobs move to the program's side.
+
+### How you write (built 25 December)
+
+You said "Build it" to the four pictures, and it is built as written here. Not tried on your own writing or on a real Canvas yet.
+What you typed at Canvas is listed only after you press "List them" once. Your ticked pieces are cut at 400 words each.
+How it stands, with what playing it found: CLAUDE.md, "How you write".
+
+You chose this to be drawn next. Pictures: `reports/ui-proposals/how-you-write/` (showing Noir what you wrote, the blind choice, what it
+learned, a draft after you change it). What was measured for it: `evals/school/how-you-write/findings.md`.
+
+**What it learns from**, and nothing else:
+- *Work you wrote before*, that you tick. Where Canvas is read whole it already sends what you typed there with the list of assignments
+  (Noir throws it away today), so nothing more is asked of Canvas. Nothing is ticked for you: Noir can't know what you wrote alone. A file or
+  pasted text works at any school.
+- *What you change in its drafts.* Noir already keeps its version and yours. Code compares them, with no AI: words you take out, short
+  forms, shorter or longer sentences, units, the answer put first, lists or dashes taken out.
+- *What you tell it to change* ("keep it shorter"), once you have said it on two drafts.
+- **Not** the questions you type to Noir. You asked for conversations to count too. A quick "why 22 percent?" isn't how you write for
+  class, so of your conversations only what you ask it to change counts. Say so if you want it otherwise.
+
+**When.** The second time you make the same change, in another part or draft. From one change code took harmless words for a habit; from
+two it did not. A corrected figure, a fixed typo and pasted text never count, and opposite changes cancel. What was picked up is said
+under the part you changed, with "Not me".
+
+**What goes to the company** behind your plan: with a post or an essay, up to three of the pieces you ticked and the list of changes; with a
+problem set, only the list. It is said where you tick them, in the question before a course's first draft, and on the draft's own record
+of what was sent. A piece you haven't ticked is never sent.
+
+**What changed from section 6.** No card of habits ("about 12 words a sentence"). In the trial your own pieces moved a draft toward the
+writer and such a list added nothing, once pushing too far. So Noir shows only what it uses: your pieces, and your changes.
+
+**The test is yours.** Before it is switched on, Noir answers one assignment you already did twice, with your pieces and without, and you say which
+sounds like you before it tells you. If you pick the one without, it stays off. That is two calls on your plan.
+
+**What others do** (read 25 December). Grammarly learns from what you write as you go, keeps documents and messages apart, and lets you
+remove a trait. Gmail matches your past emails and shows its sources. One study (PROSE, 2025) found a person's own samples together with a
+written description closer than either alone; ours was one small trial and found the samples enough.
+
+**Not in it.** No claim about any checker, and nothing tuned against one. No learning from Gradescope files or from files you handed in at
+Canvas. Only this term's courses and ones that just ended, since older ones aren't read. The rule each course has on AI (section 6) is
+still not shown anywhere: with drafts that sound like you it matters more, and it is the piece I would do next.
+
+### AI in your courses (built 25 December, uncommitted)
+
+You said "Yes, draw it", then "Build it". Pictures: `reports/ui-proposals/ai-rules/` (Home, a course's rule, when Noir isn't sure, an assignment where drafts aren't
+allowed, a draft in a course that wants you to say so). What was measured for it: `evals/school/ai-rules/findings.md`.
+
+**Why it matters for Noir.** Most rules that speak of drafting forbid it (79 percent, at one large university). Noir drafts, and now in your own way of
+writing, so it has to know where that isn't allowed.
+
+**What Noir does by itself.** It finds the rule in the syllabus it already reads (its page, the files it links to, the course's own pages) and tells
+you once on Home, course by course. Code finds the lines, this computer's model suggests what they mean, and nothing is sent anywhere.
+
+**What only you do.** Noir shows your instructor's words and its reading, and you say "That's right" or pick another. Once a course, and again only if the
+words change. In the trial its reading was right about 4 times in 5, and it never took a limit for a yes.
+
+**What each answer changes**
+- *Not in what I hand in*: no Draft it in that course. Noir still explains, finds things in your lectures and answers questions.
+- *No AI at all*: Noir shows dates, files and grades there, and the ask box is off.
+- *Only if I ask first*: no drafts until you say your instructor agreed.
+- *It differs by assignment*: before the first draft of each, Noir shows that assignment's own words. An assignment's own rule always comes before the course's.
+- *Fine, if I say how I used it*: drafts as today, with the line you need ready. Code writes it from the draft's own record of who wrote which part, so it is true.
+- *Fine*: drafts as today.
+- *Its syllabus doesn't say*: drafts as today. The question before a course's first draft says so.
+- Until you have answered for a course that has a rule, Draft it opens that question first.
+
+**My choice in it, yours to change.** Where you say drafts aren't allowed there is no "draft it anyway". If the rule changed or Noir misread it, you change the
+course's answer.
+
+**Not in it.** Quizzes and exams stay as they are. A course read only by its calendar has no syllabus to read, so Noir says that and you can say the rule
+yourself. A syllabus that is a scan can't be read. The words Noir looks for are English, with a few Korean ones.
+
+**As built.** All of the above, tried in a real window with made-up courses. On 36 syllabuses the code had never seen it found the rule in 27 of 28, and the one it missed ("No AI.")
+changed how it works: a syllabus is only said to say nothing where it never names AI. It never read a limit as a yes. Also added: "write it for me" is turned away
+where AI may not be handed in, and the hold on drafts is kept on the app's own side, not only on the pages. Not tried on your real syllabuses.
+
+### Hand it in (built 25 December)
+
+**Built the same day on your "Build it"**, all five pictures, uncommitted. It was tried on made-up pages only, so your own first press is the real test. How it was checked and what is known to be left
+is in CLAUDE.md, "Hand it in". Two things are yours to do: start Noir again, and, only if you want the box filled for you, switch that on in Settings, "Handing in", and add or reload the helper in your browser.
+
+What it was built to: you said "Yes, draw it". Pictures: `reports/ui-proposals/hand-it-in/`. What was checked first is in `evals/school/hand-in/findings.md`. This is your answer 5 of 22 December drawn out:
+your own default browser, your answer in the page, and you press Submit. It replaces "Handing in" in section 6 where they differ.
+
+1. **"Hand it in"** stands on an assignment once you've checked its draft. Noir asks the site how the assignment stands now, and shows exactly what goes: the answers alone, none of Noir's notes,
+   flags or "rests on" lines. Where the course wants it said how AI was used and the line isn't there, that comes first. A question that still needs something from you holds it until you
+   write it or leave it out on purpose.
+2. **With Noir's helper in your browser**, the page opens with your answer in the box, and a strip says which version it is.
+   - It fills only the page it opened itself, on your press, once: the same assignment, the same person signed in, an empty box, no timer. Anything else is left alone.
+   - It has no code for pressing Submit.
+   - It is off until you switch it on, with a sheet of its own. Until now the helper promised to change nothing at the school, and this is more than reading: Canvas's newer page keeps what is
+     in the box as a draft after a second, and a chosen file goes up at once.
+3. **Without the helper**, the page opens in your default browser and your answer is copied, formatting and all: click in the box, Ctrl V, Submit. This works for everyone, at any school, with
+   nothing to set up, and Noir changes nothing at the school. Discussion replies and pages the helper wasn't tried on go this way too.
+4. **As a file**, for Gradescope and uploads: Noir makes a PDF, each question on a page of its own since Gradescope asks which page each is on. Or you pick a file of your own (handwriting, plots, code).
+   Noir opens the page and shows the file in its folder. On Gradescope nothing is put in for you.
+5. **Afterwards** Noir looks at the site again, a few times in the first minutes and then as usual. Once the site says it has it, Home says when, and the version is kept as the one handed in.
+   If you opened the page and the site still has nothing, that stands under "Needs you" until it does or you say otherwise.
+   With only a calendar link the site can't tell Noir, so you tick Done as now.
+
+**Never:** a quiz or an exam, timed work, Gradescope's online assignments, a tool at another site. Ticking "this is my own work", choosing a group and matching pages stay yours.
+Where a course doesn't allow drafts there is nothing to put in, and the button only opens the page.
+
+**What it needs.** One more field of the assignment list both readers already ask for (the kinds of file it takes) and whether it is a group's; one more permission for the helper (to put text in a
+page it opened), so a helper loaded before must be reloaded; no new package.
+
+**What could go wrong.** Filling was tried only on made-up pages: your own first press is the real test, and the copy is always on the clipboard if it doesn't take. Formulas may not come out as
+formulas when pasted, so a draft with formulas suggests the PDF where the site takes one. Some schools tell students not to let AI tools act inside Canvas, which is one more reason
+that part is off until you say so.
+
+**Build order:** 1, 3, 4 and 5 first, since they work for everyone; then 2.
+
+### Your courses' own websites (designed and built 26 December, on your "Build it")
+
+You asked for this on 22 and 23 December: where a course uses a website of its own, Noir should go there and read it too. Today it only lists those sites by name.
+Pictures: `reports/ui-proposals/course-sites/` (the one yes, what it found, questions from a course's site, Home a week later). What was tried first:
+`evals/school/course-sites/findings.md`.
+
+**What it does**
+1. *One yes.* Noir finds the sites your courses lead to, in what it already reads at Canvas, and asks once, site by site. New courses' sites are asked about when they come.
+2. *Questions.* Where an assignment only says "see the course site", its questions or its PDF come from there, shown as the site shows them, with the page named.
+3. *Dates Canvas doesn't have.* The first time, Noir shows what it read with the page's own words beside each, and you say Add them. After that new ones go on your list by themselves and
+   say New, and a date that moves is said on Home.
+4. *Each thing once.* A thing on both is one row. Where the two dates differ, Canvas's stands, the other is said, and you can choose it.
+5. *The syllabus.* Many courses keep it on their own site. Its list of the grade gives the labels, and its lines on AI the rule, as Canvas's own pages do now.
+
+**How it reads.** A plain request for a public page: no name, no sign-in, no cookie, and it says what it is. The page the course leads to, and the pages and PDFs that page lists on the same site, a few
+for each course, once a day while Noir is open. A site that says no to programs, or asks for a sign-in or a person, is left alone and named. Never an address inside a home or
+school network, never a link somebody posted in a discussion. Code reads the dates, and no model is asked. Words a page hides are shown to you and never handed on.
+
+**What it can't do**
+- A site with its own sign-in (a publisher's homework, a discussion board) stays yours. One publisher's student terms rule out programs that read it, and the others that were found lean the same way.
+- A website can't say what you've handed in. Those things have a Done tick, and nothing there is called overdue.
+- It reads what is plainly written. On ten real course pages it read 44 dates, all the right day, two under the wrong name, and off some pages nothing. So it never says "that is everything".
+- A page drawn by a script, and Google Docs, aren't in the first version.
+
+**What others do** (read 26 December). Planner apps read a syllabus you upload, or sync with Canvas itself; none that was found follows a course's own website. Google's NotebookLM takes a page's address and
+reads its visible words, one page at a time. So the check before anything is added is ours to get right, and theirs is the same: they show what was read before it goes on a calendar.
+
+**Built** the same day, all five. Two things the design didn't have: you can type a course's website yourself where Canvas doesn't lead to it, and a thing only a website lists shows the page's own words
+whenever you open it. Not tried on your courses: restart Noir, then press "Choose what Noir may read" on Home if it shows.
 
 ## 9. What I still need from you
 
@@ -448,6 +683,12 @@ switch a plan on for you, because that is the yes for what leaves this computer.
 Please don't send me your school's address, your password or anything you type on a sign-in page.
 
 ## Sources
+
+- Automatic drafts, read 24 December 2026: [Claude Code legal and compliance](https://code.claude.com/docs/en/legal-and-compliance),
+  [Claude Code headless](https://code.claude.com/docs/en/headless), [Anthropic's Consumer Terms](https://www.anthropic.com/legal/consumer-terms),
+  [the Agent SDK with a Claude plan](https://support.claude.com/en/articles/15036540-use-the-claude-agent-sdk-with-your-claude-plan),
+  [Claude Code desktop scheduled tasks](https://code.claude.com/docs/en/desktop-scheduled-tasks),
+  [AnythingLLM scheduled jobs](https://docs.anythingllm.com/scheduled-jobs/overview), [ChatGPT scheduled tasks](https://learn.chatgpt.com/docs/automations).
 
 Checked on 22 December 2026 by three research passes and two reviewers, with Canvas's two policy pages
 read again at the source. Where something is marked "likely", it rests on one source or on reasoning.

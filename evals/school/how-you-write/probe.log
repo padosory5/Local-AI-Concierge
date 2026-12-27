@@ -1,0 +1,13 @@
+None {'ok': True, 'why': '', 'name': 'Claude Sonnet 5.5', 'plan': 'your Claude plan', 'company': 'Anthropic', 'app': 'Claude Code'}
+none: a form in 19.1 s, read 17440, wrote 2708
+careful-passages: a form in 17.0 s, read 17909, wrote 2498
+careful-both: a form in 15.9 s, read 17996, wrote 2099
+casual-both: a form in 13.0 s, read 17971, wrote 1745
+                           words  a sentence  short forms  long words  ends ?   apart from casual / careful
+careful-both                 194        27.7          0.0       0.041   False   1.58 / 0.37
+careful-passages             201        20.1          0.0        0.03   False   1.39 / 0.26
+casual-both                  179        11.9          0.9       0.045    True   0.63 / 1.3
+none                         206        17.2          0.0       0.063   False   1.45 / 0.45
+casual-passages (22 Dec)     189        12.6         0.78       0.058    True   0.67 / 1.43
+THEIR OWN: casual            184        12.3          1.0       0.005    True   0.0 / 1.51
+THEIR OWN: careful           232        23.2          0.0       0.034   False   1.51 / 0.0

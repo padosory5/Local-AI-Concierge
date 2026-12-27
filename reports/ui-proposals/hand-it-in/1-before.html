@@ -1,0 +1,16 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><title>Still</title>
+<link rel="stylesheet" href="../../../concierge/ui/workspace/web/noir.css"><link rel="stylesheet" href="still.css"></head><body>
+<aside id="sidebar"></aside><main id="content"></main>
+<div id="layer" hidden></div><div id="toast" hidden></div><div id="ghost" hidden></div>
+<script src="../../../concierge/ui/workspace/web/parts.js"></script><script src="../../../concierge/ui/workspace/web/cast.js"></script><script src="../../../concierge/ui/workspace/web/store.js"></script><script src="../../../concierge/ui/workspace/web/reading.js"></script><script src="../../../concierge/ui/workspace/web/due.js"></script><script src="../../../concierge/ui/workspace/web/kit.js"></script><script src="shared.js"></script><script src="list.js"></script>
+<script>
+side("coursework");
+note();
+sheet("Hand in Site note 2", [
+  el("p", "hin-facts", "Canvas takes it until ", el("b", "", "Sunday 23:59"), ", as many times as you like. Nothing is handed in yet."),
+  el("div", "hin-part", el("div", "hin-head", el("span", "", "This is all that goes"), button("btn-link", "Change it", no)), el("div", "hin-paper", el("p", "", NOTE), el("p", "", LINE))),
+  el("div", "hin-goods", good("It's version 2, the one you checked. None of Noir's own notes are in it."), good("It says how you used AI, as URBS 205 asks.")),
+  el("div", "hin-part", el("div", "hin-head", el("span", "", "How it goes in")), el("div", "hin-ways", way("Typed into the page", true), way("As a PDF"), way("A file of my own"))),
+  el("p", "hin-says", "Your browser opens on the page with this already in the box. Canvas may keep it there as a draft. It's handed in only when you press Submit."),
+], el("span", "dialog-note", "Noir asked Canvas just now."), el("span", "spring"), button("btn", "Not now", no), button("btn primary mine", "Open the hand-in page", no));
+</script></body></html>

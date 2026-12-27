@@ -1,0 +1,1344 @@
+{
+ "pictures": {
+  "1-home.png": {
+   "drawn by the window": true,
+   "size": [
+    1800,
+    1125
+   ],
+   "share in the page's own colours": 0.9,
+   "kept": true
+  },
+  "2-the-list.png": {
+   "drawn by the window": true,
+   "size": [
+    1800,
+    1125
+   ],
+   "share in the page's own colours": 0.91,
+   "kept": true
+  },
+  "3-the-course.png": {
+   "drawn by the window": true,
+   "size": [
+    1800,
+    1125
+   ],
+   "share in the page's own colours": 0.86,
+   "kept": true
+  },
+  "4-its-syllabus.png": {
+   "drawn by the window": true,
+   "size": [
+    1800,
+    1125
+   ],
+   "share in the page's own colours": 0.48,
+   "kept": true
+  },
+  "5-not-on-the-syllabus.png": {
+   "drawn by the window": true,
+   "size": [
+    1800,
+    1125
+   ],
+   "share in the page's own colours": 0.91,
+   "kept": true
+  },
+  "6-the-parts.png": {
+   "drawn by the window": true,
+   "size": [
+    1800,
+    1125
+   ],
+   "share in the page's own colours": 0.9,
+   "kept": true
+  },
+  "7-the-others-too.png": {
+   "drawn by the window": true,
+   "size": [
+    1800,
+    1125
+   ],
+   "share in the page's own colours": 0.06,
+   "kept": true
+  },
+  "8-no-list-found.png": {
+   "drawn by the window": true,
+   "size": [
+    1800,
+    1125
+   ],
+   "share in the page's own colours": 0.91,
+   "kept": true
+  },
+  "9-smaller.png": {
+   "drawn by the window": true,
+   "size": [
+    1250,
+    875
+   ],
+   "share in the page's own colours": 0.87,
+   "kept": true
+  }
+ },
+ "checks": {
+  "Home calls each thing by its part of the grade, in the syllabus's own words, and nothing by a guess": {
+   "holds": true,
+   "seen": [
+    [
+     "Week 9, in your own words",
+     "Rehearsal journals"
+    ],
+    [
+     "Chains and rings",
+     "Problem sets"
+    ],
+    [
+     "Light board",
+     "Stagecraft checks"
+    ],
+    [
+     "Two chairs, one letter",
+     "Scene studies"
+    ],
+    [
+     "River walk test",
+     ""
+    ],
+    [
+     "Tongue twisters",
+     ""
+    ],
+    [
+     "Notebook, weeks 1 to 3",
+     "Lab notebooks"
+    ]
+   ]
+  },
+  "What is done stands under the part it is, in the syllabus's own order, and what it doesn't list stands apart": {
+   "holds": true,
+   "seen": [
+    [
+     "=",
+     "CHEM 238"
+    ],
+    [
+     "-",
+     "TO DO 3"
+    ],
+    [
+     "Chains and rings",
+     "Problem sets"
+    ],
+    [
+     "Notebook, weeks 1 to 3",
+     "Lab notebooks"
+    ],
+    [
+     "Midterm 2",
+     ""
+    ],
+    [
+     "-",
+     "PROBLEM SETS 2 40%"
+    ],
+    [
+     "-",
+     "MIDTERMS 1 25%"
+    ],
+    [
+     "=",
+     "GEOG 312"
+    ],
+    [
+     "-",
+     "TO DO 1"
+    ],
+    [
+     "River walk test",
+     ""
+    ],
+    [
+     "=",
+     "THEA 130"
+    ],
+    [
+     "-",
+     "TO DO 4"
+    ],
+    [
+     "Week 9, in your own words",
+     "Rehearsal journals"
+    ],
+    [
+     "Light board",
+     "Stagecraft checks"
+    ],
+    [
+     "Two chairs, one letter",
+     "Scene studies"
+    ],
+    [
+     "Tongue twisters",
+     "Not on the syllabus"
+    ],
+    [
+     "-",
+     "REHEARSAL JOURNALS 1 25%"
+    ],
+    [
+     "-",
+     "STAGECRAFT CHECKS 1 10%"
+    ],
+    [
+     "-",
+     "NOT ON THE SYLLABUS 2"
+    ]
+   ]
+  },
+  "A syllabus that is a PDF is on the course's page as it looks, and its parts are the grade's": {
+   "holds": true,
+   "seen": [
+    [
+     "CHEM 238 syllabus.pdf 2 pages Open Open in Canvas"
+    ],
+    [
+     "Problem sets 40% 85.0% 17 / 20 · 2 scores from Canvas",
+     "Lab notebooks 15% no score yet",
+     "Midterms 25% 70.0% 7 / 10 · 1 score from Canvas",
+     "Final exam 20% no score yet"
+    ],
+    [
+     [
+      true,
+      718
+     ]
+    ]
+   ]
+  },
+  "The rest of it is a press away": {
+   "holds": true
+  },
+  "A thing the syllabus doesn't list has no label, and says that is the student's to give": {
+   "holds": true,
+   "seen": "The syllabus doesn't list this one. Choose which part it is, and that is what it's called here."
+  },
+  "What it may be is the course's own list": {
+   "holds": true,
+   "seen": [
+    "Rehearsal journals 25%",
+    "Scene studies 30%",
+    "Stagecraft checks 10%",
+    "Showcase 35%",
+    "Not part of the grade",
+    "How it is done To hand in"
+   ]
+  },
+  "It is asked once about the rest that are kept with it": {
+   "holds": true,
+   "seen": "The other 2 too? Canvas keeps 2 more things with this one, under “Warm-ups”, and the syllabus doesn't list them either. Just this one Put them all under Rehearsal journals"
+  },
+  "Then all three are where the student put them": {
+   "holds": true,
+   "seen": [
+    "You put this under Rehearsal journals, 25% of the grade.",
+    [
+     [
+      "=",
+      "CHEM 238"
+     ],
+     [
+      "-",
+      "TO DO 3"
+     ],
+     [
+      "Chains and rings",
+      "Problem sets"
+     ],
+     [
+      "Notebook, weeks 1 to 3",
+      "Lab notebooks"
+     ],
+     [
+      "Midterm 2",
+      ""
+     ],
+     [
+      "-",
+      "PROBLEM SETS 2 40%"
+     ],
+     [
+      "-",
+      "MIDTERMS 1 25%"
+     ],
+     [
+      "=",
+      "GEOG 312"
+     ],
+     [
+      "-",
+      "TO DO 1"
+     ],
+     [
+      "River walk test",
+      ""
+     ],
+     [
+      "=",
+      "THEA 130"
+     ],
+     [
+      "-",
+      "TO DO 4"
+     ],
+     [
+      "Week 9, in your own words",
+      "Rehearsal journals"
+     ],
+     [
+      "Light board",
+      "Stagecraft checks"
+     ],
+     [
+      "Two chairs, one letter",
+      "Scene studies"
+     ],
+     [
+      "Tongue twisters",
+      "Rehearsal journals"
+     ],
+     [
+      "-",
+      "REHEARSAL JOURNALS 3 25%"
+     ],
+     [
+      "-",
+      "STAGECRAFT CHECKS 1 10%"
+     ]
+    ]
+   ]
+  },
+  "Where a course lists no parts, that is said and nothing is guessed": {
+   "holds": true,
+   "seen": "Noir found no list of the parts of this course's grade, so this has no label. You can say what it is."
+  },
+  "Nothing runs off the side at a smaller size, and no error on the page": {
+   "holds": true,
+   "seen": [
+    986,
+    663
+   ]
+  }
+ },
+ "seen": {
+  "home": {
+   "say": "Nothing needs you. This week: 6 to hand in and 1 exam.",
+   "week": "Week 9, in your own words is due on Monday at 08:00, Chains and rings on Tuesday at 08:00, Light board on Wednesday at 08:00, and 3 more this week. River walk test is on Friday at 08:00.",
+   "rows": [
+    [
+     "Week 9, in your own words",
+     "Rehearsal journals"
+    ],
+    [
+     "Chains and rings",
+     "Problem sets"
+    ],
+    [
+     "Light board",
+     "Stagecraft checks"
+    ],
+    [
+     "Two chairs, one letter",
+     "Scene studies"
+    ],
+    [
+     "River walk test",
+     ""
+    ],
+    [
+     "Tongue twisters",
+     ""
+    ],
+    [
+     "Notebook, weeks 1 to 3",
+     "Lab notebooks"
+    ]
+   ],
+   "list": [],
+   "title": "",
+   "placed": "",
+   "counted": "",
+   "sort": "",
+   "tabs": [],
+   "menu": [],
+   "heads": [],
+   "parts": [],
+   "files": [],
+   "pages": [],
+   "dialog": "",
+   "errors": [],
+   "wide": false,
+   "size": [
+    1426,
+    863
+   ]
+  },
+  "the list": {
+   "say": "",
+   "week": "",
+   "rows": [],
+   "list": [
+    [
+     "=",
+     "CHEM 238"
+    ],
+    [
+     "-",
+     "TO DO 3"
+    ],
+    [
+     "Chains and rings",
+     "Problem sets"
+    ],
+    [
+     "Notebook, weeks 1 to 3",
+     "Lab notebooks"
+    ],
+    [
+     "Midterm 2",
+     ""
+    ],
+    [
+     "-",
+     "PROBLEM SETS 2 40%"
+    ],
+    [
+     "-",
+     "MIDTERMS 1 25%"
+    ],
+    [
+     "=",
+     "GEOG 312"
+    ],
+    [
+     "-",
+     "TO DO 1"
+    ],
+    [
+     "River walk test",
+     ""
+    ],
+    [
+     "=",
+     "THEA 130"
+    ],
+    [
+     "-",
+     "TO DO 4"
+    ],
+    [
+     "Week 9, in your own words",
+     "Rehearsal journals"
+    ],
+    [
+     "Light board",
+     "Stagecraft checks"
+    ],
+    [
+     "Two chairs, one letter",
+     "Scene studies"
+    ],
+    [
+     "Tongue twisters",
+     "Not on the syllabus"
+    ],
+    [
+     "-",
+     "REHEARSAL JOURNALS 1 25%"
+    ],
+    [
+     "-",
+     "STAGECRAFT CHECKS 1 10%"
+    ],
+    [
+     "-",
+     "NOT ON THE SYLLABUS 2"
+    ]
+   ],
+   "title": "Week 9, in your own words",
+   "placed": "Under Rehearsal journals on the syllabus, 25% of the grade.",
+   "counted": "",
+   "sort": "Rehearsal journals",
+   "tabs": [
+    "What it asks",
+    "The draft"
+   ],
+   "menu": [],
+   "heads": [],
+   "parts": [],
+   "files": [],
+   "pages": [],
+   "dialog": "",
+   "errors": [],
+   "wide": false,
+   "size": [
+    1426,
+    863
+   ]
+  },
+  "the course": {
+   "say": "",
+   "week": "",
+   "rows": [],
+   "list": [
+    [
+     "=",
+     "CHEM 238"
+    ],
+    [
+     "-",
+     "TO DO 3"
+    ],
+    [
+     "Chains and rings",
+     "Problem sets"
+    ],
+    [
+     "Notebook, weeks 1 to 3",
+     "Lab notebooks"
+    ],
+    [
+     "Midterm 2",
+     ""
+    ],
+    [
+     "-",
+     "PROBLEM SETS 2 40%"
+    ],
+    [
+     "-",
+     "MIDTERMS 1 25%"
+    ],
+    [
+     "=",
+     "GEOG 312"
+    ],
+    [
+     "-",
+     "TO DO 1"
+    ],
+    [
+     "River walk test",
+     ""
+    ],
+    [
+     "=",
+     "THEA 130"
+    ],
+    [
+     "-",
+     "TO DO 4"
+    ],
+    [
+     "Week 9, in your own words",
+     "Rehearsal journals"
+    ],
+    [
+     "Light board",
+     "Stagecraft checks"
+    ],
+    [
+     "Two chairs, one letter",
+     "Scene studies"
+    ],
+    [
+     "Tongue twisters",
+     "Not on the syllabus"
+    ],
+    [
+     "-",
+     "REHEARSAL JOURNALS 1 25%"
+    ],
+    [
+     "-",
+     "STAGECRAFT CHECKS 1 10%"
+    ],
+    [
+     "-",
+     "NOT ON THE SYLLABUS 2"
+    ]
+   ],
+   "title": "Organic Chemistry",
+   "placed": "",
+   "counted": "",
+   "sort": "",
+   "tabs": [],
+   "menu": [],
+   "heads": [
+    "AI IN THIS COURSE",
+    "HOW THE GRADE IS MADE UP",
+    "SYLLABUS",
+    "WHAT THIS COURSE USES",
+    "ALL ITS WORK"
+   ],
+   "parts": [
+    "Problem sets 40% 85.0% 17 / 20 · 2 scores from Canvas",
+    "Lab notebooks 15% no score yet",
+    "Midterms 25% 70.0% 7 / 10 · 1 score from Canvas",
+    "Final exam 20% no score yet"
+   ],
+   "files": [
+    "CHEM 238 syllabus.pdf 2 pages Open Open in Canvas"
+   ],
+   "pages": [
+    [
+     true,
+     718
+    ]
+   ],
+   "dialog": "",
+   "errors": [],
+   "wide": false,
+   "size": [
+    1426,
+    863
+   ]
+  },
+  "all of it": {
+   "say": "",
+   "week": "",
+   "rows": [],
+   "list": [
+    [
+     "=",
+     "CHEM 238"
+    ],
+    [
+     "-",
+     "TO DO 3"
+    ],
+    [
+     "Chains and rings",
+     "Problem sets"
+    ],
+    [
+     "Notebook, weeks 1 to 3",
+     "Lab notebooks"
+    ],
+    [
+     "Midterm 2",
+     ""
+    ],
+    [
+     "-",
+     "PROBLEM SETS 2 40%"
+    ],
+    [
+     "-",
+     "MIDTERMS 1 25%"
+    ],
+    [
+     "=",
+     "GEOG 312"
+    ],
+    [
+     "-",
+     "TO DO 1"
+    ],
+    [
+     "River walk test",
+     ""
+    ],
+    [
+     "=",
+     "THEA 130"
+    ],
+    [
+     "-",
+     "TO DO 4"
+    ],
+    [
+     "Week 9, in your own words",
+     "Rehearsal journals"
+    ],
+    [
+     "Light board",
+     "Stagecraft checks"
+    ],
+    [
+     "Two chairs, one letter",
+     "Scene studies"
+    ],
+    [
+     "Tongue twisters",
+     "Not on the syllabus"
+    ],
+    [
+     "-",
+     "REHEARSAL JOURNALS 1 25%"
+    ],
+    [
+     "-",
+     "STAGECRAFT CHECKS 1 10%"
+    ],
+    [
+     "-",
+     "NOT ON THE SYLLABUS 2"
+    ]
+   ],
+   "title": "Organic Chemistry",
+   "placed": "",
+   "counted": "",
+   "sort": "",
+   "tabs": [],
+   "menu": [],
+   "heads": [
+    "AI IN THIS COURSE",
+    "HOW THE GRADE IS MADE UP",
+    "SYLLABUS",
+    "WHAT THIS COURSE USES",
+    "ALL ITS WORK"
+   ],
+   "parts": [
+    "Problem sets 40% 85.0% 17 / 20 · 2 scores from Canvas",
+    "Lab notebooks 15% no score yet",
+    "Midterms 25% 70.0% 7 / 10 · 1 score from Canvas",
+    "Final exam 20% no score yet"
+   ],
+   "files": [
+    "CHEM 238 syllabus.pdf 2 pages Open Open in Canvas"
+   ],
+   "pages": [
+    [
+     true,
+     718
+    ],
+    [
+     true,
+     718
+    ]
+   ],
+   "dialog": "",
+   "errors": [],
+   "wide": false,
+   "size": [
+    1426,
+    863
+   ]
+  },
+  "not listed": {
+   "say": "",
+   "week": "",
+   "rows": [],
+   "list": [
+    [
+     "=",
+     "CHEM 238"
+    ],
+    [
+     "-",
+     "TO DO 3"
+    ],
+    [
+     "Chains and rings",
+     "Problem sets"
+    ],
+    [
+     "Notebook, weeks 1 to 3",
+     "Lab notebooks"
+    ],
+    [
+     "Midterm 2",
+     ""
+    ],
+    [
+     "-",
+     "PROBLEM SETS 2 40%"
+    ],
+    [
+     "-",
+     "MIDTERMS 1 25%"
+    ],
+    [
+     "=",
+     "GEOG 312"
+    ],
+    [
+     "-",
+     "TO DO 1"
+    ],
+    [
+     "River walk test",
+     ""
+    ],
+    [
+     "=",
+     "THEA 130"
+    ],
+    [
+     "-",
+     "TO DO 4"
+    ],
+    [
+     "Week 9, in your own words",
+     "Rehearsal journals"
+    ],
+    [
+     "Light board",
+     "Stagecraft checks"
+    ],
+    [
+     "Two chairs, one letter",
+     "Scene studies"
+    ],
+    [
+     "Tongue twisters",
+     "Not on the syllabus"
+    ],
+    [
+     "-",
+     "REHEARSAL JOURNALS 1 25%"
+    ],
+    [
+     "-",
+     "STAGECRAFT CHECKS 1 10%"
+    ],
+    [
+     "-",
+     "NOT ON THE SYLLABUS 2"
+    ]
+   ],
+   "title": "Tongue twisters",
+   "placed": "The syllabus doesn't list this one. Choose which part it is, and that is what it's called here.",
+   "counted": "",
+   "sort": "Choose its part",
+   "tabs": [
+    "What it asks",
+    "The draft"
+   ],
+   "menu": [],
+   "heads": [],
+   "parts": [],
+   "files": [],
+   "pages": [],
+   "dialog": "",
+   "errors": [],
+   "wide": false,
+   "size": [
+    1426,
+    863
+   ]
+  },
+  "the menu": {
+   "say": "",
+   "week": "",
+   "rows": [],
+   "list": [
+    [
+     "=",
+     "CHEM 238"
+    ],
+    [
+     "-",
+     "TO DO 3"
+    ],
+    [
+     "Chains and rings",
+     "Problem sets"
+    ],
+    [
+     "Notebook, weeks 1 to 3",
+     "Lab notebooks"
+    ],
+    [
+     "Midterm 2",
+     ""
+    ],
+    [
+     "-",
+     "PROBLEM SETS 2 40%"
+    ],
+    [
+     "-",
+     "MIDTERMS 1 25%"
+    ],
+    [
+     "=",
+     "GEOG 312"
+    ],
+    [
+     "-",
+     "TO DO 1"
+    ],
+    [
+     "River walk test",
+     ""
+    ],
+    [
+     "=",
+     "THEA 130"
+    ],
+    [
+     "-",
+     "TO DO 4"
+    ],
+    [
+     "Week 9, in your own words",
+     "Rehearsal journals"
+    ],
+    [
+     "Light board",
+     "Stagecraft checks"
+    ],
+    [
+     "Two chairs, one letter",
+     "Scene studies"
+    ],
+    [
+     "Tongue twisters",
+     "Not on the syllabus"
+    ],
+    [
+     "-",
+     "REHEARSAL JOURNALS 1 25%"
+    ],
+    [
+     "-",
+     "STAGECRAFT CHECKS 1 10%"
+    ],
+    [
+     "-",
+     "NOT ON THE SYLLABUS 2"
+    ]
+   ],
+   "title": "Tongue twisters",
+   "placed": "The syllabus doesn't list this one. Choose which part it is, and that is what it's called here.",
+   "counted": "",
+   "sort": "Choose its part",
+   "tabs": [
+    "What it asks",
+    "The draft"
+   ],
+   "menu": [
+    "Rehearsal journals 25%",
+    "Scene studies 30%",
+    "Stagecraft checks 10%",
+    "Showcase 35%",
+    "Not part of the grade",
+    "How it is done To hand in"
+   ],
+   "heads": [],
+   "parts": [],
+   "files": [],
+   "pages": [],
+   "dialog": "",
+   "errors": [],
+   "wide": false,
+   "size": [
+    1426,
+    863
+   ]
+  },
+  "the others": {
+   "say": "",
+   "week": "",
+   "rows": [],
+   "list": [
+    [
+     "=",
+     "CHEM 238"
+    ],
+    [
+     "-",
+     "TO DO 3"
+    ],
+    [
+     "Chains and rings",
+     "Problem sets"
+    ],
+    [
+     "Notebook, weeks 1 to 3",
+     "Lab notebooks"
+    ],
+    [
+     "Midterm 2",
+     ""
+    ],
+    [
+     "-",
+     "PROBLEM SETS 2 40%"
+    ],
+    [
+     "-",
+     "MIDTERMS 1 25%"
+    ],
+    [
+     "=",
+     "GEOG 312"
+    ],
+    [
+     "-",
+     "TO DO 1"
+    ],
+    [
+     "River walk test",
+     ""
+    ],
+    [
+     "=",
+     "THEA 130"
+    ],
+    [
+     "-",
+     "TO DO 4"
+    ],
+    [
+     "Week 9, in your own words",
+     "Rehearsal journals"
+    ],
+    [
+     "Light board",
+     "Stagecraft checks"
+    ],
+    [
+     "Two chairs, one letter",
+     "Scene studies"
+    ],
+    [
+     "Tongue twisters",
+     "Rehearsal journals"
+    ],
+    [
+     "-",
+     "REHEARSAL JOURNALS 1 25%"
+    ],
+    [
+     "-",
+     "STAGECRAFT CHECKS 1 10%"
+    ],
+    [
+     "-",
+     "NOT ON THE SYLLABUS 2"
+    ]
+   ],
+   "title": "Tongue twisters",
+   "placed": "You put this under Rehearsal journals, 25% of the grade.",
+   "counted": "",
+   "sort": "Rehearsal journals",
+   "tabs": [
+    "What it asks",
+    "The draft"
+   ],
+   "menu": [],
+   "heads": [],
+   "parts": [],
+   "files": [],
+   "pages": [],
+   "dialog": "The other 2 too? Canvas keeps 2 more things with this one, under “Warm-ups”, and the syllabus doesn't list them either. Just this one Put them all under Rehearsal journals",
+   "errors": [],
+   "wide": false,
+   "size": [
+    1426,
+    863
+   ]
+  },
+  "placed": {
+   "say": "",
+   "week": "",
+   "rows": [],
+   "list": [
+    [
+     "=",
+     "CHEM 238"
+    ],
+    [
+     "-",
+     "TO DO 3"
+    ],
+    [
+     "Chains and rings",
+     "Problem sets"
+    ],
+    [
+     "Notebook, weeks 1 to 3",
+     "Lab notebooks"
+    ],
+    [
+     "Midterm 2",
+     ""
+    ],
+    [
+     "-",
+     "PROBLEM SETS 2 40%"
+    ],
+    [
+     "-",
+     "MIDTERMS 1 25%"
+    ],
+    [
+     "=",
+     "GEOG 312"
+    ],
+    [
+     "-",
+     "TO DO 1"
+    ],
+    [
+     "River walk test",
+     ""
+    ],
+    [
+     "=",
+     "THEA 130"
+    ],
+    [
+     "-",
+     "TO DO 4"
+    ],
+    [
+     "Week 9, in your own words",
+     "Rehearsal journals"
+    ],
+    [
+     "Light board",
+     "Stagecraft checks"
+    ],
+    [
+     "Two chairs, one letter",
+     "Scene studies"
+    ],
+    [
+     "Tongue twisters",
+     "Rehearsal journals"
+    ],
+    [
+     "-",
+     "REHEARSAL JOURNALS 3 25%"
+    ],
+    [
+     "-",
+     "STAGECRAFT CHECKS 1 10%"
+    ]
+   ],
+   "title": "Tongue twisters",
+   "placed": "You put this under Rehearsal journals, 25% of the grade.",
+   "counted": "",
+   "sort": "Rehearsal journals",
+   "tabs": [
+    "What it asks",
+    "The draft"
+   ],
+   "menu": [],
+   "heads": [],
+   "parts": [],
+   "files": [],
+   "pages": [],
+   "dialog": "",
+   "errors": [],
+   "wide": false,
+   "size": [
+    1426,
+    863
+   ]
+  },
+  "no list": {
+   "say": "",
+   "week": "",
+   "rows": [],
+   "list": [
+    [
+     "=",
+     "CHEM 238"
+    ],
+    [
+     "-",
+     "TO DO 3"
+    ],
+    [
+     "Chains and rings",
+     "Problem sets"
+    ],
+    [
+     "Notebook, weeks 1 to 3",
+     "Lab notebooks"
+    ],
+    [
+     "Midterm 2",
+     ""
+    ],
+    [
+     "-",
+     "PROBLEM SETS 2 40%"
+    ],
+    [
+     "-",
+     "MIDTERMS 1 25%"
+    ],
+    [
+     "=",
+     "GEOG 312"
+    ],
+    [
+     "-",
+     "TO DO 1"
+    ],
+    [
+     "River walk test",
+     ""
+    ],
+    [
+     "=",
+     "THEA 130"
+    ],
+    [
+     "-",
+     "TO DO 4"
+    ],
+    [
+     "Week 9, in your own words",
+     "Rehearsal journals"
+    ],
+    [
+     "Light board",
+     "Stagecraft checks"
+    ],
+    [
+     "Two chairs, one letter",
+     "Scene studies"
+    ],
+    [
+     "Tongue twisters",
+     "Rehearsal journals"
+    ],
+    [
+     "-",
+     "REHEARSAL JOURNALS 3 25%"
+    ],
+    [
+     "-",
+     "STAGECRAFT CHECKS 1 10%"
+    ]
+   ],
+   "title": "River walk test",
+   "placed": "Noir found no list of the parts of this course's grade, so this has no label. You can say what it is.",
+   "counted": "",
+   "sort": "Choose what it is",
+   "tabs": [
+    "What it covers"
+   ],
+   "menu": [],
+   "heads": [],
+   "parts": [],
+   "files": [],
+   "pages": [],
+   "dialog": "",
+   "errors": [],
+   "wide": false,
+   "size": [
+    1426,
+    863
+   ]
+  },
+  "smaller": {
+   "say": "",
+   "week": "",
+   "rows": [],
+   "list": [
+    [
+     "=",
+     "CHEM 238"
+    ],
+    [
+     "-",
+     "TO DO 3"
+    ],
+    [
+     "Chains and rings",
+     "Problem sets"
+    ],
+    [
+     "Notebook, weeks 1 to 3",
+     "Lab notebooks"
+    ],
+    [
+     "Midterm 2",
+     ""
+    ],
+    [
+     "-",
+     "PROBLEM SETS 2 40%"
+    ],
+    [
+     "-",
+     "MIDTERMS 1 25%"
+    ],
+    [
+     "=",
+     "GEOG 312"
+    ],
+    [
+     "-",
+     "TO DO 1"
+    ],
+    [
+     "River walk test",
+     ""
+    ],
+    [
+     "=",
+     "THEA 130"
+    ],
+    [
+     "-",
+     "TO DO 4"
+    ],
+    [
+     "Week 9, in your own words",
+     "Rehearsal journals"
+    ],
+    [
+     "Light board",
+     "Stagecraft checks"
+    ],
+    [
+     "Two chairs, one letter",
+     "Scene studies"
+    ],
+    [
+     "Tongue twisters",
+     "Rehearsal journals"
+    ],
+    [
+     "-",
+     "REHEARSAL JOURNALS 3 25%"
+    ],
+    [
+     "-",
+     "STAGECRAFT CHECKS 1 10%"
+    ]
+   ],
+   "title": "River walk test",
+   "placed": "Noir found no list of the parts of this course's grade, so this has no label. You can say what it is.",
+   "counted": "",
+   "sort": "Choose what it is",
+   "tabs": [
+    "What it covers"
+   ],
+   "menu": [],
+   "heads": [],
+   "parts": [],
+   "files": [],
+   "pages": [],
+   "dialog": "",
+   "errors": [],
+   "wide": false,
+   "size": [
+    986,
+    663
+   ]
+  }
+ },
+ "asked of the made-up plan": 0,
+ "at": "2026-12-27T00:49:04Z"
+}

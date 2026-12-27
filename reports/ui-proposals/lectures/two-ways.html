@@ -1,0 +1,40 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><title>Still</title>
+<link rel="stylesheet" href="../../../concierge/ui/workspace/web/noir.css">
+<style>
+*, *::before, *::after { animation: none !important; transition: none !important; }
+body { display: block !important; overflow: hidden; }
+.pair { display: grid; grid-template-columns: 560px 560px; gap: 40px; justify-content: center; align-items: start; padding: 44px 40px; }
+.pair h1 { margin: 0 0 4px; font: 400 30px/1.1 var(--serif); color: var(--white); }
+.pair .why { margin: 0 0 18px; color: var(--text-2); font-size: 13.5px; }
+.pair .dialog { width: 100%; max-height: none; }
+</style></head><body>
+<div class="pair" id="pair"></div>
+<div id="layer" hidden></div><div id="toast" hidden></div><div id="ghost" hidden></div>
+<script src="../../../concierge/ui/workspace/web/parts.js"></script><script src="../../../concierge/ui/workspace/web/cast.js"></script><script src="../../../concierge/ui/workspace/web/store.js"></script><script src="../../../concierge/ui/workspace/web/reading.js"></script><script src="../../../concierge/ui/workspace/web/due.js"></script><script src="../../../concierge/ui/workspace/web/kit.js"></script><script src="shared.js"></script>
+<script>
+const pane = (title, body, go) => el("div", "dialog", el("div", "dialog-head", el("h2", "", title), button("icon-btn", icon("close"), () => {}, "Close")), el("div", "dialog-body", ...body),
+  el("div", "dialog-foot", el("span", "spring"), button("btn", "Cancel", () => {}), button("btn primary", go, () => {})));
+const tick = (text) => { const box = el("input", ""); box.type = "checkbox"; box.checked = true; return el("label", "check-line", box, el("span", "", text)); };
+const filled = (value, more = {}) => Object.assign(input(value, ""), more);
+document.getElementById("pair").append(
+  el("div", "", el("h1", "", "A. Panopto\u2019s own way"), el("p", "why", "Allowed by Panopto. A few minutes of setup, once."),
+    pane("Read my lectures from Panopto", [
+      field("Your school\u2019s Panopto", filled("yourschool.hosted.panopto.com"), "Found in your Canvas courses."),
+      el("div", "conn-make", el("p", "part-quiet", "1. In Panopto: your name at the top right, User Settings, API Clients, Create new API Client. Give it any name, and these values."),
+        copied("Client type", "Server-side Web Application"), copied("Redirect URL", "http://localhost:9127/redirect"), copied("CORS Origin URL", "https://localhost")),
+      field("2. Paste the Client ID", filled("6f1c0a52-made-up")),
+      field("3. Paste the Client Secret", filled("made-up-secret", { type: "password" }), "Kept in this computer\u2019s password store."),
+      el("p", "part-quiet", "Then you sign in on Panopto\u2019s own page. Noir finds each course\u2019s folder by its name, and reads the captions of this term\u2019s lectures."),
+    ], "Sign in to Panopto")),
+  el("div", "", el("h1", "", "B. Through Noir\u2019s own browser"), el("p", "why", "Nothing to set up. Against Panopto\u2019s rules."),
+    pane("Read my lectures from Panopto", [
+      el("div", "conn-told first",
+        fact("What you do", "Nothing more: Noir uses your Canvas sign-in."),
+        fact("What it reads", "The list of each course\u2019s lectures this term, and their captions. Never the video."),
+        fact("How", "It opens Panopto from the course\u2019s own menu in Canvas, when Noir opens and every three hours while it is open."),
+        fact("What it leaves", "Canvas records that you opened Panopto in that course. Panopto may count each captions file as a download."),
+        fact("What it never does", "Play a lecture, mark one as watched, or change anything.")),
+      el("p", "conn-weigh", icon("warn", 14), el("span", "", "Panopto\u2019s rules don\u2019t allow reading it with an automated program, and your school could act on that. It\u2019s your account, so the choice is yours.")),
+      tick("I understand, and I want Noir to read my lectures this way."),
+    ], "Read my lectures")));
+</script></body></html>

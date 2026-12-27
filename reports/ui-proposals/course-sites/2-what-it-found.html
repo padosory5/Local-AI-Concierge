@@ -1,0 +1,19 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><title>Still</title>
+<link rel="stylesheet" href="../../../concierge/ui/workspace/web/noir.css"><link rel="stylesheet" href="still.css"></head><body>
+<aside id="sidebar"></aside><main id="content"></main>
+<div id="layer" hidden></div><div id="toast" hidden></div><div id="ghost" hidden></div>
+<script src="../../../concierge/ui/workspace/web/parts.js"></script><script src="../../../concierge/ui/workspace/web/cast.js"></script><script src="../../../concierge/ui/workspace/web/store.js"></script><script src="../../../concierge/ui/workspace/web/reading.js"></script><script src="../../../concierge/ui/workspace/web/due.js"></script><script src="../../../concierge/ui/workspace/web/kit.js"></script><script src="shared.js"></script><script src="list.js"></script>
+<script>
+side("coursework");
+const find1 = (title, when, words) => el("label", "web-find", box(true), el("b", "", title), el("span", "when", when), el("q", "", words));
+page(list("", "MATH 240"), el("div", "cw-detail cw-course-page", headed("Calculus II", "MATH 240 \u00b7 Winter 2027 \u00b7 Canvas", "", el("div", "cw-scored", el("span", "", "Canvas shows"), el("b", "", "91.2% A-"))),
+  el("div", "cw-acts", button("btn small", "Open in Canvas", no), button("btn small", "Open its website", no)),
+  el("div", "cw-main", el("div", "cw-head", "On its website, not on Canvas"),
+    el("div", "web-found", el("p", "", el("b", "", "3 things Canvas doesn't list."), " Noir read them off the schedule at math240.college.example. Check them once, since a page can be read wrong."),
+      el("div", "", find1("Problem set 3", "Fri 22 Jan", "Problem set 3 due Fri Jan 22"), find1("Problem set 4", "Fri 29 Jan", "Problem set 4 due Fri Jan 29"), find1("Midterm 1", "Wed 3 Feb", "Midterm 1, in class, Wed Feb 3"),
+        el("div", "web-differs", el("span", "", el("b", "", "Worksheet 2"), " is due Friday on Canvas and Saturday on the website. Noir shows Friday."), button("btn small", "Use Saturday", no))),
+      el("div", "web-acts", el("small", "", "After this, new ones go on your list by themselves and say New."), button("btn small", "Not these", no), button("btn small primary", "Add them", no))),
+    el("div", "cw-head", "How the grade is made up"),
+    el("p", "part-quiet", "By the syllabus's shares, read from its website."),
+    el("div", "cw-gparts", ...[["Weekly problems", "30%", "95.0%", "19 / 20 \u00b7 1 score from Canvas"], ["Midterms", "40%", "", "no score yet"], ["Final", "30%", "", "no score yet"]].map(([name, share, score, n]) => el("div", "cw-gpart", el("div", "cw-gpart-head", el("span", "cw-gpart-name", name), el("span", "cw-gpart-share", share), el("span", "cw-gpart-score", score), el("span", "cw-gpart-n", n))))))));
+</script></body></html>

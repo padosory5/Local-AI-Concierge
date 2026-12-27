@@ -1,0 +1,16 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><title>Still</title>
+<link rel="stylesheet" href="../../../concierge/ui/workspace/web/noir.css"><link rel="stylesheet" href="still.css"></head><body>
+<aside id="sidebar"></aside><main id="content"></main>
+<div id="layer" hidden></div><div id="toast" hidden></div><div id="ghost" hidden></div>
+<script src="../../../concierge/ui/workspace/web/parts.js"></script><script src="../../../concierge/ui/workspace/web/cast.js"></script><script src="../../../concierge/ui/workspace/web/store.js"></script><script src="../../../concierge/ui/workspace/web/reading.js"></script><script src="../../../concierge/ui/workspace/web/due.js"></script><script src="../../../concierge/ui/workspace/web/kit.js"></script><script src="shared.js"></script><script src="list.js"></script>
+<script>
+side("coursework");
+page(list("Reading response 2"), el("div", "cw-detail", headed("Reading response 2", "ENGL 110 \u00b7 Canvas", "Due Thu 14 Jan, 23:59 \u00b7 Not handed in"), el("div", "cw-acts", button("btn small", "Open in Canvas", no)),
+  el("div", "cw-tabs", button("cw-tab cw-head", "What it asks", no), button("cw-tab cw-head on", "Your answer", no)),
+  el("div", "cw-body", el("div", "cw-main",
+    el("div", "air", ...quote("Anything you hand in has to be written by you, start to finish.", "ENGL 110's rule, from its syllabus \u00b7 you said Noir read it right on 12 Jan"),
+      el("p", "", "So Noir doesn't draft this one. It can still help you get ready to write it:"),
+      el("div", "air-chips", button("btn small", "Explain what question 2 wants", no), button("btn small", "Find it in the lectures", no), button("btn small", "Quiz me on the reading", no))),
+    el("p", "part-quiet", "If the rule changed, or your instructor told you something else, ", button("btn-link", "change it for ENGL 110", no), ".")),
+    asks("Ask about this assignment", el("p", "part-quiet", "Answered from what it asks and from your lectures. Asking is fine in this course.")))));
+</script></body></html>

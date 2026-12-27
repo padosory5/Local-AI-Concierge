@@ -1,0 +1,17 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><title>Still</title>
+<link rel="stylesheet" href="../../../concierge/ui/workspace/web/noir.css"><link rel="stylesheet" href="still.css"></head><body>
+<aside id="sidebar"></aside><main id="content"></main>
+<div id="layer" hidden></div><div id="toast" hidden></div><div id="ghost" hidden></div>
+<script src="../../../concierge/ui/workspace/web/parts.js"></script><script src="../../../concierge/ui/workspace/web/cast.js"></script><script src="../../../concierge/ui/workspace/web/store.js"></script><script src="../../../concierge/ui/workspace/web/reading.js"></script><script src="../../../concierge/ui/workspace/web/due.js"></script><script src="../../../concierge/ui/workspace/web/kit.js"></script><script src="shared.js"></script><script src="list.js"></script>
+<script>
+side("coursework");
+const mean = (what, says, off) => el("div", `air-row${off ? " off" : ""}`, el("span", "", what), el("span", "", says));
+page(list("", "ENGL 110"), el("div", "cw-detail cw-course-page", headed("Writing and the Short Story", "ENGL 110 \u00b7 Winter 2027 \u00b7 Canvas", "", el("div", "cw-scored", el("span", "", "Canvas shows"), el("b", "", "93.0% A"))),
+  el("div", "cw-acts", button("btn small", "Open in Canvas", no), button("btn small", "Open ENGL 110", no)),
+  el("div", "cw-main", el("div", "cw-head", "AI in this course"),
+    el("div", "air", ...quote("You are welcome to use AI tools to talk through a reading or to test yourself. Anything you hand in has to be written by you, start to finish.", "From its syllabus at Canvas, read today 14:05"),
+      el("div", "air-means", mean("Ask Noir about a reading, or have it quiz you", "Fine"), mean("Have Noir draft what you hand in", "Not allowed, so Noir won't", true)),
+      el("div", "air-ask", el("p", "", "Did Noir read that right?"), button("btn small", "It says something else", no), button("btn small primary", "That's right", no))),
+    el("div", "cw-head", "How the grade is made up"),
+    el("div", "cw-gparts", ...[["Reading responses", "30%", "95.0%", "19 / 20 \u00b7 1 score from Canvas"], ["Essays", "50%", "", "no score yet"], ["Taking part", "20%", "91.0%", "9.1 / 10 \u00b7 1 score from Canvas"]].map(([name, share, score, n]) => el("div", "cw-gpart", el("div", "cw-gpart-head", el("span", "cw-gpart-name", name), el("span", "cw-gpart-share", share), el("span", "cw-gpart-score", score), el("span", "cw-gpart-n", n))))))));
+</script></body></html>

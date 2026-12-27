@@ -1,0 +1,1013 @@
+{
+ "pictures": {
+  "1-home-noirs-estimate.png": {
+   "drawn by the window": true,
+   "size": [
+    2303,
+    1242
+   ],
+   "share in the page's own colours": 0.93,
+   "kept": true
+  },
+  "2-the-grade-part-by-part.png": {
+   "drawn by the window": true,
+   "size": [
+    2303,
+    1242
+   ],
+   "share in the page's own colours": 0.93,
+   "kept": true
+  },
+  "3-a-score-moved-to-another-part.png": {
+   "drawn by the window": true,
+   "size": [
+    2303,
+    1242
+   ],
+   "share in the page's own colours": 0.93,
+   "kept": true
+  },
+  "4-set-the-shares.png": {
+   "drawn by the window": true,
+   "size": [
+    2303,
+    1242
+   ],
+   "share in the page's own colours": 0.97,
+   "kept": true
+  },
+  "5-by-your-own-shares.png": {
+   "drawn by the window": true,
+   "size": [
+    2303,
+    1242
+   ],
+   "share in the page's own colours": 0.95,
+   "kept": true
+  },
+  "6-at-1100-by-760.png": {
+   "drawn by the window": true,
+   "size": [
+    1375,
+    950
+   ],
+   "share in the page's own colours": 0.92,
+   "kept": true
+  },
+  "6-at-720-by-640.png": {
+   "drawn by the window": true,
+   "size": [
+    900,
+    800
+   ],
+   "share in the page's own colours": 0.93,
+   "kept": true
+  }
+ },
+ "checks": {
+  "the page is ready": {
+   "holds": true
+  },
+  "both places connect": {
+   "holds": true
+  },
+  "Home says the grade Noir worked out as Noir's estimate, and a course's own total as it was": {
+   "holds": true,
+   "seen": {
+    "stand": [
+     "BIO 201NOIR’S ESTIMATE 87.2%",
+     "ENGL 110 88.0% B+",
+     "MATH 240NOIR’S SUM 95.0%",
+     "Problem set 8 MATH 240 9 / 10",
+     "Problem set 8 MATH 240 19 / 20",
+     "Lab report 2 BIO 201 18 / 20",
+     "Midterm bubble BIO 201 44 / 50"
+    ],
+    "standFine": [
+     "by each course's own sum · from Canvas 19:26",
+     "Noir’s sum: where a course shows your scores and no total, Noir adds them up the way the course site does.",
+     "Noir’s estimate: where some of a course's work is marked at another place, Noir counts those scores too, by the shares of the grade's parts.",
+     "and 1 more, each beside its assignment"
+    ],
+    "goes": 1,
+    "errors": []
+   }
+  },
+  "the course's page shows the grade part by part, with the score the other place holds under its part": {
+   "holds": true,
+   "seen": {
+    "grade": "Noir’s estimate 87.2%",
+    "top": [
+     "From 3 scores, by Canvas's own weights, with 1 score from Gradescope that Canvas's own total leaves out. Canvas shows 91.4% A-. A rule only your instructor keeps is not in it."
+    ],
+    "heads": [
+     "HOW THE GRADE IS MADE UP",
+     "WHAT THIS COURSE USES",
+     "SYLLABUS",
+     "ALL ITS WORK",
+     "MATERIALS"
+    ],
+    "parts": [
+     "Labs 30% 90.0% 18 / 20 · 1 score from Canvas",
+     "Quizzes 20% no score yet",
+     "Exams 50% 85.5% 85.5 / 100 · 2 scores from Canvas and Gradescope"
+    ],
+    "rows": [
+     "Midterm 1 Gradescope 41.5 / 50 Move it to another part Labs Quizzes Exams"
+    ],
+    "moves": [
+     [
+      "Move it to another part",
+      "Labs",
+      "Quizzes",
+      "Exams"
+     ]
+    ],
+    "quiet": [
+     "By Canvas's own weights.",
+     "The syllabus lists Labs 30%, Quizzes 20% and Exams 50%.",
+     "Its menu at Canvas: Home, Syllabus, Assignments, Grades, Modules.",
+     "Its work is handed in: 3 pieces at Canvas and 1 piece nowhere online (on paper, or in class).",
+     "As Canvas shows it, read 19:26."
+    ]
+   }
+  },
+  "it says what the course uses and where its work is handed in": {
+   "holds": true,
+   "seen": {
+    "uses": [
+     "Gradescope connected · 4 things of it here",
+     "Panopto Recordings not connected Open Connections",
+     "Lecture 15 slides file Open",
+     "Lab 3 handout file Open",
+     "Lecture recordings external tool Open"
+    ],
+    "handed": "Its work is handed in: 3 pieces at Canvas and 1 piece nowhere online (on paper, or in class)."
+   }
+  },
+  "a score moved to another part is counted there, and can go by its name again": {
+   "holds": true,
+   "seen": {
+    "grade": "Noir’s estimate 87.6%",
+    "parts": [
+     "Labs 30% 90.0% 18 / 20 · 1 score from Canvas",
+     "Quizzes 20% 83.0% 41.5 / 50 · 1 score from Gradescope",
+     "Exams 50% 88.0% 44 / 50 · 1 score from Canvas"
+    ],
+    "rows": [
+     "Midterm 1 Gradescope 41.5 / 50 By its name again Move it to another part Labs Quizzes Exams"
+    ]
+   }
+  },
+  "the sheet starts from the parts in use, says what they come to, and fits the window": {
+   "holds": true,
+   "seen": {
+    "dialog": "How BIO 201's grade is made up",
+    "boxes": [
+     "Labs",
+     "30",
+     "Quizzes",
+     "20",
+     "Exams",
+     "50"
+    ],
+    "total": "These come to 100%.",
+    "dialogFits": true,
+    "dialogButtons": [
+     "Cancel",
+     "Save"
+    ]
+   }
+  },
+  "shares that don't come to a hundred are said as they are typed": {
+   "holds": true,
+   "seen": "These come to 110%. They must come to 100."
+  },
+  "with their own shares the grade is worked out by them, and said so": {
+   "holds": true,
+   "seen": {
+    "grade": "Noir’s estimate 87.3%",
+    "top": [
+     "From 3 scores, by your own shares of the grade, with 1 score from Gradescope that Canvas's own total leaves out. Canvas shows 91.4% A-. A rule only your instructor keeps is not in it."
+    ],
+    "parts": [
+     "Labs 40% 90.0% 18 / 20 · 1 score from Canvas",
+     "Exams 60% 85.5% 85.5 / 100 · 2 scores from Canvas and Gradescope"
+    ],
+    "acts": [
+     "Change the shares"
+    ]
+   }
+  },
+  "Home's line follows": {
+   "holds": true,
+   "seen": [
+    "BIO 201NOIR’S ESTIMATE 87.3%",
+    "ENGL 110 88.0% B+",
+    "MATH 240NOIR’S SUM 95.0%",
+    "Problem set 8 MATH 240 9 / 10",
+    "Problem set 8 MATH 240 19 / 20",
+    "Lab report 2 BIO 201 18 / 20",
+    "Midterm bubble BIO 201 44 / 50"
+   ]
+  },
+  "their word taken back, the course's own parts decide again": {
+   "holds": true,
+   "seen": {
+    "grade": "Noir’s estimate 87.2%",
+    "parts": [
+     "Labs 30% 90.0% 18 / 20 · 1 score from Canvas",
+     "Quizzes 20% no score yet",
+     "Exams 50% 85.5% 85.5 / 100 · 2 scores from Canvas and Gradescope"
+    ],
+    "acts": [
+     "Set the shares"
+    ]
+   }
+  },
+  "the Assignments list says whose each grade is": {
+   "holds": true,
+   "seen": {
+    "courses": [
+     "BIO 201 87.2%NOIR’S ESTIMATE",
+     "ENGL 110 88.0% B+",
+     "MATH 240 95.0%NOIR’S SUM"
+    ],
+    "by": [
+     "NOIR’S ESTIMATE",
+     "NOIR’S SUM"
+    ]
+   }
+  },
+  "in a smaller window nothing runs off the side": {
+   "holds": true,
+   "seen": {
+    "1100x760": true,
+    "720x640": true
+   }
+  },
+  "no error on the page, and nothing was opened in a browser": {
+   "holds": true,
+   "seen": {
+    "links": [],
+    "errors": []
+   }
+  }
+ },
+ "seen": {
+  "home": {
+   "route": "home",
+   "stand": [
+    "BIO 201NOIR’S ESTIMATE 87.2%",
+    "ENGL 110 88.0% B+",
+    "MATH 240NOIR’S SUM 95.0%",
+    "Problem set 8 MATH 240 9 / 10",
+    "Problem set 8 MATH 240 19 / 20",
+    "Lab report 2 BIO 201 18 / 20",
+    "Midterm bubble BIO 201 44 / 50"
+   ],
+   "standFine": [
+    "by each course's own sum · from Canvas 19:26",
+    "Noir’s sum: where a course shows your scores and no total, Noir adds them up the way the course site does.",
+    "Noir’s estimate: where some of a course's work is marked at another place, Noir counts those scores too, by the shares of the grade's parts.",
+    "and 1 more, each beside its assignment"
+   ],
+   "goes": 1,
+   "courses": [],
+   "by": [],
+   "title": "",
+   "grade": "",
+   "top": [],
+   "heads": [],
+   "parts": [],
+   "rows": [],
+   "moves": [],
+   "quiet": [],
+   "uses": [],
+   "handed": "",
+   "acts": [],
+   "dialog": "",
+   "boxes": [],
+   "total": "",
+   "dialogButtons": [],
+   "dialogFits": null,
+   "errors": [],
+   "wide": false,
+   "size": [
+    1828,
+    956
+   ]
+  },
+  "course": {
+   "route": "coursework",
+   "stand": [],
+   "standFine": [],
+   "goes": 0,
+   "courses": [
+    "BIO 201 87.2%NOIR’S ESTIMATE",
+    "ENGL 110 88.0% B+",
+    "MATH 240 95.0%NOIR’S SUM"
+   ],
+   "by": [
+    "NOIR’S ESTIMATE",
+    "NOIR’S SUM"
+   ],
+   "title": "Introductory Biology",
+   "grade": "Noir’s estimate 87.2%",
+   "top": [
+    "From 3 scores, by Canvas's own weights, with 1 score from Gradescope that Canvas's own total leaves out. Canvas shows 91.4% A-. A rule only your instructor keeps is not in it."
+   ],
+   "heads": [
+    "HOW THE GRADE IS MADE UP",
+    "WHAT THIS COURSE USES",
+    "SYLLABUS",
+    "ALL ITS WORK",
+    "MATERIALS"
+   ],
+   "parts": [
+    "Labs 30% 90.0% 18 / 20 · 1 score from Canvas",
+    "Quizzes 20% no score yet",
+    "Exams 50% 85.5% 85.5 / 100 · 2 scores from Canvas and Gradescope"
+   ],
+   "rows": [
+    "Midterm 1 Gradescope 41.5 / 50 Move it to another part Labs Quizzes Exams"
+   ],
+   "moves": [
+    [
+     "Move it to another part",
+     "Labs",
+     "Quizzes",
+     "Exams"
+    ]
+   ],
+   "quiet": [
+    "By Canvas's own weights.",
+    "The syllabus lists Labs 30%, Quizzes 20% and Exams 50%.",
+    "Its menu at Canvas: Home, Syllabus, Assignments, Grades, Modules.",
+    "Its work is handed in: 3 pieces at Canvas and 1 piece nowhere online (on paper, or in class).",
+    "As Canvas shows it, read 19:26."
+   ],
+   "uses": [
+    "Gradescope connected · 4 things of it here",
+    "Panopto Recordings not connected Open Connections",
+    "Lecture 15 slides file Open",
+    "Lab 3 handout file Open",
+    "Lecture recordings external tool Open"
+   ],
+   "handed": "Its work is handed in: 3 pieces at Canvas and 1 piece nowhere online (on paper, or in class).",
+   "acts": [
+    "Set the shares"
+   ],
+   "dialog": "",
+   "boxes": [],
+   "total": "",
+   "dialogButtons": [],
+   "dialogFits": null,
+   "errors": [],
+   "wide": false,
+   "size": [
+    1828,
+    956
+   ]
+  },
+  "moved": {
+   "route": "coursework",
+   "stand": [],
+   "standFine": [],
+   "goes": 0,
+   "courses": [
+    "BIO 201 87.6%NOIR’S ESTIMATE",
+    "ENGL 110 88.0% B+",
+    "MATH 240 95.0%NOIR’S SUM"
+   ],
+   "by": [
+    "NOIR’S ESTIMATE",
+    "NOIR’S SUM"
+   ],
+   "title": "Introductory Biology",
+   "grade": "Noir’s estimate 87.6%",
+   "top": [
+    "From 3 scores, by Canvas's own weights, with 1 score from Gradescope that Canvas's own total leaves out. Canvas shows 91.4% A-. A rule only your instructor keeps is not in it."
+   ],
+   "heads": [
+    "HOW THE GRADE IS MADE UP",
+    "WHAT THIS COURSE USES",
+    "SYLLABUS",
+    "ALL ITS WORK",
+    "MATERIALS"
+   ],
+   "parts": [
+    "Labs 30% 90.0% 18 / 20 · 1 score from Canvas",
+    "Quizzes 20% 83.0% 41.5 / 50 · 1 score from Gradescope",
+    "Exams 50% 88.0% 44 / 50 · 1 score from Canvas"
+   ],
+   "rows": [
+    "Midterm 1 Gradescope 41.5 / 50 By its name again Move it to another part Labs Quizzes Exams"
+   ],
+   "moves": [
+    [
+     "Move it to another part",
+     "Labs",
+     "Quizzes",
+     "Exams"
+    ]
+   ],
+   "quiet": [
+    "By Canvas's own weights.",
+    "The syllabus lists Labs 30%, Quizzes 20% and Exams 50%.",
+    "Its menu at Canvas: Home, Syllabus, Assignments, Grades, Modules.",
+    "Its work is handed in: 3 pieces at Canvas and 1 piece nowhere online (on paper, or in class).",
+    "As Canvas shows it, read 19:26."
+   ],
+   "uses": [
+    "Gradescope connected · 4 things of it here",
+    "Panopto Recordings not connected Open Connections",
+    "Lecture 15 slides file Open",
+    "Lab 3 handout file Open",
+    "Lecture recordings external tool Open"
+   ],
+   "handed": "Its work is handed in: 3 pieces at Canvas and 1 piece nowhere online (on paper, or in class).",
+   "acts": [
+    "Set the shares"
+   ],
+   "dialog": "",
+   "boxes": [],
+   "total": "",
+   "dialogButtons": [],
+   "dialogFits": null,
+   "errors": [],
+   "wide": false,
+   "size": [
+    1828,
+    956
+   ]
+  },
+  "sheet": {
+   "route": "coursework",
+   "stand": [],
+   "standFine": [],
+   "goes": 0,
+   "courses": [
+    "BIO 201 87.2%NOIR’S ESTIMATE",
+    "ENGL 110 88.0% B+",
+    "MATH 240 95.0%NOIR’S SUM"
+   ],
+   "by": [
+    "NOIR’S ESTIMATE",
+    "NOIR’S SUM"
+   ],
+   "title": "Introductory Biology",
+   "grade": "Noir’s estimate 87.2%",
+   "top": [
+    "From 3 scores, by Canvas's own weights, with 1 score from Gradescope that Canvas's own total leaves out. Canvas shows 91.4% A-. A rule only your instructor keeps is not in it."
+   ],
+   "heads": [
+    "HOW THE GRADE IS MADE UP",
+    "WHAT THIS COURSE USES",
+    "SYLLABUS",
+    "ALL ITS WORK",
+    "MATERIALS"
+   ],
+   "parts": [
+    "Labs 30% 90.0% 18 / 20 · 1 score from Canvas",
+    "Quizzes 20% no score yet",
+    "Exams 50% 85.5% 85.5 / 100 · 2 scores from Canvas and Gradescope"
+   ],
+   "rows": [
+    "Midterm 1 Gradescope 41.5 / 50 Move it to another part Labs Quizzes Exams"
+   ],
+   "moves": [
+    [
+     "Move it to another part",
+     "Labs",
+     "Quizzes",
+     "Exams"
+    ]
+   ],
+   "quiet": [
+    "By Canvas's own weights.",
+    "The syllabus lists Labs 30%, Quizzes 20% and Exams 50%.",
+    "Its menu at Canvas: Home, Syllabus, Assignments, Grades, Modules.",
+    "Its work is handed in: 3 pieces at Canvas and 1 piece nowhere online (on paper, or in class).",
+    "As Canvas shows it, read 19:26."
+   ],
+   "uses": [
+    "Gradescope connected · 4 things of it here",
+    "Panopto Recordings not connected Open Connections",
+    "Lecture 15 slides file Open",
+    "Lab 3 handout file Open",
+    "Lecture recordings external tool Open"
+   ],
+   "handed": "Its work is handed in: 3 pieces at Canvas and 1 piece nowhere online (on paper, or in class).",
+   "acts": [
+    "Set the shares"
+   ],
+   "dialog": "How BIO 201's grade is made up",
+   "boxes": [
+    "Labs",
+    "30",
+    "Quizzes",
+    "20",
+    "Exams",
+    "50"
+   ],
+   "total": "These come to 100%.",
+   "dialogButtons": [
+    "Cancel",
+    "Save"
+   ],
+   "dialogFits": true,
+   "errors": [],
+   "wide": false,
+   "size": [
+    1828,
+    956
+   ]
+  },
+  "sheet off": {
+   "route": "coursework",
+   "stand": [],
+   "standFine": [],
+   "goes": 0,
+   "courses": [
+    "BIO 201 87.2%NOIR’S ESTIMATE",
+    "ENGL 110 88.0% B+",
+    "MATH 240 95.0%NOIR’S SUM"
+   ],
+   "by": [
+    "NOIR’S ESTIMATE",
+    "NOIR’S SUM"
+   ],
+   "title": "Introductory Biology",
+   "grade": "Noir’s estimate 87.2%",
+   "top": [
+    "From 3 scores, by Canvas's own weights, with 1 score from Gradescope that Canvas's own total leaves out. Canvas shows 91.4% A-. A rule only your instructor keeps is not in it."
+   ],
+   "heads": [
+    "HOW THE GRADE IS MADE UP",
+    "WHAT THIS COURSE USES",
+    "SYLLABUS",
+    "ALL ITS WORK",
+    "MATERIALS"
+   ],
+   "parts": [
+    "Labs 30% 90.0% 18 / 20 · 1 score from Canvas",
+    "Quizzes 20% no score yet",
+    "Exams 50% 85.5% 85.5 / 100 · 2 scores from Canvas and Gradescope"
+   ],
+   "rows": [
+    "Midterm 1 Gradescope 41.5 / 50 Move it to another part Labs Quizzes Exams"
+   ],
+   "moves": [
+    [
+     "Move it to another part",
+     "Labs",
+     "Quizzes",
+     "Exams"
+    ]
+   ],
+   "quiet": [
+    "By Canvas's own weights.",
+    "The syllabus lists Labs 30%, Quizzes 20% and Exams 50%.",
+    "Its menu at Canvas: Home, Syllabus, Assignments, Grades, Modules.",
+    "Its work is handed in: 3 pieces at Canvas and 1 piece nowhere online (on paper, or in class).",
+    "As Canvas shows it, read 19:26."
+   ],
+   "uses": [
+    "Gradescope connected · 4 things of it here",
+    "Panopto Recordings not connected Open Connections",
+    "Lecture 15 slides file Open",
+    "Lab 3 handout file Open",
+    "Lecture recordings external tool Open"
+   ],
+   "handed": "Its work is handed in: 3 pieces at Canvas and 1 piece nowhere online (on paper, or in class).",
+   "acts": [
+    "Set the shares"
+   ],
+   "dialog": "How BIO 201's grade is made up",
+   "boxes": [
+    "Labs",
+    "40",
+    "Quizzes",
+    "0",
+    "Exams",
+    "70"
+   ],
+   "total": "These come to 110%. They must come to 100.",
+   "dialogButtons": [
+    "Cancel",
+    "Save"
+   ],
+   "dialogFits": true,
+   "errors": [],
+   "wide": false,
+   "size": [
+    1828,
+    956
+   ]
+  },
+  "shared": {
+   "route": "coursework",
+   "stand": [],
+   "standFine": [],
+   "goes": 0,
+   "courses": [
+    "BIO 201 87.3%NOIR’S ESTIMATE",
+    "ENGL 110 88.0% B+",
+    "MATH 240 95.0%NOIR’S SUM"
+   ],
+   "by": [
+    "NOIR’S ESTIMATE",
+    "NOIR’S SUM"
+   ],
+   "title": "Introductory Biology",
+   "grade": "Noir’s estimate 87.3%",
+   "top": [
+    "From 3 scores, by your own shares of the grade, with 1 score from Gradescope that Canvas's own total leaves out. Canvas shows 91.4% A-. A rule only your instructor keeps is not in it."
+   ],
+   "heads": [
+    "HOW THE GRADE IS MADE UP",
+    "WHAT THIS COURSE USES",
+    "SYLLABUS",
+    "ALL ITS WORK",
+    "MATERIALS"
+   ],
+   "parts": [
+    "Labs 40% 90.0% 18 / 20 · 1 score from Canvas",
+    "Exams 60% 85.5% 85.5 / 100 · 2 scores from Canvas and Gradescope"
+   ],
+   "rows": [
+    "Midterm 1 Gradescope 41.5 / 50 Move it to another part Labs Exams"
+   ],
+   "moves": [
+    [
+     "Move it to another part",
+     "Labs",
+     "Exams"
+    ]
+   ],
+   "quiet": [
+    "By your own shares.",
+    "The syllabus lists Labs 30%, Quizzes 20% and Exams 50%.",
+    "Its menu at Canvas: Home, Syllabus, Assignments, Grades, Modules.",
+    "Its work is handed in: 3 pieces at Canvas and 1 piece nowhere online (on paper, or in class).",
+    "As Canvas shows it, read 19:26."
+   ],
+   "uses": [
+    "Gradescope connected · 4 things of it here",
+    "Panopto Recordings not connected Open Connections",
+    "Lecture 15 slides file Open",
+    "Lab 3 handout file Open",
+    "Lecture recordings external tool Open"
+   ],
+   "handed": "Its work is handed in: 3 pieces at Canvas and 1 piece nowhere online (on paper, or in class).",
+   "acts": [
+    "Change the shares"
+   ],
+   "dialog": "",
+   "boxes": [],
+   "total": "",
+   "dialogButtons": [],
+   "dialogFits": null,
+   "errors": [],
+   "wide": false,
+   "size": [
+    1828,
+    956
+   ]
+  },
+  "home shared": {
+   "route": "home",
+   "stand": [
+    "BIO 201NOIR’S ESTIMATE 87.3%",
+    "ENGL 110 88.0% B+",
+    "MATH 240NOIR’S SUM 95.0%",
+    "Problem set 8 MATH 240 9 / 10",
+    "Problem set 8 MATH 240 19 / 20",
+    "Lab report 2 BIO 201 18 / 20",
+    "Midterm bubble BIO 201 44 / 50"
+   ],
+   "standFine": [
+    "by each course's own sum · from Canvas 19:26",
+    "Noir’s sum: where a course shows your scores and no total, Noir adds them up the way the course site does.",
+    "Noir’s estimate: where some of a course's work is marked at another place, Noir counts those scores too, by the shares of the grade's parts.",
+    "and 1 more, each beside its assignment"
+   ],
+   "goes": 1,
+   "courses": [],
+   "by": [],
+   "title": "",
+   "grade": "",
+   "top": [],
+   "heads": [],
+   "parts": [],
+   "rows": [],
+   "moves": [],
+   "quiet": [],
+   "uses": [],
+   "handed": "",
+   "acts": [],
+   "dialog": "",
+   "boxes": [],
+   "total": "",
+   "dialogButtons": [],
+   "dialogFits": null,
+   "errors": [],
+   "wide": false,
+   "size": [
+    1828,
+    956
+   ]
+  },
+  "back": {
+   "route": "coursework",
+   "stand": [],
+   "standFine": [],
+   "goes": 0,
+   "courses": [
+    "BIO 201 87.2%NOIR’S ESTIMATE",
+    "ENGL 110 88.0% B+",
+    "MATH 240 95.0%NOIR’S SUM"
+   ],
+   "by": [
+    "NOIR’S ESTIMATE",
+    "NOIR’S SUM"
+   ],
+   "title": "Introductory Biology",
+   "grade": "Noir’s estimate 87.2%",
+   "top": [
+    "From 3 scores, by Canvas's own weights, with 1 score from Gradescope that Canvas's own total leaves out. Canvas shows 91.4% A-. A rule only your instructor keeps is not in it."
+   ],
+   "heads": [
+    "HOW THE GRADE IS MADE UP",
+    "WHAT THIS COURSE USES",
+    "SYLLABUS",
+    "ALL ITS WORK",
+    "MATERIALS"
+   ],
+   "parts": [
+    "Labs 30% 90.0% 18 / 20 · 1 score from Canvas",
+    "Quizzes 20% no score yet",
+    "Exams 50% 85.5% 85.5 / 100 · 2 scores from Canvas and Gradescope"
+   ],
+   "rows": [
+    "Midterm 1 Gradescope 41.5 / 50 Move it to another part Labs Quizzes Exams"
+   ],
+   "moves": [
+    [
+     "Move it to another part",
+     "Labs",
+     "Quizzes",
+     "Exams"
+    ]
+   ],
+   "quiet": [
+    "By Canvas's own weights.",
+    "The syllabus lists Labs 30%, Quizzes 20% and Exams 50%.",
+    "Its menu at Canvas: Home, Syllabus, Assignments, Grades, Modules.",
+    "Its work is handed in: 3 pieces at Canvas and 1 piece nowhere online (on paper, or in class).",
+    "As Canvas shows it, read 19:26."
+   ],
+   "uses": [
+    "Gradescope connected · 4 things of it here",
+    "Panopto Recordings not connected Open Connections",
+    "Lecture 15 slides file Open",
+    "Lab 3 handout file Open",
+    "Lecture recordings external tool Open"
+   ],
+   "handed": "Its work is handed in: 3 pieces at Canvas and 1 piece nowhere online (on paper, or in class).",
+   "acts": [
+    "Set the shares"
+   ],
+   "dialog": "",
+   "boxes": [],
+   "total": "",
+   "dialogButtons": [],
+   "dialogFits": null,
+   "errors": [],
+   "wide": false,
+   "size": [
+    1828,
+    956
+   ]
+  },
+  "list": {
+   "route": "coursework",
+   "stand": [],
+   "standFine": [],
+   "goes": 0,
+   "courses": [
+    "BIO 201 87.2%NOIR’S ESTIMATE",
+    "ENGL 110 88.0% B+",
+    "MATH 240 95.0%NOIR’S SUM"
+   ],
+   "by": [
+    "NOIR’S ESTIMATE",
+    "NOIR’S SUM"
+   ],
+   "title": "Introductory Biology",
+   "grade": "Noir’s estimate 87.2%",
+   "top": [
+    "From 3 scores, by Canvas's own weights, with 1 score from Gradescope that Canvas's own total leaves out. Canvas shows 91.4% A-. A rule only your instructor keeps is not in it."
+   ],
+   "heads": [
+    "HOW THE GRADE IS MADE UP",
+    "WHAT THIS COURSE USES",
+    "SYLLABUS",
+    "ALL ITS WORK",
+    "MATERIALS"
+   ],
+   "parts": [
+    "Labs 30% 90.0% 18 / 20 · 1 score from Canvas",
+    "Quizzes 20% no score yet",
+    "Exams 50% 85.5% 85.5 / 100 · 2 scores from Canvas and Gradescope"
+   ],
+   "rows": [
+    "Midterm 1 Gradescope 41.5 / 50 Move it to another part Labs Quizzes Exams"
+   ],
+   "moves": [
+    [
+     "Move it to another part",
+     "Labs",
+     "Quizzes",
+     "Exams"
+    ]
+   ],
+   "quiet": [
+    "By Canvas's own weights.",
+    "The syllabus lists Labs 30%, Quizzes 20% and Exams 50%.",
+    "Its menu at Canvas: Home, Syllabus, Assignments, Grades, Modules.",
+    "Its work is handed in: 3 pieces at Canvas and 1 piece nowhere online (on paper, or in class).",
+    "As Canvas shows it, read 19:26."
+   ],
+   "uses": [
+    "Gradescope connected · 4 things of it here",
+    "Panopto Recordings not connected Open Connections",
+    "Lecture 15 slides file Open",
+    "Lab 3 handout file Open",
+    "Lecture recordings external tool Open"
+   ],
+   "handed": "Its work is handed in: 3 pieces at Canvas and 1 piece nowhere online (on paper, or in class).",
+   "acts": [
+    "Set the shares"
+   ],
+   "dialog": "",
+   "boxes": [],
+   "total": "",
+   "dialogButtons": [],
+   "dialogFits": null,
+   "errors": [],
+   "wide": false,
+   "size": [
+    1828,
+    956
+   ]
+  },
+  "sizes 1100x760": {
+   "route": "coursework",
+   "stand": [],
+   "standFine": [],
+   "goes": 0,
+   "courses": [
+    "BIO 201 87.2%NOIR’S ESTIMATE",
+    "ENGL 110 88.0% B+",
+    "MATH 240 95.0%NOIR’S SUM"
+   ],
+   "by": [
+    "NOIR’S ESTIMATE",
+    "NOIR’S SUM"
+   ],
+   "title": "Introductory Biology",
+   "grade": "Noir’s estimate 87.2%",
+   "top": [
+    "From 3 scores, by Canvas's own weights, with 1 score from Gradescope that Canvas's own total leaves out. Canvas shows 91.4% A-. A rule only your instructor keeps is not in it."
+   ],
+   "heads": [
+    "HOW THE GRADE IS MADE UP",
+    "WHAT THIS COURSE USES",
+    "SYLLABUS",
+    "ALL ITS WORK",
+    "MATERIALS"
+   ],
+   "parts": [
+    "Labs 30% 90.0% 18 / 20 · 1 score from Canvas",
+    "Quizzes 20% no score yet",
+    "Exams 50% 85.5% 85.5 / 100 · 2 scores from Canvas and Gradescope"
+   ],
+   "rows": [
+    "Midterm 1 Gradescope 41.5 / 50 Move it to another part Labs Quizzes Exams"
+   ],
+   "moves": [
+    [
+     "Move it to another part",
+     "Labs",
+     "Quizzes",
+     "Exams"
+    ]
+   ],
+   "quiet": [
+    "By Canvas's own weights.",
+    "The syllabus lists Labs 30%, Quizzes 20% and Exams 50%.",
+    "Its menu at Canvas: Home, Syllabus, Assignments, Grades, Modules.",
+    "Its work is handed in: 3 pieces at Canvas and 1 piece nowhere online (on paper, or in class).",
+    "As Canvas shows it, read 19:26."
+   ],
+   "uses": [
+    "Gradescope connected · 4 things of it here",
+    "Panopto Recordings not connected Open Connections",
+    "Lecture 15 slides file Open",
+    "Lab 3 handout file Open",
+    "Lecture recordings external tool Open"
+   ],
+   "handed": "Its work is handed in: 3 pieces at Canvas and 1 piece nowhere online (on paper, or in class).",
+   "acts": [
+    "Set the shares"
+   ],
+   "dialog": "",
+   "boxes": [],
+   "total": "",
+   "dialogButtons": [],
+   "dialogFits": null,
+   "errors": [],
+   "wide": false,
+   "size": [
+    1086,
+    723
+   ]
+  },
+  "sizes 720x640": {
+   "route": "coursework",
+   "stand": [],
+   "standFine": [],
+   "goes": 0,
+   "courses": [
+    "BIO 201 87.2%NOIR’S ESTIMATE",
+    "ENGL 110 88.0% B+",
+    "MATH 240 95.0%NOIR’S SUM"
+   ],
+   "by": [
+    "NOIR’S ESTIMATE",
+    "NOIR’S SUM"
+   ],
+   "title": "Introductory Biology",
+   "grade": "Noir’s estimate 87.2%",
+   "top": [
+    "From 3 scores, by Canvas's own weights, with 1 score from Gradescope that Canvas's own total leaves out. Canvas shows 91.4% A-. A rule only your instructor keeps is not in it."
+   ],
+   "heads": [
+    "HOW THE GRADE IS MADE UP",
+    "WHAT THIS COURSE USES",
+    "SYLLABUS",
+    "ALL ITS WORK",
+    "MATERIALS"
+   ],
+   "parts": [
+    "Labs 30% 90.0% 18 / 20 · 1 score from Canvas",
+    "Quizzes 20% no score yet",
+    "Exams 50% 85.5% 85.5 / 100 · 2 scores from Canvas and Gradescope"
+   ],
+   "rows": [
+    "Midterm 1 Gradescope 41.5 / 50 Move it to another part Labs Quizzes Exams"
+   ],
+   "moves": [
+    [
+     "Move it to another part",
+     "Labs",
+     "Quizzes",
+     "Exams"
+    ]
+   ],
+   "quiet": [
+    "By Canvas's own weights.",
+    "The syllabus lists Labs 30%, Quizzes 20% and Exams 50%.",
+    "Its menu at Canvas: Home, Syllabus, Assignments, Grades, Modules.",
+    "Its work is handed in: 3 pieces at Canvas and 1 piece nowhere online (on paper, or in class).",
+    "As Canvas shows it, read 19:26."
+   ],
+   "uses": [
+    "Gradescope connected · 4 things of it here",
+    "Panopto Recordings not connected Open Connections",
+    "Lecture 15 slides file Open",
+    "Lab 3 handout file Open",
+    "Lecture recordings external tool Open"
+   ],
+   "handed": "Its work is handed in: 3 pieces at Canvas and 1 piece nowhere online (on paper, or in class).",
+   "acts": [
+    "Set the shares"
+   ],
+   "dialog": "",
+   "boxes": [],
+   "total": "",
+   "dialogButtons": [],
+   "dialogFits": null,
+   "errors": [],
+   "wide": false,
+   "size": [
+    706,
+    603
+   ]
+  }
+ },
+ "ran to its end": true,
+ "every check holds": true
+}

@@ -1,0 +1,19 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><title>Still</title>
+<link rel="stylesheet" href="../../../concierge/ui/workspace/web/noir.css"><link rel="stylesheet" href="still.css"></head><body>
+<aside id="sidebar"></aside><main id="content"></main>
+<div id="layer" hidden></div><div id="toast" hidden></div><div id="ghost" hidden></div>
+<script src="../../../concierge/ui/workspace/web/parts.js"></script><script src="../../../concierge/ui/workspace/web/cast.js"></script><script src="../../../concierge/ui/workspace/web/store.js"></script><script src="../../../concierge/ui/workspace/web/reading.js"></script><script src="../../../concierge/ui/workspace/web/due.js"></script><script src="../../../concierge/ui/workspace/web/kit.js"></script><script src="shared.js"></script><script src="list.js"></script>
+<script>
+side("coursework");
+const part = (whose, tag, ...body) => el("div", "cw-part", el("div", "cw-part-k", el("span", "cw-part-name", whose), tag), el("div", "cw-part-body", ...body));
+const prose = (text) => el("div", "prose", el("p", "", text));
+page(list("Discussion 2"), el("div", "cw-detail", headed("Discussion 2", "URBS 205 \u00b7 Canvas", "Due Sun 17 Jan, 23:59 \u00b7 Not handed in"), el("div", "cw-acts", button("btn small", "Open in Canvas", no)),
+  el("div", "cw-tabs", button("cw-tab cw-head", "What it asks", no), button("cw-tab cw-head on", "The draft", no)),
+  el("div", "cw-body", el("div", "cw-main", el("div", "cw-ver", el("b", "", "Version 2"), el("span", "", "\u00b7 you changed version 1 \u00b7 checked"), button("btn-link", "Every version, and keeping it as a file", no)),
+    el("div", "cw-sheet", part("The post", el("span", "cw-sure yours", "Yours"), prose("I'd keep the late hours. About 310 people a night come in after 11, and 4 in 10 of them say home isn't quiet. That's a real use, not a nice extra."), button("btn-link cw-edit", "Rewrite this part", no)),
+      part("Your question", el("span", "cw-sure", icon("check", 12), "Sure"), prose("Who lost the Saturday hours, and did anyone ask them?"), button("btn-link cw-edit", "Rewrite this part", no))),
+    el("div", "air", el("b", "", "URBS 205 wants you to say how you used AI"), ...quote("AI may help with your posts. Add a line at the end saying what you used it for.", "From its syllabus at Canvas, read today 14:05"),
+      el("div", "air-ask", Object.assign(el("textarea", "input"), { rows: 2, value: "I used Claude Sonnet 5.5, through Noir, for a first draft of this post. I rewrote the post itself and kept its closing question." })),
+      el("div", "air-ask", el("p", "", "Written by code from this draft's own record: who wrote which part. Change it if you did more outside Noir."), button("btn small", "Copy it", no), button("btn small primary", "Add it to the draft", no)))),
+    asks("Ask about this assignment")))); 
+</script></body></html>

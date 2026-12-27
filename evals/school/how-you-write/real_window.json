@@ -1,0 +1,974 @@
+{
+ "dry": false,
+ "pictures": {
+  "1-settings.png": {
+   "drawn by the window": true,
+   "size": [
+    1800,
+    1125
+   ],
+   "share in the page's own colours": 0.95,
+   "kept": true
+  },
+  "2-which-did-you-write.png": {
+   "drawn by the window": true,
+   "size": [
+    1800,
+    1125
+   ],
+   "share in the page's own colours": 0.29,
+   "kept": true
+  },
+  "3-which-is-you.png": {
+   "drawn by the window": true,
+   "size": [
+    1800,
+    1125
+   ],
+   "share in the page's own colours": 0.45,
+   "kept": true
+  },
+  "4-how-you-write.png": {
+   "drawn by the window": true,
+   "size": [
+    1800,
+    1125
+   ],
+   "share in the page's own colours": 0.92,
+   "kept": true
+  },
+  "5-a-draft.png": {
+   "drawn by the window": true,
+   "size": [
+    1800,
+    1125
+   ],
+   "share in the page's own colours": 0.77,
+   "kept": true
+  },
+  "6-picked-up.png": {
+   "drawn by the window": true,
+   "size": [
+    1800,
+    1125
+   ],
+   "share in the page's own colours": 0.92,
+   "kept": true
+  },
+  "7-what-noir-learned.png": {
+   "drawn by the window": true,
+   "size": [
+    1800,
+    1125
+   ],
+   "share in the page's own colours": 0.94,
+   "kept": true
+  },
+  "8-smaller.png": {
+   "drawn by the window": true,
+   "size": [
+    1375,
+    950
+   ],
+   "share in the page's own colours": 0.93,
+   "kept": true
+  },
+  "9-smallest.png": {
+   "drawn by the window": true,
+   "size": [
+    800,
+    700
+   ],
+   "share in the page's own colours": 0.92,
+   "kept": true
+  }
+ },
+ "checks": {
+  "Settings leads with it, and Home says nothing of it": {
+   "holds": true,
+   "seen": "How you write Noir doesn't know how you write yet, so drafts sound like the AI. Show Noir how It learns from work you pick, and from what you change in its drafts."
+  },
+  "nothing they typed is listed or handed over before their yes, and it is after": {
+   "holds": true,
+   "seen": {
+    "before": [],
+    "after": [
+     [
+      "Discussion 5 URBS 205",
+      false
+     ],
+     [
+      "Group proposal CIVE 310",
+      false
+     ],
+     [
+      "Reading response 1 ENGL 110",
+      false
+     ],
+     [
+      "Discussion 3 URBS 205",
+      false
+     ]
+    ]
+   }
+  },
+  "nothing is ticked for them": {
+   "holds": true
+  },
+  "the sheet says what leaves, and fits": {
+   "holds": true,
+   "seen": "Up to 3 of the ones you tick go to Anthropic with each post or essay Noir drafts. First it drafts one thing twice, so you can say which sounds like you: 2 calls on your Claude plan."
+  },
+  "two drafts of something they did before, one with two of their pieces and one with none": {
+   "holds": true,
+   "seen": {
+    "asked": [
+     2,
+     0
+    ],
+    "seconds": [
+     10.4,
+     12.1
+    ]
+   }
+  },
+  "the page isn't told which is which": {
+   "holds": true
+  },
+  "picked the one with their work: it is on, and the page shows it": {
+   "holds": true,
+   "seen": [
+    "My street has two trees and one of them is dead, so I kind of laughed at the canopy goal. The city plants them and then nobody waters them. Take it off Discussion 5, URBS 205 · 60 words",
+    "The narrator says she forgives him, but I don't buy it. She keeps bringing up the watch. Take it off Reading response 1, ENGL 110 · 56 words",
+    "I take the 44 to campus most days, so the bus lane reading hit close to home. Honestly I didn't expect the numbers to be that good. Take it off Discussion 3, URBS 205 · 63 words"
+   ]
+  },
+  "the question before a course's first draft says what goes along": {
+   "holds": true,
+   "seen": "Writer will be given, in URBS 205: its instructions as Canvas shows them. They go to Anthropic, where Claude Sonnet 5.5 writes the draft in one call, through your Claude plan. So that it sounds like you, with a post or an essay up to 3 things you wrote go along. Nothing is handed in. The draft waits here for you to check. After this, Draft it starts at once in URBS 205."
+  },
+  "the draft went by three pieces, and says so": {
+   "holds": true,
+   "seen": {
+    "sent": [
+     "what the assignment asks",
+     "Discussion 5 (written by you)",
+     "Discussion 3 (written by you)",
+     "Reading response 1 (written by you)"
+    ],
+    "quiet": [
+     "Written from what it asks alone: no course file went with it.",
+     "Written to sound like you, from 3 things you wrote. How you write",
+     "Sent with a change, the whole draft is written again in one more call, and your own parts come back word for word.",
+     "Answers come from what you added here. Writer runs on Claude Sonnet 5.5 · your Claude plan: the question, and what it reads for the answer, go to Anthropic."
+    ]
+   }
+  },
+  "changed once teaches nothing yet; the second time is said under the part": {
+   "holds": true,
+   "seen": {
+    "picked": [
+     "Noir picked this up: you made the sentences shorter again, so drafts will keep them short. Not me"
+    ],
+    "habits": [
+     "Write shorter sentences"
+    ]
+   }
+  },
+  "four answers were asked of the plan, and the group's text went with none": {
+   "holds": true,
+   "seen": [
+    {
+     "pieces": 2,
+     "seconds": 10.4,
+     "read and written": [
+      16846,
+      1171
+     ]
+    },
+    {
+     "pieces": 0,
+     "seconds": 12.1,
+     "read and written": [
+      16502,
+      1604
+     ]
+    },
+    {
+     "pieces": 3,
+     "seconds": 13.7,
+     "read and written": [
+      17081,
+      2058
+     ]
+    },
+    {
+     "pieces": 3,
+     "seconds": 15.1,
+     "read and written": [
+      17071,
+      2146
+     ]
+    }
+   ]
+  },
+  "nothing runs off the side at 1100 by 760": {
+   "holds": true,
+   "seen": [
+    1086,
+    723
+   ]
+  },
+  "nothing runs off the side at 640 by 560": {
+   "holds": true,
+   "seen": [
+    626,
+    523
+   ]
+  },
+  "the sheet fits the smallest window": {
+   "holds": true,
+   "seen": [
+    "Cancel",
+    "Use these (off)"
+   ]
+  },
+  "Not me takes it off, and what is kept on disk says the same": {
+   "holds": true
+  },
+  "forgotten: the page and the file hold nothing of it": {
+   "holds": true
+  },
+  "no error on the page, and nothing opened in a browser": {
+   "holds": true,
+   "seen": []
+  }
+ },
+ "seen": {
+  "settings, nothing known": {
+   "route": "settings",
+   "sets": [
+    "How you write Noir doesn't know how you write yet, so drafts sound like the AI. Show Noir how It learns from work you pick, and from what you change in its drafts.",
+    "Your school Noir reads 1 place for you. Connections Canvas · Through your browser Noir only reads there. It never hands anything in or changes anything."
+   ],
+   "title": "",
+   "learn": [],
+   "off": [],
+   "foot": [],
+   "dialog": null,
+   "parts": [],
+   "picked": [],
+   "quiet": [],
+   "errors": [],
+   "wide": false,
+   "size": [
+    1426,
+    863
+   ]
+  },
+  "the sheet before the yes": {
+   "route": "settings",
+   "sets": [
+    "How you write Noir doesn't know how you write yet, so drafts sound like the AI. Show Noir how It learns from work you pick, and from what you change in its drafts.",
+    "Your school Noir reads 1 place for you. Connections Canvas · Through your browser Noir only reads there. It never hands anything in or changes anything."
+   ],
+   "title": "",
+   "learn": [],
+   "off": [],
+   "foot": [],
+   "dialog": {
+    "title": "Which of these did you write yourself?",
+    "rows": [],
+    "offers": [
+     "Noir can also list what you typed at Canvas as your own answers and discussion posts, so you can pick the ones that show how you write. Canvas sends them with its lists already, so nothing more is asked of it. They stay on this computer until you pick one. List them"
+    ],
+    "foot": [
+     "Cancel",
+     "Use these (off)"
+    ],
+    "note": "Up to 3 of the ones you tick go to Anthropic with each post or essay Noir drafts. First it drafts one thing twice, so you can say which sounds like you: 2 calls on your Claude plan.",
+    "body": "Noir's drafts will follow the way you wrote these. Leave out anything a friend or an AI helped with. Add a few things you wrote for class: a post, a response, an essay. Noir can also list what you typed at Canvas as your own answers and discussion posts, so you can pick the ones that show how you write. Canvas sends them with its lists already, so nothing more is asked of it. They stay on this computer until you pick one. List them Add a file Paste something",
+    "pair": [],
+    "fits": true
+   },
+   "parts": [],
+   "picked": [],
+   "quiet": [],
+   "errors": [],
+   "wide": false,
+   "size": [
+    1426,
+    863
+   ]
+  },
+  "handed over with typed answers": [
+   true
+  ],
+  "the sheet with what they typed": {
+   "route": "settings",
+   "sets": [
+    "How you write Noir doesn't know how you write yet, so drafts sound like the AI. Show Noir how It learns from work you pick, and from what you change in its drafts.",
+    "Your school Noir reads 1 place for you. Connections Canvas · Through your browser Noir only reads there. It never hands anything in or changes anything."
+   ],
+   "title": "",
+   "learn": [],
+   "off": [],
+   "foot": [],
+   "dialog": {
+    "title": "Which of these did you write yourself?",
+    "rows": [
+     [
+      "Discussion 5 URBS 205",
+      false
+     ],
+     [
+      "Group proposal CIVE 310",
+      false
+     ],
+     [
+      "Reading response 1 ENGL 110",
+      false
+     ],
+     [
+      "Discussion 3 URBS 205",
+      false
+     ]
+    ],
+    "offers": [],
+    "foot": [
+     "Cancel",
+     "Use these (off)"
+    ],
+    "note": "Up to 3 of the ones you tick go to Anthropic with each post or essay Noir drafts. First it drafts one thing twice, so you can say which sounds like you: 2 calls on your Claude plan.",
+    "body": "Noir's drafts will follow the way you wrote these. Leave out anything a friend or an AI helped with. YOU TYPED THESE AT CANVAS Discussion 5 URBS 205 60 words My street has two trees and one of them is dead, so I kind of laughed at the canopy goal. Group proposal CIVE 310 68 words Our team proposes a two-stage approach to the culvert at Mill Creek. Reading response 1 ENGL 110 56 words The narrator says she forgives him, but I don't buy it. She keeps bringing up the watch. Discussion 3 URBS 205 63 words I take the 44 to campus most days, so the bus lane reading hit close to home. Add a file Paste something",
+    "pair": [],
+    "fits": true
+   },
+   "parts": [],
+   "picked": [],
+   "quiet": [],
+   "errors": [],
+   "wide": false,
+   "size": [
+    1426,
+    863
+   ]
+  },
+  "three ticked": {
+   "route": "settings",
+   "sets": [
+    "How you write Noir doesn't know how you write yet, so drafts sound like the AI. Show Noir how It learns from work you pick, and from what you change in its drafts.",
+    "Your school Noir reads 1 place for you. Connections Canvas · Through your browser Noir only reads there. It never hands anything in or changes anything."
+   ],
+   "title": "",
+   "learn": [],
+   "off": [],
+   "foot": [],
+   "dialog": {
+    "title": "Which of these did you write yourself?",
+    "rows": [
+     [
+      "Discussion 5 URBS 205",
+      true
+     ],
+     [
+      "Group proposal CIVE 310",
+      false
+     ],
+     [
+      "Reading response 1 ENGL 110",
+      true
+     ],
+     [
+      "Discussion 3 URBS 205",
+      true
+     ]
+    ],
+    "offers": [],
+    "foot": [
+     "Cancel",
+     "Use these 3"
+    ],
+    "note": "Up to 3 of the ones you tick go to Anthropic with each post or essay Noir drafts. First it drafts one thing twice, so you can say which sounds like you: 2 calls on your Claude plan.",
+    "body": "Noir's drafts will follow the way you wrote these. Leave out anything a friend or an AI helped with. YOU TYPED THESE AT CANVAS Discussion 5 URBS 205 60 words My street has two trees and one of them is dead, so I kind of laughed at the canopy goal. Group proposal CIVE 310 68 words Our team proposes a two-stage approach to the culvert at Mill Creek. Reading response 1 ENGL 110 56 words The narrator says she forgives him, but I don't buy it. She keeps bringing up the watch. Discussion 3 URBS 205 63 words I take the 44 to campus most days, so the bus lane reading hit close to home. Add a file Paste something",
+    "pair": [],
+    "fits": true
+   },
+   "parts": [],
+   "picked": [],
+   "quiet": [],
+   "errors": [],
+   "wide": false,
+   "size": [
+    1426,
+    863
+   ]
+  },
+  "while the two are written": {
+   "route": "settings",
+   "sets": [
+    "How you write Noir has 3 things you wrote. See what Noir learned The work you picked isn't used yet.",
+    "Your school Noir reads 1 place for you. Connections Canvas · Through your browser Noir only reads there. It never hands anything in or changes anything."
+   ],
+   "title": "",
+   "learn": [],
+   "off": [],
+   "foot": [],
+   "dialog": {
+    "title": "Which one sounds more like you?",
+    "rows": [],
+    "offers": [],
+    "foot": [
+     "Stop"
+    ],
+    "note": "",
+    "body": "Noir is answering one thing twice at Anthropic, once with the work you picked and once without. It takes about half a minute.",
+    "pair": [],
+    "fits": true
+   },
+   "parts": [],
+   "picked": [],
+   "quiet": [],
+   "errors": [],
+   "wide": false,
+   "size": [
+    1426,
+    863
+   ]
+  },
+  "the two drafts": {
+   "route": "settings",
+   "sets": [
+    "How you write Noir has 3 things you wrote. See what Noir learned The work you picked isn't used yet.",
+    "Your school Noir reads 1 place for you. Connections Canvas · Through your browser Noir only reads there. It never hands anything in or changes anything."
+   ],
+   "title": "",
+   "learn": [],
+   "off": [],
+   "foot": [],
+   "dialog": {
+    "title": "Which one sounds more like you?",
+    "rows": [],
+    "offers": [],
+    "foot": [
+     "I can't tell"
+    ],
+    "note": "",
+    "body": "Noir answered Discussion 5 twice: once with the work you picked, once without. It won't say which is which until you choose. FIRST I think 30 percent is a good goal, but only half of one. A number is easy to check. Ten years is long enough to plant trees and short enough that someone has to answer for it. That part I like. What I don't buy is \"every neighbourhood.\" Some places have way less room than others, and a rule that treats them the same could mean trees go where planting is cheap. Honestly the places that need shade most might be the hardest ones. So the target is fine, but the plan matters more. Who decides which streets get trees first? This one sounds like me SECOND I think a target like 30 percent tree cover is a good goal, but only if the city treats it as a starting point rather than a finish line. Its biggest strength is that it is clear. Anyone can check whether a neighbourhood has reached 30 percent, so the city can be held to account, and a ten-year deadline forces real planning and funding instead of vague promises. However, one number for every neighbourhood ignores differences. A crowded area with narrow streets and little soil has far less room for trees than a leafy suburb, so the same target means very different amounts of work. A fair goal should probably ask more effort and money where trees are scarcest. This one sounds like me If you pick the one without your work, Noir says so and leaves it off. This took 2 calls on your Claude plan.",
+    "pair": [
+     "FIRST\n\nI think 30 percent is a good goal, but only half of one. A number is easy to check. Ten years is long enough to plant trees and short enough that someone has to answer for it. That part I like.\n\nWhat I don't buy is \"every neighbourhood.\" Some places have way less room than others, and a rule that treats them the same could mean trees go where planting is cheap. Honestly the places that need shade most might be the hardest ones. So the target is fine, but the plan matters more. Who decides which streets get trees first?",
+     "SECOND\n\nI think a target like 30 percent tree cover is a good goal, but only if the city treats it as a starting point rather than a finish line. Its biggest strength is that it is clear. Anyone can check whether a neighbourhood has reached 30 percent, so the city can be held to account, and a ten-year deadline forces real planning and funding instead of vague promises.\n\nHowever, one number for every neighbourhood ignores differences. A crowded area with narrow streets and little soil has far less room for trees than a leafy suburb, so the same target means very different amounts of work. A fair goal should probably ask more effort and money where trees are scarcest."
+    ],
+    "fits": true
+   },
+   "parts": [],
+   "picked": [],
+   "quiet": [],
+   "errors": [],
+   "wide": false,
+   "size": [
+    1426,
+    863
+   ]
+  },
+  "the page once they chose": {
+   "route": "writing",
+   "sets": [
+    "What you keep changing Nothing yet. Change a draft the same way twice and it shows here. Learned the second time you make the same change, and a word counts once in each draft. A corrected number, a fixed typo and pasted text don't count.",
+    "Your own words My street has two trees and one of them is dead, so I kind of laughed at the canopy goal. The city plants them and then nobody waters them. Take it off Discussion 5, URBS 205 · 60 words The narrator says she forgives him, but I don't buy it. She keeps bringing up the watch. Take it off Reading response 1, ENGL 110 · 56 words I take the 44 to campus most days, so the bus lane reading hit close to home. Honestly I didn't expect the numbers to be that good. Take it off Discussion 3, URBS 205 · 63 words These go to Anthropic with each post or essay Noir drafts. Problem sets get only the list above. Add more"
+   ],
+   "title": "How you write",
+   "learn": [
+    "My street has two trees and one of them is dead, so I kind of laughed at the canopy goal. The city plants them and then nobody waters them. Take it off Discussion 5, URBS 205 · 60 words",
+    "The narrator says she forgives him, but I don't buy it. She keeps bringing up the watch. Take it off Reading response 1, ENGL 110 · 56 words",
+    "I take the 44 to campus most days, so the bus lane reading hit close to home. Honestly I didn't expect the numbers to be that good. Take it off Discussion 3, URBS 205 · 63 words"
+   ],
+   "off": [],
+   "foot": [
+    "Compare two drafts again",
+    "Forget all of it"
+   ],
+   "dialog": null,
+   "parts": [],
+   "picked": [],
+   "quiet": [],
+   "errors": [],
+   "wide": false,
+   "size": [
+    1426,
+    863
+   ]
+  },
+  "tabs of Discussion 6": [
+   [
+    "What it asks",
+    "The draft"
+   ],
+   "pressed"
+  ],
+  "pressed for Discussion 6": [
+   "pressed",
+   "Discussion 6\nURBS 205 · CANVAS\nDue on Tuesday at 14:20 · Not handed in\nTo hand in\nOpen in Canvas\nStart on it\nWhat it asks\nThe draft\nDraft it\n\nWriter writes it in one call on Claude Sonnet 5.5 · your Claude plan: what it asks, and the course files chosen for it, go to Anthropic. It waits here for you to check.\n\nYOUR QUESTIONS\nAsk\n\nAnswers come from what Canvas shows for it, which is kept in this Space when you first ask.\n\nOpen URBS 205",
+   ""
+  ],
+  "the question before Discussion 6": {
+   "route": "coursework",
+   "sets": [],
+   "title": "ASSIGNMENTS",
+   "learn": [],
+   "off": [],
+   "foot": [],
+   "dialog": {
+    "title": "Draft Discussion 6?",
+    "rows": [],
+    "offers": [],
+    "foot": [
+     "Cancel",
+     "Draft it"
+    ],
+    "note": "",
+    "body": "Writer will be given, in URBS 205: its instructions as Canvas shows them. They go to Anthropic, where Claude Sonnet 5.5 writes the draft in one call, through your Claude plan. So that it sounds like you, with a post or an essay up to 3 things you wrote go along. Nothing is handed in. The draft waits here for you to check. After this, Draft it starts at once in URBS 205.",
+    "pair": [],
+    "fits": true
+   },
+   "parts": [],
+   "picked": [],
+   "quiet": [
+    "Writer writes it in one call on Claude Sonnet 5.5 · your Claude plan: what it asks, and the course files chosen for it, go to Anthropic. It waits here for you to check.",
+    "Answers come from what Canvas shows for it, which is kept in this Space when you first ask."
+   ],
+   "errors": [],
+   "wide": false,
+   "size": [
+    1426,
+    863
+   ]
+  },
+  "the run of Discussion 6": {
+   "state": "review",
+   "error": "",
+   "steps": [
+    "Collected Discussion 6 instructions: 115 words",
+    "Goes by how you write: Discussion 5, Discussion 3, Reading response 1",
+    "Writing the whole draft in one call at Anthropic: Claude Sonnet 5.5, through your Claude plan",
+    "Checked the sums, the figures, the length and the questions: 1 to look at"
+   ],
+   "sent": [
+    "what the assignment asks",
+    "Discussion 5 (written by you)",
+    "Discussion 3 (written by you)",
+    "Reading response 1 (written by you)"
+   ],
+   "plan": {
+    "model": "Claude Sonnet 5.5",
+    "plan": "your Claude plan",
+    "company": "Anthropic",
+    "app": "Claude Code",
+    "key": "claude_code:claude-sonnet-5-5",
+    "calls": 1,
+    "read": 17081,
+    "written": 2058,
+    "sent": [
+     "what the assignment asks",
+     "Discussion 5 (written by you)",
+     "Discussion 3 (written by you)",
+     "Reading response 1 (written by you)"
+    ]
+   }
+  },
+  "the first draft": {
+   "route": "coursework",
+   "sets": [],
+   "title": "ASSIGNMENTS",
+   "learn": [],
+   "off": [],
+   "foot": [],
+   "dialog": null,
+   "parts": [
+    [
+     "Sure",
+     "I'd keep the late hours, though I get why it's not an easy call. About 310 people a night come in after 11, and 4 in 10 of them say they have nowhere quiet at home. That's about 124 people a night who say home isn't quiet enough. I don't think that's a small thing. The cost is what bugs me. The 96,000 dollars is what Saturday hours used to cost, so the library now closes at 3 on Saturdays. Somebody lost something. Still, I'd rather count who is actually using it, and a few hundred people a night is a lot. Two staff a night volunteered, which tells me the shift isn't being forced on anyone. The empty third post is the part I'd fix first. Does anyone know who uses the Saturday hours?"
+    ]
+   ],
+   "picked": [],
+   "quiet": [
+    "Written from what it asks alone: no course file went with it.",
+    "Written to sound like you, from 3 things you wrote. How you write",
+    "Sent with a change, the whole draft is written again in one more call, and your own parts come back word for word.",
+    "Answers come from what you added here. Writer runs on Claude Sonnet 5.5 · your Claude plan: the question, and what it reads for the answer, go to Anthropic."
+   ],
+   "errors": [],
+   "wide": false,
+   "size": [
+    1426,
+    863
+   ]
+  },
+  "changed once": {
+   "route": "coursework",
+   "sets": [],
+   "title": "ASSIGNMENTS",
+   "learn": [],
+   "off": [],
+   "foot": [],
+   "dialog": null,
+   "parts": [
+    [
+     "Yours",
+     "Keep the late hours. People use them. About 310 come in after 11. Four in ten have nowhere quiet at home. That settles it for me. The Saturday cut is the bad part. I'd find that money somewhere else."
+    ]
+   ],
+   "picked": [],
+   "quiet": [
+    "Written from what it asks alone: no course file went with it.",
+    "Written to sound like you, from 3 things you wrote. How you write",
+    "Sent with a change, the whole draft is written again in one more call, and your own parts come back word for word.",
+    "Answers come from what you added here. Writer runs on Claude Sonnet 5.5 · your Claude plan: the question, and what it reads for the answer, go to Anthropic."
+   ],
+   "errors": [],
+   "wide": false,
+   "size": [
+    1426,
+    863
+   ]
+  },
+  "tabs of Discussion 7": [
+   [
+    "What it asks",
+    "The draft"
+   ],
+   "pressed"
+  ],
+  "pressed for Discussion 7": [
+   "pressed",
+   "Discussion 7\nURBS 205 · CANVAS\nDue on Tuesday 5 Jan at 14:20 · Not handed in\nTo hand in\nOpen in Canvas\nStart on it\nWhat it asks\nThe draft\nCollect what it asks\nPlan and draft\nWriting the whole draft in one call at Anthropic: Claude Sonnet 5.5, through your Claude plan\n0 s\nCheck what code can\n\nSee it in Workflow\n\nYOUR QUESTIONS\nAsk\n\nAnswers come from what you added here. Writer runs on Claude Sonnet 5.5 · your Claude plan: the question, and what it reads for the answer, go to Anthropic.\n\nOpen URBS 205",
+   ""
+  ],
+  "the question before Discussion 7": {
+   "route": "coursework",
+   "sets": [],
+   "title": "ASSIGNMENTS",
+   "learn": [],
+   "off": [],
+   "foot": [],
+   "dialog": null,
+   "parts": [],
+   "picked": [],
+   "quiet": [
+    "See it in Workflow",
+    "Answers come from what you added here. Writer runs on Claude Sonnet 5.5 · your Claude plan: the question, and what it reads for the answer, go to Anthropic."
+   ],
+   "errors": [],
+   "wide": false,
+   "size": [
+    1426,
+    863
+   ]
+  },
+  "the run of Discussion 7": {
+   "state": "review",
+   "error": "",
+   "steps": [
+    "Collected Discussion 7 instructions: 104 words",
+    "Goes by how you write: Discussion 5, Discussion 3, Reading response 1",
+    "Writing the whole draft in one call at Anthropic: Claude Sonnet 5.5, through your Claude plan",
+    "Checked the sums, the figures, the length and the questions: nothing flagged"
+   ],
+   "sent": [
+    "what the assignment asks",
+    "Discussion 5 (written by you)",
+    "Discussion 3 (written by you)",
+    "Reading response 1 (written by you)"
+   ],
+   "plan": {
+    "model": "Claude Sonnet 5.5",
+    "plan": "your Claude plan",
+    "company": "Anthropic",
+    "app": "Claude Code",
+    "key": "claude_code:claude-sonnet-5-5",
+    "calls": 1,
+    "read": 17071,
+    "written": 2146,
+    "sent": [
+     "what the assignment asks",
+     "Discussion 5 (written by you)",
+     "Discussion 3 (written by you)",
+     "Reading response 1 (written by you)"
+    ]
+   }
+  },
+  "changed the same way again": {
+   "route": "coursework",
+   "sets": [],
+   "title": "ASSIGNMENTS",
+   "learn": [],
+   "off": [],
+   "foot": [],
+   "dialog": null,
+   "parts": [
+    [
+     "Yours",
+     "I'd let them back. But only in the boxes. And somebody has to check. The complaints were real. So was the gap they left. Car trips went up. Nobody wanted that. What would make you ride one?"
+    ]
+   ],
+   "picked": [
+    "Noir picked this up: you made the sentences shorter again, so drafts will keep them short. Not me"
+   ],
+   "quiet": [
+    "Written from what it asks alone: no course file went with it.",
+    "Written to sound like you, from 3 things you wrote. How you write",
+    "Sent with a change, the whole draft is written again in one more call, and your own parts come back word for word.",
+    "Answers come from what you added here. Writer runs on Claude Sonnet 5.5 · your Claude plan: the question, and what it reads for the answer, go to Anthropic."
+   ],
+   "errors": [],
+   "wide": false,
+   "size": [
+    1426,
+    863
+   ]
+  },
+  "the page with what was learned": {
+   "route": "writing",
+   "sets": [
+    "What you keep changing Write shorter sentences Not me You cut or split them twice: Discussion 6, Discussion 7 Learned the second time you make the same change, and a word counts once in each draft. A corrected number, a fixed typo and pasted text don't count.",
+    "Your own words My street has two trees and one of them is dead, so I kind of laughed at the canopy goal. The city plants them and then nobody waters them. Take it off Discussion 5, URBS 205 · 60 words The narrator says she forgives him, but I don't buy it. She keeps bringing up the watch. Take it off Reading response 1, ENGL 110 · 56 words I take the 44 to campus most days, so the bus lane reading hit close to home. Honestly I didn't expect the numbers to be that good. Take it off Discussion 3, URBS 205 · 63 words These go to Anthropic with each post or essay Noir drafts. Problem sets get only the list above. Add more"
+   ],
+   "title": "How you write",
+   "learn": [
+    "Write shorter sentences Not me You cut or split them twice: Discussion 6, Discussion 7",
+    "My street has two trees and one of them is dead, so I kind of laughed at the canopy goal. The city plants them and then nobody waters them. Take it off Discussion 5, URBS 205 · 60 words",
+    "The narrator says she forgives him, but I don't buy it. She keeps bringing up the watch. Take it off Reading response 1, ENGL 110 · 56 words",
+    "I take the 44 to campus most days, so the bus lane reading hit close to home. Honestly I didn't expect the numbers to be that good. Take it off Discussion 3, URBS 205 · 63 words"
+   ],
+   "off": [],
+   "foot": [
+    "Compare two drafts again",
+    "Forget all of it"
+   ],
+   "dialog": null,
+   "parts": [],
+   "picked": [],
+   "quiet": [],
+   "errors": [],
+   "wide": false,
+   "size": [
+    1426,
+    863
+   ]
+  },
+  "at 1100 by 760": {
+   "route": "writing",
+   "sets": [
+    "What you keep changing Write shorter sentences Not me You cut or split them twice: Discussion 6, Discussion 7 Learned the second time you make the same change, and a word counts once in each draft. A corrected number, a fixed typo and pasted text don't count.",
+    "Your own words My street has two trees and one of them is dead, so I kind of laughed at the canopy goal. The city plants them and then nobody waters them. Take it off Discussion 5, URBS 205 · 60 words The narrator says she forgives him, but I don't buy it. She keeps bringing up the watch. Take it off Reading response 1, ENGL 110 · 56 words I take the 44 to campus most days, so the bus lane reading hit close to home. Honestly I didn't expect the numbers to be that good. Take it off Discussion 3, URBS 205 · 63 words These go to Anthropic with each post or essay Noir drafts. Problem sets get only the list above. Add more"
+   ],
+   "title": "How you write",
+   "learn": [
+    "Write shorter sentences Not me You cut or split them twice: Discussion 6, Discussion 7",
+    "My street has two trees and one of them is dead, so I kind of laughed at the canopy goal. The city plants them and then nobody waters them. Take it off Discussion 5, URBS 205 · 60 words",
+    "The narrator says she forgives him, but I don't buy it. She keeps bringing up the watch. Take it off Reading response 1, ENGL 110 · 56 words",
+    "I take the 44 to campus most days, so the bus lane reading hit close to home. Honestly I didn't expect the numbers to be that good. Take it off Discussion 3, URBS 205 · 63 words"
+   ],
+   "off": [],
+   "foot": [
+    "Compare two drafts again",
+    "Forget all of it"
+   ],
+   "dialog": null,
+   "parts": [],
+   "picked": [],
+   "quiet": [],
+   "errors": [],
+   "wide": false,
+   "size": [
+    1086,
+    723
+   ]
+  },
+  "at 640 by 560": {
+   "route": "writing",
+   "sets": [
+    "What you keep changing Write shorter sentences Not me You cut or split them twice: Discussion 6, Discussion 7 Learned the second time you make the same change, and a word counts once in each draft. A corrected number, a fixed typo and pasted text don't count.",
+    "Your own words My street has two trees and one of them is dead, so I kind of laughed at the canopy goal. The city plants them and then nobody waters them. Take it off Discussion 5, URBS 205 · 60 words The narrator says she forgives him, but I don't buy it. She keeps bringing up the watch. Take it off Reading response 1, ENGL 110 · 56 words I take the 44 to campus most days, so the bus lane reading hit close to home. Honestly I didn't expect the numbers to be that good. Take it off Discussion 3, URBS 205 · 63 words These go to Anthropic with each post or essay Noir drafts. Problem sets get only the list above. Add more"
+   ],
+   "title": "How you write",
+   "learn": [
+    "Write shorter sentences Not me You cut or split them twice: Discussion 6, Discussion 7",
+    "My street has two trees and one of them is dead, so I kind of laughed at the canopy goal. The city plants them and then nobody waters them. Take it off Discussion 5, URBS 205 · 60 words",
+    "The narrator says she forgives him, but I don't buy it. She keeps bringing up the watch. Take it off Reading response 1, ENGL 110 · 56 words",
+    "I take the 44 to campus most days, so the bus lane reading hit close to home. Honestly I didn't expect the numbers to be that good. Take it off Discussion 3, URBS 205 · 63 words"
+   ],
+   "off": [],
+   "foot": [
+    "Compare two drafts again",
+    "Forget all of it"
+   ],
+   "dialog": null,
+   "parts": [],
+   "picked": [],
+   "quiet": [],
+   "errors": [],
+   "wide": false,
+   "size": [
+    626,
+    523
+   ]
+  },
+  "the sheet in the smallest window": {
+   "route": "writing",
+   "sets": [
+    "What you keep changing Write shorter sentences Not me You cut or split them twice: Discussion 6, Discussion 7 Learned the second time you make the same change, and a word counts once in each draft. A corrected number, a fixed typo and pasted text don't count.",
+    "Your own words My street has two trees and one of them is dead, so I kind of laughed at the canopy goal. The city plants them and then nobody waters them. Take it off Discussion 5, URBS 205 · 60 words The narrator says she forgives him, but I don't buy it. She keeps bringing up the watch. Take it off Reading response 1, ENGL 110 · 56 words I take the 44 to campus most days, so the bus lane reading hit close to home. Honestly I didn't expect the numbers to be that good. Take it off Discussion 3, URBS 205 · 63 words These go to Anthropic with each post or essay Noir drafts. Problem sets get only the list above. Add more"
+   ],
+   "title": "How you write",
+   "learn": [
+    "Write shorter sentences Not me You cut or split them twice: Discussion 6, Discussion 7",
+    "My street has two trees and one of them is dead, so I kind of laughed at the canopy goal. The city plants them and then nobody waters them. Take it off Discussion 5, URBS 205 · 60 words",
+    "The narrator says she forgives him, but I don't buy it. She keeps bringing up the watch. Take it off Reading response 1, ENGL 110 · 56 words",
+    "I take the 44 to campus most days, so the bus lane reading hit close to home. Honestly I didn't expect the numbers to be that good. Take it off Discussion 3, URBS 205 · 63 words"
+   ],
+   "off": [],
+   "foot": [
+    "Compare two drafts again",
+    "Forget all of it"
+   ],
+   "dialog": {
+    "title": "Which of these did you write yourself?",
+    "rows": [
+     [
+      "Group proposal CIVE 310",
+      false
+     ]
+    ],
+    "offers": [],
+    "foot": [
+     "Cancel",
+     "Use these (off)"
+    ],
+    "note": "Up to 3 of the ones you tick go to Anthropic with each post or essay Noir drafts.",
+    "body": "Noir's drafts will follow the way you wrote these. Leave out anything a friend or an AI helped with. YOU TYPED THESE AT CANVAS Group proposal CIVE 310 68 words Our team proposes a two-stage approach to the culvert at Mill Creek. Add a file Paste something",
+    "pair": [],
+    "fits": true
+   },
+   "parts": [],
+   "picked": [],
+   "quiet": [],
+   "errors": [],
+   "wide": false,
+   "size": [
+    626,
+    523
+   ]
+  },
+  "one habit taken off": {
+   "route": "writing",
+   "sets": [
+    "What you keep changing Nothing yet. Change a draft the same way twice and it shows here. Learned the second time you make the same change, and a word counts once in each draft. A corrected number, a fixed typo and pasted text don't count.",
+    "Your own words My street has two trees and one of them is dead, so I kind of laughed at the canopy goal. The city plants them and then nobody waters them. Take it off Discussion 5, URBS 205 · 60 words The narrator says she forgives him, but I don't buy it. She keeps bringing up the watch. Take it off Reading response 1, ENGL 110 · 56 words I take the 44 to campus most days, so the bus lane reading hit close to home. Honestly I didn't expect the numbers to be that good. Take it off Discussion 3, URBS 205 · 63 words These go to Anthropic with each post or essay Noir drafts. Problem sets get only the list above. Add more"
+   ],
+   "title": "How you write",
+   "learn": [
+    "My street has two trees and one of them is dead, so I kind of laughed at the canopy goal. The city plants them and then nobody waters them. Take it off Discussion 5, URBS 205 · 60 words",
+    "The narrator says she forgives him, but I don't buy it. She keeps bringing up the watch. Take it off Reading response 1, ENGL 110 · 56 words",
+    "I take the 44 to campus most days, so the bus lane reading hit close to home. Honestly I didn't expect the numbers to be that good. Take it off Discussion 3, URBS 205 · 63 words"
+   ],
+   "off": [],
+   "foot": [
+    "Compare two drafts again",
+    "Forget all of it"
+   ],
+   "dialog": null,
+   "parts": [],
+   "picked": [],
+   "quiet": [],
+   "errors": [],
+   "wide": false,
+   "size": [
+    1426,
+    863
+   ]
+  },
+  "forgotten": {
+   "route": "writing",
+   "sets": [
+    "What you keep changing Nothing yet. Change a draft the same way twice and it shows here. Learned the second time you make the same change, and a word counts once in each draft. A corrected number, a fixed typo and pasted text don't count.",
+    "Your own words Nothing yet. Pick a few things you wrote yourself, and drafts will follow them. Show Noir how"
+   ],
+   "title": "How you write",
+   "learn": [],
+   "off": [],
+   "foot": [],
+   "dialog": null,
+   "parts": [],
+   "picked": [],
+   "quiet": [],
+   "errors": [],
+   "wide": false,
+   "size": [
+    1426,
+    863
+   ]
+  }
+ },
+ "asked of the plan": [
+  {
+   "system ends": "mething you were not given. If a question points at material you were not given, say so.\nnote: one or two sentences the student should read before anything else, or empty.\nA sample of the student's own writing is given. Where an answer is prose of their own (a post, a reflection, an essay), write it the way they write: their sentence length, their words, how they open and close. Do not reuse what the sample is about.",
+   "pieces": 2,
+   "the group's text in it": false,
+   "seconds": 10.4,
+   "read and written": [
+    16846,
+    1171
+   ],
+   "answer": "I think 30 percent is a good goal, but only half of one. A number is easy to check. Ten years is long enough to plant trees and short enough that someone has to answer for it. That part I like.\n\nWhat I don't buy is \"every neighbourhood.\" Some places have way less room than others, and a rule that treats them the same could mean trees go where planting is cheap. Honestly the places that need shade most might be the hardest ones. So the target is fine, but the plan matters more. Who decides which streets get trees first?"
+  },
+  {
+   "system ends": "te the answer as far as it goes without it.\n- unsure: true when what you were given does not hold what the question asks for, or you cannot tell whether the answer is right.\n- why_unsure: one sentence when unsure, else empty.\nNever state as given something you were not given. If a question points at material you were not given, say so.\nnote: one or two sentences the student should read before anything else, or empty.",
+   "pieces": 0,
+   "the group's text in it": false,
+   "seconds": 12.1,
+   "read and written": [
+    16502,
+    1604
+   ],
+   "answer": "I think a target like 30 percent tree cover is a good goal, but only if the city treats it as a starting point rather than a finish line. Its biggest strength is that it is clear. Anyone can check whether a neighbourhood has reached 30 percent, so the city can be held to account, and a ten-year deadline forces real planning and funding instead of vague promises.\n\nHowever, one number for every neighbourhood ignores differences. A crowded area with narrow streets and little soil has far less room for trees than a leafy suburb, so the same target means very different amounts of work. A fair goal should probably ask more effort and money where trees are scarcest."
+  },
+  {
+   "system ends": "mething you were not given. If a question points at material you were not given, say so.\nnote: one or two sentences the student should read before anything else, or empty.\nA sample of the student's own writing is given. Where an answer is prose of their own (a post, a reflection, an essay), write it the way they write: their sentence length, their words, how they open and close. Do not reuse what the sample is about.",
+   "pieces": 3,
+   "the group's text in it": false,
+   "seconds": 13.7,
+   "read and written": [
+    17081,
+    2058
+   ],
+   "answer": "I'd keep the late hours, though I get why it's not an easy call. About 310 people a night come in after 11, and 4 in 10 of them say they have nowhere quiet at home. That's about 124 people a night who say home isn't quiet enough. I don't think that's a small thing. The cost is what bugs me. The 96,000 dollars is what Saturday hours used to cost, so the library now closes at 3 on Saturdays. Somebody lost something. Still, I'd rather count who is actually using it, and a few hundred people a night is a lot. Two staff a night volunteered, which tells me the shift isn't being forced on anyone. The empty third post is the part I'd fix first. Does anyone know who uses the Saturday hours?"
+  },
+  {
+   "system ends": "mething you were not given. If a question points at material you were not given, say so.\nnote: one or two sentences the student should read before anything else, or empty.\nA sample of the student's own writing is given. Where an answer is prose of their own (a post, a reflection, an essay), write it the way they write: their sentence length, their words, how they open and close. Do not reuse what the sample is about.",
+   "pieces": 3,
+   "the group's text in it": false,
+   "seconds": 15.1,
+   "read and written": [
+    17071,
+    2146
+   ],
+   "answer": "I'd let them back, but only with the daily checks the blind residents asked for. Honestly the numbers don't make it easy. There were 212 complaints about blocked pavements, and that's a real problem for people who can't see a scooter lying in the way. But after the scooters left, bus rides under a mile rose by 3 percent and so did car trips. So pulling them didn't fix everything. The company offers 400 scooters, painted boxes, and 60,000 dollars a year. I don't think the money should decide it. The boxes should, and only if somebody checks them every day. If the city can't promise that, I'd say no. I don't think that's picky, it's just making the rule fit the people it hurts. Would you trust the boxes to work?"
+  }
+ ],
+ "the pair": {
+  "which was which, kept from the page": [
+   "with",
+   "without"
+  ],
+  "apart from the student (0 is the same)": {
+   "with": 0.44,
+   "without": 0.9
+  },
+  "words a sentence": {
+   "with": 11.1,
+   "without": 16.7
+  },
+  "the student's own": 11.1
+ }
+}

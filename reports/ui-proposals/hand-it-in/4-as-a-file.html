@@ -1,0 +1,18 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><title>Still</title>
+<link rel="stylesheet" href="../../../concierge/ui/workspace/web/noir.css"><link rel="stylesheet" href="still.css"></head><body>
+<aside id="sidebar"></aside><main id="content"></main>
+<div id="layer" hidden></div><div id="toast" hidden></div><div id="ghost" hidden></div>
+<script src="../../../concierge/ui/workspace/web/parts.js"></script><script src="../../../concierge/ui/workspace/web/cast.js"></script><script src="../../../concierge/ui/workspace/web/store.js"></script><script src="../../../concierge/ui/workspace/web/reading.js"></script><script src="../../../concierge/ui/workspace/web/due.js"></script><script src="../../../concierge/ui/workspace/web/kit.js"></script><script src="shared.js"></script><script src="list.js"></script>
+<script>
+side("coursework");
+page(list("Problem set 2"), el("div", "cw-detail", headed("Problem set 2", "CIVE 310 \u00b7 Canvas \u00b7 Gradescope", "Due Sun 17 Jan, 23:59 \u00b7 Not handed in"), el("div", "cw-acts", button("btn small primary", "Hand it in", no), button("btn small", "Open in Gradescope", no))));
+const leaf = (n, ...lines) => el("div", "hin-page", el("div", lines.length ? "hin-leaf" : "hin-leaf empty", el("b", "", `Question ${n}`), ...lines.map((one) => el("p", one.startsWith("=") ? "mid" : "", one.replace(/^=/, "")))), el("span", lines.length ? "" : "need", lines.length ? `Page ${n}` : "Not written yet"));
+const where = (n, says, ...acts) => el("div", `hin-q${acts.length ? " need" : ""}`, el("b", "", `Question ${n}`), el("span", "", says), ...acts);
+sheet("Hand in Problem set 2", [
+  el("p", "hin-facts", "Gradescope takes it until ", el("b", "", "Sunday 23:59"), ". Nothing is handed in yet."),
+  el("div", "hin-ways", way("The PDF Noir makes", true), way("A file of my own")),
+  el("div", "hin-leaves", leaf(1, "Equalising storage covers the hours when demand is higher than what the plant sends."), leaf(2, "Peak-day demand:", "=1.5 \u00d7 15,000 = 22,500 m\u00b3", "Equalising storage is 22% of it."), leaf(3, "Their tank is too big by", "=5,940 \u2212 4,950 = 990 m\u00b3"), leaf(4)),
+  where(4, "needs your Lab 3 reading.", button("btn small", "Leave it out", no), button("btn small primary mine", "Write it", no)),
+  el("p", "hin-says", "Gradescope will ask which page each question is on, so each one starts a new page. For handwriting, plots or code, use a file of your own."),
+], el("span", "dialog-note", "Question 4 first."), el("span", "spring"), button("btn", "Not now", no), Object.assign(button("btn primary", "Open Gradescope", no), { disabled: true }));
+</script></body></html>

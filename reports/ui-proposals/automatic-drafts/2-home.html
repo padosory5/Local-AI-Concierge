@@ -1,0 +1,45 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><title>Still</title>
+<link rel="stylesheet" href="../../../concierge/ui/workspace/web/noir.css">
+<style>
+*, *::before, *::after { animation: none !important; transition: none !important; }
+/* What the design would add to the app's own stylesheet. */
+.auto-rule { padding: 12px 14px; border: 1px solid var(--border); border-radius: var(--r-s); background: var(--raised); font-size: 14px; line-height: 1.55; }
+.auto-rule i { display: block; margin-top: 6px; color: var(--text-3); font-style: normal; font-size: 12.5px; }
+.auto-label { margin-bottom: 7px; font-size: 13px; font-weight: 600; }
+.auto-now { display: flex; justify-content: space-between; gap: 12px; padding: 7px 0; border-top: 1px solid var(--hair); font-size: 14px; }
+.auto-now span:last-child { color: var(--text-2); font-size: 13px; }
+.auto-row { display: flex; align-items: center; justify-content: space-between; gap: 12px; padding: 13px 0; border-top: 1px solid var(--hair); }
+.auto-row:last-of-type { border-bottom: 1px solid var(--hair); }
+.auto-row b { display: block; font-size: 14.5px; font-weight: 500; }
+.auto-row i { color: var(--text-3); font-style: normal; font-size: 13px; }
+.auto-set { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 6px 24px; align-items: center; padding: 13px 0; border-top: 1px solid var(--hair); }
+.auto-set p { font-size: 14.5px; } .auto-set small { grid-column: 1; color: var(--text-2); font-size: 13px; }
+.auto-pick { display: inline-flex; align-items: center; gap: 8px; height: 34px; padding: 0 12px; border: 1px solid var(--border); border-radius: 9px; font-size: 13.5px; }
+input[type=checkbox] { accent-color: #f6f4f7; }
+.win-toast { position: fixed; right: 18px; bottom: 18px; z-index: 99; width: 372px; padding: 14px 16px 16px; border: 1px solid rgba(255,255,255,.14); border-radius: 8px; background: #2b2b2f; box-shadow: 0 18px 44px rgba(0,0,0,.6); font-size: 13.5px; line-height: 1.45; }
+.win-toast header { display: flex; align-items: center; gap: 8px; margin-bottom: 9px; color: #c9c7cd; font-size: 12px; }
+.win-toast header::before { content: ""; width: 14px; height: 14px; border-radius: 50%; background: radial-gradient(circle at 40% 36%, #c4b4cc 0 22%, #000 72%); }
+.win-toast b { display: block; color: #fff; font-size: 14px; }
+</style></head><body>
+<aside id="sidebar"></aside><main id="content"></main>
+<div id="layer" hidden></div><div id="toast" hidden></div><div id="ghost" hidden></div>
+<script src="../../../concierge/ui/workspace/web/parts.js"></script><script src="../../../concierge/ui/workspace/web/cast.js"></script><script src="../../../concierge/ui/workspace/web/store.js"></script><script src="../../../concierge/ui/workspace/web/reading.js"></script><script src="../../../concierge/ui/workspace/web/due.js"></script><script src="../../../concierge/ui/workspace/web/kit.js"></script><script src="shared.js"></script>
+<script>
+side("home");
+const need = (name, sub, act) => el("div", "row link attention need", el("span", "need-dot"), el("div", "row-two", el("span", "row-words", name), el("span", "row-why", sub)), button("btn small primary", act, () => {}));
+const line = (when, what, course, status, cls = "") => el("div", "due-row link", el("div", "due-what", el("div", "due-title", el("span", "", what)), el("div", "due-sub", el("span", "due-course", course), el("span", "due-sep", " \u00b7 "), el("span", "due-when", when)), el("div", "due-status", el("span", `due-tag ${cls}`, status))));
+const group = (name, ...rows) => [el("div", "due-group", name), ...rows];
+const news = (what, sub, act) => el("div", "auto-row", el("span", "", el("b", "", what), el("i", "", sub)), act ? button("btn small", act, () => {}) : null);
+const label = (words, more = null) => el("p", "side-label", el("span", "", words), more ? el("span", "", more) : null);
+document.getElementById("content").append(el("div", "page home", el("div", "home-cols",
+  el("div", "home-main", el("p", "h-day", "Tuesday 12 January"), el("h1", "h-say", "2 things need you.", el("br", ""), el("span", "", "This week: 4 to hand in and 1 exam.")),
+    el("section", "needs", el("div", "needs-head", el("span", "", "Needs you"), el("span", "", "2")),
+      need("Problem set 2: a first draft is waiting for you", "MATH 240 \u00b7 due Thu 23:59 \u00b7 posted 21:10, drafted by itself 21:44 \u00b7 part 4 needs something from you", "Check it"),
+      need("Lab report 1: Noir didn't draft it", "BIO 201 \u00b7 its instructions hold text that is hidden on the page", "See why")),
+    el("div", "panel due", ...group("Next 7 days", line("Tomorrow 17:00", "Pre-lab questions 2", "BIO 201", "Draft checked"), line("Thu 23:59", "Problem set 2", "MATH 240", "Draft ready", "noir ready"),
+      line("Fri 23:59", "Lab report 1", "BIO 201", "Not handed in"), line("Sun 23:59", "Reading response 1", "ENGL 110", "Not handed in"), line("Mon 14:00", "Quiz 1", "BIO 201", "Not handed in")))),
+  el("aside", "home-side",
+    el("section", "home-news", label("Automatic drafts", "2 of 2 today"), news("Problem set 2", "MATH 240 \u00b7 drafted 21:44"), news("Pre-lab questions 2", "BIO 201 \u00b7 drafted 16:20"), news("Worksheet 3", "MATH 240 \u00b7 waits until tomorrow: today's 2 are used", "Draft now")),
+    el("section", "home-news", label("New since yesterday"), news("Reading response 1 was posted", "ENGL 110 \u00b7 Canvas \u00b7 seen today 20:41", "Draft it"), news("Lecture 4: Limits was recorded", "MATH 240 \u00b7 Panopto \u00b7 seen today 15:02"))))),
+  el("div", "win-toast", el("header", "", "Noir"), el("b", "", "A first draft of Problem set 2 is waiting"), el("span", "", "MATH 240, due Thursday 23:59. Part 4 needs something from you.")));
+</script></body></html>

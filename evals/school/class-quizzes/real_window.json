@@ -1,0 +1,616 @@
+{
+ "pictures": {
+  "1-home.png": {
+   "drawn by the window": true,
+   "size": [
+    1800,
+    1125
+   ],
+   "share in the page's own colours": 0.9,
+   "kept": true
+  },
+  "2-exams.png": {
+   "drawn by the window": true,
+   "size": [
+    1800,
+    1125
+   ],
+   "share in the page's own colours": 0.93,
+   "kept": true
+  },
+  "3-a-lecture-quiz.png": {
+   "drawn by the window": true,
+   "size": [
+    1800,
+    1125
+   ],
+   "share in the page's own colours": 0.91,
+   "kept": true
+  },
+  "4-quizzes-that-are-the-exams.png": {
+   "drawn by the window": true,
+   "size": [
+    1800,
+    1125
+   ],
+   "share in the page's own colours": 0.91,
+   "kept": true
+  },
+  "5-smaller.png": {
+   "drawn by the window": true,
+   "size": [
+    1250,
+    875
+   ],
+   "share in the page's own colours": 0.87,
+   "kept": true
+  }
+ },
+ "checks": {
+  "Home counts the lecture quizzes apart from the exams, and names the midterm before any of them": {
+   "holds": true,
+   "seen": [
+    "Nothing needs you. This week: 3 to hand in, 2 exams, 4 quizzes. Reading quiz 8 is due on Monday at 08:00, Concert report 2 on Wednesday at 08:00, and Lab report 3 on Friday at 08:00. Midterm 2 is on Thursday at 08:00, Quiz 2 on Friday at 08:00, Lecture 21 tomorrow at 08:00, and 3 more.",
+    [
+     [
+      "Lecture 21 QUIZ",
+      "QUIZ"
+     ],
+     [
+      "Lecture 22 QUIZ",
+      "QUIZ"
+     ],
+     [
+      "Reading quiz 8",
+      ""
+     ],
+     [
+      "Lecture 23 QUIZ",
+      "QUIZ"
+     ],
+     [
+      "Concert report 2",
+      ""
+     ],
+     [
+      "Lecture 24 QUIZ",
+      "QUIZ"
+     ],
+     [
+      "Midterm 2",
+      "EXAM"
+     ],
+     [
+      "Lab report 3",
+      ""
+     ],
+     [
+      "Quiz 2",
+      "EXAM"
+     ]
+    ]
+   ]
+  },
+  "Exams lists the midterm and the quizzes that are most of a grade, and none written in lecture": {
+   "holds": true,
+   "seen": [
+    [
+     "Quiz 2",
+     "EXAM"
+    ],
+    [
+     "Midterm 2",
+     "EXAM"
+    ]
+   ]
+  },
+  "Lecture 21: says what it is counted as and by which part of the grade, and offers no draft": {
+   "holds": true,
+   "seen": {
+    "say": "",
+    "week": "",
+    "rows": [],
+    "list": [
+     [
+      "Concert report 2",
+      ""
+     ],
+     [
+      "Quiz 2",
+      "EXAM"
+     ],
+     [
+      "Lecture 21",
+      "QUIZ"
+     ],
+     [
+      "Lecture 22",
+      "QUIZ"
+     ],
+     [
+      "Reading quiz 8",
+      ""
+     ],
+     [
+      "Lecture 23",
+      "QUIZ"
+     ],
+     [
+      "Lecture 24",
+      "QUIZ"
+     ],
+     [
+      "Midterm 2",
+      "EXAM"
+     ],
+     [
+      "Lab report 3",
+      ""
+     ]
+    ],
+    "title": "Lecture 21",
+    "counted": "Counted as a quiz, not an exam: it is graded under Lecture quizzes, 10% of the grade.",
+    "quote": "",
+    "sort": "Quiz",
+    "hint": "What Noir takes this for, from its syllabus. Say otherwise here.",
+    "tabs": [
+     "What it covers"
+    ],
+    "errors": [],
+    "wide": false,
+    "size": [
+     1426,
+     863
+    ]
+   }
+  },
+  "Quiz 2: says what it is counted as and by which part of the grade, and offers no draft": {
+   "holds": true,
+   "seen": {
+    "say": "",
+    "week": "",
+    "rows": [],
+    "list": [
+     [
+      "Concert report 2",
+      ""
+     ],
+     [
+      "Quiz 2",
+      "EXAM"
+     ],
+     [
+      "Lecture 21",
+      "QUIZ"
+     ],
+     [
+      "Lecture 22",
+      "QUIZ"
+     ],
+     [
+      "Reading quiz 8",
+      ""
+     ],
+     [
+      "Lecture 23",
+      "QUIZ"
+     ],
+     [
+      "Lecture 24",
+      "QUIZ"
+     ],
+     [
+      "Midterm 2",
+      "EXAM"
+     ],
+     [
+      "Lab report 3",
+      ""
+     ]
+    ],
+    "title": "Quiz 2",
+    "counted": "Counted as an exam: it is graded under Quizzes, 60% of the grade.",
+    "quote": "",
+    "sort": "Exam",
+    "hint": "What Noir takes this for, from its syllabus. Say otherwise here.",
+    "tabs": [
+     "What it covers"
+    ],
+    "errors": [],
+    "wide": false,
+    "size": [
+     1426,
+     863
+    ]
+   }
+  },
+  "The student's own word comes first, and can be taken back": {
+   "holds": true,
+   "seen": [
+    "Exam",
+    "Quiz",
+    "Counted as a quiz, not an exam: it is graded under Lecture quizzes, 10% of the grade."
+   ]
+  },
+  "Nothing runs off the side at a smaller size, and no error on the page": {
+   "holds": true,
+   "seen": [
+    986,
+    663
+   ]
+  }
+ },
+ "seen": {
+  "home": {
+   "say": "Nothing needs you. This week: 3 to hand in, 2 exams, 4 quizzes.",
+   "week": "Reading quiz 8 is due on Monday at 08:00, Concert report 2 on Wednesday at 08:00, and Lab report 3 on Friday at 08:00. Midterm 2 is on Thursday at 08:00, Quiz 2 on Friday at 08:00, Lecture 21 tomorrow at 08:00, and 3 more.",
+   "rows": [
+    [
+     "Lecture 21 QUIZ",
+     "QUIZ"
+    ],
+    [
+     "Lecture 22 QUIZ",
+     "QUIZ"
+    ],
+    [
+     "Reading quiz 8",
+     ""
+    ],
+    [
+     "Lecture 23 QUIZ",
+     "QUIZ"
+    ],
+    [
+     "Concert report 2",
+     ""
+    ],
+    [
+     "Lecture 24 QUIZ",
+     "QUIZ"
+    ],
+    [
+     "Midterm 2",
+     "EXAM"
+    ],
+    [
+     "Lab report 3",
+     ""
+    ],
+    [
+     "Quiz 2",
+     "EXAM"
+    ]
+   ],
+   "list": [],
+   "title": "",
+   "counted": "",
+   "quote": "",
+   "sort": "",
+   "hint": "",
+   "tabs": [],
+   "errors": [],
+   "wide": false,
+   "size": [
+    1426,
+    863
+   ]
+  },
+  "exams": {
+   "say": "",
+   "week": "",
+   "rows": [],
+   "list": [
+    [
+     "Quiz 2",
+     "EXAM"
+    ],
+    [
+     "Midterm 2",
+     "EXAM"
+    ]
+   ],
+   "title": "Midterm 2",
+   "counted": "",
+   "quote": "",
+   "sort": "Exam",
+   "hint": "What Noir takes this for, from its name. Say otherwise here.",
+   "tabs": [
+    "What it covers"
+   ],
+   "errors": [],
+   "wide": false,
+   "size": [
+    1426,
+    863
+   ]
+  },
+  "Lecture 21": {
+   "say": "",
+   "week": "",
+   "rows": [],
+   "list": [
+    [
+     "Concert report 2",
+     ""
+    ],
+    [
+     "Quiz 2",
+     "EXAM"
+    ],
+    [
+     "Lecture 21",
+     "QUIZ"
+    ],
+    [
+     "Lecture 22",
+     "QUIZ"
+    ],
+    [
+     "Reading quiz 8",
+     ""
+    ],
+    [
+     "Lecture 23",
+     "QUIZ"
+    ],
+    [
+     "Lecture 24",
+     "QUIZ"
+    ],
+    [
+     "Midterm 2",
+     "EXAM"
+    ],
+    [
+     "Lab report 3",
+     ""
+    ]
+   ],
+   "title": "Lecture 21",
+   "counted": "Counted as a quiz, not an exam: it is graded under Lecture quizzes, 10% of the grade.",
+   "quote": "",
+   "sort": "Quiz",
+   "hint": "What Noir takes this for, from its syllabus. Say otherwise here.",
+   "tabs": [
+    "What it covers"
+   ],
+   "errors": [],
+   "wide": false,
+   "size": [
+    1426,
+    863
+   ]
+  },
+  "Quiz 2": {
+   "say": "",
+   "week": "",
+   "rows": [],
+   "list": [
+    [
+     "Concert report 2",
+     ""
+    ],
+    [
+     "Quiz 2",
+     "EXAM"
+    ],
+    [
+     "Lecture 21",
+     "QUIZ"
+    ],
+    [
+     "Lecture 22",
+     "QUIZ"
+    ],
+    [
+     "Reading quiz 8",
+     ""
+    ],
+    [
+     "Lecture 23",
+     "QUIZ"
+    ],
+    [
+     "Lecture 24",
+     "QUIZ"
+    ],
+    [
+     "Midterm 2",
+     "EXAM"
+    ],
+    [
+     "Lab report 3",
+     ""
+    ]
+   ],
+   "title": "Quiz 2",
+   "counted": "Counted as an exam: it is graded under Quizzes, 60% of the grade.",
+   "quote": "",
+   "sort": "Exam",
+   "hint": "What Noir takes this for, from its syllabus. Say otherwise here.",
+   "tabs": [
+    "What it covers"
+   ],
+   "errors": [],
+   "wide": false,
+   "size": [
+    1426,
+    863
+   ]
+  },
+  "said to be an exam": {
+   "say": "",
+   "week": "",
+   "rows": [],
+   "list": [
+    [
+     "Concert report 2",
+     ""
+    ],
+    [
+     "Quiz 2",
+     "EXAM"
+    ],
+    [
+     "Lecture 21",
+     "EXAM"
+    ],
+    [
+     "Lecture 22",
+     "QUIZ"
+    ],
+    [
+     "Reading quiz 8",
+     ""
+    ],
+    [
+     "Lecture 23",
+     "QUIZ"
+    ],
+    [
+     "Lecture 24",
+     "QUIZ"
+    ],
+    [
+     "Midterm 2",
+     "EXAM"
+    ],
+    [
+     "Lab report 3",
+     ""
+    ]
+   ],
+   "title": "Lecture 21",
+   "counted": "",
+   "quote": "",
+   "sort": "Exam",
+   "hint": "You said what this is. Change it here.",
+   "tabs": [
+    "What it covers"
+   ],
+   "errors": [],
+   "wide": false,
+   "size": [
+    1426,
+    863
+   ]
+  },
+  "told again": {
+   "say": "",
+   "week": "",
+   "rows": [],
+   "list": [
+    [
+     "Concert report 2",
+     ""
+    ],
+    [
+     "Quiz 2",
+     "EXAM"
+    ],
+    [
+     "Lecture 21",
+     "QUIZ"
+    ],
+    [
+     "Lecture 22",
+     "QUIZ"
+    ],
+    [
+     "Reading quiz 8",
+     ""
+    ],
+    [
+     "Lecture 23",
+     "QUIZ"
+    ],
+    [
+     "Lecture 24",
+     "QUIZ"
+    ],
+    [
+     "Midterm 2",
+     "EXAM"
+    ],
+    [
+     "Lab report 3",
+     ""
+    ]
+   ],
+   "title": "Lecture 21",
+   "counted": "Counted as a quiz, not an exam: it is graded under Lecture quizzes, 10% of the grade.",
+   "quote": "",
+   "sort": "Quiz",
+   "hint": "What Noir takes this for, from its syllabus. Say otherwise here.",
+   "tabs": [
+    "What it covers"
+   ],
+   "errors": [],
+   "wide": false,
+   "size": [
+    1426,
+    863
+   ]
+  },
+  "smaller": {
+   "say": "",
+   "week": "",
+   "rows": [],
+   "list": [
+    [
+     "Concert report 2",
+     ""
+    ],
+    [
+     "Quiz 2",
+     "EXAM"
+    ],
+    [
+     "Lecture 21",
+     "QUIZ"
+    ],
+    [
+     "Lecture 22",
+     "QUIZ"
+    ],
+    [
+     "Reading quiz 8",
+     ""
+    ],
+    [
+     "Lecture 23",
+     "QUIZ"
+    ],
+    [
+     "Lecture 24",
+     "QUIZ"
+    ],
+    [
+     "Midterm 2",
+     "EXAM"
+    ],
+    [
+     "Lab report 3",
+     ""
+    ]
+   ],
+   "title": "Lecture 21",
+   "counted": "Counted as a quiz, not an exam: it is graded under Lecture quizzes, 10% of the grade.",
+   "quote": "",
+   "sort": "Quiz",
+   "hint": "What Noir takes this for, from its syllabus. Say otherwise here.",
+   "tabs": [
+    "What it covers"
+   ],
+   "errors": [],
+   "wide": false,
+   "size": [
+    986,
+    663
+   ]
+  }
+ },
+ "asked of the made-up plan": 0,
+ "at": "2026-12-26T21:29:28Z"
+}

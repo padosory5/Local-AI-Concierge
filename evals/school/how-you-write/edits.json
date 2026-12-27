@@ -1,0 +1,19 @@
+{
+ "about": "Made-up changes to a draft: what Noir wrote, what the student wrote instead, and what may be learned from it. Written down before the reader of edits was tried on them.",
+ "edits": [
+  {"id": "words-out", "before": "Moreover, the fee reduced landfill waste by 18 percent. It is crucial to note that recycling rose as well.", "after": "The fee cut landfill waste by 18 percent. Recycling went up too.", "expect": ["out:moreover", "out:crucial", "shorter"]},
+  {"id": "words-out-again", "before": "Moreover, the council underestimated the forms. This underscores a crucial gap in access.", "after": "The council got the forms wrong. That's a real gap.", "expect": ["out:moreover", "out:crucial", "shorter"]},
+  {"id": "contractions", "before": "I do not think the city is wrong, but it is not finished. They have not asked the people who cannot apply.", "after": "I don't think the city is wrong, but it's not finished. They haven't asked the people who can't apply.", "expect": ["contractions"]},
+  {"id": "split", "before": "The scheme cost 640,000 dollars in its first year, which was more than the council had planned, although the bag sales more than covered it, so the city still came out ahead.", "after": "The scheme cost 640,000 dollars in its first year. That was more than planned. Bag sales covered it, so the city still came out ahead.", "expect": ["shorter"]},
+  {"id": "joined", "before": "The trees die. The city plants more. Nobody waters them. It is a waste.", "after": "The trees die and the city plants more, but nobody waters them, so in the end it is a waste.", "expect": ["longer"]},
+  {"id": "units", "before": "Q = 0.30 x 18,000 = 5,400\nV = 5,400 / 24 = 225", "after": "Q = 0.30 x 18,000 = 5,400 m3\nV = 5,400 / 24 = 225 m3/h", "expect": ["units"]},
+  {"id": "answer-first", "before": "The peak demand is 1.8 times the average. The average is 18,000 m3 a day. So the peak demand is 32,400 m3 a day.", "after": "The peak demand is 32,400 m3 a day. It is 1.8 times the average, and the average is 18,000 m3 a day.", "expect": ["answer first"]},
+  {"id": "fact-number", "before": "I measured 4.1 volts across the second resistor.", "after": "I measured 3.7 volts across the second resistor.", "expect": []},
+  {"id": "fact-name", "before": "The lecture of 12 January sizes this on the average day.", "after": "The lecture of 14 January sizes this on the peak day.", "expect": []},
+  {"id": "typo", "before": "The council votes next month on wether to keep the fee.", "after": "The council votes next month on whether to keep the fee.", "expect": []},
+  {"id": "pasted", "before": "I think the fee should stay.", "after": "I think the fee should stay. According to the council's own summary, the programme represents a transformational shift in municipal waste governance, aligning household incentives with sustainability outcomes across the entire metropolitan region.", "pasted": true, "expect": []},
+  {"id": "no-list", "before": "The reading leaves out three things:\n- who was dumping\n- who could not apply\n- what the flats paid", "after": "The reading leaves out who was dumping, who could not apply and what the flats paid.", "expect": ["no lists"]},
+  {"id": "dashes", "before": "The city won on money \u2014 but it lost on trust \u2014 and nobody says so.", "after": "The city won on money but it lost on trust, and nobody says so.", "expect": ["no dashes"]},
+  {"id": "one-word", "before": "We utilize the lecture's 22 percent here.", "after": "We use the lecture's 22 percent here.", "expect": ["out:utilize"]}
+ ]
+}

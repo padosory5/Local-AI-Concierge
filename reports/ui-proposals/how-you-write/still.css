@@ -1,0 +1,29 @@
+*, *::before, *::after { animation: none !important; transition: none !important; }
+input[type=checkbox] { accent-color: #f6f4f7; width: 16px; height: 16px; margin: 0; }
+/* What the design would add to the app's own stylesheet. */
+.own-rows { display: grid; }
+.own-row { display: grid; grid-template-columns: auto minmax(0, 1fr) auto; gap: 4px 14px; align-items: start; padding: 13px 0; border-top: 1px solid var(--hair); }
+.own-row:last-child { border-bottom: 1px solid var(--hair); }
+.own-row input { margin-top: 3px; }
+.own-row b { font-size: 14.5px; font-weight: 600; color: var(--white); }
+.own-row b span { color: var(--text-2); font-weight: 400; font-size: 13px; }
+.own-row p { grid-column: 2; color: var(--text-2); font-size: 13.5px; line-height: 1.5; }
+.own-row .n { color: var(--text-3); font-size: 12.5px; white-space: nowrap; }
+.own-group { margin-bottom: 8px; color: var(--text-2); font: 400 12px/1 var(--mono); letter-spacing: .07em; text-transform: uppercase; }
+.own-add { display: flex; align-items: center; gap: 8px; }
+.pair { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
+.pair > div { display: grid; grid-template-rows: auto 1fr auto; gap: 14px; padding: 18px 20px; border: 1px solid var(--border); border-radius: var(--r); background: var(--bg); }
+.pair p { font-size: 15px; line-height: 1.6; } .pair p + p { margin-top: 10px; }
+.pair .own-group { margin: 0; }
+.learn { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 5px 24px; align-items: center; padding: 14px 0; border-top: 1px solid var(--hair); }
+.learn:last-child { border-bottom: 1px solid var(--hair); }
+.learn b { font-size: 15px; font-weight: 500; color: var(--white); }
+.learn small { grid-column: 1; color: var(--text-2); font-size: 13px; line-height: 1.5; }
+.learn s { color: var(--text-3); } .learn i { font-style: normal; color: var(--text); }
+.learn q { color: var(--text); font-size: 14.5px; line-height: 1.55; quotes: "\201c" "\201d"; }
+.picked { display: grid; grid-template-columns: auto minmax(0, 1fr) auto; gap: 12px; align-items: center; margin: 0 0 0 36px; padding: 11px 14px; border-radius: var(--r-s); background: var(--raised); font-size: 13.5px; color: var(--text); }
+.picked b { color: var(--white); font-weight: 600; }
+.dialog-foot .spacer { flex: 1; }
+.page.learned { padding-top: 26px; } .page.learned > .page-head { margin: 14px 0 20px; }
+.page.learned .set { padding: 20px 0; } .page.learned .learn { padding: 9px 0; }
+.own-foot { display: flex; align-items: center; gap: 8px; padding-top: 16px; border-top: 1px solid var(--hair); } .own-foot .set-fine { flex: 1; }

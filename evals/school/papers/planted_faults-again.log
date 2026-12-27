@@ -1,0 +1,11 @@
+caught  words are told apart by their ink  (FAILED tests/test_papers.py::test_a_number_painted_after_its_line_is_still_read_at_the_left_of_it)
+caught  a question's words keep its number  (FAILED tests/test_papers.py::test_each_questions_picture_holds_its_own_ink_and_none_of_the_next_ones)
+caught  a file of any kind is opened  (FAILED tests/test_papers.py::test_a_file_that_is_no_paper_is_none_and_nothing_breaks)
+caught  a piece the paper hasn't got breaks it  (FAILED tests/test_papers.py::test_a_piece_the_paper_does_not_have_is_no_picture)
+caught  a first number that leads nowhere is a question  (FAILED tests/test_papers.py::test_a_line_that_only_begins_with_a_questions_name_starts_none)
+caught  a passed-over number starts no question  (FAILED tests/test_papers.py::test_a_line_that_only_begins_with_a_questions_name_starts_none)
+caught  a PDF's words are said again beside it  (FAILED tests/test_papers.py::test_a_pdf_a_course_site_links_to_is_shown_as_it_looks_and_goes_to_a_task_as_the_file_it_is)
+caught  a PDF the user added is said twice  (FAILED tests/test_papers.py::test_a_pdf_the_user_added_is_shown_as_it_looks_and_its_words_are_not_said_twice)
+caught  the offer is made on every assignment  (FAILED tests/test_workspace_reader.py::test_what_a_place_can_now_also_bring_in_is_offered_where_its_lack_shows_and_goes_once_the_user_says_yes)
+caught  a PDF is brought again at each draft  (FAILED tests/test_workspace_reader.py::test_answering_a_pdfs_questions_says_its_pages_go_as_pictures_and_brings_it_as_the_file_it_is)
+10 of 10 caught in 13 s; missed: []
