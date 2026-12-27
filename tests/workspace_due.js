@@ -12,7 +12,7 @@ const vm = require("vm");
 
 const WEB = process.env.NOIR_WEB || path.join(__dirname, "..", "concierge", "ui", "workspace", "web");
 const read = (name) => new vm.Script(fs.readFileSync(path.join(WEB, name), "utf8"), { filename: name });
-const DUE = read("due.js"), PAGE = read("connections.js");
+const DUE = read("due.js"), PAGE = read("connections.js"), LECTURES = read("lectures.js"), SITES = read("sites.js"), RULES = read("rules.js", "handing.js");
 const TOLD = JSON.parse(fs.readFileSync(process.argv[2], "utf8"));
 
 // Saturday 19 December 2026, ten past two in the afternoon.
@@ -84,7 +84,8 @@ function kit(rec) {
     textarea: (value = "", placeholder = "", rows = 3) => Object.assign(new Fake("textarea", "input", []), { value, placeholder, rows }),
     select: (options, value) => Object.assign(new Fake("select", "input", []), { options, value }),
     choices: (options, value, { onChange } = {}) => Object.assign(new Fake("choices", "choices", []), { options, value, onChange }),
-    dialog: (asked) => { rec.dialogs.push(asked); return { close() {}, pane: { querySelector: () => null } }; },
+    // The form's main button is found again when another way in is chosen, and given that way's word: what it then says is what is read here.
+    dialog: (asked) => { rec.dialogs.push(asked); return { close() {}, pane: { querySelector: (what) => (what === ".dialog-foot .btn.primary" ? { set textContent(label) { asked.actions.find((action) => action.kind === "primary").label = label; } } : null) } }; },
     confirm: async (asked) => { rec.confirms.push(asked); return rec.yes; },
     toast: (text) => rec.toasts.push(text),
     count: (n, one, many) => `${n} ${n === 1 ? one : many}`,
@@ -119,7 +120,7 @@ function formOf(asked) {
   };
 }
 const type = (asked, label, text) => { find(root(asked.body), (one) => one.tag === "field").find((field) => field.label === label).control.value = text; };
-const choose = (asked, way) => find(root(asked.body), (one) => one.tag === "choices")[0].onChange(way);
+const choose = (asked, way) => { const picker = find(root(asked.body), (one) => one.tag === "choices")[0]; picker.value = way; picker.onChange(way); };
 
 // A row's tags, in the order a row is read: New, where it stands (its grade, its score, the place's own word), what sort of thing
 // it is, the places that list it, and what Noir has made of it. On the page the first and the sort are beside its name and the
@@ -184,10 +185,12 @@ function open(first, inApp = true, spaces = []) {
   // The store's own rule for a course's Space, as store.js has it (workspace_school.js plays store.js itself): one course whichever place lists it.
   const courseKey = (name) => String(name || "").normalize("NFC").toLowerCase().split(/\s+/).join("");
   const spaceFor = (source, name) => { const all = spaces.filter((one) => courseKey(one.course.name) === courseKey(name)); return all.find((one) => !one.course.source || !source || one.course.source === source) || all[0] || null; };
-  const window = { noir: { store: { api: () => api, inApp: () => Boolean(api), courseKey, spaceFor, draftsOf: () => [] }, courses: { line: () => null, startOn() {} }, kit: kit(rec), app: { render() { rec.renders += 1; }, go: (to) => rec.went.push(to) }, models: { cards: () => [], ensure() {} } } };
+  const window = { noir: { store: { api: () => api, inApp: () => Boolean(api), courseKey, spaceFor, draftsOf: () => [], isReady: () => false }, courses: { line: () => null, startOn() {} }, kit: kit(rec), app: { render() { rec.renders += 1; }, go: (to) => rec.went.push(to) }, models: { cards: () => [], ensure() {} } } };
   const context = vm.createContext({ window, Date: Clock, console });
   DUE.runInContext(context);
   PAGE.runInContext(context);
+  RULES.runInContext(context);
+  LECTURES.runInContext(context); SITES.runInContext(context);
   return { rec, due: window.noir.due, connections: window.noir.connections };
 }
 
@@ -222,7 +225,11 @@ async function connecting() {
   await settle();
   press(root(connections.page()), "Connect Canvas");
   const asked = rec.dialogs[0];
-  const out = { form: formOf(asked) };
+  // As it opens: on the place's first way in, the one that asks least of the user. That way says something of itself first, on a
+  // sheet of its own, so the form asks nothing for it. The way with a key to type is chosen here.
+  const out = { first: formOf(asked) };
+  choose(asked, "token");
+  out.form = formOf(asked);
   // Refused: the reason is said in the form, which stays, and nothing is taken.
   type(asked, "Your school's Canvas address", "canvas.school.test");
   type(asked, "Access token", "made-up-token-7391");
@@ -486,6 +493,29 @@ async function reviewed() {
   return out;
 }
 
+function quizzes() {
+  // A quiz that is sat, apart from the exams: how it is counted, said and called (26 December 2026).
+  const { due } = open(TOLD.before);
+  const lectures = [20, 21, 22, 23].map((day) => thing(`Lecture 12/${day}`, at(12, day, 9), "", { sort: "quiz" }));
+  const items = [...lectures, thing("Midterm 2", at(12, 25, 9), "", { sort: "exam" }), thing("Essay", at(12, 21, 17), "", { sort: "hand_in" })];
+  const all = due.groups(items, NOW), week = due.summary(items, NOW);
+  const called = (title, sort, more = {}) => due.tagOf({ title, sort, ...more });
+  const part = (name, by = "syllabus", weight = "") => ({ part: { name, by, weight } });
+  const syllabus = { place: "The Place", by: "syllabus", parts: [] }, site = { place: "The Place", by: "site", parts: [] };
+  const by = (sort, how, words, more = {}) => due.countedAs({ sort, sort_by: { by: how, words }, ...more });
+  return { head: week.head, text: week.text, counts: { toHand: all.toHand, exams: all.exams, quizzes: all.quizzes, others: all.others, todo: all.todo },
+    onlyQuiz: due.summary(lectures.slice(0, 1), NOW).head, settled: due.summary([{ ...lectures[0], ticked: true }], NOW).head,
+    words: [called("Lecture 12/20", "quiz"), called("Midterm 2", "exam"), called("Survey", "other"), called("Essay", "hand_in")],
+    parts: [called("Lecture 12/20", "quiz", part("Lecture quizzes")), called("Quiz 6", "quiz", part("Quizzes")), called("Midterm 2", "exam", part("Midterms")), called("Midterm 2", "exam", part("Exams")), called("Essays", "hand_in", part("Essay 1"))],
+    theirs: [called("Lecture 12/20", "quiz", { sorted: true }), called("Quiz 6", "quiz", { sorted: true }), called("Essay", "exam", { sorted: true }), called("Survey", "other", { sorted: true }), called("Essay", "hand_in", { sorted: true })],
+    placed: [due.placed(part("Pretests", "syllabus", "5"), syllabus), due.placed(part("Homework", "site", "20"), site), due.placed(part("Pretests", "you", "5"), syllabus), due.placed(part("Pretests", "you"), syllabus), due.placed({ ungraded: true }, syllabus),
+      due.placed({ unlisted: true }, syllabus), due.placed({ unlisted: true }, site), due.placed({}), due.placed({ sorted: true })],
+    known: due.countedAs({ sort: "quiz", sort_by: { by: "part", words: "Lecture quizzes" }, ...part("Lecture quizzes") }),
+    counted: [by("quiz", "part", "Lecture quizzes, 10% of the grade"), by("quiz", "says", "Quizzes are written in class."), by("exam", "part", "Quizzes, 45% of the grade"), by("hand_in", "part", "Pretests"),
+      by("quiz", "part", "Quizzes", { sorted: true }), due.countedAs({ sort: "quiz" })],
+    menus: [due.choices({ kind: "assignment" }), due.choices({ kind: "event" })] };
+}
+
 async function secondReview() {
   // What the second review of step 5 found, played: each failed before it was put right.
   const out = {};
@@ -604,6 +634,6 @@ async function secondReview() {
 
 (async () => {
   const out = { sums: sums(), nothingConnected: await nothingConnected(), connecting: await connecting(), reopened: await reopened(), quiet: await nothingDue(), stepFive: await stepFive(), reviewed: await reviewed(),
-    secondReview: await secondReview() };
+    secondReview: await secondReview(), quizzes: quizzes() };
   process.stdout.write(JSON.stringify(out));
 })().catch((error) => { process.stderr.write(String(error && error.stack || error)); process.exit(1); });

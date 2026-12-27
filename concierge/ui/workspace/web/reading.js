@@ -15,11 +15,29 @@ window.noir.reading = (() => {
   function blocks(text) {
     // The model's plain words as paragraphs and lists. Nothing here is ever HTML: the page
     // makes elements from these and sets their words as text.
+    // Code and tables are drawn as they are handed in (hand_in._blocks): shown with its marks, a line of code looked as if they went with it.
     const out = [];
     let list = null;
-    for (const raw of String(text || "").replace(/\r/g, "").split("\n")) {
-      const line = raw.trim();
+    const lines = String(text || "").replace(/\r/g, "").split("\n");
+    const cells = (line) => (/^\|.+\|$/.test(line || "") ? line.replace(/^\|+|\|+$/g, "").split(/(?<!\\)\|/).map((cell) => cell.trim().replace(/\\\|/g, "|")) : []);
+    const isRule = (row) => row.length > 0 && row.every((cell) => /^:?-+:?$/.test(cell));
+    for (let at = 0; at < lines.length; at += 1) {
+      const line = lines[at].trim();
+      if (line.startsWith("```")) {
+        const code = [];
+        for (at += 1; at < lines.length && !lines[at].trim().startsWith("```"); at += 1) code.push(lines[at]);
+        list = null;
+        out.push({ type: "pre", text: code.join("\n") });
+        continue;
+      }
       if (!line) { list = null; continue; }
+      const row = cells(line), last = out[out.length - 1], within = Boolean(last) && last.type === "table" && last.at === at - 1, below = cells((lines[at + 1] || "").trim());
+      if (row.length && (within || isRule(below) || (row.length > 1 && below.length === row.length))) {
+        list = null;
+        if (!within) out.push({ type: "table", rows: [row], at });
+        else { if (!(last.rows.length === 1 && isRule(row))) last.rows.push(row); last.at = at; }
+        continue;
+      }
       const numbered = line.match(/^(\d+)[.)]\s+(.*)$/);
       const dotted = line.match(/^[-*•]\s+(.*)$/);
       const headed = line.match(/^(#{1,6})\s+(.*)$/);
@@ -38,13 +56,47 @@ window.noir.reading = (() => {
   const ADDRESS = /(https?:\/\/[^\s<>"“”]+)/i;
   const ADDRESS_END = /[.,;:!?\]]/;  // what closes a sentence is not part of an address
 
+  // A formula as a draft may write one, told from money the way the app's side tells it (concierge/hand_in.py, MATHS): a test holds the two
+  // to the same. In code a dollar is a dollar, and a number alone between dollars is the number.
+  const MATHS = /(```[^]*?(?:```|$)|`[^`\n]+`)|(\\\$)|\$\$([^]+?)\$\$|\\\[([^]+?)\\\]|\\\(([^]+?)\\\)|(?<![\\$\p{L}\p{N}_])\$(?![\s/),;:])([^$\n]+?)(?<!\s)\$(?![$\p{L}\p{N}_])/gu;
+  const A_WORD = /(?<![A-Za-z])(?!(?:sin|cos|tan|log|ln|exp|max|min|mod|gcd|det|lim)(?![A-Za-z]))[A-Za-z]{2,}/g;
+
+  const IN_PROSE = /(?<![A-Za-z])(?:and|at|that|is|are|the|for|to|of|per|or|about|each|with|from|so|then|you|it|on|was|be|by|as)(?![A-Za-z])|[.;]\s+[A-Z]/i;
+
+  function isMaths(body) {
+    // Whether what stands between two dollars is a formula, and not the words between two amounts (hand_in.is_maths).
+    if (/[\\^_{}]/.test(body)) return true;
+    const said = body.match(A_WORD) || [];
+    if (/^\d/.test(body) && said.some((one) => one.length > 2) && (IN_PROSE.test(body) || !/[=<>+*/]/.test(body))) return false;
+    if (/[=<>+*/]/.test(body)) return true;
+    return /[A-Za-z]/.test(body) && (/\s/.test(body) ? !said.length : !/^\d[\d.,]*(?:[KMB]|bn)$/.test(body));
+  }
+
+  function formulas(text) {
+    // The words with each formula taken out and a mark left where it stood, and the formulas in their order.
+    const held = [];
+    const words = String(text || "").replace(/[\ue000-\ue003]/g, "").replace(MATHS, (whole, code, money, block, bracket, paren, line, at, all) => {
+      if (code !== undefined) return whole;
+      if (money !== undefined) return "$";
+      if (line !== undefined && /^[-+]?\d[\d.,]*$/.test(line)) return line;
+      // Not maths, or two cells of a table with a dollar in each.
+      if (line !== undefined && (!isMaths(line) || (line.includes(" | ") && all.slice(all.lastIndexOf("\n", at - 1) + 1).trimStart().startsWith("|")))) return whole;
+      held.push({ text: (block || bracket || paren || line).trim(), block: Boolean(block || bracket) });
+      return `\ue000${held.length - 1}\ue001`;
+    });
+    return { words, held };
+  }
+
   function inline(text) {
     // **bold** and a web address are the marks kept; anything else stays as it was written.
     // An address is a piece of its own so the page can make it something to press: a result
     // used to name its sources in words nobody could follow anywhere.
     const out = [];
-    for (const piece of String(text).split(/(\*\*[^*]+\*\*)/).filter(Boolean)) {
-      if (/^\*\*[^*]+\*\*$/.test(piece)) { out.push({ text: piece.slice(2, -2), bold: true }); continue; }
+    const whole = String(text);
+    if (/`[^`\n]+`/.test(whole)) return whole.split(/(`[^`\n]+`)/).filter(Boolean).flatMap((part) => (/^`[^`\n]+`$/.test(part) ? [{ text: part.slice(1, -1), bold: false, code: true }] : inline(part)));
+    // Two stars are bold at the edge of a word and a power inside one ("x**2 + y**2").
+    for (const piece of whole.replace(/(?<![\w*])\*\*\*(?=\S)([^*\n]+?)(?<=\S)\*\*\*(?![\w*])/g, "**$1**").split(/((?<![A-Za-z0-9_*])\*\*(?=\S)[^*\n]+?(?:(?<=[:.!?])\*\*(?!\*)|(?<=\S)\*\*(?![A-Za-z0-9_*])))/).filter(Boolean)) {
+      if (/^\*\*[^*\n]+\*\*$/.test(piece)) { out.push({ text: piece.slice(2, -2), bold: true }); continue; }
       for (const part of piece.split(ADDRESS).filter(Boolean)) {
         if (!/^https?:\/\//i.test(part)) { out.push({ text: part, bold: false }); continue; }
         let address = part;
@@ -66,7 +118,8 @@ window.noir.reading = (() => {
     // The answer itself, for the small places that show a result: what comes before its first
     // heading. A report's list of sources is for the review page, where it is drawn as one.
     const lines = String(text || "").replace(/\r/g, "").split("\n");
-    const at = lines.findIndex((line) => /^#{1,6}\s+\S/.test(line.trim()));
+    let code = false;  // "# note" in a block of code is a comment, and no heading
+    const at = lines.findIndex((line) => { if (line.trim().startsWith("```")) code = !code; return !code && /^#{1,6}\s+\S/.test(line.trim()); });
     const before = (at < 0 ? lines : lines.slice(0, at)).join("\n").trim();
     return before || String(text || "").trim();
   }
@@ -335,8 +388,8 @@ window.noir.reading = (() => {
     const way = shown.artifact.way || (run ? run.way : "");
     // Before and after: only where one text went in and one came out.
     const compare = [];
-    // Notes of a long text read part by part are no rewrite of it: setting the two side by side word by word shows nothing.
-    if ((way === "text" || !way) && !shown.artifact.parts) {
+    // Notes of a text, read whole or part by part, are no rewrite of it: setting the two side by side word by word shows nothing.
+    if ((way === "text" || !way) && !shown.artifact.parts && !(task.skill && task.skill.reads)) {
       if (material.length === 1 && material[0].text) compare.push({ key: "original", label: material[0].name, text: material[0].text });
       else if (!material.length && (task.brief || task.description).length >= LONG_ENOUGH) compare.push({ key: "original", label: "What you asked", text: task.brief || task.description });
     }
@@ -369,5 +422,5 @@ window.noir.reading = (() => {
     return [...runs.filter(first), ...runs.filter((run) => !first(run))].slice(0, max);
   }
 
-  return { blocks, inline, lead, diff, count, trail, flow, part, site, versions, of, shown, standing, word, STANDING, MAX_DIFF_WORDS, sourcesOf, yours };
+  return { blocks, formulas, inline, lead, diff, count, trail, flow, part, site, versions, of, shown, standing, word, STANDING, MAX_DIFF_WORDS, sourcesOf, yours };
 })();

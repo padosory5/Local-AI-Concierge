@@ -1,10 +1,19 @@
 """The workspace window: its page has what it asks for, what the user makes is kept safely,
 nothing in it pretends to work, and the cast's drawings are the ones the script draws."""
 
+import inspect
+import os
 import re
+import subprocess
+import sys
+import time
+from pathlib import Path
+
+import pytest
 
 from concierge.ui import window, workspace
 from concierge.ui.workspace import NO_RUNTIME, Bridge, cast
+from concierge.ui.workspace import saved as saved_module
 from concierge.ui.workspace.saved import MAX_BYTES, SavedWorkspace
 
 SCRIPTS = sorted(workspace.PAGES.glob("*.js"))
@@ -56,6 +65,96 @@ def test_a_file_that_can_no_longer_be_read_is_set_aside_not_written_over(tmp_pat
     assert saved.write('{"version": 1}') and saved.read() == '{"version": 1}'
 
 
+# What the review of 26 December 2026 found of how the workspace is kept.
+
+
+def test_one_another_program_holds_is_waited_for_and_never_taken_for_none(tmp_path, monkeypatch):
+    path = tmp_path / "workspace.json"
+    path.write_text('{"version": 1, "spaces": [1]}', encoding="utf-8")
+    monkeypatch.setattr(saved_module, "READ_WAIT", 0)
+    real, held = Path.read_bytes, {"left": 3}
+
+    def shut(self):
+        if self.name == "workspace.json" and held["left"]:
+            held["left"] -= 1
+            raise PermissionError("another program has it")
+        return real(self)
+
+    monkeypatch.setattr(Path, "read_bytes", shut)
+    assert SavedWorkspace(path).read() == '{"version": 1, "spaces": [1]}'  # let go of in a moment
+    held["left"] = 10_000
+    saved = SavedWorkspace(path)
+    assert Bridge(saved).load() == {"text": "", "kept": False, "after": 1000, "why": saved_module.HELD_SHUT}
+    assert saved.write('{"version": 1, "spaces": []}') is False
+    held["left"] = 0
+    assert path.read_text(encoding="utf-8") == '{"version": 1, "spaces": [1]}' and [one.name for one in tmp_path.iterdir()] == ["workspace.json"]
+    assert saved.read() and saved.kept and saved.write('{"version": 1}')  # read after all: kept again
+
+
+def test_a_file_in_another_writing_is_set_aside_and_one_with_an_editors_mark_is_read(tmp_path):
+    path = tmp_path / "workspace.json"
+    for raw in ('{"version": 1, "name": "한국어"}'.encode("utf-16"), '{"version": 1, "name": "한국어"}'.encode("cp949")):
+        path.write_bytes(raw)
+        assert SavedWorkspace(path).read() == "" and not path.exists() and (tmp_path / "workspace.json.unreadable").read_bytes() == raw
+    path.write_bytes(b"\xef\xbb\xbf" + b'{"version": 1}')
+    assert SavedWorkspace(path).read() == '{"version": 1}'
+
+
+def test_one_another_version_wrote_is_copied_before_it_is_written_over(tmp_path):
+    path = tmp_path / "workspace.json"
+    path.write_text('{"version": 7, "spaces": [1]}', encoding="utf-8")
+    saved = SavedWorkspace(path)
+    assert saved.read()
+    assert saved.write('{"version": 1}') and saved.write('{"version": 1, "spaces": []}')
+    assert (tmp_path / "workspace.json.version-7").read_text(encoding="utf-8") == '{"version": 7, "spaces": [1]}' and len(list(tmp_path.iterdir())) == 2
+    # Used again since, that version's work is copied again; the same work is copied once.
+    for n in (2, 2, 3):
+        path.write_text(f'{{"version": 7, "spaces": [{n}]}}', encoding="utf-8")
+        assert saved.read() and saved.write('{"version": 1}')
+    assert sorted(one.read_text(encoding="utf-8")[-4:-1] for one in tmp_path.glob("*.version-7*")) == ["[1]", "[2]", "[3]"]
+
+
+def test_a_save_that_comes_late_is_never_put_over_a_newer_one(tmp_path):
+    bridge = Bridge(SavedWorkspace(tmp_path / "workspace.json"))
+    assert bridge.save('{"version": 1, "n": 2}', 2) and bridge.save('{"version": 1, "n": 1}', 1)
+    assert bridge.load()["text"] == '{"version": 1, "n": 2}'
+    # The page opened anew counts on from there, past what the one before may still have under way: that one's comes late, and is let go.
+    begins = bridge.load()["after"] + 1
+    assert bridge.save('{"version": 1, "n": 3}', begins) and bridge.save('{"version": 1, "n": "old"}', 58) and bridge.load()["text"] == '{"version": 1, "n": 3}'
+
+
+def test_a_term_of_drafts_is_not_too_much_to_keep(tmp_path):
+    assert SavedWorkspace(tmp_path / "workspace.json").write('{"big": "' + "x" * 8_000_000 + '"}') is True
+
+
+def test_a_call_still_under_way_does_not_hold_the_program_open(tmp_path):
+    """The real end of the real program, in one of its own: a window that closes while a page's call has a minute to go."""
+    script = tmp_path / "play.py"
+    script.write_text("import threading, time\nfrom concierge.ui import workspace\nworkspace.END_SECONDS = 0.5\n"
+                      "workspace.main = lambda argv=None: threading.Thread(target=time.sleep, args=(60,)).start() or 0\nraise SystemExit(workspace.run([]))\n", encoding="utf-8")
+    began = time.monotonic()
+    done = subprocess.run([sys.executable, str(script)], cwd=Path(__file__).parent.parent, env={**os.environ, "PYTHONPATH": str(Path(__file__).parent.parent)}, timeout=50, capture_output=True, text=True)
+    assert done.returncode == 0, done.stderr
+    assert time.monotonic() - began < 30
+
+
+@pytest.mark.skipif(sys.platform != "win32", reason="Windows starts it with no console")
+def test_started_with_windows_and_no_console_it_ends_all_the_same(tmp_path):
+    """The real program again, as "Start with Windows" starts it: with nowhere to print to, and asked to flush that, it never ended."""
+    ended = tmp_path / "ended.txt"
+    script = tmp_path / "play.py"
+    script.write_text(f"import os, sys, threading, time\nsys.stdout = sys.stderr = None\nfrom concierge.ui import workspace\nworkspace.END_SECONDS = 0.5\n"
+                      f"real = os._exit\nos._exit = lambda code: (open(r'{ended}', 'w').write(str(code)), real(code))\n"
+                      "workspace.main = lambda argv=None: threading.Thread(target=time.sleep, args=(60,)).start() or 0\nraise SystemExit(workspace.run([]))\n", encoding="utf-8")
+    subprocess.run([sys.executable, str(script)], cwd=Path(__file__).parent.parent, env={**os.environ, "PYTHONPATH": str(Path(__file__).parent.parent)}, timeout=30, check=False)
+    assert ended.read_text() == "0"
+
+
+def test_a_plans_app_that_is_still_answering_is_ended_with_the_program():
+    said = inspect.getsource(workspace.main)
+    assert said.index("webview.start(") < said.index("run.stopped.set()") < said.index("end_started()")
+
+
 def test_only_a_workspace_is_ever_written(tmp_path):
     saved = SavedWorkspace(tmp_path / "workspace.json")
     for not_one in ("", "not a workspace", "[1, 2]", '"text"', '{"big": "' + "x" * MAX_BYTES + '"}', None, 7):
@@ -68,22 +167,23 @@ def test_a_practice_run_keeps_nothing_on_the_disk(tmp_path, monkeypatch):
     saved = SavedWorkspace(None)
     assert not saved.kept and saved.write('{"version": 1}') and saved.read() == '{"version": 1}'
     assert list(tmp_path.iterdir()) == []
-    assert Bridge(saved).load() == {"text": '{"version": 1}', "kept": False}
+    assert Bridge(saved).load() == {"text": '{"version": 1}', "kept": False, "after": 1000}
 
 
 def test_the_page_asks_this_side_only_for_what_it_has(tmp_path):
     bridge = Bridge(SavedWorkspace(tmp_path / "workspace.json"))
     has = {name for name in dir(bridge) if not name.startswith("_")}
     assert has == {"load", "save", "pick", "pick_files", "describe", "fit", "samples", "open_link", "open_file", "runtime", "start", "answer", "stop",
-                   "connections", "connect", "disconnect", "check_connections", "sign_in_place", "stop_connecting", "material", "fetch_material", "mark_done", "choose_series", "paste_list", "remove_list", "match_course", "sort_thing", "place_groups", "follow_course", "unfollow_course", "gather_course",
-                   "thing_asks", "split_thing", "course_whole", "read_place_now", "fetch_file_again", "show_helper",
+                   "connections", "connect", "disconnect", "check_connections", "sign_in_place", "stop_connecting", "material", "fetch_material", "hand_in", "mark_done", "ignore_thing", "choose_series", "paste_list", "remove_list", "match_course", "sort_thing", "place_groups", "follow_course", "unfollow_course", "gather_course", "writing", "ai_rules", "find_lectures", "course_lectures", "lecture_material",
+                   "thing_asks", "split_thing", "course_whole", "read_place_now", "fetch_file_again", "show_helper", "thing_pictures", "thing_material", "agree_place", "set_shares", "place_score", "part_thing", "course_pictures", "course_sites",
+                   "background", "set_background", "close_answer",
                    "models", "use_plan", "sign_in_plan", "get_plan",
                    "skills", "keep_where", "keep_result", "save_skill", "delete_skill", "add_skill"}
     asked = set()
     for script in SCRIPTS:
         asked |= set(re.findall(r"\bapi(?:\(\))?\.(\w+)\(", script.read_text(encoding="utf-8")))
     assert asked and asked <= has
-    assert bridge.save('{"version": 1}') is True and bridge.load() == {"text": '{"version": 1}', "kept": True}
+    assert bridge.save('{"version": 1}') is True and bridge.load() == {"text": '{"version": 1}', "kept": True, "after": 1000}
     assert bridge.pick() == ""  # no window yet: nothing to choose from
 
 

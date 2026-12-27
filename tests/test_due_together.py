@@ -10,7 +10,7 @@ from datetime import date, datetime, timedelta, timezone
 
 import pytest
 
-from concierge.connections import (CATALOG, MAX_MARKS, NO_COURSE, NOT_KNOWN, NOT_LISTED, NOTHING_PASTED, PASTE_IT, REPEATS, Connections, MemoryKeys, _pair,
+from concierge.connections import (CATALOG, KEPT_GONE_DAYS, MAX_MARKS, NO_COURSE, NOT_KNOWN, NOT_LISTED, NOTHING_PASTED, PASTE_IT, REPEATS, Connections, MemoryKeys, _pair,
                                    connections_path, gradescope)
 from concierge.connections.shape import HANDED_IN, NOT_HANDED_IN, NOTHING, ConnectionProblem, item, moment
 from tests.test_connections import BASE, LINK, NOW, TOKEN, Reply, School
@@ -284,8 +284,12 @@ def test_ticks_go_with_their_place_and_with_what_it_no_longer_lists(tmp_path):
     here.paste("gradescope", "ENGL 110", "Essay\tJan 8", keep=True)
     here.mark("gradescope:engl110:essay", True)
     school.rows = [row for row in school.rows if not (isinstance(row, dict) and f"canvas:{row['plannable_type']}:{row['plannable_id']}" == ids[0])]
-    here.check("canvas")  # read again without the first: its tick has nothing to say
-    assert set(json.loads((tmp_path / "connections.json").read_text(encoding="utf-8"))["marks"]["done"]) == {ids[1], "gradescope:engl110:essay"}
+    here.check("canvas")  # read again without the first: its tick is kept a while, since one reading can leave a thing out
+    assert set(json.loads((tmp_path / "connections.json").read_text(encoding="utf-8"))["marks"]["done"]) == {ids[0], ids[1], "gradescope:engl110:essay"}
+    later = Connections(path=tmp_path / "connections.json", keys=here._keys, get=school, now=lambda: LOCAL + timedelta(days=KEPT_GONE_DAYS + 1))
+    later.check("canvas")  # and goes once the thing has been gone that long
+    assert ids[0] not in json.loads((tmp_path / "connections.json").read_text(encoding="utf-8"))["marks"]["done"]
+    here = Connections(path=tmp_path / "connections.json", keys=here._keys, get=school, now=lambda: LOCAL)
     here.disconnect("canvas")
     assert set(json.loads((tmp_path / "connections.json").read_text(encoding="utf-8"))["marks"]["done"]) == {"gradescope:engl110:essay"}
     here.unpaste("gradescope", "ENGL 110")
@@ -299,7 +303,13 @@ def test_only_so_many_ticks_are_kept_the_oldest_going_first(tmp_path):
         here.paste("gradescope", course, "\n".join(f"Problem {n}\tJan 8" for n in range(gradescope.MAX_ITEMS)), keep=True)
     ids = [one["id"] for one in here.listing()["due"]["items"]]
     assert len(ids) == 3 * gradescope.MAX_ITEMS > MAX_MARKS
-    for at, ident in enumerate(ids):
+    early = MAX_MARKS - 4  # most were ticked before: each press lists everything again, and 600 of them took half a minute
+    kept = json.loads((tmp_path / "connections.json").read_text(encoding="utf-8"))
+    kept["marks"] = {"done": {ident: moment(LOCAL + timedelta(seconds=at)) for at, ident in enumerate(ids[:early])}}
+    (tmp_path / "connections.json").write_text(json.dumps(kept), encoding="utf-8")
+    here = Connections(path=tmp_path / "connections.json", keys=MemoryKeys(), now=lambda: clock[0])
+    ids = ids[:MAX_MARKS + 8]
+    for at, ident in enumerate(ids[early:], early):
         clock[0] = LOCAL + timedelta(seconds=at)
         here.mark(ident, True)
     kept = json.loads((tmp_path / "connections.json").read_text(encoding="utf-8"))["marks"]["done"]
@@ -350,7 +360,7 @@ def test_a_series_hidden_from_home_is_marked_kept_and_shown_again_on_purpose(tmp
 def test_a_file_whose_marks_were_changed_by_hand_does_not_stop_the_window(tmp_path):
     (tmp_path / "connections.json").write_text(json.dumps({"version": 1, "connections": {}, "marks": {"done": {"a": 1, "b": "x"}, "hidden": [["a"], ["a", "b", "c"], "x"], "kept": "no"}}), encoding="utf-8")
     here = made(tmp_path)
-    assert here._marks == {"done": {"b": "x"}, "hidden": [["a", "b", "c"]], "kept": [], "sorts": {}, "whole": []}
+    assert here._marks == {"done": {"b": "x"}, "hidden": [["a", "b", "c"]], "kept": [], "ignored": {}, "sorts": {}, "whole": [], "shares": {}, "placed": {}, "sites": [], "dates": {}, "gone": {}}
     (tmp_path / "connections.json").write_text(json.dumps({"version": 1, "connections": {"gradescope": {"way": "paste", "lists": "no", "items": []}}, "marks": []}), encoding="utf-8")
     assert made(tmp_path).listing()["connections"][2]["state"]["lists"] == []
 

@@ -112,6 +112,10 @@ async function main() {
   const r = a.reading;
   out.blocks = r.blocks("A first line.\n\n1. One\n2. Two\n\n- dot\n* star\n\n## Heading\nLast <b>line</b>.");
   out.inline = r.inline("plain **bold** <i>not html</i>");
+  out.stars = r.inline("***both*** and a***b***c").map((piece) => [piece.text, Boolean(piece.bold)]);
+  // Code and tables, as they are handed in; a line between bars that is no table; and what of a draft a small place shows.
+  out.drawn = { blocks: r.blocks("So:\n```py\n# the root\nd = (x**2 + y**2)**0.5\n```\n| t | $/h |\n|---|---|\n| 1 | a \\| b |\n\n|x - 3| < 2 and so |x|\nDone.").map((one) => [one.type, one.text || one.rows]),
+    inline: r.inline("Use `x**2` and **that**, not x**2 + y**2."), lead: r.lead("```py\n# a note\nx = 1\n```\nThat is all.\n\n## Sources\nNone") };
   const d = r.diff("the quick brown fox jumps", "the slow brown fox leaps high");
   out.diff = { before: d.before, after: d.after, kept: d.kept, gone: d.gone, added: d.added };
   out.diffTooLong = r.diff(Array(r.MAX_DIFF_WORDS + 2).join("word "), "word");

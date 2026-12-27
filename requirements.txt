@@ -4,6 +4,8 @@ PyYAML>=6.0
 pywebview>=6.2
 pypdf>=4.0
 python-docx>=1.1
+# An assignment's PDF shown as it looks, question by question (concierge/connections/paper.py).
+pypdfium2>=5
 # Switch-on agents and the Spot (concierge/quick/): mouse highlights, Ctrl tapped
 # twice, the clipboard and selected text through Windows' accessibility
 # interface. Windows for now: a Mac gets the window and the chat.
@@ -14,5 +16,7 @@ uiautomation>=2.0; sys_platform == "win32"
 pystray>=0.19; sys_platform == "win32"
 Pillow>=10
 keyring>=25
+# The world's time zones, for a calendar whose times name one: Windows has no table of them for Python.
+tzdata>=2024.1; sys_platform == "win32"
 # Looking things up on the web for answers that change (concierge/research.py).
 ddgs>=9

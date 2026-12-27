@@ -17,12 +17,25 @@ reaches Noir, which keeps only the sign-in that page then holds (its cookies, Gr
 own and no tracker's), in the computer's password store. With it, code asks for the list of
 courses and each course's own page, and reads each assignment's name, its due date and
 whether it was handed in, and the score its row shows once it is graded (kept since
-22 December 2026, when the user said Noir may read their scores). Nothing else: no
+22 December 2026, when the user said Noir may read their scores). No assignment and no
 submission is opened, every request is a GET, and the sign-in goes to Gradescope's own
 address and nowhere else. The check says what it is (`USER_AGENT`) and never passes for a
 browser. A page that turns it away, or asks whether the visitor is a person, ends the check
 and is said; nothing tries to get past it. The terms are said before anything opens
 (`CONSENT`), and nothing opens until the user has agreed.
+
+An assignment's own questions come from the PDF its instructor attached (24 December 2026; the
+user, the day before: "it will click into those assignments and download pdf file of questions
+... and display it on Noir"). Nothing is clicked into for it. The course's page Noir reads
+already carries that PDF's address, on the button a student hands the work in with
+(`data-template-url`, seen in the open source of bruglet/gradescope-mcp), and older pages in the
+dialog that button opens. Opening an assignment instead would leave marks: a timed one starts
+its clock, and a graded one shows the instructor that it was viewed (Gradescope's own guide, the
+"Viewed" column). The address is in Gradescope's file store, holds its own pass and runs out
+within hours, so the file is fetched in the same check, with no sign-in sent along, and the
+address is kept nowhere (`paper`). Many instructors attach none, and then there is nothing here to
+bring; work done in Gradescope's own online form has its questions inside the assignment, which
+Noir doesn't open. All of this only after the user's yes to it (`CONSENT.terms`).
 
 How Gradescope's pages are built was never seen with an account. It is taken from the open
 source of a library that reads them (nyuoss/gradescope-api, read 21 December 2026): the
@@ -62,8 +75,9 @@ import unicodedata
 from collections import Counter
 from datetime import date, datetime, timedelta, timezone
 from html.parser import HTMLParser
-from urllib.parse import urljoin, urlsplit
+from urllib.parse import unquote, urljoin, urlsplit
 
+from . import terms
 from .shape import ADDRESS, HANDED_IN, MAX_COURSE, MAX_TITLE, NOT_HANDED_IN, NOTHING, Connection, ConnectionProblem, Consent, Pastes, Reach, Setting, SignedOut, TurnedAway, Way, item, score_text
 
 KEY = "gradescope"
@@ -96,6 +110,11 @@ LIST_ID = "assignments-student-table"  # the course's own list of assignments, a
 SUBMISSION_LINK = re.compile(r"/courses/\d+/assignments/\d+/submissions/\d+")
 STAMP = re.compile(r"\s*(\d{4})-(\d{2})-(\d{2})[ T](\d{2}):(\d{2})(?::(\d{2})(?:\.\d+)?)?\s*(Z|UTC|GMT|[+-]\d{2}:?\d{2})?\s*", re.IGNORECASE)
 SCORE_IN = re.compile(r"(?<![\d.])-?\d+(?:\.\d+)?\s*/\s*\d+(?:\.\d+)?(?![\d.])")
+# A PDF an instructor attached, in Gradescope's own file store: only there, and only the kind of address it keeps uploads at.
+STORE_HOST = re.compile(r"[a-z0-9-]*gradescope[a-z0-9-]*\.s3(?:[.-][a-z0-9-]+)*\.amazonaws\.com")
+UPLOAD = re.compile(r"/uploads/[A-Za-z0-9_-]+/file/(\d{1,18})/([^/]{1,300}\.pdf)", re.IGNORECASE)
+MAX_PAPER_BYTES = 40_000_000
+PAPER_TIMEOUT = 60  # seconds for one file
 PERSON_CHECKS = ("captcha", "verify you are human", "verify you are a human", "are you a robot", "just a moment", "cf-challenge", "challenge-platform", "unusual traffic")
 MAX_PASTE_CHARS = 200_000  # one course's list is a few thousand at most
 MAX_ITEMS = 200  # of one course
@@ -142,6 +161,7 @@ NOT_AS_EXPECTED = ("Gradescope's page didn't look the way Noir reads it, so noth
 TOO_BIG = "Gradescope's sign-in was larger than Noir can keep. Nothing was kept."
 NO_COURSES = ("Gradescope's page listed no course you are a student in, so nothing was read. If you are in one, the page may have changed, "
               "or Gradescope may be asking you something first: look at it yourself for now.")
+NO_PAPER = "Gradescope's file store didn't hand over the PDF ({why})."
 NOTHING_DATED = "Noir couldn't find an assignment with a due date in that. Open the course in Gradescope, select its list of assignments from the first name to the last date, copy it, and paste it here."
 TOO_LONG = "That is far longer than one course's list. Paste one course's list at a time."
 PASTES = Pastes(
@@ -295,7 +315,7 @@ def _due_of(dates: list) -> datetime | date | None:
     return due
 
 
-def _as_loose(course: str, undated: list, link: str = "", more: dict | None = None) -> list[dict]:
+def _as_loose(course: str, undated: list, link: str = "", more: dict | None = None, nothing: bool = False) -> list[dict]:
     """One course's things with no date, as things kept apart from what is due: [(name, state, whether graded)], the
     last being the score where the row shows one. Each is known by its course and its name, and a second of one name by
     its place among them."""
@@ -305,7 +325,8 @@ def _as_loose(course: str, undated: list, link: str = "", more: dict | None = No
         seen[ident] += 1
         if seen[ident] > 1:
             ident += f":{seen[ident]}"
-        items.append({**item(KEY, ident, title, None, course=course, kind="assignment", state=state, link=link, graded=bool(graded), score=graded if isinstance(graded, str) else ""),
+        # `nothing`: a thing its place lists with no date is one the instructor put up (an exam's scans, a roll call): nothing is handed in for it.
+        items.append({**item(KEY, ident, title, None, course=course, kind="assignment", state=state, link=link, graded=bool(graded), score=graded if isinstance(graded, str) else "", nothing=nothing),
                       **(more or {})})
     return items
 
@@ -502,14 +523,16 @@ class _Node:
     def first(self, test) -> "_Node | None":
         return next((node for node in self.walk() if test(node)), None)
 
-    def text(self) -> str:
-        """Its words, with a gap where one block ends and the next begins."""
+    def text(self, without=None) -> str:
+        """Its words, with a gap where one block ends and the next begins; less those of the elements `without` picks."""
         out: list[str] = []
 
         def gather(node: "_Node") -> None:
             for kid in node.kids:
                 if not isinstance(kid, _Node):
                     out.append(kid)
+                elif without is not None and without(kid):
+                    out.append(" ")
                 elif kid.tag in _INLINE:
                     gather(kid)
                 else:
@@ -656,11 +679,62 @@ def _standing(text: str, href: str) -> str:
     return NOTHING
 
 
+def template_of(address: object, base: str = "") -> tuple[str, str, str] | None:
+    """The PDF an instructor attached, from its address on the course's page: (the address, the file's own number in the store,
+    its name); or nothing when it is no address of Gradescope's file store. A stand-in on this computer is its own store."""
+    text = str(address or "").strip()
+    if not text or len(text) > 4000 or any(ord(one) <= 32 for one in text):
+        return None
+    try:
+        parts = urlsplit(urljoin(base, text) if base and _host(base) == LOOPBACK else text)
+        port, host = parts.port, (parts.hostname or "").lower()
+    except ValueError:
+        return None
+    stand_in = bool(base) and host == _host(base) == LOOPBACK and parts.netloc == urlsplit(base).netloc
+    if "@" in parts.netloc or parts.fragment or not (stand_in or (parts.scheme == "https" and port is None and STORE_HOST.fullmatch(host))):
+        return None
+    found = UPLOAD.fullmatch(parts.path)
+    if not found:
+        return None
+    return parts.geturl(), found.group(1), " ".join(re.sub(r"[_+]+", " ", unquote(found.group(2))).split())[:MAX_TITLE]
+
+
+def _work_of(node: "_Node", link: "_Node | None", press: "_Node | None") -> str:
+    """An assignment's own number at Gradescope, from its button or its link."""
+    if press is not None and str(press.attrs.get("data-assignment-id") or "").strip().isdigit():
+        return str(press.attrs["data-assignment-id"]).strip()[:18]
+    found = re.search(r"/assignments/(\d{1,18})", str(link.attrs.get("href") or "")) if link is not None else None
+    return found.group(1) if found else ""
+
+
+def _dialogs(tree: "_Node") -> dict:
+    """The PDFs named in the dialogs a course's page holds for handing work in, by the assignment each dialog is for: how older
+    pages say what the button now says itself."""
+    out = {}
+    for form in tree.walk():
+        found = re.search(r"/assignments/(\d{1,18})/submissions", str(form.attrs.get("action") or "")) if form.tag == "form" else None
+        if not found:
+            continue
+        box = form
+        for _ in range(4):  # the form, or the dialog around it: the words about the PDF stand beside the form
+            link = box.first(lambda one: one.tag == "a" and (one.has("js-downloadPDFTemplate") or UPLOAD.search(str(one.attrs.get("href") or ""))))
+            if link is not None:
+                out.setdefault(found.group(1), str(link.attrs.get("href") or ""))
+                break
+            if box.parent is None or box.tag == "dialog":
+                break
+            box = box.parent
+            if len([one for one in box.walk() if one.tag == "form"]) > 1:
+                break  # it holds another assignment's form too: whose PDF it is can't be told
+    return out
+
+
 def assignments_in(page: str, now: datetime) -> dict:
     """A course's list of assignments, from its own page: each one's name, due date and where it stands.
     {"rows": [(name, due, state)], "scored": for each row, the score it shows or whether a grade was posted, "left": how many had no due date,
     "loose": those, as [(name, state, the score or whether a grade was posted)], "signed", "login", "table": whether the page has
-    the course's own list, "odd": how many of that list's rows were no assignment Noir could read}.
+    the course's own list, "odd": how many of that list's rows were no assignment Noir could read, "papers": for each row, its
+    number at Gradescope and the address of the PDF its instructor attached, either of them "" where the page has none}.
     Where the page has that list, only its rows are read: a course's page holds another table (the dialog a file is
     handed in through), whose rows were read as assignments with no due date, or as rows Noir couldn't read. Where it
     has none of that name, rows are read wherever they are, each only if it is marked as an assignment's (its due
@@ -671,7 +745,8 @@ def assignments_in(page: str, now: datetime) -> dict:
         _signs(node, told)
         if own is None and node.tag == "table" and str(node.attrs.get("id") or "") == LIST_ID:
             own = node
-    rows, scored, loose, left, table, odd = [], [], [], 0, own is not None, 0
+    rows, scored, papers, loose, left, table, odd = [], [], [], [], 0, own is not None, 0
+    dialogs = _dialogs(tree)
     for node in (own or tree).walk():
         if node.tag != "tr":
             continue
@@ -691,7 +766,9 @@ def assignments_in(page: str, now: datetime) -> dict:
         chart = node.first(lambda one: one.has("submissionTimeChart--dueDate"))  # the first is the due date; a second is the late one
         if not table and chart is None and link is None and press is None:
             continue  # with no list of that name, only a row marked as an assignment's is one: any other table's row with a name in it is not
-        due = (_stamp(chart.attrs.get("datetime"), now) or _worded(chart.text(), now)) if chart is not None else _worded(" ".join(cell.text() for cell in others), now)
+        # With no due date marked, what else the row says is read, but never the day it was released: a thing with no due date was listed as due then.
+        due = (_stamp(chart.attrs.get("datetime"), now) or _worded(chart.text(), now)) if chart is not None \
+            else _worded(" ".join(cell.text(lambda one: one.has("submissionTimeChart--releaseDate")) for cell in others), now)
         standing = _standing(others[0].text(), str(link.attrs.get("href") or "") if link is not None else "")
         if due is None:
             # Listed with no date: an exam whose scores were posted, a roll call. Kept apart from what is due.
@@ -701,12 +778,14 @@ def assignments_in(page: str, now: datetime) -> dict:
             continue
         rows.append((title, due, standing))
         scored.append(_graded(others[0].text()))
+        work = _work_of(node, link, press)
+        papers.append((work, str((press.attrs.get("data-template-url") if press is not None else "") or dialogs.get(work) or "")))
         if len(rows) >= MAX_ITEMS:
             break
     # A page with the course's list, or one an assignment was read from, is a course's page: any table at all used to
     # count, and a sign-in page with a table in it, at a course's address, was read as an empty course.
     told["signed"] = told["signed"] or table or bool(rows or left)
-    return {**told, "rows": rows, "scored": scored, "left": left, "loose": loose, "table": table, "odd": odd}
+    return {**told, "rows": rows, "scored": scored, "papers": papers, "left": left, "loose": loose, "table": table, "odd": odd}
 
 
 # ---------------------------------------------------------------- checked for the user: the questions asked
@@ -765,8 +844,50 @@ def practice_holds(address: str) -> list:
     return [{"name": SIGN_IN_COOKIES[0], "value": "practice", "domain": urlsplit(address).hostname or ""}]
 
 
+def paper(address: str, get=None) -> bytes:
+    """A PDF an instructor attached, fetched from Gradescope's file store by the address its course's page gave. The address holds its
+    own pass, so no sign-in goes along, and one the store sends on to anywhere else is not followed."""
+    import requests
+
+    headers = {"User-Agent": USER_AGENT, "Accept": "application/pdf"}
+    try:
+        if get is not None:
+            reply = get(address, headers=headers)
+            code, held = reply.status_code, reply.content
+        else:
+            with requests.get(address, headers=headers, timeout=PAPER_TIMEOUT, allow_redirects=False, stream=True) as reply:
+                code, held = reply.status_code, b""
+                if code == 200:
+                    for piece in reply.iter_content(65536):
+                        held += piece
+                        if len(held) > MAX_PAPER_BYTES:
+                            break
+    except requests.RequestException:
+        raise ConnectionProblem(NO_PAPER.format(why="it couldn't be reached")) from None
+    if code != 200:
+        raise ConnectionProblem(NO_PAPER.format(why=f"it answered {code}"))
+    if len(held) > MAX_PAPER_BYTES:
+        raise ConnectionProblem(NO_PAPER.format(why="it is too large"))
+    if b"%PDF-" not in held[:1024]:
+        raise ConnectionProblem(NO_PAPER.format(why="what came back is no PDF"))
+    return held
+
+
+def _papers(base: str, course: dict, name: str, listed: dict, items: list[dict]) -> list[dict]:
+    """The PDFs that go with one course's assignments, and on each item which is its own."""
+    out = []
+    for (work, address), item in zip(listed["papers"], items):
+        found = template_of(address, base) if address and work else None
+        if work:
+            item["paper"] = f"{course['id']}/{work}"  # the PDF brought in for it at an earlier check is still its own when its page no longer names one (once it is handed in)
+        if found:
+            out.append({"key": item["paper"], "mark": found[1], "name": found[2], "course": name, "title": item["title"], "url": found[0]})
+    return out
+
+
 def read(way: str, values: dict, now: datetime, get=None, reach: Reach | None = None) -> dict:
-    """Everything due, read again: the list of courses, then each course's own page. {"items", "courses"}.
+    """Everything due, read again: the list of courses, then each course's own page. {"items", "courses", "loose", "papers"}: `papers` is
+    each PDF an instructor attached, by its address, for the caller to fetch now if the user has said yes to it, and to keep nowhere.
     A course whose page can't be read is said (`unread`) and the rest are still read; being signed out, turned
     away or unreachable ends the check there, and what was read before stays."""
     base = address_of(values.get("address"))
@@ -780,7 +901,7 @@ def read(way: str, values: dict, now: datetime, get=None, reach: Reach | None = 
         if not found["courses"]:
             raise ConnectionProblem(NO_COURSES)  # never "nothing is due": a page with none on it is one Noir can't read, or one asking the user something first
         twice = Counter(course_part(one["short"]) for one in found["courses"])
-        courses, items, loose = [], [], []
+        courses, items, loose, papers = [], [], [], []
         for at, course in enumerate(found["courses"]):
             if at and get is None:
                 time.sleep(PAUSE_SECONDS)
@@ -810,11 +931,13 @@ def read(way: str, values: dict, now: datetime, get=None, reach: Reach | None = 
                 courses.append({**told, "unread": True})
                 continue
             courses.append({**told, "left": listed["left"]})
-            items += _as_items(name, listed["rows"], link=f"{base}/courses/{course['id']}", more={"own": course["id"]}, scored=listed["scored"])
-            loose += _as_loose(name, listed["loose"], link=f"{base}/courses/{course['id']}", more={"own": course["id"]})
+            made = _as_items(name, listed["rows"], link=f"{base}/courses/{course['id']}", more={"own": course["id"]}, scored=listed["scored"])
+            papers += _papers(base, course, name, listed, made)
+            items += made
+            loose += _as_loose(name, listed["loose"], link=f"{base}/courses/{course['id']}", more={"own": course["id"]}, nothing=True)
         if courses and all(one.get("unread") for one in courses):
             raise ConnectionProblem(NOT_AS_EXPECTED)
-        return {"items": sorted(items, key=lambda one: (one["due"][:10], one["due"], one["title"])), "courses": courses, "older": found["older"], "loose": loose}
+        return {"items": sorted(items, key=lambda one: (one["due"][:10], one["due"], one["title"])), "courses": courses, "older": found["older"], "loose": loose, "papers": papers}
     except SignedOut:
         signed = False  # a course's page sent Noir to the sign-in: what it handed out on the way is nobody's sign-in either
         raise
@@ -841,18 +964,30 @@ def practice(now: datetime):
         local = (now.astimezone() + timedelta(days=days)).replace(hour=hour, minute=minute, second=0, microsecond=0)
         return f"{local:%Y-%m-%d %H:%M:%S %z}"
 
-    term = f"{'Fall' if now.astimezone().month >= 8 else 'Spring'} {now.astimezone().year}"
+    term, before = terms.practice_names(now)
     # One with a score in its status (a grade was posted), and one with no date at all: an exam whose scores were put up.
     courses = {"101": ("BIO 201", "Introductory Biology (made up)", (("Lab report 3", at(-2), "No Submission"), ("Pre-lab questions 4", at(1, 17, 0), "No Submission"), ("Field notes", at(6), "Submitted"),
                                                                       ("Midterm 1", "", "41.5 / 50.0"))),
-               "102": ("MATH 240", "Linear Algebra (made up)", (("Problem set 8", at(-6), "9.0 / 10.0"), ("Problem set 9", at(0), "No Submission"), ("Problem set 10", at(7), "No Submission")))}
-    boxes = "".join(f'<a class="courseBox" href="/courses/{ident}"><h3 class="courseBox--shortname">{short}</h3><div class="courseBox--name">{full}</div>'
-                    f'<div class="courseBox--assignments">{len(rows)} assignments</div></a>' for ident, (short, full, rows) in courses.items())
+               "102": ("MATH 240", "Linear Algebra (made up)", (("Problem set 8", at(-6), "9.0 / 10.0"), ("Problem set 9", at(0), "No Submission"), ("Problem set 10", at(7), "No Submission"),
+                                                                ("Midterm 1", "", "78.0 / 100.0"), ("Midterm 2", "", "88.0 / 100.0")))}
+    # A course of the term before, as Gradescope goes on listing it: its things are kept under that term, off this one's lists.
+    older = {"90": ("CHEM 142", "General Chemistry (made up)", (("Problem set 6", at(-150), "9.0 / 10.0"), ("Lab safety quiz", at(-160, 12, 0), "10.0 / 10.0"), ("Extra credit reflection", at(-140), "No Submission"),
+                                                                 ("Final", "", "172.0 / 200.0")))}
+    box = lambda held: "".join(f'<a class="courseBox" href="/courses/{ident}"><h3 class="courseBox--shortname">{short}</h3><div class="courseBox--name">{full}</div>'  # noqa: E731
+                               f'<div class="courseBox--assignments">{len(rows)} assignments</div></a>' for ident, (short, full, rows) in held.items())
     account = (f'<html><body><a href="/logout">Log Out</a><div id="account-show"><h1 class="pageHeading">Your Courses</h1><div class="courseList">'
-               f'<div class="courseList--term">{term}</div><div class="courseList--coursesForTerm">{boxes}</div></div></div></body></html>')
+               f'<div class="courseList--term">{term}</div><div class="courseList--coursesForTerm">{box(courses)}</div>'
+               f'<div class="courseList--term">{before}</div><div class="courseList--coursesForTerm">{box(older)}</div></div></div></body></html>')
+    courses = {**courses, **older}
+
+    # The PDF an instructor attached to one of them, as the page names it on the button work is handed in with: the made-up paper that ships with the app.
+    attached = {"Problem set 10": "https://production-gradescope-uploads.s3-us-west-2.amazonaws.com/uploads/pdf_attachment/file/900010/problem-set-10.pdf"}
+
+    def named(name: str) -> str:
+        return f'<button class="js-submitAssignment" data-assignment-id="9010" data-template-url="{attached[name]}">{name}</button>' if name in attached else name
 
     def course(rows) -> str:
-        lines = "".join(f'<tr role="row"><th scope="row" class="table--primaryLink">{name}</th><td class="submissionStatus"><div class="submissionStatus--text">{status}</div></td>'
+        lines = "".join(f'<tr role="row"><th scope="row" class="table--primaryLink">{named(name)}</th><td class="submissionStatus"><div class="submissionStatus--text">{status}</div></td>'
                         f'<td><div class="submissionTimeChart"><time class="submissionTimeChart--releaseDate" datetime="{at(-9, 9, 0)}">Released</time>'
                         + (f'<time class="submissionTimeChart--dueDate" datetime="{due}">Due</time>' if due else "") + '</div></td></tr>' for name, due, status in rows)
         return (f'<html><body><a href="/logout">Log Out</a><table id="assignments-student-table"><thead><tr><th>Name</th><th>Status</th><th>Released</th><th>Due</th></tr></thead>'
@@ -870,24 +1005,38 @@ def practice(now: datetime):
 
 CONSENT = Consent(
     title="Check Gradescope for me",
-    told=(("Noir reads", "Your list of courses, and each assignment's name, due date, whether it's handed in, and its score once a grade is posted. Nothing else."),
+    told=(("Noir reads", "Your list of courses, and each assignment's name, due date, whether it's handed in, and its score once a grade is posted. "
+                         "It also brings in the PDF an instructor attached to work you haven't handed in, so its questions show here. Nothing else."),
           ("Signing in", "You type your password on Gradescope's own page, in a window whose title shows the address it is on. Noir keeps the sign-in that page is given, "
                          "in this computer's password store, and never the password."),
-          ("How often", "When Noir opens, and about every 3 hours while it is open. Never while it is closed."),
-          ("Never", "It never opens your submissions or changes anything at Gradescope. The scores it reads stay on this computer."),
+          ("How often", "When Noir opens, about every 3 hours while it is open, and a few times after you open a hand-in page from here. Never while it is closed."),
+          ("Never", "It never opens an assignment or a submission, or changes anything at Gradescope: the PDF comes from the course's own page. What it reads stays on this computer."),
           ("If it's stopped", "If Gradescope asks to prove you're human, Noir stops and tells you. It doesn't try to get past it.")),
     warning="Gradescope's terms don't allow reading its pages with a program. Other student tools do it, but it's your account, so the choice is yours.",
     agree="I understand, and I want Noir to check for me",
     go="Open Gradescope's sign-in",
     waiting="Sign in on Gradescope's own page, in the window that opened: its title shows the address it is on. Noir is waiting, and the window closes by itself once you're signed in.",
+    terms=2,
+    grew="Noir can now bring in the PDFs your instructors attach to assignments, so their questions show here. It downloads each one from the link on the course's own page, and still opens no assignment or submission.",
+    grow="Bring them in",
 )
+
+
+def practice_paper(address: str):
+    """Where a made-up assignment's PDF is: one that ships with the app, or nothing."""
+    from pathlib import Path
+
+    found = template_of(address)
+    path = Path(__file__).resolve().parent.parent / "ui" / "workspace" / "samples" / "papers" / (urlsplit(found[0]).path.rsplit("/", 1)[-1] if found else "")
+    return path if found and path.is_file() else None
 
 
 DECLARATION = Connection(
     key=KEY, name="Gradescope", about=ABOUT, leaves=LEAVES, beside=True, read=read, practice=practice, practice_holds=practice_holds, begin=begin, finish=finish, arrived=arrived,
+    paper=paper, practice_paper=practice_paper, hands=("file",), by_page=True,
     ways=(
         Way(CHECK, "Check it for me", "You sign in once on Gradescope's own page. Noir then looks at your courses when it opens and every few hours, and tells you what is new and what is due.",
-            reads="Your list of courses, and each assignment's name, due date, whether it's handed in, and its score once a grade is posted. Never a submission.",
+            reads="Your list of courses, and each assignment's name, due date, whether it's handed in, its score once a grade is posted, and the PDF your instructor attached to it. Never a submission.",
             settings=(Setting("address", "Which Gradescope", ADDRESS, where="Leave it as it is unless your school uses another one, such as gradescope.ca.", usual=SITE),),
             states=True, signs_in=True, window=True, holds=("session",), gives=False, news=True, consent=CONSENT,
             note="Gradescope's terms don't allow reading its pages with a program, so this is yours to choose. Pasting a list needs no sign-in."),

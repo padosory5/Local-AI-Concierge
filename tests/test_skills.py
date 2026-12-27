@@ -42,7 +42,7 @@ def test_the_app_comes_with_two_skills_and_they_are_only_words():
     assert one.ask.startswith("Make study notes from this lecture.") and len(one.gather) == 1 and one.gather[0][0] == "To do, as it was said"
     assert sorted(path.name for path in (skills.SHIPPED / "lecture-notes").iterdir()) == ["SKILL.md"]
     assert one.told() == {"id": "lecture-notes", "name": "Lecture notes", "about": one.about, "ask": one.ask, "reads": "all", "keeps": "file",
-                          "gather": [{"heading": one.gather[0][0], "what": one.gather[0][1]}], "shipped": True, "starts": ""}
+                          "gather": [{"heading": one.gather[0][0], "what": one.gather[0][1]}], "shipped": True, "starts": "lecture", "used": "Used by Make notes, on a course's lectures"}
     asks = shipped[1]
     assert (asks.name, asks.reads, asks.keeps, asks.starts, asks.gather) == ("What an assignment asks", "", "", "due", ())
     assert "Do not do the assignment itself." in asks.ask and sorted(path.name for path in (skills.SHIPPED / "what-it-asks").iterdir()) == ["SKILL.md"]

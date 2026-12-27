@@ -5,6 +5,7 @@ metadata:
   noir-title: Lecture notes
   noir-reads: all
   noir-keeps: file
+  noir-starts: lecture
   noir-gather: "To do, as it was said: Everything this part says about exams, assignments, deadlines, office hours, reading and anything else to do, each with its date and time as it was said."
 ---
 

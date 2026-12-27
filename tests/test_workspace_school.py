@@ -25,7 +25,7 @@ NODE = shutil.which("node")
 PLAY = Path(__file__).with_name("workspace_school.js")
 WEB = Path(__file__).parent.parent / "concierge" / "ui" / "workspace" / "web"
 FOLDER = "C:\\Users\\me\\Documents\\BIO 201"
-ASKS = next(one for one in skills.load(shipped_only=True) if one.starts)
+ASKS = next(one for one in skills.load(shipped_only=True) if one.starts == "due")
 
 
 def strip(events):
@@ -96,10 +96,10 @@ def test_a_course_space_shows_what_is_due_in_it_and_home_leads_there(played):
     made = played["courseSpaces"]
     panel = made["coursePanel"]
     # A row's name with what sort of thing it is, and where it stands as a cell of its own (a column, in a wide window).
-    assert panel["head"] == "Due in BIO 201" and panel["rows"] == ["Lab report 3", "Quiz 6Exam"] and panel["stands"] == ["Missing", "Not handed in"]
+    assert panel["head"] == "Due in BIO 201" and panel["rows"] == ["Lab report 3", "Quiz 6"] and panel["stands"] == ["Missing", "Not handed in"]
     assert not any("BIO 201" in sub for sub in panel["subs"])  # in its own Space the course is not said again
-    assert [label for label in panel["buttons"] if label] == ["Start on it", "Open"] * 2
-    assert made["homeRow"] == ["BIO 201", "Start on it", "Open"] and made["went"][-1].startswith("space/") and made["noPanel"] is True
+    assert [label for label in panel["buttons"] if label] == ["Start on it", "Open", "Ignore"] * 2
+    assert made["homeRow"] == ["BIO 201", "Start on it", "Open", "Ignore"] and made["went"][-1].startswith("space/") and made["noPanel"] is True
 
 
 # ---------------------------------------------------------------- Start on it
@@ -139,7 +139,7 @@ def test_its_instructions_are_fetched_once_on_that_press_and_go_with_it_as_any_f
     assert went["fetched"] == [["canvas", "1/assignments/1"]]
     assert went["materials"] == ["Lab report 3 instructionsInstructions from Canvas · 40 words. Read just now and kept on this computer. It will be added to this Space."]
     assert went["start"] == "pressed" and went["sent"]["agent"] == "Writer" and went["sent"]["resources"] == [{"name": "Lab report 3 instructions", "kind": "file", "allowed": True}]
-    assert went["sent"]["keys"] == ["agent", "before", "note", "resources", "run", "task"]  # a skill that reads nothing whole asks the engine nothing more
+    assert went["sent"]["keys"] == ["agent", "before", "course", "note", "resources", "run", "task", "thing"]  # which course it is for goes along, and a skill that reads nothing whole asks nothing more
     assert went["taskSkill"] == {"id": ASKS.id, "name": ASKS.name, "reads": "", "gather": [], "keeps": ""}
 
 
@@ -199,6 +199,7 @@ def test_where_nobody_may_read_documents_there_is_no_box_and_nothing_is_left_beh
     asked = played["asking"]
     assert asked["noAsker"] is True and asked["refusedLeft"] == 0
     assert asked["noFolder"] == {"panel": True, "ask": "Nobody here can answer from documents yet. Give an agent that reads folders a folder of this Space first.", "left": 0}
+    assert asked["twice"] == {"asked": 1, "box": "And when"}
     assert asked["refusedStart"] == {"same": True, "says": True}  # refused by the engine: nothing left behind, and why is said
     assert asked["refusedAsk"] == {"ok": False, "why": "Nobody here can answer from documents yet. Give an agent that reads folders a folder of this Space first."}
     assert asked["deleted"] == {"confirms": ["Delete this question?"], "questions": 0, "artifacts": 0}  # its answer goes with it
@@ -212,7 +213,7 @@ def test_the_skills_page_lists_noirs_own_to_copy_and_the_users_own_to_change(pla
     assert page["buttons"] == ["Add a skill file", "New skill", "Copy", "Copy"] and page["rows"] == ["Lecture notesNoir's own", f"{ASKS.name}Noir's own"]
     assert page["where"] == ["Kept as SKILL.md files in C:\\data\\skills"]
     assert page["copyTitle"] == "A new skill" and page["copyName"] == f"{ASKS.name} (my copy)"
-    assert page["saved"] == {"id": "", "name": f"{ASKS.name} (my copy)", "about": ASKS.about, "ask": ASKS.ask, "reads": False, "keeps": False, "starts": True, "gather": []}
+    assert page["saved"] == {"id": "", "name": f"{ASKS.name} (my copy)", "about": ASKS.about, "ask": ASKS.ask, "reads": False, "keeps": False, "starts": "due", "gather": []}
     assert page["after"][0] == f"{ASKS.name} (my copy)" and page["mineButtons"] == ["Edit", "Delete"]
     assert page["deleted"] == {"asked": [f"Delete {ASKS.name} (my copy)?"], "sent": ["my-skill"], "rows": page["rows"]}
 
@@ -220,7 +221,7 @@ def test_the_skills_page_lists_noirs_own_to_copy_and_the_users_own_to_change(pla
 def test_a_new_skill_gathers_lists_only_when_it_reads_everything_and_a_file_from_elsewhere_is_only_its_words(played):
     page = played["skillsPage"]
     assert page["checkboxes"] == 2
-    assert page["made"] == {"id": "", "name": "Weekly reading summary", "about": "", "ask": "Sum up these readings.", "reads": True, "keeps": False, "starts": False,
+    assert page["made"] == {"id": "", "name": "Weekly reading summary", "about": "", "ask": "Sum up these readings.", "reads": True, "keeps": False, "starts": "",
                             "gather": [{"heading": "To read next", "what": "Every reading the text says is next."}]}
     assert page["added"]["sent"] == ["C:\\Users\\me\\Downloads\\other-app-skill"] and "Only its SKILL.md was added." in page["added"]["toast"]
     assert page["fromTask"] == {"title": "A new skill", "ask": "Make flash cards from this chapter."}

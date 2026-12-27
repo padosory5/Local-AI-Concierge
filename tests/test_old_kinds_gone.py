@@ -25,7 +25,7 @@ GONE = ["concierge/organizer.py", "concierge/agents/conductor.py", "concierge/ag
         "concierge/organizer_eval.py", "concierge/conductor_eval.py",
         "concierge/agents/blueprints/organizer.yaml", "concierge/agents/blueprints/summarizer.yaml",
         "tests/test_organizer.py", "tests/test_organizer_runs.py", "tests/test_organizer_live.py", "tests/test_conductor.py"]
-OLD_WORDS = re.compile(r"organi[sz]er|summari[sz]er|summary writer|conduct|WATCHED_KINDS|ask(ing)?_kind|"
+OLD_WORDS = re.compile(r"organi[sz]er|summari[sz]er|summary writer|\bconduct|WATCHED_KINDS|ask(ing)?_kind|"
                        r"decide as you go|talk\.phrase", re.IGNORECASE)
 # The lines that may still say one of them: how many in which file, and why.
 STILL_SAID = {

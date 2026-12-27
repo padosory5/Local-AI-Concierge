@@ -265,10 +265,12 @@ window.noir.kit = (() => {
     toastTimer = setTimeout(() => { box.hidden = true; }, 3800);
   }
 
-  function dialog({ title, body, actions, wide = false, note = "" }) {
+  function dialog({ title, body, actions, wide = false, note = "", closed = null }) {
+    // An action is a label with what it runs, or a button of the caller's own. `closed`: told when the dialog goes, however it went.
     const layer = document.getElementById("layer");
-    const close = () => { pane.remove(); layer.hidden = !layer.children.length; };
+    const close = () => { if (!pane.isConnected) return; pane.remove(); layer.hidden = !layer.children.length; if (closed) closed(); };
     const foot = el("div", "dialog-foot", note ? el("span", "dialog-note", note) : null, el("span", "spring"), ...actions.map((action) => {
+      if (action.nodeType) return action;
       const node = button(`btn ${action.kind || ""}`, action.label, async () => {
         if ((await action.run?.()) !== false) close();
       });

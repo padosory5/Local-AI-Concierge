@@ -5,6 +5,7 @@ internet, and none touches the computer's real password store."""
 
 import json
 import sys
+import zoneinfo
 from datetime import datetime, timedelta, timezone
 
 import keyring
@@ -90,12 +91,15 @@ def made(tmp_path, get=None, keys=None, now=NOW):
 
 
 def test_every_connection_is_declared_whole_and_asks_only_for_what_it_reads_with():
-    assert list(CATALOG) == ["canvas", "panopto", "gradescope"]
+    assert list(CATALOG) == ["canvas", "panopto", "gradescope", "websites"]
     for key, place in CATALOG.items():
         assert place.key == key and place.name and place.about and place.leaves
         assert len({way.key for way in place.ways}) == len(place.ways) >= 1
         for way in place.ways:
             assert way.label and way.about and way.reads
+            if key == "websites":  # pages anyone may open: nothing is typed, signed in to or held, and each site has its own yes (tests/test_websites.py)
+                assert not way.settings and not way.signs_in and not way.holds and not way.window and not way.helper and not way.pasted and way.consent and way.consent.told
+                continue
             if way.pasted:  # nothing is reached and nothing is asked for: the user pastes what the place's own page shows them
                 assert not way.settings and not way.signs_in and not way.holds and not way.window and not way.consent and place.pastes and place.paste
                 continue
@@ -108,6 +112,14 @@ def test_every_connection_is_declared_whole_and_asks_only_for_what_it_reads_with
                 continue
             assert way.settings
             assert all(setting.kind in SETTING_KINDS and setting.label and setting.where for setting in way.settings)
+            if way.own:
+                # Read by a browser of Noir's own, which the user signs in to once in a window nothing drives: only the place's address
+                # is typed, no secret is, and the way says what it is before anything opens, and what to do while the window is open.
+                assert not way.signs_in and not way.window and not way.helper and way.states and way.news and way.whole
+                assert [setting.kind for setting in way.settings] == ["address"]
+                assert way.consent and way.consent.warning and way.consent.agree and way.consent.go and way.consent.told and way.consent.waiting
+                assert place.read and place.asks and place.course and place.wants and place.same and place.practice_handed
+                continue
             if way.window:
                 # Signed in to on the place's own page, in a window Noir opens: no secret is typed here, the sign-in that page
                 # is given is what Noir holds, and the way says what it is before anything opens.
@@ -201,7 +213,7 @@ def test_where_the_user_stands_in_a_course_is_canvases_own_sum_and_nothing_is_wo
             {"id": 3, "course_code": "ENGL 110", "enrollments": stands(None, "Pass")},
             {"id": 4, "course_code": "HIST 101", "enrollments": stands(None, None)},          # a course that hides its totals from students
             {"id": 5, "course_code": "CHEM 110", "enrollments": stands(97.0, "A", "ta")},     # not the user's own standing: they help teach it
-            {"id": 6, "course_code": "PHYS 121"}, {"id": 7, "course_code": "ART 100", "enrollments": "none"},
+            {"id": 6, "course_code": "PHYS 151"}, {"id": 7, "course_code": "ART 100", "enrollments": "none"},
             {"id": 8, "course_code": "MUS 105", "enrollments": stands(True, ["A"])}, {"id": 9, "course_code": "GEOG 200", "enrollments": stands("91", "")}]
     assert canvas.standing_in(rows) == [{"course": "BIO 201", "score": "91.4", "grade": "A-"}, {"course": "Calculus II", "score": "88.0", "grade": ""},
                                         {"course": "ENGL 110", "score": "", "grade": "Pass"}]
@@ -345,8 +357,26 @@ def test_a_calendar_file_comes_out_as_the_same_items_with_dates_only():
         ("Untitled course thing", "", "assignment", NOTHING)]
     assert items[0]["due"] == at(1) and items[0]["day"] is False and items[0]["link"].startswith(f"{BASE}/calendar?")
     assert items[1]["due"] == "2026-12-22" and items[1]["day"] is True and items[1]["link"] == ""  # a day with no time, and no link away from the school
-    assert items[2]["due"].endswith("Z") and items[2]["day"] is False
+    # A time in a named zone is that zone's. Where this computer has no table of zones, its day is said and no hour: read as this computer's own, a wrong hour was shown as right.
+    try:
+        zoneinfo.ZoneInfo("America/New_York")
+    except Exception:
+        assert (items[2]["due"], items[2]["day"]) == ("2026-12-23", True)
+    else:
+        assert (items[2]["due"], items[2]["day"]) == ("2026-12-23T22:00:00Z", False)
     assert canvas.check("feed", {"link": LINK}, NOW, feed_get())["found"] == "4 dates in your calendar"
+
+
+@pytest.mark.parametrize("known", [True, False])
+def test_a_time_in_a_named_zone_is_never_read_as_this_computers_own(monkeypatch, known):
+    def zone(name):
+        if not known:
+            raise zoneinfo.ZoneInfoNotFoundError(name)
+        return timezone(timedelta(hours=-5))
+
+    monkeypatch.setattr(zoneinfo, "ZoneInfo", zone)
+    items = canvas.read("feed", {"link": LINK}, NOW, feed_get())
+    assert (items[2]["due"], items[2]["day"]) == (("2026-12-23T22:00:00Z", False) if known else ("2026-12-23", True))
 
 
 def test_a_link_that_answers_with_no_calendar_or_no_longer_answers_is_said():
@@ -363,12 +393,12 @@ def test_connecting_tries_the_place_first_keeps_the_secret_in_the_password_store
     keys, school = MemoryKeys(), School()
     here = made(tmp_path, school, keys)
     before = here.listing()
-    assert before["connections"][0]["state"]["connected"] is False and before["due"] == {"items": [], "undated": [], "standing": [], "sources": [], "repeats": [], "hidden": []} and before["practice"] is False
+    assert before["connections"][0]["state"]["connected"] is False and before["due"] == {"items": [], "undated": [], "rest": [], "terms": [], "standing": [], "parts": [], "sources": [], "repeats": [], "hidden": []} and before["practice"] is False
     done = here.connect("canvas", "token", {"address": " canvas.school.test/courses ", "token": f"  {TOKEN} "})
     assert done["ok"] is True and done["found"] == "4 courses"
     state = done["listing"]["connections"][0]["state"]
     assert state == {"connected": True, "way": "token", "label": "Access token", "reads": CATALOG["canvas"].way("token").reads, "states": True,
-                     "shown": {"address": "canvas.school.test"}, "since": moment(NOW), "checked": moment(NOW), "found": "4 courses", "error": "", "count": 9, "pasted": False, "lists": [],
+                     "shown": {"address": "canvas.school.test"}, "site": "canvas.school.test", "since": moment(NOW), "checked": moment(NOW), "found": "4 courses", "error": "", "count": 9, "pasted": False, "lists": [],
                      "due": True, "signs_in": False, "gives": True, "signing": None,
                      "window": False, "out": False, "stopped": False, "every": CHECK_SECONDS, "courses": []}
     assert [one["title"] for one in done["listing"]["due"]["items"]][:2] == ["Lab report 3", "Paper handed in at the desk"]
@@ -446,7 +476,7 @@ def test_disconnecting_forgets_the_secret_and_what_was_read(tmp_path):
     here = made(tmp_path, School(), keys)
     here.connect("canvas", "token", {"address": BASE, "token": TOKEN})
     told = here.disconnect("canvas")
-    assert keys.held == {} and told["due"] == {"items": [], "undated": [], "standing": [], "sources": [], "repeats": [], "hidden": []} and told["connections"][0]["state"]["connected"] is False
+    assert keys.held == {} and told["due"] == {"items": [], "undated": [], "rest": [], "terms": [], "standing": [], "parts": [], "sources": [], "repeats": [], "hidden": []} and told["connections"][0]["state"]["connected"] is False
     assert json.loads((tmp_path / "connections.json").read_text(encoding="utf-8")) == {"version": 1, "connections": {}}
     assert here.disconnect("canvas") == told == here.disconnect("nothing known")
     assert made(tmp_path, School(), keys).listing()["connections"][0]["state"]["connected"] is False

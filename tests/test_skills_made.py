@@ -74,8 +74,8 @@ def test_words_that_look_like_its_settings_stay_words(tmp_path):
 
 
 def test_the_setting_start_on_it_uses_is_kept_through_a_copy(tmp_path):
-    asks = next(one for one in skills.load(shipped_only=True) if one.starts)
-    copy = skills.save({"name": f"{asks.name} (my copy)", "about": asks.about, "ask": asks.ask, "starts": True}, tmp_path)
+    asks = next(one for one in skills.load(shipped_only=True) if one.starts == "due")
+    copy = skills.save({"name": f"{asks.name} (my copy)", "about": asks.about, "ask": asks.ask, "starts": "due"}, tmp_path)
     assert copy["skill"]["starts"] == skills.STARTS_DUE and skills.read(tmp_path / copy["skill"]["id"]).starts == "due"
 
 

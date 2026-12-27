@@ -39,13 +39,19 @@ KINDS = ("canvas",)  # the kinds of site the helper reads
 MAX_MESSAGE = 64 * 1024 * 1024  # what a browser will send in one message
 MAX_REPLY = 900_000  # a browser takes at most 1 MB back
 MAX_COURSE_BYTES = 8 * 1024 * 1024
-MAX_COURSES = 40
+MAX_COURSES = 120  # with the courses of terms that are over, which come as a name, a term and a grade
 MAX_FILE_BYTES = 30 * 1024 * 1024
 MAX_ORDERED = 20
+PUT_TRIES, PUT_WAIT = 10, 0.2  # how often a file another program has open is tried again, and how long is waited between
 LOOK_SECONDS = 1.0  # how often Noir's orders are looked at
 SEEN_SECONDS = 20.0  # how often "the helper is there" is written again
 A_SITE = re.compile(r"^https://[a-z0-9](?:[a-z0-9.-]{0,251}[a-z0-9])?(?::\d{1,5})?$")
 A_NUMBER = re.compile(r"^\d{1,24}$")
+AN_ORDER = re.compile(r"^[0-9a-f]{32}$")
+ORDER_SECONDS = 120  # an order to look at a course, or to put an answer in a page, is good for this long
+MAX_FILL = 120_000  # characters of an answer put in a page
+HOWS = ("opened", "filled", "written", "other", "person", "timed", "signed_out", "no_box", "failed")  # how a filling went, in the helper's words
+MAX_FILLED = 20
 NOT_IN_A_NAME = re.compile(r'[<>:"/\\|?*\x00-\x1f]')
 
 
@@ -71,7 +77,23 @@ def write_whole(path: Path, text: str | bytes) -> None:
         draft.write_bytes(text)
     else:
         draft.write_text(text, encoding="utf-8")
-    os.replace(draft, path)
+    for turn in range(PUT_TRIES):
+        try:
+            os.replace(draft, path)
+            return
+        except PermissionError:  # another program is reading it just now (Noir itself, a virus scanner): it lets go in a moment
+            if turn + 1 == PUT_TRIES:
+                raise
+            time.sleep(PUT_WAIT)
+
+
+def lately(stamp, clock: str) -> bool:
+    """Whether an order was given in the last two minutes: one left over from before is never carried out."""
+    try:
+        given, at = (datetime.fromisoformat(str(one).replace("Z", "+00:00")) for one in (stamp, clock))
+    except ValueError:
+        return False
+    return -5 <= (at - given).total_seconds() <= ORDER_SECONDS
 
 
 def read_json(path: Path, otherwise):
@@ -80,6 +102,15 @@ def read_json(path: Path, otherwise):
     except (OSError, ValueError):
         return otherwise
     return told if isinstance(told, type(otherwise)) else otherwise
+
+
+def _with_what_it_had(course: dict, before: dict | None) -> dict:
+    """A course as it was just read, with what was read of it before in place of each list that couldn't be read this time."""
+    trouble = course.get("trouble") if isinstance(course.get("trouble"), dict) else {}
+    if not before or before.get("skipped") or course.get("skipped"):
+        return course
+    kept = {name: before[name] for name in ("groups", "modules", "tabs", "pages") if name in trouble and before.get(name)}
+    return {**course, **kept, **({"stale": True} if "groups" in kept else {})}
 
 
 class Host:
@@ -105,7 +136,24 @@ class Host:
                 if f"{one['course']}/{one['file']}" not in got:
                     files.append({"site": one["site"], "course": str(one["course"]), "file": str(one["file"])})
         read = asked.get("read")
-        return {"type": "orders", "read": read if isinstance(read, int) and not isinstance(read, bool) else 0, "files": files[:MAX_ORDERED]}
+        looks = [{"id": one["id"], "site": one["site"], "course": str(one["course"])} for one in (asked.get("looks") if isinstance(asked.get("looks"), list) else [])
+                 if isinstance(one, dict) and AN_ORDER.match(str(one.get("id", ""))) and A_SITE.match(str(one.get("site", ""))) and A_NUMBER.match(str(one.get("course", ""))) and lately(one.get("at"), self.clock())]
+        fill = self._fill(asked.get("fill"))
+        return {"type": "orders", "read": read if isinstance(read, int) and not isinstance(read, bool) else 0, "files": files[:MAX_ORDERED],
+                **({"typed": True} if asked.get("typed") is True else {}),  # whether to hand on what the user typed there, which they agreed to apart
+                **({"reads": False} if asked.get("reads") is False else {}),  # the site is read another way: the helper is there to put answers in, and reads nothing
+                **({"looks": looks[-MAX_ORDERED:]} if looks else {}), **({"fill": fill} if fill else {})}
+
+    def _fill(self, one) -> dict | None:
+        """One answer to put in one hand-in page, on the user's press in Noir: by the site's own numbers, for the person Noir reads as. Told
+        once: from when the helper says it opened the page, it is no longer an order."""
+        if not isinstance(one, dict) or not AN_ORDER.match(str(one.get("id", ""))) or not A_SITE.match(str(one.get("site", ""))) or not lately(one.get("at"), self.clock()):
+            return None
+        if not all(A_NUMBER.match(str(one.get(name, ""))) for name in ("course", "assignment", "user")) or not isinstance(one.get("html"), str) or not 0 < len(one["html"]) <= MAX_FILL:
+            return None
+        if one["id"] in read_json(self.folder / "filled.json", {}):
+            return None
+        return {**{name: str(one[name]) for name in ("id", "site", "course", "assignment", "user", "html")}, "title": str(one.get("title", ""))[:300], "says": str(one.get("says", ""))[:40]}
 
     def tell_orders(self, always: bool = False) -> None:
         orders = self.orders()
@@ -148,10 +196,32 @@ class Host:
             self._finish(message)
         elif kind == "file":
             self._file(message)
+        elif kind == "look":
+            self._look(message)
+        elif kind == "filled" and AN_ORDER.match(str(message.get("id", ""))) and message.get("how") in HOWS:
+            told = {**read_json(self.folder / "filled.json", {}), message["id"]: {"how": message["how"], "at": self.clock()}}
+            write_whole(self.folder / "filled.json", json.dumps(dict(list(told.items())[-MAX_FILLED:])))
+
+    def _look(self, message: dict) -> None:
+        """One course's work looked at again, between two readings: what it lists now takes the place of what was kept of it, and
+        nothing else of the reading changes."""
+        site, course, groups = str(message.get("site", "")), str(message.get("course", "")), message.get("groups")
+        if not A_SITE.match(site) or not A_NUMBER.match(course) or not isinstance(groups, list) or len(json.dumps(groups)) > MAX_COURSE_BYTES:
+            return
+        where = self.folder / "sites" / site_dir(site) / "read.json"
+        kept = read_json(where, {})
+        mine = next((one for one in kept.get("courses", []) if isinstance(one, dict) and str(one.get("id")) == course), None)
+        if mine is None:
+            return
+        mine.update(groups=[one for one in groups if isinstance(one, dict)], read=self.clock())
+        if A_NUMBER.match(str(message.get("me", ""))):
+            kept["me"] = str(message["me"])
+        write_whole(where, json.dumps(kept))
 
     def _finish(self, message: dict) -> None:
         """A reading is whole: kept in place of the one before. A course Canvas still lists that couldn't be read this
-        time keeps what was read of it before, with when that was."""
+        time keeps what was read of it before, with when that was; so does each of its lists. Until 26 December 2026 a
+        course whose list of assignments failed once was kept with no work at all, and lost what the user had said of it."""
         site, kind = str(message.get("site", "")), message.get("kind")
         if not A_SITE.match(site) or kind not in KINDS:
             return
@@ -159,9 +229,12 @@ class Host:
         where = self.folder / "sites" / site_dir(site) / "read.json"
         before = {str(course.get("id")): course for course in read_json(where, {}).get("courses", []) if isinstance(course, dict)}
         listed = [str(one) for one in message.get("listed") if A_NUMBER.match(str(one))][:MAX_COURSES] if isinstance(message.get("listed"), list) else list(read)
-        courses = [read[one] if one in read else {**before[one], "stale": True} for one in listed if one in read or one in before]
+        if message.get("partly") is True:  # the site didn't say which courses are over: one that was there and isn't named now may be one of them
+            listed += [one for one in before if one not in listed][:max(0, MAX_COURSES - len(listed))]
+        courses = [_with_what_it_had(read[one], before.get(one)) if one in read else {**before[one], "stale": True} for one in listed if one in read or one in before]
         report = [one for one in message.get("report") if isinstance(one, dict)][:300] if isinstance(message.get("report"), list) else []
-        write_whole(where, json.dumps({"version": 1, "site": site, "kind": kind, "read": self.clock(), "helper": self.status.get("version", ""), "courses": courses, "report": report}))
+        write_whole(where, json.dumps({"version": 1, "site": site, "kind": kind, "read": self.clock(), "helper": self.status.get("version", ""), "courses": courses, "report": report,
+                                       **({"me": str(message["me"])} if A_NUMBER.match(str(message.get("me", ""))) else {})}))  # who the site said was asking, by its number: an answer is only ever put in that person's page
         self.send({"type": "kept", "site": site, "courses": len(courses)})
 
     def _file(self, message: dict) -> None:
@@ -182,8 +255,11 @@ class Host:
             else:
                 name = safe_name(message.get("name"))
                 kept = Path("files") / course / f"{ident}-{name}"
-                write_whole(base / kept, raw)
-                index[f"{course}/{ident}"] = {"name": name, "path": kept.as_posix(), "size": len(raw), "type": str(message.get("mime", ""))[:100], "got": self.clock()}
+                try:
+                    write_whole(base / kept, raw)
+                    index[f"{course}/{ident}"] = {"name": name, "path": kept.as_posix(), "size": len(raw), "type": str(message.get("mime", ""))[:100], "got": self.clock()}
+                except OSError:  # said, or it would be fetched again every few seconds, and shown at the site as opened each time
+                    index[f"{course}/{ident}"] = {"failed": "Noir couldn't keep it on this computer. Your disk may be full.", "when": self.clock()}
         write_whole(base / "files.json", json.dumps(index))
         self.send({"type": "kept", "site": site, "file": ident})
 

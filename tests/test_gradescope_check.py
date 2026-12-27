@@ -28,7 +28,7 @@ import requests
 from keyring.backend import KeyringBackend
 
 import concierge.connections as connections
-from concierge.connections import (AGREE_FIRST, CATALOG, CHECK_SECONDS, KEY_STORE, NO_STORE, NO_WINDOW, NOBODY_CAME, NOT_KNOWN, NOT_TAKEN, PART_CHARS, PARTS, Connections,
+from concierge.connections import (AGREE_FIRST, CATALOG, CHECK_SECONDS, KEPT_GONE_DAYS, KEY_STORE, NO_STORE, NO_WINDOW, NOBODY_CAME, NOT_KNOWN, NOT_TAKEN, PART_CHARS, PARTS, Connections,
                                    MemoryKeys, PasswordStore, gradescope)
 from concierge.connections.shape import HANDED_IN, NOT_HANDED_IN, NOTHING, ConnectionProblem, Reach, SignedOut, TurnedAway, item, moment
 
@@ -149,7 +149,8 @@ def test_the_way_says_what_the_code_does_before_anything_opens():
     assert way.window and way.signs_in and way.holds == ("session",) and way.states and way.due and way.news and not way.gives and place.beside
     said = " ".join(text for _, text in way.consent.told)
     assert "name, due date, whether it's handed in, and its score once a grade is posted" in said and "never the password" in said and "password store" in said
-    assert "never opens your submissions or changes anything" in said and "scores it reads stay on this computer" in said and "prove you're human" in said and "doesn't try to get past it" in said
+    assert "brings in the PDF an instructor attached to work you haven't handed in" in said and "never opens an assignment or a submission, or changes anything" in said
+    assert "What it reads stays on this computer" in said and "prove you're human" in said and "doesn't try to get past it" in said
     assert f"every {CHECK_SECONDS // 3600} hours" in said and "Never while it is closed" in said
     assert way.consent.warning == "Gradescope's terms don't allow reading its pages with a program. Other student tools do it, but it's your account, so the choice is yours."
     assert way.consent.agree == "I understand, and I want Noir to check for me" and way.consent.go == "Open Gradescope's sign-in"
@@ -160,7 +161,8 @@ def test_the_way_says_what_the_code_does_before_anything_opens():
 def test_the_check_says_what_it_is_and_only_ever_asks():
     text = Path(gradescope.__file__).read_text(encoding="utf-8")
     assert "NoirAgents" in gradescope.USER_AGENT and not re.search(r"mozilla|chrome|safari|gecko|webkit", gradescope.USER_AGENT, re.I)  # never a browser's name
-    assert re.findall(r"requests\.(\w+)\(", text) == ["get"]  # every request a GET: nothing is posted, put or deleted
+    assert set(re.findall(r"requests\.(\w+)\(", text)) == {"get"}  # every request a GET: nothing is posted, put or deleted
+    assert text.count("requests.get(") == text.count("allow_redirects=False")  # and none is ever sent on by itself
     assert "allow_redirects=False" in text and not re.search(r"\bpassword\b.*=|session\[password\]", text.split('"""', 2)[2])  # no password is ever handled here
 
 
@@ -856,6 +858,9 @@ def test_a_tick_on_a_checked_thing_is_kept_and_goes_when_gradescope_no_longer_li
     home.site.pages["/courses/101"] = course_page(*BIO[1:])
     home.later()
     home.here.check()
+    assert "gradescope:bio201:lab report 3" in json.loads(home.on_disk())["marks"]["done"]  # one check without it is no reason to forget the tick
+    home.later(24 * (KEPT_GONE_DAYS + 1))
+    home.here.check()
     assert "marks" not in json.loads(home.on_disk()) or json.loads(home.on_disk())["marks"]["done"] == {}
 
 
@@ -1051,16 +1056,20 @@ def test_a_practice_run_signs_in_at_once_to_a_made_up_gradescope_and_keeps_nothi
     here = Connections(practice=True)
     assert here.connect("gradescope", "check", {}) == {"ok": False, "why": AGREE_FIRST}  # agreed to first, in a practice run too
     done = here.connect("gradescope", "check", {"agreed": True})
-    assert done["ok"] is True and done["found"] == "2 courses" and "waiting" not in done
+    assert done["ok"] is True and done["found"] == "3 courses" and "waiting" not in done
     state = next(one for one in done["listing"]["connections"] if one["key"] == "gradescope")["state"]
-    assert state["connected"] is True and [course["name"] for course in state["courses"]] == ["BIO 201", "MATH 240"] and state["count"] == 6
+    assert state["connected"] is True and [course["name"] for course in state["courses"]] == ["BIO 201", "MATH 240", "CHEM 142"] and state["count"] == 9  # what it lists with a date: the exams with none are told apart
+    # The course of the term before is kept under its term, off this term's lists (23 December 2026).
+    due = done["listing"]["due"]
+    assert [(term["current"], term["past"]) for term in due["terms"]] == [(True, False), (False, True)] and "CHEM 142" not in {one["course"] for one in [*due["items"], *due["undated"]]}
+    assert {one["title"] for one in due["rest"] if one.get("past")} == {"Problem set 6", "Lab safety quiz", "Extra credit reflection", "Final"}
     assert list(tmp_path.iterdir()) == [] and isinstance(here._keys, MemoryKeys)
     assert {one["state"] for one in done["listing"]["due"]["items"]} == {HANDED_IN, NOT_HANDED_IN}
     # A made-up grade and a made-up exam with no date, so a practice run shows both. Only a practice run tells a grade as
     # just posted at its first read: it is there to show what one looks like (a real place's first read tells none).
     graded = [one for one in done["listing"]["due"]["items"] if one.get("graded")]
     assert [one["title"] for one in graded] == ["Problem set 8"] and graded[0]["posted"].startswith("20")
-    assert [(one["title"], one["due"], one["sort"], one.get("graded"), one["posted"] == graded[0]["posted"]) for one in done["listing"]["due"]["undated"]] == [("Midterm 1", "", "exam", True, True)]
+    assert [(one["title"], one["due"], one["sort"], one.get("graded"), one["posted"] == graded[0]["posted"]) for one in done["listing"]["due"]["undated"]] == [("Midterm 1", "", "exam", True, True)] * 2 + [("Midterm 2", "", "exam", True, True)]  # one course's, then the other's two
 
 
 def test_the_apps_side_never_hands_the_page_the_sign_ins_address(tmp_path):
@@ -1692,7 +1701,12 @@ def test_a_course_whose_assignments_were_all_taken_down_lists_none(tmp_path):
     home.here.check()
     math = next(one for one in home.card()["courses"] if one["id"] == "102")
     assert math["unread"] is False and math["count"] == 0 and [one["title"] for one in home.due() if one.get("own") == "102"] == []
-    assert "gradescope:math240:problem set 9" not in json.loads(home.on_disk()).get("marks", {}).get("done", {})
+    home.site.pages["/courses/102"] = course_page(row("Problem set 9", stamp(9)))  # put up again a week later under the same name, for another day: another thing, and not done
+    with_counts(home.site, c102=1)
+    home.later()
+    home.here.check()
+    back = next(one for one in home.due() if one["title"] == "Problem set 9")
+    assert not back.get("ticked") and "gradescope:math240:problem set 9" not in json.loads(home.on_disk()).get("marks", {}).get("done", {})
 
 
 def test_ticks_on_every_course_stay_when_the_lists_are_pasted_one_course_after_another(tmp_path):

@@ -144,7 +144,8 @@ def test_once_signed_in_the_page_is_told_and_the_card_says_when_it_checked_and_w
     for card in (played["offered"]["signedIn"]["card"], played["checked"]["card"]):
         assert card["status"] == ["status go", "Checking for you"] and card["buttons"] == CHECKED and card["quiet"] == [] and card["notices"] == []
         assert card["facts"] == [["Connected by", "Check it for me · www.gradescope.com"], ["Noir reads", WAY.reads], ["Leaves this computer", PLACE.leaves],
-                                 ["Last checked", f"{clock(NOW)} · next check about {clock(NOW + timedelta(seconds=CHECK_SECONDS))} · 2 courses, 6 assignments"]]
+                                 ["Last checked", f"{clock(NOW)} · next check about {clock(NOW + timedelta(seconds=CHECK_SECONDS))} · 2 courses, 6 assignments"],
+                                 ["PDFs brought in", "None yet. Noir brings one in when work you still have to hand in has one."]]
     assert played["checked"]["atOpen"] == [["connections"], ["check_connections"]]  # as the window opens nobody asked: a place left alone stays so
     assert played["checked"]["canvas"] == ["Read again", "Change", "Disconnect"]  # the card of a place with one way is as it was
 
@@ -189,7 +190,7 @@ def test_what_was_first_listed_since_yesterday_is_said_first_on_home_and_marked_
         (one,) = new
         assert one["tags"] == [["due-tag new", "New"], ["due-tag", "Not handed in"], ["due-tag from", "Gradescope"]]  # New comes first
         assert one["sub"].startswith(course) and one["sub"].endswith(f" · first seen today {seen}")
-        assert one["tick"] == ["false", "Mark it done, in Noir only"] and one["buttons"] == ["Start on it", "Open"]
+        assert one["tick"] == ["false", "Mark it done, in Noir only"] and one["buttons"] == ["Start on it", "Open", "Ignore"]
     assert told["course"]["title"] == "Due in Math for engineers" and {one["title"] for one in told["course"]["rows"]} >= {"Problem set 9", "Problem set 12"}  # under the user's own course
     assert told["opened"] == [["open_link", f"{BASE}/courses/102"]]  # its course's own page: never a submission
 

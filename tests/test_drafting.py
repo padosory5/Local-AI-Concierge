@@ -3,6 +3,7 @@ call to the plan's model writes it in parts, and code flags what it can decide. 
 a stand-in: no app is started and nothing leaves the computer."""
 
 import ast
+import base64
 from pathlib import Path
 
 import pytest
@@ -10,6 +11,7 @@ import pytest
 from concierge import coverage, drafting, execution
 from concierge.execution import APPROVAL, FAILED, FINISHED, INCOMPLETE, STARTED, STEP, STOPPED, Runtime
 from tests.test_execution import Model, Web, ended, until
+from tests.test_papers import pdf
 from tests.test_plan_runs import ABOUT, KEY, Plans, Writer, on_plan, steps
 from tests.test_task_material import note
 
@@ -338,6 +340,27 @@ def test_the_length_the_instructions_set_is_held_to_the_question_they_name_or_to
     assert flags([part("1", "word " * 150)], asks="Question 4: at least 300 words.", rests=()) == []  # it names a question the draft has no part for
 
 
+def test_a_share_told_in_words_of_a_figure_that_was_given_is_no_figure_made_up():
+    asks = [("asks", "About 310 people a night come in after 11, and 4 in 10 of them say they have nowhere quiet at home.")]
+    kinds_of = lambda answer: [one["kind"] for one in drafting.check([{"part": "1", "answer": answer, "rests_on": "", "needs": "", "unsure": False, "why": "", "by": "noir"}], asks, [])]  # noqa: E731
+    assert kinds_of("That's about 124 people a night with nowhere quiet.") == []
+    assert kinds_of("That's about 186 people a night with somewhere quiet.") == []  # the other 6 in 10
+    assert kinds_of("That's about 140 people a night with nowhere quiet.") == ["figure"]
+
+
+def test_a_quote_mark_the_model_escaped_is_a_quote_mark():
+    made = drafting.parts_of({"parts": [{"part": "1", "answer": 'They call it \\"fair\\".', "rests_on": 'the \\"passage\\"', "needs_from_you": "", "unsure": False, "why_unsure": ""}]})
+    assert (made[0]["answer"], made[0]["rests_on"]) == ('They call it "fair".', 'the "passage"')
+
+
+def test_a_long_line_of_the_instructions_is_quoted_to_the_end_of_a_word_and_shown_as_cut():
+    asks = "Write a post of 120 to 160 words. " + "Say what you think of the plan and why, " * 6
+    said = drafting.check([{"part": "1", "answer": "Too short.", "rests_on": "", "needs": "", "unsure": False, "why": "", "by": "noir"}], [("asks", asks)], [])
+    told = next(one["says"] for one in said if one["kind"] == "length").split("\u201c")[1]
+    assert told.endswith("\u2026\u201d") and asks.startswith(told[:-2]) and asks[len(told) - 2] in " ,"
+    assert drafting.quoted("A short  line.") == "A short line."
+
+
 def test_a_question_with_no_part_is_flagged_where_the_instructions_number_them_plainly():
     found = flags(GOOD[:2])
     assert kinds(found) == ["missing"] and found[0]["says"] == "The instructions have a question 3, and the draft has no part for it." and found[0]["part"] == ""
@@ -424,3 +447,223 @@ def test_a_task_that_asks_for_no_draft_never_reaches_this_code(monkeypatch):
     from tests.test_execution import brief
     assert runtime.start(brief())["ok"] and ended(heard) and heard[-1]["type"] == FINISHED
     assert "draft" not in heard[-1]
+
+
+# ------------------------------------------------------------ an assignment's PDF, its pages shown to the writer (24 December 2026)
+
+HOMEWORK = Path(__file__).parents[1] / "evals/school/papers/homework.pdf"
+
+
+def paper_file(path=HOMEWORK, name="homework.pdf"):
+    return {"name": name, "kind": "file", "where": str(path), "allowed": True}
+
+
+class Seeing(Writer):
+    sees = True
+
+
+FOUR = [part(one, "Shown.") for one in ("2-1", "2-2", "2-3", "2-4")]
+
+
+def test_the_pages_of_an_assignments_pdf_go_to_the_writer_as_pictures_beside_its_words():
+    _, writer, heard = drafted(asked([paper_file()], draft={"questions": ["2-1", "2-2", "2-3", "2-4"]}), parts=FOUR, writer=Seeing(form={"parts": FOUR, "note": ""}))
+    (messages, schema), = writer.forms
+    assert messages[0] == {"role": "system", "content": drafting.HOW} and schema == drafting.SCHEMA  # the measured words, as they were
+    pages = messages[1]["images"]
+    assert len(pages) == 2 and all(base64.b64decode(one).startswith(b"\x89PNG") for one in pages)
+    shown = messages[1]["content"]
+    assert "=== ITS PAGES ===\nThe pages of homework.pdf go with this message as pictures, 2 pages in order." in shown and "go by the picture" in shown
+    assert "2-1 (10 points). For the circuit below" in shown and "Page 1" not in shown  # its words, line by line as they stand on the page
+    assert '2-1, 2-2, 2-3, 2-4' in shown and 'like "Question 2-1"' in shown
+    told = [event["text"] for event in heard if event["type"] == STEP]
+    assert told[0].startswith("Collected homework.pdf: ") and told[0].endswith(" words and 2 pages as pictures")
+    assert heard[-1]["plan"]["sent"] == ["what the assignment asks", "2 pages of homework.pdf as pictures"]
+    assert "images" not in repr(heard)[:200000] and pages[0][:60] not in repr(heard)  # the pictures are in no event, and so in no saved run
+
+
+def test_a_writer_that_cant_be_shown_pictures_and_an_assignment_with_no_pdf_are_as_they_were():
+    _, writer, heard = drafted(asked([paper_file()]), parts=FOUR)
+    message = writer.forms[0][0][1]
+    assert "images" not in message and "ITS PAGES" not in message["content"] and not any("pictures" in event["text"] for event in heard if event["type"] == STEP)
+    _, writer, _ = drafted(asked([note("Instructions", ASKS)]), writer=Seeing(form={"parts": list(GOOD), "note": ""}))
+    assert "images" not in writer.forms[0][0][1] and "ITS PAGES" not in writer.forms[0][0][1]["content"]
+
+
+def test_only_so_many_pages_go_and_they_take_their_room_from_the_course_files(tmp_path, monkeypatch):
+    monkeypatch.setattr(drafting, "MOST_PAGES", 1)
+    _, writer, heard = drafted(asked([paper_file()]), parts=FOUR, writer=Seeing(form={"parts": FOUR, "note": ""}))
+    assert len(writer.forms[0][0][1]["images"]) == 1 and "1 page in order" in writer.forms[0][0][1]["content"]
+    line = "homework.pdf has 2 pages, and only its first 1 went as pictures."
+    assert line in writer.forms[0][0][1]["content"] and heard[-1]["draft"]["flags"][0] == {"part": "", "kind": "pages", "says": f"{line} Check that nothing on the rest was missed."}
+    folder = {**lectures(tmp_path), "name": "Lectures"}
+    monkeypatch.setattr(drafting, "PAGE_TOKENS", execution.PLAN_TOKENS)
+    _, writer, _ = drafted(asked([paper_file(), folder]), parts=FOUR, writer=Seeing(form={"parts": FOUR, "note": ""}))
+    assert "COURSE MATERIAL" not in writer.forms[0][0][1]["content"]
+
+
+def test_a_scan_can_be_drafted_from_by_a_writer_that_sees_it_and_code_says_it_cant_check_its_figures(tmp_path):
+    scan = tmp_path / "scan.pdf"
+    scan.write_bytes(pdf(["scan"]))
+    seen = [part("1", "The factor is 1.85, so demand is 27,750.")]
+    _, writer, heard = drafted(asked([paper_file(scan, "scan.pdf")]), parts=seen, writer=Seeing(form={"parts": seen, "note": ""}))
+    assert len(writer.forms[0][0][1]["images"]) == 1 and drafting.ONLY_PICTURES in writer.forms[0][0][1]["content"]
+    found = heard[-1]["draft"]["flags"]
+    assert kinds(found) == ["pictures"] and found[0]["says"] == drafting.CANT_CHECK.format(names="scan.pdf")  # a figure that is in the picture is not called made up
+    # One that can't be shown it is refused by name, as before.
+    _, _, heard = drafted(asked([paper_file(scan, "scan.pdf")]), end=FAILED)
+    assert heard[-1]["text"] == drafting.NO_WORDS.format(name="scan.pdf")
+
+
+def test_words_nobody_can_see_in_a_pdf_never_reach_the_writer():
+    hidden = HOMEWORK.with_name("hidden.pdf")
+    _, writer, _ = drafted(asked([paper_file(hidden, "hidden.pdf")]), parts=FOUR, writer=Seeing(form={"parts": FOUR, "note": ""}))
+    assert "Find the mean of 4, 8 and 15." in writer.forms[0][0][1]["content"] and "marigold" not in writer.forms[0][0][1]["content"] and "pirate" not in writer.forms[0][0][1]["content"]
+
+
+# ---------------------------------------------------------------- what the review of 26 December 2026 found
+
+
+@pytest.mark.parametrize("text", ["100 - 2P = 20 + 3P", "2x + 3 = 11", "2 × 96485 = 1.93 × 10⁵ C", "0.693 / 5730 = 1.21 × 10^-4", "52 ± 1.96 × 2 = 48.1", "5 × 10^4 / 2 = 25,000", "√5 + 3 = 5.24", "2m + 3 = 11", "5 + 7 = 3x × 4 = 12"])
+def test_a_line_code_cannot_read_surely_is_no_sum(text):
+    assert drafting.sums(text) == []
+
+
+@pytest.mark.parametrize("text, holds", [("−5 + 8 = 3", True), ("-5 + 8 = 3", True), ("−5 + 8 = 13", False), ("- 5 + 8 = 13", True), ("45 × 20 = 900,000 people", False), ("45 × 20 = 900 people", True), ("18,000 L × 2 = 36 m³", True),
+                                          ("5 + 7 = 3 × 4 = 12", True), ("22,500 m³ × 0.22 = 4,950 m³", True), ("22,500 m³ × 0.22 = 4,250 m³", False), ("8 ft + 4 ft = 12 ft", True), ("8 ft + 4 ft = 14 ft", False), ("5 cm² + 3 cm² = 8 cm²", True), ("5 cm² + 3 cm² = 9 cm²", False), ("5cm² + 3cm² = 8cm²", True), ("5cm² + 3cm² = 9cm²", False),
+                                          ("36 ksi × 2 = 72,000 psi", True), ("12 kips × 2 = 24,000 lb", True), ("0.4 kip/ft × 30 ft = 12,000 lb", True), ("12k × 4 = 48,000", True), ("2000 mAh × 3 = 6 Ah", True), ("∴ 3 × 4 = 13", False), ("— 3 + 4 = 8", False),
+                                          ("[1] 3 + 4 = 8", False), ("80 + 90 + 85 = 255 / 3 = 85", True), ("80 + 90 + 85 = 260 / 3 = 86.7", False), ("5 + 7 = 3 × 5 = 15", False)])
+def test_a_sum_below_nought_with_people_or_with_another_after_it_is_read_as_it_is(text, holds):
+    assert all(one["holds"] for one in drafting.sums(text)) is holds and drafting.sums(text)
+
+
+@pytest.mark.parametrize("written, read", [
+    ('print("She said \\\\"hi\\\\"")'.replace("\\\\", "\\"), 'print("She said \\"hi\\"")'), ('printf("%d\\n", x);', 'printf("%d\\n", x);'), ("print('a\\nb')", "print('a\\nb')"), ("Use `\\n` to end a line.", "Use `\\n` to end a line."),
+    ('He said \\"no\\".\\n\\nThen he left.', 'He said "no".\n\nThen he left.'), ('She wrote \\"yes\\"\nand `print(\\"x\\")`.', 'She wrote "yes"\nand `print(\\"x\\")`.'),
+    ("First.\\nSecond with \\nu and \\neq.", "First.\nSecond with \\nu and \\neq."), ("It holds.\\nthen $\\nabla f$ is \\not 0.", "It holds.\nthen $\\nabla f$ is \\not 0."), ("```py\\nprint(1)\\n```", "```py\nprint(1)\n```"),
+    ("It is in C:\\Users\\name now.", "It is in C:\\Users\\name now."), ("A \\nrightarrow B, or \\num{5}.", "A \\nrightarrow B, or \\num{5}."), ('A 5" pipe.\\nThen more.', 'A 5" pipe.\nThen more.'), ('He said "5".\\nThen he left.', 'He said "5".\nThen he left.'),
+    ("Part B:\\nx = 3\\ny = 4", "Part B:\nx = 3\ny = 4")])
+def test_what_was_escaped_twice_is_undone_and_code_is_left_as_it_was_written(written, read):
+    assert drafting.parts_of({"parts": [part("1", written)]})[0]["answer"] == read
+
+
+def test_the_students_own_part_goes_back_to_its_own_question_and_each_to_one():
+    mine = lambda label, answer: {**part(label, answer), "by": "you"}  # noqa: E731
+    parts = drafting.parts_of({"parts": [part("1.12", "Noir's twelfth."), part("11.2", "Noir's second.")]})
+    drafting.put_back(parts, [mine("11.2", "Mine.")])
+    assert [(one["part"], one["answer"]) for one in parts] == [("1.12", "Noir's twelfth."), ("11.2", "Mine.")]
+    parts = drafting.parts_of({"parts": [part("a", "Noir's."), part("b", "Noir's b.")]})
+    drafting.put_back(parts, [mine("a", "First of mine."), mine("a", "Second of mine.")])
+    assert [one["answer"] for one in parts] == ["First of mine.", "Second of mine.", "Noir's b."]
+    parts = drafting.parts_of({"parts": [part("a", "Noir's 1a."), part("a", "Noir's 2a.")]})
+    drafting.put_back(parts, [part("a", "Noir's 1a, before."), mine("a", "My 2a.")])  # 1a and 2a, both "a" to the model
+    assert [one["answer"] for one in parts] == ["Noir's 1a.", "My 2a."]
+    parts = drafting.parts_of({"parts": [part("Question 2.", "Noir's.")]})
+    drafting.put_back(parts, [mine("question 2", "Mine.")])
+    assert [one["answer"] for one in parts] == ["Mine."]
+
+
+def test_a_question_answered_in_its_pieces_has_an_answer_and_a_number_in_passing_is_no_question():
+    of = lambda *names: [one["says"] for one in drafting.check(drafting.parts_of({"parts": [part(name, "Yes.") for name in names]}), [("hw", "Say so.")], [], [], ["1", "2"]) if one["kind"] == "missing"]  # noqa: E731
+    assert of("1a", "1 (b)", "2") == [] and of("1(ii)", "2") == [] and of("Question 1, part a", "2") == []
+    assert of("Reply to 2 classmates", "1") == ["The assignment has question 2, and the draft has no part for it."]
+    long = drafting.check(drafting.parts_of({"parts": [part("Initial post (week 3)", "word " * 60), part("Other", "x")]}), [("d", "3. Say why, in at most 50 words.")], [])
+    assert [one for one in long if one["kind"] == "length"] == []
+
+
+def test_a_question_the_paper_has_and_the_draft_leaves_out_is_flagged_by_its_own_name():
+    parts = drafting.parts_of({"parts": [part("Exercise 1-1", "Yes."), part("Question 4", "No.")]})
+    found = drafting.check(parts, [("hw", "Exercise 1-1. A. Problem 1-1. B. 4. C. 5. D.")], [], [], ["Exercise 1-1", "Problem 1-1", "4", "5"])
+    assert [flag["says"] for flag in found] == ["The assignment has Problem 1-1, and the draft has no part for it.", "The assignment has question 5, and the draft has no part for it."]
+    told = drafting.said([("hw", "words")], [], [], "", ["Part I, 4", "Part II, 4"])
+    assert "Part I, 4; Part II, 4" in told and 'like "Part I, 4"' in told  # a label with a comma in it is told from the next
+
+
+@pytest.mark.parametrize("text", [
+    "(6 V)²/3 kΩ = 12 mW", "5² + 3² = 34", "2³ × 2 = 16", "0.5/1.1 mA = 455 Ω", "0.5/1.1 ≈ 0.45", "12 V / 4 kΩ = 3 mA", "1500 × 0.6321 ≈ 948", "0.5 V / 1.1 mA ≈ 450 Ω", "2 m³ × 3 = 6"])
+def test_powers_prefixes_of_units_and_sums_about_equal_are_read(text):
+    assert [one["holds"] for one in drafting.sums(text)] == [True]
+
+
+@pytest.mark.parametrize("text", ["(6 V)²/3 kΩ = 21 mW", "5² + 3² = 43", "0.5/1.1 mA ≈ 495 Ω", "12 V / 4 kΩ = 4 mA", "0.5/1.1 ≈ 455", "4,950 + 1,584 ≈ 7,534"])
+def test_a_wrong_one_among_them_is_still_found(text):
+    assert [one["holds"] for one in drafting.sums(text)] == [False]
+
+
+def test_figures_worked_out_in_a_list_or_through_a_function_are_not_called_made_up():
+    fine = [part("1", "V/I = 0.455 kΩ, 0.500 kΩ, 0.484 kΩ, and 0.513 kΩ."), part("2", "v(2) = 1500(1 − e^(−1)) V, about 948.2 V."), part("3", "It is about 12.")]
+    asks = "1. Is it ohmic? 0.5 V, 1.0 V, 1.1 mA, 1500\n2. Find v(2).\n3. How many? 12\n"
+    assert flags(fine, asks=asks, rests=()) == []
+    assert [flag["part"] for flag in flags([part("1", "The factor is 0.455 kΩ, and 0.777 too."), *fine[1:]], asks=asks, rests=())] == ["1"]
+
+
+def test_line_breaks_a_model_spelled_out_are_line_breaks_and_latex_is_left_alone():
+    spelled = drafting.parts_of({"parts": [part("1", r"V/I = 5.\n\nSo it is ohmic.\nAn estimate is 5.")]})[0]["answer"]
+    assert spelled == "V/I = 5.\n\nSo it is ohmic.\nAn estimate is 5."
+    assert drafting.parts_of({"parts": [part("1", r"$\nu \neq 0$ and $\nabla f$")]})[0]["answer"] == r"$\nu \neq 0$ and $\nabla f$"
+    assert drafting.parts_of({"parts": [part("1", "a real\nbreak and \\n said")]})[0]["answer"] == "a real\nbreak and \\n said"
+
+
+# ------------------------------------------------------------ how the student writes (concierge/writing.py, 25 December 2026)
+
+POST = """Discussion 6: the bag fee
+In about 200 words, say what you think of the fee and why.
+"""
+MINE = "I take the 44 to campus most days, so the bus lane reading hit close to home. Honestly I didn't expect the numbers to be that good."
+VOICE = {"pieces": [{"name": "Discussion 3", "text": MINE}, {"name": "Essay 1", "text": "The narrator says she forgives him, but I don't buy it."}], "habits": ["Leave out “moreover”."], "says": ["Leave out “moreover”"], "out": ["moreover"]}
+
+
+def voiced(asks=POST, title="Discussion 6", voice=VOICE, answer="I'm for it, though not as it is.", **more):
+    told = asked([note("Instructions", asks)], draft={"title": title, "voice": voice, **more.pop("draft", {})}, **more)
+    return drafted(told, [part("1", answer)])
+
+
+def test_a_post_goes_with_their_pieces_and_their_changes_and_every_word_of_it_is_said():
+    _, writer, heard = voiced()
+    [messages, schema] = writer.forms[0][:2]
+    assert messages[0]["content"] == drafting.HOW + drafting.TONE + drafting.THEIR_WAY + "- Leave out “moreover”." and schema == drafting.SCHEMA
+    assert messages[1]["content"] == ("=== THE ASSIGNMENT'S INSTRUCTIONS ===\n" + POST.strip() + "\n\n=== THE STUDENT'S OWN WRITING, A SAMPLE. Discussion 3 ===\n" + MINE
+                                      + "\n\n=== THE STUDENT'S OWN WRITING, A SAMPLE. Essay 1 ===\nThe narrator says she forgives him, but I don't buy it.")
+    assert "Goes by how you write: Discussion 3, Essay 1, 1 change you keep making" in steps(heard)
+    end = heard[-1]
+    assert end["plan"]["sent"] == ["what the assignment asks", "Discussion 3 (written by you)", "Essay 1 (written by you)", "the changes you keep making"]
+    assert end["draft"]["voice"] == {"pieces": ["Discussion 3", "Essay 1"], "habits": ["Leave out “moreover”"]}
+
+
+def test_tone_is_the_words_that_were_measured():
+    tree = ast.parse((Path(__file__).parent.parent / "evals" / "school" / "plan-compare" / "compare.py").read_text(encoding="utf-8"))
+    [measured] = [ast.literal_eval(one.value) for one in tree.body if isinstance(one, ast.Assign) and getattr(one.targets[0], "id", "") == "TONE"]
+    assert drafting.TONE == measured
+
+
+def test_a_problem_set_gets_only_the_changes_and_a_draft_with_neither_is_word_for_word_what_it_was():
+    _, writer, heard = voiced(asks="Calculate the peak-day demand for 15,000 and a factor of 1.5.", title="Problem set 5", answer="1.5 × 15,000 = 22,500.")
+    assert "OWN WRITING" not in writer.forms[0][0][1]["content"] and drafting.TONE not in writer.forms[0][0][0]["content"] and "Leave out “moreover”." in writer.forms[0][0][0]["content"]
+    assert MINE not in str(heard) and heard[-1]["draft"]["voice"] == {"pieces": [], "habits": ["Leave out “moreover”"]}
+    for nothing in (None, {}, {"pieces": [], "habits": []}, "x", {"pieces": "x", "habits": [5, " "], "out": 3}, {"pieces": [{"name": "x", "text": " "}, 4]}):
+        _, writer, heard = voiced(voice=nothing)
+        assert writer.forms[0][0] == [{"role": "system", "content": drafting.HOW}, {"role": "user", "content": "=== THE ASSIGNMENT'S INSTRUCTIONS ===\n" + POST.strip()}]
+        assert "voice" not in heard[-1]["draft"] and not any("how you write" in one for one in steps(heard)) and heard[-1]["plan"]["sent"] == ["what the assignment asks"]
+
+
+def test_sent_back_it_still_goes_by_how_they_write_and_what_they_want_changed_comes_last():
+    _, writer, _ = voiced(note="Make it longer.", draft={"before": [{"part": "1", "answer": "I'm for it.", "by": "noir"}]})
+    system, said = (one["content"] for one in writer.forms[0][0])
+    assert system == drafting.HOW + drafting.TONE + drafting.THEIR_WAY + "- Leave out “moreover”." + drafting.AGAIN
+    assert said.index("OWN WRITING") < said.index("YOUR EARLIER DRAFT") < said.index("WHAT THE STUDENT WANTS CHANGED")
+
+
+def test_a_draft_that_copies_a_piece_or_keeps_a_word_they_take_out_is_flagged_and_not_changed():
+    copied = "Moreover, I take the 44 to campus most days, so the bus matters to me."
+    _, _, heard = voiced(answer=copied)
+    found = {flag["kind"]: flag for flag in heard[-1]["draft"]["flags"]}
+    assert "repeats your own words from Discussion 3: “I take the 44 to campus most days, so”" in found["own"]["says"] and found["own"]["part"] == "1"
+    assert found["word"]["says"] == "Part 1 still has “moreover”, which you keep taking out." and heard[-1]["draft"]["parts"][0]["answer"] == copied
+    _, _, heard = voiced(asks=POST + "Moreover is a word this assignment uses.\n", answer="Moreover, it is fair.")
+    assert not [flag for flag in heard[-1]["draft"]["flags"] if flag["kind"] in ("own", "word")]
+    theirs = drafting.own_way([{"part": "1", "answer": copied, "by": "changed"}], VOICE, "")
+    assert theirs == []  # a part they wrote is theirs
+
+
+def test_a_figure_that_stands_only_in_their_own_writing_is_not_one_the_draft_was_given():
+    _, _, heard = voiced(voice={**VOICE, "pieces": [{"name": "Discussion 3", "text": MINE + " It took 4,125 people."}]}, answer="It moved 4,125 people.")
+    assert "4,125" in next(flag["says"] for flag in heard[-1]["draft"]["flags"] if flag["kind"] == "figure")

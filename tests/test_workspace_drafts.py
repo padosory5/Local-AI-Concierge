@@ -103,7 +103,7 @@ def test_workflow_is_a_list_of_jobs_with_the_one_just_started_open_and_each_step
 
 def test_what_noir_has_made_of_a_thing_is_said_on_its_row_and_its_draft_is_the_tab_that_opens(played):
     jobs = played["jobs"]
-    assert jobs["home"] == [["due-tag noir", "Being drafted"]] and jobs["listRow"] == ["Being drafted"]
+    assert jobs["home"] == [["due-tag noir", "Being drafted"]] and jobs["listRow"] == ["Drafting"]
     assert jobs["ready"]["home"] == [["due-tag noir ready", "Draft ready"]]  # the one that waits for the user is the one marked
     assert jobs["ready"]["tabs"] == ["What it asks", "The draft (on)"]  # the user had gone back to what it asks: once there is a draft, it is what opens
     assert jobs["checked"] == [["due-tag noir", "Draft checked"]]
@@ -151,7 +151,8 @@ def test_the_press_asks_first_with_what_is_given_and_where_it_goes_and_a_no_does
     assert said["text"].startswith("Writer will be given, in ENGL 110: Essay draft · instructions, and ") and "Lectures · Panopto" in said["text"]
     assert f"Noir's own code chooses which files go with the draft: the ones its instructions name, and the ones dated from {since} to {until}." in said["text"]
     assert "They go to Anthropic, where Made-up Sonnet writes the draft in one call, through your Claude plan." in said["text"]
-    assert said["text"].endswith("Nothing is handed in. The draft waits here for you to check.")
+    # Asked once for each course and what its writer runs on (the user, 24 December 2026: "Always ask me first"): a press is the asking after that, and the question says so.
+    assert said["text"].endswith("Nothing is handed in. The draft waits here for you to check. After this, Draft it starts at once in ENGL 110.")
     assert (said["briefs"], said["may"], said["tasks"]) == (0, [], 0)
 
 
@@ -165,7 +166,8 @@ def test_a_draft_the_engine_refuses_leaves_no_task_and_nothing_given(played):
 def test_the_engine_is_handed_the_instructions_the_folders_and_the_assignments_dates(played):
     started = played["started"]
     brief = started["brief"]
-    assert brief["draft"] == {"since": started["since"], "until": started["until"]} and started["since"] < started["until"]
+    # What it is a draft of goes too, so a piece of the user's own that is their answer to it is left out (concierge/writing.py).
+    assert brief["draft"] == {"since": started["since"], "until": started["until"], "thing": started["task"]["about"]["id"], "title": "Essay draft", "course": "ENGL 110"} and started["since"] < started["until"]
     assert brief["agent"]["model"] == "claude_code:made-up" and brief["agent"]["name"] == "Writer"
     assert brief["task"] == {"title": "A first draft of Essay draft, for ENGL 110.", "description": ""} and brief["note"] == "" and brief["before"] == ""
     assert "reads" not in brief
@@ -174,7 +176,7 @@ def test_the_engine_is_handed_the_instructions_the_folders_and_the_assignments_d
     assert all(allowed for _, allowed in given.values()) and len(given) == 3  # with the course's own folder
     assert sorted(given) == started["may"]  # given to the Writer in this Space, and nothing else
     task = started["task"]
-    assert task["title"] == "Essay draft" and task["draft"] == brief["draft"] and task["about"]["title"] == "Essay draft" and task["about"]["course"] == "ENGL 110"
+    assert task["title"] == "Essay draft" and task["draft"] == {"since": started["since"], "until": started["until"]} and task["about"]["title"] == "Essay draft" and task["about"]["course"] == "ENGL 110"
     assert task["status"] == "running" and not task["question"] and started["who"] == "Writer"
 
 
@@ -268,7 +270,8 @@ def test_a_draft_is_kept_as_a_file_from_its_review_and_checked_by_the_user(playe
     assert any("save" in label.lower() for label in review["buttons"]) and "Essay draft - Draft.md" in review["keep"][0]
     checked = played["checked"]
     assert checked["status"] == "completed" and checked["states"] == ["earlier", "earlier", "approved"] and checked["parts"] == 3
-    assert checked["buttons"] == ["Every version, and keeping it as a file"]
+    # Up to when it is handed in, a part they checked can still be put in their own words.
+    assert checked["buttons"] == ["Every version, and keeping it as a file", "Rewrite this part", "Rewrite this part", "Rewrite this part"]
     assert "You checked this draft. It is kept here, and handing it in is yours to do." in checked["quiet"]
 
 

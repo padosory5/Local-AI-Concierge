@@ -23,14 +23,17 @@ from __future__ import annotations
 
 import json
 import sys
+import uuid
 from datetime import datetime, timezone
 from pathlib import Path
 
 from .host import EXTENSION_ID, ORIGIN, read_json, site_dir, write_whole
 
+STILL_READ_DAYS = 7  # of two schools' sites, one not read for this long beside one that is was left behind
+
 HOST_NAME = "com.noiragents.helper"
 FOLDER = "school"  # in the app's own folder
-SHIPPED = "0.2.0"  # the helper this Noir comes with; an older one that says hello is asked to be loaded again
+SHIPPED = "0.8.0"  # the helper this Noir comes with; an older one that says hello is asked to be loaded again
 SEEN_SECONDS = 75  # how long after its last word the helper still counts as there
 MAX_WANTED = 20
 BROWSERS = (("Chrome", r"Software\Google\Chrome\NativeMessagingHosts"), ("Edge", r"Software\Microsoft\Edge\NativeMessagingHosts"),
@@ -45,7 +48,7 @@ STEPS = ("Open your browser's extensions page: type chrome://extensions in the a
          "Open Canvas in that browser, press the helper's button in the toolbar (under the puzzle piece), and press Let Noir read this site. The browser then asks you itself.")
 STATES = {"read": "Read", "reading": "Reading now", "signed_out": "Signed out there: open the site in your browser and sign in",
           "not_it": "Answered, but not the way the site should", "stopped": "The site turned the helper away. It asks nothing more until you press Read now in the helper",
-          "slow": "The site asked for fewer requests. The helper waits before it reads again", "unreached": "The site couldn't be reached", "waiting": "Allowed, not read yet"}
+          "fills": "Let in, to put your answers in its hand-in pages when you press for it. It reads nothing there", "slow": "The site asked for fewer requests. The helper waits before it reads again", "unreached": "The site couldn't be reached", "waiting": "Allowed, not read yet"}
 
 
 def extension_dir() -> Path:
@@ -134,7 +137,8 @@ class Helper:
             starter = self.folder / "host.bat"
             root = Path(__file__).resolve().parent.parent.parent  # where the `concierge` package is, so the program can be found
             # The browser adds who is asking after what stands here: the folder is said first, so the program knows where Noir keeps things.
-            starter.write_text(f'@echo off\r\ncd /d "{root}"\r\n"{self._python}" -m concierge.browser.host "{self.folder}" %*\r\n', encoding="utf-8")
+            # Read as UTF-8 by the shell that runs it: a user's folder can be named in any script.
+            starter.write_text(f'@echo off\r\nchcp 65001 >nul\r\ncd /d "{root}"\r\n"{self._python}" -m concierge.browser.host "{self.folder}" %*\r\n', encoding="utf-8")
             self._manifest().write_text(json.dumps({"name": HOST_NAME, "description": "Hands Noir what its browser helper read.", "path": str(starter), "type": "stdio",
                                                     "allowed_origins": [ORIGIN]}, indent=1), encoding="utf-8")
             for _, key in BROWSERS:
@@ -150,7 +154,7 @@ class Helper:
                 self._registry.delete(f"{key}\\{HOST_NAME}")
             except OSError:
                 pass
-        for path in [self._manifest(), self.folder / "host.bat", self.folder / "status.json", self.folder / "orders.json", *self.folder.glob("sites/*/read.json")]:
+        for path in [self._manifest(), self.folder / "host.bat", self.folder / "status.json", self.folder / "orders.json", self.folder / "filled.json", *self.folder.glob("sites/*/read.json")]:
             try:
                 path.unlink()
             except OSError:
@@ -172,16 +176,28 @@ class Helper:
                 state = one.get("state") if one.get("state") in STATES else "waiting"
                 sites.append({"host": one["site"].split("://", 1)[-1], "kind": one.get("kind") if isinstance(one.get("kind"), str) else "", "state": state, "says": STATES[state],
                               "at": one.get("at") if isinstance(one.get("at"), str) else "", "why": one.get("why") if isinstance(one.get("why"), str) else ""})
-        return {"here": self._here, "set_up": self.is_set_up(), "folder": str(extension_dir()), "steps": list(STEPS), "there": there, "seen": seen, "version": version,
+        # Where Noir reads another way the helper only puts answers in, and its button there says so.
+        steps = [one.replace("Let Noir read this site", "Let Noir into this site") for one in STEPS] if read_json(self.folder / "orders.json", {}).get("reads") is False else list(STEPS)
+        return {"here": self._here, "set_up": self.is_set_up(), "folder": str(extension_dir()), "steps": steps, "there": there, "seen": seen, "version": version,
                 "old": bool(version) and _older(version, SHIPPED), "paused": told.get("paused") is True, "sites": sites}
 
     def handed(self, kind: str) -> tuple[dict | None, dict]:
-        """The newest reading of one kind of site, and the files fetched for it with where each is kept."""
-        best, where = None, None
-        for path in self.folder.glob("sites/*/read.json"):
+        """What was read of one kind of site, and the files fetched for it with where each is kept. Let into two such sites, the helper
+        reads both and Noir goes by one: the one with the most work in it, and the same one every time. Going by whichever was read last,
+        the two took turns every half hour, each one's work vanishing for the other's (review, 26 December 2026)."""
+        best, where, size = None, None, None
+        newest = max((at for path in self.folder.glob("sites/*/read.json") for told in [read_json(path, {})] if told.get("kind") == kind for at in [_moment(told.get("read"))] if at), default=None)
+        for path in sorted(self.folder.glob("sites/*/read.json")):
             told = read_json(path, {})
-            if told.get("kind") == kind and isinstance(told.get("read"), str) and (best is None or told["read"] > best["read"]):
-                best, where = told, path.parent
+            if told.get("kind") != kind or not isinstance(told.get("read"), str):
+                continue
+            held = sum(len(group["assignments"]) for course in told.get("courses", []) if isinstance(course, dict) for group in course.get("groups", []) if isinstance(group, dict) and isinstance(group.get("assignments"), list)) \
+                if isinstance(told.get("courses"), list) else 0
+            at = _moment(told["read"])
+            # One not read for days beside one that is (a school left behind) is passed over, however much work it held.
+            mine = (not (newest and (at is None or (newest - at).total_seconds() > STILL_READ_DAYS * 86400)), held, str(told.get("site", "")))
+            if best is None or mine > size:
+                best, where, size = told, path.parent, mine
         if best is None:
             return None, {}
         files = {}
@@ -218,10 +234,47 @@ class Helper:
         # What was fetched, or couldn't be, is asked for no more.
         kept = [one for one in kept if f"{one.get('course')}/{one.get('file')}" not in read_json(self.folder / "sites" / site_dir(str(one.get("site", ""))) / "files.json", {})]
         count = asked.get("read") if isinstance(asked.get("read"), int) and not isinstance(asked.get("read"), bool) else 0
+        if read:  # told by the clock: the browser remembers the last one it carried out, and a count that began again at 1 was passed over
+            count = max(count + 1, int(self._now().timestamp()))
         try:
-            write_whole(self.folder / "orders.json", json.dumps({"read": count + (1 if read else 0), "files": kept[-MAX_WANTED:], "at": _stamp(self._now())}))
+            write_whole(self.folder / "orders.json", json.dumps({**asked, "read": count, "files": kept[-MAX_WANTED:], "at": _stamp(self._now())}))
         except OSError:
             pass  # asked again at the next reading
+
+    def _order(self, name: str, value) -> None:
+        """One of Noir's standing orders changed, the rest as they are. None takes it away."""
+        asked = read_json(self.folder / "orders.json", {})
+        if asked.get(name) == value:
+            return
+        asked.pop(name, None)
+        try:
+            write_whole(self.folder / "orders.json", json.dumps({**asked, **({name: value} if value is not None else {})}))
+        except OSError:
+            pass  # told at the next start
+
+    def let_typed(self, on: bool) -> None:
+        """Whether the helper hands on what the user typed at a site as their own answers: told to it with Noir's orders."""
+        self._order("typed", True if on is True else None)
+
+    def let_read(self, on: bool) -> None:
+        """Whether the helper reads the sites it is let into. Where Noir reads them another way it doesn't: it is there to put answers in."""
+        self._order("reads", None if on is True else False)
+
+    def look(self, site: str, course: str) -> None:
+        """Ask the helper to look at one course's work again now."""
+        if str(course).isdigit():
+            asked = read_json(self.folder / "orders.json", {})
+            had = [one for one in asked["looks"] if isinstance(one, dict) and one.get("course") != str(course)] if isinstance(asked.get("looks"), list) else []
+            self._order("looks", [*had, {"id": uuid.uuid4().hex, "site": str(site), "course": str(course), "at": _stamp(self._now())}][-MAX_WANTED:])
+
+    def fill(self, order: dict | None) -> None:
+        """Hand the helper one answer for one hand-in page, or take that order back."""
+        self._order("fill", {**order, "at": _stamp(self._now())} if order else None)
+
+    def filled(self, ident: str) -> str:
+        """How one filling went so far, in the helper's word; nothing while it has said nothing."""
+        told = read_json(self.folder / "filled.json", {}).get(str(ident))
+        return told["how"] if isinstance(told, dict) and isinstance(told.get("how"), str) else ""
 
     def again(self, site: str, course: str, file: str) -> None:
         """Forget that a file couldn't be fetched, and ask for it once more."""
@@ -234,6 +287,14 @@ class Helper:
             except OSError:
                 return
         self.want(files=[{"site": site, "course": course, "file": file}])
+
+
+def _moment(told) -> datetime | None:
+    try:
+        when = datetime.fromisoformat(str(told or "").replace("Z", "+00:00"))
+    except ValueError:
+        return None
+    return when if when.tzinfo else when.replace(tzinfo=timezone.utc)
 
 
 def _older(version: str, than: str) -> bool:
@@ -271,6 +332,21 @@ class PracticeHelper:
 
     def want(self, read: bool = False, files=()) -> None:
         pass
+
+    def let_typed(self, on: bool) -> None:
+        pass
+
+    def let_read(self, on: bool) -> None:
+        pass
+
+    def look(self, site: str, course: str) -> None:
+        pass
+
+    def fill(self, order: dict | None) -> None:
+        pass
+
+    def filled(self, ident: str) -> str:
+        return ""
 
     def again(self, site: str, course: str, file: str) -> None:
         pass

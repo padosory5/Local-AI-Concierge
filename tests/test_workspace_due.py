@@ -20,6 +20,7 @@ import pytest
 from concierge.connections import CATALOG, PRACTICE, Connections, MemoryKeys, connections_path
 from concierge.connections.shape import DONE, EXCUSED, HANDED_IN, MISSING, NOT_HANDED_IN, SECRET
 from concierge.ui import workspace
+from concierge.ui.workspace import background
 from concierge.ui.workspace import Bridge
 from concierge.ui.workspace.saved import SavedWorkspace
 from tests.test_connections import BASE, NOW, TOKEN, School
@@ -186,7 +187,7 @@ def test_the_words_for_where_a_thing_stands_are_the_ones_a_connection_gives():
 def test_with_nothing_connected_the_page_offers_each_place_and_nothing_is_said_to_be_due(played):
     told = played["nothingConnected"]
     assert told["first"] == {"title": "Connections", "notices": ["Looking at what is connected…"], "cards": []}
-    reached = [place for place in CATALOG.values() if not place.pastes]
+    reached = [place for place in CATALOG.values() if not place.pastes and place.key != "websites"]  # courses' own websites have a card once one is allowed (tests/test_workspace_sites.py)
     assert told["page"]["cards"][:2] == [{"name": place.name, "status": ["status off", "Not connected"], "facts": [["Leaves this computer", place.leaves]],
                                           "quiet": [["part-quiet", place.about]], "buttons": [[f"Connect {place.name}", "on"]]} for place in reached]
     # A place with a pasted way and another beside it offers each, with what it does and what to weigh: the choice is the user's.
@@ -204,6 +205,12 @@ def test_the_form_is_the_connections_own_declaration(played):
     form = played["connecting"]["form"]
     assert form["title"] == "Connect Canvas" and form["actions"] == [["Cancel", ""], ["Connect", "primary"]]
     assert form["ways"] == [[way.key, way.label, way.about] for way in CANVAS.ways] and form["way"] == "token"
+    # The form opens on the place's first way in, the one that asks least of the user (a browser of Noir's own, signed in to once).
+    # That way says what it is on a sheet of its own first, where its address is asked too: here it has no box, and the button leads on.
+    first = played["connecting"]["first"]
+    assert first["way"] == CANVAS.ways[0].key == "own" and CANVAS.ways[0].consent and first["fields"] == []
+    assert first["actions"] == [["Cancel", ""], ["Continue", "primary"]]
+    assert first["facts"] == [["Noir reads", CANVAS.ways[0].reads], ["Leaves this computer", CANVAS.leaves]] and first["quiet"] == [["part-quiet", CANVAS.ways[0].note]]
     for drawn, way in ((form, TOKEN_WAY), (played["connecting"]["feedForm"], FEED_WAY), (played["connecting"]["backForm"], TOKEN_WAY)):
         assert [(field["label"], field["hint"], field["placeholder"]) for field in drawn["fields"]] == [(setting.label, setting.where, setting.placeholder) for setting in way.settings]
         # A secret is typed into a box that hides it and that the browser is told not to remember.
@@ -242,8 +249,8 @@ def test_home_lists_what_is_due_by_when_with_where_each_stands(played):
     assert titles(panel) == {"Overdue": OVERDUE, "Today": without_events(TODAY), "Next 7 days": without_events(WEEK)} and panel["more"] == "and 2 more after that"
     assert [group["fold"] for group in panel["groups"]] == ["", "2 calendar events", "1 calendar event"]
     drawn = rows(panel)
-    assert drawn["Lab report 3"] == {"title": "Lab report 3", "tag": ["due-tag need", "Missing"], "from": "", "sub": "BIO 201 · was due Thu 23:59", "done": False, "tick": None, "buttons": ["Start on it", "Open"]}
-    assert drawn["Problem set 9"] == {"title": "Problem set 9", "tag": ["due-tag", "Not handed in"], "from": "", "sub": "MATH 240 · 23:59", "done": False, "tick": None, "buttons": ["Start on it", "Open"]}
+    assert drawn["Lab report 3"] == {"title": "Lab report 3", "tag": ["due-tag need", "Missing"], "from": "", "sub": "BIO 201 · was due Thu 23:59", "done": False, "tick": None, "buttons": ["Start on it", "Open", "Ignore"]}
+    assert drawn["Problem set 9"] == {"title": "Problem set 9", "tag": ["due-tag", "Not handed in"], "from": "", "sub": "MATH 240 · 23:59", "done": False, "tick": None, "buttons": ["Start on it", "Open", "Ignore"]}
     assert drawn["Reading response"]["tag"] == ["due-tag ok", "Handed in"] and drawn["Reading response"]["done"] is True
     assert {name for name, row in drawn.items() if row["tag"] and row["tag"][0] == "due-tag need"} == set(OVERDUE)
     # The summary: how much is to hand in this week and when, what is overdue, in code's words.
@@ -256,7 +263,7 @@ def test_home_lists_what_is_due_by_when_with_where_each_stands(played):
 
 def test_a_sections_calendar_events_unfold_under_it_as_rows_of_their_own(played):
     drawn = rows(played["connecting"]["unfolded"])
-    assert drawn["Lab safety day"] == {"title": "Lab safety day", "tag": None, "from": "", "sub": "Tue", "done": False, "tick": None, "buttons": ["Start on it"]}  # no link: no Open
+    assert drawn["Lab safety day"] == {"title": "Lab safety day", "tag": None, "from": "", "sub": "Tue", "done": False, "tick": None, "buttons": ["Start on it"]}  # no link: no Open; and a class meeting is hidden by its series, not ignored
     assert drawn["Morning lecture"]["done"] is True and drawn["Open house today"]["done"] is False
 
 
@@ -318,13 +325,15 @@ def test_the_page_knows_no_place_by_name_keeps_nothing_and_has_no_clock_of_its_o
         assert not re.search(r"canvas|panopto|instructure|gradescope", text, re.I)  # a place is its declaration, never a name in the page
         assert not re.search(r"localStorage|sessionStorage|document\.cookie|indexedDB|setTimeout|setInterval|fetch\(|XMLHttpRequest", text)
     # Of the store, the page uses the way to the app's side, reads which Space a course has, the store's own rule for when two
-    # names are one course, and whether Noir has a draft of a thing (being written, ready, checked): it writes nothing there, so
+    # names are one course, whether Noir has a draft of a thing (being written, ready, checked), and which thing a task is about: it writes nothing there, so
     # nothing of a connection can reach workspace.json from this page.
-    assert set(re.findall(r"\bstore\.(\w+)", page)) == {"api", "inApp", "spaceFor", "courseKey", "draftsOf", "runOf", "inReview"} and "store" not in sums
+    assert set(re.findall(r"\bstore\.(\w+)", page)) == {"api", "inApp", "spaceFor", "courseKey", "draftsOf", "runOf", "inReview", "isAbout"} and "store" not in sums
     assert set(re.findall(r"\bapi\(\)\.(\w+)", page)) == {"connections", "check_connections", "connect", "disconnect", "open_link", "sign_in_place", "stop_connecting",
-                                                          "mark_done", "choose_series", "paste_list", "remove_list", "match_course", "sort_thing",
+                                                          "agree_place", "mark_done", "ignore_thing", "choose_series", "paste_list", "remove_list", "match_course", "sort_thing",
                                                           # the card of a place read by the helper in the user's browser: read now, and show its folder
-                                                          "read_place_now", "show_helper"}
+                                                          "read_place_now", "show_helper",
+                                                          # which part of its course's grade a thing is, when the user says so
+                                                          "part_thing"}
     assert 'setting.kind === "secret"' in page and SECRET == "secret"
     # What is typed is read out of the boxes only inside the call that hands it over.
     assert page.count(".value]") == 2 and "await api().connect(one.key, way, Object.fromEntries(" in page and "await api().connect(one.key, way.key, { ...Object.fromEntries(" in page
@@ -363,7 +372,7 @@ def test_a_window_given_no_connections_has_a_practice_runs(tmp_path, monkeypatch
     done = bridge.connect("canvas", "token", {"address": "canvas.school.test", "token": "anything"})  # the internet is shut in a test: nothing is fetched
     assert done["ok"] is True and len(done["listing"]["due"]["items"]) == 6 and isinstance(bridge._connections._keys, MemoryKeys)
     assert bridge.check_connections()["due"]["sources"][0]["name"] == "Canvas"
-    assert bridge.disconnect("canvas")["due"] == {"items": [], "undated": [], "standing": [], "sources": [], "repeats": [], "hidden": []} and list(tmp_path.iterdir()) == []
+    assert bridge.disconnect("canvas")["due"] == {"items": [], "undated": [], "rest": [], "terms": [], "standing": [], "parts": [], "sources": [], "repeats": [], "hidden": []} and list(tmp_path.iterdir()) == []
 
 
 def test_the_window_hands_what_was_typed_to_noirs_connections_and_nothing_of_it_to_the_workspace(tmp_path):
@@ -434,7 +443,7 @@ def test_a_class_that_repeats_is_offered_for_hiding_from_home_and_hiding_it_is_t
     hid = five["hid"]
     assert hid["calls"] == [["choose_series", "canvas", "BIO 201", "Lecture", "hide"]]
     assert hid["home"]["offers"] == [] and hid["home"]["hidden"] == [["Hidden from Home: Lecture, BIO 201 (6)", ["Show again"]]]
-    assert all(group["fold"] == "" for group in hid["home"]["groups"]) and hid["home"]["summary"][0] == "This week: 3 to hand in and 1 exam"  # hidden classes change no count
+    assert all(group["fold"] == "" for group in hid["home"]["groups"]) and hid["home"]["summary"][0] == "This week: 3 to hand in and 1 quiz"  # hidden classes change no count
     # The course's own Space still lists them, folded.
     assert hid["course"]["title"] == "Due in BIO 201" and [group["fold"] for group in hid["course"]["groups"]] == ["3 calendar events"]
     # Shown again is kept on purpose: back in the list, and not offered again.
@@ -444,11 +453,35 @@ def test_a_class_that_repeats_is_offered_for_hiding_from_home_and_hiding_it_is_t
 
 def test_the_summary_says_how_much_is_to_hand_in_and_when_and_that_a_calendar_link_cant_say_what_is_overdue(played):
     said = played["stepFive"]["home"]["summary"]
-    # A quiz is an exam to sit, by its name: counted apart from what is to hand in, and said in a sentence of its own.
-    assert said == ["This week: 3 to hand in and 1 exam",
+    # A quiz is sat, by its name: counted apart from what is to hand in, and said in a sentence of its own.
+    assert said == ["This week: 3 to hand in and 1 quiz",
                     "Problem set 9 is due today at 23:59, Reading response on Monday at 09:00, and Essay draft on Wednesday at 23:59. Quiz 6 is on Tuesday at 14:00. "
                     "Nothing is shown as overdue from Canvas's calendar link: it can't tell what you've handed in, so tick Done when you have."]
-    assert played["stepFive"]["home"]["badge"] == "4 to do"  # the lectures are not to do; the exam is
+    assert played["stepFive"]["home"]["badge"] == "4 to do"  # the lectures are not to do; the quiz is
+
+
+def test_a_quiz_is_counted_as_one_and_never_pushes_an_exam_out_of_the_sentence(played):
+    """Short quizzes written in lecture stood among the exams (the user, 26 December 2026: "Not as exams")."""
+    said = played["quizzes"]
+    assert said["head"] == "This week: 1 to hand in, 1 exam, 4 quizzes"
+    assert said["text"] == "Essay is due on Monday at 17:00. Midterm 2 is on Friday at 09:00, Lecture 12/20 tomorrow at 09:00, Lecture 12/21 on Monday at 09:00, and 2 more."
+    assert said["counts"] == {"toHand": 1, "exams": 1, "quizzes": 4, "others": 0, "todo": 6}
+    assert said["onlyQuiz"] == "This week: 0 to hand in and 1 quiz" and said["settled"] == "This week: 0 to hand in"  # one ticked Done is no longer coming
+    # What Noir takes a thing for is no label (the user, the same day: "We shouldn't make every assignment if its a quiz or exam
+    # or something"). A label is the syllabus's own part, said where the thing's name doesn't say it already; or the user's own word.
+    assert said["words"] == ["", "", "", ""]
+    assert said["parts"] == ["Lecture quizzes", "", "", "Exams", "Essay 1"] and said["theirs"] == ["Quiz", "", "Exam", "Other", ""]
+    assert said["placed"] == ["Under Pretests on the syllabus, 5% of the grade.", "Under Homework in The Place, 20% of the grade.", "You put this under Pretests, 5% of the grade.", "You put this under Pretests.",
+                              "You said this is not part of the grade.",
+                              "The syllabus doesn't list this one. Choose which part it is, and that is what it's called here.", "The Place keeps this in no part of the grade. Choose which part it is, and that is what it's called here.",
+                              "Noir found no list of the parts of this course's grade, so this has no label. You can say what it is.", "You said what this is."]
+    assert said["known"] is None  # its part is said already: nothing more of what settled how it is counted
+    assert said["counted"] == [
+        {"says": "Counted as a quiz, not an exam: it is graded under Lecture quizzes, 10% of the grade.", "words": ""},
+        {"says": "Counted as a quiz, not homework. Its syllabus says: ", "words": "Quizzes are written in class."},
+        {"says": "Counted as an exam: it is graded under Quizzes, 45% of the grade.", "words": ""},
+        {"says": "Counted as homework, not an exam: it is graded under Pretests.", "words": ""}, None, None]
+    assert said["menus"] == [["hand_in", "exam", "quiz", "other"], ["exam", "quiz", "event"]]
 
 
 def test_a_place_read_from_a_paste_has_a_sheet_that_reads_it_before_anything_is_kept(played):
@@ -475,11 +508,11 @@ def test_a_place_read_from_a_paste_has_a_sheet_that_reads_it_before_anything_is_
 def test_a_thing_both_places_list_on_one_day_is_one_row_and_on_different_days_two_each_saying_so(played):
     home = rows(played["stepFive"]["pasted"]["home"])
     assert home["Quiz 6"] == {"title": "Quiz 6", "tag": ["due-tag", "Not handed in"], "from": "Canvas · Gradescope", "sub": "BIO 201 · Tue 14:00 · as pasted 14:10",
-                              "done": False, "tick": "false", "buttons": ["Start on it"]}  # the earlier time; where it stands as the paste said
+                              "done": False, "tick": "false", "buttons": ["Start on it", "Ignore"]}  # the earlier time; where it stands as the paste said
     assert home["Lab report 3"]["from"] == "Gradescope" and home["Lab report 3"]["sub"] == "BIO 201 · Wed 23:59 · also on Canvas, due Thu 17 Dec, 23:59 · as pasted 14:10"
     assert home["Lab report 3"]["tick"] is None and home["Lab report 3"]["buttons"] == []  # handed in, as pasted: nothing to tick or start
     assert home["Problem set 5"] == {"title": "Problem set 5", "tag": ["due-tag", "Not handed in"], "from": "Gradescope", "sub": "BIO 201 · Thu 17:00 · as pasted 14:10",
-                                     "done": False, "tick": "false", "buttons": ["Start on it"]}
+                                     "done": False, "tick": "false", "buttons": ["Start on it", "Ignore"]}
     assert home["Problem set 9"]["from"] == "" and played["stepFive"]["pasted"]["home"]["source"] == f"Canvas · read {READS_AT} · Gradescope pasted {READS_AT}"
     # A course's Space lists the pasted list's things with its own, the list joining the course the calendar names.
     assert [row["title"] for row in played["stepFive"]["pasted"]["course"]["groups"][0]["rows"]] == ["Quiz 6", "Lab report 3", "Problem set 5"]
@@ -494,7 +527,7 @@ def test_done_is_ticked_on_the_apps_side_and_drawn_from_what_it_hands_back(playe
     assert ticked["calls"] == [["mark_done", "canvas:feed:event-assignment-2", True]]
     row = rows(ticked["home"])["Problem set 9"]
     assert row["tag"] == ["due-tag ok", "Done"] and row["done"] is True and row["tick"] == "true" and row["buttons"] == []
-    assert ticked["home"]["summary"][0] == "This week: 3 to hand in and 1 exam" and ticked["home"]["badge"] == "4 to do"
+    assert ticked["home"]["summary"][0] == "This week: 3 to hand in and 1 quiz" and ticked["home"]["badge"] == "4 to do"
 
 
 def test_removing_a_pasted_list_asks_first(played):
@@ -556,7 +589,7 @@ def test_the_summary_says_each_week_in_its_own_words(played):
     assert said["passedToday"]["text"] == "Evening task is due today at 20:00." and said["passedToday"]["head"] == "This week: 1 to hand in"
     assert said["stale"]["text"] == "Nothing to hand in in the next 7 days." and played["reviewed"]["staleGroups"] == {"overdue": 0, "todo": 0}  # ticked: not overdue
     # A calendar event is never work to hand in: a week of them alone has nothing to hand in.
-    assert said["events"]["text"] == "Nothing to hand in in the next 7 days." and set(said["events"]) == {"head", "text", "grades"}
+    assert said["events"]["text"] == "Nothing to hand in in the next 7 days." and set(said["events"]) == {"head", "text", "grades", "late"}
     assert played["reviewed"]["dated"] == {"whole": "Tue 22 Dec", "timed": "Tue 22 Dec, 17:00"}
 
 
@@ -623,7 +656,13 @@ def test_a_second_workspace_brings_the_first_forward_and_opens_nothing(monkeypat
     monkeypatch.setattr(workspace, "first_workspace", lambda folder: False)
     monkeypatch.setattr(workspace, "_bring_forward", lambda: told.append("forward") or True)
     monkeypatch.setitem(sys.modules, "webview", None)  # importing it would fail the test: nothing is opened
-    assert workspace.main([]) == 0 and told == ["forward"]
+    # The window may be closed to the clock, where only the copy that is running can show it: it is rung for first, then brought forward.
+    monkeypatch.setattr(background.Doorbell, "ring", lambda bell: told.append("rung") or True)
+    monkeypatch.setattr(workspace, "SHOW_SECONDS", 0)
+    assert workspace.main([]) == 0 and told == (["rung", "forward"] if sys.platform == "win32" else ["forward"])
+    # Started with Windows while one is open already: that one is left as it is.
+    told.clear()
+    assert workspace.main(["--quiet"]) == 0 and told == []
 
 
 @pytest.mark.skipif(sys.platform != "win32", reason="the guard is Windows' own named mutex")

@@ -175,7 +175,7 @@ def test_home_says_where_the_user_stands_only_as_a_place_tells_it(played):
     assert "Where you stand" in stands["words"]
     # The calendar link tells no grade, and Home says so in a line rather than drawing an empty table.
     link = played["due"]["visits"]["home"]
-    assert link["stand"] == [] and link["fine"] == ["Canvas's calendar link doesn't tell Noir your grade in a course."]
+    assert link["stand"] == [] and link["fine"] == ["Canvas's calendar link doesn't tell Noir your grade in a course.", "Read in Noir's own browser, after you sign in once, Canvas shows Noir your grade in each course, every assignment and what each one asks."]
     # With nothing connected there is no side at all.
     new = played["new"]["visits"]["home"]
     assert new["stand"] == [] and new["fine"] == [] and "Where you stand" not in new["words"]
@@ -191,7 +191,7 @@ def test_with_nothing_connected_home_has_one_thing_to_do_first(played):
     assert played["preview"]["visits"]["home"]["first"].startswith("Start with your school")
     # Until the app's side has said what is connected, nothing is said either way: the card would flash at every start otherwise.
     asking = played["asking"]["visits"]
-    assert asking["home"]["first"] == "" and not asking["home"]["panel"] and asking["home"]["say"] == "Nothing needs you."
+    assert asking["home"]["first"] == "" and not asking["home"]["panel"] and asking["home"]["say"] == "Reading what is due\u2026"  # nor that nothing needs them
     assert "Asking what is connected" in asking["settings"]["sets"][0] and "Your plansAsking" in asking["settings"]["sets"][1]
 
 
@@ -207,7 +207,7 @@ def test_home_draws_nothing_it_has_no_work_behind(played):
 def test_settings_says_where_noir_reads_and_what_does_the_work(played):
     new, due, out = played["new"]["visits"]["settings"], played["due"]["visits"]["settings"], played["out"]["visits"]["settings"]
     school, work, kept = new["sets"]
-    assert school.startswith("Your schoolNothing is connected yet") and "Noir only reads there. It never hands anything in or changes anything." in school
+    assert school.startswith("Your schoolNothing is connected yet") and "Noir only reads there. It never hands anything in: you press Submit yourself." in school
     assert due["sets"][0].startswith("Your schoolNoir reads 1 place for you.") and "Canvas" in due["sets"][0]
     assert "Canvas: needs your sign-in" in out["sets"][0]
     # What writes: the built-in model, the plans in use (none: a plan is off until it is switched on), and each agent's own setting.

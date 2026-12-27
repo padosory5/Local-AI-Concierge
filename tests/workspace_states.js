@@ -27,7 +27,7 @@ const vm = require("vm");
 const WEB = process.env.NOIR_WEB || path.join(__dirname, "..", "concierge", "ui", "workspace", "web");
 const read = (name) => new vm.Script(fs.readFileSync(path.join(WEB, name), "utf8"), { filename: name });
 const DATA = ["store.js", "starter.js", "reading.js", "due.js"].map(read);
-const PAGES = ["blocks.js", "review.js", "connections.js", "ops.js", "guide.js"].map(read);
+const PAGES = ["blocks.js", "review.js", "connections.js", "rules.js", "handing.js", "lectures.js", "sites.js", "ops.js", "guide.js"].map(read);
 
 // ------------------------------------------------------------ a page made of plain objects
 

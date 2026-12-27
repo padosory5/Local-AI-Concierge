@@ -14,10 +14,13 @@ const vm = require("vm");
 const WEB = process.env.NOIR_WEB || path.join(__dirname, "..", "concierge", "ui", "workspace", "web");
 const read = (name) => new vm.Script(fs.readFileSync(path.join(WEB, name), "utf8"), { filename: name });
 const DATA = ["store.js", "starter.js", "reading.js", "giving.js", "due.js"].map(read);
-const PAGES = ["blocks.js", "review.js", "brief.js", "connections.js", "courses.js", "asking.js", "skills.js", "forms.js", "coursework.js"].map(read);
+const PAGES = ["blocks.js", "review.js", "brief.js", "connections.js", "rules.js", "handing.js", "lectures.js", "sites.js", "writing.js", "courses.js", "asking.js", "skills.js", "forms.js", "coursework.js"].map(read);
 const PLAY = JSON.parse(fs.readFileSync(process.argv[2], "utf8"));
 const FOLDER = "C:\\Users\\me\\Documents\\BIO 201";
 const DAY = 24 * 3600 * 1000;
+// The same moment with no course's lectures kept up with: a Space made then has only what the play puts in it.
+const GRADED = JSON.parse(JSON.stringify(PLAY.graded));
+GRADED.connections.forEach((one) => { if (one.state.follows) one.state.follows = []; });
 
 // The engine's own moment, and a minute after it: what a page says of times is worked out from this clock alone.
 let clock = Date.parse(PLAY.gradedAt) + 60000;
@@ -92,7 +95,7 @@ async function open(listing, { text = "" } = {}) {
     place_groups: async (key) => { kept.groupsAsked.push(key); return kept.groups; },
     follow_course: async (key, course, picks) => { kept.follows.push([key, course, picks]); return kept.followAnswer; },
     unfollow_course: async (key, course) => { kept.unfollows.push([key, course]); return kept.unfollowAnswer; },
-    gather_course: async (key, course) => { kept.gathers.push([key, course]); return kept.gatherAnswer; },
+    gather_course: async (key, course) => { kept.gathers.push([key, course]); return kept.gatherAnswer; }, course_lectures: async () => PLAY.lectures, course_whole: async () => ({ ok: false }),
     material: async () => ({ ok: true, items: [] }),
     fetch_material: async (key, what) => { kept.fetched.push([key, what]); return kept.fetchAnswer; },
     skills: async () => ({ skills: PLAY.skills, where: "C:\\data\\skills" }),
@@ -130,14 +133,25 @@ async function open(listing, { text = "" } = {}) {
 }
 
 const thing = (listing, title, course = "") => [...listing.due.items, ...listing.due.undated].find((one) => one.title === title && (!course || one.course === course));
-const page = (w) => { const drawn = w.coursework.page(); return { all: drawn, list: find(drawn, has("cw-list"))[0] || null, detail: find(drawn, has("cw-detail"))[0] || null }; };
-const rowsOf = (list) => find(list, has("cw-row")).map((row) => ({ title: words(find(row, has("cw-title"))[0]), tag: said(row, "due-tag")[0] || "", sub: words(find(row, (one) => one.cls.startsWith("cw-sub"))[0]),
-  at: said(row, "cw-when")[0] || "", score: said(row, "cw-score")[0] || "",
-  cls: find(row, (one) => one.cls.startsWith("cw-sub"))[0].cls, on: row.attrs["aria-pressed"] === "true" }));
+// The Assignments list folds (25 December 2026): a course is a line that opens, and its things stand in groups of which only
+// "To do" is open. These plays read the list as a user who opened everything would have it: each fold is pressed, by its own
+// button. What is folded at first is read apart, with `folded`.
+const unfold = (w) => { for (let n = 0; n < 500; n += 1) { const shut = find(w.coursework.page(), (one) => has("cw-fold")(one) && one.attrs["aria-expanded"] === "false")[0]; if (!shut) return; shut.run(); } };
+const page = (w, folded = false) => { if (!folded) unfold(w); const drawn = w.coursework.page(); return { all: drawn, list: find(drawn, has("cw-list"))[0] || null, detail: find(drawn, has("cw-detail"))[0] || null }; };
+// A row: its name, what sort of thing it is, the one thing at its right (when it is, or its score), the group it stands in,
+// whether it wears the colour of what needs the user, whether its grade is news, and whether it is the one open.
+const rowsOf = (list) => { let group = ""; return find(list, (one) => has("cw-group")(one) || has("cw-row")(one)).flatMap((one) => {
+  if (has("cw-group")(one)) { group = said(one, "cw-group-name")[0]; return []; }
+  return [{ title: words(find(one, has("cw-title"))[0]), tag: said(one, "sort")[0] || "", at: said(one, "cw-when")[0] || "", score: said(one, "cw-score")[0] || "", group,
+    need: has("need")(one), fresh: find(one, has("cw-new")).length > 0, on: one.attrs["aria-pressed"] === "true" }]; }); };
+// The list as it first stands: each course with whether it is open, its one line, and the groups under it with their counts and whether each is open.
+const foldsOf = (list) => find(list, has("cw-course-head")).map((head) => { const body = list.kids[list.kids.indexOf(head) + 1]; const groups = body && has("cw-course-body")(body) ? find(body, has("cw-group")) : [];
+  return { course: said(head, "cw-course")[0], open: find(head, has("cw-course-fold"))[0].attrs["aria-expanded"] === "true", says: said(head, "cw-course-says")[0] || "", need: find(head, (one) => has("cw-course-says")(one) && has("need")(one)).length > 0,
+    groups: groups.map((one) => `${said(one, "cw-group-name")[0]} ${said(one, "cw-group-n")[0]}${one.attrs["aria-expanded"] === "true" ? " (open)" : ""}`), rows: body && has("cw-course-body")(body) ? said(body, "cw-title") : [] }; });
 const choose = async (w, title) => { const row = find(page(w).list, has("cw-row")).find((one) => words(find(one, has("cw-title"))[0]) === title); if (!row) throw new Error(`no row ${title}`); await row.run(); await tick(); };
 const headOf = (detail) => ({ title: words(find(detail, (one) => one.tag === "h2")[0]), sub: said(find(detail, has("cw-top"))[0], "due-sub")[0], sort: words(find(detail, has("cw-sort"))[0]), acts: labels(find(detail, has("cw-acts"))[0]) });
 const heads = (detail) => find(detail, has("cw-head")).map((one) => words(one));
-const quiet = (detail) => find(detail, (one) => one.tag === "p" && has("part-quiet")(one)).map((one) => one.kids.filter((kid) => !(kid instanceof Fake && kid.tag === "button")).map(words).join(""));
+const quiet = (detail) => find(detail, (one) => one.tag === "p" && has("part-quiet")(one) && !has("cw-placed")(one)).map((one) => one.kids.filter((kid) => !(kid instanceof Fake && kid.tag === "button")).map(words).join(""));
 // The week in code's words: Home's own headline says its first line and the sentence under it the rest (connections.week).
 const weekOf = (w) => { const said = w.connections.week(); return said ? [said.head, said.text] : null; };
 // A Home row's tags in the order a row is read: New, where it stands, what sort of thing it is, the places that list it, Noir's word.
@@ -205,7 +219,7 @@ async function home() {
   out.single = due.gradeNews([made("Quiz 5", 0)], [], clock).text;
   out.many = due.gradeNews([made("A", 0), made("B", 0), made("C", 0), made("D", 0), made("E", 0)], [], clock).text;
   out.none = [due.gradeNews([made("Old", 2)], [], clock), due.gradeNews([{ ...made("No stamp", 0), posted: "" }], [], clock), due.gradeNews([{ ...made("Not graded", 0), graded: false }], [], clock)];
-  out.sortWord = ["hand_in", "exam", "other", "event", ""].map((sort) => due.sortWord({ sort }));
+  out.sortWord = ["hand_in", "exam", "other", "event", ""].map((sort) => due.tagOf({ sort, title: "A thing" }));
   return out;
 }
 
@@ -213,6 +227,8 @@ async function listed() {
   // The page: every course's things, what sort each is, and the user's own word for one.
   const w = await open(PLAY.graded);
   const out = {};
+  // As it first stands, with nothing pressed: each course a line, and under it only what is to do.
+  out.folded = { courses: foldsOf(page(w, true).list), open: headOf(page(w, true).detail).title, rows: find(page(w, true).list, has("cw-row")).length };
   let at = page(w);
   out.head = words(find(at.all, (one) => one.tag === "h1")[0]);
   out.source = said(at.all, "due-source")[0];
@@ -232,7 +248,7 @@ async function listed() {
   out.chosen = { head: headOf(at.detail), on: rowsOf(at.list).filter((one) => one.on).map((one) => one.title) };
   await w.press(at.detail, "Mark done");
   out.marked = w.kept.marks.slice();
-  await w.press(find(at.detail, has("cw-top"))[0], "To hand in");
+  await w.press(find(at.detail, has("cw-top"))[0], "Choose what it is");
   out.menu = w.rec.menus[w.rec.menus.length - 1].map((one) => [one.label, Boolean(one.on)]);
   w.kept.sortAnswer = PLAY.sorted;
   await w.rec.menus[w.rec.menus.length - 1].find((one) => one.label === "Exam").run();
@@ -243,7 +259,7 @@ async function listed() {
   await w.press(find(at.detail, has("cw-top"))[0], "Exam");
   out.menuSorted = w.rec.menus[w.rec.menus.length - 1].map((one) => [one.label, Boolean(one.on)]);
   w.kept.sortAnswer = PLAY.refusedSort;
-  await w.rec.menus[w.rec.menus.length - 1].find((one) => one.label === "Go by its name again").run();
+  await w.rec.menus[w.rec.menus.length - 1].find((one) => one.label === "Let Noir tell again").run();
   await tick(); await tick();
   out.sortAskedAgain = w.kept.sorts.slice(-1);
   out.refused = w.rec.toasts.slice(-1);
@@ -251,11 +267,12 @@ async function listed() {
   await choose(w, "Midterm 2");
   at = page(w);
   out.event = headOf(at.detail);
-  await w.press(find(at.detail, has("cw-top"))[0], "Exam");
+  await w.press(find(at.detail, has("cw-top"))[0], "Choose what it is");
   out.eventMenu = w.rec.menus[w.rec.menus.length - 1].map((one) => one.label);
   await choose(w, "Midterm 1");
   at = page(w);
   out.exam = headOf(at.detail);
+  out.placed = said(at.detail, "cw-placed");
   await w.press(at.detail, "Open in Gradescope");
   out.links = w.kept.links.slice();
   out.examTitle = buttons(at.detail).find((one) => words(one) === "Open in Gradescope").title;
@@ -301,10 +318,10 @@ async function listed() {
 
 async function material() {
   // What was added for one thing: pasted words, a file, or what its own place hands over. Kept in the course's Space.
-  const w = await open(PLAY.graded);
+  const w = await open(GRADED);
   const space = bioSpace(w, "");
   const out = {};
-  const lab = thing(PLAY.graded, "Lab report 3");
+  const lab = thing(GRADED, "Lab report 3");
   await choose(w, "Lab report 3");
   let at = page(w);
   out.heads = heads(at.detail);
@@ -322,7 +339,7 @@ async function material() {
   out.withNote = { files: find(at.detail, has("cw-file")).map(words), quiet: quiet(at.detail), box: find(at.detail, (one) => one.tag === "input")[0].disabled, placeholder: find(at.detail, (one) => one.tag === "input")[0].placeholder };
   // The same thing under its other place's id (one row for both), and a thing of that name in another course.
   out.same = { merged: w.store.materialOf(space.id, { id: "x", title: "something else", course: "BIO 201", merged: [lab.id] }).length, name: w.store.materialOf(space.id, { id: lab.merged[0], title: "lab  REPORT 3", course: "bio201" }).length,
-    elsewhere: w.store.materialOf(space.id, { id: "x", title: "Lab report 3", course: "MATH 240" }).length, another: w.store.materialOf(space.id, thing(PLAY.graded, "Field notes")).length,
+    elsewhere: w.store.materialOf(space.id, { id: "x", title: "Lab report 3", course: "MATH 240" }).length, another: w.store.materialOf(space.id, thing(GRADED, "Field notes")).length,
     otherName: w.store.materialOf(space.id, { id: "x", title: "Lab report 30", course: "BIO 201" }).length };
   // A file from this computer; one that can't be read is said and not added.
   w.kept.files.push(["C:\\Users\\me\\Downloads\\lab3.pdf", "C:\\Users\\me\\Downloads\\photo.png"]);
@@ -333,17 +350,17 @@ async function material() {
   out.opened = w.kept.opened.slice();
   // What was added for it in another Space is that Space's; and a task started on it is no question about it.
   const apart = w.store.createSpace({ name: "Another Space" });
-  const lab3 = thing(PLAY.graded, "Lab report 3");
+  const lab3 = thing(GRADED, "Lab report 3");
   w.store.quietly(() => { w.store.createResource({ space: apart.id, name: "Elsewhere", kind: "note", about: lab3 }); w.store.createTask({ space: space.id, title: "Work on it", about: lab3 }); });
   // Only an agent that works on text is handed pasted words: one that only reads folders answers from folders, or not at all.
-  const r = await open(PLAY.graded);
+  const r = await open(GRADED);
   const lone = r.store.createSpace({ name: "Biology", course: { source: "canvas", name: "BIO 201" } });
   r.store.addToSpace(r.agents.analyst.id, lone.id);
-  r.store.createResource({ space: lone.id, name: "Lab report 3 · instructions", kind: "note", where: "Write up the enzyme assay.", about: thing(PLAY.graded, "Lab report 3") });
-  out.readerAlone = [r.store.answerers(lone.id, thing(PLAY.graded, "Lab report 3")).map((one) => one.from)];
+  r.store.createResource({ space: lone.id, name: "Lab report 3 · instructions", kind: "note", where: "Write up the enzyme assay.", about: thing(GRADED, "Lab report 3") });
+  out.readerAlone = [r.store.answerers(lone.id, thing(GRADED, "Lab report 3")).map((one) => one.from)];
   const shelf = r.store.createResource({ space: lone.id, name: "Notes", kind: "folder", where: FOLDER });
   r.store.grant(shelf.id, r.agents.analyst.id);
-  out.readerAlone.push(r.store.answerers(lone.id, thing(PLAY.graded, "Lab report 3")).map((one) => [one.from, one.agent.name]));
+  out.readerAlone.push(r.store.answerers(lone.id, thing(GRADED, "Lab report 3")).map((one) => [one.from, one.agent.name]));
   out.apart = { files: find(page(w).detail, has("cw-file")).length, here: w.store.materialOf(space.id, lab3).length, there: w.store.materialOf(apart.id, lab3).length,
     questions: w.store.questionsAbout(lab3).length, works: w.store.worksOn(lab3).length, asked: find(page(w).detail, has("ask-item")).length };
   // Taken off: asked first.
@@ -368,9 +385,9 @@ async function material() {
   await w.press(page(w).detail, "Start on it");
   await tick(); await tick(); await tick();
   await w.press(w.layer, "Save for later");
-  const works = w.store.worksOn(thing(PLAY.graded, "Pre-lab questions 4"));
+  const works = w.store.worksOn(thing(GRADED, "Pre-lab questions 4"));
   out.started = { tasks: works.map((one) => [one.about.title, Boolean(one.question)]), drawn: find(page(w).detail, (one) => has("block")(one) || has("task")(one)).length > 0,
-    elsewhere: w.store.worksOn(thing(PLAY.graded, "Field notes")).length };
+    elsewhere: w.store.worksOn(thing(GRADED, "Field notes")).length };
   // Where the thing's own place can hand its instructions over, that is offered; a refusal says why, and nothing is added.
   const t = await open(PLAY.token);
   const bio = bioSpace(t, "");
@@ -389,10 +406,10 @@ async function material() {
 
 async function questions() {
   // Questions about one thing: asked of an agent of the course's Space, from what it may read there and what was added.
-  const w = await open(PLAY.graded);
+  const w = await open(GRADED);
   const space = bioSpace(w, "");
   const out = {};
-  const lab = thing(PLAY.graded, "Lab report 3");
+  const lab = thing(GRADED, "Lab report 3");
   await choose(w, "Lab report 3");
   // With nothing to answer from, nothing is asked.
   out.nothing = { ask: await w.press(page(w).detail, "Ask"), store: await w.store.ask(space.id, "What does it ask for?", "", lab), briefs: w.kept.briefs.length };
@@ -420,14 +437,14 @@ async function questions() {
   out.answer = find(at.detail, has("ask-item")).map((one) => ({ q: words(find(one, has("ask-q"))[0]), text: words(one).includes(PLAY.textedSays), buttons: labels(one) }));
   out.count = said(at.detail, "badge");
   out.after = { tasks: w.store.tasksIn(space.id).length === before.tasks, attention: w.store.attention().length === before.attention, status: w.store.task(asked.id).status };
-  out.elsewhere = { other: w.store.questionsAbout(thing(PLAY.graded, "Field notes")).length, twin: w.store.questionsAbout({ id: lab.merged[0], title: "Lab Report 3", course: "BIO 201" }).length };
+  out.elsewhere = { other: w.store.questionsAbout(thing(GRADED, "Field notes")).length, twin: w.store.questionsAbout({ id: lab.merged[0], title: "Lab Report 3", course: "BIO 201" }).length };
   // A question about it kept in another Space (asked there before the course was this Space's) is that Space's: it is not drawn here.
   const before2 = find(page(w).detail, has("ask-item")).length;
   const away = w.store.createSpace({ name: "Elsewhere" });
   w.store.quietly(() => w.store.createTask({ space: away.id, title: "Asked elsewhere", brief: "Asked elsewhere", question: true, about: lab }));
   out.elsewhere.space = [before2, find(page(w).detail, has("ask-item")).length, w.store.questionsAbout(lab).length];
   // With a folder the Space's reader may read, that agent answers, from the folder and what was added.
-  const f = await open(PLAY.graded);
+  const f = await open(GRADED);
   const read = bioSpace(f, FOLDER);
   f.store.createResource({ space: read.id, name: "Lab report 3 · instructions", kind: "note", where: "Write up the enzyme assay.", about: lab });
   await choose(f, "Lab report 3");
@@ -505,7 +522,7 @@ async function lectures() {
   const out = {};
   await choose(w, "Lab report 3");
   let at = page(w);
-  const part = () => find(page(w).detail, has("cw-lectures"));
+  const part = () => find(page(w).detail, (one) => has("cw-lectures")(one) || has("lec-top")(one));
   out.heads = heads(at.detail);
   out.before = { line: part().map(words), asked: w.kept.groupsAsked.length };
   await w.press(part()[0], "Read them from Panopto");
@@ -526,14 +543,20 @@ async function lectures() {
   out.waiting = part().map((one) => ({ text: words(find(one, (kid) => kid.tag === "span")[0]), buttons: labels(one) }));
   w.hear(PLAY.gathered);
   out.gathered = part().map((one) => ({ text: words(find(one, (kid) => kid.tag === "span")[0]), buttons: labels(one) }));
+  // The lectures themselves, and what can be done about them, are on the course's own page.
+  await w.press(part()[0], "See the lectures");
+  page(w);  // the first draw asks the app's side for them
+  await tick();
   w.kept.gatherAnswer = PLAY.gathered;
-  await w.press(part()[0], "Look now");
+  out.onPage = { heads: heads(page(w).detail).slice(0, 1), says: words(find(part()[0], (kid) => kid.tag === "p")[0]), buttons: labels(part()[0]), rows: find(page(w).detail, has("lec")).length };
+  await find(part()[0], (one) => one.title === "Look for new lectures now")[0].run();
   out.looked = w.kept.gathers.slice();
   // A question about the thing now goes with the lectures' folder too.
   const lab = thing(PLAY.first, "Lab report 3");
   await w.store.ask(space.id, "What did the lecture say about enzymes?", "", lab);
   out.asked = w.kept.briefs.slice(-1)[0].resources.map((one) => [one.name, one.kind, one.allowed]);
   // Followed again (the sheet opened anew): the folder is not a second resource.
+  await tick();
   w.kept.unfollowAnswer = PLAY.unfollowed;
   w.rec.answer = false;
   await w.press(part()[0], "Stop reading them");
@@ -562,13 +585,14 @@ async function lectures() {
   const there = troubled.connections.find((one) => one.key === "panopto").state.follows[0];
   Object.assign(there, { error: "Panopto needs your sign-in again.", partly: true, left: 2, busy: true });
   w.hear(troubled);
+  await choose(w, "Lab report 3");
   out.troubled = part().map((one) => words(find(one, (kid) => kid.tag === "span")[0]));
   // Nobody in the Space reads folders: the sheet says so, and the folder is given to nobody.
   const n = await open(PLAY.first);
   const bare = n.store.createSpace({ name: "Biology", course: { source: "canvas", name: "BIO 201" } });
   n.store.addToSpace ? n.store.addToSpace(n.agents.writer.id, bare.id) : n.store.addMember(bare.id, n.agents.writer.id);
   await choose(n, "Lab report 3");
-  await n.press(find(page(n).detail, has("cw-lectures"))[0], "Read them from Panopto");
+  await n.press(find(page(n).detail, has("lec-top"))[0], "Read them from Panopto");
   const alone = n.rec.dialogs[n.rec.dialogs.length - 1];
   n.kept.followAnswer = PLAY.followed;
   await n.action(alone, "Read them");
@@ -708,7 +732,7 @@ async function reviewed() {
     const item = { ...copy(thing(PLAY.first, "Lab report 3")), course };
     t.hear({ ...copy(PLAY.first), due: { ...copy(PLAY.first.due), items: [item], undated: [] } });
     await choose(t, "Lab report 3");
-    await t.press(find(page(t).detail, has("cw-lectures"))[0], "Read them from Panopto");
+    await t.press(find(page(t).detail, has("lec-top"))[0], "Read them from Panopto");
     const sheet = t.rec.dialogs[t.rec.dialogs.length - 1];
     return [made.name, find(sheet.body, (each) => each.tag === "input").map((each) => each.checked)];
   };

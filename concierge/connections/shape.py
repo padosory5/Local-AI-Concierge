@@ -49,6 +49,7 @@ DONE = "done"  # ticked off by the user at the place, with nothing to hand in
 NOTHING = ""  # nothing to hand in (a date in the calendar), or a way in that can't tell
 STATES = (HANDED_IN, NOT_HANDED_IN, MISSING, EXCUSED, DONE, NOTHING)
 
+FIRST_YEAR, LAST_YEAR = 1990, 2100  # a date outside these was typed wrong: this computer can't even place most of them
 MAX_TITLE = 200
 MAX_COURSE = 80
 
@@ -95,6 +96,15 @@ class Consent:
     agree: str  # beside the box they tick
     go: str  # the button that then opens the place's own sign-in
     waiting: str  # said on the card while that window is open
+    # What the yes covers can grow. `terms` is counted up when it does; a place agreed to before goes on as it was agreed, and its
+    # card says what Noir can now also do (`grew`) beside one button (`grow`) that is the yes to that.
+    terms: int = 1
+    grew: str = ""
+    grow: str = ""
+    # `typed`: the wording from which on the yes covers what the user typed there as their own answers. 0 where it never does.
+    # `quiet`: what grew is offered where it is about (the place's card, the page on how they write), and not on Home.
+    typed: int = 0
+    quiet: bool = False
 
 
 @dataclass(frozen=True)
@@ -119,6 +129,16 @@ class Way:
     # Nothing is typed and Noir reaches nothing: a helper in the user's own browser reads the place with the sign-in that browser has,
     # and hands what it read to Noir on this computer (concierge/browser). The way's `read` is handed that, as `Reach.handed`.
     helper: bool = False
+    # The user signs in once, in a window of a browser that is Noir's own, and Noir then reads the place with that browser
+    # by itself (concierge/browser/own.py). What it read is handed to the way's `read` as the helper's is.
+    own: bool = False
+    offer: str = ""  # how a page offers this way where another is connected: the start of one sentence, in the place's words
+    title: str = ""  # what its form is called, where "Connect" and the place's name say too little
+
+    @property
+    def whole(self) -> bool:
+        """Whether this way reads the place whole, through a browser: the user's with a helper in it, or one of Noir's own."""
+        return self.helper or self.own
 
 
 @dataclass(frozen=True)
@@ -134,6 +154,10 @@ class Gives:
     # `follows`: what keeping up reads, said before the user agrees.
     grouped: str = ""
     follows: str = ""
+    # Where a course's own group can be told by its name (`Connection.search`), every course of the term is kept up with on one
+    # yes: `finds` is what that does, said before it, and `find` the button that is the yes for a place connected before it was asked.
+    finds: str = ""
+    find: str = ""
 
 
 @dataclass(frozen=True)
@@ -187,6 +211,8 @@ class Connection:
     begin: Callable = field(compare=False, repr=False, default=None)
     finish: Callable = field(compare=False, repr=False, default=None)
     arrived: Callable = field(compare=False, repr=False, default=None)
+    # What to put right at the place when a sign-in in the browser comes to nothing: said with every such trouble, as a place tells an app little of why.
+    puts_right: str = ""
     # What it can hand a task: listed(way, reach) -> [{"id", "name", "when", "minutes"}], and
     # fetch(way, what, reach) -> {"name", "text", "ext", "words", "minutes"}, `what` being an id from that list or a link.
     gives: Gives | None = None
@@ -196,21 +222,45 @@ class Connection:
     # within(way, group id, reach) -> {"items": everything in one group, as `listed` gives them, "partly": True when only some could be listed}
     groups: Callable = field(compare=False, repr=False, default=None)
     within: Callable = field(compare=False, repr=False, default=None)
+    # search(way, words, reach) -> the groups whose names hold those words, as [{"id", "name", "parent": the group it is in, "count": 0}]: how a course's own is found (finding.py)
+    search: Callable = field(compare=False, repr=False, default=None)
+    # How this place's own address is told among the links a school's courses hold, as a pattern a whole host must match, and the
+    # hosts of that kind that are no school's: so a user is not asked for an address Noir has already read.
+    site: str = ""
+    not_site: str = ""
     # For a way that is pasted: paste(text, course, now, of) -> {"items", "left": names with no date}, raising
     # ConnectionProblem with words for the user. `of` is the place whose course it is, when another place names it.
     pastes: Pastes | None = None
     paste: Callable = field(compare=False, repr=False, default=None)
     # What one thing asks, as the place shows it and question by question: asks(way, ident, reach, whole) -> {"ok", "intro", "questions", ...},
-    # and what was read of one course: course(way, name, reach, same) -> {"ok", "syllabus", "groups", "work", ...}. Both read what is on this
+    # and what was read of one course: course(way, name, reach, same, fits) -> {"ok", "syllabus", "groups", "work", ...}. Both read what is on this
     # computer already and ask the place nothing.
     asks: Callable = field(compare=False, repr=False, default=None)
     course: Callable = field(compare=False, repr=False, default=None)
+    # What the user typed there as their own answers, of what was read already: typed(way, reach) -> [{"id", "title", "course", "when", "text", "asks"}].
+    typed: Callable = field(compare=False, repr=False, default=None)
+    # What each course says of using AI, of what was read already: rules(way, reach) -> what `canvas_whole.ai_rules` gives.
+    rules: Callable = field(compare=False, repr=False, default=None)
+    # What each course's syllabus says, paragraph by paragraph, of what was read already: syllabus(way, reach) -> what `canvas_whole.syllabus` gives.
+    syllabus: Callable = field(compare=False, repr=False, default=None)
+    # One thing for a task to work from, of what was read already: hand(way, ident, reach) -> {"text": as `fetch` gives it or nothing, "papers": its PDFs, each {"name", "path"}}.
+    hand: Callable = field(compare=False, repr=False, default=None)
+    # Handing in: how its pages take work ("typed" in a box, "file"), and for a place read whole, how one thing stands there, of what was read
+    # already: hand_in(way, ident, reach) -> what `canvas_whole.hand_in` gives. Nothing is handed in by Noir, anywhere.
+    hands: tuple[str, ...] = ()
+    by_page: bool = False  # its hand-in asks which page of the file each question is on
+    hand_in: Callable = field(compare=False, repr=False, default=None)
     # For a way read by the browser's helper: wants(way, reach) -> the files to ask the helper for after a reading, each {"site", "course", "file"};
     # same(ident) -> the id this way knows a thing by that another way in knew as `ident` ("" when it is no such thing);
     # practice_handed(now) -> a made-up reading and its files, for a practice run.
     wants: Callable = field(compare=False, repr=False, default=None)
     same: Callable = field(compare=False, repr=False, default=None)
     practice_handed: Callable = field(compare=False, repr=False, default=None)
+    # For a place that hands out an assignment's own PDF with its list: paper(address, door) -> the file's bytes, raising ConnectionProblem.
+    # The address comes from what the place's `read` hands back as "papers" ({"key", "mark", "name", "course", "url"}), is asked once and kept nowhere.
+    # practice_paper(address) -> the place on this computer of a made-up one that ships with the app, for a practice run.
+    paper: Callable = field(compare=False, repr=False, default=None)
+    practice_paper: Callable = field(compare=False, repr=False, default=None)
 
     def way(self, key: str) -> Way | None:
         return next((one for one in self.ways if one.key == key), None)
@@ -221,10 +271,11 @@ def moment(when: datetime) -> str:
     return when.astimezone(timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ")
 
 
-A_SCORE = re.compile(r"^\s*(-?\d{1,6}(?:\.\d{1,3})?)\s*/\s*(\d{1,6}(?:\.\d{1,3})?)\s*$")
+A_SCORE = re.compile(r"^\s*(-?\d{1,6}(?:\.\d{1,8})?)\s*/\s*(\d{1,6}(?:\.\d{1,8})?)\s*$")
 A_STANDING = re.compile(r"^\d{1,3}(?:\.\d)?$")
 MAX_GRADE = 12       # a letter grade as a course site writes one ("A-", "Pass", "Complete")
 MAX_STANDINGS = 40
+MAX_SCHEMES = 6  # the ways a syllabus lists to work one grade out
 
 
 def score_text(text) -> str:
@@ -233,7 +284,7 @@ def score_text(text) -> str:
     found = A_SCORE.match(str(text or ""))
     if not found:
         return ""
-    plain = lambda number: number.rstrip("0").rstrip(".") if "." in number else number  # noqa: E731
+    plain = lambda number: f"{round(float(number), 2):g}" if "." in number else number  # noqa: E731  (to two decimals: a score a site worked out itself has many)
     return f"{plain(found.group(1))} / {plain(found.group(2))}"
 
 
@@ -248,19 +299,71 @@ def standing_lines(told) -> list[dict]:
         score = one.get("score") if isinstance(one.get("score"), str) and A_STANDING.match(one["score"]) else ""
         grade = " ".join(one["grade"].split())[:MAX_GRADE] if isinstance(one.get("grade"), str) else ""
         if score or grade:
-            lines.append({"course": " ".join(one["course"].split())[:MAX_COURSE], "score": score, "grade": grade})
+            # `term`: the quarter the course is of, where the place says it. `sum`: the score is Noir's own sum of the scores the
+            # place shows, because the place shows no total of its own, over `graded` things. `final`: the course is over.
+            term = " ".join(one["term"].split())[:60] if isinstance(one.get("term"), str) else ""
+            graded = one.get("graded") if isinstance(one.get("graded"), int) and not isinstance(one.get("graded"), bool) and 0 < one["graded"] < 10_000 else 0
+            lines.append({"course": " ".join(one["course"].split())[:MAX_COURSE], "score": score, "grade": grade, **({"term": term} if term else {}),
+                          **({"sum": True, "graded": graded} if one.get("sum") is True and score and graded else {}), **({"final": True} if one.get("final") is True else {})})
     return lines[:MAX_STANDINGS]
 
 
+MAX_MAKEUP = 60      # courses
+MAX_GROUPS = 40
+
+
+def makeup_lines(told) -> list[dict]:
+    """How each course makes up its grade, as a place told it or as it was kept: whether the site weighs its parts, each
+    part with its weight, its drop rules and the work it leaves out, and the parts a syllabus lists with their shares.
+    Anything else, from a place or from a file changed by hand, is passed over: it mustn't stop a listing."""
+    words = lambda value, most=MAX_COURSE: " ".join(value.split())[:most] if isinstance(value, str) else ""  # noqa: E731
+    number = lambda value: float(value) if isinstance(value, (int, float)) and not isinstance(value, bool) and 0 <= value <= 1000 else 0.0  # noqa: E731
+    count = lambda value: value if isinstance(value, int) and not isinstance(value, bool) and 0 < value < 50 else 0  # noqa: E731
+    ids = lambda value: [one for one in value if isinstance(one, str) and len(one) < 80][:400] if isinstance(value, list) else []  # noqa: E731
+    lines = []
+    for one in told if isinstance(told, list) else []:
+        if not isinstance(one, dict) or not words(one.get("course")):
+            continue
+        groups = []
+        for group in one.get("groups") if isinstance(one.get("groups"), list) else []:
+            if isinstance(group, dict) and words(group.get("name")):
+                rules = group.get("rules") if isinstance(group.get("rules"), dict) else {}
+                groups.append({"name": words(group["name"]), "weight": number(group.get("weight")),
+                               "rules": {"drop_lowest": count(rules.get("drop_lowest")), "drop_highest": count(rules.get("drop_highest")), "never_drop": ids(rules.get("never_drop"))}, "out": ids(group.get("out"))})
+        def parts_of(told) -> list[dict]:
+            parts = []
+            for part in told if isinstance(told, list) else []:
+                if isinstance(part, dict) and words(part.get("name"), 80) and isinstance(part.get("weight"), str) and re.fullmatch(r"\d{1,3}(?:\.\d{1,2})?", part["weight"]):
+                    # What a part says of which of its scores count: the lowest dropped, or only the best or worst of them.
+                    extras = {}
+                    if part.get("pick") in ("best", "worst") and count(part.get("count")) and words(part.get("of"), 80):
+                        extras.update(pick=part["pick"], count=min(part["count"], 60), of=words(part["of"], 80))
+                    if count(part.get("drop")):
+                        extras["drop"] = min(part["drop"], 20)
+                    parts.append({"name": words(part["name"], 80), "weight": part["weight"], **extras})
+            return parts[:16]
+
+        # Every way the syllabus lists to work the grade out, where it lists more than one, and whether the higher counts.
+        schemes = [{"name": words(scheme.get("name"), 80) or f"Scheme {at}", "parts": parts_of(scheme.get("parts"))}
+                   for at, scheme in enumerate(one.get("schemes") if isinstance(one.get("schemes"), list) else [], 1) if isinstance(scheme, dict) and parts_of(scheme.get("parts"))][:MAX_SCHEMES]
+        lines.append({"course": words(one["course"]), "weighted": one.get("weighted") is True, "groups": groups[:MAX_GROUPS], "shares": parts_of(one.get("shares")), "from": words(one.get("from"), 200),
+                      **({"term": words(one.get("term"), 60)} if words(one.get("term"), 60) else {}),
+                      **({"schemes": schemes, "rule": "best" if one.get("rule") == "best" else ""} if len(schemes) > 1 else {})})
+    return lines[:MAX_MAKEUP]
+
+
 def item(source: str, ident: str, title: str, due: datetime | date | None, *, course: str = "", kind: str = "", link: str = "", state: str = NOTHING, ref: str = "", graded: bool = False,
-         score: str = "") -> dict:
+         score: str = "", term: str = "", group: str = "", nothing: bool = False) -> dict:
     """One thing a place lists. `due` is a moment, or a day when the place gave no time
     (`day` is then true and the day is the user's own, whatever the time zone), or nothing
     for a thing the place lists with no date (`due` is then ""): such a thing is kept apart
     from what is due and never put on that list. `ref`, only where the place can hand a task
     more of this thing, is what its `fetch` is asked with. `graded`: the place says a grade
     was posted for it, and `score` the score it shows beside it, as two numbers ("18 / 20").
-    Until 22 December 2026 no score was kept; the user then said Noir may read their scores."""
+    Until 22 December 2026 no score was kept; the user then said Noir may read their scores.
+    `term`: the quarter or semester its course is of, by the place's own name for it. `group`: the place's own name
+    for the part of the grade it is in ("Exams"). `nothing`: the place says nothing is handed in for it there (an
+    exam's score, a line in the gradebook), which is how an exam's grade is told from work to hand in."""
     score = score_text(score) if graded else ""
     whole_day = due is not None and not isinstance(due, datetime)
     return {
@@ -270,4 +373,5 @@ def item(source: str, ident: str, title: str, due: datetime | date | None, *, co
         "due": "" if due is None else due.isoformat() if whole_day else moment(due), "day": whole_day,
         "kind": str(kind or ""), "link": str(link or ""), "state": state if state in STATES else NOTHING,
         **({"ref": str(ref)} if ref else {}), **({"graded": True} if graded else {}), **({"score": score} if score else {}),
+        **({"term": " ".join(str(term).split())[:60]} if term else {}), **({"group": " ".join(str(group).split())[:MAX_COURSE]} if group else {}), **({"nothing": True} if nothing else {}),
     }

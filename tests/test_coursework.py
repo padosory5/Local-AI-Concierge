@@ -19,7 +19,8 @@ import pytest
 import requests
 
 from concierge.connections import (
-    CANT_FOLLOW, CATALOG, GATHER_MOST, GRADE_DAYS, NOT_A_SORT, NOT_CONNECTED, NOT_FOLLOWED, NOT_LISTED, PICK_A_GROUP, PRACTICE_FOLLOW, WHICH_COURSE, Connections, MemoryKeys, canvas, gradescope, panopto, sorts,
+    KEPT_GONE_DAYS,
+    CANT_FOLLOW, CATALOG, GATHER_MOST, GRADE_DAYS, NOT_A_SORT, NOT_CONNECTED, NOT_FOLLOWED, NOT_LISTED, PICK_A_GROUP, WHICH_COURSE, Connections, MemoryKeys, canvas, gradescope, panopto, sorts,
 )
 from concierge.connections.shape import HANDED_IN, NOT_HANDED_IN, moment
 from tests.test_connections import BASE as SCHOOL, ROWS, TOKEN, School, at
@@ -43,9 +44,10 @@ def undated(home: Home) -> list[dict]:
 
 WORK = ["Homework 3", "HW 7: Eigenvalues", "Problem Set 4", "PS2 (written)", "Lab 5 Report", "Programming Assignment 2", "PA3 - Heaps", "Project Milestone 1", "Final Project Report",
         "Essay 2 Draft", "Reading Response 6", "Worksheet 9", "Pre-lab questions 4", "Design Doc", "Checkpoint 2 code", "Final Paper", "Final Project Presentation Slides",
-        "Midterm Review Worksheet", "Exam Wrapper Reflection", "Quiz Corrections 2", "Write unit tests for the parser", "과제 3", "실습 보고서 2", "숙제 5", "기말 보고서", "Field notes"]
-EXAMS = ["Midterm 1", "Midterm 2", "Final Exam", "Final", "Final (Makeup)", "Exam 2", "Quiz 5", "Quiz 3 (in section)", "Midterm Exam - Version B", "MT1", "Test 3", "Practice Midterm",
-         "Lab Practical", "Prelim 1", "Weekly Quiz 11", "Quizzes 1-3", "Finals", "중간고사", "기말고사", "퀴즈 4", "기말 시험"]
+        "Midterm Review Worksheet", "Exam Wrapper Reflection", "Quiz Corrections 2", "Write unit tests for the parser", "과제 3", "실습 보고서 2", "숙제 5", "기말 보고서", "Field notes", "Practice Midterm", "Mock final exam", "Sample Midterm 2", "Pre-test 3", "Pre test: vectors", "Pretest 7", "모의 시험 2"]
+EXAMS = ["Midterm 1", "Midterm 2", "Final Exam", "Final", "Final (Makeup)", "Exam 2", "Midterm Exam - Version B", "MT1", "Test 3",
+         "Lab Practical", "Prelim 1", "Finals", "중간고사", "기말고사", "기말 시험", "Midterm quiz"]
+QUIZZES = ["Quiz 5", "Quiz 3 (in section)", "Weekly Quiz 11", "Quizzes 1-3", "퀴즈 4"]  # sat, and no exam (the user, 26 December 2026)
 OTHERS = ["Midterm 1 Regrade Requests", "Attendance Week 4", "Course Survey", "Participation", "Syllabus Acknowledgement", "Academic Integrity Form", "Lecture 12 check-in",
           "Team Formation", "Extra Credit Poll", "Office Hours Sign-up", "출석 확인", "강의 평가 설문"]
 
@@ -53,18 +55,24 @@ OTHERS = ["Midterm 1 Regrade Requests", "Attendance Week 4", "Course Survey", "P
 def test_a_name_says_whether_a_thing_is_work_to_hand_in_an_exam_or_something_else():
     assert [name for name in WORK if sorts.sort_of(name, "assignment") != sorts.TO_HAND_IN] == []
     assert [name for name in EXAMS if sorts.sort_of(name, "assignment") != sorts.EXAM] == []
+    assert [name for name in QUIZZES if sorts.sort_of(name, "assignment") != sorts.QUIZ] == [] and sorts.sort_of("Quiz 5", "event") == sorts.QUIZ
     assert [name for name in OTHERS if sorts.sort_of(name, "assignment") != sorts.OTHER] == []
     # A name no word places is work to hand in, and so is one that isn't words at all; nothing here raises.
     assert sorts.sort_of("Zeta 4", "") == sorts.TO_HAND_IN and sorts.sort_of(None) == sorts.TO_HAND_IN and sorts.sort_of(7, "assignment") == sorts.TO_HAND_IN
-    assert sorts.CHOICES == (sorts.TO_HAND_IN, sorts.EXAM, sorts.OTHER)
+    assert sorts.CHOICES == (sorts.TO_HAND_IN, sorts.EXAM, sorts.QUIZ, sorts.OTHER)
     # A name typed with its marks apart (as a Mac writes Korean in a file's name) is the same name.
     apart = unicodedata.normalize("NFD", "중간고사")
     assert apart != "중간고사" and sorts.sort_of(apart, "assignment") == sorts.EXAM and sorts.sort_of(unicodedata.normalize("NFD", "출석 확인"), "assignment") == sorts.OTHER
 
 
-def test_the_places_own_word_for_a_quiz_settles_it_and_a_calendar_event_is_an_exam_only_when_its_name_says_one_is_sat():
-    assert sorts.sort_of("Week 6 check", "quiz") == sorts.EXAM and sorts.sort_of("Quiz Corrections 2", "quiz") == sorts.EXAM  # Canvas says it is one
-    assert sorts.sort_of("Attendance quiz survey", "quiz") == sorts.OTHER  # a roll call, whatever it is filed as
+def test_a_places_word_quiz_settles_nothing_and_a_calendar_event_is_an_exam_only_when_its_name_says_one_is_sat():
+    # A course site files a pretest, a warm-up and a problem set as a quiz when they are answered in its quiz tool. Until 26 December 2026
+    # that word made each an exam. How such a thing is taken is its syllabus's to say (tests/test_taken.py).
+    assert sorts.sort_of("Week 6 check", "quiz") == sorts.TO_HAND_IN and sorts.sort_of("Problem Set 4", "quiz") == sorts.TO_HAND_IN and sorts.sort_of("Quiz 5", "quiz") == sorts.QUIZ
+    assert [sorts.sort_of("Tut 12 Pretest", "quiz", taken=how) for how in ("homework", "quiz", "exam")] == [sorts.TO_HAND_IN, sorts.QUIZ, sorts.EXAM]
+    assert sorts.sort_of("Week 7 sheet", nothing=True, taken="quiz") == sorts.QUIZ and sorts.sort_of("Chapter 3", "", "Quizzes") == sorts.QUIZ  # with nothing handed in for it, and by the part it is in
+    assert sorts.sort_of("Pretest 7", "quiz", nothing=True, taken="homework") == sorts.OTHER  # nothing is handed in for it there: never work to hand in
+    assert sorts.sort_of("Attendance quiz survey", "quiz", taken="exam") == sorts.OTHER  # a roll call, whatever it is filed as
     events = {"Lecture": sorts.EVENT, "Office hours": sorts.EVENT, "Midterm 2": sorts.EXAM, "Final Exam": sorts.EXAM, "Midterm review session": sorts.EVENT, "Quiz section": sorts.EVENT,
               "Exam prep Q&A": sorts.EVENT, "Final exam review lecture": sorts.EVENT, "중간고사": sorts.EXAM, "중간고사 복습": sorts.EVENT, "Project demo day": sorts.EVENT}
     assert {name: sorts.sort_of(name, "event") for name in events} == events
@@ -133,8 +141,9 @@ def test_what_is_graded_at_the_first_read_is_no_news_and_a_thing_with_no_date_is
     home = Home(tmp_path)
     home.sign_in()
     quiz = by_title(home.due())["Quiz 5"]
-    assert quiz["graded"] is True and quiz["posted"] == "" and quiz["state"] == HANDED_IN and quiz["sort"] == "exam"
-    assert [(one["title"], one["course"], one["due"], one["sort"], one["first"]) for one in undated(home)] == [("Reading for week 9", "BIO 201", "", "hand_in", "")]
+    assert quiz["graded"] is True and quiz["posted"] == "" and quiz["state"] == HANDED_IN and quiz["sort"] == "quiz"
+    # A thing Gradescope lists with no date is one the instructor put up: nothing is handed in for it, so it is never work to hand in (23 December 2026).
+    assert [(one["title"], one["course"], one["due"], one["sort"], one["first"], one.get("nothing")) for one in undated(home)] == [("Reading for week 9", "BIO 201", "", "other", "", True)]
     assert "Reading for week 9" not in by_title(home.due()) and all(one["due"] for one in home.due())
     kept = json.loads(home.on_disk())["connections"]["gradescope"]
     assert kept["grades"] is True and [one["title"] for one in kept["loose"]] == ["Reading for week 9"]
@@ -232,7 +241,7 @@ def test_canvas_says_a_grade_was_posted_too_and_only_one_posted_after_the_first_
     assert here.connect("canvas", "token", {"address": SCHOOL, "token": TOKEN})["ok"] is True
     mine = by_title(here.listing()["due"]["items"])
     assert mine["Lab report 3"]["graded"] is True and mine["Lab report 3"]["posted"] == "" and "graded" not in mine["Problem set 9"]
-    assert mine["Quiz 6"]["sort"] == "exam" and mine["Review session"]["sort"] == "event" and mine["Field trip form"]["sort"] == "hand_in"
+    assert mine["Quiz 6"]["sort"] == "quiz" and mine["Review session"]["sort"] == "event" and mine["Field trip form"]["sort"] == "hand_in"
     school.rows[1] = planned(2, 2, "Problem set 9", at(0, 23), {"submitted": True, "graded": True})
     clock[0] = NOW + timedelta(hours=3)
     here.check()
@@ -295,6 +304,9 @@ def test_the_users_word_is_the_rows_under_either_places_id_and_goes_when_the_thi
     home.site.pages["/courses/101"] = course_page(*BIO[1:])  # taken down at Gradescope
     home.later(3)
     home.here.check()
+    assert set(home.here._marks["sorts"]) == {"gradescope:bio201:lab report 3"}  # one check without it is no reason to forget their word
+    home.later(24 * (KEPT_GONE_DAYS + 1))
+    home.here.check()
     assert home.here._marks["sorts"] == {} and "marks" not in json.loads(home.on_disk())
 
 
@@ -316,7 +328,7 @@ def test_a_things_sort_follows_it_when_its_id_moves_and_a_file_changed_by_hand_s
     home.path.write_text(json.dumps(kept), encoding="utf-8")
     again = Home(tmp_path, site=home.site, keys=home.keys)
     listed = again.here.listing()["due"]
-    assert [(one["title"], one["sort"], one.get("sorted")) for one in listed["undated"]] == [("Reading for week 9", "hand_in", None)]  # what a listing works out is never read back
+    assert [(one["title"], one["sort"], one.get("sorted")) for one in listed["undated"]] == [("Reading for week 9", "other", None)]  # what a listing works out is never read back
     assert len(listed["items"]) == len(home.due()) - 1 and again.here._marks["sorts"] == {}
 
 
@@ -349,8 +361,14 @@ FOLDER, OTHER_FOLDER = "aaaaaaaa-aaaa-4aaa-8aaa-aaaaaaaaaaaa", "bbbbbbbb-bbbb-4b
 L7, L6 = "77777777-7777-4777-8777-777777777777", "66666666-6666-4666-8666-666666666666"
 
 
+# What Panopto's own description (read 24 December 2026) lets each list be sorted by. Asked by anything else, it refuses: the
+# folder's list was asked by "Date" until then, which every stand-in here took.
+SORTS = {"sessions": ("Name", "CreatedDate", "Relevance", "UpdatedDate"), "children": ("Name",), "search": ("Name", "Relevance")}
+
+
 class Folders(Panopto):
-    """The tests' made-up Panopto, with its lectures in folders it can list: one folder holds a lecture the user never watched."""
+    """The tests' made-up Panopto, with its lectures in folders it can list: one folder holds a lecture the user never watched.
+    Its folders can be searched for by name (`names`) and can hold folders of their own (`inside`)."""
 
     def __init__(self, **more):
         super().__init__(**more)
@@ -358,15 +376,25 @@ class Folders(Panopto):
             one["FolderDetails"] = {"Id": FOLDER.upper(), "Name": "CIVE 310"}
         self.lectures[L7] = dict(lecture(L7, "Lecture 7: Demand", 49, 6), FolderDetails={"Id": FOLDER, "Name": "CIVE 310"})
         self.folders = {FOLDER: [L9, L8, L7, GUEST]}
+        self.names, self.above, self.inside = {FOLDER: "CIVE 310"}, {}, {}
         self.shut = set()  # folders it won't list for this account
+        self.searchable = True
 
     def __call__(self, method, url, headers=None, params=None, data=None, cookies=None):
         there = urlsplit(url)
         parts = there.path.split("/")
-        if f"{there.scheme}://{there.netloc}" == self.base and len(parts) == 7 and parts[:5] == ["", "Panopto", "api", "v1", "folders"] and parts[6] == "sessions" and self.instead is None:
+        if f"{there.scheme}://{there.netloc}" == self.base and parts[:5] == ["", "Panopto", "api", "v1", "folders"] and parts[-1] in SORTS and self.instead is None:
             self.asked.append({"method": method, "url": url, "headers": dict(headers or {}), "params": dict(params or {}), "data": {}, "cookies": {}})
             if (headers or {}).get("Authorization", "")[7:] not in self.good:
                 return Told({"Error": {"Message": "Unauthorized"}}, 401)
+            if (params or {}).get("sortField", "Name") not in SORTS[parts[-1]] or (params or {}).get("sortOrder", "Asc") not in ("Asc", "Desc"):
+                return Told({"Message": "The request is invalid."}, 400)
+            line = lambda ident: {"Id": ident.upper(), "Name": self.names.get(ident, ""), "ParentFolder": {"Id": "above", "Name": self.above[ident]} if ident in self.above else None}
+            if parts[-1] == "search":
+                words = str((params or {}).get("searchQuery") or "").casefold().split()
+                return Told({"Results": [line(ident) for ident, name in self.names.items() if words and all(word in name.casefold() for word in words)]}) if self.searchable else Told({}, 403)
+            if parts[-1] == "children":
+                return Told({"Results": [line(ident) for ident in self.inside.get(parts[5], [])] if not (params or {}).get("pageNumber") else []})
             if parts[5] in self.shut or parts[5] not in self.folders:
                 return Told({}, 403 if parts[5] in self.shut else 404)
             return Told({"Results": [self.lectures[one] for one in self.folders[parts[5]]] if not (params or {}).get("pageNumber") else []})
@@ -402,7 +430,8 @@ def test_a_place_says_which_groups_its_things_are_kept_in_and_what_keeping_up_wi
     assert lectures.places.groups("panopto") == {"ok": True, "groups": [{"id": FOLDER, "name": "CIVE 310", "count": 3}]}  # the folders of what was watched
     lectures.door.lectures[GUEST].pop("FolderDetails")  # a lecture Panopto names no folder for is in none: no nameless folder is offered
     assert lectures.places.groups("panopto") == {"ok": True, "groups": [{"id": FOLDER, "name": "CIVE 310", "count": 2}]}
-    assert "unless you have Noir keep up with a course's lectures" in CATALOG["panopto"].way("client").reads
+    # What the way in reads is said as it is: each course's own folder, by itself, and the watched list only when it is asked for.
+    assert "Your courses' own folders" in CATALOG["panopto"].way("client").reads and "when you ask for it" in CATALOG["panopto"].way("client").reads
     assert CATALOG["canvas"].within is None and CATALOG["gradescope"].groups is None and "grouped" not in next(one for one in lectures.places.listing()["connections"] if one["key"] == "canvas")["gives"]
 
 
@@ -420,7 +449,10 @@ def test_nothing_is_kept_up_with_without_a_course_a_group_a_connected_place_and_
     practice = Connections(practice=True)
     assert practice.connect("panopto", "client", {"address": "school.panopto.test", "client": "x", "secret": "y"})["ok"] is True
     assert practice.groups("panopto")["groups"][0]["count"] == 3
-    assert practice.follow("panopto", "A made-up course", practice.groups("panopto")["groups"], now=False) == {"ok": False, "why": PRACTICE_FOLLOW}
+    # A practice run keeps up with a course in memory alone: there is no folder of it, and no file.
+    done = practice.follow("panopto", "A made-up course", practice.groups("panopto")["groups"], now=False)
+    assert done["ok"] is True and done["folder"] == "" and [one["count"] for one in next(one for one in done["listing"]["connections"] if one["key"] == "panopto")["state"]["follows"]] == [2]
+    assert not (tmp_path / "practice").exists()
     school = Connections(path=tmp_path / "c" / "connections.json", keys=MemoryKeys(), get=School())
     assert school.connect("canvas", "token", {"address": SCHOOL, "token": TOKEN})["ok"] is True
     assert school.follow("canvas", "BIO 201", [{"id": "1"}], now=False) == {"ok": False, "why": CANT_FOLLOW.format(name="Canvas")}
@@ -431,7 +463,7 @@ def test_every_lecture_in_the_chosen_folder_is_fetched_once_into_the_courses_own
     done = places.follow("panopto", "CIVE  310", [{"id": FOLDER, "name": "CIVE 310"}, {"id": FOLDER, "name": "twice"}], now=False)
     folder = lectures.path.parent / "fetched" / "panopto" / "CIVE 310"
     assert done["ok"] is True and Path(done["folder"]) == folder and folder.is_dir() and course_files(lectures) == []
-    assert followed(lectures) == {"course": "CIVE 310", "groups": ["CIVE 310"], "count": 0, "none": 0, "checked": "", "error": "", "partly": False, "left": 0, "folder": str(folder), "busy": False}
+    assert followed(lectures) == {"course": "CIVE 310", "groups": ["CIVE 310"], "count": 0, "none": 0, "checked": "", "error": "", "partly": False, "left": 0, "folder": str(folder), "busy": False, "auto": False, "fresh": []}
     # One just after midnight in UTC and one just before: on any clock but UTC's own, one of them was another day here,
     # and a file is named by the day it was here.
     door.lectures[L7]["StartTime"], door.lectures[L8]["StartTime"] = "2026-12-14T00:30:00.000Z", "2026-12-16T23:30:00.000Z"
@@ -768,7 +800,7 @@ def test_a_course_followed_while_another_is_being_fetched_waits_its_turn_and_is_
         assert idle(places)
         after = {one["course"]: (one["count"], bool(one["checked"]), one["busy"]) for one in made.state()["follows"]}
         assert after == {"CIVE 310": (3, True, False), "MATH 240": (1, True, False)}
-        assert [one["params"]["pageNumber"] for one in door.calls(f"/folders/{OTHER_FOLDER}/")] == [0, 1]  # asked for twice while it waited, looked at once
+        assert [one["params"]["pageNumber"] for one in door.calls(f"/folders/{OTHER_FOLDER}/sessions")] == [0, 1]  # asked for twice while it waited, looked at once
     finally:
         places.stop()
 

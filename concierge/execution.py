@@ -1082,7 +1082,9 @@ class Runtime:
         """The run for this brief and the way it will be done, or why there is none and its
         cause (R1: a collaboration ends Failed on a step refused here, and every Failed says why
         in a cause; a refused task of the window's own is told by `start` as before)."""
-        state = self.state()
+        writes = self.writes(brief)
+        # A draft is one call to the plan it is written on, with code before and after it (drafting.py): the built-in model has no part in it.
+        state = {"connected": True} if brief.get("draft") is not None and writes["plan"] and writes["ok"] else self.state()
         if not state["connected"]:
             return None, "", state["why"], OTHER if state["why"] == NO_MODEL else UNREACHED
         # The same answer the window was given while the task was written: a task its agent
@@ -1093,7 +1095,6 @@ class Runtime:
         if verdict["fit"] == NO:
             return None, "", verdict["why"], IN_MATERIAL
         # An agent set to run on a plan runs there or not at all: nothing is quietly done by another model.
-        writes = self.writes(brief)
         if not writes["ok"]:
             return None, "", writes["why"], PLAN
         run = _Run(brief)

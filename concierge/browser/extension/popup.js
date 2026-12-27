@@ -11,6 +11,7 @@ const SAYS = {
   slow: "The site asked for fewer requests. The helper waits an hour before it reads again.",
   unreached: "The site couldn't be reached. It is tried again in half an hour.",
 };
+SAYS.fills = "Allowed. When you press for it in Noir, your answer goes into a hand-in page here. Nothing is read, and only you press Submit.";
 const NEEDS = ["signed_out", "not_it", "stopped"];
 
 const el = (tag, name, ...inside) => {
@@ -36,13 +37,13 @@ let origin = ""; // the site this tab is on, when it is a secure one
 function siteCard(site, one, here) {
   const says = el("span", `says${NEEDS.includes(one.state) ? " need" : ""}`, [SAYS[one.state] || one.state, one.state === "read" && one.at ? `at ${when(one.at)}.` : "", one.why].filter(Boolean).join(" "));
   return el("div", "site", el("b", "", here ? `This tab: ${new URL(site).host}` : new URL(site).host), says,
-    el("div", "row", button("", "Read now", async () => draw(await tell({ noir: "read", origin: site }))),
-      button("", "Stop reading this site", async () => draw(await tell({ noir: "forget", origin: site })))));
+    el("div", "row", one.state === "fills" ? null : button("", "Read now", async () => draw(await tell({ noir: "read", origin: site }))),
+      button("", one.state === "fills" ? "Don't let Noir in here" : "Stop reading this site", async () => draw(await tell({ noir: "forget", origin: site })))));
 }
 
-function offer(stores) {
+function offer(stores, reads) {
   const host = new URL(origin).host;
-  const press = button("main", "Let Noir read this site", async () => {
+  const press = button("main", reads ? "Let Noir read this site" : "Let Noir into this site", async () => {
     press.disabled = true;
     tell({ noir: "asking", origin }); // noted first: the browser may close this window when it asks its own question
     let yes = false;
@@ -50,7 +51,7 @@ function offer(stores) {
     draw(await tell({ noir: yes ? "allowed" : "state", origin }));
   });
   return el("div", "site", el("b", "", `This tab: ${host}`),
-    el("span", "says", "If this is your school's Canvas and you're signed in, the helper can read your courses here. Your browser will ask you itself, and names Canvas's file stores too, so a file an assignment links to can be read."), el("div", "row", press));
+    el("span", "says", !reads ? "If this is your school's Canvas and you're signed in, the helper can put your answers in its hand-in pages when you press for it in Noir. It reads nothing here. Your browser will ask you itself." : "If this is your school's Canvas and you're signed in, the helper can read your courses here. Your browser will ask you itself, and names Canvas's file stores too, so a file an assignment links to can be read."), el("div", "row", press));
 }
 
 function draw(told) {
@@ -62,7 +63,7 @@ function draw(told) {
     : "Noir isn't set up on this computer yet. In Noir, open Settings, then Connections, and connect your course site through your browser.";
   const sites = told.sites || {};
   const tab = document.getElementById("tab");
-  tab.replaceChildren(origin && sites[origin] ? siteCard(origin, sites[origin], true) : origin ? offer(told.stores || [])
+  tab.replaceChildren(origin && sites[origin] ? siteCard(origin, sites[origin], true) : origin ? offer(told.stores || [], told.reads !== false)
     : el("div", "site", el("span", "says", "Open your school's Canvas in this tab, sign in, and press the helper's button again.")));
   document.getElementById("others").replaceChildren(...Object.entries(sites).filter(([site]) => site !== origin).map(([site, one]) => siteCard(site, one, false)));
   document.getElementById("paused").checked = told.paused === true;

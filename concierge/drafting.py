@@ -12,12 +12,15 @@ where a brief carries `draft`. Nothing here knows a course, a site or an assignm
 """
 from __future__ import annotations
 
+import base64
 import json
 import re
 from pathlib import Path
 
-from . import coverage, execution
+from . import coverage, execution, writing
 from .agents import files
+from .connections import paper
+from .connections.questions import called, is_under, label_of
 from .ollama import OllamaError
 from .plans import Plans
 
@@ -30,6 +33,8 @@ NOIRS, YOURS, CHANGED = "noir", "you", "changed"
 
 ASKS_SHARE = 0.5      # of the model's room, the most that what the assignment asks may take: the rest is for what it rests on
 MOST_FILES = 6        # course files sent with one draft, at most
+MOST_PAGES = 12       # pages of the assignment's own PDFs shown to the Writer as pictures, at most
+PAGE_TOKENS = 2600    # of the model's room that one such page takes: measured, a made-up homework of two pages read 4,740 tokens more as pictures than as its 400 tokens of words (24 December 2026)
 MAX_PARTS = 40
 LABEL_CHARS = 40
 LINE_CHARS = 600      # of what a part rests on, still needs, or why it is unsure
@@ -52,6 +57,14 @@ note: one or two sentences the student should read before anything else, or empt
 # Sent back with what the student wants changed. These words were not in the measurement: they are held by tests and one real play.
 AGAIN = ("\nYou are also given your earlier draft and what the student wants changed. Give the whole draft again with that change made, "
          "and change nothing else without need.\nA part marked as the student's own is their writing: give it back exactly as it stands.")
+
+# How the student writes (writing.py), said only where something of it goes along: without it, every word is what it was. TONE as measured
+# with the rest on 22 December and again on 25 December 2026, when a student's own passages moved a draft toward them.
+TONE = ("\nA sample of the student's own writing is given. Where an answer is prose of their own (a post, a reflection, an essay), "
+        "write it the way they write: their sentence length, their words, how they open and close. Do not reuse what the sample is about.")
+THEIR_WAY = ("\nThe student has changed earlier drafts in these ways more than once. Write it their way from the start, wherever it applies. "
+             "What the instructions ask, or what the student wants changed in this draft, comes first.\n")
+MAX_VOICE = 12        # lines of what the student keeps changing, at most
 
 _TEXT = {"type": "string"}
 PART = {"type": "object", "properties": {"part": _TEXT, "answer": _TEXT, "rests_on": _TEXT, "needs_from_you": _TEXT, "unsure": {"type": "boolean"}, "why_unsure": _TEXT},
@@ -94,6 +107,23 @@ def _draft(brief: dict) -> dict:
     return asked if isinstance(asked, dict) else {}
 
 
+def voice_of(brief: dict) -> dict:
+    """What a draft is told of how the student writes, as the app's side put it in the brief: their pieces, the lines of what they keep
+    changing, how the page says each, and the words they keep taking out. Each empty where there is none."""
+    told = _draft(brief).get("voice")
+    told = told if isinstance(told, dict) else {}
+    lines = lambda key: [" ".join(one.split())[:200] for one in told.get(key) if isinstance(one, str) and one.strip()][:MAX_VOICE] if isinstance(told.get(key), list) else []  # noqa: E731
+    pieces = [{"name": _clean(one.get("name"), 120) or "Something they wrote", "text": one["text"].strip()} for one in told.get("pieces") or []
+              if isinstance(one, dict) and isinstance(one.get("text"), str) and one["text"].strip()] if isinstance(told.get("pieces"), list) else []
+    return {"pieces": pieces, "habits": lines("habits"), "says": lines("says"), "out": lines("out")}
+
+
+def voice_words(voice: dict | None) -> str:
+    """What the Writer is told to do with it, after its own words. Nothing where nothing goes along."""
+    voice = voice or {}
+    return (TONE if voice.get("pieces") else "") + (THEIR_WAY + "\n".join(f"- {one}" for one in voice["habits"]) if voice.get("habits") else "")
+
+
 def stages(brief: dict) -> list[dict]:
     """The stages a draft goes through, as the engine tells them. The ones this code does say so."""
     folders = any(one.get("kind") == "folder" for one in brief.get("resources") or [])
@@ -133,6 +163,14 @@ def fit(brief: dict) -> dict:
 
 def _whole(path: Path) -> str:
     return "\n".join(text for _, text in files.read_pages(path)).strip()
+
+
+def _pages(sheet: dict | None, path: Path, most: int) -> list[str]:
+    """The pages of an assignment's PDF as pictures, for a Writer that can be shown them: what a PDF's words lose (a formula, a
+    circuit, a graph) is there. Up to `most`, its first pages first."""
+    if not sheet or most <= 0:
+        return []
+    return [base64.b64encode(one["png"]).decode("ascii") for at in range(min(sheet["pages"], most)) for one in paper.pictures(path, f"p{at}")]
 
 
 def _stem(path: Path) -> tuple[str, str]:
@@ -198,31 +236,44 @@ def gather(runtime, run) -> None:
     asked = _draft(run.brief)
     count = lambda text: len(text.split())  # noqa: E731
     run.stage = COLLECT
-    asks, used = [], 0.0
+    asks, used, shown_pages, unseen, short = [], 0.0, [], [], []
     for one in execution._given(run.brief):
         name, kind, where = one.get("name") or "a resource", one.get("kind"), (one.get("where") or "").strip()
         if kind not in ("note", "file"):
             continue
         if kind == "file":
+            # An assignment's own PDF: its lines read where they stand, and its pages as pictures where the Writer can be shown them.
+            sheet = paper.read(where)
+            pages = _pages(sheet, Path(where), MOST_PAGES - len(shown_pages)) if getattr(run.writer, "sees", False) else []
             try:
-                whole = _whole(Path(where))
+                whole = sheet["text"].strip() if sheet and sheet["words"] and not sheet["columns"] and not sheet["more"] else _whole(Path(where))
             except Exception as error:
-                raise execution._Cant(NOT_READ.format(name=name, why=type(error).__name__)) from error
-            if not whole:
+                if not pages:
+                    raise execution._Cant(NOT_READ.format(name=name, why=type(error).__name__)) from error
+                whole = ""
+            if not whole and not pages:
                 raise execution._Cant(NO_WORDS.format(name=name))
         else:
-            whole = where
-        if not whole.strip():
+            whole, sheet, pages = where, None, []
+        if not whole.strip() and not pages:
             continue
+        shown_pages += [(name, one) for one in pages]
+        used += PAGE_TOKENS * len(pages)
+        if sheet and (sheet["images"] or not whole.strip()):
+            unseen.append(name)
+        total = sheet["pages"] + sheet["more"] if sheet else 0
+        if pages and len(pages) < total:
+            short.append(NOT_ALL_PAGES.format(name=name, total=total, shown=len(pages)))
         shown = execution._fitting(whole[:has.given_chars], max(0.0, has.given_tokens * ASKS_SHARE - used))
         used += execution._tokens(shown)
         part = len(shown) < len(whole)
         run.ledger.add(name, kind, coverage.PART if part else coverage.WHOLE, shown=shown, words=count(shown), of=count(whole),
                        why="it is longer than the room a draft has for what the assignment asks" if part else "", **({"where": where} if kind == "file" else {}))
         run.material.append({"name": name, "kind": kind, "text": whole[:execution.MATERIAL_CHARS], **({"open": where} if kind == "file" else {})})
-        asks.append((name, shown))
-        runtime._step(run, f"Collected {name}: {count(shown):,} words", COLLECT, {"kind": "read", "items": [{"name": name, "what": kind, "words": count(shown)}]})
-    asks_text = "\n\n".join(text for _, text in asks)
+        asks.append((name, shown or ONLY_PICTURES))
+        with_pages = f"{count(shown):,} words" + (f" and {_count(len(pages), 'page', 'pages')} as pictures" if pages else "")
+        runtime._step(run, f"Collected {name}: {with_pages}", COLLECT, {"kind": "read", "items": [{"name": name, "what": kind, "words": count(shown)}]})
+    asks_text = "\n\n".join(text for _, text in asks if text != ONLY_PICTURES)
     rests, left = [], []
     for folder in execution._given(run.brief, "folder"):
         told, where = folder.get("name") or "a folder", Path((folder.get("where") or "").strip())
@@ -268,7 +319,13 @@ def gather(runtime, run) -> None:
         runtime._step(run, f"Chose {len(taken)} of {len(found)} in {told}" + (f": {', '.join(names)} ({because})" if taken else ": none is named in the instructions or dated for it"),
                       CHOOSE, {"kind": "files", "items": names[:execution.MAX_TOLD], "more": max(0, len(names) - execution.MAX_TOLD)})
     run.given = asks_text
-    run.collected = {"asks": asks, "rests": rests, "left": left}
+    voice = voice_of(run.brief)
+    voice["pieces"] = writing.fitting(voice["pieces"], str(asked.get("title") or (run.brief.get("task") or {}).get("title") or ""), asks_text)
+    if voice["pieces"] or voice["habits"]:
+        what = [one["name"] for one in voice["pieces"]] + ([_count(len(voice["habits"]), "change you keep making", "changes you keep making")] if voice["habits"] else [])
+        runtime._step(run, f"Goes by how you write: {', '.join(what)}", COLLECT,
+                      {"kind": "read", "items": [{"name": one["name"], "what": "note", "words": count(one["text"])} for one in voice["pieces"]]} if voice["pieces"] else None)
+    run.collected = {"asks": asks, "rests": rests, "left": left, "pages": shown_pages, "unseen": unseen, "short": short, "voice": voice}
 
 
 # ---------------------------------------------------------------- the one call
@@ -279,25 +336,39 @@ def _before(brief: dict) -> list[dict]:
     return [part for part in parts if isinstance(part, dict) and str(part.get("answer") or "").strip()][:MAX_PARTS] if isinstance(parts, list) else []
 
 
+def _count(n: int, one: str, many: str) -> str:
+    return f"{n} {one if n == 1 else many}"
+
+
+ONLY_PICTURES = "(It has no words that could be read: what it says is in the pictures of its pages.)"
+PAGES_ARE = ("The pages of {names} go with this message as pictures, {many} in order. The words above were read out of the same pages, and formulas, "
+             "tables and drawings are lost or out of order in them. Where the words and a picture differ, go by the picture.")
+NOT_ALL_PAGES = "{name} has {total} pages, and only its first {shown} went as pictures."
+CANT_CHECK = "{names} has pictures in it, and Noir's own code can't read a figure in a picture. So it did not check whether the draft's figures are the given ones: look at them yourself."
 QUESTIONS_ARE = ("The assignment numbers its questions: {labels}. Give one part for each of them, in that order, and name each part by its "
-                 "question's own number, like \"Question {first}\". Anything more you have to say goes in the note, not in a part of its own.")
+                 "question's own number, like \"{first}\". Anything more you have to say goes in the note, not in a part of its own.")
 
 
 def labels_of(brief: dict) -> list[str]:
     """The page's own question labels, where Noir's code found them and the window handed them over: short words, nothing else."""
     asked = brief.get("draft") if isinstance(brief.get("draft"), dict) else {}
     told = asked.get("questions") if isinstance(asked.get("questions"), list) else []
-    return [label for label in (" ".join(str(one).split())[:LABEL_CHARS] for one in told if isinstance(one, (str, int)) and not isinstance(one, bool)) if re.fullmatch(r"[\w .()-]{1,24}", label)][:MAX_PARTS]
+    return [label for label in (" ".join(str(one).split())[:LABEL_CHARS] for one in told if isinstance(one, (str, int)) and not isinstance(one, bool)) if re.fullmatch(r"[\w .,()-]{1,24}", label)][:MAX_PARTS]
 
 
-def said(asks: list[tuple[str, str]], rests: list[dict], before: list[dict], note: str, labels: list[str] | None = None) -> str:
+def said(asks: list[tuple[str, str]], rests: list[dict], before: list[dict], note: str, labels: list[str] | None = None, pages: list[tuple[str, str]] | None = None, short: list[str] | tuple = (),
+         voice: dict | None = None) -> str:
     """What the Writer is shown, piece by piece under plain headings, as it was measured. `labels`: the page's own question
     numbers, where code found them (23 December 2026), said after the instructions so each answer can be put under its question;
-    with none, the words are what they were."""
+    with none, the words are what they were. `voice`: whose pieces go along as samples of how the student writes."""
     pieces = [("THE ASSIGNMENT'S INSTRUCTIONS" + (f". {name}" if len(asks) > 1 else ""), text) for name, text in asks]
+    if pages:  # whose pages go along as pictures: said only then, so without them the words are what they were
+        pieces.append(("ITS PAGES", PAGES_ARE.format(names=" and ".join(dict.fromkeys(name for name, _ in pages)), many=_count(len(pages), "page", "pages")) + (" " + " ".join(short) if short else "")))
     if labels:
-        pieces.append(("ITS QUESTIONS", QUESTIONS_ARE.format(labels=", ".join(labels), first=labels[0])))
+        pieces.append(("ITS QUESTIONS", QUESTIONS_ARE.format(labels="; ".join(labels) if any("," in one for one in labels) else ", ".join(labels), first=called(labels[0]))))
     pieces += [(f"COURSE MATERIAL. {one['name']}", one["text"]) for one in rests]
+    own = (voice or {}).get("pieces") or []
+    pieces += [("THE STUDENT'S OWN WRITING, A SAMPLE" + (f". {one['name']}" if len(own) > 1 else ""), one["text"]) for one in own]
     if note and before:
         earlier = [{"part": str(part.get("part") or ""), "answer": str(part.get("answer") or ""),
                     "whose": "the student's own" if part.get("by") in (YOURS, CHANGED) else "yours"} for part in before]
@@ -308,7 +379,39 @@ def said(asks: list[tuple[str, str]], rests: list[dict], before: list[dict], not
 
 
 def _clean(value, most: int) -> str:
-    return str(value or "").strip()[:most] if isinstance(value, (str, int, float)) else ""
+    return str(value or "").strip().replace('\\"', '"')[:most] if isinstance(value, (str, int, float)) else ""  # a quote mark the model escaped twice is one
+
+
+# What LaTeX's own words that begin with an n are after it: "\\nu" is a letter and no line break before a u.
+LATEX_N = (r"(?:(?:u|e|eq|eg|ot|otin|i|abla|atural|earrow|warrow|leq|geq|leqq|geqq|leqslant|geqslant|mid|parallel|subset|supset|subseteq|supseteq|exists|less|gtr|prec|succ|preceq|succeq|sim|cong|onumber|ewline|ewcommand|olimits|ormalsize|"
+           r"oindent|vdash|vDash|Vdash|VDash|(?:left|right|leftright)arrow|(?:Left|Right|Leftright)arrow)(?![A-Za-z])|[a-z]{2,}\{)")
+# A place on a computer, up to where an "\n" stands in it: "C:\Users" before "\name".
+A_PATH = re.compile(r"(?:(?<![A-Za-z])[A-Za-z]:|(?<!\S)\\|(?<!\S)(?:\.{1,2}|~)|%\w+%)\\(?!n)[^\s\"'<>|]*$")
+
+
+def _in_quotes(line: str) -> bool:
+    """Whether a quote opened on this line is still open where it ends. The mark of an inch ("a 5\" pipe") opens none."""
+    open_ = False
+    for hit in re.finditer(r'(?<!\\)"', line):
+        if open_ or not line[:hit.start()][-1:].isdigit():
+            open_ = not open_
+    return open_
+
+
+def _unescaped(answer: str) -> str:
+    """An answer whose line breaks or quote marks were escaped twice, as one plan's model now and then writes them. What stands in code
+    is the code's own: `print("She said \\"hi\\"")` lost its strings, and `printf("%d\\n", x)` was broken over two lines."""
+    if "\n" not in answer and "\\n" in answer:
+        def broken(hit) -> str:
+            before, after = answer[:hit.start()], answer[hit.end():hit.end() + 1]
+            line = before.rsplit("\\n", 1)[-1]
+            within = _in_quotes(line) or A_PATH.search(before) or re.search(r"[(=,\[]\s*'[^']*$", line) or after in ("'", '"') or len(re.findall("(?<!`)`(?!`)", line)) % 2
+            return hit.group(0) if within or (before[-1:] == " " and after == " ") else "\n"
+        answer = re.sub(rf"\\n(?!{LATEX_N})", broken, answer)
+    pieces = re.split(r"(```.*?(?:```|\Z)|`[^`\n]+`)", answer, flags=re.S)
+    if '\\"' in answer and not any(re.search(r'(?<!\\)"', piece) for piece in pieces[::2]):
+        pieces[::2] = [piece.replace('\\"', '"') for piece in pieces[::2]]
+    return "".join(pieces).strip()
 
 
 def parts_of(filled: dict) -> list[dict]:
@@ -317,7 +420,8 @@ def parts_of(filled: dict) -> list[dict]:
     for at, part in enumerate(filled.get("parts") if isinstance(filled.get("parts"), list) else [], 1):
         if not isinstance(part, dict):
             continue
-        one = {"part": _clean(part.get("part"), LABEL_CHARS) or str(at), "answer": str(part.get("answer") or "").strip() if isinstance(part.get("answer"), str) else "",
+        answer = _unescaped(part["answer"].strip()) if isinstance(part.get("answer"), str) else ""
+        one = {"part": _clean(part.get("part"), LABEL_CHARS) or str(at), "answer": answer,
                "rests_on": _clean(part.get("rests_on"), LINE_CHARS), "needs": _clean(part.get("needs_from_you"), LINE_CHARS),
                "unsure": part.get("unsure") is True, "why": _clean(part.get("why_unsure"), LINE_CHARS), "by": NOIRS}
         if one["answer"] or one["needs"] or one["why"]:
@@ -326,24 +430,31 @@ def parts_of(filled: dict) -> list[dict]:
 
 
 def _key(label) -> str:
-    return re.sub(r"[\W_]+", "", str(label or "").lower())
+    """A part's label as it is told from another: capitals, spaces and points set aside, but not between two digits (1.12 is not 11.2)."""
+    return re.sub(r"[^\w\u00b7]+|_", "", re.sub(r"(?<=\d)\s*[.\-–]\s*(?=\d)", "\u00b7", str(label or "").lower()))
 
 
 def put_back(parts: list[dict], before: list[dict]) -> list[str]:
     """Give the student's own parts back word for word, here in code: whatever the model made
     of one, its answer is theirs again, and one the model dropped is put where it stood. The
     labels of the ones put back."""
-    back = []
+    back, taken = [], []
+    whole, made = [_key(old.get("part")) for old in before], [(_key(part["part"]), part) for part in parts]
     for at, old in enumerate(before):
         if old.get("by") not in (YOURS, CHANGED):
             continue
         theirs = {"part": _clean(old.get("part"), LABEL_CHARS) or str(at + 1), "answer": str(old.get("answer") or "").strip(), "rests_on": "", "needs": "",
                   "unsure": False, "why": "", "by": old["by"]}
-        same = [part for part in parts if _key(part["part"]) == _key(theirs["part"])]
-        if same:
-            same[0].update(theirs)
+        # Each part is one of theirs at most: of two both called "a", the second was written over the first and that one was gone.
+        # And of two called so, theirs is the one that stood where theirs did: 2a's words were put under 1a, both being "a" to the model.
+        alike = [part for key, part in made if key == _key(theirs["part"])]
+        nth = whole[:at].count(_key(theirs["part"]))
+        same = next((part for part in alike[nth:nth + 1] if not any(part is one for one in taken)), None)
+        if same is not None:
+            same.update(theirs)
         else:
             parts.insert(min(at, len(parts)), theirs)
+        taken.append(same if same is not None else theirs)
         back.append(theirs["part"])
     return back
 
@@ -355,11 +466,15 @@ def write(runtime, run) -> tuple[str, list[dict]]:
     note = (run.brief.get("note") or "").strip()
     before = _before(run.brief) if note else []
     again = bool(note and before)
+    voice = got["voice"]
     if run.writer is not None:
-        run.sent_what += ["what the assignment asks", *[one["name"] for one in got["rests"]], *(["your earlier draft"] if again else []),
+        run.sent_what += ["what the assignment asks", *([f"{_count(len(got['pages']), 'page', 'pages')} of {' and '.join(dict.fromkeys(name for name, _ in got['pages']))} as pictures"] if got["pages"] else []),
+                          *[one["name"] for one in got["rests"]], *[f"{one['name']} (written by you)" for one in voice["pieces"]],
+                          *(["the changes you keep making"] if voice["habits"] else []), *(["your earlier draft"] if again else []),
                           *([execution.SENT_WANTED] if note else [])]
     runtime._step(run, runtime._writing(run, "Writing the whole draft in one call"), DRAFT, {"kind": "model", "note": runtime._writes(run)})
-    messages = [{"role": "system", "content": HOW + (AGAIN if again else "")}, {"role": "user", "content": said(got["asks"], got["rests"], before, note, labels_of(run.brief))}]
+    messages = [{"role": "system", "content": HOW + voice_words(voice) + (AGAIN if again else "")}, {"role": "user", "content": said(got["asks"], got["rests"], before, note, labels_of(run.brief), got["pages"], got["short"], voice),
+                                                                                   **({"images": [one for _, one in got["pages"]]} if got["pages"] else {})}]
     try:
         filled = runtime._ask_form(run, messages, SCHEMA, answering=True)
     except OllamaError as error:
@@ -377,7 +492,9 @@ def write(runtime, run) -> tuple[str, list[dict]]:
     back = put_back(parts, before)
     if back:
         runtime._step(run, PUT_BACK.format(parts="part" if len(back) == 1 else "parts", labels=", ".join(back)), CHECK)
-    flags = check(parts, got["asks"], [(one["name"], one["text"]) for one in got["rests"]])
+    flags = check(parts, got["asks"], [(one["name"], one["text"]) for one in got["rests"]], got["unseen"], labels_of(run.brief))
+    flags += own_way(parts, voice, "\n".join(text for _, text in got["asks"]) + "\n" + "\n".join(one["text"] for one in got["rests"]))
+    flags = [*[{"part": "", "kind": "pages", "says": f"{line} Check that nothing on the rest was missed."} for line in got["short"]], *flags][:MAX_FLAGS]
     runtime._step(run, f"Checked the sums, the figures, the length and the questions: {len(flags)} to look at" if flags else
                   "Checked the sums, the figures, the length and the questions: nothing flagged", CHECK,
                   {"kind": "flags", "items": [flag["says"] for flag in flags]})
@@ -390,7 +507,8 @@ def write(runtime, run) -> tuple[str, list[dict]]:
         says.append(NO_ROOM.format(names=", ".join(got["left"])))
         run.limits.append(says[-1])
     run.draft = {"parts": parts, "note": _clean(filled.get("note"), LINE_CHARS), "flags": flags,
-                 "rests": [{"name": one["name"], "why": one["why"], "words": one["words"]} for one in rests], "left": list(got["left"])}
+                 "rests": [{"name": one["name"], "why": one["why"], "words": one["words"]} for one in rests], "left": list(got["left"]),
+                 **({"voice": {"pieces": [one["name"] for one in voice["pieces"]], "habits": voice["says"] or voice["habits"]}} if voice["pieces"] or voice["habits"] else {})}
     run.lead = "\n".join(says)
     run.answer = run.own = "\n\n".join(part["answer"] for part in parts if part["answer"])
     return run.lead + "\n\n" + as_text(run.draft), []
@@ -421,6 +539,20 @@ def as_text(draft: dict) -> str:
 A_VALUE = r"\d[\d,]*(?:\.\d+)?"
 TOKEN = re.compile(rf"{A_VALUE}\s?%?|[^\W\d_]+|\S")
 CLOSE = 0.005         # a sum off by less than this share is rounding, and says nothing
+POWERS = {"²": 2, "³": 3}
+PREFIXES = (1e3, 1e-3, 1e6, 1e-6, 1e9, 1e-9)
+EQUALS = re.compile(r"[=≈≃]")
+A_FUNCTION = re.compile(r"\be\s*(?:\^|⁻|\*\*)|\b(?:exp|ln|log|sin|cos|tan|sqrt)\b|\\(?:frac|sqrt|int|exp|ln|log|sin|cos|tan)|[√∫^⁻]", re.I)  # what code can't work out: a figure such a line comes to is its own
+LISTED = re.compile(rf"\s*(?:about|approximately|roughly|≈|~)?\s*{A_VALUE}\s?%?\s?[^\s,;\d]{{0,8}}(?:\s*(?:,\s*and|,|;|and)\s*{A_VALUE}\s?%?\s?[^\s,;\d]{{0,8}})*")  # "0.455 kΩ, 0.500 kΩ and 0.484 kΩ": every result of one line
+# What a figure's word may be for a sum to come out in thousands or thousandths of its bare numbers (0.5 V over 1.1 mA is 455 Ω): a unit that
+# is measured in those. 45 × 20 = 900,000 people is a mistake.
+MEASURED = re.compile(r"(?:da|[munpµμkKMGTcdh])?(?:V|A|Ω|W|Hz|m|g|s|L|l|N|J|Pa|mol|M|C|F|H|eV|cal|bar|B|b|Wh|Ah|VA|rad|ohms?|t)(?![^\W\d_])|(?:[kKM]|kips?|[kKM]?psi|ksi|[kK]?psf|ksf|klf|plf|lbf?|lbs)(?![^\W\d_])|(?:milli|micro|nano|kilo|mega|giga|centi)?(?:volts?|amps?|amperes?|ohms?|watts?|hertz|met(?:re|er)s?|gram(?:me)?s?|lit(?:re|er)s?|"
+                      r"newtons?|joules?|pascals?|moles?|seconds?|bytes?|bits?|tonnes?|thousand|million|billion)(?![^\W\d_])")
+OTHER_UNITS = {"ft", "in", "lb", "lbs", "oz", "mi", "mph", "rpm", "psi", "yd", "gal", "hr", "hrs", "h", "min", "mins", "sec", "secs", "yr", "yrs", "k", "K", "T", "ha", "am", "pm", "atm", "mL", "ppm", "dB", "deg", "km", "kg"}
+A_POWER_OF_TEN = re.compile(r"\s*[×x*·]\s*10\s*(?:\^|\*\*|[⁰¹²³⁴⁵⁶⁷⁸⁹⁻])")
+GOES_ON = re.compile(r"\s*(?:[^\W\d_]{1,8}(?:/[^\W\d_]{1,8})?[²³]?)?\s*(?:[×*·÷/+^±−–-]\s?[\d(]|x\s*\d)")  # "= 3 × 4 = 12": a sum of its own, not what the first comes to
+NO_START = set(",;:.!?→⇒=≈<>\"'“”‘’|*#•$£€∴∵—]")  # what may stand right before a sum and be no part of it
+A_SHARE = re.compile(r"\b(\d{1,3})\s+(?:in|out of|in every|out of every|of every)\s+(\d{1,4})\b")  # "4 in 10 of them": a share told in words
 CONVERSIONS = (10, 12, 24, 60, 100, 1000, 3600)  # a figure that is one the sources hold, times or over one of these, was worked out, not made up
 LIMIT = re.compile(r"(?P<low>\d{2,5})\s*(?:-|–|—|to)\s*(?P<high>\d{2,5})\s+words"
                    r"|(?:at most|no more than|not more than|maximum(?: of)?|max\.?|up to|under|fewer than|less than|within|≤|<=)\s*(?P<most>\d{2,5})\s+words"
@@ -442,7 +574,8 @@ def _tail(segment: str) -> list | None:
     would be called wrong."""
     found = list(TOKEN.finditer(segment))
     word = lambda text: bool(re.fullmatch(r"[^\W\d_]+", text))  # noqa: E731
-    tight = lambda at: at > 0 and found[at - 1].end() == found[at].start()  # noqa: E731
+    tight = lambda at: at > 0 and found[at - 1].start() + len(found[at - 1].group().rstrip()) == found[at].start()  # noqa: E731
+    letters = lambda text: re.sub(r"[⁰¹²³⁴⁵⁶⁷⁸⁹⁻]+$", "", text)  # noqa: E731
     kinds: list[tuple[str, object]] = []
     for at, match in enumerate(found):
         token = match.group().strip()
@@ -468,16 +601,34 @@ def _tail(segment: str) -> list | None:
             kinds.append(("op", "*"))
         elif token.lower() == "of" and before[0] == "percent":
             kinds.append(("op", "*"))
+        elif token in POWERS and tight(at) and before[0] in ("number", "paren"):
+            kinds.append(("op", token))  # "(6 V)²", "5²": a power. After a unit ("m³") it is the unit's
+        elif word(token) and before[0] in ("number", "percent") and (tight(at) or len(token) == 1) and letters(token) and not (MEASURED.fullmatch(letters(token)) or letters(token) in OTHER_UNITS):
+            kinds.append(("other", None))  # "2P", "3x": a quantity nobody has given a number
         elif token in ("%", "³", "²", "°") or (word(token) and len(token) <= 8 and (before[0] in ("number", "percent") or (before[0] == "unit" and found[at - 1].group().strip() == "/"))):
             kinds.append(("unit", None))
         else:
             kinds.append(("other", None))
     out: list = []
-    for kind, value in reversed(kinds):
+    first = 0
+    for at in range(len(kinds) - 1, -1, -1):
+        kind, value = kinds[at]
         if kind == "other":
+            before = found[at].group().strip()
+            if not word(before) and before not in NO_START and not re.fullmatch(rf"{A_VALUE}\s?%?", before):
+                return None  # "52 ± 1.96 × 2", "√5 + 3": what stands before is part of it
             break
+        first = at
         if kind != "unit":
             out.insert(0, value)
+    # A number with a unit of one letter beside one with none, in a sum of unlike things, is as likely "2m + 3" as two metres and three.
+    bare = [at for at in range(first, len(kinds)) if kinds[at][0] == "number"]
+    lettered = [at for at in bare if at + 1 < len(found) and tight(at + 1) and word(found[at + 1].group().strip()) and len(letters(found[at + 1].group().strip())) == 1 and found[at + 1].group().strip().isalpha()]
+    if lettered and any(kinds[at + 1][0] != "unit" if at + 1 < len(kinds) else True for at in bare) and any(one in ("+", "-") for one in out):
+        return None
+    if out and out[0] == "-" and first + 1 < len(found) and tight(first + 1) and not (first and tight(first)):
+        out.insert(0, 0.0)  # "−5 + 8": the number is below nought
+        return out if len([one for one in out if not isinstance(one, str)]) >= 3 else None
     while out and out[0] == "-":
         out.pop(0)  # a dash before a sum is punctuation
     if not out or (isinstance(out[0], str) and out[0] != "("):
@@ -501,10 +652,14 @@ def _value(tokens: list) -> float | None:
             if place[0] >= len(tokens) or tokens[place[0]] != ")":
                 raise ValueError
             place[0] += 1
-            return value
-        if isinstance(token, str):
+        elif isinstance(token, str):
             raise ValueError
-        return token
+        else:
+            value = token
+        while place[0] < len(tokens) and tokens[place[0]] in POWERS:
+            value **= POWERS[tokens[place[0]]]
+            place[0] += 1
+        return value
 
     def higher():
         value = atom()
@@ -531,29 +686,63 @@ def _value(tokens: list) -> float | None:
         return None
 
 
+def near_at(value: float, claimed: float, decimals: int, close: float = CLOSE) -> bool:
+    """Whether a sum comes to what is claimed, but for rounding to the claim's own decimals or by a small share of it."""
+    return abs(value - claimed) <= 0.5 * 10 ** -decimals + 1e-9 or abs(value - claimed) <= close * max(abs(value), abs(claimed))
+
+
+def _worked_out(answer: str) -> set[str]:
+    """The figures a draft worked out where it writes them: what follows an equals sign, or a sign for about equal, a list of results
+    too; and on a line with a function code can't work out (a power of e, a root, a logarithm), every figure after the first such sign."""
+    out: set[str] = set()
+    plain = lambda number: execution._digits(number).rstrip(".")  # noqa: E731
+    for line in answer.split("\n"):
+        pieces = EQUALS.split(line)
+        for piece in pieces[1:]:
+            listed = LISTED.match(piece)
+            out |= {plain(number) for number in execution.A_NUMBER.findall(listed.group(0) if listed else "")}
+            out |= {plain(number) for number in execution.A_NUMBER.findall(piece[:40])[:1]}
+            if A_FUNCTION.search(line):
+                out |= {plain(number) for number in execution.A_NUMBER.findall(piece)}
+    return out
+
+
 def _shown(value: float) -> str:
     return f"{value:,.4f}".rstrip("0").rstrip(".") if abs(value) < 1000 else f"{value:,.2f}".rstrip("0").rstrip(".")
 
 
 def sums(text: str) -> list[dict]:
-    """Every written-out sum of a text that can be read surely: what stands before an equals
-    sign, what it comes to, what the text says it comes to, and whether the two agree but for
-    rounding."""
+    """Every written-out sum of a text that can be read surely: what stands before an equals sign
+    or a sign for about equal, what it comes to, what the text says it comes to, and whether the
+    two agree but for rounding, which "about" may do to its last written digit ("0.5/1.1 ≈ 450")."""
     out = []
+    letters = lambda one: re.sub(r"[⁰¹²³⁴⁵⁶⁷⁸⁹⁻]+$", "", one)  # noqa: E731
     for line in str(text or "").split("\n"):
-        pieces = line.split("=")
-        for left, right in zip(pieces, pieces[1:]):
+        pieces, signs = EQUALS.split(line), EQUALS.findall(line)
+        for left, right, sign in zip(pieces, pieces[1:], signs):
             tokens = _tail(left)
             stated = re.match(rf"\s*(?:about|approximately|roughly|≈|~)?\s*({A_VALUE})\s?(%?)", right, re.I)
-            if not tokens or not stated:
+            if not tokens or not stated or A_POWER_OF_TEN.match(right[stated.end():]):
                 continue
+            then = None
+            if GOES_ON.match(right[stated.end():]):  # "80 + 90 + 85 = 255 / 3 = 85", or "5 + 7 = 3 × 4": it comes to the figure right there, or to all of the next sum
+                following = _tail(right)
+                then = _value(following) if following and following[0] == _number(stated.group(1)) else None
+                if then is None:
+                    continue
             value = _value(tokens)
             if value is None:
                 continue
             says = _number(stated.group(1))
             decimals = len(stated.group(1).split(".")[1]) if "." in stated.group(1) else 0
-            near = lambda claimed: abs(value - claimed) <= 0.5 * 10 ** -decimals + 1e-9 or abs(value - claimed) <= CLOSE * max(abs(value), abs(claimed))  # noqa: E731
-            holds = near(says) or (bool(stated.group(2)) and near(says / 100)) or (bool(stated.group(2)) and abs(value * 100 - says) <= 0.5 * 10 ** -decimals + 1e-9)
+            digits = re.sub(r"\D", "", stated.group(1))
+            last = 10 ** (len(digits) - len(digits.rstrip("0")) - decimals)  # the place of the last digit that is no nought
+            close = max(CLOSE, min(0.05, 0.5 * last / abs(says))) if sign != "=" and says else CLOSE
+            near = lambda claimed, by=1.0: near_at(value * by, claimed, decimals, close)  # noqa: E731
+            # 0.5 V over 1.1 mA is 455 Ω: where units are written, a sum may come out in thousands or thousandths of what its bare
+            # numbers say, and code that knows no units can't call that wrong.
+            units = bool(MEASURED.match(right[stated.end():].lstrip())) or any(MEASURED.fullmatch(letters(one)) for one in re.findall(rf"{A_VALUE}\s?([^\W\d_]+)", left))
+            holds = near(says) or (then is not None and near_at(value, then, decimals, close)) or (units and any(near(says, by) for by in PREFIXES)) or (bool(stated.group(2)) and near(says / 100)) or (bool(stated.group(2)) and abs(value * 100 - says) <= 0.5 * 10 ** -decimals + 1e-9)
             out.append({"sum": " ".join(left.split())[-80:].strip(), "comes_to": value, "says": says, "written": stated.group(1) + stated.group(2), "holds": holds})
     return out
 
@@ -593,12 +782,38 @@ def _comes_of(plain: str, others: list[float]) -> bool:
     return False
 
 
-def check(parts: list[dict], asks: list[tuple[str, str]], rests: list[tuple[str, str]]) -> list[dict]:
+def own_way(parts: list[dict], voice: dict, given: str) -> list[dict]:
+    """Where a draft that was to follow how the student writes copied a piece of theirs, or still has a word they keep taking out."""
+    flags, open_to_all = [], set(writing.words(given))
+    for part in parts:
+        if part.get("by") in (YOURS, CHANGED):
+            continue
+        found = writing.repeated(part["answer"], voice["pieces"], given)
+        if found:
+            flags.append({"part": part["part"], "kind": "own", "says": f"{heading(part['part'])} repeats your own words from {found[0]}: \u201c{found[1]}\u201d. Say it another way, so you don't hand in the same words twice."})
+        had = set(writing.words(part["answer"]))
+        still = [word for word in voice["out"] if word in had and word not in open_to_all]
+        if still:
+            said_as = " and ".join("\u201c" + word + "\u201d" for word in still[:4])
+            flags.append({"part": part["part"], "kind": "word", "says": f"{heading(part['part'])} still has {said_as}, which you keep taking out."})
+    return flags
+
+
+def quoted(line: str) -> str:
+    """The start of a line of the instructions, for a flag: cut where a word ends, and shown as cut."""
+    line = " ".join(line.split())
+    return line if len(line) <= QUOTED else line[:QUOTED].rsplit(" ", 1)[0].rstrip(" ,;:") + "\u2026"
+
+
+def check(parts: list[dict], asks: list[tuple[str, str]], rests: list[tuple[str, str]], unseen: list[str] | tuple = (), labels: list[str] | tuple = ()) -> list[dict]:
     """What code can decide about a draft, each as a flag for the person to look at: `part`
     (its label, or "" for the whole draft), `kind` and `says`. Nothing in the draft is changed.
     A sum off by less than half a percent is taken for rounding and not flagged, a figure is
     checked only where it has two digits or more, one that two others of its part come to was
-    worked out there, and a part the student wrote is theirs and is not checked."""
+    worked out there, and a part the student wrote is theirs and is not checked. `unseen`: what the
+    assignment asks in pictures code can't read; a figure given there would be called made up, so
+    figures are then not held against the sources and that is said once. `labels`: the page's own
+    question numbers, where they are known."""
     flags: list[dict] = []
     flag = lambda part, kind, says: flags.append({"part": part, "kind": kind, "says": says})  # noqa: E731
     asked = "\n\n".join(text for _, text in asks)
@@ -609,6 +824,10 @@ def check(parts: list[dict], asks: list[tuple[str, str]], rests: list[tuple[str,
             values.add(float(found))
         except ValueError:
             pass
+    # What a share told in words comes to, of any figure that was given, and of the rest of it: worked out, not made up. A real draft's
+    # "about 124 people a night", of 310 and "4 in 10 of them", was called made up (25 December 2026).
+    shares = {int(a) / int(b) for a, b in A_SHARE.findall(basis) if 0 < int(a) < int(b)}
+    of_them = [each * value for value in values for share in shares for each in (share, 1 - share)]
     worked: set[str] = set()
     for part in parts:
         if part.get("by") in (YOURS, CHANGED):
@@ -620,7 +839,7 @@ def check(parts: list[dict], asks: list[tuple[str, str]], rests: list[tuple[str,
                 flag(part["part"], "sum", f"{heading(part['part'])} writes {one['sum']} = {one['written']}. By the numbers written there it comes to {_shown(one['comes_to'])}.")
         # What follows an equals sign was worked out in the draft, and the sums above judge it where they can: only a
         # figure stated as given is held against the sources.
-        derived = {execution._digits(number).rstrip(".") for piece in part["answer"].split("=")[1:] for number in execution.A_NUMBER.findall(piece[:40])[:1]}
+        derived = _worked_out(part["answer"])
         worked |= derived
         loose, own = [], {}
         operands = {token for line in part["answer"].split("\n") for left in line.split("=")[:-1] for token in (_tail(left) or []) if not isinstance(token, str)}
@@ -633,18 +852,22 @@ def check(parts: list[dict], asks: list[tuple[str, str]], rests: list[tuple[str,
             plain = execution._digits(number).rstrip(".")
             if plain in derived or plain in worked or _held(number, basis, values):
                 continue
+            if plain in own and any(abs(each - own[plain]) <= 0.5 * 10 ** -len(plain.partition(".")[2]) + 1e-9 for each in of_them):
+                continue
             # A figure a written-out sum starts from is not excused this way: any such figure is what the sum's result and
             # its other figure come to, and a made-up one would pass.
             if own.get(plain) not in operands and _comes_of(plain, [value for other, value in own.items() if other != plain]):
                 continue
             loose.append(number.rstrip("."))
-        if loose:
+        if loose and not unseen:
             flag(part["part"], "figure", f"{heading(part['part'])} gives {', '.join(loose[:6])}{' and more' if len(loose) > 6 else ''}, which nothing it was written from holds. "
                  "If it was worked out, check how; if it was taken as given, it was not given.")
+    if unseen:
+        flag("", "pictures", CANT_CHECK.format(names=" and ".join(unseen)))
     # The length the instructions set, quoted with the line that sets it: of one question where the line names one, else of the whole draft.
     by_number = {}
     for part in parts:
-        found = re.search(r"\d{1,2}", part["part"])
+        found = re.match(r"\d{1,2}", label_of(part["part"]))
         if found:
             by_number.setdefault(int(found.group()), part)
     for line in asked.split("\n"):
@@ -662,10 +885,14 @@ def check(parts: list[dict], asks: list[tuple[str, str]], rests: list[tuple[str,
         high = int(limit.group("high") or limit.group("most") or 0)
         if (low and words < low) or (high and words > high):
             what = heading(one["part"]) if one else "The draft"
-            flag(one["part"] if one else "", "length", f"{what} is {words} words, and the instructions say: \u201c{' '.join(line.split())[:QUOTED]}\u201d")
+            flag(one["part"] if one else "", "length", f"{what} is {words} words, and the instructions say: \u201c{quoted(line)}\u201d")
     # A question of the instructions with no part, where they number their questions plainly from 1.
     numbers = [int(number) for number in NUMBERED.findall(asked)]
-    if len(numbers) >= 2 and numbers == list(range(1, len(numbers) + 1)) and by_number:
+    if labels:
+        had = {label_of(part["part"], labels) for part in parts}
+        for label in [label for label in labels if label not in had and not any(is_under(part["part"], label) for part in parts)]:
+            flag("", "missing", f"The assignment has {called(label)[0].lower() + called(label)[1:] if called(label).startswith('Question') else called(label)}, and the draft has no part for it.")
+    elif len(numbers) >= 2 and numbers == list(range(1, len(numbers) + 1)) and by_number:
         for number in numbers:
             if number not in by_number:
                 flag("", "missing", f"The instructions have a question {number}, and the draft has no part for it.")
@@ -676,5 +903,5 @@ def check(parts: list[dict], asks: list[tuple[str, str]], rests: list[tuple[str,
         lines = suspicious(text)
         if lines:
             flag("", "orders", f"{name} has {'a line that reads' if len(lines) == 1 else 'lines that read'} like an order to whoever reads it: "
-                 + " ".join(f"\u201c{line[:QUOTED]}\u201d" for line in lines[:3]) + ". It was read as it stands, so look at what the draft made of it.")
+                 + " ".join(f"\u201c{quoted(line)}\u201d" for line in lines[:3]) + ". It was read as it stands, so look at what the draft made of it.")
     return flags[:MAX_FLAGS]

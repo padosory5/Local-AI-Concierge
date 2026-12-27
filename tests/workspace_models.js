@@ -12,7 +12,7 @@ const vm = require("vm");
 const WEB = process.env.NOIR_WEB || path.join(__dirname, "..", "concierge", "ui", "workspace", "web");
 const read = (name) => new vm.Script(fs.readFileSync(path.join(WEB, name), "utf8"), { filename: name });
 const DATA = ["store.js", "starter.js", "reading.js", "due.js"].map(read);
-const PAGES = ["blocks.js", "forms.js", "review.js", "models.js", "connections.js"].map(read);
+const PAGES = ["blocks.js", "forms.js", "review.js", "models.js", "connections.js", "rules.js", "handing.js", "lectures.js", "sites.js"].map(read);
 const TOLD = JSON.parse(fs.readFileSync(process.argv[2], "utf8"));
 
 // ------------------------------------------------------------ a page made of plain objects
@@ -92,7 +92,7 @@ async function open({ listing = "on", text = "", inApp = true } = {}) {
     sign_in_plan: async (plan) => { rec.calls.push(["sign_in_plan", plan]); return told("sign_in") || { ok: true, why: "" }; },
     get_plan: async (plan) => { rec.calls.push(["get_plan", plan]); return { ok: true, why: "" }; },
   };
-  const window = { noir: { cast: { pick: () => null } }, ...(inApp ? { pywebview: { api } } : {}), addEventListener: (type, run) => { if (type === "focus") rec.focus = run; } };
+  const window = { noir: { cast: { pick: () => null } }, ...(inApp ? { pywebview: { api } } : {}), addEventListener: (type, run) => { if (type === "focus") { const before = rec.focus; rec.focus = () => { if (before) before(); return run(); }; } } };
   const context = vm.createContext({ window, crypto: globalThis.crypto, setTimeout: (run) => { run(); return 1; }, clearTimeout() {}, setInterval() {}, console, URL, requestAnimationFrame() {}, navigator: {} });
   for (const script of DATA) script.runInContext(context);
   window.noir.kit = kit(rec);

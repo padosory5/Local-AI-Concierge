@@ -11,6 +11,7 @@ import json
 import re
 import shutil
 import subprocess
+import threading
 from datetime import datetime, timedelta, timezone
 from pathlib import Path
 from urllib.parse import parse_qs, urlsplit
@@ -106,7 +107,7 @@ def listings(tmp_path, port) -> dict:
     told["refusedFollow"] = here.follow("panopto", "BIO 201", [], now=False)
     told["followed"] = here.follow("panopto", "BIO 201", [{"id": FOLDER, "name": LECTURES}], now=False)
     here.gather()
-    told["gathered"], told["gatheredAt"] = here.listing(), moment(now[0])
+    told["gathered"], told["gatheredAt"], told["lectures"] = here.listing(), moment(now[0]), here.lectures("BIO 201")
     # Three hours on, Gradescope has grades: on something handed in, on an exam whose scores go up with no date, and on
     # something Canvas lists too.
     now[0] = NOW + timedelta(hours=3)
@@ -144,6 +145,8 @@ def played(tmp_path_factory):
         (root / name).mkdir()
     patch = pytest.MonkeyPatch()
     patch.setattr(panopto, "PORT", free_port())  # the sign-in comes back to a port of this test's own, never the real one
+    begin = threading.Thread.start  # what Noir would look for behind the window is asked for by the play, so each listing is of a known moment
+    patch.setattr(threading.Thread, "start", lambda self: None if self.name == "noir-gather" else begin(self))
     try:
         told = listings(root, panopto.PORT)
     finally:
@@ -180,11 +183,12 @@ def test_home_counts_exams_apart_from_work_to_hand_in_and_says_when_each_is(play
                     f"Midterm 2 is on {weekday(5)} at {at(5)}. Lab report 3 is overdue. {CANT_TELL}")
     assert home["toastsFirst"] == []  # what was graded before Noir ever looked is no news
     rows = dict(home["firstRows"])
-    # A row wears its sort only where it is not plain work to hand in; a calendar event named as an exam is listed as one.
+    # A row wears only the part of the grade it is, in its syllabus's own words (26 December 2026), and these courses are known by their dates
+    # alone: no row has a label, and none is called an exam by Noir's guess. A calendar event named as an exam is listed as one all the same.
     # A graded thing shows the score its row showed (the user's answer of 22 December 2026: Noir may read their scores).
-    assert rows["Quiz 5"] == ["Grade posted", "8 / 10", "Exam", "Gradescope"] and rows["Midterm 2"] == ["Exam"]
+    assert rows["Quiz 5"] == ["Grade posted", "8 / 10", "Gradescope"] and rows["Midterm 2"] == []
     assert rows["Pre-lab questions 4"] == ["Not handed in", "Gradescope"] and rows["Essay draft"] == []
-    assert home["sortWord"] == ["", "Exam", "Other", "", ""]
+    assert home["sortWord"] == ["", "", "", "", ""]
     # The four tiles of numbers, the grades line and the summary block went with the second pass at the look: nothing draws them.
     assert home["drawn"] == {"tiles": 0, "line": 0, "summary": 0}
 
@@ -205,7 +209,7 @@ def test_a_grade_posted_while_the_window_is_open_is_said_once_and_is_what_is_new
     # News where the grade is new, quiet where it was there from the start; "Handed in" gives way to it, "Not handed in" never does.
     assert rows["Problem set 9"] == [["due-tag new", "Grade posted"], ["due-tag score", "9.5 / 10"], ["due-tag from", "Canvas · Gradescope"]]
     assert rows["Field notes"] == [["due-tag new", "Grade posted"], ["due-tag from", "Gradescope"]]
-    assert rows["Quiz 5"] == [["due-tag from", "Grade posted"], ["due-tag score", "8 / 10"], ["due-tag sort", "Exam"], ["due-tag from", "Gradescope"]]
+    assert rows["Quiz 5"] == [["due-tag from", "Grade posted"], ["due-tag score", "8 / 10"], ["due-tag from", "Gradescope"]]
     assert rows["Lab report 3"] == [["due-tag need", "Not handed in"], ["due-tag from", "Canvas · Gradescope"]]
     # The page is handed a score only as the row's own two numbers, and only on a graded thing.
     told = played["told"]["graded"]["due"]
@@ -219,7 +223,8 @@ def test_home_says_where_the_user_stands_only_as_a_place_tells_it(played):
     # The user, 22 December 2026: "I want to see my standing grade". A course's own sum comes only from a place that tells it: the
     # calendar link tells none, and Home says so rather than drawing an empty table or working one out from the scores.
     for side in (home["sideFirst"], home["side"]):
-        assert side["stands"] == [] and side["fine"] == ["Canvas's calendar link doesn't tell Noir your grade in a course."]
+        # And the way in that does tell it is offered there, where its lack shows (23 December 2026).
+        assert side["stands"] == [] and side["fine"] == ["Canvas's calendar link doesn't tell Noir your grade in a course.", "Read in Noir's own browser, after you sign in once, Canvas shows Noir your grade in each course, every assignment and what each one asks."]
     # What it can show is each score a place shows, the newest first.
     assert home["sideFirst"]["labels"] == ["Where you stand", "Scores so far"] and home["sideFirst"]["scores"] == [["Quiz 5BIO 201", "8 / 10"]]
     assert home["side"]["scores"] == [["Problem set 9MATH 240", "9.5 / 10"], ["Midterm 1BIO 201", "41.5 / 50"], ["Quiz 5BIO 201", "8 / 10"]]
@@ -249,41 +254,58 @@ def test_the_page_lists_every_course_with_what_is_overdue_first_and_what_has_no_
     page = played["listed"]
     assert page["head"] == "Assignments" and page["source"] == f"Canvas, Gradescope · read {clock(NOW)}" and page["chips"] == ["All (on)", "To hand in", "Exams", "Grades"]
     assert page["courses"] == ["BIO 201", "ENGL 110", "MATH 240"]
-    # A row is its name, with when it is at the right (its date once it has passed, which no coming weekday can be taken for) or
-    # its score once a place shows one; under it only where it stands.
+    # With every fold opened (25 December 2026): a course's things stand by what they are to the user, "To do" first, then
+    # what is done, then what has no date. A row is one line: its name, and at its right when it is (its date once it has
+    # passed, which no coming weekday can be taken for) or its score once a place shows one. Where it stands is said by the
+    # group it is in, not again on every row.
     past = f"{when(-2):%a} {when(-2).day} {when(-2):%b}"
-    row = {"tag": "", "sub": "", "at": "", "score": "", "cls": "cw-sub", "on": False}
+    row = {"tag": "", "at": "", "score": "", "group": "To do", "need": False, "fresh": False, "on": False}
+    done = {**row, "group": "Done"}
     assert page["rows"] == [
-        {**row, "title": "Lab report 3", "sub": "Not handed in", "at": past, "cls": "cw-sub need", "on": True},  # what was forgotten is first, and open
-        {**row, "title": "Pre-lab questions 4", "sub": "Not handed in", "at": f"Tomorrow {at(1)}"},
-        {**row, "title": "Quiz 5", "tag": "Exam", "sub": "Grade posted", "score": "8 / 10"},
-        {**row, "title": "Midterm 2", "tag": "Exam", "at": f"{when(5):%a} {at(5)}"},
-        {**row, "title": "Field notes", "sub": POSTED, "at": f"{when(6):%a} {at(6)}", "cls": "cw-sub news"},  # graded by the word alone: no score is shown
-        {**row, "title": "Midterm 1", "tag": "Exam", "sub": POSTED, "score": "41.5 / 50", "cls": "cw-sub news"},
-        {**row, "title": "Reading for week 9"},
+        {**row, "title": "Lab report 3", "at": past, "need": True, "on": True},  # what was forgotten is first, in the colour of what needs the user, and open
+        {**row, "title": "Pre-lab questions 4", "at": f"Tomorrow {at(1)}"},
+        {**row, "title": "Midterm 2", "at": f"{when(5):%a} {at(5)}"},  # an exam that is coming is something to do
+        {**done, "title": "Quiz 5", "score": "8 / 10"},
+        {**done, "title": "Field notes", "at": "Graded", "fresh": True},  # graded by the word alone: no score is shown, and a grade just posted is marked New
+        {**done, "title": "Midterm 1", "score": "41.5 / 50", "fresh": True},
+        {**row, "title": "Reading for week 9", "group": "No date"},  # Gradescope lists it with no date: nothing is handed in for it
         {**row, "title": "Essay draft", "at": f"{when(2):%a} {at(2)}"},
-        {**row, "title": "Problem set 9", "sub": POSTED, "score": "9.5 / 10", "cls": "cw-sub news"},
-        {**row, "title": "Problem set 10", "sub": "Not handed in", "at": f"{when(7):%a} {when(7).day} {when(7):%b}, {at(7)}"}]
-    assert page["open"] == {"title": "Lab report 3", "sub": f"BIO 201 · Canvas · Gradescope · Was due {when(-2):%a} {at(-2)} · Not handed in", "sort": "To hand in", "acts": ["Open in Gradescope", "Start on it", "Mark done"]}  # the row is Canvas's, which gave no link: the way to it at the other place is kept
+        {**row, "title": "Problem set 10", "at": f"{when(7):%a} {when(7).day} {when(7):%b}"},  # a week off and more: its date, without the hour
+        {**done, "title": "Problem set 9", "score": "9.5 / 10", "fresh": True}]
+    assert page["open"] == {"title": "Lab report 3", "sub": f"BIO 201 · Canvas · Gradescope · Was due {when(-2):%a} {at(-2)} · Not handed in", "sort": "Choose what it is", "acts": ["Open in Gradescope", "Start on it", "Mark done", "Ignore"]}  # the row is Canvas's, which gave no link: the way to it at the other place is kept
     assert page["things"] == ["b", "d", "e"]  # no class meeting and nothing hidden from Home; an exam on the calendar and a thing with no date are
+
+
+def test_the_list_first_stands_folded_to_what_is_to_do_with_a_line_for_each_course(played):
+    """The user: "the assignments on the side tab is too long make it so that it can be folded ... Its kind of confusing to see
+    right now." Of ten things, the five to do are what is seen; the rest are a line with a count."""
+    folded = played["listed"]["folded"]
+    assert folded["rows"] == 5 and folded["open"] == "Lab report 3"  # the thing open is the first that is to do
+    assert folded["courses"] == [
+        {"course": "BIO 201", "open": True, "says": "1 overdue \u00b7 3 to do \u00b7 2 new grades", "need": True, "groups": ["To do 3 (open)", "Done 3", "No date 1"],
+         "rows": ["Lab report 3", "Pre-lab questions 4", "Midterm 2"]},
+        {"course": "ENGL 110", "open": True, "says": f"1 to do \u00b7 next {when(2):%a} {at(2)}", "need": False, "groups": ["To do 1 (open)"], "rows": ["Essay draft"]},
+        {"course": "MATH 240", "open": True, "says": "1 to do \u00b7 1 new grade", "need": False, "groups": ["To do 1 (open)", "Done 1"], "rows": ["Problem set 10"]}]
 
 
 def test_the_filters_show_work_exams_and_what_was_graded(played):
     page = played["listed"]
-    assert page["hand"] == ["Lab report 3", "Pre-lab questions 4", "Field notes", "Reading for week 9", "Essay draft", "Problem set 9", "Problem set 10"]
-    assert page["exams"] == ["Quiz 5", "Midterm 2", "Midterm 1"] and page["grades"] == ["Quiz 5", "Field notes", "Midterm 1", "Problem set 9"]
+    # "To hand in" is what is still to hand in (23 December 2026): not what was handed in or graded, and not a thing nothing is handed in for.
+    # A thing whose place can't say where it stands (the calendar's essay) is still to hand in until it is ticked Done.
+    assert page["hand"] == ["Lab report 3", "Pre-lab questions 4", "Essay draft", "Problem set 10"]
+    assert page["exams"] == ["Midterm 2", "Midterm 1"] and page["grades"] == ["Quiz 5", "Field notes", "Midterm 1", "Problem set 9"]  # the one still to come first
     assert len(page["all"]) == 10 and page["chipsAfter"] == ["All (on)", "To hand in", "Exams", "Grades"]
 
 
 def test_one_thing_open_says_where_it_stands_and_what_can_be_done(played):
     page = played["listed"]
-    assert page["chosen"] == {"head": {"title": "Pre-lab questions 4", "sub": f"BIO 201 · Gradescope · Due tomorrow at {at(1)} · Not handed in", "sort": "To hand in",
-                                       "acts": ["Open in Gradescope", "Start on it", "Mark done"]}, "on": ["Pre-lab questions 4"]}
+    assert page["chosen"] == {"head": {"title": "Pre-lab questions 4", "sub": f"BIO 201 · Gradescope · Due tomorrow at {at(1)} · Not handed in", "sort": "Choose what it is",
+                                       "acts": ["Open in Gradescope", "Start on it", "Mark done", "Ignore"]}, "on": ["Pre-lab questions 4"]}
     assert page["marked"] == [[PRELAB_ID, True]]
     # A graded exam with no date: nothing to start on or to tick, and its place is where the score is looked at.
-    assert page["exam"] == {"title": "Midterm 1", "sub": f"BIO 201 · Gradescope · No date · {POSTED}", "sort": "Exam", "acts": ["Open in Gradescope"]}
+    assert page["exam"] == {"title": "Midterm 1", "sub": f"BIO 201 · Gradescope · No date · {POSTED}", "sort": "Choose what it is", "acts": ["Open in Gradescope"]}
     # One with no date that was never handed in: no Start on it and no Done to tick, since it is on no list of what is due.
-    assert page["loose"] == {"title": "Reading for week 9", "sub": "BIO 201 · Gradescope · No date", "sort": "To hand in", "acts": ["Open in Gradescope"]}
+    assert page["loose"] == {"title": "Reading for week 9", "sub": "BIO 201 · Gradescope · No date", "sort": "Choose what it is", "acts": ["Open in Gradescope", "Ignore"]}
     assert page["settled"] == ["Open in Gradescope"]  # handed in and graded: nothing to start on, and no Done to tick
     assert page["followed"] == {"head": "Problem set 10", "on": ["Problem set 10"]}  # still the one open when its row became another place's
     assert page["tickable"] == [False, True]  # with no date there is no Done to tick, whatever its place says of it
@@ -295,15 +317,17 @@ def test_one_thing_open_says_where_it_stands_and_what_can_be_done(played):
 
 def test_the_users_own_word_for_what_a_thing_is_is_asked_of_the_app_and_can_be_taken_back(played):
     page = played["listed"]
-    assert page["menu"] == [["To hand in", True], ["Exam", False], ["Other", False]]
+    assert page["menu"] == [["To hand in", True], ["Exam", False], ["Quiz", False], ["Other", False]]
     assert page["sortAsked"] == [[PRELAB_ID, "exam"]]
     assert page["sorted"]["head"]["sort"] == "Exam" and page["sorted"]["row"]["tag"] == "Exam" and page["sorted"]["title"] == "You said what this is. Change it here."
     assert page["sorted"]["head"]["sub"] == f"BIO 201 · Gradescope · Tomorrow at {at(1)} · Not handed in"  # an exam is on a day, not due
-    assert page["menuSorted"] == [["To hand in", False], ["Exam", True], ["Other", False], ["-", False], ["Go by its name again", False]]
+    assert page["menuSorted"] == [["To hand in", False], ["Exam", True], ["Quiz", False], ["Other", False], ["-", False], ["Let Noir tell again", False]]
     assert page["sortAskedAgain"] == [[PRELAB_ID, ""]] and page["refused"] == [NOT_A_SORT]  # a refusal is said in the app's own words
-    # Something on the calendar is an exam or a calendar event, never work to hand in.
-    assert page["event"] == {"title": "Midterm 2", "sub": f"BIO 201 · Canvas · On {weekday(5)} at {at(5)}", "sort": "Exam", "acts": ["Start on it", "Mark done"]}
-    assert page["eventMenu"] == ["Exam", "Calendar event"]
+    # With no list of the parts of these courses' grades, a thing has no label and that is said, with the way to give it one (26 December 2026).
+    assert page["placed"] == ["Noir found no list of the parts of this course's grade, so this has no label. You can say what it is."]
+    # Something on the calendar is an exam, a quiz or a calendar event, never work to hand in.
+    assert page["event"] == {"title": "Midterm 2", "sub": f"BIO 201 · Canvas · On {weekday(5)} at {at(5)}", "sort": "Choose what it is", "acts": ["Start on it", "Mark done", "Ignore"]}
+    assert page["eventMenu"] == ["Exam", "Quiz", "Calendar event"]
 
 
 def test_with_no_space_no_course_or_nothing_connected_the_page_says_so_and_offers_the_way_on(played):
@@ -322,7 +346,8 @@ def test_what_is_added_for_a_thing_is_kept_with_it_in_the_courses_space_and_give
     made = played["material"]
     assert made["heads"] == ["What it asks", "The draft", "What the course has covered", "Your questions"]
     # The draft has a tab of its own beside "What it asks" (tests/test_workspace_drafts.py plays it): its line is not drawn under this one.
-    assert made["empty"]["quiet"] == ["Nothing added yet. Noir knows only its name and date. Add its instructions, and questions about it are answered from them.", NOTHING]
+    assert made["empty"]["quiet"] == ["Nothing added yet. Noir knows only its name and date. Add its instructions, and questions about it are answered from them.",
+                                      "Read in Noir's own browser, after you sign in once, Canvas shows Noir your grade in each course, every assignment and what each one asks.", "Noir isn't reading BIO 201's lectures from Panopto.", NOTHING]
     assert made["empty"]["box"] is True and made["empty"]["placeholder"] == "" and "Ask (off)" in made["empty"]["buttons"]  # nothing to answer from: nothing can be asked
     assert made["sheet"] == {"title": "Instructions for Lab report 3", "placeholder": "Paste the assignment's instructions here",
                              "quiet": ["Kept in this Space, with this assignment. Nothing is sent anywhere by adding it."], "actions": ["Cancel", "Add them"]}
@@ -350,11 +375,11 @@ def test_a_file_can_be_attached_and_taken_off_and_one_that_cant_be_read_is_said(
     assert made["kept"] == {"asked": ["Take Lab report 3 · instructions off?"], "left": 2} and made["takenOff"] == ["lab3.pdf"]  # asked first; a no takes nothing off
 
 
-def test_an_exam_has_what_it_covers_and_a_task_started_from_here_is_kept_with_its_thing(played):
+def test_an_exam_or_a_quiz_has_what_it_covers_and_a_task_started_from_here_is_kept_with_its_thing(played):
     made = played["material"]
     assert made["exam"] == {"heads": ["What it covers", "What the course has covered", "Your questions"],
                             "quiet": "Nothing added yet. Noir knows only its name and date. Add what it covers (a study guide, a list of topics), and questions about it are answered from that.",
-                            "sheet": ["What Quiz 5 covers", "Paste what the exam covers here: a study guide, a list of topics"], "note": ["Quiz 5 · what it covers"]}
+                            "sheet": ["What Quiz 5 covers", "Paste what it covers here: a study guide, a list of topics"], "note": ["Quiz 5 · what it covers"]}
     assert made["started"] == {"tasks": [["Pre-lab questions 4", False]], "drawn": True, "elsewhere": 0}
 
 
@@ -437,10 +462,11 @@ def test_the_folder_the_lectures_are_kept_in_joins_the_space_once_and_only_its_r
 
 def test_the_page_says_how_many_lectures_it_has_when_it_last_looked_and_what_is_wrong(played):
     lectures = played["lectures"]
-    assert lectures["waiting"] == [{"text": "Panopto: 0 lectures. Not looked yet.", "buttons": ["Look now", "Stop reading them"]}]
-    assert lectures["gathered"] == [{"text": f"Panopto: 3 lectures · 1 with no captions yet. Looked {clock(NOW)}.", "buttons": ["Look now", "Stop reading them"]}]
+    assert lectures["waiting"] == [{"text": "Panopto: 0 lectures. Not looked yet.", "buttons": ["See the lectures"]}]
+    assert lectures["gathered"] == [{"text": f"Panopto: 4 lectures · 1 with no captions yet. Looked {clock(NOW)}.", "buttons": ["See the lectures"]}]
+    assert lectures["onPage"] == {"heads": ["Lectures"], "says": "4 lectures from Panopto. Noir uses them when it answers your questions and writes your drafts.", "buttons": ["Stop reading them"], "rows": 4}
     assert lectures["looked"] == [["panopto", "BIO 201"]]
-    assert lectures["troubled"] == ["Panopto: 3 lectures · 1 with no captions yet · 2 still to fetch · only the ones you've watched. Fetching now. Panopto needs your sign-in again."]
+    assert lectures["troubled"] == ["Panopto: 6 lectures · 1 with no captions yet · 2 still to fetch · only the ones you've watched. Fetching now. Panopto needs your sign-in again."]
     assert lectures["noGroups"] == ["Panopto needs your sign-in again.", "Panopto lists nothing to choose from yet."]
     # Of several folders, only those named like the course are ticked to begin with; the rest are there to tick.
     assert lectures["several"] == {"ticked": [True, False, True], "rows": ["BIO 201 Fall 20263 lectures you've watched", "CHEM 110 lectures1 lecture you've watched", "bio201 (last year)"]}
@@ -484,7 +510,7 @@ def test_a_grade_on_a_row_of_both_places_is_opened_where_it_was_posted_and_is_sa
     assert found["gradeLink"]["acts"][:2] == ["Open in Canvas", "Open in Gradescope"] and found["gradeLink"]["tips"][:2] == [False, True] and found["gradeLink"]["opened"] == [there]
     assert found["toasts"] == 1  # under Gradescope's id, then Canvas's, then another: one grade, said once
     # And a row of both on Home, whose own place gave no link, opens at the other.
-    assert found["rowOpen"] == {"buttons": ["Start on it", "Open"], "tip": ["Open it in Gradescope, in your browser"], "opened": ["https://www.gradescope.com/courses/101"]}
+    assert found["rowOpen"] == {"buttons": ["Start on it", "Open", "Ignore"], "tip": ["Open it in Gradescope, in your browser"], "opened": ["https://www.gradescope.com/courses/101"]}
 
 
 def test_homes_way_to_every_assignment_opens_on_all_of_them_after_the_grades_were_looked_for(played):

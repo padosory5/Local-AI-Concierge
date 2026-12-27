@@ -21,7 +21,7 @@ window.noir.app = (() => {
   // foot, which the user found "so hard to see".
   const SETTINGS = [["settings", "Settings"], ["agents", "Agents"], ["skills", "Skills"], ["activity", "History"], ["connections", "Connections"]];
   // The pages that are not tabs, each under the tab it is reached from: that tab stays lit while one is open.
-  const UNDER = { review: "operations", space: "spaces", workflows: "spaces", ...Object.fromEntries(SETTINGS.map(([key]) => [key, "settings"])) };
+  const UNDER = { review: "operations", space: "spaces", workflows: "spaces", writing: "settings", ...Object.fromEntries(SETTINGS.map(([key]) => [key, "settings"])) };
   // The window opens on Home: what needs the user, and what is due.
   let route = location.hash.replace(/^#\/?/, "");
   let chosen = null;
@@ -72,10 +72,11 @@ window.noir.app = (() => {
     const nav = NAV.map(([key, label]) => button(`nav-item${lit === key ? " on" : ""}`, [icon(ICON[key] || key), el("span", "", label)], () => go(key), label));
     // The foot says something only when it is off: tasks can't be started, or nothing here is kept.
     const runtime = store.runtime();
-    const kept = store.isKept() ? "" : store.inApp() ? "Practice run: nothing is kept" : "Preview: nothing is kept";
+    const kept = store.isKept() ? "" : store.keptWhy() ? "Nothing is being saved" : store.inApp() ? "Practice run: nothing is kept" : "Preview: nothing is kept";
     // Folded to icons, a line is only its dot: its words are then its tooltip.
     const line = (words, why = "") => { const node = el("div", "side-line", el("span", "dot off"), el("span", "", words)); node.title = why ? `${words}. ${why}` : words; return node; };
-    const foot = [runtime.connected ? null : line("Tasks can't be started", runtime.why), kept ? line(kept) : null].filter(Boolean);
+    const foot = [runtime.connected ? null : line("Tasks can't be started", runtime.why), kept ? line(kept, store.keptWhy()) : null,
+      store.isKept() && store.unsaved() ? line("Not saved", "Your last changes couldn't be kept on this computer. Noir tries again at your next one. If this stays, there may be no room left: delete Spaces or drafts you no longer need.") : null].filter(Boolean);
     $("sidebar").replaceChildren(...[el("div", "brand", "Noir"), el("nav", "nav", ...nav), foot.length ? el("div", "side-foot", ...foot) : null].filter(Boolean));
   }
 
@@ -100,12 +101,37 @@ window.noir.app = (() => {
   }
 
   let waiting = false;
+  let composing = null;  // the box a letter is being put together in (Korean, Japanese, Chinese): drawn again under it, it would lose it
+
+  function held() {
+    // The box being typed in is drawn anew with the page, several times a second while an answer is written: the cursor goes
+    // back where it was, or the next letter would go nowhere. The same for a button reached by the keyboard.
+    const node = document.activeElement;
+    const root = node && node.matches && node.matches("input, textarea, select, button") ? ["content", "inspector", "sidebar"].map($).find((one) => one && one.contains && one.contains(node)) : null;
+    if (!root) return () => {};
+    const sign = (one) => (one.tagName === "BUTTON" ? one.textContent : [one.type, one.placeholder, one.getAttribute("aria-label")].join("|"));
+    const alike = () => [...root.querySelectorAll(node.tagName)].filter((one) => sign(one) === mine);
+    const mine = sign(node), were = alike(), nth = were.indexOf(node);
+    let at = null;
+    try { at = [node.selectionStart, node.selectionEnd, node.selectionDirection || "none"]; } catch (error) { /* a kind of box with no cursor to keep */ }
+    return () => {
+      if (document.activeElement === node && root.contains(node)) return;
+      const all = alike(), now = all[nth];
+      // One of them gone, this one may be another's: a yes to one search put the keyboard on the yes to the next.
+      if (!now || now.disabled || all.length !== were.length) return;
+      now.focus({ preventScroll: true });
+      if (at && typeof at[0] === "number") try { now.setSelectionRange(...at); } catch (error) { /* it has the focus all the same */ }
+    };
+  }
 
   function render() {
     if (!store.isReady()) return;
     if (!route) { route = "home"; remember(); }
-    // A run can speak while something is in the hand: the screen is drawn again once it is put down.
-    if (document.body.classList.contains("dragging")) { waiting = true; return; }
+    // A run can speak while something is in the hand, or a letter is being put together: the screen is drawn again once that is done.
+    // A box that is no longer the one typed in has no letter under way, whether or not its end was told.
+    if (composing && document.activeElement !== composing) composing = null;
+    if (document.body.classList.contains("dragging") || composing) { waiting = true; return; }
+    const back_ = drawn === route ? held() : () => {};
     if (chosen && !store.find(chosen.type, chosen.id)) chosen = null;
     sidebar();
     const content = $("content");
@@ -116,6 +142,40 @@ window.noir.app = (() => {
     drawn = route;
     inspector.render($("inspector"), chosen);
     document.body.classList.toggle("inspecting", Boolean(chosen));
+    back_();
+  }
+
+  // ------------------------------------------------------------ asked by the app's side (background.py)
+
+  function closing() {
+    // The window was closed for the first time with a school connected: whether Noir goes on by the clock is the user's to say, once.
+    const told = window.noir.connections.told();
+    const names = (told ? told.connections : []).filter((one) => one.state && one.state.connected).map((one) => one.name);
+    const where = names.length > 1 ? `${names.slice(0, -1).join(", ")} and ${names[names.length - 1]}` : names[0] || "your school";
+    const answer = (keep) => { store.api().close_answer(keep); };
+    window.noir.kit.dialog({
+      title: "Keep Noir running by the clock?",
+      body: [el("p", "dialog-text", `It goes on reading ${where} as it does now, and Windows tells you when work or a grade is posted. Nothing is drafted or handed in unless you press.`),
+        el("p", "part-quiet", "Right-click its icon by the clock to quit. You can change this in Settings.")],
+      actions: [{ label: "Close Noir", run: () => answer(false) }, { label: "Keep it running", kind: "primary", run: () => answer(true) }],
+    });
+    return true;
+  }
+
+  function noticed(target) {
+    // The user pressed a notice: the thing it was about, or Home where it was about several.
+    if (target && target !== "home") {
+      window.noir.coursework.open(target);
+      return route === "coursework" ? render() : go("coursework");  // the page may be up already, with something else open
+    }
+    return go("home");
+  }
+
+  function drafted(id) {
+    // What a run was a draft of, for the app's side to say it has ended: nothing for any other run.
+    const run = store.all("executions").find((one) => one.id === id);
+    const what = run ? store.task(run.task) : null;
+    return what && what.draft && what.about ? { id: what.about.id, title: what.about.title || what.title } : null;
   }
 
   $("content").addEventListener("click", (event) => {
@@ -134,6 +194,9 @@ window.noir.app = (() => {
     }
   });
 
+  document.addEventListener("compositionstart", (event) => { composing = event.target; });
+  // What was put together is in the box by the next turn: the page is drawn again only then.
+  document.addEventListener("compositionend", () => { composing = null; setTimeout(() => { if (waiting && !composing) { waiting = false; render(); } }, 0); });
   window.addEventListener("noir-settled", () => { if (waiting) { waiting = false; render(); } });
 
   // A window of an app does not zoom like a page in a browser.
@@ -151,5 +214,5 @@ window.noir.app = (() => {
     if (route === to) render(); else go(to);
   };
 
-  return { go, select, open, review, render, route: () => route, selected: () => chosen };
+  return { go, select, open, review, render, closing, noticed, drafted, route: () => route, selected: () => chosen };
 })();

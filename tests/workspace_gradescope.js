@@ -10,7 +10,7 @@ const vm = require("vm");
 
 const WEB = process.env.NOIR_WEB || path.join(__dirname, "..", "concierge", "ui", "workspace", "web");
 const read = (name) => new vm.Script(fs.readFileSync(path.join(WEB, name), "utf8"), { filename: name });
-const DUE = read("due.js"), PAGE = read("connections.js");
+const DUE = read("due.js"), PAGE = read("connections.js"), LECTURES = read("lectures.js"), SITES = read("sites.js"), RULES = read("rules.js", "handing.js");
 const TOLD = JSON.parse(fs.readFileSync(process.argv[2], "utf8"));
 
 // The engine's own moment, and a little after it: what a page says of times is worked out from this clock alone.
@@ -153,11 +153,13 @@ function open(first) {
     remove_list: async (key, course) => { rec.calls.push(["remove_list", key, course]); return answer("remove"); },
   };
   const courseKey = (name) => String(name || "").normalize("NFC").toLowerCase().split(/\s+/).join("");
-  const window = { noir: { store: { api: () => api, inApp: () => true, courseKey, spaceFor: () => null, draftsOf: () => [] }, courses: { line: () => null, startOn() {} }, kit: kit(rec),
+  const window = { noir: { store: { api: () => api, inApp: () => true, courseKey, spaceFor: () => null, draftsOf: () => [], isReady: () => false }, courses: { line: () => null, startOn() {} }, kit: kit(rec),
     app: { render() { rec.renders += 1; }, go: (to) => rec.went.push(to) }, models: { cards: () => [], ensure() {} } } };
   const context = vm.createContext({ window, Date: Clock, console });
   DUE.runInContext(context);
   PAGE.runInContext(context);
+  RULES.runInContext(context);
+  LECTURES.runInContext(context); SITES.runInContext(context);
   return { rec, due: window.noir.due, connections: window.noir.connections };
 }
 

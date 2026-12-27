@@ -29,7 +29,7 @@ from urllib.parse import urlsplit
 
 from . import canvas_whole
 from .canvas_whole import BROWSER
-from .shape import (ADDRESS, DONE, EXCUSED, HANDED_IN, MAX_TITLE, MISSING, NOT_HANDED_IN, NOTHING, SECRET, Connection, ConnectionProblem, Consent, Gives, Reach,
+from .shape import (ADDRESS, DONE, EXCUSED, FIRST_YEAR, HANDED_IN, LAST_YEAR, MAX_TITLE, MISSING, NOT_HANDED_IN, NOTHING, SECRET, Connection, ConnectionProblem, Consent, Gives, Reach,
                     Setting, Way, item, standing_lines)
 
 KEY = "canvas"
@@ -71,6 +71,7 @@ NOT_CANVAS = "{host} answered, but not the way Canvas does. Check the address."
 NOT_A_LINK = "That doesn't look like a calendar link. In Canvas, open Calendar and choose Calendar Feed: the link starts with https and ends with .ics."
 NOT_A_FEED = "That link answered, but not with a calendar. Copy it again from Calendar, Calendar Feed in Canvas."
 FEED_GONE = "Canvas no longer answers at that calendar link. Copy it again from Calendar, Calendar Feed."
+NOT_BY_ITS_NUMBER = "Noir reads assignments by their own address. Open this one from your course's Assignments page in Canvas and copy that address."
 NOT_A_THING = "That isn't an assignment, quiz or discussion of your Canvas. Copy its address from the address bar while it is open in Canvas."
 ANOTHER_SITE = "That link is for another site, not your school's Canvas at {host}."
 THING_GONE = "Canvas has no such assignment, quiz or discussion any more, or this token may not read it."
@@ -79,7 +80,7 @@ GIVES = Gives(what="Instructions", listed="Due soon, with instructions to read",
               placeholder="https://canvas.yourschool.edu/courses/…/assignments/…")
 
 DECLARATION_ABOUT = "What is due in your courses, from your school's Canvas."
-LEAVES = "Requests go to your school's Canvas and nowhere else. Nothing of yours is sent to it, and nothing there is changed."
+LEAVES = "Requests go to your school's Canvas and nowhere else. Nothing of yours is sent to it, and nothing there is changed. Putting an answer in a hand-in page is a switch of its own, in Settings."
 
 
 # ---------------------------------------------------------------- the address
@@ -241,11 +242,12 @@ def _when(text) -> datetime | date | None:
     text = str(text or "").strip()
     try:
         if len(text) == 10:
-            return date.fromisoformat(text)
+            day = date.fromisoformat(text)
+            return day if FIRST_YEAR <= day.year <= LAST_YEAR else None
         when = datetime.fromisoformat(text.replace("Z", "+00:00"))
     except ValueError:
         return None
-    return when if when.tzinfo else when.replace(tzinfo=timezone.utc)
+    return (when if when.tzinfo else when.replace(tzinfo=timezone.utc)) if FIRST_YEAR <= when.year <= LAST_YEAR else None  # a year typed wrong is no date
 
 
 def _state(handed, ticked: dict) -> str:
@@ -322,6 +324,8 @@ def _plain(text: str) -> str:
 
 def _feed_when(value: str, told: dict) -> datetime | date | None:
     value = str(value or "").strip()
+    if not value[:4].isdigit() or not FIRST_YEAR <= int(value[:4]) <= LAST_YEAR:
+        return None
     try:
         if told.get("VALUE") == "DATE" or len(value) == 8:
             return datetime.strptime(value[:8], "%Y%m%d").date()
@@ -330,12 +334,14 @@ def _feed_when(value: str, told: dict) -> datetime | date | None:
         when = datetime.strptime(value, "%Y%m%dT%H%M%S")
     except ValueError:
         return None
-    try:  # a time in a named zone; a zone this computer doesn't know is read as its own
+    if not told.get("TZID"):
+        return when.astimezone()  # the calendar's own words for "wherever you are"
+    try:
         from zoneinfo import ZoneInfo
 
         return when.replace(tzinfo=ZoneInfo(told["TZID"]))
-    except Exception:
-        return when.astimezone()
+    except Exception:  # a zone this computer has no table of (Windows has none for Python): its day is known and its hour is not
+        return when.date()
 
 
 def from_feed(text: str, base: str) -> list[dict]:
@@ -388,6 +394,8 @@ def count(n: int, one: str, many: str) -> str:
 def check(way: str, values: dict, now: datetime, get=None) -> dict:
     """Whether Canvas can be read with what the user gave: what was found, in words, and
     the settings as they are kept (the address tidied)."""
+    if way == OWN:  # only the address is looked at, and nothing is reached: the user signs in before anything is asked
+        return {"found": "", "values": {"address": address_of(values.get("address"))}}
     if way == TOKEN:
         base, token = address_of(values.get("address")), str(values.get("token") or "").strip()
         if not token:
@@ -398,6 +406,8 @@ def check(way: str, values: dict, now: datetime, get=None) -> dict:
     return {"found": count(len(found), "date in your calendar", "dates in your calendar"), "values": {"link": link}}
 
 
+OWN = "own"  # read by a browser of Noir's own, which the user signed in to once
+WHOLE = (BROWSER, OWN)  # the ways that read Canvas whole: what each read is kept, and read back, the same way
 STALE_HOURS = 6  # how old the helper's reading may be before the calendar link's date for a thing is taken over its own
 FEED_ASSIGNMENT = re.compile(r"^canvas:feed:event-assignment-(\d+)$")
 
@@ -435,17 +445,24 @@ def _through_browser(values: dict, now: datetime, get, reach) -> dict:
         mine = known.get(one["id"])
         if mine is None:
             read["items"].append(one)  # a class meeting, or work in a course the helper couldn't read
-        elif old and mine["due"] and local(mine) != local(one):
-            mine["due"], mine["day"] = one["due"], one["day"]  # the instructor moved it while the browser was shut
+        elif old and (not mine["due"] or local(mine) != local(one) or (not mine["day"] and not one["day"] and mine["due"] != one["due"])):
+            # The instructor moved it, or gave it a date, while the browser was shut. (A calendar link writes 23:59 as a day with no time: the same day is no move.)
+            if not mine["due"]:
+                read["loose"].remove(mine)
+                read["items"].append(mine)
+            mine["due"], mine["day"] = one["due"], one["day"]
     read["items"].sort(key=lambda one: (one["due"][:10], one["due"], one["title"]))
-    # Which courses the reading holds: one read for the first time brings a term's work at once, which is no news.
-    return {**read, "read": when, "mark": "whole:" + ",".join(sorted(canvas_whole.courses_of(handed)))}
+    # Which courses the reading holds the work of: one read for the first time brings a term's work at once, which is no
+    # news. A course handed over by its name alone is not one of them: when the user's own courses went from that to read
+    # whole (24 December 2026), every grade of the term was told as posted that day, 163 of them.
+    return {**read, "read": when, "mark": "whole:" + ",".join(sorted(canvas_whole.courses_of(handed, whole=True))), "makeup": canvas_whole.makeup(handed, (reach.handed or (None, {}))[1]),
+            "named": canvas_whole.named_in(handed), "hosts": canvas_whole.hosts_in(handed)}
 
 
 def read(way: str, values: dict, now: datetime, get=None, reach=None) -> list[dict] | dict:
     """What is due, from two weeks back to four weeks on; with a token, also where the user stands in each course.
     Through the browser, everything the helper read: every piece of work of the term, with its score."""
-    if way == BROWSER:
+    if way in WHOLE:
         return _through_browser(values, now, get, reach)
     if way == TOKEN:
         base, token = address_of(values.get("address")), str(values.get("token") or "").strip()
@@ -517,22 +534,43 @@ def _reading(reach: Reach) -> tuple:
 
 def asks(way: str, ident: str, reach: Reach, whole: bool = False) -> dict:
     """What one thing asks, as Canvas shows it and question by question. Only through the browser, where it was read already."""
-    if way != BROWSER or not canvas_whole.usable((reach.handed or (None, {}))[0]):
+    if way not in WHOLE or not canvas_whole.usable((reach.handed or (None, {}))[0]):
         return {"ok": False, "why": canvas_whole.NOT_THERE}
     return canvas_whole.asks(reach.handed[0], ident, reach.handed[1], whole)
 
 
-def course(way: str, name: str, reach: Reach, same=None) -> dict:
+def hand(way: str, ident: str, reach: Reach) -> dict:
+    """One thing for a task to work from: its words, and its PDFs as the files they are. Only through a browser, where it was read already."""
+    handed, got = _reading(reach)
+    return canvas_whole.hand(handed, ident, got)
+
+
+def typed(way: str, reach: Reach) -> list[dict]:
+    """What the user typed at Canvas as their own answers. Only through a browser, where it was read already."""
+    return canvas_whole.typed((reach.handed or (None, {}))[0]) if way in WHOLE else []
+
+
+def rules(way: str, reach: Reach) -> list[dict]:
+    """What each course's syllabus says of using AI. Only through a browser, where it was read already."""
+    return canvas_whole.ai_rules(*(reach.handed or (None, {}))) if way in WHOLE else []
+
+
+def syllabus(way: str, reach: Reach) -> list[dict]:
+    """What each course's syllabus says, by its paragraphs. Only through a browser, where it was read already."""
+    return canvas_whole.syllabus(*(reach.handed or (None, {}))) if way in WHOLE else []
+
+
+def course(way: str, name: str, reach: Reach, same=None, fits=None) -> dict:
     """What was read of one course."""
-    if way != BROWSER or not canvas_whole.usable((reach.handed or (None, {}))[0]):
+    if way not in WHOLE or not canvas_whole.usable((reach.handed or (None, {}))[0]):
         return {"ok": False, "why": canvas_whole.NOT_THERE}
-    return canvas_whole.course_sheet(reach.handed[0], name, same)
+    return canvas_whole.course_sheet(reach.handed[0], name, same, reach.handed[1], fits)
 
 
 def wants(way: str, reach: Reach) -> list[dict]:
     """The files to ask the helper for after a reading: those the instructions of work still to hand in link to."""
     handed, got = reach.handed or (None, {})
-    return canvas_whole.wanted_files(handed, reach.now, got) if way == BROWSER else []
+    return canvas_whole.wanted_files(handed, reach.now, got) if way in WHOLE else []
 
 
 def same(ident: str) -> str:
@@ -543,7 +581,7 @@ def same(ident: str) -> str:
 
 def listed(way: str, reach: Reach) -> list[dict]:
     """What is due with instructions to read: the things not yet handed in, overdue first, then the soonest."""
-    if way == BROWSER:
+    if way in WHOLE:
         return canvas_whole.listed(_reading(reach)[0], reach.now, LISTED)
     base, token = address_of(reach.values.get("address")), str(reach.values.get("token") or "").strip()
     found = read(TOKEN, {"address": base, "token": token}, reach.now, reach.door)["items"]
@@ -554,9 +592,11 @@ def listed(way: str, reach: Reach) -> list[dict]:
 def fetch(way: str, what: str, reach: Reach) -> dict:
     """One thing's instructions, as Canvas keeps them, with its title, when it is due and its points. One request, a GET.
     Through the browser no request at all: the helper's reading holds them."""
-    if way == BROWSER:
+    if way in WHOLE:
         handed, got = _reading(reach)
         thing = _thing(what, canvas_whole.site_of(handed))
+        if thing[1] != "assignments":  # a quiz's or a discussion's own number is not its assignment's: 55 of one is another thing's 55
+            raise ConnectionProblem(NOT_BY_ITS_NUMBER)
         return canvas_whole.instructions(handed, f"{thing[0]}/assignments/{thing[2]}", got)
     base, token = address_of(reach.values.get("address")), str(reach.values.get("token") or "").strip()
     course, kind, ident = _thing(what, base)
@@ -587,6 +627,11 @@ class _Made:
 
     def json(self):
         return self._body
+
+
+def hand_in(way: str, ident: str, reach) -> dict | None:
+    """How one assignment is handed in there and how that stands, of what was read already."""
+    return canvas_whole.hand_in(reach.handed[0], ident) if reach.handed else None
 
 
 def practice(now: datetime):
@@ -631,24 +676,61 @@ def practice(now: datetime):
 
 
 # What the user is told before the helper is set up, each line true to the code that runs this way (concierge/browser).
+# What is read of Canvas whole, and what that leaves there: the same whichever browser reads, so said in the same words.
+READS_WHOLE = ("Your user number at Canvas, so an answer is only ever put in your own hand-in page. The courses you are taking this term, and for each one: every assignment with its instructions, points and due date, whether you handed it in and your score, "
+               "your current grade where Canvas shows it to you, the syllabus, how the grade is made up, the course's own menu and pages, and the names of its materials. "
+               "What you typed there as your own answers and discussion posts, so you can pick the ones that show Noir how you write. "
+               "A course that ended in the last few weeks is still read this way, since its last grades are posted then. "
+               "Of a course from a term long over, only its name, its term and your final grade.")
+LEAVES_AT_CANVAS = ("Reading lists leaves nothing. A file is different: where the instructions of work you still have to hand in link to a file, "
+                    "Noir fetches it to show you its questions, and where a syllabus is a file and its page doesn't say how the grade is made up, Noir fetches that file once. "
+                    "Canvas records each as you opening the file.")
+# What the yes covers since 25 December 2026, for a Canvas connected before it: offered where it is about, and done only once it is pressed.
+TYPED_TOO = dict(terms=2, typed=2, quiet=True, grow="List them",
+                 grew="Noir can also list what you typed at Canvas as your own answers and discussion posts, so you can pick the ones that show how you write. "
+                      "Canvas sends them with its lists already, so nothing more is asked of it. They stay on this computer until you pick one.")
+NOT_SUPPORTED = "Canvas's rules don't allow reading it with a program outside the ways Canvas supports, and there is no supported way for a student. "
+
 CONSENT = Consent(
     title="Before Noir reads Canvas through your browser",
-    told=(("What it reads", "Your courses, and for each one: every assignment with its instructions, points and due date, whether you handed it in and your score, "
-                            "your current grade where Canvas shows it to you, the syllabus, how the grade is made up, and the names of the course's materials."),
+    told=(("What it reads", READS_WHOLE),
           ("How", "A small helper you add to Chrome, Edge or Brave asks Canvas for the same lists Canvas's own pages ask for, with the sign-in your browser already has: "
                   "one request at a time, a full look about every half hour while the browser is open. Your password and your school's sign-in never reach Noir."),
           ("Where it goes", "To Noir on this computer and nowhere else. The helper keeps nothing of your courses in the browser."),
-          ("What it leaves at Canvas", "Reading lists leaves nothing. A file is different: where the instructions of work you still have to hand in link to a file, "
-                                       "Noir fetches it to show you its questions, and Canvas records that as you opening the file."),
-          ("What it never does", "Hand anything in, change anything, open a quiz, or get past a check that asks whether you are a person. Every request only reads.")),
-    warning="Canvas's rules don't allow reading it with a program outside the ways Canvas supports, and there is no supported way for a student. "
-            "Tools that read inside the student's own browser are common, but it is your account, so the choice is yours. Your school may have its own rule on this.",
-    agree="I've read this, and I want Noir to read Canvas through my browser.", go="Set up the helper", waiting="")
+          ("What it leaves at Canvas", LEAVES_AT_CANVAS),
+          ("What it never does", "Hand anything in, change anything, open a quiz, or get past a check that asks whether you are a person. Every request only reads. "
+                                 "Putting your answer in a hand-in page is a switch of its own, off until you turn it on.")),
+    warning=NOT_SUPPORTED + "Tools that read inside the student's own browser are common, but it is your account, so the choice is yours. Your school may have its own rule on this.",
+    agree="I've read this, and I want Noir to read Canvas through my browser.", go="Set up the helper", waiting="", **TYPED_TOO)
+
+# What is said before Noir's own browser is used: each line true to concierge/browser/own.py.
+CONSENT_OWN = Consent(
+    title="Before Noir reads Canvas in a browser of its own",
+    told=(("What you do", "Noir opens a browser window on your school's own Canvas page. You sign in there the way you always do, then close that window."),
+          ("Your password", "Typed on your school's own page. Nothing drives that window, so Noir can't see what you type, and it keeps no password."),
+          ("The sign-in", "Stays in that browser's own folder inside Noir's, apart from the browser you use every day, which Noir never touches. "
+                          "Noir sets that browser to continue where it left off, so the sign-in lasts once the window is closed."),
+          ("What it reads", READS_WHOLE),
+          ("How", "While Noir is open, that browser starts with no window about every half hour and asks Canvas for the same lists Canvas's own pages ask for, one at a time. "
+                  "It says what it is: a browser driven by a program. What it reads goes to Noir on this computer and nowhere else."),
+          ("What it leaves at Canvas", LEAVES_AT_CANVAS),
+          ("What it never does", "Hand anything in, change anything, open a quiz, or open one assignment by itself. When the sign-in runs out, or Canvas asks whether you are a person, "
+                                 "Noir stops and tells you, and you sign in again in the window: it never tries to get past either.")),
+    warning=NOT_SUPPORTED + "It is your account, so the choice is yours. Your school may have its own rule on this.",
+    agree="I've read this, and I want Noir to read Canvas in a browser of its own.", go="Open the sign-in window",
+    waiting="Sign in on your school's own page in the window that opened, then close that window.", **TYPED_TOO)
 
 DECLARATION = Connection(
-    key=KEY, name="Canvas", about=DECLARATION_ABOUT, leaves=LEAVES, check=check, read=read, practice=practice, asks=asks, course=course, wants=wants, same=same,
-    practice_handed=canvas_whole.practice,
+    key=KEY, name="Canvas", about=DECLARATION_ABOUT, leaves=LEAVES, check=check, read=read, practice=practice, asks=asks, hand=hand, typed=typed, rules=rules, syllabus=syllabus, course=course, wants=wants, same=same,
+    practice_handed=canvas_whole.practice, hands=("typed", "file"), hand_in=hand_in,
     ways=(
+        Way(OWN, "Noir's own browser", "You sign in once, in a browser window Noir opens on your school's own page. After that Noir reads Canvas by itself while it is open.",
+            reads="Every course's assignments with their instructions and questions, whether you handed each in and your score, your grade in each course where Canvas shows it, "
+                  "the syllabus, how the grade is made up and the course's materials by name. Read by a browser of Noir's own, about every half hour while Noir is open.",
+            states=True, own=True, news=True, holds=("link",), consent=CONSENT_OWN, offer="Read in Noir's own browser, after you sign in once",
+            settings=(Setting("address", "Your school's Canvas address", ADDRESS, where="What the address bar shows when you are in Canvas.", placeholder="canvas.yourschool.edu"),),
+            note="For schools that sign in through Google or Microsoft and keep access tokens from students. It needs Chrome or Edge on this computer, and reads only while Noir is open; "
+                 "a calendar link you connected before stays on underneath, so dates keep arriving."),
         Way(TOKEN, "Access token", "Canvas makes a token for you, and Noir reads with it.",
             reads="What has a date in your courses, from two weeks back to four weeks on, and whether you handed each thing in. Your current grade in each course, where Canvas shows it to you. "
                   "An assignment's instructions, only when you ask for them.", states=True,
@@ -664,7 +746,7 @@ DECLARATION = Connection(
         Way(BROWSER, "Through your browser", "A small helper in your own browser reads Canvas with the sign-in you already have there. Nothing is typed into Noir.",
             reads="Every course's assignments with their instructions and questions, whether you handed each in and your score, your grade in each course where Canvas shows it, "
                   "the syllabus, how the grade is made up and the course's materials by name. Read by a helper in your browser, about every half hour while the browser is open.",
-            states=True, settings=(), helper=True, news=True, holds=("link",), consent=CONSENT,
+            states=True, settings=(), helper=True, news=True, holds=("link",), consent=CONSENT, offer="Read through your browser",
             note="For schools that sign in through Google or Microsoft and keep access tokens from students. It reads only while your browser is open and you are signed in to Canvas there; "
                  "a calendar link you connected before stays on underneath, so dates keep arriving."),
     ),

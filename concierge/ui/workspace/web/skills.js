@@ -30,7 +30,7 @@ window.noir.skills = (() => {
   }
 
   const flags = (one) => [one.reads ? "Reads everything with it, a part at a time" : "", one.gather && one.gather.length ? `Gathers ${one.gather.map((row) => row.heading).join(", ")}` : "",
-    one.keeps ? "Offers to keep the result as a file" : "", one.starts ? "Offered on Start on it" : ""].filter(Boolean);
+    one.keeps ? "Offers to keep the result as a file" : "", one.used || ""].filter(Boolean);
 
   function row(one, keeps = true) {
     // A practice run keeps nothing, so nothing is offered that would save: the skills are only listed.
@@ -93,7 +93,7 @@ window.noir.skills = (() => {
           if (!ask.value.trim()) { ask.focus(); return false; }
           const done = await api().save_skill({
             id: existing && !copy ? existing.id : "", name: name.value, about: about.value, ask: ask.value, reads: reads.node.checked, keeps: keeps.node.checked,
-            starts: Boolean(start.starts), gather: reads.node.checked ? rows.map((one) => ({ heading: one.heading.value, what: one.what.value })) : [],
+            starts: start.starts || "", gather: reads.node.checked ? rows.map((one) => ({ heading: one.heading.value, what: one.what.value })) : [],
           });
           if (!take(done)) return false;
           toast(existing && !copy ? `Saved ${done.skill.name}.` : `Made the skill ${done.skill.name}.`);

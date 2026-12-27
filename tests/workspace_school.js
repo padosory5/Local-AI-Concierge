@@ -15,7 +15,7 @@ const vm = require("vm");
 const WEB = process.env.NOIR_WEB || path.join(__dirname, "..", "concierge", "ui", "workspace", "web");
 const read = (name) => new vm.Script(fs.readFileSync(path.join(WEB, name), "utf8"), { filename: name });
 const DATA = ["store.js", "starter.js", "reading.js", "giving.js", "due.js"].map(read);
-const PAGES = ["blocks.js", "review.js", "brief.js", "connections.js", "courses.js", "asking.js", "skills.js", "forms.js"].map(read);
+const PAGES = ["blocks.js", "review.js", "brief.js", "connections.js", "rules.js", "handing.js", "lectures.js", "sites.js", "writing.js", "courses.js", "asking.js", "skills.js", "forms.js"].map(read);
 const PLAY = JSON.parse(fs.readFileSync(process.argv[2], "utf8"));
 const FOLDER = "C:\\Users\\me\\Documents\\BIO 201";
 
@@ -73,7 +73,7 @@ async function open({ practiceSkills = false, text = "", ownSkills = [] } = {}) 
   const api = {
     load: async () => ({ text: kept.text, kept: true }), save: async (next) => { kept.text = next; return true; }, samples: async () => "C:/Noir/samples",
     runtime: async () => ({ connected: true, why: "", model: "the built-in model" }),
-    start: async (brief) => { kept.briefs.push(brief); return kept.startRefuse ? { ok: false, why: kept.startRefuse } : { ok: true, way: "" }; }, answer() {}, stop() {},
+    start: async (brief) => { kept.briefs.push(brief); if (kept.hold) await kept.hold; return kept.startRefuse ? { ok: false, why: kept.startRefuse } : { ok: true, way: "" }; }, answer() {}, stop() {},
     pick: async () => kept.picks.shift() || "", pick_files: async () => [], describe: async () => [],
     fit: async (briefs) => briefs.map(() => ({ fit: "yes", way: "text", why: "", line: "It can do this.", needs: "" })),
     open_file: async (place) => { kept.opened.push(place); return true; }, open_link: async (place) => { kept.links.push(place); return true; },
@@ -86,7 +86,7 @@ async function open({ practiceSkills = false, text = "", ownSkills = [] } = {}) 
     skills: async () => skillsTold,
     save_skill: async (told) => {
       kept.saves.push(told);
-      const made = { id: told.id || "my-skill", name: told.name, about: told.about, ask: told.ask, reads: told.reads ? "all" : "", keeps: told.keeps ? "file" : "", gather: told.gather, shipped: false, starts: told.starts ? "due" : "" };
+      const made = { id: told.id || "my-skill", name: told.name, about: told.about, ask: told.ask, reads: told.reads ? "all" : "", keeps: told.keeps ? "file" : "", gather: told.gather, shipped: false, starts: told.starts || "" };
       skillsTold = { ...skillsTold, skills: skillsTold.skills.filter((one) => one.id !== made.id).concat([made]) };
       return { ok: true, skill: made, listing: skillsTold };
     },
@@ -291,6 +291,11 @@ async function asking() {
   await w.press(panel, "Ask again");
   out.askedAgain = w.kept.briefs.length - asks;
   hear(w, PLAY.answered, w.kept.briefs[w.kept.briefs.length - 1]);
+  // Pressed twice while the first is on its way: asked once, and what is typed meanwhile stays.
+  { let let_go; w.kept.hold = new Promise((done) => { let_go = done; }); const at = w.kept.briefs.length, first = box(); first.value = "Which room is it in?"; first.listeners.input();
+    const drawn = w.asking.panel(bio), typed = find(drawn, (one) => one.tag === "input")[0]; typed.value = "Which room is it in?"; const ask = buttons(drawn).find((one) => words(one) === "Ask");
+    const one_ = ask.run(), two = ask.run(); typed.value = "Which room is it in?"; const three = ask.run(); typed.value = "And when"; typed.listeners.input(); let_go(); w.kept.hold = null; await Promise.all([one_, two, three]);
+    out.twice = { asked: w.kept.briefs.length - at, box: box().value }; box().listeners.input(); { const empty = box(); empty.value = ""; empty.listeners.input(); } hear(w, PLAY.answered, w.kept.briefs[w.kept.briefs.length - 1]); w.store.deleteTask(w.store.questionsIn(bio.id).find((one) => one.brief.startsWith("Which room")).id); }
   // A question the engine refuses to start is not left behind, and why is said under the box.
   w.kept.startRefuse = "The model isn't running.";
   const held = { questions: w.store.questionsIn(bio.id).length, tasks: w.store.all("tasks").length, ties: w.store.all("assignments").length, attached: w.store.all("attachments").length };

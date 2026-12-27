@@ -43,7 +43,7 @@ window.noir.store = (() => {
   // the app's side. Which plans there are is the app's side's to say (models.js). "auto" was offered here until
   // step 2 and never ran anywhere but on this computer: an agent saved with it reads as this computer.
   const MODELS = {
-    local: { label: "On this computer", about: "The built-in model. Nothing leaves this computer." },
+    local: { label: "On this computer", about: "The built-in model." },
   };
   const isPlan = (key) => typeof key === "string" && key.includes(":");
   function runsOn(one) {
@@ -87,6 +87,9 @@ window.noir.store = (() => {
   let state = blank();
   let api = null;      // the app's own side, when the page runs inside the app
   let kept = false;    // whether what is made here is still there next time
+  let keptWhy = "";    // why not, where the app's side says so (another program holds the file)
+  let unsaved = false; // the last save was refused or never answered: said on the page until one works
+  let saves = 0;       // each save has its number, by which the app's side never puts an older one over a newer
   let ready = false;
   let saveTimer = 0;
   let wordsTimer = 0;
@@ -121,8 +124,14 @@ window.noir.store = (() => {
     listeners.forEach((listener) => listener());
   }
 
-  function save() {
-    if (api) api.save(JSON.stringify(state));
+  async function save() {
+    if (!api || keptWhy) return;  // what is kept couldn't be read: this page has an empty workspace, which would take its place
+    const mine = (saves += 1);
+    let done = true;
+    try { done = (await api.save(JSON.stringify(state), mine)) !== false; } catch (error) { done = false; }
+    if (mine !== saves || unsaved === !done) return;  // a newer one is on its way, and says how it stands
+    unsaved = !done;  // work went on being lost with nothing said, once a workspace had grown past what is kept
+    listeners.forEach((listener) => listener());
   }
 
   function quietly(work, event) {
@@ -132,23 +141,44 @@ window.noir.store = (() => {
     changed(event);
   }
 
+  function sound(read) {
+    // The workspace as this page can use it: a list that is none, or a line of one that is nothing, stops no window (one changed by hand left it empty for good).
+    const made = { ...blank(), ...read, prefs: { ...blank().prefs, ...(read.prefs && typeof read.prefs === "object" ? read.prefs : {}) } };
+    for (const [key, usual] of Object.entries(blank())) {
+      if (Array.isArray(usual)) made[key] = Array.isArray(made[key]) ? made[key].filter((one) => one && typeof one === "object") : usual;
+    }
+    if (!made.layouts || typeof made.layouts !== "object" || Array.isArray(made.layouts)) made.layouts = {};
+    return made;
+  }
+
   async function start() {
-    // Inside the app the saved workspace is asked for; in a plain browser there is nobody to ask.
+    // Inside the app the saved workspace is asked for; in a plain browser there is nobody to ask. The app's own window is known by
+    // what its engine puts in every page: there the way to the app's side is waited for longer, since on a cold start it can come late.
+    const there = () => (window.pywebview && window.pywebview.api && window.pywebview.api.load ? window.pywebview.api : null);
+    const inside = Boolean(window.pywebview || (window.chrome && window.chrome.webview) || (window.webkit && window.webkit.messageHandlers));
     api = await new Promise((done) => {
-      const there = () => (window.pywebview && window.pywebview.api && window.pywebview.api.load ? window.pywebview.api : null);
       if (there()) return done(there());
       window.addEventListener("pywebviewready", () => done(there()), { once: true });
-      setTimeout(() => done(there()), window.pywebview ? 4000 : 350);
+      setTimeout(() => done(there()), inside ? 10000 : 350);
     });
+    // Later than that still: the saved workspace takes the place of the empty one this page went on with.
+    if (!api) window.addEventListener("pywebviewready", () => { if (!api && there()) start(); }, { once: true });
     let text = "";
     if (api) {
-      const loaded = await api.load();
-      text = loaded.text;
-      kept = loaded.kept;
+      try {
+        const loaded = await api.load();
+        text = loaded.text || "";
+        kept = Boolean(loaded.kept);
+        keptWhy = loaded.why || "";
+        saves = Math.max(saves, loaded.after || 0);  // past every save an earlier page of this window may still have under way
+      } catch (error) {
+        keptWhy = "Noir couldn't read your saved work. Close Noir and open it again.";
+      }
+      state = blank();
     }
     try {
       const read = text ? JSON.parse(text) : null;
-      if (read && read.version === VERSION) state = { ...blank(), ...read, prefs: { ...blank().prefs, ...read.prefs } };
+      if (read && read.version === VERSION) state = sound(read);
     } catch (error) {
       state = blank();
     }
@@ -474,14 +504,16 @@ window.noir.store = (() => {
   // and a completed or cancelled one is over (r1-design 2.2). A running one is left only by a run that never was.
   const letGo = (item) => ["assigned", "running", "incomplete", "failed"].includes(item.status);
 
-  function createTask({ space: spaceId, title, description = "", priority = "normal", suggested = "", brief = "", skill = null, question = false, about = null }) {
+  function createTask({ space: spaceId, title, description = "", priority = "normal", suggested = "", brief = "", skill = null, question = false, about = null, lecture = null }) {
     // `about`: the thing a course site lists that this is about (an assignment, an exam), as it was known then.
+    // `lecture`: the lecture its notes are of, by the place that keeps it and its id there.
     // `brief` is everything that was asked, exactly as it was written: the title is only what the task goes by.
     // `skill`: the skill it was started from, as it stood then (its name, whether what goes with the task is read
     // whole, what to gather, whether the result is one to keep as a file), so the task is the same whatever becomes of the skill.
     const made = insert("tasks", { id: fresh(), space: spaceId, title: title.trim() || "Untitled task", description: description.trim(), priority: PRIORITIES[priority] ? priority : "normal", status: "created", created: Date.now(),
       ...(suggested ? { suggested } : {}), ...(brief.trim() ? { brief: brief.trim() } : {}), ...(skill && skill.id ? { skill: { id: skill.id, name: skill.name || skill.id, reads: skill.reads || "", gather: skill.gather || [], keeps: skill.keeps || "" } } : {}),
-      ...(question ? { question: true } : {}), ...(about && about.id ? { about: aboutThing(about) } : {}) });
+      ...(question ? { question: true } : {}), ...(about && about.id ? { about: aboutThing(about) } : {}),
+      ...(lecture && lecture.id ? { lecture: { key: String(lecture.key || ""), id: String(lecture.id), name: String(lecture.name || ""), course: String(lecture.course || "") } } : {}) });
     changed(question ? null : { kind: "task", text: `Created the task “${made.title}”`, space: spaceId, ref: { type: "task", id: made.id } });
     return made;
   }
@@ -549,7 +581,7 @@ window.noir.store = (() => {
     // connected place it is filled from by itself, and for which course (a course's lectures).
     const made = insert("resources", { id: fresh(), space: spaceId, name: name.trim() || "Untitled", kind: RESOURCE_KINDS[kind] ? kind : "note", where: where.trim(), added: Date.now(),
       ...(sample ? { sample: true } : {}), ...(shipped ? { shipped } : {}), ...(starter ? { starter } : {}), ...(about && about.id ? { about: aboutThing(about) } : {}),
-      ...(from && from.key ? { from: { key: String(from.key), course: String(from.course || "") } } : {}) });
+      ...(from && from.key ? { from: { key: String(from.key), course: String(from.course || ""), ...(from.lecture ? { lecture: String(from.lecture) } : {}) } } : {}) });
     changed({ kind: "resource", text: `Added the resource ${made.name}`, space: spaceId, ref: { type: "resource", id: made.id } });
     return made;
   }
@@ -641,7 +673,8 @@ window.noir.store = (() => {
     if (!state.spaces.some((one) => one.id === what.space)) return no(GONE_SPACE);
     if (!who) return no("Assign an agent first.");
     if (who.paused) return no(`${who.name} is paused.`);
-    if (!runtime.connected) return no(runtime.why || "Tasks can't be started right now.");
+    // A draft is one call to the plan it is written on: it needs no model on this computer.
+    if (!runtime.connected && !(api && what.draft && isPlan(who.model))) return no(runtime.why || "Tasks can't be started right now.");
     if (state.executions.some((run) => run.agent === who.id && !run.ended)) return no(`${who.name} is working on another task.`);
     return { ok: true };
   }
@@ -678,6 +711,11 @@ window.noir.store = (() => {
     return launch(taskId, note.trim(), back);
   }
 
+  const aboutOf = (what) => {
+    const where = space(what.space), course = (what.about && what.about.course) || (where && where.course && where.course.name) || "";
+    return course ? { course, ...(what.about ? { thing: what.about.id } : {}) } : {};
+  };
+
   async function launch(taskId, note, back) {
     const what = task(taskId);
     const who = assignee(taskId);
@@ -696,6 +734,8 @@ window.noir.store = (() => {
     changed();
     const answer = await api.start({
       run: run.id, note, ...(back ? sentWith(back) : { before: "" }),
+      // Which course it is for, and which thing of it: the app's side holds it to what the user said that course lets AI do.
+      ...aboutOf(what), ...(what.question ? { question: true } : {}),
       agent: { name: who.name, role: who.role, instructions: who.instructions, capabilities: who.capabilities, execution: who.execution, model: who.model },
       // What was asked goes to the engine whole: the words as they were written, where they were kept.
       task: what.brief ? { title: what.brief, description: "" } : { title: what.title, description: what.description },
@@ -703,7 +743,7 @@ window.noir.store = (() => {
       ...(what.skill && what.skill.reads ? { reads: what.skill.reads, gather: what.skill.gather || [] } : {}),
       // A first draft of an assignment: the days its lectures are chosen between, and, sent back, the draft as it stood,
       // part by part, with whose each part is. The engine gives the user's own parts back word for word.
-      ...(what.draft ? { draft: { since: what.draft.since || "", until: what.draft.until || "", ...(what.draft.questions && what.draft.questions.length ? { questions: what.draft.questions } : {}),
+      ...(what.draft ? { draft: { since: what.draft.since || "", until: what.draft.until || "", ...(what.about ? { thing: what.about.id, title: what.about.title, course: what.about.course } : {}), ...(what.draft.questions && what.draft.questions.length ? { questions: what.draft.questions } : {}),
         ...(back && back.draft ? { before: back.draft.parts.map((part) => ({ part: part.part, answer: part.answer, by: part.by })) } : {}) } } : {}),
       resources: attached(taskId).map((one) => ({ name: one.name, kind: one.kind, where: placeOf(one), allowed: may.includes(one.id) })),
     });
@@ -760,8 +800,12 @@ window.noir.store = (() => {
   };
   // And by its day, where both have one: a weekly quiz of one name is a different thing each week, and by name and course
   // alone what was pasted for the first showed under every later one, and a question about one was listed under all.
+  // Never where one place gives each a number of its own, and the numbers differ: two "Peer review"s of one course, one day or none,
+  // were one thing by name, and the checked draft of the first was ready to go into the second's page (review, 26 December 2026).
+  const NUMBERED = /^(.+):(\d+)$/;
+  const another = (one, other) => { const [mine, theirs] = [NUMBERED.exec(one), NUMBERED.exec(other)]; return Boolean(mine && theirs && mine[1] === theirs[1] && mine[2] !== theirs[2]); };
   const isAbout = (about, thing) => Boolean(about && thing) && ([thing.id, ...(thing.merged || [])].includes(about.id)
-    || (Boolean(nameKey(about.title)) && nameKey(about.title) === nameKey(thing.title) && courseKey(about.course) === courseKey(thing.course)
+    || (![thing.id, ...(thing.merged || [])].some((id) => another(about.id, id)) && Boolean(nameKey(about.title)) && nameKey(about.title) === nameKey(thing.title) && courseKey(about.course) === courseKey(thing.course)
       && (!about.day || !dayOfThing(thing) || about.day === dayOfThing(thing))));
   // What was added for it in a Space (its instructions, as a file or as pasted words), the questions asked about it, and the tasks started on it.
   const materialOf = (spaceId, thing) => state.resources.filter((one) => one.space === spaceId && isAbout(one.about, thing));
@@ -847,6 +891,13 @@ window.noir.store = (() => {
   // What a draft is given: what was added for the thing, and the folders of its Space.
   const draftGiven = (spaceId, thing) => [...materialOf(spaceId, thing).filter((one) => one.kind !== "folder"), ...resourcesIn(spaceId).filter((one) => one.kind === "folder")];
 
+  // Whether this agent has drafted here before, on what it runs on now: what a draft gives it, and where that goes, was
+  // said and agreed to then, once for each Space.
+  const draftedHere = (spaceId, who) => state.executions.some((run) => {
+    const what = task(run.task);
+    return run.agent === who.id && run.space === spaceId && what && what.draft && run.plan && run.plan.key === who.model;
+  });
+
   async function draft(spaceId, thing, { since = "", agentId = "", questions = [] } = {}) {
     // Start a first draft of one thing, or start its draft again where the last try made none. What the agent is given
     // for it, in this Space, is said by the page before this is called; it is given here, and taken back if nothing runs.
@@ -882,28 +933,135 @@ window.noir.store = (() => {
     return { ok: true, task: made };
   }
 
-  function editPart(versionId, at, text) {
-    // The user's own words in a draft. Only the version that waits for them can be changed, and what Noir wrote is kept
-    // as it wrote it: the first change makes a version of the user's own from it, which waits in its place, and later
-    // changes are made to that one. The part is theirs from then on: when the draft is sent back, the engine gives it
-    // back word for word, and what code flagged about Noir's words there no longer applies.
-    const one = artifact(versionId);
-    const words = String(text || "").trim();
-    if (!one || !one.draft || !one.draft.parts[at] || inReview(one.task) !== one) return { ok: false, why: NOT_YOURS_TO_CHANGE };
-    if (!words) return { ok: false, why: "Write the part first. To drop it, tell Noir what to change." };
-    if (words === one.draft.parts[at].answer) return { ok: true, version: one };
-    let mine = one;
-    if (!one.edited) {
-      one.state = "earlier";
-      mine = insert("artifacts", { id: fresh(), space: one.space, task: one.task, agent: "", by: "You", run: "", name: one.name, text: "", sources: one.sources || [], created: Date.now(),
-        state: "review", material: one.material || [], note: "", way: one.way || "", seconds: 0, answer: "", from: one.id, edited: true,
-        draft: { ...one.draft, parts: one.draft.parts.map((part) => ({ ...part })), flags: (one.draft.flags || []).map((flag) => ({ ...flag })) } });
+  // ------------------------------------------------------------ notes of a lecture
+  //
+  // A task like any other, started from a skill as it stands and given the lecture's own file: made on the user's press, on
+  // the course's page. The lecture it is of is kept with it, so that page can say its notes are there.
+
+  const notesOf = (key, id) => state.tasks.filter((one) => one.lecture && one.lecture.key === key && one.lecture.id === id && one.status !== "cancelled").pop() || null;
+
+  async function notes(spaceId, lecture, got, skill, agentId) {
+    // `got`: what the app's side hands over of it, a file's place or, in a practice run, the words. A try that came to
+    // nothing is started again as the task it was.
+    const who = agent(agentId);
+    const tie = membership(spaceId, agentId);
+    if (!who || !tie || !skill || !skill.ask) return { ok: false, why: "" };
+    const before = notesOf(lecture.key, lecture.id);
+    let made = before && before.space === spaceId && !artifactsOf(before.id).length ? before : null;
+    const isNew = !made;
+    let piece = state.resources.find((one) => one.space === spaceId && one.from && one.from.lecture === lecture.id && one.from.key === lecture.key) || null;
+    const newPiece = !piece;
+    let mine = false;  // whether this start gave the agent the file to read, to be taken back if nothing runs
+    quietly(() => {
+      if (!piece) piece = createResource({ space: spaceId, name: lecture.name, kind: got.kind === "file" ? "file" : "note", where: got.path || got.text || "", from: { key: lecture.key, course: lecture.course, lecture: lecture.id } });
+      if (!made) made = createTask({ space: spaceId, title: `Notes on ${lecture.name}`, brief: skill.ask, skill, lecture });
+      if (!assignee(made.id)) insert("assignments", { id: fresh(), task: made.id, agent: agentId, assigned: Date.now() });
+      if (made.status === "created") made.status = "assigned";
+      if (!tie.resources.includes(piece.id)) { tie.resources.push(piece.id); mine = true; }  // may read it, here only
+      if (!state.attachments.some((each) => each.task === made.id && each.resource === piece.id)) insert("attachments", { id: fresh(), resource: piece.id, task: made.id });
+    });
+    const started = await startTask(made.id);
+    if (!started.ok) {
+      quietly(() => {
+        if (isNew) { state.assignments = state.assignments.filter((each) => each.task !== made.id); state.attachments = state.attachments.filter((each) => each.task !== made.id); state.tasks = state.tasks.filter((item) => item !== made); }
+        if (mine) tie.resources = tie.resources.filter((id) => id !== piece.id);
+        if (newPiece) state.resources = state.resources.filter((one) => one !== piece);
+      });
+      return started;
     }
-    const part = mine.draft.parts[at];
-    Object.assign(part, { answer: words, by: part.by === "you" ? "you" : "changed", unsure: false, why: "" });
-    mine.draft.flags = mine.draft.flags.filter((flag) => flag.part !== part.part);
+    return { ok: true, task: made };
+  }
+
+  function draftChanges() {
+    // What the user changed in drafts, and what they asked to have changed, for the app's side to learn how they write from
+    // (concierge/writing.py). Only a part that was Noir's in the version it was changed from: their own words are no draft of Noir's.
+    const titleOf = (what, otherwise) => (what && what.about && what.about.title) || (what && what.title) || otherwise;
+    const changes = [];
+    for (const one of state.artifacts) {
+      const from = one.edited && one.draft && one.from ? artifact(one.from) : null;
+      if (!from || !from.draft) continue;
+      const asks = (one.material || []).map((each) => each.text || "").join("\n");
+      one.draft.parts.forEach((part, at) => {
+        const was = from.draft.parts[at];
+        if (was && was.by === "noir" && part.by !== "noir") changes.push({ id: `${one.id}/${at}`, draft: one.task, title: titleOf(task(one.task), one.name), before: was.answer, after: part.answer, asks, pasted: Boolean(part.pasted) });
+      });
+    }
+    const notes = state.executions.filter((run) => run.note && run.sentBack && (task(run.task) || {}).draft)
+      .map((run) => ({ id: run.id, draft: run.task, title: titleOf(task(run.task), ""), says: run.note }));
+    return { changes, notes };
+  }
+
+  function ownVersion(one) {
+    // The user's own version of a draft, to be changed: the one that is already theirs, or a copy that takes the place of Noir's,
+    // which is kept as it was written. It stands where that one stood: waiting for them, or checked.
+    if (one.edited) return one;
+    const mine = insert("artifacts", { id: fresh(), space: one.space, task: one.task, agent: "", by: "You", run: "", name: one.name, text: "", sources: one.sources || [], created: Date.now(),
+      state: one.state, material: one.material || [], note: "", way: one.way || "", seconds: 0, answer: "", from: one.id, edited: true,
+      draft: { ...one.draft, parts: one.draft.parts.map((part) => ({ ...part })), flags: (one.draft.flags || []).map((flag) => ({ ...flag })) } });
+    one.state = "earlier";
+    return mine;
+  }
+  const rewritten = (mine) => {
     mine.answer = mine.draft.parts.map((each) => each.answer).filter(Boolean).join("\n\n");
     mine.text = window.noir.giving ? window.noir.giving.draftText(mine.draft) : mine.answer;
+  };
+
+  function addCredit(versionId, name, text, wrote) {
+    // The user's line on how they used AI, as a part of their own at the end of the draft, or in place of the one there. It may be
+    // added to a draft they checked already: it changes nothing they read, and is what is left to do before handing it in.
+    // `wrote`: the line as code had it, so the page can tell when the draft's record has moved on.
+    const one = artifact(versionId);
+    const words = String(text || "").trim();
+    if (!one || !one.draft || !(inReview(one.task) === one || one.state === "approved")) return { ok: false, why: NOT_YOURS_TO_CHANGE };
+    if (!words) return { ok: false, why: "Write the line first." };
+    const mine = ownVersion(one);
+    const part = { part: name, answer: words, rests_on: "", needs: "", unsure: false, why: "", by: "you", wrote };
+    const at = mine.draft.parts.findIndex((each) => each.part === name);
+    if (at < 0) mine.draft.parts.push(part); else mine.draft.parts[at] = part;
+    rewritten(mine);
+    const what = task(one.task);
+    changed({ kind: "task", text: `You said how you used AI in “${what ? what.title : one.name}”`, space: one.space, ref: { type: "artifact", id: mine.id } });
+    return { ok: true, version: mine };
+  }
+
+  function settlePart(versionId, at, name, how, text = "", pasted = false) {
+    // What the user does, as they hand a checked draft in, about a question that still needs something of them: writes it ("write"), leaves
+    // it out ("leave"), puts it back ("back"), or sends it as it stands ("as_is"). `at` is -1 for a question the draft has no part for.
+    const one = artifact(versionId);
+    const words = String(text || "").trim();
+    if (!one || !one.draft || (at >= 0 && !one.draft.parts[at]) || !(inReview(one.task) === one || one.state === "approved")) return { ok: false, why: NOT_YOURS_TO_CHANGE };
+    if (how === "write" && !words) return { ok: false, why: "Write it first, or leave it out." };
+    if (at < 0 && !["write", "leave"].includes(how)) return { ok: false, why: NOT_YOURS_TO_CHANGE };
+    const mine = ownVersion(one);
+    if (at < 0) mine.draft.parts.push({ part: name, answer: "", rests_on: "", needs: "", unsure: false, why: "", by: "you" });
+    const part = mine.draft.parts[at < 0 ? mine.draft.parts.length - 1 : at];
+    if (how === "write") {
+      Object.assign(part, { answer: words, by: part.by === "you" ? "you" : "changed", needs: "", unsure: false, why: "", left: false, ...(pasted ? { pasted: true } : {}) });
+      mine.draft.flags = mine.draft.flags.filter((flag) => flag.part !== part.part);
+    } else if (how === "as_is") part.needs = "";  // their word that nothing more goes in: the words stay Noir's
+    else part.left = how === "leave";
+    rewritten(mine);
+    const what = task(one.task);
+    changed(mine === one ? null : { kind: "task", text: `You changed the draft of “${what ? what.title : one.name}”`, space: one.space, ref: { type: "artifact", id: mine.id } });
+    return { ok: true, version: mine };
+  }
+
+  function editPart(versionId, at, text, pasted = false) {
+    // The user's own words in a draft. Only the version that waits for them, or the one they checked, can be changed, and what Noir wrote is kept
+    // as it wrote it: the first change makes a version of the user's own from it, which waits in its place, and later
+    // changes are made to that one. The part is theirs from then on: when the draft is sent back, the engine gives it
+    // back word for word, and what code flagged about Noir's words there no longer applies. `pasted`: text was pasted into
+    // it, so it shows nothing of how they write.
+    const one = artifact(versionId);
+    const words = String(text || "").trim();
+    if (!one || !one.draft || !one.draft.parts[at] || !(inReview(one.task) === one || one.state === "approved")) return { ok: false, why: NOT_YOURS_TO_CHANGE };
+    if (!words) return { ok: false, why: "Write the part first. To drop it, tell Noir what to change." };
+    if (words === one.draft.parts[at].answer) return { ok: true, version: one };
+    const mine = ownVersion(one);
+    const part = mine.draft.parts[at];
+    Object.assign(part, { answer: words, by: part.by === "you" ? "you" : "changed", unsure: false, why: "", ...(pasted ? { pasted: true } : {}) });
+    mine.draft.flags = mine.draft.flags.filter((flag) => flag.part !== part.part);
+    rewritten(mine);
     const what = task(one.task);
     changed(mine === one ? null : { kind: "task", text: `You changed the draft of “${what ? what.title : one.name}”`, space: one.space, ref: { type: "artifact", id: mine.id } });
     return { ok: true, version: mine };
@@ -1144,8 +1302,8 @@ window.noir.store = (() => {
 
   return {
     CAPABILITIES, EXECUTION, MODELS, isPlan, runsOn, PRIORITIES, RESOURCE_KINDS, SPACE_COLOURS, LIFECYCLE, TASK_STATUS, AGENT_STATUS, SECTIONS, SPANS,
-    AFTER_CANCEL, NOBODY_ASSIGNED, NO_ASKER, NOTHING_TO_ANSWER_FROM, NO_DRAFTER, NOTHING_TO_DRAFT_FROM, drafters, drafterFor, draftsOf, draftGiven, draft, editPart, dayOfThing, questionsIn, askers, ask, answererFor, spaceFor, courseKey, aboutThing, isAbout, materialOf, questionsAbout, worksOn, answerers,
-    start, on: (listener) => listeners.push(listener), isReady: () => ready, isKept: () => kept, inApp: () => Boolean(api), api: () => api,
+    AFTER_CANCEL, NOBODY_ASSIGNED, NO_ASKER, NOTHING_TO_ANSWER_FROM, NO_DRAFTER, NOTHING_TO_DRAFT_FROM, drafters, drafterFor, draftsOf, draftGiven, draftedHere, draft, notesOf, notes, editPart, addCredit, settlePart, draftChanges, dayOfThing, questionsIn, askers, ask, answererFor, spaceFor, courseKey, aboutThing, isAbout, materialOf, questionsAbout, worksOn, answerers,
+    start, on: (listener) => listeners.push(listener), isReady: () => ready, isKept: () => kept, keptWhy: () => keptWhy, unsaved: () => unsaved, inApp: () => Boolean(api), api: () => api,
     runtime: () => runtime, checkRuntime, canStart, startTask, heard, answerRun, stopRun, approve, sendBack, deleteArtifact, inReview, rewriteOf, sentWith, keptAs,
     RUNS_KEPT, quietly, starter: () => state.starter, setStarter, intro: () => state.intro, setIntro, placeOf, taskState,
     artifact, artifactsOf, runOf, runsOf, runsBy, stillFailed,

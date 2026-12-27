@@ -67,11 +67,14 @@ window.noir.pages = (() => {
   }
 
   function home() {
-    const waiting = store.attention();
+    // Not what is about an assignment the user put away, or one of a term that is over: that is on Workflow still. A question is asked all the same: work waits on it.
+    const waiting = store.attention().filter((item) => item.kind === "asking" || !connections().letGo((store.task(item.id) || {}).about));
     const told = connections().told();
     // A place that wants the user's sign-in again, or stopped being checked, needs them too: its line, with its one button, is in the Due panel.
-    const places = told ? told.due.sources.filter((one) => one.error && (one.out || one.stopped)) : [];
-    const needs = waiting.length + places.length;
+    const rules = window.noir.rules.needs();  // a course's rule on AI only they can say the meaning of
+    const opened = window.noir.handing.needs();  // a hand-in page that was opened, and whose place still has nothing
+    const dated = window.noir.sites.needs();  // dates read off a course's own website, to be looked at once
+    const needs = waiting.length + rules.length + opened.length + dated.length + connections().wants();
     const week = connections().week();
     const panel = connections().duePanel();  // what the connected places say is due
     const side = connections().homeSide();   // what is new since yesterday, and where the user stands
@@ -86,11 +89,13 @@ window.noir.pages = (() => {
       el("div", "settings-actions", button("btn primary", "Connect your school", () => app().go("connections")))) : null;
     const main = [
       el("header", "h-day", el("b", "", new Date().toLocaleDateString("en-GB", { weekday: "long", day: "numeric", month: "long" }))),
-      el("h1", "h-say", needs ? `${count(needs, "thing needs", "things need")} you.` : "Nothing needs you.", week ? el("span", "", `${week.head}.`) : null),
+      store.keptWhy() ? el("p", "notice", icon("warn", 14), store.keptWhy()) : store.isKept() && store.unsaved() ? el("p", "notice", icon("warn", 14), "Your last changes couldn't be saved on this computer. Noir tries again at your next one.") : null,
+      // What is overdue is in the list below and counted in no "Needs you": over it, "Nothing needs you" was untrue.
+      el("h1", "h-say", needs ? `${count(needs, "thing needs", "things need")} you.` : connections().unread() ? "Reading what is due\u2026" : week && week.late ? `${count(week.late, "thing is", "things are")} overdue.` : "Nothing needs you.", week ? el("span", "", `${week.head}.`) : null),
       // The week in a sentence of code's own: what is to hand in and when, the exams, what is overdue, and what a place can't tell.
       week ? el("p", "h-week", week.text) : null,
       sample,
-      waiting.length ? el("section", "needs", el("p", "needs-head", el("span", "", "Needs you"), el("span", "", String(waiting.length))), ...waiting.map(needRow)) : null,
+      waiting.length + rules.length + opened.length + dated.length ? el("section", "needs", el("p", "needs-head", el("span", "", "Needs you"), el("span", "", String(waiting.length + rules.length + opened.length + dated.length))), ...opened, ...waiting.map(needRow), ...dated, ...rules) : null,
       // What is being worked on is Workflow's to show: here, only that there is some, and the way there.
       running.length ? el("p", "h-working", el("span", "live-dot"), `Noir is working on ${count(running.length, "job", "jobs")}.`, button("btn-link", "See it in Workflow", () => app().go("operations"))) : null,
       panel || first,
@@ -261,6 +266,31 @@ window.noir.pages = (() => {
     ];
   }
 
+  // Whether closing the window leaves Noir by the clock, as the app's side has it: asked once, and again after each change.
+  let clock = null;
+
+  function byTheClock(set) {
+    const api = store.api();
+    if (!store.inApp() || !api.background) return null;
+    if (!clock) { clock = {}; Promise.resolve(api.background()).then((told) => { clock = told || {}; app().render(); }).catch(() => {}); }
+    if (!clock.here) return null;
+    const change = async (keep, starts) => {
+      const told = await api.set_background(keep, starts);
+      if (told && !told.ok && told.why) toast(told.why);
+      clock = told || {};
+      app().render();
+    };
+    const line = (words, on, more, run, off = false) => {
+      const box = el("input", "");
+      Object.assign(box, { type: "checkbox", checked: Boolean(on), disabled: off });
+      box.addEventListener("change", () => run(box.checked));
+      return el("label", `set-line${off ? " off" : ""}`, el("span", "", words), box, more ? el("small", "", more) : null);
+    };
+    return set("When you close the window", el("div", "set-lines",
+      line("Keep Noir running by the clock", clock.keep, "It goes on reading your school, and Windows tells you when work or a grade is posted. Right-click its icon to quit. Nothing is drafted unless you press.", (on) => change(on, null)),
+      line("Start with Windows", clock.starts, clock.keep ? "It starts by the clock, with no window." : "Turn on the line above first.", (on) => change(null, on), !clock.keep)));
+  }
+
   function settings() {
     // Where Noir reads, what does the work and what is kept. Its other pages are the words across the top (app.js).
     models().ensure();
@@ -278,19 +308,20 @@ window.noir.pages = (() => {
       places.length ? el("ul", "set-sites", ...places.map((one) => (one.state.out || one.state.stopped
         ? el("li", "you", `${one.name}: ${one.state.out ? "needs your sign-in" : "stopped being checked"}`)
         : el("li", "", icon("check", 12), one.state.label ? `${one.name} \u00b7 ${one.state.label}` : one.name)))) : null,
-      el("p", "set-fine", "Noir only reads there. It never hands anything in or changes anything."));
+      el("p", "set-fine", `${window.noir.handing.fills() ? "Noir reads there, and puts an answer in the hand-in page's box when you open it from here." : "Noir only reads there."} It never hands anything in: you press Submit yourself.`));
     const used = plans ? plans.plans.filter((plan) => plan.installed && plan.signed_in && plan.used) : [];
     const work = set("The AI that does the work",
       el("dl", "set-pairs",
         pair("On this computer", runtime.connected ? runtime.model : `Not connected. ${runtime.why}`),
         pair("Your plans", !plans ? (store.inApp() ? "Asking\u2026" : "None in a preview") : used.length ? used.map((plan) => plan.plan || plan.name).map((name) => name[0].toUpperCase() + name.slice(1)).join(", ") : "None in use"),
         ...store.all("agents").map((one) => pair(one.name, store.runsOn(one).label))),
-      el("p", "set-fine", "Each agent writes on this computer unless you set it to one of your plans. Small jobs (search words, a page's notes) always stay here."),
+      el("p", "set-fine", "Each agent writes on this computer unless you set it to one of your plans. Small jobs (search words, a page's notes) are always done here; for a web search written on a plan, those notes go with the task."),
       el("div", "settings-actions", button("btn", "Check again", async () => { const now = await store.checkRuntime(); toast(now.connected ? "Connected." : now.why); }),
         button("btn", "Plans", () => app().go("connections")), button("btn", "Agents", () => app().go("agents"))));
+    const stay = byTheClock(set);
     const gone = starter.missing();
     const workspace = set("Kept on this computer",
-      el("p", "", kept ? "Kept on this computer, in Noir's own folder. Nothing leaves it." : store.inApp() ? "This is a practice run: nothing is kept when the window closes." : "Not running inside the app, so nothing is kept."),
+      el("p", "", kept ? "Kept on this computer, in Noir's own folder. A task leaves it only for a plan you set its agent to, and a web search sends its search words." : store.inApp() ? "This is a practice run: nothing is kept when the window closes." : "Not running inside the app, so nothing is kept."),
       el("p", "set-fine", `In it: ${count(store.all("spaces").length, "Space", "Spaces")}, ${count(store.all("agents").length, "agent", "agents")}, ${count(store.all("tasks").length, "task", "tasks")}, ${count(store.all("resources").length, "resource", "resources")}.`),
       el("div", "settings-actions",
         store.hasSample() ? button("btn", "Clear sample data", () => store.clearSample()) : null,
@@ -299,14 +330,14 @@ window.noir.pages = (() => {
         button("btn danger-quiet", "Delete everything", async () => {
           if (await confirm({ title: "Delete the whole workspace?", text: "Every Space, agent, task and resource here is deleted. This can't be undone.", yes: "Delete everything", danger: true })) { app().select(null); store.reset(); app().go("home"); }
         })));
-    return [school, work, workspace];
+    return [window.noir.writing.section(set), window.noir.handing.section(set), school, work, stay, workspace].filter(Boolean);
   }
 
   function render(route) {
     const [name, id] = route.split("/");
     // A review may name the version to open on: review/<task>/<version>.
     const version = route.split("/")[2] || "";
-    return ({ operations: () => window.noir.ops.page(), home, agents, spaces, space: () => space(id), review: () => window.noir.review.page(id, version), workflows, activity, connections: () => window.noir.connections.page(), skills: () => window.noir.skills.page(), coursework: () => window.noir.coursework.page(), settings }[name] || home)().filter(Boolean);
+    return ({ operations: () => window.noir.ops.page(), home, agents, spaces, space: () => space(id), review: () => window.noir.review.page(id, version), workflows, activity, connections: () => window.noir.connections.page(), skills: () => window.noir.skills.page(), writing: () => window.noir.writing.page(), coursework: () => window.noir.coursework.page(), settings }[name] || home)().filter(Boolean);
   }
 
   // Every run there has been, from wherever a few of them are shown.

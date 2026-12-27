@@ -14,7 +14,7 @@ const vm = require("vm");
 const WEB = process.env.NOIR_WEB || path.join(__dirname, "..", "concierge", "ui", "workspace", "web");
 const read = (name) => new vm.Script(fs.readFileSync(path.join(WEB, name), "utf8"), { filename: name });
 const DATA = ["store.js", "starter.js", "reading.js", "giving.js", "due.js"].map(read);
-const PAGES = ["blocks.js", "review.js", "brief.js", "connections.js", "courses.js", "asking.js", "skills.js", "forms.js", "coursework.js", "ops.js"].map(read);
+const PAGES = ["blocks.js", "review.js", "brief.js", "connections.js", "rules.js", "handing.js", "lectures.js", "sites.js", "writing.js", "courses.js", "asking.js", "skills.js", "forms.js", "coursework.js", "ops.js"].map(read);
 const PLAY = JSON.parse(fs.readFileSync(process.argv[2], "utf8"));
 const FOLDER = "C:\\Users\\me\\Documents\\ENGL 110";
 const LECTURES = "C:\\data\\fetched\\panopto\\ENGL 110";
@@ -116,8 +116,12 @@ async function open(listing, { text = "" } = {}) {
 }
 
 const thing = (title) => PLAY.listing.due.items.find((one) => one.title === title);
-const page = (w) => { const drawn = w.coursework.page(); return { all: drawn, detail: find(drawn, has("cw-detail"))[0] || null }; };
-const choose = async (w, title) => { const row = find(w.coursework.page(), has("cw-row")).find((one) => words(find(one, has("cw-title"))[0]) === title); if (!row) throw new Error(`no row ${title}`); await row.run(); await tick(); };
+// The Assignments list folds (25 December 2026): a course is a line that opens, and its things stand in groups of which only
+// "To do" is open. These plays read the list as a user who opened everything would have it: each fold is pressed, by its own
+// button. What is folded at first is read apart, with `folded`.
+const unfold = (w) => { for (let n = 0; n < 500; n += 1) { const shut = find(w.coursework.page(), (one) => has("cw-fold")(one) && one.attrs["aria-expanded"] === "false")[0]; if (!shut) return; shut.run(); } };
+const page = (w) => { unfold(w); const drawn = w.coursework.page(); return { all: drawn, detail: find(drawn, has("cw-detail"))[0] || null }; };
+const choose = async (w, title) => { unfold(w); const row = find(w.coursework.page(), has("cw-row")).find((one) => words(find(one, has("cw-title"))[0]) === title); if (!row) throw new Error(`no row ${title}`); await row.run(); await tick(); };
 const heads = (detail) => find(detail, has("cw-head")).map((one) => words(one));
 const quiet = (node) => find(node, (one) => one.tag === "p" && has("part-quiet")(one)).map((one) => one.kids.filter((kid) => !(kid instanceof Fake && kid.tag === "button")).map(words).join(""));
 
@@ -195,8 +199,8 @@ async function play() {
   // The second pass at the look (22 December 2026): each course with where the user stands in it as its place tells it, the way to
   // the course's own Space, and the open thing's two tabs, "What it asks" first while there is no draft.
   const tabs = () => find(page(w).detail, has("cw-tab")).map((one) => `${words(one)}${has("on")(one) ? " (on)" : ""}`);
-  out.look = { courses: find(page(w).all, has("cw-course-row")).map((row) => [said(row, "cw-course")[0], said(row, "cw-grade")[0] || ""]), tabs: tabs(), about: labels(page(w).all).filter((one) => one === "About this course").length };
-  await w.press(page(w).all, "About this course");
+  out.look = { courses: find(page(w).all, has("cw-course-row")).map((row) => [said(row, "cw-course")[0], said(row, "cw-grade")[0] || ""]), tabs: tabs(), about: labels(page(w).all).filter((one) => one === "About").length };
+  await w.press(page(w).all, "About");
   out.look.went = w.went.slice(-1)[0] === `space/${space.id}`;
   w.went.length = 0;
   out.look.home = homeRow(w, "Essay draft");

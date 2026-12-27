@@ -15,7 +15,7 @@ const vm = require("vm");
 
 const WEB = process.env.NOIR_WEB || path.join(__dirname, "..", "concierge", "ui", "workspace", "web");
 const read = (name) => new vm.Script(fs.readFileSync(path.join(WEB, name), "utf8"), { filename: name });
-const DUE = read("due.js"), PAGE = read("connections.js");
+const DUE = read("due.js"), PAGE = read("connections.js"), LECTURES = read("lectures.js"), SITES = read("sites.js"), RULES = read("rules.js", "handing.js");
 const DATA = ["store.js", "starter.js", "reading.js", "giving.js"].map(read);
 const BRIEF = ["blocks.js", "brief.js"].map(read);
 const TOLD = JSON.parse(fs.readFileSync(process.argv[2], "utf8"));
@@ -117,10 +117,12 @@ function window_(first, inApp = true) {
     confirm: async (asked) => { rec.confirms.push(asked); return rec.yes; },
     toast: (text) => rec.toasts.push(text), count: (n, one, many) => `${n} ${n === 1 ? one : many}`,
   };
-  const window = { noir: { store: { api: () => api, inApp: () => Boolean(api), spaceFor: () => null, draftsOf: () => [] }, courses: { line: () => null, startOn() {} }, kit, app: { render() { rec.renders += 1; }, go: (to) => rec.went.push(to) }, models: { cards: () => [], ensure() {} } } };
+  const window = { noir: { store: { api: () => api, inApp: () => Boolean(api), spaceFor: () => null, draftsOf: () => [], isReady: () => false }, courses: { line: () => null, startOn() {} }, kit, app: { render() { rec.renders += 1; }, go: (to) => rec.went.push(to) }, models: { cards: () => [], ensure() {} } } };
   const context = vm.createContext({ window, Date: Clock, console, navigator: { clipboard: { writeText: async (text) => { if (rec.noClipboard) throw new Error("no clipboard"); rec.copied.push(text); } } } });
   DUE.runInContext(context);
   PAGE.runInContext(context);
+  RULES.runInContext(context);
+  LECTURES.runInContext(context); SITES.runInContext(context);
   const connections = window.noir.connections;
   const cards = () => find(new Fake("root", "", flat([connections.page()])), has("conn")).map(cardOf);
   const card = (name = TOLD.name) => cards().find((one) => one.name === name);
@@ -181,6 +183,9 @@ async function comingToNothing() {
   connections.page();
   await settle();
   const out = { opened: { card: card(), checked: rec.calls.filter((call) => call[0] === "check_connections").length } };  // a window opened while a sign-in waits
+  // It came back with something else while Noir waits: the card goes on waiting, and says what to check.
+  connections.heard(copy(TOLD.sentBack));
+  out.sentBack = { card: card(), toasts: rec.toasts.splice(0) };
   connections.heard(copy(TOLD.failed));
   out.failed = { card: card(), toasts: rec.toasts.splice(0) };
   connections.heard(copy(TOLD.waiting));

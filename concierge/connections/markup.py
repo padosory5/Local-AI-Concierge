@@ -14,34 +14,133 @@ Text a page hides by its style (shown to nobody who looks at the page, there for
 it) is found and marked, never dropped and never passed on as if it were shown: `text_of` leaves it out,
 `hidden_in` hands it over for the user to read. That finds the plain ways of hiding (no display, no size,
 white on white, off the screen-reader's own class); it is not a promise that nothing else is hidden.
+White words are hidden only where what is behind them is light: on a dark band they are the heading a
+page shows best, and called hidden, "Answer only ONE prompt" was kept from the writer (review, 26 December 2026).
+
+Text a page crosses out is kept as that ("s"): it is drawn so, and left out of the words, since it is withdrawn.
 """
 
 from __future__ import annotations
 
+import functools
 import re
 from html.parser import HTMLParser
 from urllib.parse import urljoin, urlsplit
 
 MAX_MARKUP = 200_000  # characters of one page
 MAX_BLOCKS = 1500
-MAX_RUN = 4000  # characters of one run of text
+MAX_RUN = 4000  # characters of one hidden line shown to the user
 MAX_CELLS = 2000  # of one table
 
 P, HEAD, ITEM, PRE, QUOTE, TABLE = "p", "h", "li", "pre", "quote", "table"
 BLOCK_TAGS = {"p", "div", "section", "article", "header", "footer", "main", "figure", "figcaption", "address", "dl", "dt", "dd", "details", "summary", "center", "form", "fieldset"}
 HEAD_TAGS = {"h1": 1, "h2": 2, "h3": 3, "h4": 4, "h5": 5, "h6": 6}
-INLINE = {"b": "b", "strong": "b", "i": "i", "em": "i", "u": "u", "ins": "u", "sub": "sub", "sup": "sup", "code": "code", "kbd": "code", "tt": "code", "samp": "code", "var": "i", "cite": "i"}
-NOT_SHOWN = {"script", "style", "head", "title", "template", "noscript", "object", "embed", "svg", "math", "select", "textarea", "button"}
-VOID = {"br", "img", "hr", "input", "meta", "link", "source", "track", "wbr", "area", "base", "col", "param"}
+INLINE = {"b": "b", "strong": "b", "i": "i", "em": "i", "u": "u", "ins": "u", "sub": "sub", "sup": "sup", "code": "code", "kbd": "code", "tt": "code", "samp": "code", "var": "i", "cite": "i", "s": "s", "del": "s", "strike": "s"}
+NOT_SHOWN = {"script", "style", "head", "title", "template", "noscript", "object", "svg", "math", "select", "textarea", "button"}
+# What an unclosed tag is closed by, as a browser closes it: a paragraph by the next block, a list item, a cell and a row by the next of theirs.
+ENDS_P = BLOCK_TAGS | set(HEAD_TAGS) | {"ul", "ol", "menu", "table", "pre", "blockquote", "hr"}
+VOID = {"embed", "br", "img", "hr", "input", "meta", "link", "source", "track", "wbr", "area", "base", "col", "param"}
 # What a site adds for a screen reader after a link that leaves it. Not the instructor's words, and not hidden text worth showing.
 SITE_OWN = re.compile(r"^\s*\(?links? to an external site\.?\)?\s*$|^\s*opens? in (?:a )?new (?:tab|window)\.?\s*$", re.I)
-HIDDEN_STYLE = re.compile(
-    r"display\s*:\s*none|visibility\s*:\s*hidden|font-size\s*:\s*0(?:\.0+)?(?:px|pt|em|rem|%)?\s*(?:;|$|!)|font-size\s*:\s*1px|opacity\s*:\s*0(?:\.0+)?\s*(?:;|$|!)|"
-    r"(?<![-\w])color\s*:\s*(?:#fff(?:fff)?\b|white\b|transparent\b|rgba?\(\s*255\s*,\s*255\s*,\s*255\s*(?:,\s*[\d.]+\s*)?\)|rgba\([^)]*,\s*0(?:\.0+)?\s*\))|"
-    r"(?:left|top|text-indent)\s*:\s*-\d{4,}px|(?:height|width)\s*:\s*0(?:px)?\s*(?:;|$|!)[^\"']*overflow\s*:\s*hidden", re.I)
+A_LENGTH = re.compile(r"^(-?\d*\.?\d+)\s*(px|pt|em|rem|ex|ch|vw|vh|cm|mm|in|%)?$")
+IN_PIXELS = {"": 1.0, "px": 1.0, "pt": 1.33, "em": 16.0, "rem": 16.0, "ex": 8.0, "ch": 8.0, "vw": 14.0, "vh": 9.0, "cm": 37.8, "mm": 3.78, "in": 96.0, "%": 0.16}
+A_COLOUR = re.compile(r"(?:rgb|hsl)a?\([^()]*\)|#[0-9a-f]{3,8}\b|\b[a-z]+\b")
+PALE_BEHIND = 208  # and what is behind them may be a little darker than that, and they are seen by nobody still
+PALE = 238  # of 255, in each of a colour's three parts: words this light on a page this light are seen by nobody
+A_DATA_ADDRESS = re.compile(r"\bdata:[a-z]+/[^\"'\s)>]{100,}", re.I)  # a picture written into the page itself: it says nothing, and one of them used the page's whole room
 HIDDEN_CLASS = re.compile(r"(?:^|\s)(?:screenreader-only|sr-only|visually-hidden|hidden|hide|invisible)(?:\s|$)", re.I)
 A_FILE = re.compile(r"/(?:courses/(\d+)/)?files/(\d+)(?:/|$|\?)")
 ROMAN = ((1000, "m"), (900, "cm"), (500, "d"), (400, "cd"), (100, "c"), (90, "xc"), (50, "l"), (40, "xl"), (10, "x"), (9, "ix"), (5, "v"), (4, "iv"), (1, "i"))
+
+
+def _style(text: str) -> dict:
+    """A tag's own style, setting by setting."""
+    told = {}
+    for one in str(text or "").split(";"):
+        name, colon, value = one.partition(":")
+        if colon:
+            told[name.strip().lower()] = re.sub(r"\s*!\s*important\s*$", "", value.strip().lower())
+    return told
+
+
+def _pixels(value) -> float | None:
+    found = A_LENGTH.match(str(value or "").strip())
+    return float(found.group(1)) * IN_PIXELS[found.group(2) or ""] if found else None
+
+
+def _colour(value) -> tuple | None:
+    """A colour as (red, green, blue, how much of it is seen), or None for what is no colour."""
+    value = str(value or "").strip().lower()
+    if value == "transparent":
+        return 0, 0, 0, 0.0
+    value = _by_name().get(value, value)
+    found = re.match(r"^#([0-9a-f]{3,4}|[0-9a-f]{6}|[0-9a-f]{8})$", value)
+    if found:
+        digits = found.group(1)
+        digits = "".join(one * 2 for one in digits) if len(digits) < 6 else digits
+        parts = [int(digits[at:at + 2], 16) for at in range(0, len(digits), 2)]
+        return *parts[:3], parts[3] / 255 if len(parts) > 3 else 1.0
+    found = re.match(r"^(rgb|hsl)a?\(([^()]*)\)$", value)
+    if not found:
+        return None
+    parts = [one for one in re.split(r"[\s,/]+", found.group(2).strip()) if one]
+    try:
+        numbers = [float(one.rstrip("%").replace("deg", "")) / (100 if one.endswith("%") else 1) for one in parts]
+    except ValueError:
+        return None
+    if len(numbers) < 3:
+        return None
+    seen = numbers[3] if len(numbers) > 3 else 1.0
+    if found.group(1) == "hsl":  # by its lightness alone, which is all that is asked of it
+        return *(numbers[2] * 255,) * 3, seen
+    return *(one * 255 if part.endswith("%") else one for one, part in zip(numbers[:3], parts)), seen
+
+
+def _light(colour: tuple | None) -> bool:
+    return colour is not None and colour[3] > 0.05 and min(colour[:3]) >= PALE
+
+
+@functools.cache
+def _by_name() -> dict[str, str]:
+    """Every colour a page may give by its name, as its numbers."""
+    from PIL import ImageColor
+
+    return {name: value for name, value in ImageColor.colormap.items() if isinstance(value, str) and re.fullmatch(r"#[0-9a-f]{6}", value)}
+
+
+def _behind(value: str) -> str | None:
+    """What a tag puts behind its words, as its style writes it, whatever else that says ("rgb(255, 255, 255) none repeat scroll"): "pale"
+    where white words on it are seen by nobody, "dark", or None where it puts nothing there or what it puts can't be told: then it is as
+    the page around it, and white words are not taken for ones that show."""
+    if "url(" in value:
+        return "dark"  # a picture
+    seen = [one for one in (_colour(part) for part in A_COLOUR.findall(value)) if one is not None and one[3] > 0.05]
+    return None if not seen else "pale" if all(min(one[:3]) >= PALE_BEHIND for one in seen) else "dark"
+
+
+def _gone(style: dict) -> bool:
+    """Whether a tag's own style shows what is in it to nobody, whatever its colour: read by its values, however they are written."""
+    size, clip = _pixels(style.get("font-size")), style.get("clip", "") + " " + style.get("clip-path", "")
+    away = [_pixels(style.get(name)) for name in ("left", "right", "top", "text-indent", "margin-left", "margin-top")]
+    try:
+        faint = float(style.get("opacity", "1").rstrip("%")) / (100 if style.get("opacity", "").endswith("%") else 1) <= 0.05
+    except ValueError:
+        faint = False
+    no_room = any((_pixels(style.get(name)) or 0) <= 1 and style.get(name) is not None and _pixels(style.get(name)) is not None for name in ("height", "width", "max-height", "max-width")) and "hidden" in style.get("overflow", "")
+    return (style.get("display") == "none" or style.get("visibility") in ("hidden", "collapse") or faint or (size is not None and size <= 2) or no_room
+            or any(one is not None and one <= -500 for one in away) or bool(re.search(r"rect\(\s*(?:[01](?:px)?[\s,]+){3}[01](?:px)?\s*\)|inset\(\s*(?:5\d|[6-9]\d|100)%", clip)) or bool(re.search(r"scale\(\s*0(?:\.0+)?\s*[,)]", style.get("transform", ""))))
+
+
+def _bounded(markup: str) -> str:
+    """A page's markup less what makes no sense of it: a tag or a comment that never ends is read from every place it could have begun, and
+    a page of a few of them held everything up for half a minute (review, 26 December 2026)."""
+    markup = A_DATA_ADDRESS.sub("data:,", markup)[:MAX_MARKUP]
+    last = markup.rfind("-->")
+    open_ = markup.find("<!--", last + 3 if last >= 0 else 0)
+    if open_ >= 0:  # comments nobody closed
+        markup = markup[:open_] + markup[open_:].replace("<!--", " ")
+    end = markup.rfind(">")
+    return markup[:end + 1] + markup[end + 1:].replace("<", " ")
 
 
 def _marker(kind: str, n: int) -> str:
@@ -69,7 +168,7 @@ class _Page(HTMLParser):
         self.base = base
         self.blocks: list[dict] = []
         self.block: dict | None = None  # the block being filled
-        self.open: list[tuple] = []  # every open tag: (name, what it set, whether it hides, the link it carries)
+        self.open: list[tuple] = []  # every open tag: (name, what it set, whether it hides, the link it carries, the colour of its words, what is behind them)
         self.lists: list[dict] = []  # the open lists: whether numbered, their type, the next number
         self.skip = 0  # inside something never shown
         self.pre = 0
@@ -81,14 +180,27 @@ class _Page(HTMLParser):
 
     def _flags(self) -> dict:
         flags: dict = {}
-        for _, sets, hides, link in self.open:
+        words = behind = None
+        for _, sets, hides, link, colour, back in self.open:
             for name in sets:
                 flags[name] = True
             if hides:
                 flags["hidden"] = True
             if link:
                 flags["href"] = link
+            words, behind = colour or words, back or behind
+        if words == "none" or (words == "pale" and behind in (None, "pale")):  # white on white; on anything dark it is what a page shows best
+            flags["hidden"] = True
         return flags
+
+    def _close(self, tags, bounds) -> None:
+        """Close the nearest of these tags that is still open, unless one of `bounds` was opened inside it."""
+        for name, *_ in reversed(self.open):
+            if name in tags:
+                self.handle_endtag(name)
+                return
+            if name in bounds:
+                return
 
     # -- blocks
 
@@ -114,7 +226,7 @@ class _Page(HTMLParser):
 
     def _say(self, text: str, **more) -> None:
         if text:
-            self._runs().append({"t": text[:MAX_RUN], **self._flags(), **more})
+            self._runs().append({"t": text, **self._flags(), **more})
 
     # -- the reader's own calls
 
@@ -125,7 +237,22 @@ class _Page(HTMLParser):
             return
         if self.skip:
             return
-        hides = bool(HIDDEN_STYLE.search(told.get("style", "")) or HIDDEN_CLASS.search(told.get("class", "")) or "hidden" in told)
+        if tag in ENDS_P:
+            self._close(("p",), ("table", "td", "th", "caption"))
+        if tag == "li":
+            self._close(("li",), ("ul", "ol", "menu", "table", "td", "th"))
+        elif tag in ("td", "th", "tr"):
+            self._close(("td", "th"), ("table",))
+            if tag == "tr":
+                self._close(("tr",), ("table",))
+        # A page that hides its whole body until a script shows it hides no line from its reader: read so, a public problem set was empty.
+        style = _style(told.get("style", ""))
+        hides = tag not in ("html", "body") and bool(_gone(style) or HIDDEN_CLASS.search(told.get("class", "")) or "hidden" in told)
+        said = style.get("color") or (told.get("color", "") if tag == "font" else "")
+        ink = _colour(said)
+        words = None if said in ("", "inherit") else "dark" if ink is None else "none" if ink[3] <= 0.05 else "pale" if _light(ink) else "dark"
+        back = (style.get("background-color") or style.get("background") or told.get("bgcolor") or "").strip().lower()
+        behind = _behind(back)
         if tag == "br":
             self._say("\n")
             return
@@ -139,8 +266,8 @@ class _Page(HTMLParser):
             else:
                 self._say(" ".join(told.get("alt", "").split()) or "picture", img=True, **_link(told.get("src", ""), self.base), **({"hidden": True} if hides else {}))
             return
-        if tag in ("iframe", "video", "audio"):
-            self._say(" ".join(told.get("title", "").split()) or "something to play", img=True, **_link(told.get("src", ""), self.base), **({"hidden": True} if hides else {}))
+        if tag in ("iframe", "video", "audio", "embed"):
+            self._say(" ".join(told.get("title", "").split()) or ("something shown in the page" if tag == "embed" else "something to play"), img=True, **_link(told.get("src", ""), self.base), **({"hidden": True} if hides else {}))
         if tag in VOID:
             return
         sets: tuple = ()
@@ -149,7 +276,7 @@ class _Page(HTMLParser):
             sets = (INLINE[tag],)
         elif tag == "a":
             link = _link(told.get("href", ""), self.base).get("href", "")
-        elif tag == "span" and re.search(r"font-weight\s*:\s*(?:bold|[6-9]00)", told.get("style", ""), re.I):
+        elif tag == "span" and re.match(r"bold|[6-9]00", style.get("font-weight", "")):
             sets = ("b",)
         elif tag in ("ul", "ol", "menu"):
             self._end()
@@ -190,10 +317,14 @@ class _Page(HTMLParser):
                 self.table["row"] = []
             self.table["cell"] = []
         elif tag in BLOCK_TAGS and (self.table is None or self.table["cell"] is None):
-            self._start(QUOTE if self.quote else P)
+            # A paragraph right inside a list item is what the item says: read as one of its own, a list written so by an editor lost its numbers.
+            if not (self.block and self.block["kind"] == ITEM and not any(run["t"].strip() for run in self.block["runs"])):
+                self._start(QUOTE if self.quote else P)
         elif tag in BLOCK_TAGS:
             self._say("\n")
-        self.open.append((tag, sets, hides, link))
+        if "line-through" in style.get("text-decoration", "") + style.get("text-decoration-line", ""):
+            sets = (*sets, "s")
+        self.open.append((tag, sets, hides, link, words, behind))
 
     def handle_startendtag(self, tag, attrs):
         self.handle_starttag(tag, attrs)
@@ -303,11 +434,11 @@ def _tidy(runs: list, pre: bool) -> list:
 def blocks_of(markup, base: str = "") -> list[dict]:
     """A page's HTML as blocks. Each is {"kind", "runs", "level"} (a list item also "n", what the list shows
     before it, "" for a bullet; a heading "size"), or {"kind": "table", "rows", "level"}. A run is {"t"} with what
-    it is: "b", "i", "u", "sub", "sup", "code", "math" (a formula, as LaTeX), "img" (a picture, by its own words),
+    it is: "b", "i", "u", "s" (crossed out), "sub", "sup", "code", "math" (a formula, as LaTeX), "img" (a picture, by its own words),
     "href" (where a link leads), "hidden" (the page shows it to nobody)."""
     page = _Page(str(base or ""))
     try:
-        page.feed(str(markup or "")[:MAX_MARKUP])
+        page.feed(_bounded(str(markup or "")))
         page.close()
     except Exception:
         pass  # whatever was read before the page stopped making sense is what there is
@@ -321,6 +452,11 @@ def blocks_of(markup, base: str = "") -> list[dict]:
     except Exception:
         pass
     return page.blocks[:MAX_BLOCKS]
+
+
+def was_cut(markup) -> bool:
+    """Whether a page is longer than what is read of one."""
+    return isinstance(markup, str) and len(A_DATA_ADDRESS.sub("data:,", markup)) >= MAX_MARKUP
 
 
 def from_text(text) -> list[dict]:
@@ -352,8 +488,8 @@ def from_text(text) -> list[dict]:
 def _shown(runs: list, hidden: bool = False) -> str:
     said = []
     for run in runs:
-        if bool(run.get("hidden")) != hidden:
-            continue
+        if bool(run.get("hidden")) != hidden or (run.get("s") and not hidden):
+            continue  # what is crossed out is withdrawn: it is drawn so, and said to nobody as if it stood
         said.append(f"${run['t']}$" if run.get("math") else f"[picture: {run['t']}]" if run.get("img") else run["t"])
     return re.sub(r"[ \t]+", " ", "".join(said)).strip()
 
