@@ -217,7 +217,7 @@ def test_panopto_is_declared_whole_and_says_what_to_make_and_that_no_password_is
                                                               ("CORS Origin URL", "https://localhost"))
     assert panopto.PORT == 9127 and panopto.redirect() == client.copy[1][1]  # what the user types into Panopto is what Noir says and listens at
     assert "never sees your password" in way.note and "administrators" in way.note and "add the file" in way.note
-    assert "Only when you ask" in way.reads and "nothing there is changed" in place.leaves and "nowhere else" in place.leaves
+    assert "Never the video" in way.reads and "nothing there is changed" in place.leaves and "nowhere else" in place.leaves and "your courses' names" in place.leaves
     assert place.gives.what == "Captions" and place.gives.listed and place.gives.paste and place.listed and place.fetch and place.begin and place.finish
     assert not place.check and not place.read  # it has no dates: nothing of it is ever read on a timer
 
@@ -284,8 +284,10 @@ def test_nothing_is_kept_until_the_browser_comes_back_and_then_the_secrets_are_i
     assert status == 200 and CAME_BACK.format(name="Panopto") in page
     now = home.state()
     assert now == {"connected": True, "way": "client", "label": "API client", "reads": CATALOG["panopto"].way("client").reads, "states": False, "due": False, "signs_in": True,
-                   "gives": True, "shown": {"address": "school.panopto.test", "client": CLIENT_ID}, "since": "2026-12-20T09:30:00Z", "checked": "", "found": "signed in",
-                   "error": "", "count": 0, "pasted": False, "lists": [], "signing": None}
+                   "gives": True, "shown": {"address": "school.panopto.test", "client": CLIENT_ID}, "site": "school.panopto.test", "since": "2026-12-20T09:30:00Z", "checked": "", "found": "signed in",
+                   "error": "", "count": 0, "pasted": False, "lists": [], "signing": None,
+                   "window": False, "out": False, "stopped": False, "every": 0, "courses": [],
+                   "finds": True, "finding": False, "find_error": "", "looked": []}  # the form said each course's own is found, and pressing it was the yes
     # The code was exchanged once, at the user's own Panopto, with the client's ID and secret in the request's body as Panopto's own example sends them.
     (exchange,) = home.door.asked
     assert exchange["method"] == "POST" and exchange["url"] == f"{BASE}/Panopto/oauth2/connect/token"
@@ -293,7 +295,7 @@ def test_nothing_is_kept_until_the_browser_comes_back_and_then_the_secrets_are_i
     # The secret and the renewing pass are in the password store and nowhere else; the hour's pass is in memory only.
     assert home.keys.held == {"panopto:secret": CLIENT_SECRET, "panopto:refresh": "made-up-renewing-1"}
     kept = json.loads(home.file())["connections"]["panopto"]
-    assert kept == {"way": "client", "values": {"address": BASE, "client": CLIENT_ID}, "since": "2026-12-20T09:30:00Z", "found": "signed in", "checked": "", "error": "", "items": []}
+    assert kept == {"way": "client", "values": {"address": BASE, "client": CLIENT_ID}, "since": "2026-12-20T09:30:00Z", "found": "signed in", "checked": "", "error": "", "items": [], "finds": True}
     assert not holds_a_secret(home.file(), home.places.listing(), home.told, page)
     # The window is told when it has come back, with nobody asking.
     assert home.told and home.told[-1]["connections"][1]["state"]["connected"] is True
@@ -312,7 +314,7 @@ def test_only_the_answer_to_the_sign_in_being_waited_for_is_taken_and_only_once(
     # A second sign-in is a new wait with a new state: the old answer is nothing to it.
     _, again = home.begin()
     assert again != state
-    assert NOT_THIS_ONE in home.come_back(port, state)[1] and len(home.door.calls("/connect/token")) == 1
+    assert connections.OLD_TAB in home.come_back(port, state)[1] and len(home.door.calls("/connect/token")) == 1
 
 
 def test_the_same_answer_arriving_twice_is_taken_once(home, port, monkeypatch):
@@ -322,14 +324,15 @@ def test_the_same_answer_arriving_twice_is_taken_once(home, port, monkeypatch):
     monkeypatch.setattr(connections.CATALOG["panopto"].__class__, "finish", property(lambda self: lambda *told: (taken.append(told[1]), real(*told))[1]), raising=False)
     signing = home.places._signing["panopto"]
     assert home.places._answered("panopto", {"state": state, "code": CODE}) == (CAME_BACK.format(name="Panopto"), True)
-    assert home.places._answered("panopto", {"state": state, "code": CODE}) == (NOT_THIS_ONE, False)
+    assert home.places._answered("panopto", {"state": state, "code": CODE}) == (CAME_BACK.format(name="Panopto"), False)
     assert taken == [CODE] and signing["answered"] is True
 
 
 def test_the_page_the_browser_is_shown_never_holds_what_it_brought_and_nothing_else_is_answered(home, port, capsys):
     _, state = home.begin()
     status, page = browser(f"http://127.0.0.1:{port}/redirect?code=%3Cscript%3Ealert(1)%3C/script%3E&state=%3Cb%3Ehello%3C/b%3E&error=%3Cimg%3E")
-    assert status == 200 and "alert(1)" not in page and "hello" not in page and "<img>" not in page and NOT_THIS_ONE in page
+    assert status == 200 and "alert(1)" not in page and "hello" not in page and "<img>" not in page and connections.TURNED_BACK.format(name="Panopto") in page
+    assert not any(brought in json.dumps(home.places.listing()) for brought in ("alert(1)", "hello", "<img>"))  # nor does the card
     for other in ("/", "/redirect/", "/redirect2", "/favicon.ico", "/Redirect"):
         status, page = browser(f"http://127.0.0.1:{port}{other}?code={CODE}&state={state}")
         assert status == 404 and CODE not in page and state not in page
@@ -353,7 +356,7 @@ def test_the_wait_listens_on_this_computer_only():
     assert until(lambda: not listening(port))
 
 
-@pytest.mark.parametrize("more, code, why", [("&error=access_denied", CODE, DECLINED.format(name="Panopto")), ("", "", DECLINED.format(name="Panopto")),
+@pytest.mark.parametrize("more, code, why", [("&error=access_denied", CODE, f"{DECLINED.format(name='Panopto')} {panopto.PUTS_RIGHT}"), ("", "", f"{DECLINED.format(name='Panopto')} {panopto.PUTS_RIGHT}"),
                                              ("", "a-code-panopto-never-gave", panopto.CODE_REFUSED)])
 def test_a_sign_in_that_comes_to_nothing_keeps_nothing_and_says_why(home, port, more, code, why):
     _, state = home.begin()
@@ -410,7 +413,7 @@ def test_nobody_coming_back_ends_the_wait_and_keeps_nothing(home, port, monkeypa
     monkeypatch.setattr(connections, "SIGN_IN_SECONDS", 0.15)
     _, state = home.begin()
     assert until(lambda: home.state()["signing"]["waiting"] is False)
-    assert home.state()["signing"]["why"] == NOBODY_CAME.format(name="Panopto") and home.keys.held == {} and not home.path.exists()
+    assert home.state()["signing"]["why"].startswith(NOBODY_CAME.format(name="Panopto")) and home.keys.held == {} and not home.path.exists()
     assert until(lambda: not listening(port)) and home.told[-1]["connections"][1]["state"]["signing"]["waiting"] is False
 
 
@@ -433,8 +436,141 @@ def test_giving_up_closes_the_wait_and_a_late_answer_is_taken_by_nobody(home, po
     _, state = home.begin()
     assert home.places.stop_connecting("panopto")["connections"][1]["state"]["signing"] is None
     assert until(lambda: not listening(port)) and home.keys.held == {} and home.door.asked == []
-    assert home.places._answered("panopto", {"state": state, "code": CODE}) == (NOT_THIS_ONE, False)
+    assert home.places._answered("panopto", {"state": state, "code": CODE}) == (connections.OLD_TAB, False)
     assert home.state()["connected"] is False
+
+
+# ---- what a sign-in that goes wrong says. The user's own first try (24 December 2026) ended on "This isn't the sign-in Noir
+# is waiting for", with the card still waiting and no word of the cause: an API client made with another Client type.
+
+
+CHECK = "Its Client type must be Server-side Web Application, and its Redirect URL http://localhost:9127/redirect."
+
+
+def back(home):
+    """What the card says of a browser that came back with something else, while Noir goes on waiting."""
+    signing = home.state()["signing"]
+    assert signing["waiting"] is True and signing["why"] == ""
+    return signing.get("back", "")
+
+
+def visit(port, query=""):
+    status, page = browser(f"http://127.0.0.1:{port}/redirect{query}")
+    assert status == 200
+    return page
+
+
+@pytest.mark.parametrize("query", ["?error=unauthorized_client", "?error=invalid_request&error_description=made-up-words", "?error=access_denied&state=", "?error=server_error&state=not-ours"])
+def test_an_error_sent_back_with_no_mark_of_this_sign_in_says_on_the_card_what_to_check(home, port, query):
+    _, state = home.begin()
+    assert back(home) == ""
+    page = visit(port, query)
+    assert connections.TURNED_BACK.format(name="Panopto") in page and "made-up-words" not in page
+    said = back(home)
+    assert said.startswith("Panopto sent your browser back without signing you in.") and CHECK in said and said.endswith("To type anything again, press Stop waiting first.") and "made-up-words" not in said
+    # The window is told with nobody asking, and once: the same thing again is no news.
+    assert home.told[-1]["connections"][1]["state"]["signing"]["back"] == said
+    told = len(home.told)
+    visit(port, query)
+    assert len(home.told) == told
+    # Nothing was taken from it and the wait goes on: the real answer is still taken, and the note goes with the wait.
+    assert listening(port) and home.door.asked == [] and home.keys.held == {}
+    assert CAME_BACK.format(name="Panopto") in home.come_back(port, state)[1] and home.state()["signing"] is None
+
+
+@pytest.mark.parametrize("query", ["", "?", f"?code={CODE}", f"?code={CODE}&state=guess", "?state=guess"])
+def test_an_answer_noir_cannot_match_is_never_taken_and_the_card_says_what_to_do(home, port, query):
+    home.begin()
+    assert NOT_THIS_ONE in visit(port, query) and "Go back to Noir" in NOT_THIS_ONE
+    said = back(home)
+    assert said.startswith("Your browser came back without the sign-in Noir is waiting for.") and "Open the sign-in again" in said and CHECK in said
+    assert home.door.asked == [] and home.keys.held == {} and not home.path.exists() and listening(port)
+
+
+def test_signing_in_pressed_twice_is_one_sign_in_so_either_tab_works(home, port):
+    address, state = home.begin()
+    again, same = home.begin()
+    assert (again, same) == (address, state) and listening(port)
+    assert CAME_BACK.format(name="Panopto") in home.come_back(port, state)[1] and home.state()["connected"] is True
+
+
+@pytest.mark.parametrize("change", [{"client": "made-up-client-0043"}, {"secret": "made-up-secret-9918"}, {"address": "other.panopto.test"}])
+def test_with_anything_typed_differently_it_is_a_new_sign_in_and_the_old_tab_is_said_to_be_old(home, port, change):
+    _, first = home.begin()
+    _, second = home.begin(dict(TYPED, **change))
+    assert second != first
+    page = home.come_back(port, first)[1]
+    assert connections.OLD_TAB in page and home.door.asked == [] and home.keys.held == {}
+    assert back(home) == connections.BACK_OLD and "newest tab" in back(home)
+    assert home.places._signing["panopto"]["state"] == second and listening(port)
+
+
+def test_opening_the_sign_in_again_puts_the_note_away_and_gives_the_whole_time_again(home, port, monkeypatch):
+    monkeypatch.setattr(connections, "SIGN_IN_SECONDS", 1.2)
+    for again in (lambda: home.places.sign_in("panopto"), home.begin):
+        home.begin()
+        visit(port)
+        assert back(home)
+        time.sleep(0.7)
+        again()
+        assert back(home) == "" and next(one for one in home.told[-1]["connections"] if one["key"] == "panopto")["state"]["signing"].get("back")  # told when it came; what the press hands back has it gone
+        time.sleep(0.7)  # past the first time, not past the second
+        assert home.state()["signing"]["waiting"] is True and listening(port)
+        assert until(lambda: home.state()["signing"]["waiting"] is False)
+        assert until(lambda: not listening(port))
+        home.places.stop_connecting("panopto")
+
+
+def test_the_tab_that_worked_loaded_again_still_says_it_worked(home, port):
+    _, state = home.begin()
+    home.come_back(port, state)
+    asked = len(home.door.asked)
+    assert home.places._answered("panopto", {"state": state, "code": CODE}) == (CAME_BACK.format(name="Panopto"), False) and len(home.door.asked) == asked
+    home.places.disconnect("panopto")  # and no longer once it is no longer so
+    assert home.places._answered("panopto", {"state": state, "code": CODE}) == (connections.OLD_TAB, False)
+
+
+def test_the_tab_that_failed_loaded_again_still_says_it_failed(home, port):
+    _, state = home.begin()
+    home.come_back(port, state, more="&error=access_denied")
+    assert home.places._answered("panopto", {"state": state, "code": CODE}) == (CAME_BACK_BADLY, False)
+    assert home.state()["signing"]["waiting"] is False and "back" not in home.state()["signing"] and home.state()["connected"] is False
+
+
+def test_a_second_arrival_while_panopto_is_being_asked_is_told_to_wait_and_changes_nothing(home, port):
+    _, state = home.begin()
+    said = []
+
+    def instead(asked):
+        said.append(home.places._answered("panopto", {"state": state, "code": CODE}))
+        home.places._answered("panopto", {"error": "server_error"})  # and something else entirely: no note to press anything while Panopto is asked
+        said.append(home.state()["signing"])  # and Panopto then answers as it does
+
+    home.door.instead = instead
+    assert CAME_BACK.format(name="Panopto") in home.come_back(port, state)[1]
+    assert said == [(connections.ALREADY_HAS, False), {"way": "client", "waiting": True, "why": ""}] and home.state()["connected"] is True
+
+
+def test_every_way_a_sign_in_fails_says_what_to_check(home, port, monkeypatch):
+    # Turned down with this sign-in's own mark.
+    _, state = home.begin()
+    home.come_back(port, state, more="&error=unauthorized_client")
+    assert home.state()["signing"]["why"].startswith(DECLINED.format(name="Panopto")) and CHECK in home.state()["signing"]["why"]
+    # The code refused, and the client refused: each says the type too, since that is what a wrong one can come to.
+    for words in (panopto.CODE_REFUSED, panopto.BAD_CLIENT):
+        assert "Client type is Server-side Web Application" in words
+    # Nobody back at all, which is what an error shown on Panopto's own page looks like from here.
+    monkeypatch.setattr(connections, "SIGN_IN_SECONDS", 0.15)
+    home.begin()
+    assert until(lambda: home.state()["signing"]["waiting"] is False)
+    why = home.state()["signing"]["why"]
+    assert why.startswith(NOBODY_CAME.format(name="Panopto")) and "If Panopto showed an error" in why and CHECK in why
+
+
+def test_the_form_says_the_client_type_matters(home):
+    way = CATALOG["panopto"].way("client")
+    step = next(one for one in way.settings if one.before)
+    assert ("Client type", "Server-side Web Application") in step.copy and "With another Client type the sign-in won't work." in step.before
 
 
 def test_a_port_another_program_has_is_said_with_its_number_and_nothing_waits(home, port):
@@ -639,7 +775,7 @@ def test_panopto_is_never_read_on_a_timer_and_is_no_source_of_what_is_due(signed
     asked = len(home.door.asked)
     told = home.places.check()
     assert home.places.check("panopto") == told and len(home.door.asked) == asked
-    assert told["due"] == {"items": [], "sources": [], "repeats": [], "hidden": []} and home.state()["checked"] == "" and home.state()["error"] == ""
+    assert told["due"] == {"items": [], "undated": [], "rest": [], "terms": [], "standing": [], "parts": [], "sources": [], "repeats": [], "hidden": []} and home.state()["checked"] == "" and home.state()["error"] == ""
 
 
 # ---------------------------------------------------------------- one lecture's captions

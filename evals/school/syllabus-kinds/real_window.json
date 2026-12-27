@@ -1,0 +1,603 @@
+{
+ "pictures": {
+  "1-home.png": {
+   "drawn by the window": true,
+   "size": [
+    1800,
+    1125
+   ],
+   "share in the page's own colours": 0.9,
+   "kept": true
+  },
+  "2-exams.png": {
+   "drawn by the window": true,
+   "size": [
+    1800,
+    1125
+   ],
+   "share in the page's own colours": 0.92,
+   "kept": true
+  },
+  "3-a-pretest.png": {
+   "drawn by the window": true,
+   "size": [
+    1800,
+    1125
+   ],
+   "share in the page's own colours": 0.92,
+   "kept": true
+  },
+  "4-a-quiz-in-section.png": {
+   "drawn by the window": true,
+   "size": [
+    1800,
+    1125
+   ],
+   "share in the page's own colours": 0.91,
+   "kept": true
+  },
+  "5-smaller.png": {
+   "drawn by the window": true,
+   "size": [
+    1250,
+    875
+   ],
+   "share in the page's own colours": 0.87,
+   "kept": true
+  }
+ },
+ "checks": {
+  "Home counts the pretests as work to hand in, and only the midterm and the section quiz as exams": {
+   "holds": true,
+   "seen": [
+    "Nothing needs you. This week: 5 to hand in and 2 exams.",
+    "Reading quiz 8 is due tomorrow at 08:00, Tut 12 Pretest on Monday at 08:00, Problem set 4 on Tuesday at 08:00, and 2 more this week. Section quiz 2 is on Wednesday at 08:00, and Midterm 2 on Thursday at 08:00.",
+    [
+     [
+      "Reading quiz 8",
+      ""
+     ],
+     [
+      "Tut 12 Pretest",
+      ""
+     ],
+     [
+      "Problem set 4",
+      ""
+     ],
+     [
+      "Section quiz 2",
+      "EXAM"
+     ],
+     [
+      "Midterm 2",
+      "EXAM"
+     ],
+     [
+      "Lab report 3",
+      ""
+     ],
+     [
+      "Tut 13 Pretest",
+      ""
+     ]
+    ]
+   ]
+  },
+  "Exams lists the midterm and the section quiz, and no pretest": {
+   "holds": true,
+   "seen": [
+    [
+     "Section quiz 2",
+     "EXAM"
+    ],
+    [
+     "Midterm 2",
+     "EXAM"
+    ]
+   ]
+  },
+  "Tut 12 Pretest: says what it is counted as, with the syllabus's own words, and offers no draft": {
+   "holds": true,
+   "seen": {
+    "say": "",
+    "week": "",
+    "rows": [],
+    "list": [
+     [
+      "Reading quiz 8",
+      ""
+     ],
+     [
+      "Tut 12 Pretest",
+      ""
+     ],
+     [
+      "Problem set 4",
+      ""
+     ],
+     [
+      "Section quiz 2",
+      "EXAM"
+     ],
+     [
+      "Midterm 2",
+      "EXAM"
+     ],
+     [
+      "Lab report 3",
+      ""
+     ],
+     [
+      "Tut 13 Pretest",
+      ""
+     ]
+    ],
+    "title": "Tut 12 Pretest",
+    "counted": "Counted as homework, not an exam. Its syllabus says: Pretests are graded on completion, not correctness, and close at 8 am on the day of your tutorial.",
+    "quote": "Pretests are graded on completion, not correctness, and close at 8 am on the day of your tutorial.",
+    "sort": "To hand in",
+    "hint": "What Noir takes this for, from its syllabus. Say otherwise here.",
+    "tabs": [
+     "What it asks"
+    ],
+    "errors": [],
+    "wide": false,
+    "size": [
+     1426,
+     863
+    ]
+   }
+  },
+  "Section quiz 2: says what it is counted as, with the syllabus's own words, and offers no draft": {
+   "holds": true,
+   "seen": {
+    "say": "",
+    "week": "",
+    "rows": [],
+    "list": [
+     [
+      "Reading quiz 8",
+      ""
+     ],
+     [
+      "Tut 12 Pretest",
+      ""
+     ],
+     [
+      "Problem set 4",
+      ""
+     ],
+     [
+      "Section quiz 2",
+      "EXAM"
+     ],
+     [
+      "Midterm 2",
+      "EXAM"
+     ],
+     [
+      "Lab report 3",
+      ""
+     ],
+     [
+      "Tut 13 Pretest",
+      ""
+     ]
+    ],
+    "title": "Section quiz 2",
+    "counted": "Counted as an exam. Its syllabus says: Section quizzes are given at the start of section, closed book.",
+    "quote": "Section quizzes are given at the start of section, closed book.",
+    "sort": "Exam",
+    "hint": "What Noir takes this for, from its syllabus. Say otherwise here.",
+    "tabs": [
+     "What it covers"
+    ],
+    "errors": [],
+    "wide": false,
+    "size": [
+     1426,
+     863
+    ]
+   }
+  },
+  "The student's own word comes first, and can be taken back": {
+   "holds": true,
+   "seen": [
+    "Exam",
+    "",
+    "To hand in",
+    "Counted as homework, not an exam. Its syllabus says: Pretests are graded on completion, not correctness, and close at 8 am on the day of your tutorial."
+   ]
+  },
+  "A lab report still has its draft, and nothing is said of what its name settled": {
+   "holds": true,
+   "seen": [
+    "What it asks",
+    "The draft"
+   ]
+  },
+  "Nothing runs off the side at a smaller size, and no error on the page": {
+   "holds": true,
+   "seen": [
+    986,
+    663
+   ]
+  }
+ },
+ "seen": {
+  "home": {
+   "say": "Nothing needs you. This week: 5 to hand in and 2 exams.",
+   "week": "Reading quiz 8 is due tomorrow at 08:00, Tut 12 Pretest on Monday at 08:00, Problem set 4 on Tuesday at 08:00, and 2 more this week. Section quiz 2 is on Wednesday at 08:00, and Midterm 2 on Thursday at 08:00.",
+   "rows": [
+    [
+     "Reading quiz 8",
+     ""
+    ],
+    [
+     "Tut 12 Pretest",
+     ""
+    ],
+    [
+     "Problem set 4",
+     ""
+    ],
+    [
+     "Section quiz 2",
+     "EXAM"
+    ],
+    [
+     "Midterm 2",
+     "EXAM"
+    ],
+    [
+     "Lab report 3",
+     ""
+    ],
+    [
+     "Tut 13 Pretest",
+     ""
+    ]
+   ],
+   "list": [],
+   "title": "",
+   "counted": "",
+   "quote": "",
+   "sort": "",
+   "hint": "",
+   "tabs": [],
+   "errors": [],
+   "wide": false,
+   "size": [
+    1426,
+    863
+   ]
+  },
+  "exams": {
+   "say": "",
+   "week": "",
+   "rows": [],
+   "list": [
+    [
+     "Section quiz 2",
+     "EXAM"
+    ],
+    [
+     "Midterm 2",
+     "EXAM"
+    ]
+   ],
+   "title": "Section quiz 2",
+   "counted": "Counted as an exam. Its syllabus says: Section quizzes are given at the start of section, closed book.",
+   "quote": "Section quizzes are given at the start of section, closed book.",
+   "sort": "Exam",
+   "hint": "What Noir takes this for, from its syllabus. Say otherwise here.",
+   "tabs": [
+    "What it covers"
+   ],
+   "errors": [],
+   "wide": false,
+   "size": [
+    1426,
+    863
+   ]
+  },
+  "Tut 12 Pretest": {
+   "say": "",
+   "week": "",
+   "rows": [],
+   "list": [
+    [
+     "Reading quiz 8",
+     ""
+    ],
+    [
+     "Tut 12 Pretest",
+     ""
+    ],
+    [
+     "Problem set 4",
+     ""
+    ],
+    [
+     "Section quiz 2",
+     "EXAM"
+    ],
+    [
+     "Midterm 2",
+     "EXAM"
+    ],
+    [
+     "Lab report 3",
+     ""
+    ],
+    [
+     "Tut 13 Pretest",
+     ""
+    ]
+   ],
+   "title": "Tut 12 Pretest",
+   "counted": "Counted as homework, not an exam. Its syllabus says: Pretests are graded on completion, not correctness, and close at 8 am on the day of your tutorial.",
+   "quote": "Pretests are graded on completion, not correctness, and close at 8 am on the day of your tutorial.",
+   "sort": "To hand in",
+   "hint": "What Noir takes this for, from its syllabus. Say otherwise here.",
+   "tabs": [
+    "What it asks"
+   ],
+   "errors": [],
+   "wide": false,
+   "size": [
+    1426,
+    863
+   ]
+  },
+  "Section quiz 2": {
+   "say": "",
+   "week": "",
+   "rows": [],
+   "list": [
+    [
+     "Reading quiz 8",
+     ""
+    ],
+    [
+     "Tut 12 Pretest",
+     ""
+    ],
+    [
+     "Problem set 4",
+     ""
+    ],
+    [
+     "Section quiz 2",
+     "EXAM"
+    ],
+    [
+     "Midterm 2",
+     "EXAM"
+    ],
+    [
+     "Lab report 3",
+     ""
+    ],
+    [
+     "Tut 13 Pretest",
+     ""
+    ]
+   ],
+   "title": "Section quiz 2",
+   "counted": "Counted as an exam. Its syllabus says: Section quizzes are given at the start of section, closed book.",
+   "quote": "Section quizzes are given at the start of section, closed book.",
+   "sort": "Exam",
+   "hint": "What Noir takes this for, from its syllabus. Say otherwise here.",
+   "tabs": [
+    "What it covers"
+   ],
+   "errors": [],
+   "wide": false,
+   "size": [
+    1426,
+    863
+   ]
+  },
+  "said to be an exam": {
+   "say": "",
+   "week": "",
+   "rows": [],
+   "list": [
+    [
+     "Reading quiz 8",
+     ""
+    ],
+    [
+     "Tut 12 Pretest",
+     "EXAM"
+    ],
+    [
+     "Problem set 4",
+     ""
+    ],
+    [
+     "Section quiz 2",
+     "EXAM"
+    ],
+    [
+     "Midterm 2",
+     "EXAM"
+    ],
+    [
+     "Lab report 3",
+     ""
+    ],
+    [
+     "Tut 13 Pretest",
+     ""
+    ]
+   ],
+   "title": "Tut 12 Pretest",
+   "counted": "",
+   "quote": "",
+   "sort": "Exam",
+   "hint": "You said what this is. Change it here.",
+   "tabs": [
+    "What it covers"
+   ],
+   "errors": [],
+   "wide": false,
+   "size": [
+    1426,
+    863
+   ]
+  },
+  "told again": {
+   "say": "",
+   "week": "",
+   "rows": [],
+   "list": [
+    [
+     "Reading quiz 8",
+     ""
+    ],
+    [
+     "Tut 12 Pretest",
+     ""
+    ],
+    [
+     "Problem set 4",
+     ""
+    ],
+    [
+     "Section quiz 2",
+     "EXAM"
+    ],
+    [
+     "Midterm 2",
+     "EXAM"
+    ],
+    [
+     "Lab report 3",
+     ""
+    ],
+    [
+     "Tut 13 Pretest",
+     ""
+    ]
+   ],
+   "title": "Tut 12 Pretest",
+   "counted": "Counted as homework, not an exam. Its syllabus says: Pretests are graded on completion, not correctness, and close at 8 am on the day of your tutorial.",
+   "quote": "Pretests are graded on completion, not correctness, and close at 8 am on the day of your tutorial.",
+   "sort": "To hand in",
+   "hint": "What Noir takes this for, from its syllabus. Say otherwise here.",
+   "tabs": [
+    "What it asks"
+   ],
+   "errors": [],
+   "wide": false,
+   "size": [
+    1426,
+    863
+   ]
+  },
+  "Lab report 3": {
+   "say": "",
+   "week": "",
+   "rows": [],
+   "list": [
+    [
+     "Reading quiz 8",
+     ""
+    ],
+    [
+     "Tut 12 Pretest",
+     ""
+    ],
+    [
+     "Problem set 4",
+     ""
+    ],
+    [
+     "Section quiz 2",
+     "EXAM"
+    ],
+    [
+     "Midterm 2",
+     "EXAM"
+    ],
+    [
+     "Lab report 3",
+     ""
+    ],
+    [
+     "Tut 13 Pretest",
+     ""
+    ]
+   ],
+   "title": "Lab report 3",
+   "counted": "",
+   "quote": "",
+   "sort": "To hand in",
+   "hint": "What Noir takes this for, from its name. Say otherwise here.",
+   "tabs": [
+    "What it asks",
+    "The draft"
+   ],
+   "errors": [],
+   "wide": false,
+   "size": [
+    1426,
+    863
+   ]
+  },
+  "smaller": {
+   "say": "",
+   "week": "",
+   "rows": [],
+   "list": [
+    [
+     "Reading quiz 8",
+     ""
+    ],
+    [
+     "Tut 12 Pretest",
+     ""
+    ],
+    [
+     "Problem set 4",
+     ""
+    ],
+    [
+     "Section quiz 2",
+     "EXAM"
+    ],
+    [
+     "Midterm 2",
+     "EXAM"
+    ],
+    [
+     "Lab report 3",
+     ""
+    ],
+    [
+     "Tut 13 Pretest",
+     ""
+    ]
+   ],
+   "title": "Tut 12 Pretest",
+   "counted": "Counted as homework, not an exam. Its syllabus says: Pretests are graded on completion, not correctness, and close at 8 am on the day of your tutorial.",
+   "quote": "Pretests are graded on completion, not correctness, and close at 8 am on the day of your tutorial.",
+   "sort": "To hand in",
+   "hint": "What Noir takes this for, from its syllabus. Say otherwise here.",
+   "tabs": [
+    "What it asks"
+   ],
+   "errors": [],
+   "wide": false,
+   "size": [
+    986,
+    663
+   ]
+  }
+ },
+ "asked of the made-up plan": 0,
+ "at": "2026-12-26T12:52:28Z"
+}

@@ -15,11 +15,29 @@ window.noir.reading = (() => {
   function blocks(text) {
     // The model's plain words as paragraphs and lists. Nothing here is ever HTML: the page
     // makes elements from these and sets their words as text.
+    // Code and tables are drawn as they are handed in (hand_in._blocks): shown with its marks, a line of code looked as if they went with it.
     const out = [];
     let list = null;
-    for (const raw of String(text || "").replace(/\r/g, "").split("\n")) {
-      const line = raw.trim();
+    const lines = String(text || "").replace(/\r/g, "").split("\n");
+    const cells = (line) => (/^\|.+\|$/.test(line || "") ? line.replace(/^\|+|\|+$/g, "").split(/(?<!\\)\|/).map((cell) => cell.trim().replace(/\\\|/g, "|")) : []);
+    const isRule = (row) => row.length > 0 && row.every((cell) => /^:?-+:?$/.test(cell));
+    for (let at = 0; at < lines.length; at += 1) {
+      const line = lines[at].trim();
+      if (line.startsWith("```")) {
+        const code = [];
+        for (at += 1; at < lines.length && !lines[at].trim().startsWith("```"); at += 1) code.push(lines[at]);
+        list = null;
+        out.push({ type: "pre", text: code.join("\n") });
+        continue;
+      }
       if (!line) { list = null; continue; }
+      const row = cells(line), last = out[out.length - 1], within = Boolean(last) && last.type === "table" && last.at === at - 1, below = cells((lines[at + 1] || "").trim());
+      if (row.length && (within || isRule(below) || (row.length > 1 && below.length === row.length))) {
+        list = null;
+        if (!within) out.push({ type: "table", rows: [row], at });
+        else { if (!(last.rows.length === 1 && isRule(row))) last.rows.push(row); last.at = at; }
+        continue;
+      }
       const numbered = line.match(/^(\d+)[.)]\s+(.*)$/);
       const dotted = line.match(/^[-*•]\s+(.*)$/);
       const headed = line.match(/^(#{1,6})\s+(.*)$/);
@@ -38,13 +56,47 @@ window.noir.reading = (() => {
   const ADDRESS = /(https?:\/\/[^\s<>"“”]+)/i;
   const ADDRESS_END = /[.,;:!?\]]/;  // what closes a sentence is not part of an address
 
+  // A formula as a draft may write one, told from money the way the app's side tells it (concierge/hand_in.py, MATHS): a test holds the two
+  // to the same. In code a dollar is a dollar, and a number alone between dollars is the number.
+  const MATHS = /(```[^]*?(?:```|$)|`[^`\n]+`)|(\\\$)|\$\$([^]+?)\$\$|\\\[([^]+?)\\\]|\\\(([^]+?)\\\)|(?<![\\$\p{L}\p{N}_])\$(?![\s/),;:])([^$\n]+?)(?<!\s)\$(?![$\p{L}\p{N}_])/gu;
+  const A_WORD = /(?<![A-Za-z])(?!(?:sin|cos|tan|log|ln|exp|max|min|mod|gcd|det|lim)(?![A-Za-z]))[A-Za-z]{2,}/g;
+
+  const IN_PROSE = /(?<![A-Za-z])(?:and|at|that|is|are|the|for|to|of|per|or|about|each|with|from|so|then|you|it|on|was|be|by|as)(?![A-Za-z])|[.;]\s+[A-Z]/i;
+
+  function isMaths(body) {
+    // Whether what stands between two dollars is a formula, and not the words between two amounts (hand_in.is_maths).
+    if (/[\\^_{}]/.test(body)) return true;
+    const said = body.match(A_WORD) || [];
+    if (/^\d/.test(body) && said.some((one) => one.length > 2) && (IN_PROSE.test(body) || !/[=<>+*/]/.test(body))) return false;
+    if (/[=<>+*/]/.test(body)) return true;
+    return /[A-Za-z]/.test(body) && (/\s/.test(body) ? !said.length : !/^\d[\d.,]*(?:[KMB]|bn)$/.test(body));
+  }
+
+  function formulas(text) {
+    // The words with each formula taken out and a mark left where it stood, and the formulas in their order.
+    const held = [];
+    const words = String(text || "").replace(/[\ue000-\ue003]/g, "").replace(MATHS, (whole, code, money, block, bracket, paren, line, at, all) => {
+      if (code !== undefined) return whole;
+      if (money !== undefined) return "$";
+      if (line !== undefined && /^[-+]?\d[\d.,]*$/.test(line)) return line;
+      // Not maths, or two cells of a table with a dollar in each.
+      if (line !== undefined && (!isMaths(line) || (line.includes(" | ") && all.slice(all.lastIndexOf("\n", at - 1) + 1).trimStart().startsWith("|")))) return whole;
+      held.push({ text: (block || bracket || paren || line).trim(), block: Boolean(block || bracket) });
+      return `\ue000${held.length - 1}\ue001`;
+    });
+    return { words, held };
+  }
+
   function inline(text) {
     // **bold** and a web address are the marks kept; anything else stays as it was written.
     // An address is a piece of its own so the page can make it something to press: a result
     // used to name its sources in words nobody could follow anywhere.
     const out = [];
-    for (const piece of String(text).split(/(\*\*[^*]+\*\*)/).filter(Boolean)) {
-      if (/^\*\*[^*]+\*\*$/.test(piece)) { out.push({ text: piece.slice(2, -2), bold: true }); continue; }
+    const whole = String(text);
+    if (/`[^`\n]+`/.test(whole)) return whole.split(/(`[^`\n]+`)/).filter(Boolean).flatMap((part) => (/^`[^`\n]+`$/.test(part) ? [{ text: part.slice(1, -1), bold: false, code: true }] : inline(part)));
+    // Two stars are bold at the edge of a word and a power inside one ("x**2 + y**2").
+    for (const piece of whole.replace(/(?<![\w*])\*\*\*(?=\S)([^*\n]+?)(?<=\S)\*\*\*(?![\w*])/g, "**$1**").split(/((?<![A-Za-z0-9_*])\*\*(?=\S)[^*\n]+?(?:(?<=[:.!?])\*\*(?!\*)|(?<=\S)\*\*(?![A-Za-z0-9_*])))/).filter(Boolean)) {
+      if (/^\*\*[^*\n]+\*\*$/.test(piece)) { out.push({ text: piece.slice(2, -2), bold: true }); continue; }
       for (const part of piece.split(ADDRESS).filter(Boolean)) {
         if (!/^https?:\/\//i.test(part)) { out.push({ text: part, bold: false }); continue; }
         let address = part;
@@ -66,7 +118,8 @@ window.noir.reading = (() => {
     // The answer itself, for the small places that show a result: what comes before its first
     // heading. A report's list of sources is for the review page, where it is drawn as one.
     const lines = String(text || "").replace(/\r/g, "").split("\n");
-    const at = lines.findIndex((line) => /^#{1,6}\s+\S/.test(line.trim()));
+    let code = false;  // "# note" in a block of code is a comment, and no heading
+    const at = lines.findIndex((line) => { if (line.trim().startsWith("```")) code = !code; return !code && /^#{1,6}\s+\S/.test(line.trim()); });
     const before = (at < 0 ? lines : lines.slice(0, at)).join("\n").trim();
     return before || String(text || "").trim();
   }
@@ -113,11 +166,13 @@ window.noir.reading = (() => {
     // from before stages were told is a plain list of its steps, each done.
     const plan = run.stages || [];
     const named = (key) => (plan.find((one) => one.key === key) || {}).label || "";
+    // Who does a stage, where the engine says: "code" is this computer's own code with no model, and no face is shown there.
+    const by = (key) => (plan.find((one) => one.key === key) || {}).by || "";
     const rows = [];
     for (const step of run.steps || []) {
       const key = step.stage || "";
       let row = key && rows.length && rows[rows.length - 1].key === key ? rows[rows.length - 1] : null;
-      if (!row) { row = { key, label: named(key) || step.text, planned: Boolean(named(key)), lines: [], at: typeof step.at === "number" ? step.at : null, when: step.when }; rows.push(row); }
+      if (!row) { row = { key, label: named(key) || step.text, planned: Boolean(named(key)), by: by(key), lines: [], at: typeof step.at === "number" ? step.at : null, when: step.when }; rows.push(row); }
       row.lines.push({ text: step.text, detail: step.detail || null, when: step.when, at: typeof step.at === "number" ? step.at : null });
       if ("answer" in step) row.answered = step.when;
     }
@@ -141,7 +196,7 @@ window.noir.reading = (() => {
     });
     const seen = new Set(rows.map((row) => row.key));
     // The rest of the plan: to come while it runs, not reached if it ended early, and left out of a run that finished without it.
-    const rest = plan.filter((one) => !seen.has(one.key)).map((one) => ({ key: one.key, label: one.label, planned: true, lines: [], state: one.key === stuck ? "failed" : ended ? "unreached" : "next", seconds: null, since: null }));
+    const rest = plan.filter((one) => !seen.has(one.key)).map((one) => ({ key: one.key, label: one.label, planned: true, by: one.by || "", lines: [], state: one.key === stuck ? "failed" : ended ? "unreached" : "next", seconds: null, since: null }));
     const all = rows.concat(ended && how === "done" ? [] : rest);
     const current = rows.length ? rows[rows.length - 1] : null;
     const reached = plan.filter((one) => seen.has(one.key)).length;
@@ -166,7 +221,7 @@ window.noir.reading = (() => {
     const nodes = view.rows.map((row, index) => {
       const you = row.key === "ask";
       const node = { id: String(index), key: row.key, you, label: row.label, status: row.key === "queue" && row.state === "now" ? "queued" : NODE[row.state],
-        seconds: row.seconds, since: row.since, at: row.at, lines: row.lines, kids: [], line: "", planned: row.planned };
+        seconds: row.seconds, since: row.since, at: row.at, lines: row.lines, kids: [], line: "", planned: row.planned, by: row.by || "" };
       const pages = new Map();
       const page = (item, at) => {
         if (!pages.has(item.address)) { const kid = { page: true, status: "upcoming", text: site(item.address), title: item.title || "", address: item.address, sub: "", at, picked: at }; pages.set(item.address, kid); node.kids.push(kid); }
@@ -181,6 +236,8 @@ window.noir.reading = (() => {
         else if (detail.kind === "passages") node.kids.push(...detail.items.map((one) => ({ status: "done", text: one.file, sub: one.text, at: line.at, passage: true })));
         else if (detail.kind === "sent") node.kids.push({ status: "told", text: `Sent “${detail.note}”`, at: line.at, sent: detail.note });
         else if (detail.kind === "results") node.kids.push({ status: "told", ...said, detail });
+        // What code's checks of a draft flagged, each in its own sentence: for the user to look at, and nothing the run changed.
+        else if (detail.kind === "flags") node.kids.push(...detail.items.map((says) => ({ status: "told", text: says, at: line.at, flag: true })));
         else if (detail.kind === "picked") detail.items.forEach((item) => page(item, line.at));
         else if (detail.kind === "page") {
           const kid = page(detail, line.at);
@@ -217,6 +274,17 @@ window.noir.reading = (() => {
     else if (run.state === "failed" || run.state === "stopped") Object.assign(review, { status: "skipped" });
     else if (held === "review") Object.assign(review, { status: "asking", line: `Version ${version ? version.number : 1} is ready to read.`, since: run.ended });
     else if (held === "cancelled") Object.assign(review, { status: "skipped", line: "Cancelled" });
+    else if (held === "earlier" && yours(result)) {
+      // The user changed it themselves: nothing was sent back. What stands in its place is their own version, and this
+      // step is said by where that one stands.
+      const mine = yours(result);
+      const own = versions(result.task).find((one) => one.artifact.id === mine.id);
+      const where = standing(mine);
+      if (where === "review") Object.assign(review, { status: "asking", line: `Version ${own ? own.number : 2}, with your changes, is ready to read.`, since: mine.created, version: mine.id });
+      else if (where === "approved") Object.assign(review, { status: "done", line: "Approved", version: mine.id });
+      else if (where === "earlier") Object.assign(review, { status: "done", line: own && own.sentBack ? `Sent back: ${own.sentBack}` : "Sent back" });
+      else Object.assign(review, { status: "done", line: where === "cancelled" ? "Cancelled" : "Kept" });
+    }
     else if (held === "earlier") {
       // What was asked of the next version is on the run that sent this one back, whether or not that run has finished.
       const note = version ? version.sentBack : "";
@@ -228,6 +296,10 @@ window.noir.reading = (() => {
     if (!run.question) nodes.push(review);  // a question's answer waits for no decision: there is no review to draw
     return { run: run.id, nodes, state: view.state, ended: view.ended, now: view.now, since: view.since, total: view.total, words: view.words, result };
   }
+
+  // The user's own version of a result: the one made when they changed a part of a draft themselves (store.editPart).
+  // It has no run of its own, so the run that made the result it was changed from speaks for it.
+  const yours = (result) => (result ? store.all("artifacts").find((one) => one.edited && one.from === result.id) || null : null);
 
   function part(run, id) {
     // One node of a run, or one thing under it, by the id the screen gave it.
@@ -316,8 +388,8 @@ window.noir.reading = (() => {
     const way = shown.artifact.way || (run ? run.way : "");
     // Before and after: only where one text went in and one came out.
     const compare = [];
-    // Notes of a long text read part by part are no rewrite of it: setting the two side by side word by word shows nothing.
-    if ((way === "text" || !way) && !shown.artifact.parts) {
+    // Notes of a text, read whole or part by part, are no rewrite of it: setting the two side by side word by word shows nothing.
+    if ((way === "text" || !way) && !shown.artifact.parts && !(task.skill && task.skill.reads)) {
       if (material.length === 1 && material[0].text) compare.push({ key: "original", label: material[0].name, text: material[0].text });
       else if (!material.length && (task.brief || task.description).length >= LONG_ENOUGH) compare.push({ key: "original", label: "What you asked", text: task.brief || task.description });
     }
@@ -350,5 +422,5 @@ window.noir.reading = (() => {
     return [...runs.filter(first), ...runs.filter((run) => !first(run))].slice(0, max);
   }
 
-  return { blocks, inline, lead, diff, count, trail, flow, part, site, versions, of, shown, standing, word, STANDING, MAX_DIFF_WORDS, sourcesOf };
+  return { blocks, formulas, inline, lead, diff, count, trail, flow, part, site, versions, of, shown, standing, word, STANDING, MAX_DIFF_WORDS, sourcesOf, yours };
 })();

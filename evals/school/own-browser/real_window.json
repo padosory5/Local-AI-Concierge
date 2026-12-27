@@ -1,0 +1,706 @@
+{
+ "pictures": {
+  "1-the-form-opens-on-noirs-own-browser.png": {
+   "drawn by the window": true,
+   "size": [
+    2303,
+    1242
+   ],
+   "share in the page's own colours": 0.95,
+   "kept": true
+  },
+  "2-what-it-says-before-anything-opens.png": {
+   "drawn by the window": true,
+   "size": [
+    2303,
+    1242
+   ],
+   "share in the page's own colours": 0.94,
+   "kept": true
+  },
+  "3-the-address-and-the-yes.png": {
+   "drawn by the window": true,
+   "size": [
+    2303,
+    1242
+   ],
+   "share in the page's own colours": 0.94,
+   "kept": true
+  },
+  "4-its-card-reading-by-itself.png": {
+   "drawn by the window": true,
+   "size": [
+    2303,
+    1242
+   ],
+   "share in the page's own colours": 0.94,
+   "kept": true
+  },
+  "5-home-read-by-noirs-own-browser.png": {
+   "drawn by the window": true,
+   "size": [
+    2303,
+    1242
+   ],
+   "share in the page's own colours": 0.94,
+   "kept": true
+  },
+  "6-home-offers-it-where-only-the-calendar-link-is-connected.png": {
+   "drawn by the window": true,
+   "size": [
+    2303,
+    1242
+   ],
+   "share in the page's own colours": 0.95,
+   "kept": true
+  },
+  "7-the-address-is-filled-in-from-the-link.png": {
+   "drawn by the window": true,
+   "size": [
+    2303,
+    1242
+   ],
+   "share in the page's own colours": 0.94,
+   "kept": true
+  },
+  "8-its-card-at-1100.png": {
+   "drawn by the window": true,
+   "size": [
+    1375,
+    950
+   ],
+   "share in the page's own colours": 0.91,
+   "kept": true
+  },
+  "9-its-card-at-the-smallest.png": {
+   "drawn by the window": true,
+   "size": [
+    800,
+    700
+   ],
+   "share in the page's own colours": 0.88,
+   "kept": true
+  }
+ },
+ "checks": {
+  "the page is ready": {
+   "holds": true
+  },
+  "with nothing connected the card offers to connect": {
+   "holds": true
+  },
+  "the form opens on Noir's own browser and asks nothing there: no address, no token, no password": {
+   "holds": true,
+   "seen": {
+    "sheetBoxes": [],
+    "sheetButtons": [
+     "Cancel",
+     "Continue"
+    ],
+    "sheetFacts": [
+     "Noir reads Every course's assignments with their instructions and questions, whether you handed each in and your score, your grade in each course where Canvas shows it, the syllabus, how the grade is made up and the course's materials by name. Read by a browser of Noir's own, about every half hour while Noir is open.",
+     "Leaves this computer Requests go to your school's Canvas and nowhere else. Nothing of yours is sent to it, and nothing there is changed."
+    ]
+   }
+  },
+  "its sheet says every line of what it does first, with the warning, and asks only for the school's address": {
+   "holds": true,
+   "seen": {
+    "sheetFields": [
+     "Your school's Canvas address"
+    ],
+    "sheetBoxes": [
+     [
+      "text",
+      "",
+      "canvas.yourschool.edu"
+     ],
+     [
+      "checkbox",
+      "on",
+      ""
+     ]
+    ],
+    "sheetButtons": [
+     "Cancel",
+     "Open the sign-in window"
+    ],
+    "sheetWarning": "Canvas's rules don't allow reading it with a program outside the ways Canvas supports, and there is no supported way for a student. It is your account, so the choice is yours. Your school may have its own rule on this."
+   }
+  },
+  "the sheet is never taller than the window: its button is in view however long it is": {
+   "holds": true,
+   "seen": {
+    "pane": [
+     24,
+     932
+    ],
+    "press": 915,
+    "tall": 956
+   }
+  },
+  "nothing is set up until the box is ticked": {
+   "holds": true,
+   "seen": [
+    "Tick the box first: nothing opens until you have."
+   ]
+  },
+  "connected, its card says it reads by itself, by which way, the site, and when next; and offers Read now, Change and Disconnect": {
+   "holds": true,
+   "seen": {
+    "status": "Reading by itself",
+    "facts": [
+     "Connected by Noir's own browser",
+     "Noir reads Every course's assignments with their instructions and questions, whether you handed each in and your score, your grade in each course where Canvas shows it, the syllabus, how the grade is made up and the course's materials by name. Read by a browser of Noir's own, about every half hour while Noir is open.",
+     "Leaves this computer Requests go to your school's Canvas and nowhere else. Nothing of yours is sent to it, and nothing there is changed.",
+     "canvas.practice.example Read · 17:15",
+     "Last read 17:15 · 8 pieces of work · next about 17:45, while Noir is open"
+    ],
+    "buttons": [
+     "Read now",
+     "Change",
+     "Disconnect"
+    ],
+    "quiet": [],
+    "notice": []
+   }
+  },
+  "Home says where the user stands, as read by Noir's own browser, and offers nothing more": {
+   "holds": true,
+   "seen": {
+    "stand": [
+     "BIO 201 91.4% A-",
+     "ENGL 110 88.0% B+",
+     "MATH 240NOIR’S SUM 95.0%",
+     "Problem set 8 MATH 240 19 / 20",
+     "Lab report 2 BIO 201 18 / 20",
+     "Midterm bubble BIO 201 44 / 50"
+    ],
+    "standFine": [
+     "by each course's own sum · from Canvas 17:15",
+     "Noir’s sum: where a course shows your scores and no total, Noir adds them up the way the course site does."
+    ],
+    "offer": [],
+    "rows": [
+     "Lab report 3",
+     "Problem set 9",
+     "Reading response",
+     "Quiz 6 EXAM",
+     "Essay draft"
+    ],
+    "bad": [],
+    "errors": []
+   }
+  },
+  "with only the calendar link Home says what it can't tell and offers Noir's own browser in one sentence": {
+   "holds": true,
+   "seen": {
+    "offer": [
+     "Read in Noir's own browser, after you sign in once, Canvas shows Noir your grade in each course, every assignment and what each one asks. Read Canvas that way"
+    ],
+    "standFine": [
+     "Canvas's calendar link doesn't tell Noir your grade in a course.",
+     "Read in Noir's own browser, after you sign in once, Canvas shows Noir your grade in each course, every assignment and what each one asks."
+    ],
+    "stand": []
+   }
+  },
+  "the offer opens that way's sheet with the address filled in from the link's host, and connects nothing by itself": {
+   "holds": true,
+   "seen": [
+    [
+     "text",
+     "canvas.practice.example",
+     "canvas.yourschool.edu"
+    ],
+    [
+     "checkbox",
+     "on",
+     ""
+    ]
+   ]
+  },
+  "nothing runs off the side at 1100 by 760": {
+   "holds": true,
+   "seen": {
+    "wide": false,
+    "size": [
+     1086,
+     723
+    ]
+   }
+  },
+  "nothing runs off the side at 640 by 560": {
+   "holds": true,
+   "seen": {
+    "wide": false,
+    "size": [
+     626,
+     523
+    ]
+   }
+  },
+  "nothing was opened in a browser, and the page reported no error": {
+   "holds": true,
+   "seen": {
+    "links": []
+   }
+  }
+ },
+ "seen": {
+  "1 the form": {
+   "route": "connections",
+   "sheet": "Connect Canvas How to connect Noir's own browser You sign in once, in a browser window Noir opens on your school's own page. After that Noir reads Canvas by itself while it is open. Access token Canvas makes a token for you, and Noir reads with it. Calendar link Canvas gives you a private link to your calendar. Through your browser A small helper in your own browser reads Canvas with the sign-in you already have there. Nothing is typed into Noir. Noir reads Every course's assignments with their instructions and questions, whether you handed each in and your score, your grade in each course where Canvas shows it, the syllabus, how the grade is made up and the course's materials by name. Read by a browser of Noir's own, about every half hour while Noir is open. Leaves this computer Requests go to your school's Canvas and nowhere else. Nothing of yours is sent to it, and nothing there is changed. For schools that sign in through Google or Microsoft and keep access tokens from students. It needs Chrome or Edge on this computer, and reads only while Noir is open; a calendar link you connected before stays on underneath, so dates keep arriving. Cancel Continue",
+   "sheetFacts": [
+    "Noir reads Every course's assignments with their instructions and questions, whether you handed each in and your score, your grade in each course where Canvas shows it, the syllabus, how the grade is made up and the course's materials by name. Read by a browser of Noir's own, about every half hour while Noir is open.",
+    "Leaves this computer Requests go to your school's Canvas and nowhere else. Nothing of yours is sent to it, and nothing there is changed."
+   ],
+   "sheetFields": [
+    "How to connect"
+   ],
+   "sheetWarning": "",
+   "sheetBoxes": [],
+   "sheetButtons": [
+    "Cancel",
+    "Continue"
+   ],
+   "sheetSaid": [],
+   "card": {
+    "status": "Not connected",
+    "facts": [
+     "Leaves this computer Requests go to your school's Canvas and nowhere else. Nothing of yours is sent to it, and nothing there is changed."
+    ],
+    "buttons": [
+     "Connect Canvas"
+    ],
+    "quiet": [
+     "What is due in your courses, from your school's Canvas."
+    ],
+    "notice": []
+   },
+   "stand": [],
+   "standFine": [],
+   "offer": [],
+   "rows": [],
+   "bad": [],
+   "toasts": [],
+   "errors": [],
+   "wide": false,
+   "size": [
+    1828,
+    956
+   ]
+  },
+  "2 what it says first": {
+   "route": "connections",
+   "sheet": "Before Noir reads Canvas in a browser of its own What you do Noir opens a browser window on your school's own Canvas page. You sign in there the way you always do, then close that window. Your password Typed on your school's own page. Nothing drives that window, so Noir can't see what you type, and it keeps no password. The sign-in Stays in that browser's own folder inside Noir's, apart from the browser you use every day, which Noir never touches. Noir sets that browser to continue where it left off, so the sign-in lasts once the window is closed. What it reads The courses you are taking this term, and for each one: every assignment with its instructions, points and due date, whether you handed it in and your score, your current grade where Canvas shows it to you, the syllabus, how the grade is made up, and the names of the course's materials. Of a course from a term that is over, only its name, its term and your final grade. How While Noir is open, that browser starts with no window about every half hour and asks Canvas for the same lists Canvas's own pages ask for, one at a time. It says what it is: a browser driven by a program. What it reads goes to Noir on this computer and nowhere else. What it leaves at Canvas Reading lists leaves nothing. A file is different: where the instructions of work you still have to hand in link to a file, Noir fetches it to show you its questions, and where a syllabus is a file and its page doesn't say how the grade is made up, Noir fetches that file once. Canvas records each as you opening the file. What it never does Hand anything in, change anything, open a quiz, or open one assignment by itself. When the sign-in runs out, or Canvas asks whether you are a person, Noir stops and tells you, and you sign in again in the window: it never tries to get past either. Canvas's rules don't allow reading it with a program outside the ways Canvas supports, and there is no supported way for a student. It is your account, so the choice is yours. Your school may have its own rule on this. Your school's Canvas address What the address bar shows when you are in Canvas. I've read this, and I want Noir to read Canvas in a browser of its own. Cancel Open the sign-in window",
+   "sheetFacts": [
+    "What you do Noir opens a browser window on your school's own Canvas page. You sign in there the way you always do, then close that window.",
+    "Your password Typed on your school's own page. Nothing drives that window, so Noir can't see what you type, and it keeps no password.",
+    "The sign-in Stays in that browser's own folder inside Noir's, apart from the browser you use every day, which Noir never touches. Noir sets that browser to continue where it left off, so the sign-in lasts once the window is closed.",
+    "What it reads The courses you are taking this term, and for each one: every assignment with its instructions, points and due date, whether you handed it in and your score, your current grade where Canvas shows it to you, the syllabus, how the grade is made up, and the names of the course's materials. Of a course from a term that is over, only its name, its term and your final grade.",
+    "How While Noir is open, that browser starts with no window about every half hour and asks Canvas for the same lists Canvas's own pages ask for, one at a time. It says what it is: a browser driven by a program. What it reads goes to Noir on this computer and nowhere else.",
+    "What it leaves at Canvas Reading lists leaves nothing. A file is different: where the instructions of work you still have to hand in link to a file, Noir fetches it to show you its questions, and where a syllabus is a file and its page doesn't say how the grade is made up, Noir fetches that file once. Canvas records each as you opening the file.",
+    "What it never does Hand anything in, change anything, open a quiz, or open one assignment by itself. When the sign-in runs out, or Canvas asks whether you are a person, Noir stops and tells you, and you sign in again in the window: it never tries to get past either."
+   ],
+   "sheetFields": [
+    "Your school's Canvas address"
+   ],
+   "sheetWarning": "Canvas's rules don't allow reading it with a program outside the ways Canvas supports, and there is no supported way for a student. It is your account, so the choice is yours. Your school may have its own rule on this.",
+   "sheetBoxes": [
+    [
+     "text",
+     "",
+     "canvas.yourschool.edu"
+    ],
+    [
+     "checkbox",
+     "on",
+     ""
+    ]
+   ],
+   "sheetButtons": [
+    "Cancel",
+    "Open the sign-in window"
+   ],
+   "sheetSaid": [
+    ""
+   ],
+   "card": {
+    "status": "Not connected",
+    "facts": [
+     "Leaves this computer Requests go to your school's Canvas and nowhere else. Nothing of yours is sent to it, and nothing there is changed."
+    ],
+    "buttons": [
+     "Connect Canvas"
+    ],
+    "quiet": [
+     "What is due in your courses, from your school's Canvas."
+    ],
+    "notice": []
+   },
+   "stand": [],
+   "standFine": [],
+   "offer": [],
+   "rows": [],
+   "bad": [],
+   "toasts": [],
+   "errors": [],
+   "wide": false,
+   "size": [
+    1828,
+    956
+   ]
+  },
+  "3 unticked": {
+   "route": "connections",
+   "sheet": "Before Noir reads Canvas in a browser of its own What you do Noir opens a browser window on your school's own Canvas page. You sign in there the way you always do, then close that window. Your password Typed on your school's own page. Nothing drives that window, so Noir can't see what you type, and it keeps no password. The sign-in Stays in that browser's own folder inside Noir's, apart from the browser you use every day, which Noir never touches. Noir sets that browser to continue where it left off, so the sign-in lasts once the window is closed. What it reads The courses you are taking this term, and for each one: every assignment with its instructions, points and due date, whether you handed it in and your score, your current grade where Canvas shows it to you, the syllabus, how the grade is made up, and the names of the course's materials. Of a course from a term that is over, only its name, its term and your final grade. How While Noir is open, that browser starts with no window about every half hour and asks Canvas for the same lists Canvas's own pages ask for, one at a time. It says what it is: a browser driven by a program. What it reads goes to Noir on this computer and nowhere else. What it leaves at Canvas Reading lists leaves nothing. A file is different: where the instructions of work you still have to hand in link to a file, Noir fetches it to show you its questions, and where a syllabus is a file and its page doesn't say how the grade is made up, Noir fetches that file once. Canvas records each as you opening the file. What it never does Hand anything in, change anything, open a quiz, or open one assignment by itself. When the sign-in runs out, or Canvas asks whether you are a person, Noir stops and tells you, and you sign in again in the window: it never tries to get past either. Canvas's rules don't allow reading it with a program outside the ways Canvas supports, and there is no supported way for a student. It is your account, so the choice is yours. Your school may have its own rule on this. Your school's Canvas address What the address bar shows when you are in Canvas. I've read this, and I want Noir to read Canvas in a browser of its own. Tick the box first: nothing opens until you have. Cancel Open the sign-in window",
+   "sheetFacts": [
+    "What you do Noir opens a browser window on your school's own Canvas page. You sign in there the way you always do, then close that window.",
+    "Your password Typed on your school's own page. Nothing drives that window, so Noir can't see what you type, and it keeps no password.",
+    "The sign-in Stays in that browser's own folder inside Noir's, apart from the browser you use every day, which Noir never touches. Noir sets that browser to continue where it left off, so the sign-in lasts once the window is closed.",
+    "What it reads The courses you are taking this term, and for each one: every assignment with its instructions, points and due date, whether you handed it in and your score, your current grade where Canvas shows it to you, the syllabus, how the grade is made up, and the names of the course's materials. Of a course from a term that is over, only its name, its term and your final grade.",
+    "How While Noir is open, that browser starts with no window about every half hour and asks Canvas for the same lists Canvas's own pages ask for, one at a time. It says what it is: a browser driven by a program. What it reads goes to Noir on this computer and nowhere else.",
+    "What it leaves at Canvas Reading lists leaves nothing. A file is different: where the instructions of work you still have to hand in link to a file, Noir fetches it to show you its questions, and where a syllabus is a file and its page doesn't say how the grade is made up, Noir fetches that file once. Canvas records each as you opening the file.",
+    "What it never does Hand anything in, change anything, open a quiz, or open one assignment by itself. When the sign-in runs out, or Canvas asks whether you are a person, Noir stops and tells you, and you sign in again in the window: it never tries to get past either."
+   ],
+   "sheetFields": [
+    "Your school's Canvas address"
+   ],
+   "sheetWarning": "Canvas's rules don't allow reading it with a program outside the ways Canvas supports, and there is no supported way for a student. It is your account, so the choice is yours. Your school may have its own rule on this.",
+   "sheetBoxes": [
+    [
+     "text",
+     "",
+     "canvas.yourschool.edu"
+    ],
+    [
+     "checkbox",
+     "on",
+     ""
+    ]
+   ],
+   "sheetButtons": [
+    "Cancel",
+    "Open the sign-in window"
+   ],
+   "sheetSaid": [
+    "Tick the box first: nothing opens until you have."
+   ],
+   "card": {
+    "status": "Not connected",
+    "facts": [
+     "Leaves this computer Requests go to your school's Canvas and nowhere else. Nothing of yours is sent to it, and nothing there is changed."
+    ],
+    "buttons": [
+     "Connect Canvas"
+    ],
+    "quiet": [
+     "What is due in your courses, from your school's Canvas."
+    ],
+    "notice": []
+   },
+   "stand": [],
+   "standFine": [],
+   "offer": [],
+   "rows": [],
+   "bad": [],
+   "toasts": [],
+   "errors": [],
+   "wide": false,
+   "size": [
+    1828,
+    956
+   ]
+  },
+  "4 its card": {
+   "route": "connections",
+   "sheet": "",
+   "sheetFacts": [],
+   "sheetFields": [],
+   "sheetWarning": "",
+   "sheetBoxes": [],
+   "sheetButtons": [],
+   "sheetSaid": [],
+   "card": {
+    "status": "Reading by itself",
+    "facts": [
+     "Connected by Noir's own browser",
+     "Noir reads Every course's assignments with their instructions and questions, whether you handed each in and your score, your grade in each course where Canvas shows it, the syllabus, how the grade is made up and the course's materials by name. Read by a browser of Noir's own, about every half hour while Noir is open.",
+     "Leaves this computer Requests go to your school's Canvas and nowhere else. Nothing of yours is sent to it, and nothing there is changed.",
+     "canvas.practice.example Read · 17:15",
+     "Last read 17:15 · 8 pieces of work · next about 17:45, while Noir is open"
+    ],
+    "buttons": [
+     "Read now",
+     "Change",
+     "Disconnect"
+    ],
+    "quiet": [],
+    "notice": []
+   },
+   "stand": [],
+   "standFine": [],
+   "offer": [],
+   "rows": [],
+   "bad": [],
+   "toasts": [],
+   "errors": [],
+   "wide": false,
+   "size": [
+    1828,
+    956
+   ]
+  },
+  "5 home": {
+   "route": "home",
+   "sheet": "",
+   "sheetFacts": [],
+   "sheetFields": [],
+   "sheetWarning": "",
+   "sheetBoxes": [],
+   "sheetButtons": [],
+   "sheetSaid": [],
+   "card": null,
+   "stand": [
+    "BIO 201 91.4% A-",
+    "ENGL 110 88.0% B+",
+    "MATH 240NOIR’S SUM 95.0%",
+    "Problem set 8 MATH 240 19 / 20",
+    "Lab report 2 BIO 201 18 / 20",
+    "Midterm bubble BIO 201 44 / 50"
+   ],
+   "standFine": [
+    "by each course's own sum · from Canvas 17:15",
+    "Noir’s sum: where a course shows your scores and no total, Noir adds them up the way the course site does."
+   ],
+   "offer": [],
+   "rows": [
+    "Lab report 3",
+    "Problem set 9",
+    "Reading response",
+    "Quiz 6 EXAM",
+    "Essay draft"
+   ],
+   "bad": [],
+   "toasts": [],
+   "errors": [],
+   "wide": false,
+   "size": [
+    1828,
+    956
+   ]
+  },
+  "6 home with the link alone": {
+   "route": "home",
+   "sheet": "",
+   "sheetFacts": [],
+   "sheetFields": [],
+   "sheetWarning": "",
+   "sheetBoxes": [],
+   "sheetButtons": [],
+   "sheetSaid": [],
+   "card": null,
+   "stand": [],
+   "standFine": [
+    "Canvas's calendar link doesn't tell Noir your grade in a course.",
+    "Read in Noir's own browser, after you sign in once, Canvas shows Noir your grade in each course, every assignment and what each one asks."
+   ],
+   "offer": [
+    "Read in Noir's own browser, after you sign in once, Canvas shows Noir your grade in each course, every assignment and what each one asks. Read Canvas that way"
+   ],
+   "rows": [
+    "Problem set 9",
+    "Reading response",
+    "Quiz 6 EXAM",
+    "Essay draft"
+   ],
+   "bad": [],
+   "toasts": [],
+   "errors": [],
+   "wide": false,
+   "size": [
+    1828,
+    956
+   ]
+  },
+  "7 the offer's sheet": {
+   "route": "home",
+   "sheet": "Before Noir reads Canvas in a browser of its own What you do Noir opens a browser window on your school's own Canvas page. You sign in there the way you always do, then close that window. Your password Typed on your school's own page. Nothing drives that window, so Noir can't see what you type, and it keeps no password. The sign-in Stays in that browser's own folder inside Noir's, apart from the browser you use every day, which Noir never touches. Noir sets that browser to continue where it left off, so the sign-in lasts once the window is closed. What it reads The courses you are taking this term, and for each one: every assignment with its instructions, points and due date, whether you handed it in and your score, your current grade where Canvas shows it to you, the syllabus, how the grade is made up, and the names of the course's materials. Of a course from a term that is over, only its name, its term and your final grade. How While Noir is open, that browser starts with no window about every half hour and asks Canvas for the same lists Canvas's own pages ask for, one at a time. It says what it is: a browser driven by a program. What it reads goes to Noir on this computer and nowhere else. What it leaves at Canvas Reading lists leaves nothing. A file is different: where the instructions of work you still have to hand in link to a file, Noir fetches it to show you its questions, and where a syllabus is a file and its page doesn't say how the grade is made up, Noir fetches that file once. Canvas records each as you opening the file. What it never does Hand anything in, change anything, open a quiz, or open one assignment by itself. When the sign-in runs out, or Canvas asks whether you are a person, Noir stops and tells you, and you sign in again in the window: it never tries to get past either. Canvas's rules don't allow reading it with a program outside the ways Canvas supports, and there is no supported way for a student. It is your account, so the choice is yours. Your school may have its own rule on this. Your school's Canvas address What the address bar shows when you are in Canvas. I've read this, and I want Noir to read Canvas in a browser of its own. Cancel Open the sign-in window",
+   "sheetFacts": [
+    "What you do Noir opens a browser window on your school's own Canvas page. You sign in there the way you always do, then close that window.",
+    "Your password Typed on your school's own page. Nothing drives that window, so Noir can't see what you type, and it keeps no password.",
+    "The sign-in Stays in that browser's own folder inside Noir's, apart from the browser you use every day, which Noir never touches. Noir sets that browser to continue where it left off, so the sign-in lasts once the window is closed.",
+    "What it reads The courses you are taking this term, and for each one: every assignment with its instructions, points and due date, whether you handed it in and your score, your current grade where Canvas shows it to you, the syllabus, how the grade is made up, and the names of the course's materials. Of a course from a term that is over, only its name, its term and your final grade.",
+    "How While Noir is open, that browser starts with no window about every half hour and asks Canvas for the same lists Canvas's own pages ask for, one at a time. It says what it is: a browser driven by a program. What it reads goes to Noir on this computer and nowhere else.",
+    "What it leaves at Canvas Reading lists leaves nothing. A file is different: where the instructions of work you still have to hand in link to a file, Noir fetches it to show you its questions, and where a syllabus is a file and its page doesn't say how the grade is made up, Noir fetches that file once. Canvas records each as you opening the file.",
+    "What it never does Hand anything in, change anything, open a quiz, or open one assignment by itself. When the sign-in runs out, or Canvas asks whether you are a person, Noir stops and tells you, and you sign in again in the window: it never tries to get past either."
+   ],
+   "sheetFields": [
+    "Your school's Canvas address"
+   ],
+   "sheetWarning": "Canvas's rules don't allow reading it with a program outside the ways Canvas supports, and there is no supported way for a student. It is your account, so the choice is yours. Your school may have its own rule on this.",
+   "sheetBoxes": [
+    [
+     "text",
+     "canvas.practice.example",
+     "canvas.yourschool.edu"
+    ],
+    [
+     "checkbox",
+     "on",
+     ""
+    ]
+   ],
+   "sheetButtons": [
+    "Cancel",
+    "Open the sign-in window"
+   ],
+   "sheetSaid": [
+    ""
+   ],
+   "card": null,
+   "stand": [],
+   "standFine": [
+    "Canvas's calendar link doesn't tell Noir your grade in a course.",
+    "Read in Noir's own browser, after you sign in once, Canvas shows Noir your grade in each course, every assignment and what each one asks."
+   ],
+   "offer": [
+    "Read in Noir's own browser, after you sign in once, Canvas shows Noir your grade in each course, every assignment and what each one asks. Read Canvas that way"
+   ],
+   "rows": [
+    "Problem set 9",
+    "Reading response",
+    "Quiz 6 EXAM",
+    "Essay draft"
+   ],
+   "bad": [],
+   "toasts": [],
+   "errors": [],
+   "wide": false,
+   "size": [
+    1828,
+    956
+   ]
+  },
+  "sizes 8-its-card-at-1100": {
+   "route": "connections",
+   "sheet": "",
+   "sheetFacts": [],
+   "sheetFields": [],
+   "sheetWarning": "",
+   "sheetBoxes": [],
+   "sheetButtons": [],
+   "sheetSaid": [],
+   "card": {
+    "status": "Reading by itself",
+    "facts": [
+     "Connected by Noir's own browser",
+     "Noir reads Every course's assignments with their instructions and questions, whether you handed each in and your score, your grade in each course where Canvas shows it, the syllabus, how the grade is made up and the course's materials by name. Read by a browser of Noir's own, about every half hour while Noir is open.",
+     "Leaves this computer Requests go to your school's Canvas and nowhere else. Nothing of yours is sent to it, and nothing there is changed.",
+     "canvas.practice.example Read · 17:15",
+     "Last read 17:15 · 15 pieces of work · next about 17:45, while Noir is open"
+    ],
+    "buttons": [
+     "Read now",
+     "Change",
+     "Disconnect"
+    ],
+    "quiet": [],
+    "notice": []
+   },
+   "stand": [],
+   "standFine": [],
+   "offer": [],
+   "rows": [],
+   "bad": [],
+   "toasts": [],
+   "errors": [],
+   "wide": false,
+   "size": [
+    1086,
+    723
+   ]
+  },
+  "sizes 9-its-card-at-the-smallest": {
+   "route": "connections",
+   "sheet": "",
+   "sheetFacts": [],
+   "sheetFields": [],
+   "sheetWarning": "",
+   "sheetBoxes": [],
+   "sheetButtons": [],
+   "sheetSaid": [],
+   "card": {
+    "status": "Reading by itself",
+    "facts": [
+     "Connected by Noir's own browser",
+     "Noir reads Every course's assignments with their instructions and questions, whether you handed each in and your score, your grade in each course where Canvas shows it, the syllabus, how the grade is made up and the course's materials by name. Read by a browser of Noir's own, about every half hour while Noir is open.",
+     "Leaves this computer Requests go to your school's Canvas and nowhere else. Nothing of yours is sent to it, and nothing there is changed.",
+     "canvas.practice.example Read · 17:15",
+     "Last read 17:15 · 15 pieces of work · next about 17:45, while Noir is open"
+    ],
+    "buttons": [
+     "Read now",
+     "Change",
+     "Disconnect"
+    ],
+    "quiet": [],
+    "notice": []
+   },
+   "stand": [],
+   "standFine": [],
+   "offer": [],
+   "rows": [],
+   "bad": [],
+   "toasts": [],
+   "errors": [],
+   "wide": false,
+   "size": [
+    626,
+    523
+   ]
+  },
+  "end": {
+   "route": "connections",
+   "sheet": "",
+   "sheetFacts": [],
+   "sheetFields": [],
+   "sheetWarning": "",
+   "sheetBoxes": [],
+   "sheetButtons": [],
+   "sheetSaid": [],
+   "card": {
+    "status": "Reading by itself",
+    "facts": [
+     "Connected by Noir's own browser",
+     "Noir reads Every course's assignments with their instructions and questions, whether you handed each in and your score, your grade in each course where Canvas shows it, the syllabus, how the grade is made up and the course's materials by name. Read by a browser of Noir's own, about every half hour while Noir is open.",
+     "Leaves this computer Requests go to your school's Canvas and nowhere else. Nothing of yours is sent to it, and nothing there is changed.",
+     "canvas.practice.example Read · 17:15",
+     "Last read 17:15 · 15 pieces of work · next about 17:45, while Noir is open"
+    ],
+    "buttons": [
+     "Read now",
+     "Change",
+     "Disconnect"
+    ],
+    "quiet": [],
+    "notice": []
+   },
+   "stand": [],
+   "standFine": [],
+   "offer": [],
+   "rows": [],
+   "bad": [],
+   "toasts": [],
+   "errors": [],
+   "wide": false,
+   "size": [
+    626,
+    523
+   ]
+  }
+ },
+ "ran to its end": true,
+ "every check holds": true
+}

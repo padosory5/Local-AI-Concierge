@@ -1,0 +1,639 @@
+{
+ "every check holds": true,
+ "seconds in all": 21.9,
+ "checks": {
+  "nothing is by the clock before the user was asked": {
+   "holds": true
+  },
+  "closed for the first time, the window stays and asks once": {
+   "holds": true,
+   "seen": "Keep Noir running by the clock? It goes on reading Canvas as it does now, and Windows tells you when work or a grade is posted. Nothing is drafted or handed in unless you press. Right-click its icon by the clock to quit. You can change this in Settings. Close Noir Keep it running"
+  },
+  "kept: the window is gone from the screen and the icon is by the clock": {
+   "holds": true,
+   "seen": {
+    "keep": true
+   }
+  },
+  "new work is told of once, by the clock, with nothing drafted": {
+   "holds": true,
+   "seen": [
+    [
+     "Problem set 10 was posted",
+     "MATH 240, due Wed 30 Dec at 22:25. Open Noir to draft it or read it."
+    ]
+   ]
+  },
+  "the press on the notice opens Noir at that assignment": {
+   "holds": true,
+   "seen": "Problem set 10"
+  },
+  "Home says it was posted, with its draft one press away": {
+   "holds": true,
+   "seen": [
+    [
+     "Problem set 10 was posted",
+     [
+      "Draft it"
+     ]
+    ]
+   ]
+  },
+  "a course with no Space is asked about, and what goes where is said before the first draft": {
+   "holds": true,
+   "seen": [
+    "Make a Space for MATH 240? MATH 240 has no Space yet. A Space keeps the course's instructions, lectures and drafts together, and says which agent may read what. Nothing at your school changes. Cancel Make it",
+    "Draft Problem set 10? Writer will be given, in MATH 240: its instructions as Canvas shows them. They go to OpenAI, where A made-up model writes the draft in one call, through your ChatGPT plan. Nothing is handed in. The draft waits here for you to check. After this, Draft it starts at once in MATH 240. Cancel Draft it"
+   ]
+  },
+  "the yes starts it, and Home says so": {
+   "holds": true,
+   "seen": [
+    [
+     "Problem set 10",
+     "running"
+    ]
+   ]
+  },
+  "closed again it asks nothing, and the draft's end is told of": {
+   "holds": true,
+   "seen": [
+    [
+     "A first draft of Problem set 10 is waiting",
+     "Open Noir to check it. Nothing was handed in."
+    ]
+   ]
+  },
+  "that notice opens the draft, which waits to be checked": {
+   "holds": true,
+   "seen": [
+    [
+     "What it asks",
+     "Questions (on)"
+    ],
+    4,
+    [
+     [
+      "Problem set 10",
+      "review"
+     ]
+    ]
+   ]
+  },
+  "work and a grade at once are one notice, with no score in it": {
+   "holds": true,
+   "seen": [
+    "1 new and 1 grade posted",
+    "Problem set 11 (MATH 240) and Problem set 9 (MATH 240)."
+   ]
+  },
+  "the next draft in that course is one press, with nothing asked": {
+   "holds": true,
+   "seen": [
+    [
+     "Problem set 10",
+     "review"
+    ],
+    [
+     "Problem set 11",
+     "review"
+    ]
+   ]
+  },
+  "started a second time, Noir's own window comes back and no other opens": {
+   "holds": true,
+   "seen": ""
+  },
+  "Settings turns on starting with Windows, off until then": {
+   "holds": true,
+   "seen": [
+    [
+     [
+      "Keep Noir running by the clock",
+      true,
+      false
+     ],
+     [
+      "Start with Windows",
+      false,
+      false
+     ]
+    ],
+    [
+     [
+      "Keep Noir running by the clock",
+      true,
+      false
+     ],
+     [
+      "Start with Windows",
+      true,
+      false
+     ]
+    ],
+    "\"<noir>\\.venv\\Scripts\\pythonw.exe\" \"<home>\\NoirAgents\\start-noir.pyw\""
+   ]
+  },
+  "in a smaller window nothing of it runs off the side": {
+   "holds": true,
+   "seen": {
+    "home at 1100 by 760": true,
+    "settings at 1100 by 760": true,
+    "home at 640 by 560": true,
+    "settings at 640 by 560": true
+   }
+  },
+  "no error on the page, and nothing was opened in a browser": {
+   "holds": true,
+   "seen": []
+  },
+  "Quit on the icon ends the window": {
+   "holds": true
+  },
+  "started with Windows, there is the icon and no window": {
+   "holds": true
+  },
+  "what was told of before isn't told again": {
+   "holds": true,
+   "seen": []
+  },
+  "what was drafted is still there, waiting": {
+   "holds": true,
+   "seen": [
+    [
+     "Problem set 10",
+     "review"
+    ],
+    [
+     "Problem set 11",
+     "review"
+    ]
+   ]
+  },
+  "a click on the icon opens the window": {
+   "holds": true
+  },
+  "switched off, the icon goes and Windows starts Noir no more": {
+   "holds": true,
+   "seen": [
+    [
+     "Keep Noir running by the clock",
+     false,
+     false
+    ],
+    [
+     "Start with Windows",
+     false,
+     true
+    ]
+   ]
+  },
+  "no error on the page": {
+   "holds": true,
+   "seen": []
+  },
+  "and closing the window ends Noir, unasked": {
+   "holds": true
+  },
+  "started with Windows once more after it was switched off, Noir ends at once": {
+   "holds": true,
+   "seen": ""
+  }
+ },
+ "pictures": {
+  "1-closing-asks.png": {
+   "drawn by the window": true,
+   "size": [
+    2303,
+    1242
+   ],
+   "share in the page's own colours": 0.08,
+   "kept": true
+  },
+  "2-home-draft-it.png": {
+   "drawn by the window": true,
+   "size": [
+    2303,
+    1242
+   ],
+   "share in the page's own colours": 0.93,
+   "kept": true
+  },
+  "3-what-goes-where-said-once.png": {
+   "drawn by the window": true,
+   "size": [
+    2303,
+    1242
+   ],
+   "share in the page's own colours": 0.08,
+   "kept": true
+  },
+  "4-the-draft-from-its-notice.png": {
+   "drawn by the window": true,
+   "size": [
+    2303,
+    1242
+   ],
+   "share in the page's own colours": 0.94,
+   "kept": true
+  },
+  "5-home-with-both-drafts.png": {
+   "drawn by the window": true,
+   "size": [
+    2303,
+    1242
+   ],
+   "share in the page's own colours": 0.86,
+   "kept": true
+  },
+  "6-settings.png": {
+   "drawn by the window": true,
+   "size": [
+    2303,
+    1242
+   ],
+   "share in the page's own colours": 0.95,
+   "kept": true
+  },
+  "7-home-at-1100-by-760.png": {
+   "drawn by the window": true,
+   "size": [
+    1375,
+    950
+   ],
+   "share in the page's own colours": 0.93,
+   "kept": true
+  },
+  "8-home-at-640-by-560.png": {
+   "drawn by the window": true,
+   "size": [
+    800,
+    700
+   ],
+   "share in the page's own colours": 0.93,
+   "kept": true
+  },
+  "9-opened-from-the-icon.png": {
+   "drawn by the window": true,
+   "size": [
+    2303,
+    1242
+   ],
+   "share in the page's own colours": 0.86,
+   "kept": true
+  }
+ },
+ "notices": {
+  "the first start": [
+   [
+    "Problem set 10 was posted",
+    "MATH 240, due Wed 30 Dec at 22:25. Open Noir to draft it or read it."
+   ],
+   [
+    "A first draft of Problem set 10 is waiting",
+    "Open Noir to check it. Nothing was handed in."
+   ],
+   [
+    "1 new and 1 grade posted",
+    "Problem set 11 (MATH 240) and Problem set 9 (MATH 240)."
+   ],
+   [
+    "A first draft of Problem set 11 is waiting",
+    "Open Noir to check it. Nothing was handed in."
+   ]
+  ],
+  "started as Windows starts it": []
+ },
+ "seen": {
+  "closed for the first time": {
+   "route": "home",
+   "dialog": "Keep Noir running by the clock? It goes on reading Canvas as it does now, and Windows tells you when work or a grade is posted. Nothing is drafted or handed in unless you press. Right-click its icon by the clock to quit. You can change this in Settings. Close Noir Keep it running",
+   "dialogButtons": [
+    "Close Noir",
+    "Keep it running"
+   ],
+   "news": [],
+   "rows": {
+    "Lab report 3": {
+     "noir": "",
+     "buttons": [
+      "Draft it",
+      "Open"
+     ]
+    },
+    "Problem set 9": {
+     "noir": "",
+     "buttons": [
+      "Draft it",
+      "Open"
+     ]
+    },
+    "Reading response": {
+     "noir": "",
+     "buttons": [
+      "Open"
+     ]
+    },
+    "Quiz 6 EXAM": {
+     "noir": "",
+     "buttons": [
+      "Start on it",
+      "Open"
+     ]
+    },
+    "Essay draft": {
+     "noir": "",
+     "buttons": [
+      "Draft it",
+      "Open"
+     ]
+    }
+   },
+   "open": "DUE",
+   "tabs": [],
+   "parts": 0,
+   "toast": "",
+   "wide": false,
+   "cut": 0,
+   "lines": []
+  },
+  "the notice pressed": {
+   "route": "coursework",
+   "dialog": "",
+   "dialogButtons": [],
+   "news": [],
+   "rows": {},
+   "open": "Problem set 10",
+   "tabs": [],
+   "parts": 0,
+   "toast": "",
+   "wide": false,
+   "cut": 0,
+   "lines": []
+  },
+  "home": {
+   "route": "home",
+   "dialog": "",
+   "dialogButtons": [],
+   "news": [
+    [
+     "Problem set 10 was posted",
+     [
+      "Draft it"
+     ]
+    ]
+   ],
+   "rows": {
+    "Lab report 3": {
+     "noir": "",
+     "buttons": [
+      "Draft it",
+      "Open"
+     ]
+    },
+    "Problem set 9": {
+     "noir": "",
+     "buttons": [
+      "Draft it",
+      "Open"
+     ]
+    },
+    "Reading response": {
+     "noir": "",
+     "buttons": [
+      "Open"
+     ]
+    },
+    "Quiz 6 EXAM": {
+     "noir": "",
+     "buttons": [
+      "Start on it",
+      "Open"
+     ]
+    },
+    "Essay draft": {
+     "noir": "",
+     "buttons": [
+      "Draft it",
+      "Open"
+     ]
+    },
+    "Problem set 10": {
+     "noir": "",
+     "buttons": [
+      "Draft it",
+      "Open"
+     ]
+    }
+   },
+   "open": "DUE",
+   "tabs": [],
+   "parts": 0,
+   "toast": "",
+   "wide": false,
+   "cut": 0,
+   "lines": []
+  },
+  "the first draft in a course": {
+   "route": "home",
+   "dialog": "Draft Problem set 10? Writer will be given, in MATH 240: its instructions as Canvas shows them. They go to OpenAI, where A made-up model writes the draft in one call, through your ChatGPT plan. Nothing is handed in. The draft waits here for you to check. After this, Draft it starts at once in MATH 240. Cancel Draft it",
+   "dialogButtons": [
+    "Cancel",
+    "Draft it"
+   ],
+   "news": [
+    [
+     "Problem set 10 was posted",
+     [
+      "Draft it"
+     ]
+    ]
+   ],
+   "rows": {
+    "Lab report 3": {
+     "noir": "",
+     "buttons": [
+      "Draft it",
+      "Open"
+     ]
+    },
+    "Problem set 9": {
+     "noir": "",
+     "buttons": [
+      "Draft it",
+      "Open"
+     ]
+    },
+    "Reading response": {
+     "noir": "",
+     "buttons": [
+      "Open"
+     ]
+    },
+    "Quiz 6 EXAM": {
+     "noir": "",
+     "buttons": [
+      "Start on it",
+      "Open"
+     ]
+    },
+    "Essay draft": {
+     "noir": "",
+     "buttons": [
+      "Draft it",
+      "Open"
+     ]
+    },
+    "Problem set 10": {
+     "noir": "",
+     "buttons": [
+      "Draft it",
+      "Open"
+     ]
+    }
+   },
+   "open": "DUE",
+   "tabs": [],
+   "parts": 0,
+   "toast": "",
+   "wide": false,
+   "cut": 0,
+   "lines": []
+  },
+  "being drafted": {
+   "route": "home",
+   "dialog": "",
+   "dialogButtons": [],
+   "news": [],
+   "rows": {
+    "Lab report 3": {
+     "noir": "",
+     "buttons": [
+      "Draft it",
+      "Open"
+     ]
+    },
+    "Problem set 9": {
+     "noir": "",
+     "buttons": [
+      "Draft it",
+      "Open"
+     ]
+    },
+    "Reading response": {
+     "noir": "",
+     "buttons": [
+      "Open"
+     ]
+    },
+    "Quiz 6 EXAM": {
+     "noir": "",
+     "buttons": [
+      "Start on it",
+      "Open"
+     ]
+    },
+    "Essay draft": {
+     "noir": "",
+     "buttons": [
+      "Draft it",
+      "Open"
+     ]
+    },
+    "Problem set 10": {
+     "noir": "Being drafted",
+     "buttons": [
+      "Start on it",
+      "Open"
+     ]
+    }
+   },
+   "open": "DUE",
+   "tabs": [],
+   "parts": 0,
+   "toast": "Writer is drafting Problem set 10. It waits here for you to check.",
+   "wide": false,
+   "cut": 0,
+   "lines": []
+  },
+  "the draft": {
+   "route": "coursework",
+   "dialog": "",
+   "dialogButtons": [],
+   "news": [],
+   "rows": {},
+   "open": "Problem set 10",
+   "tabs": [
+    "What it asks",
+    "Questions (on)"
+   ],
+   "parts": 4,
+   "toast": "Writer is drafting Problem set 10. It waits here for you to check.",
+   "wide": false,
+   "cut": 0,
+   "lines": []
+  },
+  "the next draft": {
+   "route": "home",
+   "dialog": "",
+   "dialogButtons": [],
+   "news": [],
+   "rows": {
+    "Lab report 3": {
+     "noir": "",
+     "buttons": [
+      "Draft it",
+      "Open"
+     ]
+    },
+    "Problem set 9": {
+     "noir": "",
+     "buttons": [
+      "Open"
+     ]
+    },
+    "Reading response": {
+     "noir": "",
+     "buttons": [
+      "Open"
+     ]
+    },
+    "Quiz 6 EXAM": {
+     "noir": "",
+     "buttons": [
+      "Start on it",
+      "Open"
+     ]
+    },
+    "Essay draft": {
+     "noir": "",
+     "buttons": [
+      "Draft it",
+      "Open"
+     ]
+    },
+    "Problem set 11": {
+     "noir": "Draft ready",
+     "buttons": [
+      "Start on it",
+      "Open"
+     ]
+    },
+    "Problem set 10": {
+     "noir": "Draft ready",
+     "buttons": [
+      "Start on it",
+      "Open"
+     ]
+    }
+   },
+   "open": "DUE",
+   "tabs": [],
+   "parts": 0,
+   "toast": "Writer is drafting Problem set 11. It waits here for you to check.",
+   "wide": false,
+   "cut": 0,
+   "lines": []
+  }
+ }
+}

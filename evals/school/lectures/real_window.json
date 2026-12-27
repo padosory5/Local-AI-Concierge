@@ -1,0 +1,799 @@
+{
+ "pictures": {
+  "1-the-form.png": {
+   "drawn by the window": true,
+   "size": [
+    2303,
+    1242
+   ],
+   "share in the page's own colours": 0.24,
+   "kept": true
+  },
+  "2-the-card.png": {
+   "drawn by the window": true,
+   "size": [
+    2303,
+    1242
+   ],
+   "share in the page's own colours": 0.93,
+   "kept": true
+  },
+  "3-the-courses-lectures.png": {
+   "drawn by the window": true,
+   "size": [
+    2303,
+    1242
+   ],
+   "share in the page's own colours": 0.95,
+   "kept": true
+  },
+  "4-which-folder.png": {
+   "drawn by the window": true,
+   "size": [
+    2303,
+    1242
+   ],
+   "share in the page's own colours": 0.16,
+   "kept": true
+  },
+  "5-notes-ready.png": {
+   "drawn by the window": true,
+   "size": [
+    2303,
+    1242
+   ],
+   "share in the page's own colours": 0.95,
+   "kept": true
+  },
+  "6-the-notes.png": {
+   "drawn by the window": true,
+   "size": [
+    2303,
+    1242
+   ],
+   "share in the page's own colours": 0.93,
+   "kept": true
+  },
+  "7-new-on-home.png": {
+   "drawn by the window": true,
+   "size": [
+    2303,
+    1242
+   ],
+   "share in the page's own colours": 0.9,
+   "kept": true
+  },
+  "8-at-1100-by-760.png": {
+   "drawn by the window": true,
+   "size": [
+    1375,
+    950
+   ],
+   "share in the page's own colours": 0.93,
+   "kept": true
+  },
+  "8-at-720-by-640.png": {
+   "drawn by the window": true,
+   "size": [
+    900,
+    800
+   ],
+   "share in the page's own colours": 0.9,
+   "kept": true
+  }
+ },
+ "checks": {
+  "the page is ready": {
+   "holds": true
+  },
+  "a course whose recordings are at a place not connected says so, at the foot of its page": {
+   "holds": true,
+   "seen": [
+    "This course's recordings are at Panopto, which isn't connected. Connect it once, and Noir finds each course's lectures by itself.Connect Panopto"
+   ]
+  },
+  "and nothing was asked of it": {
+   "holds": true
+  },
+  "the form has the school's Panopto from the courses read, and fits the window": {
+   "holds": true,
+   "seen": {
+    "says": "Read my lectures from PanoptoYour school's PanoptoFound in your Canvas courses. What the address bar shows while a lecture is open.1. In Panopto: your name at the top right, User Settings, API Clients, Create new API Client. Give it any name, and these values.Client typeServer-side Web ApplicationCopyRedirect URLhttp://localhost:9127/redirectCopyCORS Origin URLhttps://localhostCopy2. Paste the Client IDPanopto shows it once the API client is made.3. Paste the Client SecretShown beside the Client ID. Kept in this computer's password store, never in a file.Noir finds each course's folder by the course's name, and reads the captions of this term's lectures as they come, and of the next term's courses when they begin. Never the video. Each course's lectures go into its Space, where the agent that reads documents there may read them.Noir readsYour courses' own folders: their lectures' names, days and captions, looked for when Noir opens and about every three hours while it is open. The list of lectures you've watched, when you ask for it. Never the video.Leaves this computerRequests go to your school's Panopto and nowhere else: the sign-in, your courses' names to find their folders, the lists of lectures, and their captions. Nothing else of yours is sent to it, and nothing there is changed.Your browser opens your school's own sign-in. Noir never sees your password. If Panopto won't let you make an API client, your school keeps that for its administrators: download a lecture's captions in Panopto and add the file instead.CancelSign in to Panopto",
+    "fields": [
+     [
+      "Your school's Panopto",
+      "practice.hosted.panopto.com",
+      "text"
+     ],
+     [
+      "2. Paste the Client ID",
+      "",
+      "text"
+     ],
+     [
+      "3. Paste the Client Secret",
+      "",
+      "password"
+     ]
+    ],
+    "fits": true,
+    "ticks": []
+   }
+  },
+  "with one sign-in and nothing chosen, the course's folder was found and its captions fetched": {
+   "holds": true,
+   "seen": [
+    "BIO 201BIO 201 Fall 2026 · 8 lectures · 1 with no captions yet · looked 14:49See them",
+    "CHEM 238no folder named for it with its term's lectures yetChoose a folder",
+    "ENGL 110no folder named for it with its term's lectures yetChoose a folder",
+    "MATH 240could be MATH 240 Fall 2026: Section videos and MATH 240 Fall 2026: Class recordingsChoose"
+   ]
+  },
+  "a course two folders fit is asked about, and one with none is said to have none": {
+   "holds": true
+  },
+  "the course's page leads with its lectures, newest first, the earlier ones folded": {
+   "holds": true,
+   "seen": [
+    [
+     "Yesterday",
+     "Lecture 20: Signals at the membrane",
+     "47 min",
+     "No captions yet"
+    ],
+    [
+     "Tue 22 Dec",
+     "Lecture 19: Membrane transport",
+     "50 min",
+     "Make notes"
+    ],
+    [
+     "Sun 20 Dec",
+     "Lecture 18: A tour of the cell",
+     "51 min",
+     "Make notes"
+    ],
+    [
+     "Thu 17 Dec",
+     "Lecture 17: Proteins",
+     "52 min",
+     "Make notes"
+    ],
+    [
+     "Tue 15 Dec",
+     "Lecture 16: Lipids",
+     "51 min",
+     "Make notes"
+    ]
+   ]
+  },
+  "its folder is in the course's Space, for the reader of documents alone": {
+   "holds": true,
+   "seen": [
+    [
+     "Lectures · Panopto",
+     [
+      "Research Analyst"
+     ]
+    ]
+   ]
+  },
+  "choosing ticks none of the folders it could not tell apart": {
+   "holds": true,
+   "seen": {
+    "says": "MATH 240's lectures, from PanoptoTick each Panopto folder that is MATH 240's.MATH 240 Fall 2026: Section videos1 lecture you've watchedMATH 240 Fall 2026: Class recordings1 lecture you've watchedBIO 201 Fall 20268 lectures you've watchedThe captions of every lecture in the folders you choose, and of new ones as they are recorded: looked for when Noir opens and every few hours while it is open. They are kept on this computer, in Noir's own folder. Nothing in Panopto is changed.Research Analyst may read them in MATH 240, and nowhere else. It runs on this computer.CancelRead them",
+    "fields": [],
+    "fits": true,
+    "ticks": [
+     false,
+     false,
+     false
+    ]
+   }
+  },
+  "the chosen folder's lectures are listed": {
+   "holds": true,
+   "seen": [
+    [
+     "Tue 22 Dec",
+     "Class 14: Integration by parts",
+     "50 min",
+     "Make notes"
+    ]
+   ]
+  },
+  "while they are made the lecture says so": {
+   "holds": true,
+   "seen": [
+    [
+     "Yesterday",
+     "Lecture 20: Signals at the membrane",
+     "47 min",
+     "No captions yet"
+    ],
+    [
+     "Tue 22 Dec",
+     "Lecture 19: Membrane transport",
+     "50 min",
+     "Making notes…"
+    ]
+   ]
+  },
+  "the notes were made from that lecture alone and hold what it said": {
+   "holds": true,
+   "seen": {
+    "state": "review",
+    "held": {
+     "3 sodium out": true,
+     "2 potassium in": true,
+     "one ATP": true,
+     "minus 70": true,
+     "18,000": false,
+     "quiz 7 on Tuesday": true,
+     "chapter 7": true,
+     "office hours Wednesday": true
+    }
+   }
+  },
+  "then it leads to them": {
+   "holds": true,
+   "seen": [
+    "Tue 22 Dec",
+    "Lecture 19: Membrane transport",
+    "50 min",
+    "Read the notes"
+   ]
+  },
+  "and they wait for the user's reading": {
+   "holds": true
+  },
+  "a question is answered from the lectures, with the lecture it rests on": {
+   "holds": true,
+   "seen": {
+    "state": "done",
+    "text": "Nothing in the answer could be traced to 6 of the 7 sources it was shown: 2026-12-09 Lecture 13 Osmosis.srt, 2026-12-11 Lecture 14 Diffusion.srt, 2026-12-13 Lecture 15 Cell walls.srt, 2026-12-15 Lecture 16 Lipids.srt, 2026-12-17 Lecture 17 Proteins.srt and 1 more. That is a check of shared words and figures, so it may only mean they were put in other words.\n\nThe pump moves 3 sodium ions out with each turn, and it costs 1 molecule of ATP.",
+    "seconds": 0.9,
+    "sources": [
+     {
+      "path": "Lectures · Panopto: 2026-12-22 Lecture 19 Membrane transport.srt",
+      "quote": "Each turn of the pump moves 3 sodium ions out and 2 potassium ions in, and it spends 1 molecule of ATP.",
+      "open": "<home>\\NoirAgents\\fetched\\panopto\\BIO 201\\2026-12-22 Lecture 19 Membrane transport.srt",
+      "excerpt": "no energy spent.\nActive transport means going against the gradient, and that always costs energy.\nThe one you must know is the sodium potassium pump.\nEach turn of the pump moves 3 sodium ions out and 2 potassium ions in, and it spends 1 molecule of ATP.\nSo with every turn the inside loses one positive charge, which is why the inside of the cell is negative.\nIn a resting nerve cell that comes to about minus 70 millivolts.\nA cell spends roughly a quarter of its ATP on this one pump, and a nerve cell up to two thirds.\nNow a worked example, because this comes up on the quiz.\nSay a pump turns 100 times a second, how many sodium ions leave in a minute?\nIt is 100 turns times 3 ions, that is 300 a second, times 60 seconds, so 18,000 sodium ions.\nSecondary active transport uses the sodium gradient the pump has built to bring in something else, like glucose."
+     }
+    ],
+    "error": ""
+   }
+  },
+  "a lecture put up since the last look is new on Home": {
+   "holds": true,
+   "seen": [
+    [
+     "Lecture 21: Cell signalling was recorded",
+     "BIO 201 · Panopto · no captions yet · seen today 14:49"
+    ]
+   ]
+  },
+  "in a smaller window nothing of a lecture's row runs off the side": {
+   "holds": true,
+   "seen": {
+    "1100x760": true,
+    "720x640": true
+   }
+  },
+  "everything asked was a GET, and each lecture's captions were fetched once": {
+   "holds": true,
+   "seen": {
+    "in all": 45,
+    "searches": [
+     "BIO 201",
+     "MATH 240",
+     "ENGL 110",
+     "college writing",
+     "CHEM 238",
+     "organic chemistry",
+     "MATH 240",
+     "calculus ii"
+    ],
+    "lectures' captions": 8
+   }
+  },
+  "the client's secret and the passes are in no file and nowhere on the page": {
+   "holds": true
+  },
+  "no error on the page, and only the sign-in was opened": {
+   "holds": true,
+   "seen": []
+  }
+ },
+ "seen": {
+  "not connected": {
+   "route": "coursework",
+   "title": "Introductory Biology",
+   "heads": [
+    "How the grade is made up",
+    "What this course uses",
+    "Syllabus",
+    "All its work",
+    "Materials",
+    "Lectures"
+   ],
+   "top": [
+    "This course's recordings are at Panopto, which isn't connected. Connect it once, and Noir finds each course's lectures by itself.Connect Panopto"
+   ],
+   "rows": [],
+   "more": [],
+   "card": [],
+   "news": [],
+   "say": "",
+   "cut": false,
+   "errors": [],
+   "wide": false,
+   "size": [
+    1828,
+    956
+   ]
+  },
+  "the form": {
+   "says": "Read my lectures from PanoptoYour school's PanoptoFound in your Canvas courses. What the address bar shows while a lecture is open.1. In Panopto: your name at the top right, User Settings, API Clients, Create new API Client. Give it any name, and these values.Client typeServer-side Web ApplicationCopyRedirect URLhttp://localhost:9127/redirectCopyCORS Origin URLhttps://localhostCopy2. Paste the Client IDPanopto shows it once the API client is made.3. Paste the Client SecretShown beside the Client ID. Kept in this computer's password store, never in a file.Noir finds each course's folder by the course's name, and reads the captions of this term's lectures as they come, and of the next term's courses when they begin. Never the video. Each course's lectures go into its Space, where the agent that reads documents there may read them.Noir readsYour courses' own folders: their lectures' names, days and captions, looked for when Noir opens and about every three hours while it is open. The list of lectures you've watched, when you ask for it. Never the video.Leaves this computerRequests go to your school's Panopto and nowhere else: the sign-in, your courses' names to find their folders, the lists of lectures, and their captions. Nothing else of yours is sent to it, and nothing there is changed.Your browser opens your school's own sign-in. Noir never sees your password. If Panopto won't let you make an API client, your school keeps that for its administrators: download a lecture's captions in Panopto and add the file instead.CancelSign in to Panopto",
+   "fields": [
+    [
+     "Your school's Panopto",
+     "practice.hosted.panopto.com",
+     "text"
+    ],
+    [
+     "2. Paste the Client ID",
+     "",
+     "text"
+    ],
+    [
+     "3. Paste the Client Secret",
+     "",
+     "password"
+    ]
+   ],
+   "fits": true,
+   "ticks": []
+  },
+  "the card": {
+   "route": "connections",
+   "title": "Connections",
+   "heads": [],
+   "top": [],
+   "rows": [],
+   "more": [],
+   "card": [
+    "BIO 201BIO 201 Fall 2026 · 8 lectures · 1 with no captions yet · looked 14:49See them",
+    "CHEM 238no folder named for it with its term's lectures yetChoose a folder",
+    "ENGL 110no folder named for it with its term's lectures yetChoose a folder",
+    "MATH 240could be MATH 240 Fall 2026: Section videos and MATH 240 Fall 2026: Class recordingsChoose"
+   ],
+   "news": [],
+   "say": "",
+   "cut": false,
+   "errors": [],
+   "wide": false,
+   "size": [
+    1828,
+    956
+   ]
+  },
+  "the course's page": {
+   "route": "coursework",
+   "title": "Introductory Biology",
+   "heads": [
+    "Lectures",
+    "How the grade is made up",
+    "What this course uses",
+    "Syllabus",
+    "All its work",
+    "Materials"
+   ],
+   "top": [
+    "8 lectures from Panopto. Noir uses them when it answers your questions and writes your drafts.Stop reading them"
+   ],
+   "rows": [
+    [
+     "Yesterday",
+     "Lecture 20: Signals at the membrane",
+     "47 min",
+     "No captions yet"
+    ],
+    [
+     "Tue 22 Dec",
+     "Lecture 19: Membrane transport",
+     "50 min",
+     "Make notes"
+    ],
+    [
+     "Sun 20 Dec",
+     "Lecture 18: A tour of the cell",
+     "51 min",
+     "Make notes"
+    ],
+    [
+     "Thu 17 Dec",
+     "Lecture 17: Proteins",
+     "52 min",
+     "Make notes"
+    ],
+    [
+     "Tue 15 Dec",
+     "Lecture 16: Lipids",
+     "51 min",
+     "Make notes"
+    ]
+   ],
+   "more": [
+    "3 earlier lectures"
+   ],
+   "card": [],
+   "news": [],
+   "say": "",
+   "cut": false,
+   "errors": [],
+   "wide": false,
+   "size": [
+    1828,
+    956
+   ]
+  },
+  "which folder": {
+   "says": "MATH 240's lectures, from PanoptoTick each Panopto folder that is MATH 240's.MATH 240 Fall 2026: Section videos1 lecture you've watchedMATH 240 Fall 2026: Class recordings1 lecture you've watchedBIO 201 Fall 20268 lectures you've watchedThe captions of every lecture in the folders you choose, and of new ones as they are recorded: looked for when Noir opens and every few hours while it is open. They are kept on this computer, in Noir's own folder. Nothing in Panopto is changed.Research Analyst may read them in MATH 240, and nowhere else. It runs on this computer.CancelRead them",
+   "fields": [],
+   "fits": true,
+   "ticks": [
+    false,
+    false,
+    false
+   ]
+  },
+  "MATH 240, chosen": {
+   "route": "coursework",
+   "title": "Calculus II",
+   "heads": [
+    "Lectures",
+    "How the grade is made up",
+    "What this course uses",
+    "Syllabus",
+    "All its work",
+    "Materials"
+   ],
+   "top": [
+    "1 lecture from Panopto. Noir uses them when it answers your questions and writes your drafts.Stop reading them"
+   ],
+   "rows": [
+    [
+     "Tue 22 Dec",
+     "Class 14: Integration by parts",
+     "50 min",
+     "Make notes"
+    ]
+   ],
+   "more": [],
+   "card": [],
+   "news": [],
+   "say": "",
+   "cut": false,
+   "errors": [],
+   "wide": false,
+   "size": [
+    1828,
+    956
+   ]
+  },
+  "being noted": {
+   "route": "coursework",
+   "title": "Introductory Biology",
+   "heads": [
+    "Lectures",
+    "How the grade is made up",
+    "What this course uses",
+    "Syllabus",
+    "All its work",
+    "Materials"
+   ],
+   "top": [
+    "8 lectures from Panopto. Noir uses them when it answers your questions and writes your drafts.Stop reading them"
+   ],
+   "rows": [
+    [
+     "Yesterday",
+     "Lecture 20: Signals at the membrane",
+     "47 min",
+     "No captions yet"
+    ],
+    [
+     "Tue 22 Dec",
+     "Lecture 19: Membrane transport",
+     "50 min",
+     "Making notes…"
+    ],
+    [
+     "Sun 20 Dec",
+     "Lecture 18: A tour of the cell",
+     "51 min",
+     "Make notes"
+    ],
+    [
+     "Thu 17 Dec",
+     "Lecture 17: Proteins",
+     "52 min",
+     "Make notes"
+    ],
+    [
+     "Tue 15 Dec",
+     "Lecture 16: Lipids",
+     "51 min",
+     "Make notes"
+    ]
+   ],
+   "more": [
+    "3 earlier lectures"
+   ],
+   "card": [],
+   "news": [],
+   "say": "",
+   "cut": false,
+   "errors": [],
+   "wide": false,
+   "size": [
+    1828,
+    956
+   ]
+  },
+  "what the notes hold": {
+   "3 sodium out": true,
+   "2 potassium in": true,
+   "one ATP": true,
+   "minus 70": true,
+   "18,000": false,
+   "quiz 7 on Tuesday": true,
+   "chapter 7": true,
+   "office hours Wednesday": true
+  },
+  "the notes ready": {
+   "route": "coursework",
+   "title": "Introductory Biology",
+   "heads": [
+    "Lectures",
+    "How the grade is made up",
+    "What this course uses",
+    "Syllabus",
+    "All its work",
+    "Materials"
+   ],
+   "top": [
+    "8 lectures from Panopto. Noir uses them when it answers your questions and writes your drafts.Stop reading them"
+   ],
+   "rows": [
+    [
+     "Yesterday",
+     "Lecture 20: Signals at the membrane",
+     "47 min",
+     "No captions yet"
+    ],
+    [
+     "Tue 22 Dec",
+     "Lecture 19: Membrane transport",
+     "50 min",
+     "Read the notes"
+    ],
+    [
+     "Sun 20 Dec",
+     "Lecture 18: A tour of the cell",
+     "51 min",
+     "Make notes"
+    ],
+    [
+     "Thu 17 Dec",
+     "Lecture 17: Proteins",
+     "52 min",
+     "Make notes"
+    ],
+    [
+     "Tue 15 Dec",
+     "Lecture 16: Lipids",
+     "51 min",
+     "Make notes"
+    ]
+   ],
+   "more": [
+    "3 earlier lectures"
+   ],
+   "card": [],
+   "news": [],
+   "say": "",
+   "cut": false,
+   "errors": [],
+   "wide": false,
+   "size": [
+    1828,
+    956
+   ]
+  },
+  "home": {
+   "route": "home",
+   "title": "1 thing needs you.This week: 2 to hand in, 1 exam, 1 overdue.",
+   "heads": [],
+   "top": [],
+   "rows": [],
+   "more": [],
+   "card": [],
+   "news": [
+    [
+     "Lecture 21: Cell signalling was recorded",
+     "BIO 201 · Panopto · no captions yet · seen today 14:49"
+    ]
+   ],
+   "say": "1 thing needs you.This week: 2 to hand in, 1 exam, 1 overdue.",
+   "cut": false,
+   "errors": [],
+   "wide": false,
+   "size": [
+    1828,
+    956
+   ]
+  },
+  "sizes 1100x760": {
+   "route": "coursework",
+   "title": "Introductory Biology",
+   "heads": [
+    "Lectures",
+    "How the grade is made up",
+    "What this course uses",
+    "Syllabus",
+    "All its work",
+    "Materials"
+   ],
+   "top": [
+    "9 lectures from Panopto. Noir uses them when it answers your questions and writes your drafts.Stop reading them"
+   ],
+   "rows": [
+    [
+     "Today",
+     "Lecture 21: Cell signalling",
+     "49 min",
+     "No captions yet"
+    ],
+    [
+     "Yesterday",
+     "Lecture 20: Signals at the membrane",
+     "47 min",
+     "No captions yet"
+    ],
+    [
+     "Tue 22 Dec",
+     "Lecture 19: Membrane transport",
+     "50 min",
+     "Read the notes"
+    ],
+    [
+     "Sun 20 Dec",
+     "Lecture 18: A tour of the cell",
+     "51 min",
+     "Make notes"
+    ],
+    [
+     "Thu 17 Dec",
+     "Lecture 17: Proteins",
+     "52 min",
+     "Make notes"
+    ]
+   ],
+   "more": [
+    "4 earlier lectures"
+   ],
+   "card": [],
+   "news": [],
+   "say": "",
+   "cut": false,
+   "errors": [],
+   "wide": false,
+   "size": [
+    1086,
+    723
+   ]
+  },
+  "sizes 720x640": {
+   "route": "coursework",
+   "title": "Introductory Biology",
+   "heads": [
+    "Lectures",
+    "How the grade is made up",
+    "What this course uses",
+    "Syllabus",
+    "All its work",
+    "Materials"
+   ],
+   "top": [
+    "9 lectures from Panopto. Noir uses them when it answers your questions and writes your drafts.Stop reading them"
+   ],
+   "rows": [
+    [
+     "Today",
+     "Lecture 21: Cell signalling",
+     "49 min",
+     "No captions yet"
+    ],
+    [
+     "Yesterday",
+     "Lecture 20: Signals at the membrane",
+     "47 min",
+     "No captions yet"
+    ],
+    [
+     "Tue 22 Dec",
+     "Lecture 19: Membrane transport",
+     "50 min",
+     "Read the notes"
+    ],
+    [
+     "Sun 20 Dec",
+     "Lecture 18: A tour of the cell",
+     "51 min",
+     "Make notes"
+    ],
+    [
+     "Thu 17 Dec",
+     "Lecture 17: Proteins",
+     "52 min",
+     "Make notes"
+    ]
+   ],
+   "more": [
+    "4 earlier lectures"
+   ],
+   "card": [],
+   "news": [],
+   "say": "",
+   "cut": false,
+   "errors": [],
+   "wide": false,
+   "size": [
+    706,
+    603
+   ]
+  }
+ },
+ "answers": {
+  "the notes": {
+   "state": "review",
+   "text": "### Lecture 19: Membrane Transport Notes\n\n**Topic: Passive Transport (Simple and Facilitated Diffusion)**\n*   **Definition:** Movement of substances down their concentration gradient without energy expenditure.\n*   **Simple Diffusion:**\n    *   Applies to small, uncharged molecules (e.g., oxygen, carbon dioxide).\n    *   Occurs directly through the lipid layer.\n    *   Requires no protein channels and no energy.\n*   **Facilitated Diffusion:**\n    *   Applies to ions (e.g., sodium, potassium) or polar molecules that cannot cross the oily membrane on their own.\n    *   Moves down the concentration gradient through specific proteins.\n    *   Requires no energy.\n*   **Aquaporins:**\n    *   Protein channels specifically for water transport.\n    *   Capacity: ~3 billion water molecules per second per channel.\n\n**Topic: Active Transport**\n*   **Definition:** Movement of substances against their concentration gradient; always requires energy (ATP).\n*   **Primary Active Transport (Sodium-Potassium Pump):**\n    *   **Mechanism:** Moves ions using direct ATP hydrolysis.\n    *   **Stoichiometry per cycle:** 3 Na⁺ out, 2 K⁺ in.\n    *   **Energy Cost:** 1 molecule of ATP per turn.\n    *   **Electrical Effect:** Creates a net loss of positive charge inside the cell (contributes to the negative resting membrane potential).\n    *   **Resting Potential:** Approximately -70 mV in nerve cells.\n    *   **Metabolic Cost:**\n        *   General cells: ~25% of total ATP usage.\n        *   Nerve cells: Up to ~66% (two-thirds) of total ATP usage.\n*   **Secondary Active Transport:**\n    *   **Mechanism:** Uses the electrochemical gradient established by the Na⁺/K⁺ pump to transport other substances (e.g., glucose).\n    *   **Example:** Glucose uptake in the gut requires 2 Na⁺ ions per glucose molecule.\n    *   **Application:** Basis for electrolyte and sugar content in rehydration drinks.\n\n**Topic: Bulk Transport**\n*   **Endocytosis:** Process where the cell folds its membrane around large molecules or particles too big to pass through channels.\n\n---\n\n### Exams, Assignments, Deadlines, and Reading\n\n*   **Quiz 7:**\n    *   **Date:** Next Tuesday.\n    *   **Coverage:** Lectures 17–19.\n*   **Reading Assignment:**\n    *   **Book:** Chapter 7.\n    *   **Sections:** 1–4.\n    *   **Deadline:** Friday.\n*   **Office Hours:**\n    *   **Days/Times:** This week, Wednesday at 3:00 PM.\n    *   **Location:** Room 214.",
+   "seconds": 10.8,
+   "sources": [],
+   "error": ""
+  },
+  "the question": {
+   "state": "done",
+   "text": "Nothing in the answer could be traced to 6 of the 7 sources it was shown: 2026-12-09 Lecture 13 Osmosis.srt, 2026-12-11 Lecture 14 Diffusion.srt, 2026-12-13 Lecture 15 Cell walls.srt, 2026-12-15 Lecture 16 Lipids.srt, 2026-12-17 Lecture 17 Proteins.srt and 1 more. That is a check of shared words and figures, so it may only mean they were put in other words.\n\nThe pump moves 3 sodium ions out with each turn, and it costs 1 molecule of ATP.",
+   "seconds": 0.9,
+   "sources": [
+    {
+     "path": "Lectures · Panopto: 2026-12-22 Lecture 19 Membrane transport.srt",
+     "quote": "Each turn of the pump moves 3 sodium ions out and 2 potassium ions in, and it spends 1 molecule of ATP.",
+     "open": "<home>\\NoirAgents\\fetched\\panopto\\BIO 201\\2026-12-22 Lecture 19 Membrane transport.srt",
+     "excerpt": "no energy spent.\nActive transport means going against the gradient, and that always costs energy.\nThe one you must know is the sodium potassium pump.\nEach turn of the pump moves 3 sodium ions out and 2 potassium ions in, and it spends 1 molecule of ATP.\nSo with every turn the inside loses one positive charge, which is why the inside of the cell is negative.\nIn a resting nerve cell that comes to about minus 70 millivolts.\nA cell spends roughly a quarter of its ATP on this one pump, and a nerve cell up to two thirds.\nNow a worked example, because this comes up on the quiz.\nSay a pump turns 100 times a second, how many sodium ions leave in a minute?\nIt is 100 turns times 3 ions, that is 300 a second, times 60 seconds, so 18,000 sodium ions.\nSecondary active transport uses the sodium gradient the pump has built to bring in something else, like glucose."
+    }
+   ],
+   "error": ""
+  }
+ },
+ "seconds until the courses' folders were found and their captions here": 0.3,
+ "asked of the place": {
+  "in all": 45,
+  "searches": [
+   "BIO 201",
+   "MATH 240",
+   "ENGL 110",
+   "college writing",
+   "CHEM 238",
+   "organic chemistry",
+   "MATH 240",
+   "calculus ii"
+  ],
+  "lectures' captions": 8
+ },
+ "ran to its end": true,
+ "every check holds": true
+}

@@ -1,0 +1,124 @@
+/* Noir check's little window. Plain and dark, like Noir's own; colour only says whether a thing answered. */
+
+:root {
+  color-scheme: dark;
+  --bg: #111315;
+  --panel: #191c1f;
+  --line: #2a2e33;
+  --text: #e7e9ea;
+  --quiet: #9aa1a8;
+  --yes: #6fcf97;
+  --no: #f2b866;
+  --accent: #b9a7ff;
+}
+
+* { box-sizing: border-box; }
+
+/* A rule that shows a thing would otherwise win over the hidden attribute. */
+[hidden] { display: none !important; }
+
+body {
+  margin: 0;
+  width: 380px;
+  max-width: 100%;
+  background: var(--bg);
+  color: var(--text);
+  font: 13px/1.45 "Segoe UI", system-ui, -apple-system, sans-serif;
+}
+
+main { padding: 14px 16px 16px; }
+
+h1 {
+  margin: 0 0 10px;
+  font-size: 14px;
+  font-weight: 600;
+  letter-spacing: 0.02em;
+}
+
+p { margin: 10px 0; }
+
+ul {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.told li {
+  padding: 6px 0 6px 14px;
+  border-left: 2px solid var(--line);
+  margin-bottom: 6px;
+}
+
+.weigh {
+  padding: 8px 10px;
+  background: var(--panel);
+  border: 1px solid var(--line);
+  border-radius: 6px;
+  color: var(--quiet);
+}
+
+#lines li {
+  position: relative;
+  padding: 4px 0 4px 20px;
+  border-bottom: 1px solid var(--line);
+}
+
+#lines li:last-child { border-bottom: 0; }
+
+#lines li::before {
+  position: absolute;
+  left: 2px;
+  content: "\00b7";
+  color: var(--quiet);
+}
+
+#lines li.yes::before { content: "\2713"; color: var(--yes); }
+#lines li.no::before { content: "\00d7"; color: var(--no); }
+
+.row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-top: 12px;
+}
+
+button {
+  padding: 7px 12px;
+  border: 1px solid var(--line);
+  border-radius: 6px;
+  background: var(--panel);
+  color: var(--text);
+  font: inherit;
+  cursor: pointer;
+}
+
+button:hover:not(:disabled) { border-color: var(--quiet); }
+button:disabled { opacity: 0.5; cursor: default; }
+button.primary { background: var(--accent); border-color: var(--accent); color: #15131f; font-weight: 600; }
+button.quiet { background: transparent; color: var(--quiet); }
+
+#elsewhere button { display: block; margin-top: 8px; }
+
+.small, #elsewhere { color: var(--quiet); font-size: 12px; }
+
+#trouble {
+  padding: 8px 10px;
+  border: 1px solid var(--no);
+  border-radius: 6px;
+}
+
+details { margin-top: 12px; color: var(--quiet); }
+summary { cursor: pointer; }
+
+pre {
+  max-height: 220px;
+  overflow: auto;
+  margin: 8px 0 0;
+  padding: 8px;
+  background: var(--panel);
+  border: 1px solid var(--line);
+  border-radius: 6px;
+  font: 11px/1.4 "Cascadia Mono", Consolas, monospace;
+  white-space: pre-wrap;
+  word-break: break-word;
+}

@@ -98,17 +98,18 @@ window.noir.models = (() => {
     // Under the choice: what it means for what leaves this computer.
     if (!store.isPlan(key)) {
       const some = plans().some(usable);
-      return some || !told || told.practice ? "Nothing leaves this computer." : "Nothing leaves this computer. To run an agent on a plan you already pay for, switch the plan on under Connections.";
+      const stays = existing && !existing.capabilities.includes("web") ? "Nothing leaves this computer." : "Nothing leaves this computer but the words of a web search, where it makes one.";
+      return some || !told || told.practice ? stays : `${stays} To run an agent on a plan you already pay for, switch the plan on under Connections.`;
     }
     const why = whyNot(key);
     if (why) return `${why} Its tasks won't start until that is put right, or until it is set to this computer. Nothing is run on another model instead.`;
     const who = on(key, existing) || {};
-    return `Choosing this is your yes for every task of this agent: the task and what goes with it are sent to ${who.company} through ${who.plan}, with no question each time. Searching, reading pages and checking stay on this computer.`;
+    return `Choosing this is your yes for every task of this agent: the task and what goes with it are sent to ${who.company} through ${who.plan}, with no question each time. Searching and reading pages are done on this computer; for a web search, the notes made of those pages go with the task.`;
   }
 
   function leaves(agent) {
     const now = store.runsOn(agent);
-    return now.plan ? `The task and what goes with it${now.company ? `, to ${now.company}` : ""}${now.through ? ` through ${now.through}` : ""}` : "Nothing";
+    return now.plan ? `The task and what goes with it${now.company ? `, to ${now.company}` : ""}${now.through ? ` through ${now.through}` : ""}` : agent.capabilities.includes("web") ? "The words of a web search" : "Nothing";
   }
 
   // ------------------------------------------------------------ on the Connections page
@@ -120,7 +121,7 @@ window.noir.models = (() => {
     const users = names((one) => !store.runsOn(one).plan);
     return el("div", "panel settings conn", el("div", "panel-head", el("h2", "", "This computer"), el("span", `status ${runtime.connected ? "go" : "wait"}`, runtime.connected ? "Ready" : "Not ready")),
       el("p", "part-quiet", "The built-in model. It also makes every search, reads every page and checks every task, whatever an agent runs on."),
-      fact("Leaves this computer", "Nothing"), fact("Used by", users.length ? users.join(", ") : "No agent"),
+      fact("Leaves this computer", "Nothing but the words of a web search"), fact("Used by", users.length ? users.join(", ") : "No agent"),
       runtime.connected ? null : el("p", "part-quiet bad", runtime.why));
   }
 

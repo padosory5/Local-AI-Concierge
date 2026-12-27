@@ -1,0 +1,40 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><title>Still</title>
+<link rel="stylesheet" href="../../../concierge/ui/workspace/web/noir.css">
+<style>
+*, *::before, *::after { animation: none !important; transition: none !important; }
+.lec { display: grid; grid-template-columns: 96px minmax(0, 1fr) 64px 170px; gap: 14px; align-items: center; padding: 11px 0; border-bottom: 1px solid var(--hair); }
+.lec-when, .lec-long { color: var(--text-3); font-size: 13px; }
+.lec-what { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; font-size: 14.5px; }
+.lec-do { display: flex; justify-content: flex-end; color: var(--text-3); font-size: 13px; }
+.lec-top { display: flex; align-items: baseline; justify-content: space-between; gap: 16px; }
+</style></head><body>
+<aside id="sidebar"></aside><main id="content"></main>
+<div id="layer" hidden></div><div id="toast" hidden></div><div id="ghost" hidden></div>
+<script src="../../../concierge/ui/workspace/web/parts.js"></script><script src="../../../concierge/ui/workspace/web/cast.js"></script><script src="../../../concierge/ui/workspace/web/store.js"></script><script src="../../../concierge/ui/workspace/web/reading.js"></script><script src="../../../concierge/ui/workspace/web/due.js"></script><script src="../../../concierge/ui/workspace/web/kit.js"></script><script src="shared.js"></script>
+<script>
+side("coursework");
+const fold = (name, says, grade, open, rows = []) => [el("div", "cw-course-head", el("div", "cw-course-row", el("button", "cw-fold cw-course-fold", icon(open ? "down" : "right", 12), el("span", "cw-course", name)), el("span", "cw-grade", grade)),
+  el("div", "cw-course-line", el("span", "cw-course-says", says), el("span", `btn-link cw-about${open ? " on" : ""}`, "About"))), ...(rows.length ? [el("div", "cw-course-body", ...rows)] : [])];
+const row = (name, when) => el("button", "cw-row", el("span", "cw-name", el("span", "cw-title", name), el("span", "cw-when", when)));
+const lecture = (when, what, long, act) => el("div", "lec", el("span", "lec-when", when), el("span", "lec-what", what), el("span", "lec-long", long), el("span", "lec-do", act));
+document.getElementById("content").append(el("div", "page coursework",
+  el("header", "page-head", el("div", "page-title", el("h1", "", "Assignments")), el("div", "cw-source", el("span", "due-source", "Canvas, Gradescope, Panopto \u00b7 read 14:05"))),
+  el("div", "cw",
+    el("div", "cw-list", el("div", "cw-filters", ...["All", "To hand in", "Exams", "Grades"].map((one, at) => el("button", `cw-chip${at ? "" : " on"}`, one))),
+      ...fold("BIO 201", "3 to do \u00b7 next tomorrow 17:00", "91.4% A-", true, [el("button", "cw-fold cw-group todo", icon("down", 12), el("span", "cw-group-name", "To do"), el("span", "cw-group-n", "3")), row("Pre-lab questions 4", "Tomorrow 17:00"), row("Lab report 4", "Mon 23:59"), row("Quiz 6", "Tue 14:00")]),
+      ...fold("ENGL 110", "1 to do \u00b7 next Sun 23:59", "88.0% B+", false), ...fold("MATH 240", "2 to do \u00b7 next Wed 23:59", "92.7%", false)),
+    el("div", "cw-detail cw-course-page",
+      el("div", "cw-top", el("div", "cw-top-what", el("h2", "", "Introductory Biology"), el("div", "due-sub", el("span", "cw-crumb", "BIO 201 \u00b7 Winter 2027 \u00b7 Canvas")), el("div", "cw-scored", el("span", "", "Your grade so far"), el("b", "", "91.4% A-")))),
+      el("div", "cw-acts", button("btn small", "Open in Canvas", () => {}), button("btn small", "Open BIO 201", () => {})),
+      el("div", "cw-main",
+        el("div", "cw-head", "Lectures"),
+        el("div", "lec-top", el("p", "part-quiet", "20 lectures from Panopto. Noir uses them when it answers your questions and writes your drafts."), button("btn small", "Stop reading them", () => {})),
+        lecture("Today", "Lecture 20: Membrane transport II", "50 min", "No captions yet"),
+        lecture("Wed 17 Feb", "Lecture 19: Membrane transport I", "49 min", button("btn small", "Make notes", () => {})),
+        lecture("Mon 15 Feb", "Lecture 18: Osmosis and water potential", "50 min", button("btn small", "Make notes", () => {})),
+        lecture("Fri 12 Feb", "Lecture 17: The cell membrane", "51 min", button("btn small", "Read the notes", () => {})),
+        lecture("Wed 10 Feb", "Lecture 16: Enzymes II", "48 min", button("btn small", "Read the notes", () => {})),
+        el("button", "cw-fold", icon("right", 12), el("span", "cw-group-name", "15 earlier lectures")),
+        el("div", "cw-head", "How the grade is made up"),
+        el("p", "part-quiet", "Labs 30% \u00b7 Quizzes 20% \u00b7 Exams 50%, by the syllabus."))))));
+</script></body></html>

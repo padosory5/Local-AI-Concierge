@@ -1,0 +1,1410 @@
+{
+ "pictures": {
+  "1a-the-line-first.png": {
+   "drawn by the window": true,
+   "size": [
+    1800,
+    1125
+   ],
+   "share in the page's own colours": 0.3,
+   "kept": true
+  },
+  "1-before.png": {
+   "drawn by the window": true,
+   "size": [
+    1800,
+    1125
+   ],
+   "share in the page's own colours": 0.25,
+   "kept": true
+  },
+  "3-paste.png": {
+   "drawn by the window": true,
+   "size": [
+    1800,
+    1125
+   ],
+   "share in the page's own colours": 0.18,
+   "kept": true
+  },
+  "2a-the-helper-first.png": {
+   "drawn by the window": true,
+   "size": [
+    1800,
+    1125
+   ],
+   "share in the page's own colours": 0.17,
+   "kept": true
+  },
+  "9-formulas-in-the-draft.png": {
+   "drawn by the window": true,
+   "size": [
+    1800,
+    1125
+   ],
+   "share in the page's own colours": 0.91,
+   "kept": true
+  },
+  "4-as-a-file.png": {
+   "drawn by the window": true,
+   "size": [
+    1800,
+    1125
+   ],
+   "share in the page's own colours": 0.24,
+   "kept": true
+  },
+  "4b-whole.png": {
+   "drawn by the window": true,
+   "size": [
+    1800,
+    1125
+   ],
+   "share in the page's own colours": 0.19,
+   "kept": true
+  },
+  "4c-left-to-do.png": {
+   "drawn by the window": true,
+   "size": [
+    1800,
+    1125
+   ],
+   "share in the page's own colours": 0.18,
+   "kept": true
+  },
+  "5-after.png": {
+   "drawn by the window": true,
+   "size": [
+    1800,
+    1125
+   ],
+   "share in the page's own colours": 0.84,
+   "kept": true
+  },
+  "6-smaller.png": {
+   "drawn by the window": true,
+   "size": [
+    1375,
+    950
+   ],
+   "share in the page's own colours": 0.28,
+   "kept": true
+  },
+  "7-smallest.png": {
+   "drawn by the window": true,
+   "size": [
+    800,
+    875
+   ],
+   "share in the page's own colours": 0.38,
+   "kept": true
+  },
+  "8-settings.png": {
+   "drawn by the window": true,
+   "size": [
+    1800,
+    1125
+   ],
+   "share in the page's own colours": 0.91,
+   "kept": true
+  }
+ },
+ "checks": {
+  "This window's own browser can copy text with its formatting": {
+   "holds": true,
+   "seen": {
+    "item": true,
+    "html": true,
+    "secure": true
+   }
+  },
+  "A checked draft has Hand it in": {
+   "holds": true,
+   "seen": [
+    "You checked this draft. Handing it in is yours to do: Noir opens the page with it ready. Hand it in"
+   ]
+  },
+  "What the course wants said comes first, and holds the button": {
+   "holds": true,
+   "seen": [
+    "URBS 205 wants you to say how you used AI I say it elsewhere Add it"
+   ]
+  },
+  "The sheet says how it stands, shows all that goes, and fits the window": {
+   "holds": true,
+   "seen": {
+    "title": "Hand in Site note 2",
+    "facts": [
+     "Canvas takes it until tomorrow 23:59, as many times as you like. Nothing is handed in yet."
+    ],
+    "bold": [
+     "tomorrow 23:59"
+    ],
+    "paper": [
+     "At 23:30 on a Tuesday about 40 people were still in the main library, most of them alone with a laptop. Two told me home isn't quiet. The night bus stops outside, and that is why they can stay.",
+     "I used Claude Sonnet 5.5, through Noir, for a first draft of this. I kept its wording."
+    ],
+    "goods": [
+     "It's version 2, the one you checked. None of Noir's own notes are in it.",
+     "It says how you used AI, as URBS 205 asks."
+    ],
+    "ways": [
+     [
+      "Typed into the page",
+      "true"
+     ],
+     [
+      "As a PDF",
+      "false"
+     ],
+     [
+      "A file of my own",
+      "false"
+     ]
+    ],
+    "holds": [],
+    "pages": [],
+    "leaves": [],
+    "says": [
+     "Your browser opens on the page, and this is copied, ready to paste. It's handed in only when you press Submit."
+    ],
+    "steps": [],
+    "offer": [],
+    "told": [],
+    "text": [],
+    "note": "Noir asked Canvas just now.",
+    "foot": [
+     [
+      "Not now",
+      false
+     ],
+     [
+      "Open the hand-in page",
+      false
+     ]
+    ],
+    "inside": true,
+    "wide": false
+   }
+  },
+  "The page is opened, the answer is copied with its formatting, and three steps are left": {
+   "holds": true,
+   "seen": {
+    "opened": [
+     "https://canvas.practice.example/courses/2/assignments/24#submit",
+     "https://www.gradescope.com/courses/101"
+    ],
+    "copied": {
+     "text/html": "<p>At 23:30 on a Tuesday about 40 people were still in the main library, most of them alone with a laptop. Two told me home isn't quiet.</p><p>The night bus stops outside, and that is why they can stay.</p><p>I used Claude Sonnet 5.5, through Noir, for a first draft of this. I kept its wording.</p>",
+     "text/plain": "At 23:30 on a Tuesday about 40 people were still in the main library, most of them alone with a laptop. Two told me home isn't quiet.\n\nThe night bus stops outside, and that is why they can stay.\n\nI used Claude Sonnet 5.5, through Noir, for a first draft of this. I kept its wording."
+    },
+    "sheet": {
+     "title": "Your answer is copied",
+     "facts": [],
+     "bold": [],
+     "paper": [],
+     "goods": [],
+     "ways": [],
+     "holds": [],
+     "pages": [],
+     "leaves": [],
+     "says": [],
+     "steps": [
+      "1 Press Start Assignment or Text Entry if the page shows it.",
+      "2 Click in the box and press Ctrl V.",
+      "3 Read it, then press Submit."
+     ],
+     "offer": [
+      "Want step 2 done for you? Noir's helper for your browser can put the answer in the box. You set it up once. It can't press Submit. Show me how"
+     ],
+     "told": [],
+     "text": [
+      "The hand-in page for Site note 2 is open in your browser. Three things are left, all of them yours:"
+     ],
+     "note": "Noir looks at Canvas again soon, and tells you when it's there.",
+     "foot": [
+      [
+       "Done",
+       false
+      ]
+     ],
+     "inside": true,
+     "wide": false
+    }
+   }
+  },
+  "The helper is off until they agree to what it says it does": {
+   "holds": true,
+   "seen": {
+    "title": "Put my answer in the page for me",
+    "facts": [],
+    "bold": [],
+    "paper": [],
+    "goods": [],
+    "ways": [],
+    "holds": [],
+    "pages": [],
+    "leaves": [],
+    "says": [],
+    "steps": [],
+    "offer": [],
+    "told": [
+     "When you press Open the hand-in page, Noir's helper opens it in your browser and puts your answer in the box, once.",
+     "Only where everything matches: the same assignment, you signed in, and an empty box. Otherwise it touches nothing, and your answer is copied as it is now.",
+     "It can't press Submit. That is always you.",
+     "This is more than reading. Canvas may save what is in the box as a draft right away. It isn't handed in, but it is at your school.",
+     "Quizzes, exams, timed work, discussions and other sites are never filled."
+    ],
+    "text": [],
+    "note": "",
+    "foot": [
+     [
+      "Not now",
+      false
+     ],
+     [
+      "Switch it on",
+      true
+     ]
+    ],
+    "inside": true,
+    "wide": false
+   }
+  },
+  "The draft's formulas are drawn, and no code of theirs shows": {
+   "holds": true,
+   "seen": [
+    [
+     0,
+     false
+    ],
+    [
+     2,
+     false
+    ],
+    [
+     1,
+     false
+    ]
+   ]
+  },
+  "As a file its real pages are shown, and the question nobody answered holds it": {
+   "holds": true,
+   "seen": [
+    [
+     "The PDF Noir makes",
+     "true"
+    ],
+    [
+     "A file of my own",
+     "false"
+    ]
+   ]
+  },
+  "Each question is on a page of its own, and question 4 is seen to be missing": {
+   "holds": true,
+   "seen": {
+    "title": "Hand in Problem set 2",
+    "facts": [
+     "It's due tomorrow 23:59. Nothing is handed in yet."
+    ],
+    "bold": [
+     "tomorrow 23:59"
+    ],
+    "paper": [],
+    "goods": [
+     "It's version 1, the one you checked. None of Noir's own notes are in it."
+    ],
+    "ways": [
+     [
+      "The PDF Noir makes",
+      "true"
+     ],
+     [
+      "A file of my own",
+      "false"
+     ]
+    ],
+    "holds": [
+     "Question 4 needs something from you: your Lab 3 reading Leave it out Write it"
+    ],
+    "pages": [
+     "Page 1",
+     "Page 2",
+     "Page 3",
+     "Not written yet"
+    ],
+    "leaves": [
+     [
+      1224,
+      "Page 1, Question 1"
+     ],
+     [
+      1224,
+      "Page 2, Question 2"
+     ],
+     [
+      1224,
+      "Page 3, Question 3"
+     ]
+    ],
+    "says": [
+     "Gradescope will ask which page each question is on, so each one starts a new page. For handwriting, plots or code, use a file of your own. Your browser opens on the page, and the folder with your file opens beside it. It's handed in only when you press Submit."
+    ],
+    "steps": [],
+    "offer": [],
+    "told": [],
+    "text": [],
+    "note": "Question 4 first.",
+    "foot": [
+     [
+      "Not now",
+      false
+     ],
+     [
+      "Open Gradescope",
+      true
+     ]
+    ],
+    "inside": true,
+    "wide": false
+   }
+  },
+  "Written, the PDF is made again with it and the button is free": {
+   "holds": true,
+   "seen": {
+    "title": "Hand in Problem set 2",
+    "facts": [
+     "It's due tomorrow 23:59. Nothing is handed in yet."
+    ],
+    "bold": [
+     "tomorrow 23:59"
+    ],
+    "paper": [],
+    "goods": [
+     "It's version 2, the one you checked. None of Noir's own notes are in it."
+    ],
+    "ways": [
+     [
+      "The PDF Noir makes",
+      "true"
+     ],
+     [
+      "A file of my own",
+      "false"
+     ]
+    ],
+    "holds": [],
+    "pages": [
+     "Page 1",
+     "Page 2",
+     "Page 3",
+     "Page 4"
+    ],
+    "leaves": [
+     [
+      1224,
+      "Page 1, Question 1"
+     ],
+     [
+      1224,
+      "Page 2, Question 2"
+     ],
+     [
+      1224,
+      "Page 3, Question 3"
+     ],
+     [
+      1224,
+      "Page 4, Question 4"
+     ]
+    ],
+    "says": [
+     "Gradescope will ask which page each question is on, so each one starts a new page. For handwriting, plots or code, use a file of your own. Your browser opens on the page, and the folder with your file opens beside it. It's handed in only when you press Submit."
+    ],
+    "steps": [],
+    "offer": [],
+    "told": [],
+    "text": [],
+    "note": "Noir asked Gradescope just now.",
+    "foot": [
+     [
+      "Not now",
+      false
+     ],
+     [
+      "Open Gradescope",
+      false
+     ]
+    ],
+    "inside": true,
+    "wide": false
+   }
+  },
+  "The file is a real PDF in Noir's own folder, its place is copied, and its folder is the one shown": {
+   "holds": true,
+   "seen": [
+    "(a temporary folder)\\NoirAgents\\hand in\\CIVE 310\\version 2\\Problem set 2.pdf",
+    [
+     "Problem set 2\r\nCIVE 310\r\nQuestion 1\r\nEqualising storage covers the hours when demand is higher than what the plant sends.",
+     "Question 2\r\nPeak-day demand:\r\nEqualising storage is 22% of it: m³.\r\n1.5 × 15,000 = 22,500 m3\r\n0.22 × 22,500 = 4,950",
+     "Question 3\r\nTheir tank is too big by 5,940 − 4,950 = 990 m³.",
+     "Question 4\r\nMy tank took 6 minutes 20 seconds to empty."
+    ]
+   ]
+  },
+  "The steps say which page each question is on": {
+   "holds": true,
+   "seen": [
+    "1 Press Problem set 2 in the list there, and choose to hand in a PDF.",
+    "2 When it asks for a file, press Ctrl V and then Enter. Or drag the file in from the folder Noir opened.",
+    "3 Say which page each question is on: Question 1 on page 1, Question 2 on page 2, Question 3 on page 3, Question 4 on page 4.",
+    "4 Press Submit. It's handed in only then."
+   ]
+  },
+  "Home says what arrived, and what was opened and never handed in": {
+   "holds": true,
+   "seen": {
+    "news": [
+     "Canvas has Site note 2 Handed in today 19:27 · version 2 · URBS 205"
+    ],
+    "needs": [
+     "Problem set 2 isn't handed in yet You opened its page today 19:16, and Gradescope still has nothing from you. It is due tomorrow 23:59. Leave it Open it again"
+    ],
+    "head": "1 thing needs you. This week: 2 to hand in."
+   }
+  },
+  "By the clock it is one notice, and the row says it is handed in": {
+   "holds": true,
+   "seen": [
+    {
+     "title": "Canvas has Site note 2",
+     "text": "Handed in today 19:27.",
+     "open": "canvas:assignment:24"
+    }
+   ]
+  },
+  "The assignment says so too": {
+   "holds": true,
+   "seen": [
+    "Canvas has it. Handed in today 19:27, version 2. Hand it in again"
+   ]
+  },
+  "Open it again leads back to its sheet": {
+   "holds": true
+  },
+  "The sheet fits at 1100 by 760": {
+   "holds": true,
+   "seen": [
+    [
+     1086,
+     723
+    ],
+    true,
+    false,
+    false
+   ]
+  },
+  "The sheet fits at 640 by 700": {
+   "holds": true,
+   "seen": [
+    [
+     626,
+     663
+    ],
+    true,
+    false,
+    false
+   ]
+  },
+  "Settings has the switch, off": {
+   "holds": true,
+   "seen": [
+    "Handing in Put my answer in the page for me Off: your answer is copied, and you paste it. It never presses Submit either way."
+   ]
+  },
+  "No error on the page, nothing opened in a real browser, and no plan or model used but the made-up one": {
+   "holds": true,
+   "seen": [
+    [],
+    []
+   ]
+  }
+ },
+ "seen": {
+  "the note, checked": {
+   "route": "coursework",
+   "head": "",
+   "needs": [],
+   "news": [],
+   "done": [
+    "You checked this draft. Handing it in is yours to do: Noir opens the page with it ready. Hand it in"
+   ],
+   "due": [],
+   "sheet": null,
+   "set": [],
+   "copied": [],
+   "errors": [],
+   "wide": false,
+   "size": [
+    1426,
+    863
+   ]
+  },
+  "the sheet, before the line on AI": {
+   "route": "coursework",
+   "head": "",
+   "needs": [],
+   "news": [],
+   "done": [
+    "You checked this draft. Handing it in is yours to do: Noir opens the page with it ready. Hand it in"
+   ],
+   "due": [],
+   "sheet": {
+    "title": "Hand in Site note 2",
+    "facts": [
+     "Canvas takes it until tomorrow 23:59, as many times as you like. Nothing is handed in yet."
+    ],
+    "bold": [
+     "tomorrow 23:59"
+    ],
+    "paper": [
+     "At 23:30 on a Tuesday about 40 people were still in the main library, most of them alone with a laptop. Two told me home isn't quiet. The night bus stops outside, and that is why they can stay."
+    ],
+    "goods": [
+     "It's version 1, the one you checked. None of Noir's own notes are in it."
+    ],
+    "ways": [
+     [
+      "Typed into the page",
+      "true"
+     ],
+     [
+      "As a PDF",
+      "false"
+     ],
+     [
+      "A file of my own",
+      "false"
+     ]
+    ],
+    "holds": [
+     "URBS 205 wants you to say how you used AI I say it elsewhere Add it"
+    ],
+    "pages": [],
+    "leaves": [],
+    "says": [
+     "Your browser opens on the page, and this is copied, ready to paste. It's handed in only when you press Submit."
+    ],
+    "steps": [],
+    "offer": [],
+    "told": [],
+    "text": [],
+    "note": "The line on AI first.",
+    "foot": [
+     [
+      "Not now",
+      false
+     ],
+     [
+      "Open the hand-in page",
+      true
+     ]
+    ],
+    "inside": true,
+    "wide": false
+   },
+   "set": [],
+   "copied": [],
+   "errors": [],
+   "wide": false,
+   "size": [
+    1426,
+    863
+   ]
+  },
+  "the sheet": {
+   "route": "coursework",
+   "head": "",
+   "needs": [],
+   "news": [],
+   "done": [
+    "You checked this draft. Handing it in is yours to do: Noir opens the page with it ready. Hand it in"
+   ],
+   "due": [],
+   "sheet": {
+    "title": "Hand in Site note 2",
+    "facts": [
+     "Canvas takes it until tomorrow 23:59, as many times as you like. Nothing is handed in yet."
+    ],
+    "bold": [
+     "tomorrow 23:59"
+    ],
+    "paper": [
+     "At 23:30 on a Tuesday about 40 people were still in the main library, most of them alone with a laptop. Two told me home isn't quiet. The night bus stops outside, and that is why they can stay.",
+     "I used Claude Sonnet 5.5, through Noir, for a first draft of this. I kept its wording."
+    ],
+    "goods": [
+     "It's version 2, the one you checked. None of Noir's own notes are in it.",
+     "It says how you used AI, as URBS 205 asks."
+    ],
+    "ways": [
+     [
+      "Typed into the page",
+      "true"
+     ],
+     [
+      "As a PDF",
+      "false"
+     ],
+     [
+      "A file of my own",
+      "false"
+     ]
+    ],
+    "holds": [],
+    "pages": [],
+    "leaves": [],
+    "says": [
+     "Your browser opens on the page, and this is copied, ready to paste. It's handed in only when you press Submit."
+    ],
+    "steps": [],
+    "offer": [],
+    "told": [],
+    "text": [],
+    "note": "Noir asked Canvas just now.",
+    "foot": [
+     [
+      "Not now",
+      false
+     ],
+     [
+      "Open the hand-in page",
+      false
+     ]
+    ],
+    "inside": true,
+    "wide": false
+   },
+   "set": [],
+   "copied": [],
+   "errors": [],
+   "wide": false,
+   "size": [
+    1426,
+    863
+   ]
+  },
+  "after the press": {
+   "route": "coursework",
+   "head": "",
+   "needs": [],
+   "news": [],
+   "done": [
+    "You opened its page. Noir says so here when Canvas has it. Open it again"
+   ],
+   "due": [],
+   "sheet": {
+    "title": "Your answer is copied",
+    "facts": [],
+    "bold": [],
+    "paper": [],
+    "goods": [],
+    "ways": [],
+    "holds": [],
+    "pages": [],
+    "leaves": [],
+    "says": [],
+    "steps": [
+     "1 Press Start Assignment or Text Entry if the page shows it.",
+     "2 Click in the box and press Ctrl V.",
+     "3 Read it, then press Submit."
+    ],
+    "offer": [
+     "Want step 2 done for you? Noir's helper for your browser can put the answer in the box. You set it up once. It can't press Submit. Show me how"
+    ],
+    "told": [],
+    "text": [
+     "The hand-in page for Site note 2 is open in your browser. Three things are left, all of them yours:"
+    ],
+    "note": "Noir looks at Canvas again soon, and tells you when it's there.",
+    "foot": [
+     [
+      "Done",
+      false
+     ]
+    ],
+    "inside": true,
+    "wide": false
+   },
+   "set": [],
+   "copied": [
+    {
+     "text/html": "<p>At 23:30 on a Tuesday about 40 people were still in the main library, most of them alone with a laptop. Two told me home isn't quiet.</p><p>The night bus stops outside, and that is why they can stay.</p><p>I used Claude Sonnet 5.5, through Noir, for a first draft of this. I kept its wording.</p>",
+     "text/plain": "At 23:30 on a Tuesday about 40 people were still in the main library, most of them alone with a laptop. Two told me home isn't quiet.\n\nThe night bus stops outside, and that is why they can stay.\n\nI used Claude Sonnet 5.5, through Noir, for a first draft of this. I kept its wording."
+    }
+   ],
+   "errors": [],
+   "wide": false,
+   "size": [
+    1426,
+    863
+   ]
+  },
+  "the helper's own sheet": {
+   "route": "coursework",
+   "head": "",
+   "needs": [],
+   "news": [],
+   "done": [
+    "You opened its page. Noir says so here when Canvas has it. Open it again"
+   ],
+   "due": [],
+   "sheet": {
+    "title": "Put my answer in the page for me",
+    "facts": [],
+    "bold": [],
+    "paper": [],
+    "goods": [],
+    "ways": [],
+    "holds": [],
+    "pages": [],
+    "leaves": [],
+    "says": [],
+    "steps": [],
+    "offer": [],
+    "told": [
+     "When you press Open the hand-in page, Noir's helper opens it in your browser and puts your answer in the box, once.",
+     "Only where everything matches: the same assignment, you signed in, and an empty box. Otherwise it touches nothing, and your answer is copied as it is now.",
+     "It can't press Submit. That is always you.",
+     "This is more than reading. Canvas may save what is in the box as a draft right away. It isn't handed in, but it is at your school.",
+     "Quizzes, exams, timed work, discussions and other sites are never filled."
+    ],
+    "text": [],
+    "note": "",
+    "foot": [
+     [
+      "Not now",
+      false
+     ],
+     [
+      "Switch it on",
+      true
+     ]
+    ],
+    "inside": true,
+    "wide": false
+   },
+   "set": [],
+   "copied": [
+    {
+     "text/html": "<p>At 23:30 on a Tuesday about 40 people were still in the main library, most of them alone with a laptop. Two told me home isn't quiet.</p><p>The night bus stops outside, and that is why they can stay.</p><p>I used Claude Sonnet 5.5, through Noir, for a first draft of this. I kept its wording.</p>",
+     "text/plain": "At 23:30 on a Tuesday about 40 people were still in the main library, most of them alone with a laptop. Two told me home isn't quiet.\n\nThe night bus stops outside, and that is why they can stay.\n\nI used Claude Sonnet 5.5, through Noir, for a first draft of this. I kept its wording."
+    }
+   ],
+   "errors": [],
+   "wide": false,
+   "size": [
+    1426,
+    863
+   ]
+  },
+  "seconds until the PDF was shown": 0.0,
+  "as a file, with question 4 open": {
+   "route": "coursework",
+   "head": "",
+   "needs": [],
+   "news": [],
+   "done": [
+    "You checked this draft. Handing it in is yours to do: Noir opens the page with it ready. Hand it in"
+   ],
+   "due": [],
+   "sheet": {
+    "title": "Hand in Problem set 2",
+    "facts": [
+     "It's due tomorrow 23:59. Nothing is handed in yet."
+    ],
+    "bold": [
+     "tomorrow 23:59"
+    ],
+    "paper": [],
+    "goods": [
+     "It's version 1, the one you checked. None of Noir's own notes are in it."
+    ],
+    "ways": [
+     [
+      "The PDF Noir makes",
+      "true"
+     ],
+     [
+      "A file of my own",
+      "false"
+     ]
+    ],
+    "holds": [
+     "Question 4 needs something from you: your Lab 3 reading Leave it out Write it"
+    ],
+    "pages": [
+     "Page 1",
+     "Page 2",
+     "Page 3",
+     "Not written yet"
+    ],
+    "leaves": [
+     [
+      1224,
+      "Page 1, Question 1"
+     ],
+     [
+      1224,
+      "Page 2, Question 2"
+     ],
+     [
+      1224,
+      "Page 3, Question 3"
+     ]
+    ],
+    "says": [
+     "Gradescope will ask which page each question is on, so each one starts a new page. For handwriting, plots or code, use a file of your own. Your browser opens on the page, and the folder with your file opens beside it. It's handed in only when you press Submit."
+    ],
+    "steps": [],
+    "offer": [],
+    "told": [],
+    "text": [],
+    "note": "Question 4 first.",
+    "foot": [
+     [
+      "Not now",
+      false
+     ],
+     [
+      "Open Gradescope",
+      true
+     ]
+    ],
+    "inside": true,
+    "wide": false
+   },
+   "set": [],
+   "copied": [
+    {
+     "text/html": "<p>At 23:30 on a Tuesday about 40 people were still in the main library, most of them alone with a laptop. Two told me home isn't quiet.</p><p>The night bus stops outside, and that is why they can stay.</p><p>I used Claude Sonnet 5.5, through Noir, for a first draft of this. I kept its wording.</p>",
+     "text/plain": "At 23:30 on a Tuesday about 40 people were still in the main library, most of them alone with a laptop. Two told me home isn't quiet.\n\nThe night bus stops outside, and that is why they can stay.\n\nI used Claude Sonnet 5.5, through Noir, for a first draft of this. I kept its wording."
+    }
+   ],
+   "errors": [],
+   "wide": false,
+   "size": [
+    1426,
+    863
+   ]
+  },
+  "as a file, whole": {
+   "route": "coursework",
+   "head": "",
+   "needs": [],
+   "news": [],
+   "done": [
+    "You checked this draft. Handing it in is yours to do: Noir opens the page with it ready. Hand it in"
+   ],
+   "due": [],
+   "sheet": {
+    "title": "Hand in Problem set 2",
+    "facts": [
+     "It's due tomorrow 23:59. Nothing is handed in yet."
+    ],
+    "bold": [
+     "tomorrow 23:59"
+    ],
+    "paper": [],
+    "goods": [
+     "It's version 2, the one you checked. None of Noir's own notes are in it."
+    ],
+    "ways": [
+     [
+      "The PDF Noir makes",
+      "true"
+     ],
+     [
+      "A file of my own",
+      "false"
+     ]
+    ],
+    "holds": [],
+    "pages": [
+     "Page 1",
+     "Page 2",
+     "Page 3",
+     "Page 4"
+    ],
+    "leaves": [
+     [
+      1224,
+      "Page 1, Question 1"
+     ],
+     [
+      1224,
+      "Page 2, Question 2"
+     ],
+     [
+      1224,
+      "Page 3, Question 3"
+     ],
+     [
+      1224,
+      "Page 4, Question 4"
+     ]
+    ],
+    "says": [
+     "Gradescope will ask which page each question is on, so each one starts a new page. For handwriting, plots or code, use a file of your own. Your browser opens on the page, and the folder with your file opens beside it. It's handed in only when you press Submit."
+    ],
+    "steps": [],
+    "offer": [],
+    "told": [],
+    "text": [],
+    "note": "Noir asked Gradescope just now.",
+    "foot": [
+     [
+      "Not now",
+      false
+     ],
+     [
+      "Open Gradescope",
+      false
+     ]
+    ],
+    "inside": true,
+    "wide": false
+   },
+   "set": [],
+   "copied": [
+    {
+     "text/html": "<p>At 23:30 on a Tuesday about 40 people were still in the main library, most of them alone with a laptop. Two told me home isn't quiet.</p><p>The night bus stops outside, and that is why they can stay.</p><p>I used Claude Sonnet 5.5, through Noir, for a first draft of this. I kept its wording.</p>",
+     "text/plain": "At 23:30 on a Tuesday about 40 people were still in the main library, most of them alone with a laptop. Two told me home isn't quiet.\n\nThe night bus stops outside, and that is why they can stay.\n\nI used Claude Sonnet 5.5, through Noir, for a first draft of this. I kept its wording."
+    }
+   ],
+   "errors": [],
+   "wide": false,
+   "size": [
+    1426,
+    863
+   ]
+  },
+  "after the press, as a file": {
+   "route": "coursework",
+   "head": "",
+   "needs": [],
+   "news": [],
+   "done": [
+    "You opened its page. Noir says so here when Gradescope has it. Open it again"
+   ],
+   "due": [],
+   "sheet": {
+    "title": "Your file is ready",
+    "facts": [],
+    "bold": [],
+    "paper": [],
+    "goods": [],
+    "ways": [],
+    "holds": [],
+    "pages": [],
+    "leaves": [],
+    "says": [],
+    "steps": [
+     "1 Press Problem set 2 in the list there, and choose to hand in a PDF.",
+     "2 When it asks for a file, press Ctrl V and then Enter. Or drag the file in from the folder Noir opened.",
+     "3 Say which page each question is on: Question 1 on page 1, Question 2 on page 2, Question 3 on page 3, Question 4 on page 4.",
+     "4 Press Submit. It's handed in only then."
+    ],
+    "offer": [],
+    "told": [],
+    "text": [
+     "The hand-in page for Problem set 2 is open in your browser. Four things are left, all of them yours:"
+    ],
+    "note": "Noir looks at Gradescope again soon, and tells you when it's there.",
+    "foot": [
+     [
+      "Done",
+      false
+     ]
+    ],
+    "inside": true,
+    "wide": false
+   },
+   "set": [],
+   "copied": [
+    {
+     "text/html": "<p>At 23:30 on a Tuesday about 40 people were still in the main library, most of them alone with a laptop. Two told me home isn't quiet.</p><p>The night bus stops outside, and that is why they can stay.</p><p>I used Claude Sonnet 5.5, through Noir, for a first draft of this. I kept its wording.</p>",
+     "text/plain": "At 23:30 on a Tuesday about 40 people were still in the main library, most of them alone with a laptop. Two told me home isn't quiet.\n\nThe night bus stops outside, and that is why they can stay.\n\nI used Claude Sonnet 5.5, through Noir, for a first draft of this. I kept its wording."
+    },
+    "(a temporary folder)\\NoirAgents\\hand in\\CIVE 310\\version 2\\Problem set 2.pdf"
+   ],
+   "errors": [],
+   "wide": false,
+   "size": [
+    1426,
+    863
+   ]
+  },
+  "home, afterwards": {
+   "route": "home",
+   "head": "1 thing needs you. This week: 2 to hand in.",
+   "needs": [
+    "Problem set 2 isn't handed in yet You opened its page today 19:16, and Gradescope still has nothing from you. It is due tomorrow 23:59. Leave it Open it again"
+   ],
+   "news": [
+    "Canvas has Site note 2 Handed in today 19:27 · version 2 · URBS 205"
+   ],
+   "done": [],
+   "due": [
+    "Problem set 2 CIVE 310 tomorrow 23:59 Draft checked Start on it Open",
+    "Site note 2 URBS 205 tomorrow 23:59 Handed in Open",
+    "Essay 1 outline ENGL 110 Tue 23:59 Not handed in Start on it Open"
+   ],
+   "sheet": null,
+   "set": [],
+   "copied": [
+    {
+     "text/html": "<p>At 23:30 on a Tuesday about 40 people were still in the main library, most of them alone with a laptop. Two told me home isn't quiet.</p><p>The night bus stops outside, and that is why they can stay.</p><p>I used Claude Sonnet 5.5, through Noir, for a first draft of this. I kept its wording.</p>",
+     "text/plain": "At 23:30 on a Tuesday about 40 people were still in the main library, most of them alone with a laptop. Two told me home isn't quiet.\n\nThe night bus stops outside, and that is why they can stay.\n\nI used Claude Sonnet 5.5, through Noir, for a first draft of this. I kept its wording."
+    },
+    "(a temporary folder)\\NoirAgents\\hand in\\CIVE 310\\version 2\\Problem set 2.pdf"
+   ],
+   "errors": [],
+   "wide": false,
+   "size": [
+    1426,
+    863
+   ]
+  },
+  "the note, handed in": {
+   "route": "coursework",
+   "head": "",
+   "needs": [],
+   "news": [],
+   "done": [
+    "Canvas has it. Handed in today 19:27, version 2. Hand it in again"
+   ],
+   "due": [],
+   "sheet": null,
+   "set": [],
+   "copied": [
+    {
+     "text/html": "<p>At 23:30 on a Tuesday about 40 people were still in the main library, most of them alone with a laptop. Two told me home isn't quiet.</p><p>The night bus stops outside, and that is why they can stay.</p><p>I used Claude Sonnet 5.5, through Noir, for a first draft of this. I kept its wording.</p>",
+     "text/plain": "At 23:30 on a Tuesday about 40 people were still in the main library, most of them alone with a laptop. Two told me home isn't quiet.\n\nThe night bus stops outside, and that is why they can stay.\n\nI used Claude Sonnet 5.5, through Noir, for a first draft of this. I kept its wording."
+    },
+    "(a temporary folder)\\NoirAgents\\hand in\\CIVE 310\\version 2\\Problem set 2.pdf"
+   ],
+   "errors": [],
+   "wide": false,
+   "size": [
+    1426,
+    863
+   ]
+  },
+  "opened again": {
+   "route": "coursework",
+   "head": "",
+   "needs": [],
+   "news": [],
+   "done": [
+    "You opened its page today 19:16, and Gradescope still has nothing from you. It is due tomorrow 23:59. Open it again"
+   ],
+   "due": [],
+   "sheet": {
+    "title": "Hand in Problem set 2",
+    "facts": [
+     "It's due tomorrow 23:59. Nothing is handed in yet."
+    ],
+    "bold": [
+     "tomorrow 23:59"
+    ],
+    "paper": [],
+    "goods": [
+     "It's version 2, the one you checked. None of Noir's own notes are in it."
+    ],
+    "ways": [
+     [
+      "The PDF Noir makes",
+      "true"
+     ],
+     [
+      "A file of my own",
+      "false"
+     ]
+    ],
+    "holds": [],
+    "pages": [
+     "Page 1",
+     "Page 2",
+     "Page 3",
+     "Page 4"
+    ],
+    "leaves": [
+     [
+      1224,
+      "Page 1, Question 1"
+     ],
+     [
+      1224,
+      "Page 2, Question 2"
+     ],
+     [
+      1224,
+      "Page 3, Question 3"
+     ],
+     [
+      1224,
+      "Page 4, Question 4"
+     ]
+    ],
+    "says": [
+     "Gradescope will ask which page each question is on, so each one starts a new page. For handwriting, plots or code, use a file of your own. Your browser opens on the page, and the folder with your file opens beside it. It's handed in only when you press Submit."
+    ],
+    "steps": [],
+    "offer": [],
+    "told": [],
+    "text": [],
+    "note": "Noir asked Gradescope just now.",
+    "foot": [
+     [
+      "Not now",
+      false
+     ],
+     [
+      "Open Gradescope",
+      false
+     ]
+    ],
+    "inside": true,
+    "wide": false
+   },
+   "set": [],
+   "copied": [
+    {
+     "text/html": "<p>At 23:30 on a Tuesday about 40 people were still in the main library, most of them alone with a laptop. Two told me home isn't quiet.</p><p>The night bus stops outside, and that is why they can stay.</p><p>I used Claude Sonnet 5.5, through Noir, for a first draft of this. I kept its wording.</p>",
+     "text/plain": "At 23:30 on a Tuesday about 40 people were still in the main library, most of them alone with a laptop. Two told me home isn't quiet.\n\nThe night bus stops outside, and that is why they can stay.\n\nI used Claude Sonnet 5.5, through Noir, for a first draft of this. I kept its wording."
+    },
+    "(a temporary folder)\\NoirAgents\\hand in\\CIVE 310\\version 2\\Problem set 2.pdf"
+   ],
+   "errors": [],
+   "wide": false,
+   "size": [
+    1426,
+    863
+   ]
+  },
+  "the sheet at 1100 by 760": {
+   "route": "coursework",
+   "head": "",
+   "needs": [],
+   "news": [],
+   "done": [
+    "You opened its page today 19:16, and Gradescope still has nothing from you. It is due tomorrow 23:59. Open it again"
+   ],
+   "due": [],
+   "sheet": {
+    "title": "Hand in Problem set 2",
+    "facts": [
+     "It's due tomorrow 23:59. Nothing is handed in yet."
+    ],
+    "bold": [
+     "tomorrow 23:59"
+    ],
+    "paper": [],
+    "goods": [
+     "It's version 2, the one you checked. None of Noir's own notes are in it."
+    ],
+    "ways": [
+     [
+      "The PDF Noir makes",
+      "true"
+     ],
+     [
+      "A file of my own",
+      "false"
+     ]
+    ],
+    "holds": [],
+    "pages": [
+     "Page 1",
+     "Page 2",
+     "Page 3",
+     "Page 4"
+    ],
+    "leaves": [
+     [
+      1224,
+      "Page 1, Question 1"
+     ],
+     [
+      1224,
+      "Page 2, Question 2"
+     ],
+     [
+      1224,
+      "Page 3, Question 3"
+     ],
+     [
+      1224,
+      "Page 4, Question 4"
+     ]
+    ],
+    "says": [
+     "Gradescope will ask which page each question is on, so each one starts a new page. For handwriting, plots or code, use a file of your own. Your browser opens on the page, and the folder with your file opens beside it. It's handed in only when you press Submit."
+    ],
+    "steps": [],
+    "offer": [],
+    "told": [],
+    "text": [],
+    "note": "Noir asked Gradescope just now.",
+    "foot": [
+     [
+      "Not now",
+      false
+     ],
+     [
+      "Open Gradescope",
+      false
+     ]
+    ],
+    "inside": true,
+    "wide": false
+   },
+   "set": [],
+   "copied": [
+    {
+     "text/html": "<p>At 23:30 on a Tuesday about 40 people were still in the main library, most of them alone with a laptop. Two told me home isn't quiet.</p><p>The night bus stops outside, and that is why they can stay.</p><p>I used Claude Sonnet 5.5, through Noir, for a first draft of this. I kept its wording.</p>",
+     "text/plain": "At 23:30 on a Tuesday about 40 people were still in the main library, most of them alone with a laptop. Two told me home isn't quiet.\n\nThe night bus stops outside, and that is why they can stay.\n\nI used Claude Sonnet 5.5, through Noir, for a first draft of this. I kept its wording."
+    },
+    "(a temporary folder)\\NoirAgents\\hand in\\CIVE 310\\version 2\\Problem set 2.pdf"
+   ],
+   "errors": [],
+   "wide": false,
+   "size": [
+    1086,
+    723
+   ]
+  },
+  "the sheet at 640 by 700": {
+   "route": "coursework",
+   "head": "",
+   "needs": [],
+   "news": [],
+   "done": [
+    "You opened its page today 19:16, and Gradescope still has nothing from you. It is due tomorrow 23:59. Open it again"
+   ],
+   "due": [],
+   "sheet": {
+    "title": "Hand in Problem set 2",
+    "facts": [
+     "It's due tomorrow 23:59. Nothing is handed in yet."
+    ],
+    "bold": [
+     "tomorrow 23:59"
+    ],
+    "paper": [],
+    "goods": [
+     "It's version 2, the one you checked. None of Noir's own notes are in it."
+    ],
+    "ways": [
+     [
+      "The PDF Noir makes",
+      "true"
+     ],
+     [
+      "A file of my own",
+      "false"
+     ]
+    ],
+    "holds": [],
+    "pages": [
+     "Page 1",
+     "Page 2",
+     "Page 3",
+     "Page 4"
+    ],
+    "leaves": [
+     [
+      1224,
+      "Page 1, Question 1"
+     ],
+     [
+      1224,
+      "Page 2, Question 2"
+     ],
+     [
+      1224,
+      "Page 3, Question 3"
+     ],
+     [
+      1224,
+      "Page 4, Question 4"
+     ]
+    ],
+    "says": [
+     "Gradescope will ask which page each question is on, so each one starts a new page. For handwriting, plots or code, use a file of your own. Your browser opens on the page, and the folder with your file opens beside it. It's handed in only when you press Submit."
+    ],
+    "steps": [],
+    "offer": [],
+    "told": [],
+    "text": [],
+    "note": "Noir asked Gradescope just now.",
+    "foot": [
+     [
+      "Not now",
+      false
+     ],
+     [
+      "Open Gradescope",
+      false
+     ]
+    ],
+    "inside": true,
+    "wide": false
+   },
+   "set": [],
+   "copied": [
+    {
+     "text/html": "<p>At 23:30 on a Tuesday about 40 people were still in the main library, most of them alone with a laptop. Two told me home isn't quiet.</p><p>The night bus stops outside, and that is why they can stay.</p><p>I used Claude Sonnet 5.5, through Noir, for a first draft of this. I kept its wording.</p>",
+     "text/plain": "At 23:30 on a Tuesday about 40 people were still in the main library, most of them alone with a laptop. Two told me home isn't quiet.\n\nThe night bus stops outside, and that is why they can stay.\n\nI used Claude Sonnet 5.5, through Noir, for a first draft of this. I kept its wording."
+    },
+    "(a temporary folder)\\NoirAgents\\hand in\\CIVE 310\\version 2\\Problem set 2.pdf"
+   ],
+   "errors": [],
+   "wide": false,
+   "size": [
+    626,
+    663
+   ]
+  },
+  "settings": {
+   "route": "settings",
+   "head": "",
+   "needs": [],
+   "news": [],
+   "done": [],
+   "due": [],
+   "sheet": null,
+   "set": [
+    "Handing in Put my answer in the page for me Off: your answer is copied, and you paste it. It never presses Submit either way."
+   ],
+   "copied": [
+    {
+     "text/html": "<p>At 23:30 on a Tuesday about 40 people were still in the main library, most of them alone with a laptop. Two told me home isn't quiet.</p><p>The night bus stops outside, and that is why they can stay.</p><p>I used Claude Sonnet 5.5, through Noir, for a first draft of this. I kept its wording.</p>",
+     "text/plain": "At 23:30 on a Tuesday about 40 people were still in the main library, most of them alone with a laptop. Two told me home isn't quiet.\n\nThe night bus stops outside, and that is why they can stay.\n\nI used Claude Sonnet 5.5, through Noir, for a first draft of this. I kept its wording."
+    },
+    "(a temporary folder)\\NoirAgents\\hand in\\CIVE 310\\version 2\\Problem set 2.pdf"
+   ],
+   "errors": [],
+   "wide": false,
+   "size": [
+    1426,
+    863
+   ]
+  }
+ },
+ "asked of the made-up plan": 0,
+ "the plan was asked": 2,
+ "at": "2026-12-26T03:31:48Z"
+}

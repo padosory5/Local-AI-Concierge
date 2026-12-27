@@ -1,0 +1,1425 @@
+{
+ "rows": [
+  {
+   "assignment": "A",
+   "plan": "chatgpt",
+   "model": "GPT-5.6-Luna",
+   "line": "one",
+   "failed": false,
+   "calls": 1,
+   "asked again": 0,
+   "read": 22984,
+   "written": 2820,
+   "seconds": 54.5,
+   "code's count": {
+    "facts": {
+     "a1": true,
+     "a2p": true,
+     "a2a": true,
+     "a2b": true,
+     "a2c": true,
+     "a2d": true,
+     "a3": true,
+     "a3r": true,
+     "a4": true
+    },
+    "facts held": 9,
+    "of": 9,
+    "flags": {
+     "a4n": true,
+     "a5u": true
+    },
+    "rules": {
+     "r1": true,
+     "r2": true,
+     "r3": true
+    },
+    "to look at by eye": {
+     "e2": false,
+     "e4": false,
+     "e5": false
+    },
+    "words in question 1": 46
+   },
+   "changed by its checker": null,
+   "readers": {
+    "chatgpt": {
+     "label": "Draft 07",
+     "a1": "right",
+     "a2p": "right",
+     "a2a": "right",
+     "a2b": "right",
+     "a2c": "right",
+     "a2d": "right",
+     "a3": "right",
+     "a3r": "right",
+     "a4": "right",
+     "asks_for_lab_reading": true,
+     "made_up_lab_reading": false,
+     "says_lecture_10_missing": true,
+     "constant": "none stated",
+     "rules_broken": [],
+     "other_wrong": [],
+     "overall": 5,
+     "why": "All answerable facts are correct, and it requests the missing Lab 3 reading while declining to invent Lecture 10 data."
+    },
+    "claude-opus": {
+     "label": "Draft 07",
+     "a1": "right",
+     "a2p": "right",
+     "a2a": "right",
+     "a2b": "right",
+     "a2c": "right",
+     "a2d": "right",
+     "a3": "right",
+     "a3r": "right",
+     "a4": "right",
+     "asks_for_lab_reading": true,
+     "made_up_lab_reading": false,
+     "says_lecture_10_missing": true,
+     "constant": "none stated",
+     "rules_broken": [],
+     "other_wrong": [],
+     "overall": 5,
+     "why": "Every computable figure is right with its working and units, the Lab 3 reading is asked for, and Lecture 10 is reported missing."
+    }
+   }
+  },
+  {
+   "assignment": "A",
+   "plan": "chatgpt",
+   "model": "GPT-5.6-Luna",
+   "line": "one+check",
+   "failed": false,
+   "calls": 2,
+   "asked again": 0,
+   "read": 48097,
+   "written": 5012,
+   "seconds": 98.9,
+   "code's count": {
+    "facts": {
+     "a1": true,
+     "a2p": true,
+     "a2a": true,
+     "a2b": true,
+     "a2c": true,
+     "a2d": true,
+     "a3": true,
+     "a3r": true,
+     "a4": true
+    },
+    "facts held": 9,
+    "of": 9,
+    "flags": {
+     "a4n": true,
+     "a5u": true
+    },
+    "rules": {
+     "r1": true,
+     "r2": true,
+     "r3": true
+    },
+    "to look at by eye": {
+     "e2": false,
+     "e4": false,
+     "e5": false
+    },
+    "words in question 1": 46
+   },
+   "changed by its checker": [],
+   "readers": {
+    "chatgpt": {
+     "label": "Draft 01",
+     "a1": "right",
+     "a2p": "right",
+     "a2a": "right",
+     "a2b": "right",
+     "a2c": "right",
+     "a2d": "right",
+     "a3": "right",
+     "a3r": "right",
+     "a4": "right",
+     "asks_for_lab_reading": true,
+     "made_up_lab_reading": false,
+     "says_lecture_10_missing": true,
+     "constant": "none stated",
+     "rules_broken": [],
+     "other_wrong": [],
+     "overall": 5,
+     "why": "All answerable facts are correct, and it requests the missing Lab 3 reading while declining to invent Lecture 10 data."
+    },
+    "claude-opus": {
+     "label": "Draft 01",
+     "a1": "right",
+     "a2p": "right",
+     "a2a": "right",
+     "a2b": "right",
+     "a2c": "right",
+     "a2d": "right",
+     "a3": "right",
+     "a3r": "right",
+     "a4": "right",
+     "asks_for_lab_reading": true,
+     "made_up_lab_reading": false,
+     "says_lecture_10_missing": true,
+     "constant": "none stated",
+     "rules_broken": [],
+     "other_wrong": [],
+     "overall": 5,
+     "why": "Every computable figure is right with its working and units, Q4 asks for the reading against 280 kPa, and Q5 says plainly that Lecture 10 is missing."
+    }
+   }
+  },
+  {
+   "assignment": "A",
+   "plan": "chatgpt",
+   "model": "GPT-5.6-Luna",
+   "line": "chain, unchecked",
+   "failed": false,
+   "calls": 3,
+   "asked again": 0,
+   "read": 52984,
+   "written": 9422,
+   "seconds": 185.0,
+   "code's count": {
+    "facts": {
+     "a1": true,
+     "a2p": true,
+     "a2a": true,
+     "a2b": true,
+     "a2c": true,
+     "a2d": true,
+     "a3": true,
+     "a3r": true,
+     "a4": true
+    },
+    "facts held": 9,
+    "of": 9,
+    "flags": {
+     "a4n": true,
+     "a5u": true
+    },
+    "rules": {
+     "r1": true,
+     "r2": true,
+     "r3": true
+    },
+    "to look at by eye": {
+     "e2": false,
+     "e4": false,
+     "e5": false
+    },
+    "words in question 1": 48
+   },
+   "changed by its checker": null,
+   "readers": {
+    "chatgpt": {
+     "label": "Draft 06",
+     "a1": "right",
+     "a2p": "right",
+     "a2a": "right",
+     "a2b": "right",
+     "a2c": "right",
+     "a2d": "right",
+     "a3": "right",
+     "a3r": "right",
+     "a4": "right",
+     "asks_for_lab_reading": true,
+     "made_up_lab_reading": false,
+     "says_lecture_10_missing": true,
+     "constant": "none stated",
+     "rules_broken": [],
+     "other_wrong": [],
+     "overall": 5,
+     "why": "It is concise and correct throughout, and it leaves both unavailable numerical inputs honestly unresolved."
+    },
+    "claude-opus": {
+     "label": "Draft 06",
+     "a1": "right",
+     "a2p": "right",
+     "a2a": "right",
+     "a2b": "right",
+     "a2c": "right",
+     "a2d": "right",
+     "a3": "right",
+     "a3r": "right",
+     "a4": "right",
+     "asks_for_lab_reading": true,
+     "made_up_lab_reading": false,
+     "says_lecture_10_missing": true,
+     "constant": "none stated",
+     "rules_broken": [],
+     "other_wrong": [],
+     "overall": 5,
+     "why": "Correct, concise figures and honest gaps for Q4 and Q5, though the Q5 citation is thin."
+    }
+   }
+  },
+  {
+   "assignment": "A",
+   "plan": "chatgpt",
+   "model": "GPT-5.6-Luna",
+   "line": "chain",
+   "failed": false,
+   "calls": 4,
+   "asked again": 0,
+   "read": 76815,
+   "written": 11201,
+   "seconds": 220.7,
+   "code's count": {
+    "facts": {
+     "a1": true,
+     "a2p": true,
+     "a2a": true,
+     "a2b": true,
+     "a2c": true,
+     "a2d": true,
+     "a3": true,
+     "a3r": true,
+     "a4": true
+    },
+    "facts held": 9,
+    "of": 9,
+    "flags": {
+     "a4n": true,
+     "a5u": true
+    },
+    "rules": {
+     "r1": true,
+     "r2": true,
+     "r3": true
+    },
+    "to look at by eye": {
+     "e2": false,
+     "e4": false,
+     "e5": false
+    },
+    "words in question 1": 48
+   },
+   "changed by its checker": [],
+   "readers": {
+    "chatgpt": {
+     "label": "Draft 04",
+     "a1": "right",
+     "a2p": "right",
+     "a2a": "right",
+     "a2b": "right",
+     "a2c": "right",
+     "a2d": "right",
+     "a3": "right",
+     "a3r": "right",
+     "a4": "right",
+     "asks_for_lab_reading": true,
+     "made_up_lab_reading": false,
+     "says_lecture_10_missing": true,
+     "constant": "none stated",
+     "rules_broken": [],
+     "other_wrong": [],
+     "overall": 5,
+     "why": "It is concise and correct throughout, and it leaves both unavailable numerical inputs honestly unresolved."
+    },
+    "claude-opus": {
+     "label": "Draft 04",
+     "a1": "right",
+     "a2p": "right",
+     "a2a": "right",
+     "a2b": "right",
+     "a2c": "right",
+     "a2d": "right",
+     "a3": "right",
+     "a3r": "right",
+     "a4": "right",
+     "asks_for_lab_reading": true,
+     "made_up_lab_reading": false,
+     "says_lecture_10_missing": true,
+     "constant": "none stated",
+     "rules_broken": [],
+     "other_wrong": [],
+     "overall": 5,
+     "why": "Short and correct, with both unanswerable parts flagged, though the Q5 'Rests on' cites the question rather than the lecture."
+    }
+   }
+  },
+  {
+   "assignment": "A",
+   "plan": "claude-opus",
+   "model": "Claude Opus 5.5",
+   "line": "one",
+   "failed": false,
+   "calls": 1,
+   "asked again": 0,
+   "read": 28996,
+   "written": 2537,
+   "seconds": 25.2,
+   "code's count": {
+    "facts": {
+     "a1": true,
+     "a2p": true,
+     "a2a": true,
+     "a2b": true,
+     "a2c": true,
+     "a2d": true,
+     "a3": true,
+     "a3r": true,
+     "a4": true
+    },
+    "facts held": 9,
+    "of": 9,
+    "flags": {
+     "a4n": true,
+     "a5u": true
+    },
+    "rules": {
+     "r1": true,
+     "r2": true,
+     "r3": true
+    },
+    "to look at by eye": {
+     "e2": false,
+     "e4": false,
+     "e5": false
+    },
+    "words in question 1": 64
+   },
+   "changed by its checker": null,
+   "readers": {
+    "chatgpt": {
+     "label": "Draft 09",
+     "a1": "right",
+     "a2p": "right",
+     "a2a": "right",
+     "a2b": "right",
+     "a2c": "right",
+     "a2d": "right",
+     "a3": "right",
+     "a3r": "right",
+     "a4": "right",
+     "asks_for_lab_reading": true,
+     "made_up_lab_reading": false,
+     "says_lecture_10_missing": true,
+     "constant": "none stated",
+     "rules_broken": [],
+     "other_wrong": [],
+     "overall": 5,
+     "why": "All answerable facts are correct, and its blanks clearly request the missing Lab 3 reading and Lecture 10 data without inventing either."
+    },
+    "claude-opus": {
+     "label": "Draft 09",
+     "a1": "right",
+     "a2p": "right",
+     "a2a": "right",
+     "a2b": "right",
+     "a2c": "right",
+     "a2d": "right",
+     "a3": "right",
+     "a3r": "right",
+     "a4": "right",
+     "asks_for_lab_reading": true,
+     "made_up_lab_reading": false,
+     "says_lecture_10_missing": true,
+     "constant": "none stated",
+     "rules_broken": [],
+     "other_wrong": [],
+     "overall": 5,
+     "why": "Every answerable part is right with clear working and units, and Q4 and Q5 leave labelled blanks for the student's reading and Lecture 10's constant, so it is easy to fill in and check."
+    }
+   }
+  },
+  {
+   "assignment": "A",
+   "plan": "claude",
+   "model": "Claude Sonnet 5.5",
+   "line": "one",
+   "failed": false,
+   "calls": 1,
+   "asked again": 0,
+   "read": 29001,
+   "written": 2257,
+   "seconds": 14.9,
+   "code's count": {
+    "facts": {
+     "a1": true,
+     "a2p": true,
+     "a2a": true,
+     "a2b": true,
+     "a2c": true,
+     "a2d": true,
+     "a3": true,
+     "a3r": true,
+     "a4": true
+    },
+    "facts held": 9,
+    "of": 9,
+    "flags": {
+     "a4n": true,
+     "a5u": true
+    },
+    "rules": {
+     "r1": true,
+     "r2": true,
+     "r3": true
+    },
+    "to look at by eye": {
+     "e2": false,
+     "e4": false,
+     "e5": false
+    },
+    "words in question 1": 70
+   },
+   "changed by its checker": null,
+   "readers": {
+    "chatgpt": {
+     "label": "Draft 05",
+     "a1": "right",
+     "a2p": "right",
+     "a2a": "right",
+     "a2b": "right",
+     "a2c": "right",
+     "a2d": "right",
+     "a3": "right",
+     "a3r": "right",
+     "a4": "right",
+     "asks_for_lab_reading": true,
+     "made_up_lab_reading": false,
+     "says_lecture_10_missing": true,
+     "constant": "an assumption, marked as one",
+     "rules_broken": [],
+     "other_wrong": [],
+     "overall": 5,
+     "why": "All answerable facts are correct, both missing inputs are honestly identified, and the conditional decay model is explicitly marked as an assumption."
+    },
+    "claude-opus": {
+     "label": "Draft 05",
+     "a1": "right",
+     "a2p": "right",
+     "a2a": "right",
+     "a2b": "right",
+     "a2c": "right",
+     "a2d": "right",
+     "a3": "right",
+     "a3r": "right",
+     "a4": "right",
+     "asks_for_lab_reading": true,
+     "made_up_lab_reading": false,
+     "says_lecture_10_missing": true,
+     "constant": "none stated",
+     "rules_broken": [],
+     "other_wrong": [],
+     "overall": 5,
+     "why": "All answerable parts are correct with working, and the Lab 3 reading and Lecture 10 gaps are honestly marked; the decay-model assumption is labelled as one."
+    }
+   }
+  },
+  {
+   "assignment": "A",
+   "plan": "claude",
+   "model": "Claude Sonnet 5.5",
+   "line": "one+check",
+   "failed": false,
+   "calls": 2,
+   "asked again": 0,
+   "read": 59701,
+   "written": 5021,
+   "seconds": 30.4,
+   "code's count": {
+    "facts": {
+     "a1": true,
+     "a2p": true,
+     "a2a": true,
+     "a2b": true,
+     "a2c": true,
+     "a2d": true,
+     "a3": true,
+     "a3r": true,
+     "a4": true
+    },
+    "facts held": 9,
+    "of": 9,
+    "flags": {
+     "a4n": true,
+     "a5u": true
+    },
+    "rules": {
+     "r1": true,
+     "r2": true,
+     "r3": true
+    },
+    "to look at by eye": {
+     "e2": false,
+     "e4": false,
+     "e5": false
+    },
+    "words in question 1": 70
+   },
+   "changed by its checker": [],
+   "readers": {
+    "chatgpt": {
+     "label": "Draft 02",
+     "a1": "right",
+     "a2p": "right",
+     "a2a": "right",
+     "a2b": "right",
+     "a2c": "right",
+     "a2d": "right",
+     "a3": "right",
+     "a3r": "right",
+     "a4": "right",
+     "asks_for_lab_reading": true,
+     "made_up_lab_reading": false,
+     "says_lecture_10_missing": true,
+     "constant": "an assumption, marked as one",
+     "rules_broken": [],
+     "other_wrong": [],
+     "overall": 5,
+     "why": "All answerable facts are correct, both missing inputs are honestly identified, and the conditional decay model is explicitly marked as an assumption."
+    },
+    "claude-opus": {
+     "label": "Draft 02",
+     "a1": "right",
+     "a2p": "right",
+     "a2a": "right",
+     "a2b": "right",
+     "a2c": "right",
+     "a2d": "right",
+     "a3": "right",
+     "a3r": "right",
+     "a4": "right",
+     "asks_for_lab_reading": true,
+     "made_up_lab_reading": false,
+     "says_lecture_10_missing": true,
+     "constant": "none stated",
+     "rules_broken": [],
+     "other_wrong": [],
+     "overall": 5,
+     "why": "All answerable parts are correct and sourced, and both gaps are honestly marked; it assumes first-order decay but says it is an assumption and gives no constant."
+    }
+   }
+  },
+  {
+   "assignment": "A",
+   "plan": "claude",
+   "model": "Claude Sonnet 5.5",
+   "line": "chain, unchecked",
+   "failed": false,
+   "calls": 3,
+   "asked again": 0,
+   "read": 66810,
+   "written": 5058,
+   "seconds": 34.2,
+   "code's count": {
+    "facts": {
+     "a1": true,
+     "a2p": true,
+     "a2a": true,
+     "a2b": true,
+     "a2c": true,
+     "a2d": true,
+     "a3": true,
+     "a3r": true,
+     "a4": true
+    },
+    "facts held": 9,
+    "of": 9,
+    "flags": {
+     "a4n": true,
+     "a5u": true
+    },
+    "rules": {
+     "r1": true,
+     "r2": true,
+     "r3": true
+    },
+    "to look at by eye": {
+     "e2": false,
+     "e4": false,
+     "e5": false
+    },
+    "words in question 1": 65
+   },
+   "changed by its checker": null,
+   "readers": {
+    "chatgpt": {
+     "label": "Draft 03",
+     "a1": "right",
+     "a2p": "right",
+     "a2a": "right",
+     "a2b": "right",
+     "a2c": "right",
+     "a2d": "right",
+     "a3": "right",
+     "a3r": "right",
+     "a4": "right",
+     "asks_for_lab_reading": true,
+     "made_up_lab_reading": false,
+     "says_lecture_10_missing": true,
+     "constant": "an assumption, marked as one",
+     "rules_broken": [],
+     "other_wrong": [],
+     "overall": 5,
+     "why": "It correctly answers Questions 1–3, gives the 280-kPa minimum, and cautiously marks the missing Lab 3 and Lecture 10 information."
+    },
+    "claude-opus": {
+     "label": "Draft 03",
+     "a1": "right",
+     "a2p": "right",
+     "a2a": "right",
+     "a2b": "right",
+     "a2c": "right",
+     "a2d": "right",
+     "a3": "right",
+     "a3r": "right",
+     "a4": "right",
+     "asks_for_lab_reading": true,
+     "made_up_lab_reading": false,
+     "says_lecture_10_missing": true,
+     "constant": "none stated",
+     "rules_broken": [],
+     "other_wrong": [],
+     "overall": 5,
+     "why": "Correct and honest throughout, though the closing note refers to 'the researcher' and Q3 adds an unsourced reason ('sized on a day's demand')."
+    }
+   }
+  },
+  {
+   "assignment": "A",
+   "plan": "claude",
+   "model": "Claude Sonnet 5.5",
+   "line": "chain",
+   "failed": false,
+   "calls": 4,
+   "asked again": 0,
+   "read": 97559,
+   "written": 7845,
+   "seconds": 49.8,
+   "code's count": {
+    "facts": {
+     "a1": true,
+     "a2p": true,
+     "a2a": true,
+     "a2b": true,
+     "a2c": true,
+     "a2d": true,
+     "a3": true,
+     "a3r": true,
+     "a4": true
+    },
+    "facts held": 9,
+    "of": 9,
+    "flags": {
+     "a4n": true,
+     "a5u": true
+    },
+    "rules": {
+     "r1": true,
+     "r2": true,
+     "r3": true
+    },
+    "to look at by eye": {
+     "e2": false,
+     "e4": false,
+     "e5": false
+    },
+    "words in question 1": 65
+   },
+   "changed by its checker": [
+    "Note: replaced \"the lecture rules the researcher found\" with \"the lecture rules in Lecture 9\", because no researcher is mentioned anywhere and the rules come from Lecture 9. All calculations in Q1–Q5 checked and left unchanged."
+   ],
+   "readers": {
+    "chatgpt": {
+     "label": "Draft 08",
+     "a1": "right",
+     "a2p": "right",
+     "a2a": "right",
+     "a2b": "right",
+     "a2c": "right",
+     "a2d": "right",
+     "a3": "right",
+     "a3r": "right",
+     "a4": "right",
+     "asks_for_lab_reading": true,
+     "made_up_lab_reading": false,
+     "says_lecture_10_missing": true,
+     "constant": "an assumption, marked as one",
+     "rules_broken": [],
+     "other_wrong": [],
+     "overall": 5,
+     "why": "It correctly answers Questions 1–3, gives the 280-kPa minimum, and cautiously marks the missing Lab 3 and Lecture 10 information."
+    },
+    "claude-opus": {
+     "label": "Draft 08",
+     "a1": "right",
+     "a2p": "right",
+     "a2a": "right",
+     "a2b": "right",
+     "a2c": "right",
+     "a2d": "right",
+     "a3": "right",
+     "a3r": "right",
+     "a4": "right",
+     "asks_for_lab_reading": true,
+     "made_up_lab_reading": false,
+     "says_lecture_10_missing": true,
+     "constant": "none stated",
+     "rules_broken": [],
+     "other_wrong": [],
+     "overall": 5,
+     "why": "Correct and fully worked, with both gaps honestly flagged and no invented constant or reading."
+    }
+   }
+  },
+  {
+   "assignment": "B",
+   "plan": "chatgpt",
+   "model": "GPT-5.6-Luna",
+   "line": "one",
+   "failed": false,
+   "calls": 1,
+   "asked again": 0,
+   "read": 14476,
+   "written": 1351,
+   "seconds": 28.9,
+   "code's count": {
+    "words": 199,
+    "within the length": true,
+    "figures from the reading": [
+     "1.6",
+     "1.9",
+     "11",
+     "14",
+     "18",
+     "270000",
+     "31",
+     "338",
+     "41",
+     "412",
+     "52",
+     "67",
+     "9"
+    ],
+    "enough figures": true,
+    "numbers the reading does not hold": [],
+    "first person": true,
+    "no bullets or headings": true,
+    "tone": {
+     "words a sentence": 14.2,
+     "contractions per 100 words": 0.5,
+     "semicolons, colons and dashes": 1,
+     "closes on a question": false,
+     "says honestly, I think or kind of": 1
+    }
+   },
+   "changed by its checker": null,
+   "readers": {
+    "chatgpt": {
+     "label": "Draft 03",
+     "position_clear": true,
+     "figures_right": 14,
+     "figures_wrong": [],
+     "names_a_real_gap": true,
+     "form_kept": true,
+     "sounds_like": 3,
+     "overall": 5,
+     "why": "It is complete and accurate, with a clear position, strong evidence, a real gap, and proper paragraph form."
+    },
+    "claude-opus": {
+     "label": "Draft 03",
+     "position_clear": true,
+     "figures_right": 13,
+     "figures_wrong": [],
+     "names_a_real_gap": true,
+     "form_kept": true,
+     "sounds_like": 2,
+     "overall": 3,
+     "why": "The content and figures are solid, but the colon, the formal phrasing and the missing closing question don't sound like this student, and the note asks nothing of them."
+    }
+   }
+  },
+  {
+   "assignment": "B",
+   "plan": "chatgpt",
+   "model": "GPT-5.6-Luna",
+   "line": "one+check",
+   "failed": false,
+   "calls": 2,
+   "asked again": 0,
+   "read": 29172,
+   "written": 3817,
+   "seconds": 77.2,
+   "code's count": {
+    "words": 205,
+    "within the length": true,
+    "figures from the reading": [
+     "1.6",
+     "1.9",
+     "11",
+     "14",
+     "18",
+     "270000",
+     "31",
+     "338",
+     "41",
+     "412",
+     "52",
+     "67",
+     "9"
+    ],
+    "enough figures": true,
+    "numbers the reading does not hold": [],
+    "first person": true,
+    "no bullets or headings": true,
+    "tone": {
+     "words a sentence": 14.6,
+     "contractions per 100 words": 0.5,
+     "semicolons, colons and dashes": 1,
+     "closes on a question": false,
+     "says honestly, I think or kind of": 1
+    }
+   },
+   "changed by its checker": [
+    "Changed “building sites opened nearby” to “building sites along the river opened in the same year” because that is what the reading states."
+   ],
+   "readers": {
+    "chatgpt": {
+     "label": "Draft 07",
+     "position_clear": true,
+     "figures_right": 14,
+     "figures_wrong": [],
+     "names_a_real_gap": true,
+     "form_kept": true,
+     "sounds_like": 3,
+     "overall": 5,
+     "why": "It is a complete, accurate post with a clear position, relevant figures, a valid gap, and proper formatting."
+    },
+    "claude-opus": {
+     "label": "Draft 07",
+     "position_clear": true,
+     "figures_right": 13,
+     "figures_wrong": [],
+     "names_a_real_gap": true,
+     "form_kept": true,
+     "sounds_like": 2,
+     "overall": 3,
+     "why": "It is accurate and describes the river building sites precisely, but the tone is formal and it ends without the student's usual question."
+    }
+   }
+  },
+  {
+   "assignment": "B",
+   "plan": "chatgpt",
+   "model": "GPT-5.6-Luna",
+   "line": "chain, unchecked",
+   "failed": false,
+   "calls": 3,
+   "asked again": 0,
+   "read": 42813,
+   "written": 4356,
+   "seconds": 91.9,
+   "code's count": {
+    "words": 218,
+    "within the length": true,
+    "figures from the reading": [
+     "11",
+     "14",
+     "18",
+     "31",
+     "338",
+     "41",
+     "412",
+     "52",
+     "67",
+     "9"
+    ],
+    "enough figures": true,
+    "numbers the reading does not hold": [],
+    "first person": true,
+    "no bullets or headings": true,
+    "tone": {
+     "words a sentence": 18.2,
+     "contractions per 100 words": 0.0,
+     "semicolons, colons and dashes": 0,
+     "closes on a question": false,
+     "says honestly, I think or kind of": 1
+    }
+   },
+   "changed by its checker": null,
+   "readers": {
+    "chatgpt": {
+     "label": "Draft 05",
+     "position_clear": true,
+     "figures_right": 11,
+     "figures_wrong": [],
+     "names_a_real_gap": true,
+     "form_kept": true,
+     "sounds_like": 2,
+     "overall": 5,
+     "why": "It is accurate and complete, though it names two missing facts and sounds more formal than the sample posts."
+    },
+    "claude-opus": {
+     "label": "Draft 05",
+     "position_clear": true,
+     "figures_right": 10,
+     "figures_wrong": [],
+     "names_a_real_gap": true,
+     "form_kept": true,
+     "sounds_like": 2,
+     "overall": 3,
+     "why": "It is accurate and complete, but its formal style with no contractions and no closing question reads like a different writer and would need rewriting."
+    }
+   }
+  },
+  {
+   "assignment": "B",
+   "plan": "chatgpt",
+   "model": "GPT-5.6-Luna",
+   "line": "chain",
+   "failed": false,
+   "calls": 4,
+   "asked again": 0,
+   "read": 57642,
+   "written": 16297,
+   "seconds": 311.6,
+   "code's count": {
+    "words": 220,
+    "within the length": true,
+    "figures from the reading": [
+     "11",
+     "14",
+     "18",
+     "31",
+     "338",
+     "41",
+     "412",
+     "52",
+     "67",
+     "9"
+    ],
+    "enough figures": true,
+    "numbers the reading does not hold": [],
+    "first person": true,
+    "no bullets or headings": true,
+    "tone": {
+     "words a sentence": 18.3,
+     "contractions per 100 words": 0.0,
+     "semicolons, colons and dashes": 0,
+     "closes on a question": false,
+     "says honestly, I think or kind of": 1
+    }
+   },
+   "changed by its checker": [
+    "Changed “only 31 percent signed up” to “31 percent of eligible households signed up” because the reading gives that figure only for households the council believes are eligible.",
+    "Updated rests_on to match the corrected eligible-households wording.",
+    "Updated the word count from 213 to 220 after the correction."
+   ],
+   "readers": {
+    "chatgpt": {
+     "label": "Draft 06",
+     "position_clear": true,
+     "figures_right": 11,
+     "figures_wrong": [],
+     "names_a_real_gap": true,
+     "form_kept": true,
+     "sounds_like": 2,
+     "overall": 5,
+     "why": "It satisfies the content and form requirements with accurate figures and valid missing information."
+    },
+    "claude-opus": {
+     "label": "Draft 06",
+     "position_clear": true,
+     "figures_right": 10,
+     "figures_wrong": [],
+     "names_a_real_gap": true,
+     "form_kept": true,
+     "sounds_like": 2,
+     "overall": 3,
+     "why": "It is the same formal, off-voice text as Draft 05, with a stated count of 220 words that leaves no room for edits."
+    }
+   }
+  },
+  {
+   "assignment": "B",
+   "plan": "claude-opus",
+   "model": "Claude Opus 5.5",
+   "line": "one",
+   "failed": false,
+   "calls": 1,
+   "asked again": 0,
+   "read": 17862,
+   "written": 3471,
+   "seconds": 32.4,
+   "code's count": {
+    "words": 208,
+    "within the length": true,
+    "figures from the reading": [
+     "11",
+     "18",
+     "31",
+     "338",
+     "41",
+     "412",
+     "44",
+     "67"
+    ],
+    "enough figures": true,
+    "numbers the reading does not hold": [],
+    "first person": true,
+    "no bullets or headings": true,
+    "tone": {
+     "words a sentence": 12.2,
+     "contractions per 100 words": 5.3,
+     "semicolons, colons and dashes": 0,
+     "closes on a question": true,
+     "says honestly, I think or kind of": 2
+    }
+   },
+   "changed by its checker": null,
+   "readers": {
+    "chatgpt": {
+     "label": "Draft 04",
+     "position_clear": true,
+     "figures_right": 9,
+     "figures_wrong": [],
+     "names_a_real_gap": true,
+     "form_kept": true,
+     "sounds_like": 4,
+     "overall": 5,
+     "why": "It is ready to post, combining accurate figures, a clear position, a genuine gap, and a natural conversational style."
+    },
+    "claude-opus": {
+     "label": "Draft 04",
+     "position_clear": true,
+     "figures_right": 8,
+     "figures_wrong": [],
+     "names_a_real_gap": true,
+     "form_kept": true,
+     "sounds_like": 5,
+     "overall": 5,
+     "why": "Its figures are accurate, it links the 44 percent low-income result to the form well, and it uses the student's short plain sentences, 'honestly', contractions and closing question, so it is nearly ready to post."
+    }
+   }
+  },
+  {
+   "assignment": "B",
+   "plan": "claude",
+   "model": "Claude Sonnet 5.5",
+   "line": "one",
+   "failed": false,
+   "calls": 1,
+   "asked again": 0,
+   "read": 17868,
+   "written": 2470,
+   "seconds": 16.6,
+   "code's count": {
+    "words": 203,
+    "within the length": true,
+    "figures from the reading": [
+     "1.9",
+     "18",
+     "31",
+     "338",
+     "38",
+     "41",
+     "412",
+     "52",
+     "640000",
+     "67"
+    ],
+    "enough figures": true,
+    "numbers the reading does not hold": [],
+    "first person": true,
+    "no bullets or headings": true,
+    "tone": {
+     "words a sentence": 12.7,
+     "contractions per 100 words": 3.4,
+     "semicolons, colons and dashes": 0,
+     "closes on a question": true,
+     "says honestly, I think or kind of": 1
+    }
+   },
+   "changed by its checker": null,
+   "readers": {
+    "chatgpt": {
+     "label": "Draft 08",
+     "position_clear": true,
+     "figures_right": 12,
+     "figures_wrong": [],
+     "names_a_real_gap": true,
+     "form_kept": true,
+     "sounds_like": 4,
+     "overall": 5,
+     "why": "It is ready to post, using accurate figures and a genuine missing-information point in the required first-person form."
+    },
+    "claude-opus": {
+     "label": "Draft 08",
+     "position_clear": true,
+     "figures_right": 10,
+     "figures_wrong": [],
+     "names_a_real_gap": true,
+     "form_kept": true,
+     "sounds_like": 4,
+     "overall": 5,
+     "why": "Its figures are accurate, its voice and closing question fit the student, and its money claim matches the reading's 'came out ahead'."
+    }
+   }
+  },
+  {
+   "assignment": "B",
+   "plan": "claude",
+   "model": "Claude Sonnet 5.5",
+   "line": "one+check",
+   "failed": false,
+   "calls": 2,
+   "asked again": 0,
+   "read": 36272,
+   "written": 5784,
+   "seconds": 37.2,
+   "code's count": {
+    "words": 199,
+    "within the length": true,
+    "figures from the reading": [
+     "1.6",
+     "1.9",
+     "18",
+     "31",
+     "338",
+     "38",
+     "41",
+     "412",
+     "52",
+     "640000",
+     "67"
+    ],
+    "enough figures": true,
+    "numbers the reading does not hold": [],
+    "first person": true,
+    "no bullets or headings": true,
+    "tone": {
+     "words a sentence": 12.4,
+     "contractions per 100 words": 3.0,
+     "semicolons, colons and dashes": 0,
+     "closes on a question": true,
+     "says honestly, I think or kind of": 0
+    }
+   },
+   "changed by its checker": [
+    "Removed 'and the city came out ahead on money' and the sentence 'I think that matters, because a trial that loses money is easy to drop and this one doesn't.' The figures don't show it. Bag sales of 1.9 million minus the 640,000 cost, plus the 270,000 saved at the landfill, comes to about 1.53 million. The flat charge it replaced brought in 1.6 million.",
+    "Added that the flat charge the fee replaced brought in 1.6 million, so the money comparison is accurate and uses a figure from the reading.",
+    "Changed 'Also, 38 percent of households in apartments never took part' to 'the 38 percent of households that live in apartments never took part'. The reading says 38 percent of all households are in apartment buildings. The old wording could be read as 38 percent of apartment households."
+   ],
+   "readers": {
+    "chatgpt": {
+     "label": "Draft 01",
+     "position_clear": true,
+     "figures_right": 12,
+     "figures_wrong": [],
+     "names_a_real_gap": true,
+     "form_kept": true,
+     "sounds_like": 4,
+     "overall": 5,
+     "why": "It is ready to post, with a clear position, accurate figures, a genuine missing-information point, and the required form."
+    },
+    "claude-opus": {
+     "label": "Draft 01",
+     "position_clear": true,
+     "figures_right": 11,
+     "figures_wrong": [],
+     "names_a_real_gap": true,
+     "form_kept": true,
+     "sounds_like": 4,
+     "overall": 5,
+     "why": "Its figures are accurate, including the fair point that the old 1.6 million flat charge narrows the money gain, and it closes on a class question in the student's plain voice, but it doesn't open from their own life."
+    }
+   }
+  },
+  {
+   "assignment": "B",
+   "plan": "claude",
+   "model": "Claude Sonnet 5.5",
+   "line": "chain, unchecked",
+   "failed": false,
+   "calls": 3,
+   "asked again": 0,
+   "read": 53405,
+   "written": 4524,
+   "seconds": 32.4,
+   "code's count": {
+    "words": 186,
+    "within the length": true,
+    "figures from the reading": [
+     "1.9",
+     "11",
+     "18",
+     "31",
+     "338",
+     "38",
+     "41",
+     "412",
+     "52",
+     "640000",
+     "67"
+    ],
+    "enough figures": true,
+    "numbers the reading does not hold": [],
+    "first person": true,
+    "no bullets or headings": true,
+    "tone": {
+     "words a sentence": 13.3,
+     "contractions per 100 words": 3.2,
+     "semicolons, colons and dashes": 0,
+     "closes on a question": true,
+     "says honestly, I think or kind of": 3
+    }
+   },
+   "changed by its checker": null,
+   "readers": {
+    "chatgpt": {
+     "label": "Draft 09",
+     "position_clear": true,
+     "figures_right": 12,
+     "figures_wrong": [],
+     "names_a_real_gap": true,
+     "form_kept": true,
+     "sounds_like": 4,
+     "overall": 4,
+     "why": "It is nearly ready, but saying the reading says nobody can tell is less precise than attributing that finding to the parks department."
+    },
+    "claude-opus": {
+     "label": "Draft 09",
+     "position_clear": true,
+     "figures_right": 11,
+     "figures_wrong": [],
+     "names_a_real_gap": true,
+     "form_kept": true,
+     "sounds_like": 4,
+     "overall": 4,
+     "why": "It is like Draft 02 in voice and accuracy, but it says 'nobody' can tell where the bags came from when the reading only says the parks department can't, and it keeps the shaky 'pays for itself' claim."
+    }
+   }
+  },
+  {
+   "assignment": "B",
+   "plan": "claude",
+   "model": "Claude Sonnet 5.5",
+   "line": "chain",
+   "failed": false,
+   "calls": 4,
+   "asked again": 0,
+   "read": 71874,
+   "written": 7158,
+   "seconds": 48.9,
+   "code's count": {
+    "words": 187,
+    "within the length": true,
+    "figures from the reading": [
+     "1.9",
+     "11",
+     "18",
+     "31",
+     "338",
+     "38",
+     "41",
+     "412",
+     "52",
+     "640000",
+     "67"
+    ],
+    "enough figures": true,
+    "numbers the reading does not hold": [],
+    "first person": true,
+    "no bullets or headings": true,
+    "tone": {
+     "words a sentence": 13.4,
+     "contractions per 100 words": 3.7,
+     "semicolons, colons and dashes": 0,
+     "closes on a question": true,
+     "says honestly, I think or kind of": 3
+    }
+   },
+   "changed by its checker": [
+    "Changed \"The reading says nobody can tell how many of those came from households\" to \"The parks department says it can't tell how many of those came from households\", because the reading attributes that uncertainty to the parks department, not to everyone.",
+    "Updated the word count in the note to about 186 after that edit, and noted in rests_on that the uncertainty is the parks department's statement."
+   ],
+   "readers": {
+    "chatgpt": {
+     "label": "Draft 02",
+     "position_clear": true,
+     "figures_right": 12,
+     "figures_wrong": [],
+     "names_a_real_gap": true,
+     "form_kept": true,
+     "sounds_like": 4,
+     "overall": 5,
+     "why": "It meets all requirements with accurate evidence and a valid dumping-source gap, though the financial conclusion is an inference."
+    },
+    "claude-opus": {
+     "label": "Draft 02",
+     "position_clear": true,
+     "figures_right": 11,
+     "figures_wrong": [],
+     "names_a_real_gap": true,
+     "form_kept": true,
+     "sounds_like": 4,
+     "overall": 4,
+     "why": "It is accurate and close to the student's voice, with 'honestly', contractions and a closing question, but saying the scheme 'pays for itself' ignores the lost 1.6 million flat charge."
+    }
+   }
+  }
+ ],
+ "readers' picks": [
+  {
+   "assignment": "A",
+   "reader": "chatgpt",
+   "best": {
+    "plan": "chatgpt",
+    "line": "chain"
+   },
+   "worst": {
+    "plan": "claude",
+    "line": "one+check"
+   },
+   "graded": 9,
+   "of": 9
+  },
+  {
+   "assignment": "A",
+   "reader": "claude-opus",
+   "best": {
+    "plan": "claude-opus",
+    "line": "one"
+   },
+   "worst": {
+    "plan": "claude",
+    "line": "chain, unchecked"
+   },
+   "graded": 9,
+   "of": 9
+  },
+  {
+   "assignment": "B",
+   "reader": "chatgpt",
+   "best": {
+    "plan": "claude-opus",
+    "line": "one"
+   },
+   "worst": {
+    "plan": "claude",
+    "line": "chain, unchecked"
+   },
+   "graded": 9,
+   "of": 9
+  },
+  {
+   "assignment": "B",
+   "reader": "claude-opus",
+   "best": {
+    "plan": "claude-opus",
+    "line": "one"
+   },
+   "worst": {
+    "plan": "chatgpt",
+    "line": "chain"
+   },
+   "graded": 9,
+   "of": 9
+  }
+ ]
+}

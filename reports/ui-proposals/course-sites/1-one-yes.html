@@ -1,0 +1,20 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><title>Still</title>
+<link rel="stylesheet" href="../../../concierge/ui/workspace/web/noir.css"><link rel="stylesheet" href="still.css"></head><body>
+<aside id="sidebar"></aside><main id="content"></main>
+<div id="layer" hidden></div><div id="toast" hidden></div><div id="ghost" hidden></div>
+<script src="../../../concierge/ui/workspace/web/parts.js"></script><script src="../../../concierge/ui/workspace/web/cast.js"></script><script src="../../../concierge/ui/workspace/web/store.js"></script><script src="../../../concierge/ui/workspace/web/reading.js"></script><script src="../../../concierge/ui/workspace/web/due.js"></script><script src="../../../concierge/ui/workspace/web/kit.js"></script><script src="shared.js"></script><script src="list.js"></script>
+<script>
+side("home");
+home("Tuesday 12 January", "Nothing needs you.", "This week: 3 to hand in.", "Worksheet 2 is due on Friday at 23:59, Problem set 2 and Site note 2 on Sunday at 23:59.",
+  [due1("Fri 23:59", "Worksheet 2", "Weekly problems", "MATH 240", "Not handed in"), due1("Sun 23:59", "Problem set 2", "", "CIVE 310", "Not handed in"), due1("Sun 23:59", "Site note 2", "Site notes", "URBS 205", "Not handed in")],
+  [el("section", "home-news", label("New since yesterday"), news("Problem set 2 was posted", "CIVE 310 \u00b7 Canvas \u00b7 due Sun 23:59", "Draft it"))]);
+const site = (on, name, host, why) => el("label", `web-row${on === null ? " off" : ""}`, on === null ? el("span", "") : box(on), el("b", "", name), el("span", "host", host), el("small", "", why));
+sheet("Let Noir read your courses' own websites?", [
+  el("p", "hin", "Two of your courses keep work on a website outside Canvas. Noir can read those pages the way your browser opens them."),
+  el("div", "web-list", site(true, "MATH 240", "math240.college.example", "its Canvas home page leads there"), site(true, "CIVE 310", "hydro.college.example", "2 assignments lead there")),
+  el("p", "web-head", "These want a sign-in of their own, so Noir leaves them to you:"),
+  el("div", "web-list", site(null, "URBS 205", "homework.publisher.example", "its due dates come through Canvas"), site(null, "ENGL 110", "board.example", "a class discussion board")),
+  el("div", "web-facts", el("p", "", el("b", "", "What it reads: "), "the page your course leads to, and the course pages and PDFs that page lists. Once a day while Noir is open."),
+    el("p", "", el("b", "", "What leaves this computer: "), "a plain request for each page. Never your name, and never a sign-in.")),
+], el("span", "dialog-note", "You can turn any of them off on the course's page."), el("span", "spring"), button("btn", "Not now", no), button("btn primary", "Read them", no));
+</script></body></html>

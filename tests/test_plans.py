@@ -1,9 +1,13 @@
 """A plan's model where a task's answer is written (concierge/plans.py), with the companies'
 apps played by a stand-in: no test starts one, and conftest sees to it that none can."""
 
+import base64
 import json
 import os
+import subprocess
+import sys
 import threading
+import time
 from pathlib import Path
 
 import pytest
@@ -216,7 +220,7 @@ def test_an_answer_through_claude_code_comes_in_pieces():
     command = played.started[0]["command"]
     assert command[1] == "-p" and command[command.index("--model") + 1] == SONNET
     assert command[command.index("--system-prompt") + 1] == plans.WRITER  # the coding agent's own instructions give way to this
-    assert command[command.index("--disallowedTools") + 1].startswith("Bash,Edit,Write")
+    assert command[command.index("--disallowedTools") + 1].startswith("Bash,Edit,Write") and "--no-session-persistence" in command  # no copy of the question is left on this computer
     assert not any("You are Writer" in part for part in command) and "You are Writer." in played.given[0]
     assert writer.last_tokens == (29000, 12) and writer.last_reason == "stop"
     assert usage.summary()[CLAUDE_CODE]["limits"][0]["used"] == 0.25
@@ -257,6 +261,57 @@ def test_claude_code_saying_it_failed():
     assert "couldn't answer through Claude Code: Invalid API key · Please run /login." in str(caught.value)
 
 
+# ------------------------------------------------------------ pictures that go with a question (24 December 2026)
+
+PAGES = [base64.b64encode(b"\x89PNG page one").decode(), base64.b64encode(b"\x89PNG page two").decode()]
+WITH_PAGES = [ASKED[0], {**ASKED[1], "images": PAGES}]
+
+
+def test_codex_is_given_each_picture_as_a_file_that_is_gone_afterwards():
+    seen = {}
+
+    class Looking(App):
+        def __call__(self, command, **more):
+            seen.update({Path(command[at + 1]).name: Path(command[at + 1]).read_bytes() for at, one in enumerate(command) if one == "-i"})
+            return super().__call__(command, **more)
+
+    played = Looking(codex(json.dumps({"answer": "Both.", "used": [1, 2]})))
+    assert model(CODEX, played).chat_json("ignored", WITH_PAGES, FORM) == {"answer": "Both.", "used": [1, 2]}
+    assert seen == {"page-1.png": b"\x89PNG page one", "page-2.png": b"\x89PNG page two"}
+    started = played.started[0]
+    assert started["form"] == plans.strict(FORM) and not Path(started["folder"]).exists() and started["command"][-1] == "-"
+    assert played.given == [plans.as_one(ASKED)] and not any(PAGES[0] in part for part in started["command"])  # the question itself is as it was
+
+
+def test_claude_code_is_given_the_question_and_its_pictures_as_one_message():
+    played = App(claude(("{}",), structured_output={"answer": "Both.", "used": [1, 2]}))
+    assert model(CLAUDE_CODE, played).chat_json("ignored", WITH_PAGES, FORM) == {"answer": "Both.", "used": [1, 2]}
+    command = played.started[0]["command"]
+    assert command[command.index("--input-format") + 1] == "stream-json" and "--json-schema" in command and not any(PAGES[0] in part for part in command)
+    (line,) = played.given[0].splitlines()
+    told = json.loads(line)
+    assert told["type"] == "user" and told["message"]["role"] == "user"
+    words, *shown = told["message"]["content"]
+    assert words == {"type": "text", "text": plans.as_one(ASKED)}
+    assert shown == [{"type": "image", "source": {"type": "base64", "media_type": "image/png", "data": one}} for one in PAGES]
+
+
+def test_an_app_asked_again_in_words_is_shown_the_pictures_again():
+    refused = [{"type": "turn.failed", "error": {"message": json.dumps({"error": {"message": "Invalid schema for response_format"}})}}]
+    played = App(refused, codex('{"answer": "One.", "used": [1]}'))
+    model(CODEX, played).chat_json("ignored", WITH_PAGES, FORM)
+    assert [one["command"].count("-i") for one in played.started] == [2, 2]
+
+
+def test_a_question_with_no_pictures_is_asked_as_it_always_was():
+    for app, reply in ((CODEX, codex()), (CLAUDE_CODE, claude())):
+        played = App(reply)
+        "".join(model(app, played).chat("ignored", ASKED))
+        assert "-i" not in played.started[0]["command"] and "--input-format" not in played.started[0]["command"] and played.given == [plans.as_one(ASKED)]
+    assert plans.pictures_in(ASKED) == [] and plans.pictures_in([{"role": "user", "content": "x", "images": [None, "", 3, "ok"]}]) == ["ok"]
+    assert len(plans.pictures_in([{"images": ["x"] * 90}])) == plans.MOST_PICTURES
+
+
 # ------------------------------------------------------------ what can go wrong around the app
 
 
@@ -281,13 +336,65 @@ def test_stop_ends_the_app_at_once():
     played = App(codex("Half")[:3], hangs=True)
     writer = model(CODEX, played, stopped=stopped)
     pieces = writer.chat("ignored", ASKED)
-    assert next(pieces) == "Half"
+    assert next(pieces) == "Half" and any(one is played.processes[0] for one in plans._going)  # known as going, for the program's end
     stopped.set()
     assert list(pieces) == [] and played.processes[0].killed.is_set()  # it ends, with what came before the stop
+    assert not any(one is played.processes[0] for one in plans._going)
     played = App([], hangs=True)
     with pytest.raises(plans.Stopped):
         model(CODEX, played, stopped=stopped).chat_json("ignored", ASKED, FORM)
     assert played.processes[0].killed.is_set() and len(played.started) == 1
+
+
+@pytest.mark.skipif(sys.platform != "win32", reason="an app installed as a command file is Windows'")
+def test_an_app_that_was_started_by_a_small_program_is_ended_with_it(tmp_path):
+    # As npm installs them: claude.cmd starts the real one. Ended by itself, the real one went on, and went on using the plan.
+    marks = tmp_path / "alive.txt"
+    (tmp_path / "real.py").write_text(f"import time, pathlib\np = pathlib.Path(r'{marks}')\nfor n in range(200):\n    p.write_text(str(n)); time.sleep(0.05)\n", encoding="utf-8")
+    process = subprocess.Popen(["cmd.exe", "/d", "/c", sys.executable, str(tmp_path / "real.py")], stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL, creationflags=subprocess.CREATE_NO_WINDOW)
+    until = time.monotonic() + 20
+    while not marks.exists() and time.monotonic() < until:
+        time.sleep(0.05)
+    assert marks.exists()
+    plans.PlanModel._end(process)
+    process.wait(10)
+    time.sleep(0.3)
+    last = marks.read_text(encoding="utf-8")
+    time.sleep(0.5)
+    assert marks.read_text(encoding="utf-8") == last and int(last or 0) < 199
+
+
+def test_stop_ends_what_the_app_started_too_and_not_only_the_app(monkeypatch):
+    ended = []
+    monkeypatch.setattr(plans.PlanModel, "_end", staticmethod(lambda process: (ended.append(process), process.kill())))
+    stopped = threading.Event()
+    played = App(codex("Half")[:3], hangs=True)
+    pieces = model(CODEX, played, stopped=stopped).chat("ignored", ASKED)
+    next(pieces)
+    stopped.set()
+    list(pieces)
+    assert len(ended) == 1 and ended[0] is played.processes[0]
+
+
+def test_an_app_still_answering_as_noir_closes_is_ended_there_and_then():
+    # The run that asked is on a thread that goes with the program: waiting for it to see the stop, the app was left running.
+    class Going:
+        pid, killed = None, False
+
+        def poll(self):
+            return 1 if self.killed else None
+
+        def kill(self):
+            self.killed = True
+
+    one, over = Going(), Going()
+    over.poll = lambda: 0
+    plans._going[:] = [one, over]
+    try:
+        plans.end_started()
+    finally:
+        plans._going.clear()
+    assert one.killed and not over.killed
 
 
 def test_an_answer_nobody_reads_to_the_end_ends_the_app():

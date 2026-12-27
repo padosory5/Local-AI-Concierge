@@ -1,0 +1,19 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><title>Still</title>
+<link rel="stylesheet" href="../../../concierge/ui/workspace/web/noir.css"><link rel="stylesheet" href="still.css"></head><body>
+<aside id="sidebar"></aside><main id="content"></main>
+<div id="layer" hidden></div><div id="toast" hidden></div><div id="ghost" hidden></div>
+<script src="../../../concierge/ui/workspace/web/parts.js"></script><script src="../../../concierge/ui/workspace/web/cast.js"></script><script src="../../../concierge/ui/workspace/web/store.js"></script><script src="../../../concierge/ui/workspace/web/reading.js"></script><script src="../../../concierge/ui/workspace/web/due.js"></script><script src="../../../concierge/ui/workspace/web/kit.js"></script><script src="shared.js"></script><script src="list.js"></script>
+<script>
+side("coursework");
+const q = (n, words, more = null) => el("div", "cw-qa", el("div", "cw-q", el("span", "cw-qn", `${n}.`), el("div", "cw-qb site", el("p", "site-p", ...words), more)), el("div", "cw-part none", el("div", "cw-part-body", el("p", "part-quiet", "Noir hasn't answered this yet."))));
+const sub = (t) => el("sub", "", t);
+page(list("Problem set 2"), el("div", "cw-detail", headed("Problem set 2", "CIVE 310 \u00b7 Canvas \u00b7 course website", "Due on Sunday at 23:59 \u00b7 Not handed in", el("p", "part-quiet cw-placed", "Under Problem sets on the syllabus, 25% of the grade.")),
+  el("div", "cw-acts", button("btn small", "Open in Canvas", no), button("btn small", "Open the page it's from", no), button("btn small", "Mark done", no)),
+  el("div", "cw-tabs", button("cw-tab cw-head", "What it asks", no), button("cw-tab cw-head on", "Questions", no)),
+  el("div", "cw-body", el("div", "cw-main",
+    el("p", "part-quiet", "Canvas only says \u201cSee the course site for this week's problems.\u201d These are from hydro.college.example, read today 14:05."),
+    q(1, ["A town uses 14,000 m", el("sup", "", "3"), " of water on its busiest day. Size the equalising storage from the table on page 3 of the notes."]),
+    q(2, ["For the pipe in the figure, find the head lost between A and B when Q", sub("1"), " is 0.12 m", el("sup", "", "3"), "/s. State the friction factor you used."]),
+    q(3, ["Repeat question 2 with the pipe ten years older. Say in one sentence what the town should do."])),
+    asks("Ask about Problem set 2", el("p", "part-quiet", "Answers come from what the course site shows for it.")))));
+</script></body></html>

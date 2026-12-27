@@ -1,0 +1,822 @@
+[
+ {
+  "id": "s01",
+  "title": "Quiz 3",
+  "kind": "quiz",
+  "want": "exam",
+  "before": "exam",
+  "now": "exam",
+  "by": "says",
+  "words": "Every Friday the first fifteen minutes of lecture are a quiz."
+ },
+ {
+  "id": "s01",
+  "title": "Problem Set 4",
+  "kind": "quiz",
+  "want": "homework",
+  "before": "exam",
+  "now": "homework",
+  "by": "settled by its name",
+  "words": ""
+ },
+ {
+  "id": "s01",
+  "title": "Midterm 2",
+  "kind": "assignment",
+  "want": "exam",
+  "before": "exam",
+  "now": "exam",
+  "by": "settled by its name",
+  "words": ""
+ },
+ {
+  "id": "s02",
+  "title": "Quiz 2",
+  "kind": "quiz",
+  "want": "homework",
+  "before": "exam",
+  "now": "homework",
+  "by": "says",
+  "words": "A quiz opens each Monday and closes Sunday at 11:59 pm."
+ },
+ {
+  "id": "s02",
+  "title": "Midterm",
+  "kind": "assignment",
+  "want": "exam",
+  "before": "exam",
+  "now": "exam",
+  "by": "settled by its name",
+  "words": ""
+ },
+ {
+  "id": "s02",
+  "title": "Response Paper 1",
+  "kind": "assignment",
+  "want": "homework",
+  "before": "homework",
+  "now": "homework",
+  "by": "settled by its name",
+  "words": ""
+ },
+ {
+  "id": "s02",
+  "title": "Final Exam",
+  "kind": "quiz",
+  "want": "exam",
+  "before": "exam",
+  "now": "exam",
+  "by": "settled by its name",
+  "words": ""
+ },
+ {
+  "id": "s02",
+  "title": "Chapter 5 Check",
+  "kind": "quiz",
+  "want": "unsaid",
+  "before": "exam",
+  "now": "homework",
+  "by": "says",
+  "words": "A quiz opens each Monday and closes Sunday at 11:59 pm."
+ },
+ {
+  "id": "s03",
+  "title": "Tut 12 Pretest",
+  "kind": "quiz",
+  "want": "homework",
+  "before": "exam",
+  "now": "homework",
+  "by": "says",
+  "words": "Each tutorial has a short pretest that you complete online before you arrive, graded for completion, while the midterms and final are sat in person in the evening with only the data sheet we hand out."
+ },
+ {
+  "id": "s03",
+  "title": "Midterm 1",
+  "kind": "assignment",
+  "want": "exam",
+  "before": "exam",
+  "now": "exam",
+  "by": "settled by its name",
+  "words": ""
+ },
+ {
+  "id": "s03",
+  "title": "Lab 3 Report",
+  "kind": "assignment",
+  "want": "homework",
+  "before": "homework",
+  "now": "homework",
+  "by": "settled by its name",
+  "words": ""
+ },
+ {
+  "id": "s03",
+  "title": "Final Exam",
+  "kind": "quiz",
+  "want": "exam",
+  "before": "exam",
+  "now": "exam",
+  "by": "settled by its name",
+  "words": ""
+ },
+ {
+  "id": "s04",
+  "title": "Reading Quiz 4",
+  "kind": "quiz",
+  "want": "homework",
+  "before": "exam",
+  "now": "homework",
+  "by": "says",
+  "words": "Do them at home any time before Tuesday's lecture; you have unlimited tries."
+ },
+ {
+  "id": "s04",
+  "title": "Section Quiz 4",
+  "kind": "quiz",
+  "want": "exam",
+  "before": "exam",
+  "now": "exam",
+  "by": "says",
+  "words": "Section quizzes (15%) happen in your Thursday discussion section."
+ },
+ {
+  "id": "s04",
+  "title": "Homework 5",
+  "kind": "quiz",
+  "want": "homework",
+  "before": "exam",
+  "now": "homework",
+  "by": "settled by its name",
+  "words": ""
+ },
+ {
+  "id": "s04",
+  "title": "Midterm 2",
+  "kind": "assignment",
+  "want": "exam",
+  "before": "exam",
+  "now": "exam",
+  "by": "settled by its name",
+  "words": ""
+ },
+ {
+  "id": "s05",
+  "title": "Unit 2 Test",
+  "kind": "quiz",
+  "want": "homework",
+  "before": "exam",
+  "now": "homework",
+  "by": "says",
+  "words": "Despite the name, these are take-home."
+ },
+ {
+  "id": "s05",
+  "title": "Reading Reflection 5",
+  "kind": "assignment",
+  "want": "homework",
+  "before": "homework",
+  "now": "homework",
+  "by": "settled by its name",
+  "words": ""
+ },
+ {
+  "id": "s05",
+  "title": "Final Paper",
+  "kind": "assignment",
+  "want": "homework",
+  "before": "homework",
+  "now": "homework",
+  "by": "settled by its name",
+  "words": ""
+ },
+ {
+  "id": "s06",
+  "title": "Tut 10 Pretest",
+  "kind": "quiz",
+  "want": "unsaid",
+  "before": "exam",
+  "now": "homework",
+  "by": "part",
+  "words": "pretests"
+ },
+ {
+  "id": "s06",
+  "title": "WeBWorK 6",
+  "kind": "quiz",
+  "want": "homework",
+  "before": "exam",
+  "now": "homework",
+  "by": "part",
+  "words": "WeBWorK"
+ },
+ {
+  "id": "s06",
+  "title": "Midterm 2",
+  "kind": "assignment",
+  "want": "exam",
+  "before": "exam",
+  "now": "exam",
+  "by": "settled by its name",
+  "words": ""
+ },
+ {
+  "id": "s06",
+  "title": "Final Exam",
+  "kind": "assignment",
+  "want": "exam",
+  "before": "exam",
+  "now": "exam",
+  "by": "settled by its name",
+  "words": ""
+ },
+ {
+  "id": "s07",
+  "title": "Pretest 4",
+  "kind": "quiz",
+  "want": "homework",
+  "before": "exam",
+  "now": "homework",
+  "by": "part",
+  "words": "Pretests"
+ },
+ {
+  "id": "s07",
+  "title": "Midterm 1",
+  "kind": "assignment",
+  "want": "exam",
+  "before": "exam",
+  "now": "exam",
+  "by": "settled by its name",
+  "words": ""
+ },
+ {
+  "id": "s07",
+  "title": "Final Exam",
+  "kind": "quiz",
+  "want": "exam",
+  "before": "exam",
+  "now": "exam",
+  "by": "settled by its name",
+  "words": ""
+ },
+ {
+  "id": "s07",
+  "title": "Quiz 1",
+  "kind": "quiz",
+  "want": "unsaid",
+  "before": "exam",
+  "now": "exam",
+  "by": "name",
+  "words": ""
+ },
+ {
+  "id": "s08",
+  "title": "Survey Pretest Report",
+  "kind": "assignment",
+  "want": "homework",
+  "before": "homework",
+  "now": "homework",
+  "by": "settled by its name",
+  "words": ""
+ },
+ {
+  "id": "s08",
+  "title": "Check-in 6",
+  "kind": "quiz",
+  "want": "homework",
+  "before": "exam",
+  "now": "homework",
+  "by": "settled by its name",
+  "words": ""
+ },
+ {
+  "id": "s08",
+  "title": "Test 1",
+  "kind": "quiz",
+  "want": "exam",
+  "before": "exam",
+  "now": "exam",
+  "by": "says",
+  "words": "The two tests are sat during class time in weeks 5 and 10, closed book."
+ },
+ {
+  "id": "s08",
+  "title": "Field Notebook 3",
+  "kind": "assignment",
+  "want": "homework",
+  "before": "homework",
+  "now": "homework",
+  "by": "settled by its name",
+  "words": ""
+ },
+ {
+  "id": "s08",
+  "title": "Map Quiz",
+  "kind": "quiz",
+  "want": "unsaid",
+  "before": "exam",
+  "now": "exam",
+  "by": "name",
+  "words": ""
+ },
+ {
+  "id": "s09",
+  "title": "Module 3 Self-Check",
+  "kind": "quiz",
+  "want": "homework",
+  "before": "exam",
+  "now": "homework",
+  "by": "says",
+  "words": "Retake them as often as you wish before the module closes."
+ },
+ {
+  "id": "s09",
+  "title": "Practice Set 7",
+  "kind": "assignment",
+  "want": "homework",
+  "before": "homework",
+  "now": "homework",
+  "by": "settled by its name",
+  "words": ""
+ },
+ {
+  "id": "s09",
+  "title": "Midterm Exam",
+  "kind": "quiz",
+  "want": "exam",
+  "before": "exam",
+  "now": "exam",
+  "by": "settled by its name",
+  "words": ""
+ },
+ {
+  "id": "s09",
+  "title": "Final Exam",
+  "kind": "quiz",
+  "want": "exam",
+  "before": "exam",
+  "now": "exam",
+  "by": "settled by its name",
+  "words": ""
+ },
+ {
+  "id": "s10",
+  "title": "Quiz 4",
+  "kind": "quiz",
+  "want": "unsaid",
+  "before": "exam",
+  "now": "exam",
+  "by": "name",
+  "words": ""
+ },
+ {
+  "id": "s10",
+  "title": "Case Study",
+  "kind": "assignment",
+  "want": "homework",
+  "before": "homework",
+  "now": "homework",
+  "by": "settled by its name",
+  "words": ""
+ },
+ {
+  "id": "s10",
+  "title": "Final Examination",
+  "kind": "assignment",
+  "want": "exam",
+  "before": "exam",
+  "now": "exam",
+  "by": "settled by its name",
+  "words": ""
+ },
+ {
+  "id": "s10",
+  "title": "Dosage Calculation Competency",
+  "kind": "quiz",
+  "want": "unsaid",
+  "before": "exam",
+  "now": "homework",
+  "by": "name",
+  "words": ""
+ },
+ {
+  "id": "s11",
+  "title": "온라인 연습 5",
+  "kind": "quiz",
+  "want": "homework",
+  "before": "exam",
+  "now": "homework",
+  "by": "settled by its name",
+  "words": ""
+ },
+ {
+  "id": "s11",
+  "title": "단어 시험 6",
+  "kind": "quiz",
+  "want": "exam",
+  "before": "exam",
+  "now": "exam",
+  "by": "says",
+  "words": "단어 시험 매주 금요일 수업 시작할 때 교실에서 봅니다."
+ },
+ {
+  "id": "s11",
+  "title": "중간고사",
+  "kind": "assignment",
+  "want": "exam",
+  "before": "exam",
+  "now": "exam",
+  "by": "settled by its name",
+  "words": ""
+ },
+ {
+  "id": "s11",
+  "title": "기말고사",
+  "kind": "quiz",
+  "want": "exam",
+  "before": "exam",
+  "now": "exam",
+  "by": "settled by its name",
+  "words": ""
+ },
+ {
+  "id": "s12",
+  "title": "Checkpoint 5",
+  "kind": "quiz",
+  "want": "unsaid",
+  "before": "exam",
+  "now": "homework",
+  "by": "name",
+  "words": ""
+ },
+ {
+  "id": "s12",
+  "title": "Part-Writing 6",
+  "kind": "assignment",
+  "want": "homework",
+  "before": "homework",
+  "now": "homework",
+  "by": "settled by its name",
+  "words": ""
+ },
+ {
+  "id": "s12",
+  "title": "Sight-Singing Assessment",
+  "kind": "assignment",
+  "want": "exam",
+  "before": "homework",
+  "now": "exam",
+  "by": "says",
+  "words": "A sight-singing assessment is scheduled individually with me in week nine; you will sing a melody you have not seen, without a piano."
+ },
+ {
+  "id": "s12",
+  "title": "Final Project",
+  "kind": "assignment",
+  "want": "homework",
+  "before": "homework",
+  "now": "homework",
+  "by": "settled by its name",
+  "words": ""
+ },
+ {
+  "id": "s13",
+  "title": "Essay 2",
+  "kind": "assignment",
+  "want": "homework",
+  "before": "homework",
+  "now": "homework",
+  "by": "settled by its name",
+  "words": ""
+ },
+ {
+  "id": "s13",
+  "title": "Grammar Exercise 4",
+  "kind": "quiz",
+  "want": "homework",
+  "before": "exam",
+  "now": "homework",
+  "by": "settled by its name",
+  "words": ""
+ },
+ {
+  "id": "s13",
+  "title": "Timed Essay",
+  "kind": "assignment",
+  "want": "exam",
+  "before": "homework",
+  "now": "homework",
+  "by": "settled by its name",
+  "words": ""
+ },
+ {
+  "id": "s13",
+  "title": "Reading Quiz 3",
+  "kind": "quiz",
+  "want": "unsaid",
+  "before": "exam",
+  "now": "homework",
+  "by": "name",
+  "words": ""
+ },
+ {
+  "id": "s14",
+  "title": "Warm-up 9",
+  "kind": "quiz",
+  "want": "homework",
+  "before": "exam",
+  "now": "homework",
+  "by": "says",
+  "words": "Watch the videos, then answer the warm-up on the course site before 8 am on the day we meet."
+ },
+ {
+  "id": "s14",
+  "title": "Chapter 6 Test",
+  "kind": "quiz",
+  "want": "exam",
+  "before": "exam",
+  "now": "exam",
+  "by": "says",
+  "words": "Twice a term the problem session is replaced by a chapter test, written alone in the room with the formula sheet we provide."
+ },
+ {
+  "id": "s14",
+  "title": "Homework 7",
+  "kind": "assignment",
+  "want": "homework",
+  "before": "homework",
+  "now": "homework",
+  "by": "settled by its name",
+  "words": ""
+ },
+ {
+  "id": "s14",
+  "title": "Design Memo",
+  "kind": "assignment",
+  "want": "homework",
+  "before": "homework",
+  "now": "homework",
+  "by": "settled by its name",
+  "words": ""
+ },
+ {
+  "id": "s15",
+  "title": "Pre-lab Quiz 3",
+  "kind": "quiz",
+  "want": "homework",
+  "before": "exam",
+  "now": "homework",
+  "by": "says",
+  "words": "On the course site."
+ },
+ {
+  "id": "s15",
+  "title": "Midterm 2",
+  "kind": "assignment",
+  "want": "exam",
+  "before": "exam",
+  "now": "exam",
+  "by": "settled by its name",
+  "words": ""
+ },
+ {
+  "id": "s15",
+  "title": "Practice Exam 2",
+  "kind": "quiz",
+  "want": "homework",
+  "before": "exam",
+  "now": "homework",
+  "by": "settled by its name",
+  "words": ""
+ },
+ {
+  "id": "s15",
+  "title": "Post-lab Report 4",
+  "kind": "assignment",
+  "want": "homework",
+  "before": "homework",
+  "now": "homework",
+  "by": "settled by its name",
+  "words": ""
+ },
+ {
+  "id": "s15",
+  "title": "Safety Quiz",
+  "kind": "quiz",
+  "want": "unsaid",
+  "before": "exam",
+  "now": "exam",
+  "by": "name",
+  "words": ""
+ },
+ {
+  "id": "s16",
+  "title": "Tut 12 Pretest",
+  "kind": "quiz",
+  "want": "exam",
+  "before": "exam",
+  "now": "exam",
+  "by": "says",
+  "words": "Tutorial pretests are individual and are written during the first ten minutes of the tutorial, before any discussion."
+ },
+ {
+  "id": "s16",
+  "title": "Assignment 3",
+  "kind": "quiz",
+  "want": "homework",
+  "before": "exam",
+  "now": "homework",
+  "by": "settled by its name",
+  "words": ""
+ },
+ {
+  "id": "s16",
+  "title": "Term Test 1",
+  "kind": "assignment",
+  "want": "exam",
+  "before": "exam",
+  "now": "exam",
+  "by": "name",
+  "words": ""
+ },
+ {
+  "id": "s16",
+  "title": "Final Examination",
+  "kind": "assignment",
+  "want": "exam",
+  "before": "exam",
+  "now": "exam",
+  "by": "settled by its name",
+  "words": ""
+ },
+ {
+  "id": "s17",
+  "title": "Checkpoint 5",
+  "kind": "quiz",
+  "want": "homework",
+  "before": "exam",
+  "now": "homework",
+  "by": "says",
+  "words": "They unlock the next module, and you may attempt them from anywhere, as many times as you need."
+ },
+ {
+  "id": "s17",
+  "title": "Lab Practical",
+  "kind": "assignment",
+  "want": "exam",
+  "before": "exam",
+  "now": "exam",
+  "by": "settled by its name",
+  "words": ""
+ },
+ {
+  "id": "s17",
+  "title": "Lab 8",
+  "kind": "assignment",
+  "want": "homework",
+  "before": "homework",
+  "now": "homework",
+  "by": "settled by its name",
+  "words": ""
+ },
+ {
+  "id": "s17",
+  "title": "Module 4 Test",
+  "kind": "quiz",
+  "want": "unsaid",
+  "before": "exam",
+  "now": "exam",
+  "by": "says",
+  "words": "I will announce the arrangements for these in lecture."
+ },
+ {
+  "id": "s18",
+  "title": "Lecture Quiz 4",
+  "kind": "quiz",
+  "want": "unsaid",
+  "before": "exam",
+  "now": "exam",
+  "by": "name",
+  "words": ""
+ },
+ {
+  "id": "s18",
+  "title": "Source Post 6",
+  "kind": "assignment",
+  "want": "homework",
+  "before": "homework",
+  "now": "homework",
+  "by": "settled by its name",
+  "words": ""
+ },
+ {
+  "id": "s18",
+  "title": "Midterm",
+  "kind": "quiz",
+  "want": "exam",
+  "before": "exam",
+  "now": "exam",
+  "by": "settled by its name",
+  "words": ""
+ },
+ {
+  "id": "s18",
+  "title": "Research Essay",
+  "kind": "assignment",
+  "want": "homework",
+  "before": "homework",
+  "now": "homework",
+  "by": "settled by its name",
+  "words": ""
+ },
+ {
+  "id": "s19",
+  "title": "Ready Check 5",
+  "kind": "quiz",
+  "want": "homework",
+  "before": "exam",
+  "now": "homework",
+  "by": "says",
+  "words": "It is open-resource and must show 100% before you are admitted; repeat it until it does."
+ },
+ {
+  "id": "s19",
+  "title": "Unit 2 Exam",
+  "kind": "quiz",
+  "want": "exam",
+  "before": "exam",
+  "now": "exam",
+  "by": "settled by its name",
+  "words": ""
+ },
+ {
+  "id": "s19",
+  "title": "Skills Practical",
+  "kind": "assignment",
+  "want": "exam",
+  "before": "exam",
+  "now": "exam",
+  "by": "settled by its name",
+  "words": ""
+ },
+ {
+  "id": "s19",
+  "title": "Medication Journal 3",
+  "kind": "assignment",
+  "want": "homework",
+  "before": "homework",
+  "now": "homework",
+  "by": "settled by its name",
+  "words": ""
+ },
+ {
+  "id": "s19",
+  "title": "Math Check 2",
+  "kind": "quiz",
+  "want": "unsaid",
+  "before": "exam",
+  "now": "homework",
+  "by": "name",
+  "words": ""
+ },
+ {
+  "id": "s20",
+  "title": "Problem Set 3",
+  "kind": "quiz",
+  "want": "homework",
+  "before": "exam",
+  "now": "homework",
+  "by": "settled by its name",
+  "words": ""
+ },
+ {
+  "id": "s20",
+  "title": "Pop Quiz 4",
+  "kind": "quiz",
+  "want": "exam",
+  "before": "exam",
+  "now": "exam",
+  "by": "says",
+  "words": "Pop quizzes are exactly what they sound like: unannounced, on paper, at the start or end of a class meeting."
+ },
+ {
+  "id": "s20",
+  "title": "News Brief",
+  "kind": "assignment",
+  "want": "homework",
+  "before": "homework",
+  "now": "homework",
+  "by": "settled by its name",
+  "words": ""
+ },
+ {
+  "id": "s20",
+  "title": "Midterm",
+  "kind": "assignment",
+  "want": "exam",
+  "before": "exam",
+  "now": "exam",
+  "by": "settled by its name",
+  "words": ""
+ }
+]

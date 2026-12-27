@@ -1,0 +1,1172 @@
+{
+ "pictures": {
+  "1-home-where-you-stand.png": {
+   "drawn by the window": true,
+   "size": [
+    2303,
+    1242
+   ],
+   "share in the page's own colours": 0.93,
+   "kept": true
+  },
+  "2-assignments-this-term.png": {
+   "drawn by the window": true,
+   "size": [
+    2303,
+    1242
+   ],
+   "share in the page's own colours": 0.94,
+   "kept": true
+  },
+  "3-to-hand-in-this-term.png": {
+   "drawn by the window": true,
+   "size": [
+    2303,
+    1242
+   ],
+   "share in the page's own colours": 0.95,
+   "kept": true
+  },
+  "4-the-term-chooser.png": {
+   "drawn by the window": true,
+   "size": [
+    2303,
+    1242
+   ],
+   "share in the page's own colours": 0.94,
+   "kept": true
+  },
+  "5-a-term-that-is-over.png": {
+   "drawn by the window": true,
+   "size": [
+    2303,
+    1242
+   ],
+   "share in the page's own colours": 0.96,
+   "kept": true
+  },
+  "6-a-course-with-noirs-sum-and-the-syllabus-shares.png": {
+   "drawn by the window": true,
+   "size": [
+    2303,
+    1242
+   ],
+   "share in the page's own colours": 0.95,
+   "kept": true
+  },
+  "7-home-offers-the-fuller-way-in.png": {
+   "drawn by the window": true,
+   "size": [
+    2303,
+    1242
+   ],
+   "share in the page's own colours": 0.94,
+   "kept": true
+  },
+  "8-the-sheet-before-anything-is-set-up.png": {
+   "drawn by the window": true,
+   "size": [
+    2303,
+    1242
+   ],
+   "share in the page's own colours": 0.95,
+   "kept": true
+  },
+  "9-assignments-1100x760.png": {
+   "drawn by the window": true,
+   "size": [
+    1375,
+    950
+   ],
+   "share in the page's own colours": 0.93,
+   "kept": true
+  },
+  "9-assignments-640x560.png": {
+   "drawn by the window": true,
+   "size": [
+    800,
+    700
+   ],
+   "share in the page's own colours": 0.92,
+   "kept": true
+  }
+ },
+ "checks": {
+  "the page is ready": {
+   "holds": true
+  },
+  "both places connect, and a Space is offered only for a course of this term": {
+   "holds": true,
+   "seen": {
+    "ok": true,
+    "spaces": [
+     "Personal Workspace",
+     "BIO 201",
+     "ENGL 110",
+     "MATH 240"
+    ],
+    "offered": [
+     "BIO 201",
+     "ENGL 110",
+     "MATH 240"
+    ]
+   }
+  },
+  "Home says where the user stands in this term's courses, and nothing of a term that is over is on it": {
+   "holds": true,
+   "seen": {
+    "say": "Nothing needs you. This week: 4 to hand in, 1 exam, 1 overdue.",
+    "week": "Problem set 9 is due today at 23:59, Pre-lab questions 4 tomorrow at 17:00, Essay draft on Sunday at 23:59, and 1 more this week. Quiz 6 is on Saturday at 14:00. Lab report 3 is overdue.",
+    "rows": [
+     "Lab report 3",
+     "Problem set 9",
+     "Pre-lab questions 4",
+     "Reading response",
+     "Quiz 6 EXAM",
+     "Essay draft",
+     "Field notes",
+     "Problem set 10"
+    ],
+    "dueCourses": [
+     "BIO 201",
+     "MATH 240",
+     "ENGL 110"
+    ],
+    "stand": [
+     "BIO 201 91.4% A-",
+     "ENGL 110 88.0% B+",
+     "MATH 240NOIR’S SUM 95.0%",
+     "Problem set 8 MATH 240 9 / 10",
+     "Problem set 8 MATH 240 19 / 20",
+     "Lab report 2 BIO 201 18 / 20",
+     "Midterm bubble BIO 201 44 / 50"
+    ],
+    "standFine": [
+     "by each course's own sum · from Canvas 14:45",
+     "Noir’s sum: where a course shows your scores and no total, Noir adds them up the way the course site does.",
+     "and 1 more, each beside its assignment"
+    ],
+    "offer": [],
+    "news": [
+     "Grade posted: Lab report 2 BIO 201 · 18 / 20 · seen today 14:45",
+     "Grade posted: Midterm 1 BIO 201 · 41.5 / 50 · seen today 14:45",
+     "Grade posted: Midterm bubble BIO 201 · 44 / 50 · seen today 14:45",
+     "Grade posted: Problem set 8 MATH 240 · 19 / 20 · seen today 14:45",
+     "Grade posted: Problem set 8 MATH 240 · 9 / 10 · seen today 14:45"
+    ],
+    "errors": []
+   }
+  },
+  "Assignments lists this term's courses with all their work, each grade said as whose it is, and names the term": {
+   "holds": true,
+   "seen": {
+    "term": "Fall 2026",
+    "courses": [
+     "BIO 201 91.4% A-",
+     "ENGL 110 88.0% B+",
+     "MATH 240 95.0%NOIR’S SUM"
+    ],
+    "by": [
+     "NOIR’S SUM"
+    ],
+    "titles": [
+     "Lab report 3",
+     "Pre-lab questions 4",
+     "Quiz 6",
+     "Field notes",
+     "Lab report 2",
+     "Midterm bubble",
+     "Midterm 1",
+     "Reading response",
+     "Essay draft",
+     "Problem set 9",
+     "Problem set 10",
+     "Problem set 8",
+     "Problem set 8"
+    ],
+    "tags": [
+     "EXAM",
+     "EXAM",
+     "EXAM"
+    ],
+    "filters": [
+     "ALL",
+     "TO HAND IN",
+     "EXAMS",
+     "GRADES",
+     "Fall 2026"
+    ],
+    "errors": []
+   }
+  },
+  "an exam with nothing to hand in is under Exams with its score, and never under To hand in": {
+   "holds": true,
+   "seen": {
+    "exams": [
+     "Quiz 6",
+     "Midterm bubble",
+     "Midterm 1"
+    ],
+    "to hand in": [
+     "Lab report 3",
+     "Pre-lab questions 4",
+     "Essay draft",
+     "Problem set 9",
+     "Problem set 10"
+    ]
+   }
+  },
+  "the chooser offers this term and each one before it by name": {
+   "holds": true,
+   "seen": [
+    "Fall 2026 now",
+    "Spring 2026"
+   ]
+  },
+  "a term that is over lists its own courses, with the final grade and what each place kept of it": {
+   "holds": true,
+   "seen": {
+    "term": "Spring 2026",
+    "courses": [
+     "CHEM 142 86.2% BFINAL"
+    ],
+    "by": [
+     "FINAL"
+    ],
+    "titles": [
+     "Extra credit reflection",
+     "Problem set 6",
+     "Lab safety quiz",
+     "Final"
+    ],
+    "subs": [
+     "Not handed in",
+     "Grade posted",
+     "Grade posted",
+     "Grade posted"
+    ],
+    "tags": [
+     "EXAM",
+     "EXAM"
+    ],
+    "filters": [
+     "ALL",
+     "TO HAND IN",
+     "EXAMS",
+     "GRADES",
+     "Spring 2026"
+    ],
+    "errors": []
+   }
+  },
+  "nothing of a term that is over is to hand in": {
+   "holds": true,
+   "seen": []
+  },
+  "a course that shows no total says Noir's sum as Noir's, and how the grade is made up by the syllabus's own shares": {
+   "holds": true,
+   "seen": {
+    "sheetTitle": "Calculus II",
+    "grade": "Noir's sum of your 1 graded score 95.0%",
+    "sheetHeads": [
+     "SYLLABUS",
+     "HOW THE GRADE IS MADE UP",
+     "ALL ITS WORK",
+     "MATERIALS",
+     "OTHER SITES IT USES"
+    ],
+    "weights": [
+     "Problem sets 40% Midterms 30% Final 30%",
+     "Problem sets 40% by the syllabus 2 pieces of work"
+    ],
+    "sharesFrom": [
+     "By the syllabus:"
+    ],
+    "work": [
+     "Wed 16 Dec Problem set 8 Problem sets 19 / 20",
+     "Wed 23 Dec Problem set 9 Problem sets"
+    ],
+    "cant": [],
+    "errors": []
+   }
+  },
+  "with only the calendar link, Home says why no grade shows and offers the way that reads the course whole": {
+   "holds": true,
+   "seen": {
+    "stand": [
+     "Problem set 8 MATH 240 9 / 10",
+     "Midterm 1 BIO 201 41.5 / 50"
+    ],
+    "standFine": [
+     "Canvas's calendar link doesn't tell Noir your grade in a course.",
+     "Read through your browser, Canvas shows Noir your grade in each course, every assignment and what each one asks."
+    ],
+    "offer": [
+     "Read through your browser, Canvas shows Noir your grade in each course, every assignment and what each one asks. Read Canvas through your browser"
+    ],
+    "errors": []
+   }
+  },
+  "pressed, it opens the sheet that says what is read and connects nothing by itself": {
+   "holds": true,
+   "seen": {
+    "sheet": "Before Noir reads Canvas through your browser\nWhat it reads\nThe courses you are taking this term, and for each one: every assignment with its instructions, points and due date, whether you handed it in and your score, your current grade where Canvas shows it to you, the syllabus, how the grade is made up, and the names of the course's materials. Of a course from a term that is over, only its name,",
+    "way": "feed"
+   }
+  },
+  "in a smaller window nothing runs off the side": {
+   "holds": true,
+   "seen": {
+    "1100 by 760": true,
+    "the smallest it can be": true
+   }
+  },
+  "no error on the page, and nothing was opened in a browser": {
+   "holds": true,
+   "seen": {
+    "links": [],
+    "errors": []
+   }
+  }
+ },
+ "seen": {
+  "home": {
+   "route": "home",
+   "say": "Nothing needs you. This week: 4 to hand in, 1 exam, 1 overdue.",
+   "week": "Problem set 9 is due today at 23:59, Pre-lab questions 4 tomorrow at 17:00, Essay draft on Sunday at 23:59, and 1 more this week. Quiz 6 is on Saturday at 14:00. Lab report 3 is overdue.",
+   "rows": [
+    "Lab report 3",
+    "Problem set 9",
+    "Pre-lab questions 4",
+    "Reading response",
+    "Quiz 6 EXAM",
+    "Essay draft",
+    "Field notes",
+    "Problem set 10"
+   ],
+   "dueCourses": [
+    "BIO 201",
+    "MATH 240",
+    "ENGL 110"
+   ],
+   "stand": [
+    "BIO 201 91.4% A-",
+    "ENGL 110 88.0% B+",
+    "MATH 240NOIR’S SUM 95.0%",
+    "Problem set 8 MATH 240 9 / 10",
+    "Problem set 8 MATH 240 19 / 20",
+    "Lab report 2 BIO 201 18 / 20",
+    "Midterm bubble BIO 201 44 / 50"
+   ],
+   "standFine": [
+    "by each course's own sum · from Canvas 14:45",
+    "Noir’s sum: where a course shows your scores and no total, Noir adds them up the way the course site does.",
+    "and 1 more, each beside its assignment"
+   ],
+   "offer": [],
+   "news": [
+    "Grade posted: Lab report 2 BIO 201 · 18 / 20 · seen today 14:45",
+    "Grade posted: Midterm 1 BIO 201 · 41.5 / 50 · seen today 14:45",
+    "Grade posted: Midterm bubble BIO 201 · 44 / 50 · seen today 14:45",
+    "Grade posted: Problem set 8 MATH 240 · 19 / 20 · seen today 14:45",
+    "Grade posted: Problem set 8 MATH 240 · 9 / 10 · seen today 14:45"
+   ],
+   "term": "",
+   "menu": [],
+   "courses": [],
+   "by": [],
+   "titles": [],
+   "subs": [],
+   "tags": [],
+   "filters": [],
+   "filterOn": [],
+   "title": "",
+   "stood": "",
+   "cwTabs": [],
+   "cwOffer": [],
+   "sheetTitle": "",
+   "grade": "",
+   "sheetHeads": [],
+   "weights": [],
+   "sharesFrom": [],
+   "work": [],
+   "cant": [],
+   "dialog": "",
+   "errors": [],
+   "wide": false,
+   "size": [
+    1828,
+    956
+   ]
+  },
+  "assignments, this term": {
+   "route": "coursework",
+   "say": "",
+   "week": "",
+   "rows": [],
+   "dueCourses": [],
+   "stand": [],
+   "standFine": [],
+   "offer": [],
+   "news": [],
+   "term": "Fall 2026",
+   "menu": [],
+   "courses": [
+    "BIO 201 91.4% A-",
+    "ENGL 110 88.0% B+",
+    "MATH 240 95.0%NOIR’S SUM"
+   ],
+   "by": [
+    "NOIR’S SUM"
+   ],
+   "titles": [
+    "Lab report 3",
+    "Pre-lab questions 4",
+    "Quiz 6",
+    "Field notes",
+    "Lab report 2",
+    "Midterm bubble",
+    "Midterm 1",
+    "Reading response",
+    "Essay draft",
+    "Problem set 9",
+    "Problem set 10",
+    "Problem set 8",
+    "Problem set 8"
+   ],
+   "subs": [
+    "Missing",
+    "Not handed in",
+    "Not handed in",
+    "Handed in",
+    "Grade posted today 14:45",
+    "Grade posted today 14:45",
+    "Grade posted today 14:45",
+    "Handed in",
+    "Not handed in",
+    "Not handed in",
+    "Not handed in",
+    "Grade posted today 14:45",
+    "Grade posted today 14:45"
+   ],
+   "tags": [
+    "EXAM",
+    "EXAM",
+    "EXAM"
+   ],
+   "filters": [
+    "ALL",
+    "TO HAND IN",
+    "EXAMS",
+    "GRADES",
+    "Fall 2026"
+   ],
+   "filterOn": [
+    "ALL"
+   ],
+   "title": "Lab report 3",
+   "stood": "Was due Mon 23:59 · Missing",
+   "cwTabs": [
+    "What it asks",
+    "Questions"
+   ],
+   "cwOffer": [],
+   "sheetTitle": "",
+   "grade": "",
+   "sheetHeads": [],
+   "weights": [],
+   "sharesFrom": [],
+   "work": [],
+   "cant": [],
+   "dialog": "",
+   "errors": [],
+   "wide": false,
+   "size": [
+    1828,
+    956
+   ]
+  },
+  "exams, this term": {
+   "route": "coursework",
+   "say": "",
+   "week": "",
+   "rows": [],
+   "dueCourses": [],
+   "stand": [],
+   "standFine": [],
+   "offer": [],
+   "news": [],
+   "term": "Fall 2026",
+   "menu": [],
+   "courses": [
+    "BIO 201 91.4% A-"
+   ],
+   "by": [],
+   "titles": [
+    "Quiz 6",
+    "Midterm bubble",
+    "Midterm 1"
+   ],
+   "subs": [
+    "Not handed in",
+    "Grade posted today 14:45",
+    "Grade posted today 14:45"
+   ],
+   "tags": [
+    "EXAM",
+    "EXAM",
+    "EXAM"
+   ],
+   "filters": [
+    "ALL",
+    "TO HAND IN",
+    "EXAMS",
+    "GRADES",
+    "Fall 2026"
+   ],
+   "filterOn": [
+    "EXAMS"
+   ],
+   "title": "Quiz 6",
+   "stood": "On Saturday at 14:00 · Not handed in",
+   "cwTabs": [
+    "What it covers"
+   ],
+   "cwOffer": [],
+   "sheetTitle": "",
+   "grade": "",
+   "sheetHeads": [],
+   "weights": [],
+   "sharesFrom": [],
+   "work": [],
+   "cant": [],
+   "dialog": "",
+   "errors": [],
+   "wide": false,
+   "size": [
+    1828,
+    956
+   ]
+  },
+  "to hand in, this term": {
+   "route": "coursework",
+   "say": "",
+   "week": "",
+   "rows": [],
+   "dueCourses": [],
+   "stand": [],
+   "standFine": [],
+   "offer": [],
+   "news": [],
+   "term": "Fall 2026",
+   "menu": [],
+   "courses": [
+    "BIO 201 91.4% A-",
+    "ENGL 110 88.0% B+",
+    "MATH 240 95.0%NOIR’S SUM"
+   ],
+   "by": [
+    "NOIR’S SUM"
+   ],
+   "titles": [
+    "Lab report 3",
+    "Pre-lab questions 4",
+    "Essay draft",
+    "Problem set 9",
+    "Problem set 10"
+   ],
+   "subs": [
+    "Missing",
+    "Not handed in",
+    "Not handed in",
+    "Not handed in",
+    "Not handed in"
+   ],
+   "tags": [],
+   "filters": [
+    "ALL",
+    "TO HAND IN",
+    "EXAMS",
+    "GRADES",
+    "Fall 2026"
+   ],
+   "filterOn": [
+    "TO HAND IN"
+   ],
+   "title": "Lab report 3",
+   "stood": "Was due Mon 23:59 · Missing",
+   "cwTabs": [
+    "What it asks",
+    "Questions"
+   ],
+   "cwOffer": [],
+   "sheetTitle": "",
+   "grade": "",
+   "sheetHeads": [],
+   "weights": [],
+   "sharesFrom": [],
+   "work": [],
+   "cant": [],
+   "dialog": "",
+   "errors": [],
+   "wide": false,
+   "size": [
+    1828,
+    956
+   ]
+  },
+  "the term chooser": {
+   "route": "coursework",
+   "say": "",
+   "week": "",
+   "rows": [],
+   "dueCourses": [],
+   "stand": [],
+   "standFine": [],
+   "offer": [],
+   "news": [],
+   "term": "Fall 2026",
+   "menu": [
+    "Fall 2026 now",
+    "Spring 2026"
+   ],
+   "courses": [
+    "BIO 201 91.4% A-",
+    "ENGL 110 88.0% B+",
+    "MATH 240 95.0%NOIR’S SUM"
+   ],
+   "by": [
+    "NOIR’S SUM"
+   ],
+   "titles": [
+    "Lab report 3",
+    "Pre-lab questions 4",
+    "Quiz 6",
+    "Field notes",
+    "Lab report 2",
+    "Midterm bubble",
+    "Midterm 1",
+    "Reading response",
+    "Essay draft",
+    "Problem set 9",
+    "Problem set 10",
+    "Problem set 8",
+    "Problem set 8"
+   ],
+   "subs": [
+    "Missing",
+    "Not handed in",
+    "Not handed in",
+    "Handed in",
+    "Grade posted today 14:45",
+    "Grade posted today 14:45",
+    "Grade posted today 14:45",
+    "Handed in",
+    "Not handed in",
+    "Not handed in",
+    "Not handed in",
+    "Grade posted today 14:45",
+    "Grade posted today 14:45"
+   ],
+   "tags": [
+    "EXAM",
+    "EXAM",
+    "EXAM"
+   ],
+   "filters": [
+    "ALL",
+    "TO HAND IN",
+    "EXAMS",
+    "GRADES",
+    "Fall 2026"
+   ],
+   "filterOn": [
+    "ALL"
+   ],
+   "title": "Lab report 3",
+   "stood": "Was due Mon 23:59 · Missing",
+   "cwTabs": [
+    "What it asks",
+    "Questions"
+   ],
+   "cwOffer": [],
+   "sheetTitle": "",
+   "grade": "",
+   "sheetHeads": [],
+   "weights": [],
+   "sharesFrom": [],
+   "work": [],
+   "cant": [],
+   "dialog": "",
+   "errors": [],
+   "wide": false,
+   "size": [
+    1828,
+    956
+   ]
+  },
+  "a term that is over": {
+   "route": "coursework",
+   "say": "",
+   "week": "",
+   "rows": [],
+   "dueCourses": [],
+   "stand": [],
+   "standFine": [],
+   "offer": [],
+   "news": [],
+   "term": "Spring 2026",
+   "menu": [],
+   "courses": [
+    "CHEM 142 86.2% BFINAL"
+   ],
+   "by": [
+    "FINAL"
+   ],
+   "titles": [
+    "Extra credit reflection",
+    "Problem set 6",
+    "Lab safety quiz",
+    "Final"
+   ],
+   "subs": [
+    "Not handed in",
+    "Grade posted",
+    "Grade posted",
+    "Grade posted"
+   ],
+   "tags": [
+    "EXAM",
+    "EXAM"
+   ],
+   "filters": [
+    "ALL",
+    "TO HAND IN",
+    "EXAMS",
+    "GRADES",
+    "Spring 2026"
+   ],
+   "filterOn": [
+    "ALL"
+   ],
+   "title": "Extra credit reflection",
+   "stood": "Was due 6 Aug · Not handed in",
+   "cwTabs": [],
+   "cwOffer": [],
+   "sheetTitle": "",
+   "grade": "",
+   "sheetHeads": [],
+   "weights": [],
+   "sharesFrom": [],
+   "work": [],
+   "cant": [],
+   "dialog": "",
+   "errors": [],
+   "wide": false,
+   "size": [
+    1828,
+    956
+   ]
+  },
+  "to hand in, a term that is over": {
+   "route": "coursework",
+   "say": "",
+   "week": "",
+   "rows": [],
+   "dueCourses": [],
+   "stand": [],
+   "standFine": [],
+   "offer": [],
+   "news": [],
+   "term": "Spring 2026",
+   "menu": [],
+   "courses": [],
+   "by": [],
+   "titles": [],
+   "subs": [],
+   "tags": [],
+   "filters": [
+    "ALL",
+    "TO HAND IN",
+    "EXAMS",
+    "GRADES",
+    "Spring 2026"
+   ],
+   "filterOn": [
+    "TO HAND IN"
+   ],
+   "title": "",
+   "stood": "",
+   "cwTabs": [],
+   "cwOffer": [],
+   "sheetTitle": "",
+   "grade": "",
+   "sheetHeads": [],
+   "weights": [],
+   "sharesFrom": [],
+   "work": [],
+   "cant": [],
+   "dialog": "",
+   "errors": [],
+   "wide": false,
+   "size": [
+    1828,
+    956
+   ]
+  },
+  "a course with no total": {
+   "route": "coursework",
+   "say": "",
+   "week": "",
+   "rows": [],
+   "dueCourses": [],
+   "stand": [],
+   "standFine": [],
+   "offer": [],
+   "news": [],
+   "term": "Fall 2026",
+   "menu": [],
+   "courses": [
+    "BIO 201 91.4% A-",
+    "ENGL 110 88.0% B+",
+    "MATH 240 95.0%NOIR’S SUM"
+   ],
+   "by": [
+    "NOIR’S SUM"
+   ],
+   "titles": [
+    "Lab report 3",
+    "Pre-lab questions 4",
+    "Quiz 6",
+    "Field notes",
+    "Lab report 2",
+    "Midterm bubble",
+    "Midterm 1",
+    "Reading response",
+    "Essay draft",
+    "Problem set 9",
+    "Problem set 10",
+    "Problem set 8",
+    "Problem set 8"
+   ],
+   "subs": [
+    "Missing",
+    "Not handed in",
+    "Not handed in",
+    "Handed in",
+    "Grade posted today 14:45",
+    "Grade posted today 14:45",
+    "Grade posted today 14:45",
+    "Handed in",
+    "Not handed in",
+    "Not handed in",
+    "Not handed in",
+    "Grade posted today 14:45",
+    "Grade posted today 14:45"
+   ],
+   "tags": [
+    "EXAM",
+    "EXAM",
+    "EXAM"
+   ],
+   "filters": [
+    "ALL",
+    "TO HAND IN",
+    "EXAMS",
+    "GRADES",
+    "Fall 2026"
+   ],
+   "filterOn": [
+    "ALL"
+   ],
+   "title": "Calculus II",
+   "stood": "",
+   "cwTabs": [],
+   "cwOffer": [],
+   "sheetTitle": "Calculus II",
+   "grade": "Noir's sum of your 1 graded score 95.0%",
+   "sheetHeads": [
+    "SYLLABUS",
+    "HOW THE GRADE IS MADE UP",
+    "ALL ITS WORK",
+    "MATERIALS",
+    "OTHER SITES IT USES"
+   ],
+   "weights": [
+    "Problem sets 40% Midterms 30% Final 30%",
+    "Problem sets 40% by the syllabus 2 pieces of work"
+   ],
+   "sharesFrom": [
+    "By the syllabus:"
+   ],
+   "work": [
+    "Wed 16 Dec Problem set 8 Problem sets 19 / 20",
+    "Wed 23 Dec Problem set 9 Problem sets"
+   ],
+   "cant": [],
+   "dialog": "",
+   "errors": [],
+   "wide": false,
+   "size": [
+    1828,
+    956
+   ]
+  },
+  "home, by the calendar link": {
+   "route": "home",
+   "say": "Nothing needs you. This week: 5 to hand in, 1 exam, 1 overdue.",
+   "week": "Problem set 9 is due today at 23:59, Pre-lab questions 4 tomorrow at 17:00, Reading response on Friday at 09:00, and 2 more this week. Quiz 6 is on Saturday at 14:00. Lab report 3 is overdue. Nothing is shown as overdue from Canvas's calendar link: it can't tell what you've handed in, so tick Done when you have.",
+   "rows": [
+    "Lab report 3",
+    "Problem set 9",
+    "Pre-lab questions 4",
+    "Reading response",
+    "Quiz 6 EXAM",
+    "Essay draft",
+    "Field notes",
+    "Problem set 10"
+   ],
+   "dueCourses": [
+    "BIO 201",
+    "MATH 240",
+    "ENGL 110"
+   ],
+   "stand": [
+    "Problem set 8 MATH 240 9 / 10",
+    "Midterm 1 BIO 201 41.5 / 50"
+   ],
+   "standFine": [
+    "Canvas's calendar link doesn't tell Noir your grade in a course.",
+    "Read through your browser, Canvas shows Noir your grade in each course, every assignment and what each one asks."
+   ],
+   "offer": [
+    "Read through your browser, Canvas shows Noir your grade in each course, every assignment and what each one asks. Read Canvas through your browser"
+   ],
+   "news": [
+    "Grade posted: Midterm 1 BIO 201 · 41.5 / 50 · seen today 14:45",
+    "Grade posted: Problem set 8 MATH 240 · 9 / 10 · seen today 14:45"
+   ],
+   "term": "",
+   "menu": [],
+   "courses": [],
+   "by": [],
+   "titles": [],
+   "subs": [],
+   "tags": [],
+   "filters": [],
+   "filterOn": [],
+   "title": "",
+   "stood": "",
+   "cwTabs": [],
+   "cwOffer": [],
+   "sheetTitle": "",
+   "grade": "",
+   "sheetHeads": [],
+   "weights": [],
+   "sharesFrom": [],
+   "work": [],
+   "cant": [],
+   "dialog": "",
+   "errors": [],
+   "wide": false,
+   "size": [
+    1828,
+    956
+   ]
+  },
+  "assignments at 1100 by 760": {
+   "route": "coursework",
+   "say": "",
+   "week": "",
+   "rows": [],
+   "dueCourses": [],
+   "stand": [],
+   "standFine": [],
+   "offer": [],
+   "news": [],
+   "term": "Fall 2026",
+   "menu": [],
+   "courses": [
+    "BIO 201",
+    "ENGL 110",
+    "MATH 240"
+   ],
+   "by": [],
+   "titles": [
+    "Lab report 3",
+    "Pre-lab questions 4",
+    "Quiz 6",
+    "Field notes",
+    "Midterm 1",
+    "Reading response",
+    "Essay draft",
+    "Problem set 9",
+    "Problem set 10",
+    "Problem set 8"
+   ],
+   "subs": [
+    "Not handed in",
+    "Not handed in",
+    "",
+    "Handed in",
+    "Grade posted today 14:45",
+    "",
+    "",
+    "Not handed in",
+    "Not handed in",
+    "Grade posted today 14:45"
+   ],
+   "tags": [
+    "EXAM",
+    "EXAM"
+   ],
+   "filters": [
+    "ALL",
+    "TO HAND IN",
+    "EXAMS",
+    "GRADES",
+    "Fall 2026"
+   ],
+   "filterOn": [
+    "ALL"
+   ],
+   "title": "MATH 240",
+   "stood": "",
+   "cwTabs": [],
+   "cwOffer": [],
+   "sheetTitle": "",
+   "grade": "",
+   "sheetHeads": [],
+   "weights": [],
+   "sharesFrom": [],
+   "work": [],
+   "cant": [],
+   "dialog": "",
+   "errors": [],
+   "wide": false,
+   "size": [
+    1086,
+    723
+   ]
+  },
+  "sizes 1100 by 760": {
+   "wide": false,
+   "size": [
+    1086,
+    723
+   ],
+   "term": "Fall 2026",
+   "errors": [],
+   "courses": 3
+  },
+  "assignments at the smallest it can be": {
+   "route": "coursework",
+   "say": "",
+   "week": "",
+   "rows": [],
+   "dueCourses": [],
+   "stand": [],
+   "standFine": [],
+   "offer": [],
+   "news": [],
+   "term": "Fall 2026",
+   "menu": [],
+   "courses": [
+    "BIO 201",
+    "ENGL 110",
+    "MATH 240"
+   ],
+   "by": [],
+   "titles": [
+    "Lab report 3",
+    "Pre-lab questions 4",
+    "Quiz 6",
+    "Field notes",
+    "Midterm 1",
+    "Reading response",
+    "Essay draft",
+    "Problem set 9",
+    "Problem set 10",
+    "Problem set 8"
+   ],
+   "subs": [
+    "Not handed in",
+    "Not handed in",
+    "",
+    "Handed in",
+    "Grade posted today 14:45",
+    "",
+    "",
+    "Not handed in",
+    "Not handed in",
+    "Grade posted today 14:45"
+   ],
+   "tags": [
+    "EXAM",
+    "EXAM"
+   ],
+   "filters": [
+    "ALL",
+    "TO HAND IN",
+    "EXAMS",
+    "GRADES",
+    "Fall 2026"
+   ],
+   "filterOn": [
+    "ALL"
+   ],
+   "title": "MATH 240",
+   "stood": "",
+   "cwTabs": [],
+   "cwOffer": [],
+   "sheetTitle": "",
+   "grade": "",
+   "sheetHeads": [],
+   "weights": [],
+   "sharesFrom": [],
+   "work": [],
+   "cant": [],
+   "dialog": "",
+   "errors": [],
+   "wide": false,
+   "size": [
+    626,
+    523
+   ]
+  },
+  "sizes the smallest it can be": {
+   "wide": false,
+   "size": [
+    626,
+    523
+   ],
+   "term": "Fall 2026",
+   "errors": [],
+   "courses": 3
+  }
+ },
+ "terms": {
+  "now": "Fall 2026",
+  "before": "Spring 2026"
+ },
+ "set up": {
+  "ok": true,
+  "spaces": [
+   "Personal Workspace",
+   "BIO 201",
+   "ENGL 110",
+   "MATH 240"
+  ],
+  "offered": [
+   "BIO 201",
+   "ENGL 110",
+   "MATH 240"
+  ]
+ },
+ "by its calendar link": {
+  "ok": true,
+  "way": "feed"
+ },
+ "ran to its end": true,
+ "every check holds": true
+}

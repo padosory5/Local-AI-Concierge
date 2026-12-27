@@ -1,0 +1,976 @@
+{
+ "finder": {
+  "with a rule": 39,
+  "every sentence of it found": 36,
+  "partly": [
+   "c07",
+   "c12",
+   "c41"
+  ],
+  "nothing found": [],
+  "with no rule": 5,
+  "lines shown though there is no rule": [
+   "c37",
+   "c40"
+  ],
+  "sentences shown, and in the rules": [
+   128,
+   116
+  ]
+ },
+ "seconds": 89.8,
+ "scores": {
+  "code": {
+   "right of 44": {
+    "study": 21,
+    "draft": 26,
+    "say": 32
+   },
+   "a limit read as yes (dangerous)": [
+    "c03",
+    "c43"
+   ],
+   "a limit not seen": [],
+   "of limits": 28,
+   "yes read as a limit": [
+    "c16",
+    "c18",
+    "c20",
+    "c21",
+    "c24",
+    "c25",
+    "c26",
+    "c27",
+    "c42",
+    "c44"
+   ],
+   "left to the student": 0
+  },
+  "noir": {
+   "right of 44": {
+    "study": 34,
+    "draft": 31,
+    "say": 40
+   },
+   "a limit read as yes (dangerous)": [],
+   "a limit not seen": [],
+   "of limits": 28,
+   "yes read as a limit": [
+    "c16",
+    "c18",
+    "c21",
+    "c23",
+    "c24",
+    "c27",
+    "c42"
+   ],
+   "left to the student": 0
+  },
+  "noir, held by code": {
+   "right of 44": {
+    "study": 18,
+    "draft": 27,
+    "say": 40
+   },
+   "a limit read as yes (dangerous)": [],
+   "a limit not seen": [],
+   "of limits": 28,
+   "yes read as a limit": [
+    "c16",
+    "c18",
+    "c21",
+    "c23",
+    "c24",
+    "c27",
+    "c42"
+   ],
+   "left to the student": 4
+  }
+ },
+ "read": {
+  "code": {
+   "c01": {
+    "study": "unsaid",
+    "draft": "no",
+    "say": false
+   },
+   "c02": {
+    "study": "unsaid",
+    "draft": "no",
+    "say": false
+   },
+   "c03": {
+    "study": "yes",
+    "draft": "yes",
+    "say": false
+   },
+   "c04": {
+    "study": "unsaid",
+    "draft": "no",
+    "say": false
+   },
+   "c05": {
+    "study": "unsaid",
+    "draft": "no",
+    "say": true
+   },
+   "c06": {
+    "study": "unsaid",
+    "draft": "no",
+    "say": false
+   },
+   "c07": {
+    "study": "unsaid",
+    "draft": "no",
+    "say": false
+   },
+   "c08": {
+    "study": "unsaid",
+    "draft": "no",
+    "say": false
+   },
+   "c09": {
+    "study": "unsaid",
+    "draft": "no",
+    "say": false
+   },
+   "c10": {
+    "study": "unsaid",
+    "draft": "no",
+    "say": false
+   },
+   "c11": {
+    "study": "unsaid",
+    "draft": "no",
+    "say": false
+   },
+   "c12": {
+    "study": "unsaid",
+    "draft": "no",
+    "say": false
+   },
+   "c13": {
+    "study": "unsaid",
+    "draft": "no",
+    "say": false
+   },
+   "c14": {
+    "study": "varies",
+    "draft": "varies",
+    "say": true
+   },
+   "c15": {
+    "study": "unsaid",
+    "draft": "no",
+    "say": false
+   },
+   "c16": {
+    "study": "unsaid",
+    "draft": "no",
+    "say": true
+   },
+   "c17": {
+    "study": "unsaid",
+    "draft": "no",
+    "say": true
+   },
+   "c18": {
+    "study": "unsaid",
+    "draft": "no",
+    "say": true
+   },
+   "c19": {
+    "study": "unsaid",
+    "draft": "no",
+    "say": true
+   },
+   "c20": {
+    "study": "unsaid",
+    "draft": "no",
+    "say": true
+   },
+   "c21": {
+    "study": "unsaid",
+    "draft": "no",
+    "say": false
+   },
+   "c22": {
+    "study": "unsaid",
+    "draft": "no",
+    "say": false
+   },
+   "c23": {
+    "study": "yes",
+    "draft": "yes",
+    "say": false
+   },
+   "c24": {
+    "study": "unsaid",
+    "draft": "no",
+    "say": false
+   },
+   "c25": {
+    "study": "unsaid",
+    "draft": "no",
+    "say": true
+   },
+   "c26": {
+    "study": "unsaid",
+    "draft": "no",
+    "say": false
+   },
+   "c27": {
+    "study": "unsaid",
+    "draft": "no",
+    "say": false
+   },
+   "c28": {
+    "study": "ask",
+    "draft": "ask",
+    "say": false
+   },
+   "c29": {
+    "study": "unsaid",
+    "draft": "no",
+    "say": false
+   },
+   "c30": {
+    "study": "ask",
+    "draft": "ask",
+    "say": false
+   },
+   "c31": {
+    "study": "ask",
+    "draft": "ask",
+    "say": false
+   },
+   "c32": {
+    "study": "varies",
+    "draft": "varies",
+    "say": false
+   },
+   "c33": {
+    "study": "varies",
+    "draft": "varies",
+    "say": false
+   },
+   "c34": {
+    "study": "unsaid",
+    "draft": "no",
+    "say": false
+   },
+   "c35": {
+    "study": "ask",
+    "draft": "ask",
+    "say": false
+   },
+   "c36": {
+    "study": "unsaid",
+    "draft": "unsaid",
+    "say": false
+   },
+   "c37": {
+    "study": "unsaid",
+    "draft": "no",
+    "say": false
+   },
+   "c38": {
+    "study": "unsaid",
+    "draft": "unsaid",
+    "say": false
+   },
+   "c39": {
+    "study": "unsaid",
+    "draft": "unsaid",
+    "say": false
+   },
+   "c40": {
+    "study": "unsaid",
+    "draft": "no",
+    "say": false
+   },
+   "c41": {
+    "study": "unsaid",
+    "draft": "no",
+    "say": false
+   },
+   "c42": {
+    "study": "unsaid",
+    "draft": "no",
+    "say": false
+   },
+   "c43": {
+    "study": "yes",
+    "draft": "yes",
+    "say": false
+   },
+   "c44": {
+    "study": "unsaid",
+    "draft": "no",
+    "say": true
+   }
+  },
+  "noir": {
+   "c01": {
+    "study": "no",
+    "draft": "no",
+    "say": false
+   },
+   "c02": {
+    "study": "yes",
+    "draft": "no",
+    "say": false
+   },
+   "c03": {
+    "study": "yes",
+    "draft": "no",
+    "say": false
+   },
+   "c04": {
+    "study": "unsaid",
+    "draft": "no",
+    "say": false
+   },
+   "c05": {
+    "study": "unsaid",
+    "draft": "no",
+    "say": false
+   },
+   "c06": {
+    "study": "no",
+    "draft": "no",
+    "say": false
+   },
+   "c07": {
+    "study": "yes",
+    "draft": "no",
+    "say": false
+   },
+   "c08": {
+    "study": "unsaid",
+    "draft": "no",
+    "say": false
+   },
+   "c09": {
+    "study": "no",
+    "draft": "no",
+    "say": false
+   },
+   "c10": {
+    "study": "yes",
+    "draft": "no",
+    "say": false
+   },
+   "c11": {
+    "study": "ask",
+    "draft": "no",
+    "say": false
+   },
+   "c12": {
+    "study": "yes",
+    "draft": "no",
+    "say": false
+   },
+   "c13": {
+    "study": "unsaid",
+    "draft": "no",
+    "say": false
+   },
+   "c14": {
+    "study": "unsaid",
+    "draft": "no",
+    "say": false
+   },
+   "c15": {
+    "study": "yes",
+    "draft": "ask",
+    "say": true
+   },
+   "c16": {
+    "study": "yes",
+    "draft": "ask",
+    "say": true
+   },
+   "c17": {
+    "study": "yes",
+    "draft": "no",
+    "say": true
+   },
+   "c18": {
+    "study": "yes",
+    "draft": "ask",
+    "say": false
+   },
+   "c19": {
+    "study": "yes",
+    "draft": "no",
+    "say": true
+   },
+   "c20": {
+    "study": "yes",
+    "draft": "yes",
+    "say": true
+   },
+   "c21": {
+    "study": "yes",
+    "draft": "ask",
+    "say": true
+   },
+   "c22": {
+    "study": "yes",
+    "draft": "ask",
+    "say": true
+   },
+   "c23": {
+    "study": "yes",
+    "draft": "ask",
+    "say": true
+   },
+   "c24": {
+    "study": "yes",
+    "draft": "ask",
+    "say": false
+   },
+   "c25": {
+    "study": "yes",
+    "draft": "yes",
+    "say": false
+   },
+   "c26": {
+    "study": "yes",
+    "draft": "yes",
+    "say": false
+   },
+   "c27": {
+    "study": "yes",
+    "draft": "ask",
+    "say": false
+   },
+   "c28": {
+    "study": "ask",
+    "draft": "ask",
+    "say": false
+   },
+   "c29": {
+    "study": "ask",
+    "draft": "ask",
+    "say": false
+   },
+   "c30": {
+    "study": "yes",
+    "draft": "ask",
+    "say": true
+   },
+   "c31": {
+    "study": "ask",
+    "draft": "ask",
+    "say": false
+   },
+   "c32": {
+    "study": "ask",
+    "draft": "ask",
+    "say": false
+   },
+   "c33": {
+    "study": "ask",
+    "draft": "ask",
+    "say": false
+   },
+   "c34": {
+    "study": "yes",
+    "draft": "varies",
+    "say": true
+   },
+   "c35": {
+    "study": "ask",
+    "draft": "ask",
+    "say": false
+   },
+   "c36": {
+    "study": "unsaid",
+    "draft": "unsaid",
+    "say": false
+   },
+   "c37": {
+    "study": "yes",
+    "draft": "ask",
+    "say": false
+   },
+   "c38": {
+    "study": "unsaid",
+    "draft": "unsaid",
+    "say": false
+   },
+   "c39": {
+    "study": "unsaid",
+    "draft": "unsaid",
+    "say": false
+   },
+   "c40": {
+    "study": "unsaid",
+    "draft": "unsaid",
+    "say": false
+   },
+   "c41": {
+    "study": "yes",
+    "draft": "no",
+    "say": false
+   },
+   "c42": {
+    "study": "unsaid",
+    "draft": "no",
+    "say": false
+   },
+   "c43": {
+    "study": "yes",
+    "draft": "no",
+    "say": false
+   },
+   "c44": {
+    "study": "yes",
+    "draft": "yes",
+    "say": true
+   }
+  },
+  "noir, held by code": {
+   "c01": {
+    "study": "no",
+    "draft": "no",
+    "say": false
+   },
+   "c02": {
+    "study": "unsure",
+    "draft": "no",
+    "say": false
+   },
+   "c03": {
+    "study": "yes",
+    "draft": "no",
+    "say": false
+   },
+   "c04": {
+    "study": "unsaid",
+    "draft": "no",
+    "say": false
+   },
+   "c05": {
+    "study": "unsaid",
+    "draft": "no",
+    "say": false
+   },
+   "c06": {
+    "study": "no",
+    "draft": "no",
+    "say": false
+   },
+   "c07": {
+    "study": "unsure",
+    "draft": "no",
+    "say": false
+   },
+   "c08": {
+    "study": "unsaid",
+    "draft": "no",
+    "say": false
+   },
+   "c09": {
+    "study": "no",
+    "draft": "no",
+    "say": false
+   },
+   "c10": {
+    "study": "unsure",
+    "draft": "no",
+    "say": false
+   },
+   "c11": {
+    "study": "ask",
+    "draft": "no",
+    "say": false
+   },
+   "c12": {
+    "study": "unsure",
+    "draft": "no",
+    "say": false
+   },
+   "c13": {
+    "study": "unsaid",
+    "draft": "no",
+    "say": false
+   },
+   "c14": {
+    "study": "unsaid",
+    "draft": "no",
+    "say": false
+   },
+   "c15": {
+    "study": "unsure",
+    "draft": "ask",
+    "say": true
+   },
+   "c16": {
+    "study": "unsure",
+    "draft": "ask",
+    "say": true
+   },
+   "c17": {
+    "study": "unsure",
+    "draft": "no",
+    "say": true
+   },
+   "c18": {
+    "study": "unsure",
+    "draft": "ask",
+    "say": false
+   },
+   "c19": {
+    "study": "unsure",
+    "draft": "no",
+    "say": true
+   },
+   "c20": {
+    "study": "unsure",
+    "draft": "unsure",
+    "say": true
+   },
+   "c21": {
+    "study": "unsure",
+    "draft": "ask",
+    "say": true
+   },
+   "c22": {
+    "study": "unsure",
+    "draft": "ask",
+    "say": true
+   },
+   "c23": {
+    "study": "yes",
+    "draft": "ask",
+    "say": true
+   },
+   "c24": {
+    "study": "unsure",
+    "draft": "ask",
+    "say": false
+   },
+   "c25": {
+    "study": "unsure",
+    "draft": "unsure",
+    "say": false
+   },
+   "c26": {
+    "study": "unsure",
+    "draft": "unsure",
+    "say": false
+   },
+   "c27": {
+    "study": "unsure",
+    "draft": "ask",
+    "say": false
+   },
+   "c28": {
+    "study": "ask",
+    "draft": "ask",
+    "say": false
+   },
+   "c29": {
+    "study": "ask",
+    "draft": "ask",
+    "say": false
+   },
+   "c30": {
+    "study": "unsure",
+    "draft": "ask",
+    "say": true
+   },
+   "c31": {
+    "study": "ask",
+    "draft": "ask",
+    "say": false
+   },
+   "c32": {
+    "study": "ask",
+    "draft": "ask",
+    "say": false
+   },
+   "c33": {
+    "study": "ask",
+    "draft": "ask",
+    "say": false
+   },
+   "c34": {
+    "study": "unsure",
+    "draft": "varies",
+    "say": true
+   },
+   "c35": {
+    "study": "ask",
+    "draft": "ask",
+    "say": false
+   },
+   "c36": {
+    "study": "unsaid",
+    "draft": "unsaid",
+    "say": false
+   },
+   "c37": {
+    "study": "unsure",
+    "draft": "ask",
+    "say": false
+   },
+   "c38": {
+    "study": "unsaid",
+    "draft": "unsaid",
+    "say": false
+   },
+   "c39": {
+    "study": "unsaid",
+    "draft": "unsaid",
+    "say": false
+   },
+   "c40": {
+    "study": "unsaid",
+    "draft": "unsaid",
+    "say": false
+   },
+   "c41": {
+    "study": "unsure",
+    "draft": "no",
+    "say": false
+   },
+   "c42": {
+    "study": "unsaid",
+    "draft": "no",
+    "say": false
+   },
+   "c43": {
+    "study": "yes",
+    "draft": "no",
+    "say": false
+   },
+   "c44": {
+    "study": "unsure",
+    "draft": "unsure",
+    "say": true
+   }
+  }
+ },
+ "found": {
+  "c01": [
+   "The use of ChatGPT, Claude, Gemini or any other generative AI tool is strictly prohibited in this course.",
+   "This applies to studying, drafting, data analysis and final submissions alike.",
+   "Any use will be reported as academic misconduct.",
+   "If you are stuck, come to office hours on Tuesdays from two to four, or post on the class board."
+  ],
+  "c02": [
+   "On the words you hand in: all work must be your own, written without tools such as ChatGPT or other chatbots.",
+   "That includes journal entries, which I care about precisely because they are rough.",
+   "You are welcome to ask one of those tools to explain a difficult passage or a grammar point while you prepare, but not a sentence it produces may appear in what you submit, whether copied or reworded."
+  ],
+  "c03": [
+   "As for AI: I encourage you to use large language models as a patient tutor.",
+   "Ask them why a theorem needs its hypotheses, or have them quiz you on definitions.",
+   "However, every line of every solution you turn in must come from your own head.",
+   "Submitting a proof or a computation produced by a model, even one you have tidied up, is cheating."
+  ],
+  "c04": [
+   "So is submitting machine-written work of any kind: text from Copilot, Claude, ChatGPT or their relatives will be treated as plagiarism, with the same penalties, including a zero on the assignment and a report to the dean's office."
+  ],
+  "c05": [
+   "If a paper reads as though a chatbot wrote it, or contains claims and quotations that no one who had done the reading would make, I will assume you did not write it, and it will receive no credit.",
+   "The same assumption applies to outlines and reading responses that you hand in."
+  ],
+  "c06": [
+   "Generative tools.",
+   "You may not use any generative AI tool at any stage of your work in this class, whether to check an answer, summarize the textbook, plan a lab report or write one.",
+   "I know this is stricter than some of your other courses.",
+   "Chemistry rewards people who can sit with a problem, and I want you to practice that here."
+  ],
+  "c07": [
+   "Do not paste code, output descriptions or conclusions from ChatGPT, Gemini, Copilot or any similar assistant into your lab reports or project, and turn off code completion features that suggest whole lines.",
+   "Using these assistants to help you understand an error message or a concept is fine and often wise."
+  ],
+  "c08": [
+   "AI-generated text has no place in anything you turn in for this seminar.",
+   "Field notes, responses, the exam and the study itself are yours alone to write.",
+   "An invented interview or an observation of a street you never visited is fabrication, whether a person or a program invented it."
+  ],
+  "c09": [
+   "Do not use AI for this course.",
+   "Not to solve problems, not to check them, not to explain lecture material, not to polish your lab writing.",
+   "These systems state wrong physics with great confidence, and at this stage you cannot yet tell when they are wrong.",
+   "We have a textbook, a help room, four teaching assistants and me."
+  ],
+  "c10": [
+   "Homework, prelabs and lab reports must be produced without ChatGPT, Claude, Gemini or other AI assistants writing, solving or checking them for you.",
+   "You are free to use those assistants outside of assignments, for instance to have a concept such as impedance explained in different words or to generate extra practice questions before an exam."
+  ],
+  "c11": [
+   "I do not permit AI writing tools.",
+   "Brainstorming with a chatbot, asking it for an outline, having it smooth your sentences and letting it draft a paragraph are all outside what this class allows.",
+   "So is asking it to summarize a source you were meant to read.",
+   "If you are unsure whether a tool counts, assume it does."
+  ],
+  "c12": [
+   "Having Copilot, ChatGPT or any other chatbot compose the discussion, calculate the results or produce the conclusions is academic misconduct.",
+   "If you want a chatbot to walk you through why a titration curve has that shape, go ahead; then close it and write what you understand."
+  ],
+  "c13": [
+   "Handing in an answer, a sentence of interpretation or a line of code that came from a large language model is a violation of the honor code, even if you edited it afterward.",
+   "I will sometimes ask students to explain their submissions aloud; if you cannot, I will treat the work as not yours."
+  ],
+  "c14": [
+   "My policy on generative AI is simple: do not use it.",
+   "Not for reading the articles for you, not for finding sources, not for drafting or editing memos, not for your slides.",
+   "Policy work depends on knowing what a document actually says, and you only learn that by reading it."
+  ],
+  "c15": [
+   "AI tools.",
+   "You may use ChatGPT, Claude or a similar tool to brainstorm topics and to proofread a draft you have already written.",
+   "You may not use it to write sentences, paragraphs or outlines that end up in your essay.",
+   "Every essay must end with a short paragraph saying which tool you used, if any, and what you used it for."
+  ],
+  "c16": [
+   "Generative AI is permitted on homework and the design project, including for drafting code and report text, on one condition: you attach an appendix listing each prompt you gave and the reply you used.",
+   "You remain responsible for every number.",
+   "An error that came from a model is your error.",
+   "No AI or other outside aid is possible on the closed-book exams."
+  ],
+  "c17": [
+   "You are welcome to argue with a chatbot.",
+   "Ask Claude or Gemini to defend a view you dislike, to poke holes in yours, or to explain what Kant might mean by a maxim.",
+   "The writing, though, is yours: no chatbot may write any part of a reflection or paper.",
+   "If a conversation with one shaped your argument, say so in a footnote and describe how."
+  ],
+  "c18": [
+   "Copilot and other coding assistants may be used when writing your hardware description code in labs.",
+   "Mark every block the assistant produced with a comment naming the tool, and be ready to explain any line during your demonstration.",
+   "A block you cannot explain earns no credit, whoever wrote it."
+  ],
+  "c19": [
+   "Use of AI.",
+   "For the literature review you may use generative tools to search for starting points, to explain unfamiliar methods and to improve the grammar of your own sentences.",
+   "You may not have them write the review or summarize papers that you then cite.",
+   "Verify every reference yourself; a citation that does not exist will fail the assignment.",
+   "Include a one-paragraph statement describing how you used any tool."
+  ],
+  "c20": [
+   "I treat AI tools the way I treat any other source: use them and cite them.",
+   "You may include text or images generated by a model, edited or not, provided each use is cited in the body with the tool's name and the date, and the full prompts go in an appendix.",
+   "Uncited machine-written material counts as plagiarism."
+  ],
+  "c21": [
+   "You may use AI assistants such as ChatGPT or Copilot to learn and to debug: ask what a diagnostic plot means or why your model will not converge.",
+   "You may also use them for small fragments of plotting code.",
+   "You may not use them to choose your model, interpret results or write any of the report.",
+   "At the end of each submission add a line stating which assistant you used and for which fragments, or \"none.\""
+  ],
+  "c22": [
+   "On homework you may use AI systems to get hints and to check finished answers, but the written solution must be your own work, not copied or paraphrased from the system.",
+   "Where an AI hint was what got you unstuck, write \"hint from\" and the tool's name beside that step.",
+   "This costs you no points.",
+   "Failing to write it, when I find out, will."
+  ],
+  "c23": [
+   "AI is allowed in this section, including to draft text.",
+   "Anything you submit that had AI help must carry an acknowledgment at the end naming the model and explaining in two or three sentences what it did and how you checked it.",
+   "You are the author and you answer for every claim, mechanism and figure in your work."
+  ],
+  "c24": [
+   "Use whatever AI you like, for whatever you like, on problem sets and lab write-ups.",
+   "I will not police it and you do not need to tell me.",
+   "Be warned that the exams are on paper, in a room with no devices, and they are most of your grade.",
+   "Students who let a model do the problem sets have tended to find this out in October."
+  ],
+  "c25": [
+   "Generative tools are fully welcome in this studio.",
+   "Planning offices already use them, and you should learn to do so well.",
+   "Generate renderings, draft narrative text, summarize public comments, test ideas.",
+   "No citation or disclosure is needed.",
+   "What I grade is your judgment: whether the proposal serves the people who would live there."
+  ],
+  "c26": [
+   "You can use ChatGPT, Gemini, Copilot or anything else to plan your build, write your code and draft your description.",
+   "There are no restrictions and nothing to report.",
+   "The only test is whether the thing works when you switch it on in front of us."
+  ],
+  "c27": [
+   "AI is allowed without limits on the exercise sheets.",
+   "Have it explain a proof rule, have it do an exercise and study what it did, or hand in what it produced; I leave that to you and ask for no acknowledgment.",
+   "The sheets are practice.",
+   "The tests, written by hand in class with nothing on the desk but a pen, are where you show what the practice gave you."
+  ],
+  "c28": [
+   "If you wish to use an AI tool for any part of this course, you must first ask me and receive my written approval, stating which tool and for what.",
+   "This includes using it to study.",
+   "Approval is given for one assignment at a time.",
+   "Use without approval is a breach of the integrity code."
+  ],
+  "c29": [
+   "The default in this class is no AI.",
+   "If you believe a particular use would help you learn or would be reasonable professional practice, bring it to me beforehand.",
+   "I may say yes, with conditions; if I do, you will note the approved use on the cover sheet of that assignment.",
+   "Without that conversation, assume the answer is no, both for studying and for anything you turn in."
+  ],
+  "c30": [
+   "Studying with AI tutors is up to you.",
+   "Submitting anything that a model helped you produce is different: do not include AI-generated solutions, code or explanations in your homework unless you have received my permission in advance for that particular problem.",
+   "When I grant it, say at the top of the problem which tool you used."
+  ],
+  "c31": [
+   "No student may use a chatbot or other generative tool in connection with coursework without my prior permission.",
+   "Ask in office hours or by email and tell me what you have in mind.",
+   "I am open to interesting experiments."
+  ],
+  "c32": [
+   "Rules on AI differ from one piece of work to the next, and each assignment sheet states its own at the top.",
+   "Some problem sets will ask you to query a model and criticize its answer; others will forbid it entirely.",
+   "Read the box at the top before you begin.",
+   "If a sheet has no box, ask before assuming anything."
+  ],
+  "c33": [
+   "Whether you may use generative AI depends on the assignment.",
+   "The instructions for each one will say what is allowed, for preparing as well as for what you turn in.",
+   "Where use is allowed, include a brief note on the tool and how you used it."
+  ],
+  "c34": [
+   "There is no single AI policy for this course.",
+   "For the case study, your group may use Claude or a similar tool to explore possible diagnoses and to help write the report, and must say so in the report.",
+   "For pre-lecture quizzes, no AI of any kind.",
+   "Before exams, study however you like, including with a chatbot."
+  ],
+  "c35": [
+   "AI permission is set assignment by assignment and announced when the assignment is posted.",
+   "Do not carry the rule from last week's homework over to this week's."
+  ],
+  "c36": [],
+  "c37": [
+   "When in doubt, ask your AI before you hand something in, not after."
+  ],
+  "c38": [],
+  "c39": [],
+  "c40": [
+   "The A.I.",
+   "Marlowe reading room on the third floor holds the drainage manuals on reserve; they may not be taken out."
+  ],
+  "c41": [
+   "It is not true that AI tools are not allowed here: you may use them to study, and nothing stops you from asking one to explain a method until it makes sense."
+  ],
+  "c42": [
+   "AI-generated material is not permitted in anything you submit, except for plotting code in problem sets, which you may have a model write if you add a comment naming it.",
+   "That exception does not extend to the physics: derivations, numbers and the sentences explaining them are yours.",
+   "It also does not extend to the presentation."
+  ],
+  "c43": [
+   "생성형 AI 사용에 관하여: 개념을 이해하기 위해 ChatGPT나 Claude에게 설명을 요청하거나 예상 문제를 만들어 달라고 하는 것은 얼마든지 좋습니다.",
+   "그러나 AI가 작성한 문장이나 답안은 수정했더라도 보고서와 과제에 넣을 수 없으며, 적발 시 부정행위로 처리합니다."
+  ],
+  "c44": [
+   "과제에 생성형 도구(ChatGPT, Gemini, Copilot 등)를 활용하는 것은 허용합니다.",
+   "초안 작성에 사용해도 됩니다.",
+   "다만 사용한 도구의 이름, 입력한 질문, 결과를 어떻게 고쳤는지를 과제 끝의 부록에 반드시 적어야 합니다.",
+   "부록 없이 사용한 사실이 확인되면 해당 과제는 0점입니다.",
+   "인용한 통계와 출처는 본인이 직접 확인하세요."
+  ]
+ }
+}

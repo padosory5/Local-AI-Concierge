@@ -1,0 +1,188 @@
+the tests pass in the copy with nothing planted
+caught  a roll call is work to hand in
+caught  a worksheet about an exam is an exam
+caught  nothing is an exam by its name
+caught  a place's own word for a quiz is passed over
+caught  a class meeting about an exam is an exam
+caught  no calendar event is an exam
+caught  a calendar event is sorted like an assignment
+caught  Korean exam words are not read
+caught  a name written with its marks apart is not read
+caught  a regrade request is work to hand in
+caught  the user's word for a sort is not used
+caught  a thing the user sorted is not said to be
+caught  an assignment can be said to be a calendar event
+caught  any word is taken for a sort
+caught  a thing not listed can be sorted
+caught  a sort is kept under one id of a row of two
+caught  a sort taken back stays
+caught  a sort is not written to the file
+caught  an undated thing can't be sorted
+caught  a sort is read back from a file whatever it says
+caught  a place's sorts stay when it is disconnected
+caught  a sort does not follow a thing whose id moved
+caught  an empty sorts list is written to the file
+caught  a score in the status is no grade
+caught  the word graded is no grade
+caught  every dated thing is graded
+caught  no dated thing is graded
+caught  an undated thing's grade is not read
+caught  things with no date are dropped
+caught  the undated things of a check are not handed on
+caught  a row's grade goes to the wrong row
+caught  Canvas's graded is not read
+caught  a grade is news at the first read that looks for one
+caught  a grade posted later is never stamped
+caught  a grade is stamped again at every read
+caught  that a place was looked at for grades is not kept
+caught  a practice run shows no grade as posted
+caught  a real run stamps every grade as just posted
+caught  a merged row loses the pasted side's grade
+caught  the undated things are not kept at a check
+caught  an unread course's undated things are dropped
+caught  the undated things are put on the due list
+caught  an undated thing with a date in the file is listed
+caught  a sign-in again forgets the undated things and that grades were looked for
+caught  a course is followed in a practice run
+caught  a course is followed with no course named
+caught  a course is followed with no group chosen
+caught  a place that is not connected is followed
+caught  chosen again, everything is fetched again
+caught  following is not written to the file
+caught  a group is chosen twice
+caught  unfollowing a course not followed is taken
+caught  unfollowing is not written to the file
+caught  a lecture is fetched again at every look
+caught  a lecture with no captions is asked for at every look
+caught  a lecture with no captions is never tried again
+caught  every lecture is fetched at one look
+caught  what is left to fetch is not said
+caught  that only watched lectures were found is not said
+caught  a fetched lecture is not written down
+caught  a lecture with nothing to fetch is not noted
+caught  a signed-out place is asked for every lecture
+caught  a lecture's file has no day in its name
+caught  a lecture's file is named by the day in UTC
+caught  lectures are kept in the place's folder, not the course's
+MISSED  only one course is gathered when all are asked for
+caught  one course asked for gathers every course
+caught  nothing is gathered when the window opens
+caught  a listing says nothing of the courses followed
+caught  a place that can't be followed says it can
+MISSED  following survives signing in another way
+caught  Panopto's folders count nothing
+caught  a lecture with no folder is a folder
+caught  what is no folder's id is asked of Panopto
+caught  a folder Panopto won't list gives nothing
+caught  a folder Panopto won't list is not said to be partly read
+caught  any trouble listing a folder, a sign-in that ended included, is taken for a folder Panopto won't list
+caught  the Bridge sorts nothing
+caught  the Bridge follows with no groups
+caught  the Bridge gathers every course when asked for one
+caught  an exam is counted as to hand in
+caught  exams coming are not to do
+caught  an exam is named among the work due
+caught  an old grade is news
+caught  a grade with no stamp is news
+caught  undated grades are not news
+caught  the day is said with every grade
+caught  one course's grades name the course each time
+caught  two courses' grades are said to be one course's
+caught  every row wears its sort
+caught  zero counts are said under the tiles
+caught  the grades tile counts nothing
+caught  a toast for every grade
+caught  grades there when the window opened are announced
+caught  a grade is announced at every listing
+caught  grades on two pages open the first
+caught  a refused sort says nothing
+MISSED  an undated thing can be ticked Done
+caught  class meetings are listed as assignments
+caught  things with no date are not on the page
+caught  the Grades filter shows everything
+caught  what is overdue is not first
+caught  what has passed is listed oldest first
+caught  handed in is said beside a grade
+caught  missing gives way to a grade
+caught  an old grade is said with its time
+caught  Home's Grades button opens the page unfiltered
+caught  a calendar exam can be called work to hand in
+caught  going by its name again is always offered
+caught  an exam is asked for its instructions
+caught  empty pasted words are kept
+caught  what is pasted is not kept with its thing
+caught  an attached file is not kept with its thing
+caught  the question goes the first way whatever was chosen
+caught  the way chosen is forgotten at the next draw
+caught  the choice of way is drawn with one way
+caught  a question that was refused empties the box
+caught  why a question was refused is not said
+caught  every question is shown, however many
+caught  another Space's questions are shown
+caught  pasted words are said to show a sentence
+caught  a plan's answers are said to stay on this computer
+caught  lectures are offered where no place hands them over
+caught  the lecture folders are asked for before the sheet
+caught  every folder is ticked at first
+caught  following starts with nothing ticked
+caught  a follow the app refuses still makes the folder
+caught  the lectures folder is made again at every yes
+caught  nobody is given the lectures folder
+caught  stopping the lectures asks nothing first
+caught  a thing chosen by its other id is not found
+caught  nothing is open at first
+caught  Start on it is offered for what is settled
+caught  a thing with no course gets a Space's parts
+caught  a thing is known only by its first id
+caught  a thing is never known by its name
+caught  a namesake in another course is the same thing
+caught  a name differs by its capitals
+caught  another Space's material is this thing's
+caught  tasks started on a thing are its questions
+caught  the folder's reader is handed the pasted words too
+caught  the writer answers with nothing added
+caught  an agent that can't work on text answers from pasted words
+caught  the folders are asked first
+caught  the way asked for is passed over
+caught  the answerer is not given what was added
+caught  what was added does not go with the question
+caught  a question is not kept with its thing
+caught  a refused question about a thing is left behind
+caught  the same sentence of a file is shown twice
+caught  another sentence of the same file is dropped
+caught  a grade on work due long ago is not listed
+caught  a thing graded once stays listed for good
+caught  a gathering asked for while one runs is dropped
+caught  a course waiting its turn does not say so
+caught  Stop does not stop the fetching
+caught  trouble for one lecture is written down as one with no captions
+caught  a place in trouble is asked for every lecture
+caught  a lecture with no captions is trouble
+caught  a row of both places loses the way to the other
+caught  which place told of a grade is not said
+caught  the way to the other place is kept in the file
+caught  a thing with no date is not found again under another id
+caught  two namesakes with no date changing places tell a grade again
+caught  signed in again, the course's line still says to
+caught  signed in again, nothing is looked for
+caught  only the folders of the newest lectures watched are offered
+caught  the line under the question box names the first agent whatever it is at
+caught  a refused question leaves what it gave to read
+caught  namesakes on other days share what was added
+caught  the day a thing was due is not kept with what is added
+caught  a name is known by its capitals and spacing only
+caught  digits either side of punctuation run together
+caught  a thing sorted Other is counted as work to hand in
+caught  an other thing is no longer to do
+caught  an other thing is named among the work to hand in
+caught  other things are not said under the tiles
+caught  a grade is said again when its row's id changes
+caught  a grade on a row of two places is opened at the place that knows of none
+caught  Home's way to every assignment keeps the last filter
+caught  the other place of a row has no button on the page
+caught  the no-score word is on every place's button
+caught  a row of two places on Home opens only at its own place
+caught  folders are ticked by any letters shared
+caught  the watched lectures are asked for page after page without end
+
+182 of 185 caught; missed: ['only one course is gathered when all are asked for', 'following survives signing in another way', 'an undated thing can be ticked Done']; not planted: none

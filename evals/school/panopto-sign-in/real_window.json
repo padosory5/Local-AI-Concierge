@@ -1,0 +1,217 @@
+{
+ "pictures": {
+  "1-the-form.png": {
+   "drawn by the window": true,
+   "size": [
+    2303,
+    1242
+   ],
+   "share in the page's own colours": 0.24,
+   "kept": true
+  },
+  "2-sent-back-with-an-error.png": {
+   "drawn by the window": true,
+   "size": [
+    2303,
+    1242
+   ],
+   "share in the page's own colours": 0.92,
+   "kept": true
+  },
+  "3-turned-down.png": {
+   "drawn by the window": true,
+   "size": [
+    2303,
+    1242
+   ],
+   "share in the page's own colours": 0.93,
+   "kept": true
+  }
+ },
+ "checks": {
+  "the page is ready": {
+   "holds": true
+  },
+  "the form says another Client type won't work": {
+   "holds": true
+  },
+  "the card waits, with nothing said to be wrong": {
+   "holds": true,
+   "seen": {
+    "status": "Waiting for your sign-in",
+    "notice": "Waiting for you to sign in to Panopto in your browser. Nothing is kept until you have.",
+    "bad": [],
+    "buttons": [
+     "Open the sign-in again",
+     "Stop waiting"
+    ],
+    "inside": true
+   }
+  },
+  "opened again, it is the same sign-in": {
+   "holds": true
+  },
+  "the browser says it didn't sign in and to go back to Noir": {
+   "holds": true,
+   "seen": "Panopto didn't sign you in. Go back to Noir: it says what to check."
+  },
+  "the card names the Client type to check, and goes on waiting": {
+   "holds": true,
+   "seen": {
+    "status": "Waiting for your sign-in",
+    "notice": "Waiting for you to sign in to Panopto in your browser. Nothing is kept until you have.",
+    "bad": [
+     "Panopto sent your browser back without signing you in. In Panopto, open your API client (User Settings, API Clients). Its Client type must be Server-side Web Application, and its Redirect URL http://localhost:9127/redirect. If either is different, make a new one and connect with its Client ID and Client Secret. To type anything again, press Stop waiting first."
+    ],
+    "buttons": [
+     "Open the sign-in again",
+     "Stop waiting"
+    ],
+    "inside": true
+   }
+  },
+  "an older tab is told it is one, and nothing is taken from it": {
+   "holds": true,
+   "seen": {
+    "status": "Waiting for your sign-in",
+    "notice": "Waiting for you to sign in to Panopto in your browser. Nothing is kept until you have.",
+    "bad": [
+     "An older sign-in tab came back, so Noir took nothing from it. Finish in the newest tab, or press Open the sign-in again."
+    ],
+    "buttons": [
+     "Open the sign-in again",
+     "Stop waiting"
+    ],
+    "inside": true
+   }
+  },
+  "a sign-in turned down says what to check, with the way to start again": {
+   "holds": true,
+   "seen": {
+    "status": "Not connected",
+    "notice": "",
+    "bad": [
+     "Panopto didn't sign you in. Nothing was kept. In Panopto, open your API client (User Settings, API Clients). Its Client type must be Server-side Web Application, and its Redirect URL http://localhost:9127/redirect. If either is different, make a new one and connect with its Client ID and Client Secret."
+    ],
+    "buttons": [
+     "Connect Panopto"
+    ],
+    "inside": true
+   }
+  },
+  "nothing of all that was kept": {
+   "holds": true
+  },
+  "a visit with nothing in it is said too": {
+   "holds": true,
+   "seen": {
+    "status": "Waiting for your sign-in",
+    "notice": "Waiting for you to sign in to Panopto in your browser. Nothing is kept until you have.",
+    "bad": [
+     "Your browser came back without the sign-in Noir is waiting for. Press Open the sign-in again. If it ends the same way, check this. In Panopto, open your API client (User Settings, API Clients). Its Client type must be Server-side Web Application, and its Redirect URL http://localhost:9127/redirect. If either is different, make a new one and connect with its Client ID and Client Secret. To type anything again, press Stop waiting first."
+    ],
+    "buttons": [
+     "Open the sign-in again",
+     "Stop waiting"
+    ],
+    "inside": true
+   }
+  },
+  "the right answer is still taken, and the note is gone": {
+   "holds": true,
+   "seen": {
+    "status": "Connected",
+    "notice": "",
+    "bad": [],
+    "buttons": [
+     "Stop reading lectures",
+     "Change",
+     "Disconnect"
+    ],
+    "inside": true
+   }
+  },
+  "no error on the page, and the secret nowhere on it": {
+   "holds": true
+  }
+ },
+ "browser": {
+  "an error, no mark": "Panopto didn't sign you in. Go back to Noir: it says what to check.",
+  "an older tab": "This tab is from an earlier sign-in, and Noir isn't waiting for that one any more. Go back to Noir to sign in.",
+  "turned down": "That didn't work. Go back to Noir: it says why.",
+  "no answer at all": "Noir couldn't match this to the sign-in it is waiting for, so it took nothing from it. Go back to Noir: it says what to check.",
+  "signed in": "Panopto is connected to Noir. You can close this tab."
+ },
+ "card": {
+  "waiting": {
+   "status": "Waiting for your sign-in",
+   "notice": "Waiting for you to sign in to Panopto in your browser. Nothing is kept until you have.",
+   "bad": [],
+   "buttons": [
+    "Open the sign-in again",
+    "Stop waiting"
+   ],
+   "inside": true
+  },
+  "sent back": {
+   "status": "Waiting for your sign-in",
+   "notice": "Waiting for you to sign in to Panopto in your browser. Nothing is kept until you have.",
+   "bad": [
+    "Panopto sent your browser back without signing you in. In Panopto, open your API client (User Settings, API Clients). Its Client type must be Server-side Web Application, and its Redirect URL http://localhost:9127/redirect. If either is different, make a new one and connect with its Client ID and Client Secret. To type anything again, press Stop waiting first."
+   ],
+   "buttons": [
+    "Open the sign-in again",
+    "Stop waiting"
+   ],
+   "inside": true
+  },
+  "an older tab": {
+   "status": "Waiting for your sign-in",
+   "notice": "Waiting for you to sign in to Panopto in your browser. Nothing is kept until you have.",
+   "bad": [
+    "An older sign-in tab came back, so Noir took nothing from it. Finish in the newest tab, or press Open the sign-in again."
+   ],
+   "buttons": [
+    "Open the sign-in again",
+    "Stop waiting"
+   ],
+   "inside": true
+  },
+  "turned down": {
+   "status": "Not connected",
+   "notice": "",
+   "bad": [
+    "Panopto didn't sign you in. Nothing was kept. In Panopto, open your API client (User Settings, API Clients). Its Client type must be Server-side Web Application, and its Redirect URL http://localhost:9127/redirect. If either is different, make a new one and connect with its Client ID and Client Secret."
+   ],
+   "buttons": [
+    "Connect Panopto"
+   ],
+   "inside": true
+  },
+  "nothing in it": {
+   "status": "Waiting for your sign-in",
+   "notice": "Waiting for you to sign in to Panopto in your browser. Nothing is kept until you have.",
+   "bad": [
+    "Your browser came back without the sign-in Noir is waiting for. Press Open the sign-in again. If it ends the same way, check this. In Panopto, open your API client (User Settings, API Clients). Its Client type must be Server-side Web Application, and its Redirect URL http://localhost:9127/redirect. If either is different, make a new one and connect with its Client ID and Client Secret. To type anything again, press Stop waiting first."
+   ],
+   "buttons": [
+    "Open the sign-in again",
+    "Stop waiting"
+   ],
+   "inside": true
+  },
+  "connected": {
+   "status": "Connected",
+   "notice": "",
+   "bad": [],
+   "buttons": [
+    "Stop reading lectures",
+    "Change",
+    "Disconnect"
+   ],
+   "inside": true
+  }
+ },
+ "ran to its end": true,
+ "every check holds": true
+}

@@ -1,0 +1,846 @@
+{
+ "pictures": {
+  "1-home-nothing-connected.png": {
+   "drawn by the window": true,
+   "size": [
+    2303,
+    1242
+   ],
+   "share in the page's own colours": 0.96,
+   "kept": true
+  },
+  "2-home.png": {
+   "drawn by the window": true,
+   "size": [
+    2303,
+    1242
+   ],
+   "share in the page's own colours": 0.95,
+   "kept": true
+  },
+  "3-assignments.png": {
+   "drawn by the window": true,
+   "size": [
+    2303,
+    1242
+   ],
+   "share in the page's own colours": 0.96,
+   "kept": true
+  },
+  "4-workflow.png": {
+   "drawn by the window": true,
+   "size": [
+    2303,
+    1242
+   ],
+   "share in the page's own colours": 0.95,
+   "kept": true
+  },
+  "5-settings.png": {
+   "drawn by the window": true,
+   "size": [
+    2303,
+    1242
+   ],
+   "share in the page's own colours": 0.96,
+   "kept": true
+  },
+  "6-connections-under-settings.png": {
+   "drawn by the window": true,
+   "size": [
+    2303,
+    1242
+   ],
+   "share in the page's own colours": 0.94,
+   "kept": true
+  },
+  "7-home-1100x760.png": {
+   "drawn by the window": true,
+   "size": [
+    1375,
+    950
+   ],
+   "share in the page's own colours": 0.92,
+   "kept": true
+  },
+  "7-operations-1100x760.png": {
+   "drawn by the window": true,
+   "size": [
+    1375,
+    950
+   ],
+   "share in the page's own colours": 0.93,
+   "kept": true
+  },
+  "7-settings-1100x760.png": {
+   "drawn by the window": true,
+   "size": [
+    1375,
+    950
+   ],
+   "share in the page's own colours": 0.93,
+   "kept": true
+  },
+  "7-home-640x560.png": {
+   "drawn by the window": true,
+   "size": [
+    800,
+    700
+   ],
+   "share in the page's own colours": 0.9,
+   "kept": true
+  },
+  "7-operations-640x560.png": {
+   "drawn by the window": true,
+   "size": [
+    800,
+    700
+   ],
+   "share in the page's own colours": 0.89,
+   "kept": true
+  },
+  "7-settings-640x560.png": {
+   "drawn by the window": true,
+   "size": [
+    800,
+    700
+   ],
+   "share in the page's own colours": 0.91,
+   "kept": true
+  }
+ },
+ "checks": {
+  "the page is ready": {
+   "holds": true
+  },
+  "it opens on Home, with four tabs and nothing else in the side list": {
+   "holds": true,
+   "seen": {
+    "route": "home",
+    "tabs": [
+     "Home",
+     "Assignments",
+     "Workflow",
+     "Settings"
+    ],
+    "lit": [
+     "Home"
+    ],
+    "side": "Noir\nHome\nAssignments\nWorkflow\nSettings\nTasks can't be started\nPractice run: nothing is kept",
+    "top": false
+   }
+  },
+  "with nothing connected Home has the one thing to do first": {
+   "holds": true,
+   "seen": {
+    "say": "Nothing needs you.",
+    "first": "Start with your school\n\nConnect the place your school lists its work, and what is due shows here: what to hand in, exams, and grades as they are posted.\n\nConnect your school"
+   }
+  },
+  "the serif shipped with the page is the one drawn": {
+   "holds": true,
+   "seen": {
+    "serif": "\"Instrument Serif\", Georgia, serif",
+    "drawnSerif": true,
+    "ground": "rgb(14, 14, 16)"
+   }
+  },
+  "a practice run says at the foot that nothing is kept and tasks can't be started": {
+   "holds": true,
+   "seen": [
+    "Tasks can't be started",
+    "Practice run: nothing is kept"
+   ]
+  },
+  "with a place connected the headline says the week and the list is under it": {
+   "holds": true,
+   "seen": {
+    "connected": {
+     "ok": true,
+     "why": ""
+    },
+    "say": "Nothing needs you.\nThis week: 3 to hand in and 1 exam.",
+    "rows": 4
+   }
+  },
+  "the Assignments tab draws its screen and lights itself": {
+   "holds": true,
+   "seen": {
+    "lit": [
+     "Assignments"
+    ],
+    "title": "Assignments",
+    "back": "",
+    "errors": []
+   }
+  },
+  "the Workflow tab draws its screen and lights itself": {
+   "holds": true,
+   "seen": {
+    "lit": [
+     "Workflow"
+    ],
+    "title": "Workflow",
+    "back": "",
+    "errors": []
+   }
+  },
+  "the Settings tab draws its screen and lights itself": {
+   "holds": true,
+   "seen": {
+    "lit": [
+     "Settings"
+    ],
+    "title": "Settings",
+    "back": "",
+    "errors": []
+   }
+  },
+  "Settings says the school, what does the work and the workspace, and leads to the pages that left the side list": {
+   "holds": true,
+   "seen": {
+    "sets": [
+     "Your school",
+     "The AI that does the work",
+     "This workspace"
+    ],
+    "advanced": "Advanced: Agents · Skills · Spaces · Everything that happened · Other ways to connect"
+   }
+  },
+  "every page that left the side list still opens under its tab, with the way back": {
+   "holds": true,
+   "seen": {
+    "connections": true,
+    "agents": true,
+    "skills": true,
+    "spaces": true,
+    "activity": true
+   }
+  },
+  "in a smaller window nothing runs off the side": {
+   "holds": true,
+   "seen": {
+    "home at 1100 by 760": true,
+    "operations at 1100 by 760": true,
+    "settings at 1100 by 760": true,
+    "home at the smallest it can be": true,
+    "operations at the smallest it can be": true,
+    "settings at the smallest it can be": true
+   }
+  },
+  "no error on the page, and nothing was opened in a browser": {
+   "holds": true,
+   "seen": {
+    "links": []
+   }
+  }
+ },
+ "seen": {
+  "opened": {
+   "route": "home",
+   "tabs": [
+    "Home",
+    "Assignments",
+    "Workflow",
+    "Settings"
+   ],
+   "lit": [
+    "Home"
+   ],
+   "side": "Noir\nHome\nAssignments\nWorkflow\nSettings\nTasks can't be started\nPractice run: nothing is kept",
+   "foot": [
+    "Tasks can't be started",
+    "Practice run: nothing is kept"
+   ],
+   "page": "page home",
+   "back": "",
+   "title": "Nothing needs you.",
+   "say": "Nothing needs you.",
+   "day": "Tuesday 22 December",
+   "first": "Start with your school\n\nConnect the place your school lists its work, and what is due shows here: what to hand in, exams, and grades as they are posted.\n\nConnect your school",
+   "due": false,
+   "rows": 0,
+   "sets": [],
+   "advanced": "",
+   "top": false,
+   "errors": [],
+   "wide": false,
+   "size": [
+    1828,
+    956
+   ],
+   "serif": "\"Instrument Serif\", Georgia, serif",
+   "drawnSerif": true,
+   "ground": "rgb(14, 14, 16)"
+  },
+  "home": {
+   "route": "home",
+   "tabs": [
+    "Home",
+    "Assignments",
+    "Workflow",
+    "Settings"
+   ],
+   "lit": [
+    "Home"
+   ],
+   "side": "Noir\nHome\nAssignments\nWorkflow\nSettings\nTasks can't be started\nPractice run: nothing is kept",
+   "foot": [
+    "Tasks can't be started",
+    "Practice run: nothing is kept"
+   ],
+   "page": "page home",
+   "back": "",
+   "title": "Nothing needs you.\nThis week: 3 to hand in and 1 exam.",
+   "say": "Nothing needs you.\nThis week: 3 to hand in and 1 exam.",
+   "day": "Tuesday 22 December",
+   "first": "",
+   "due": true,
+   "rows": 4,
+   "sets": [],
+   "advanced": "",
+   "top": false,
+   "errors": [],
+   "wide": false,
+   "size": [
+    1828,
+    956
+   ],
+   "serif": "\"Instrument Serif\", Georgia, serif",
+   "drawnSerif": true,
+   "ground": "rgb(14, 14, 16)"
+  },
+  "coursework": {
+   "route": "coursework",
+   "tabs": [
+    "Home",
+    "Assignments",
+    "Workflow",
+    "Settings"
+   ],
+   "lit": [
+    "Assignments"
+   ],
+   "side": "Noir\nHome\nAssignments\nWorkflow\nSettings\nTasks can't be started\nPractice run: nothing is kept",
+   "foot": [
+    "Tasks can't be started",
+    "Practice run: nothing is kept"
+   ],
+   "page": "page coursework",
+   "back": "",
+   "title": "Assignments",
+   "say": "",
+   "day": "",
+   "first": "",
+   "due": false,
+   "rows": 0,
+   "sets": [],
+   "advanced": "",
+   "top": false,
+   "errors": [],
+   "wide": false,
+   "size": [
+    1828,
+    956
+   ],
+   "serif": "\"Instrument Serif\", Georgia, serif",
+   "drawnSerif": true,
+   "ground": "rgb(14, 14, 16)"
+  },
+  "operations": {
+   "route": "operations",
+   "tabs": [
+    "Home",
+    "Assignments",
+    "Workflow",
+    "Settings"
+   ],
+   "lit": [
+    "Workflow"
+   ],
+   "side": "Noir\nHome\nAssignments\nWorkflow\nSettings\nTasks can't be started\nPractice run: nothing is kept",
+   "foot": [
+    "Tasks can't be started",
+    "Practice run: nothing is kept"
+   ],
+   "page": "page operations",
+   "back": "",
+   "title": "Workflow",
+   "say": "",
+   "day": "",
+   "first": "",
+   "due": false,
+   "rows": 0,
+   "sets": [],
+   "advanced": "",
+   "top": false,
+   "errors": [],
+   "wide": false,
+   "size": [
+    1828,
+    956
+   ],
+   "serif": "\"Instrument Serif\", Georgia, serif",
+   "drawnSerif": true,
+   "ground": "rgb(14, 14, 16)"
+  },
+  "settings": {
+   "route": "settings",
+   "tabs": [
+    "Home",
+    "Assignments",
+    "Workflow",
+    "Settings"
+   ],
+   "lit": [
+    "Settings"
+   ],
+   "side": "Noir\nHome\nAssignments\nWorkflow\nSettings\nTasks can't be started\nPractice run: nothing is kept",
+   "foot": [
+    "Tasks can't be started",
+    "Practice run: nothing is kept"
+   ],
+   "page": "page settings",
+   "back": "",
+   "title": "Settings",
+   "say": "",
+   "day": "",
+   "first": "",
+   "due": false,
+   "rows": 0,
+   "sets": [
+    "Your school",
+    "The AI that does the work",
+    "This workspace"
+   ],
+   "advanced": "Advanced: Agents · Skills · Spaces · Everything that happened · Other ways to connect",
+   "top": false,
+   "errors": [],
+   "wide": false,
+   "size": [
+    1828,
+    956
+   ],
+   "serif": "\"Instrument Serif\", Georgia, serif",
+   "drawnSerif": true,
+   "ground": "rgb(14, 14, 16)"
+  },
+  "connections": {
+   "route": "connections",
+   "tabs": [
+    "Home",
+    "Assignments",
+    "Workflow",
+    "Settings"
+   ],
+   "lit": [
+    "Settings"
+   ],
+   "side": "Noir\nHome\nAssignments\nWorkflow\nSettings\nTasks can't be started\nPractice run: nothing is kept",
+   "foot": [
+    "Tasks can't be started",
+    "Practice run: nothing is kept"
+   ],
+   "page": "page connections",
+   "back": "Settings",
+   "title": "Connections",
+   "say": "",
+   "day": "",
+   "first": "",
+   "due": false,
+   "rows": 0,
+   "sets": [],
+   "advanced": "",
+   "top": false,
+   "errors": [],
+   "wide": false,
+   "size": [
+    1828,
+    956
+   ],
+   "serif": "\"Instrument Serif\", Georgia, serif",
+   "drawnSerif": true,
+   "ground": "rgb(14, 14, 16)"
+  },
+  "agents": {
+   "route": "agents",
+   "tabs": [
+    "Home",
+    "Assignments",
+    "Workflow",
+    "Settings"
+   ],
+   "lit": [
+    "Settings"
+   ],
+   "side": "Noir\nHome\nAssignments\nWorkflow\nSettings\nTasks can't be started\nPractice run: nothing is kept",
+   "foot": [
+    "Tasks can't be started",
+    "Practice run: nothing is kept"
+   ],
+   "page": "page agents",
+   "back": "Settings",
+   "title": "Agents",
+   "say": "",
+   "day": "",
+   "first": "",
+   "due": false,
+   "rows": 0,
+   "sets": [],
+   "advanced": "",
+   "top": false,
+   "errors": [],
+   "wide": false,
+   "size": [
+    1828,
+    956
+   ],
+   "serif": "\"Instrument Serif\", Georgia, serif",
+   "drawnSerif": true,
+   "ground": "rgb(14, 14, 16)"
+  },
+  "skills": {
+   "route": "skills",
+   "tabs": [
+    "Home",
+    "Assignments",
+    "Workflow",
+    "Settings"
+   ],
+   "lit": [
+    "Settings"
+   ],
+   "side": "Noir\nHome\nAssignments\nWorkflow\nSettings\nTasks can't be started\nPractice run: nothing is kept",
+   "foot": [
+    "Tasks can't be started",
+    "Practice run: nothing is kept"
+   ],
+   "page": "page skills",
+   "back": "Settings",
+   "title": "Skills",
+   "say": "",
+   "day": "",
+   "first": "",
+   "due": false,
+   "rows": 0,
+   "sets": [],
+   "advanced": "",
+   "top": false,
+   "errors": [],
+   "wide": false,
+   "size": [
+    1828,
+    956
+   ],
+   "serif": "\"Instrument Serif\", Georgia, serif",
+   "drawnSerif": true,
+   "ground": "rgb(14, 14, 16)"
+  },
+  "spaces": {
+   "route": "spaces",
+   "tabs": [
+    "Home",
+    "Assignments",
+    "Workflow",
+    "Settings"
+   ],
+   "lit": [
+    "Settings"
+   ],
+   "side": "Noir\nHome\nAssignments\nWorkflow\nSettings\nTasks can't be started\nPractice run: nothing is kept",
+   "foot": [
+    "Tasks can't be started",
+    "Practice run: nothing is kept"
+   ],
+   "page": "page spaces",
+   "back": "Settings",
+   "title": "Spaces",
+   "say": "",
+   "day": "",
+   "first": "",
+   "due": false,
+   "rows": 0,
+   "sets": [],
+   "advanced": "",
+   "top": false,
+   "errors": [],
+   "wide": false,
+   "size": [
+    1828,
+    956
+   ],
+   "serif": "\"Instrument Serif\", Georgia, serif",
+   "drawnSerif": true,
+   "ground": "rgb(14, 14, 16)"
+  },
+  "activity": {
+   "route": "activity",
+   "tabs": [
+    "Home",
+    "Assignments",
+    "Workflow",
+    "Settings"
+   ],
+   "lit": [
+    "Workflow"
+   ],
+   "side": "Noir\nHome\nAssignments\nWorkflow\nSettings\nTasks can't be started\nPractice run: nothing is kept",
+   "foot": [
+    "Tasks can't be started",
+    "Practice run: nothing is kept"
+   ],
+   "page": "page activity",
+   "back": "Workflow",
+   "title": "Activity",
+   "say": "",
+   "day": "",
+   "first": "",
+   "due": false,
+   "rows": 0,
+   "sets": [],
+   "advanced": "",
+   "top": false,
+   "errors": [],
+   "wide": false,
+   "size": [
+    1828,
+    956
+   ],
+   "serif": "\"Instrument Serif\", Georgia, serif",
+   "drawnSerif": true,
+   "ground": "rgb(14, 14, 16)"
+  },
+  "home at 1100 by 760": {
+   "route": "home",
+   "tabs": [
+    "Home",
+    "Assignments",
+    "Workflow",
+    "Settings"
+   ],
+   "lit": [
+    "Home"
+   ],
+   "side": "Noir\nHome\nAssignments\nWorkflow\nSettings\nTasks can't be started\nPractice run: nothing is kept",
+   "foot": [
+    "Tasks can't be started",
+    "Practice run: nothing is kept"
+   ],
+   "page": "page home",
+   "back": "",
+   "title": "Nothing needs you.\nThis week: 3 to hand in and 1 exam.",
+   "say": "Nothing needs you.\nThis week: 3 to hand in and 1 exam.",
+   "day": "Tuesday 22 December",
+   "first": "",
+   "due": true,
+   "rows": 4,
+   "sets": [],
+   "advanced": "",
+   "top": false,
+   "errors": [],
+   "wide": false,
+   "size": [
+    1086,
+    723
+   ],
+   "serif": "\"Instrument Serif\", Georgia, serif",
+   "drawnSerif": true,
+   "ground": "rgb(14, 14, 16)"
+  },
+  "operations at 1100 by 760": {
+   "route": "operations",
+   "tabs": [
+    "Home",
+    "Assignments",
+    "Workflow",
+    "Settings"
+   ],
+   "lit": [
+    "Workflow"
+   ],
+   "side": "Noir\nHome\nAssignments\nWorkflow\nSettings\nTasks can't be started\nPractice run: nothing is kept",
+   "foot": [
+    "Tasks can't be started",
+    "Practice run: nothing is kept"
+   ],
+   "page": "page operations",
+   "back": "",
+   "title": "Workflow",
+   "say": "",
+   "day": "",
+   "first": "",
+   "due": false,
+   "rows": 0,
+   "sets": [],
+   "advanced": "",
+   "top": false,
+   "errors": [],
+   "wide": false,
+   "size": [
+    1086,
+    723
+   ],
+   "serif": "\"Instrument Serif\", Georgia, serif",
+   "drawnSerif": true,
+   "ground": "rgb(14, 14, 16)"
+  },
+  "settings at 1100 by 760": {
+   "route": "settings",
+   "tabs": [
+    "Home",
+    "Assignments",
+    "Workflow",
+    "Settings"
+   ],
+   "lit": [
+    "Settings"
+   ],
+   "side": "Noir\nHome\nAssignments\nWorkflow\nSettings\nTasks can't be started\nPractice run: nothing is kept",
+   "foot": [
+    "Tasks can't be started",
+    "Practice run: nothing is kept"
+   ],
+   "page": "page settings",
+   "back": "",
+   "title": "Settings",
+   "say": "",
+   "day": "",
+   "first": "",
+   "due": false,
+   "rows": 0,
+   "sets": [
+    "Your school",
+    "The AI that does the work",
+    "This workspace"
+   ],
+   "advanced": "Advanced: Agents · Skills · Spaces · Everything that happened · Other ways to connect",
+   "top": false,
+   "errors": [],
+   "wide": false,
+   "size": [
+    1086,
+    723
+   ],
+   "serif": "\"Instrument Serif\", Georgia, serif",
+   "drawnSerif": true,
+   "ground": "rgb(14, 14, 16)"
+  },
+  "home at the smallest it can be": {
+   "route": "home",
+   "tabs": [
+    "",
+    "",
+    "",
+    ""
+   ],
+   "lit": [
+    ""
+   ],
+   "side": "Noir",
+   "foot": [
+    "",
+    ""
+   ],
+   "page": "page home",
+   "back": "",
+   "title": "Nothing needs you.\nThis week: 3 to hand in and 1 exam.",
+   "say": "Nothing needs you.\nThis week: 3 to hand in and 1 exam.",
+   "day": "Tuesday 22 December",
+   "first": "",
+   "due": true,
+   "rows": 4,
+   "sets": [],
+   "advanced": "",
+   "top": false,
+   "errors": [],
+   "wide": false,
+   "size": [
+    626,
+    523
+   ],
+   "serif": "\"Instrument Serif\", Georgia, serif",
+   "drawnSerif": true,
+   "ground": "rgb(14, 14, 16)"
+  },
+  "operations at the smallest it can be": {
+   "route": "operations",
+   "tabs": [
+    "",
+    "",
+    "",
+    ""
+   ],
+   "lit": [
+    ""
+   ],
+   "side": "Noir",
+   "foot": [
+    "",
+    ""
+   ],
+   "page": "page operations",
+   "back": "",
+   "title": "Workflow",
+   "say": "",
+   "day": "",
+   "first": "",
+   "due": false,
+   "rows": 0,
+   "sets": [],
+   "advanced": "",
+   "top": false,
+   "errors": [],
+   "wide": false,
+   "size": [
+    626,
+    523
+   ],
+   "serif": "\"Instrument Serif\", Georgia, serif",
+   "drawnSerif": true,
+   "ground": "rgb(14, 14, 16)"
+  },
+  "settings at the smallest it can be": {
+   "route": "settings",
+   "tabs": [
+    "",
+    "",
+    "",
+    ""
+   ],
+   "lit": [
+    ""
+   ],
+   "side": "Noir",
+   "foot": [
+    "",
+    ""
+   ],
+   "page": "page settings",
+   "back": "",
+   "title": "Settings",
+   "say": "",
+   "day": "",
+   "first": "",
+   "due": false,
+   "rows": 0,
+   "sets": [
+    "Your school",
+    "The AI that does the work",
+    "This workspace"
+   ],
+   "advanced": "Advanced: Agents · Skills · Spaces · Everything that happened · Other ways to connect",
+   "top": false,
+   "errors": [],
+   "wide": false,
+   "size": [
+    626,
+    523
+   ],
+   "serif": "\"Instrument Serif\", Georgia, serif",
+   "drawnSerif": true,
+   "ground": "rgb(14, 14, 16)"
+  }
+ },
+ "ran to its end": true,
+ "every check holds": true
+}

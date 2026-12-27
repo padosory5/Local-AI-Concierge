@@ -1,0 +1,2502 @@
+{
+ "what": "the Noir check played in real, throwaway browsers against a made-up school on this computer",
+ "node": "v24.18.0",
+ "browsers": {
+  "edge": {
+   "browser": "Edg/159.0.4402.78",
+   "as_it_is": {
+    "canvas": {
+     "first_screen": "This tab is on Canvas, so Canvas is what gets checked. Gradescope or Panopto showing inside a Canvas page doesn't count: open it in a tab of its own to check it.",
+     "lines": [
+      "yes: You are signed in, and Canvas answered.",
+      "yes: Courses: 2 found.",
+      "yes: Syllabus: text came for 2 of 2.",
+      "yes: Where you stand: a score came for 2 of 2. The report doesn't hold it.",
+      "Grading: 2 of 2 weigh their parts, 0 of 2 have a grading scale set, and the letter cut-offs came for 2 of 2.",
+      "yes: Course 1 (the one in this tab): 2 assignments in 1 group. Instructions came for 1, and 1 is done on another site.",
+      "yes: Course 1: also 1 module, 4 menu entries, 1 page, 1 file, 0 quizzes, 1 announcement, 0 grading scales.",
+      "yes: Course 2: 2 assignments in 1 group. Instructions came for 1, and 1 is done on another site.",
+      "no: Course 2: also 1 module, 4 menu entries, 1 page, 0 quizzes, 0 announcements, 0 grading scales. Did not come: files.",
+      "yes: Four weeks back and four ahead: 2 things listed.",
+      "18 questions asked, one at a time. 17 answered."
+     ],
+     "report": {
+      "canvas": {
+       "announcement_fields": {
+        "context_code": 1,
+        "id": 1,
+        "message": 1,
+        "posted_at": 1,
+        "title": 1
+       },
+       "course": [
+        {
+         "about": {
+          "as": [
+           "student"
+          ],
+          "hidden": false,
+          "scheme_rows": true,
+          "score": "came",
+          "standard_set": false,
+          "syllabus": "1-200",
+          "weighted": true
+         },
+         "announcements": {
+          "answered": true,
+          "count": 1,
+          "status": 200
+         },
+         "assignment_groups": {
+          "answered": true,
+          "assignments": 2,
+          "attempts": {
+           "one": 1,
+           "unlimited": 1
+          },
+          "fields": {
+           "allowed_attempts": 2,
+           "description": 2,
+           "due_at": 2,
+           "external_tool_tag_attributes": 1,
+           "grading_type": 2,
+           "id": 2,
+           "locked_for_user": 2,
+           "name": 2,
+           "points_possible": 2,
+           "rubric": 1,
+           "submission": 2,
+           "submission_types": 2
+          },
+          "grading_types": {
+           "points": 2
+          },
+          "group_fields": {
+           "assignments": 1,
+           "group_weight": 1,
+           "id": 1,
+           "name": 1,
+           "position": 1,
+           "rules": 1
+          },
+          "groups": 1,
+          "instructions": {
+           "lengths": {
+            "0": 1,
+            "1-200": 1,
+            "200-2k": 0,
+            "20k+": 0,
+            "2k-20k": 0
+           },
+           "links": {
+            "looked_through": 1,
+            "outside": {},
+            "to_files": 0,
+            "to_pages": 0,
+            "with_links": 0
+           },
+           "with_text": 1
+          },
+          "locked": 1,
+          "locked_with_text": 0,
+          "outside_tools": {
+           "canvas_own_quizzes": 0,
+           "count": 1,
+           "kinds": {
+            "gradescope": 1
+           },
+           "with_text": 0
+          },
+          "status": 200,
+          "submission_types": {
+           "external_tool": 1,
+           "online_upload": 1
+          },
+          "submissions": {
+           "fields": {
+            "late": 1,
+            "missing": 1,
+            "score": 2,
+            "workflow_state": 2
+           },
+           "present": 2,
+           "score_field": 2,
+           "score_value": 1,
+           "states": {
+            "graded": 1,
+            "unsubmitted": 1
+           }
+          },
+          "weighted": 1,
+          "with_due": 1,
+          "with_points": 2,
+          "with_rubric": 1,
+          "with_rules": 1
+         },
+         "chosen": {
+          "dated": true,
+          "from": "current",
+          "the_tabs": true
+         },
+         "files": {
+          "answered": true,
+          "count": 1,
+          "fields": {
+           "(other)": 1,
+           "display_name": 1,
+           "id": 1,
+           "locked_for_user": 1,
+           "mime_class": 1,
+           "url": 1
+          },
+          "kinds": {
+           "pdf": 1
+          },
+          "locked": 0,
+          "status": 200,
+          "with_download_address": 1
+         },
+         "grading_standards": {
+          "answered": true,
+          "count": 0,
+          "fields": {},
+          "status": 200
+         },
+         "modules": {
+          "answered": true,
+          "count": 1,
+          "fields": {
+           "id": 1,
+           "items": 1,
+           "name": 1,
+           "state": 1
+          },
+          "item_fields": {
+           "content_id": 1,
+           "external_url": 2,
+           "id": 3,
+           "title": 3,
+           "type": 3
+          },
+          "items": 3,
+          "items_withheld": 0,
+          "outside_links": {
+           "youtube": 1
+          },
+          "outside_tools": {
+           "panopto": 1
+          },
+          "status": 200,
+          "types": {
+           "ExternalTool": 1,
+           "ExternalUrl": 1,
+           "File": 1
+          }
+         },
+         "pages": {
+          "answered": true,
+          "body": {
+           "field": 1,
+           "lengths": {
+            "0": 0,
+            "1-200": 1,
+            "200-2k": 0,
+            "20k+": 0,
+            "2k-20k": 0
+           },
+           "with_text": 1
+          },
+          "count": 1,
+          "fields": {
+           "body": 1,
+           "page_id": 1,
+           "published": 1,
+           "title": 1,
+           "url": 1
+          },
+          "status": 200
+         },
+         "quizzes": {
+          "answered": true,
+          "count": 0,
+          "fields": {},
+          "status": 200
+         },
+         "tabs": {
+          "answered": true,
+          "count": 4,
+          "fields": {
+           "id": 4,
+           "label": 4,
+           "type": 4
+          },
+          "hidden": 0,
+          "other_own": 0,
+          "outside_tools": {
+           "count": 2,
+           "kinds": {
+            "gradescope": 1,
+            "panopto": 1
+           },
+           "told_by": {
+            "address": 2,
+            "label": 0,
+            "neither": 0
+           }
+          },
+          "own": [
+           "home",
+           "grades"
+          ],
+          "status": 200
+         }
+        },
+        {
+         "about": {
+          "as": [
+           "student"
+          ],
+          "hidden": false,
+          "scheme_rows": true,
+          "score": "came",
+          "standard_set": false,
+          "syllabus": "1-200",
+          "weighted": true
+         },
+         "announcements": {
+          "answered": true,
+          "count": 0,
+          "status": 200
+         },
+         "assignment_groups": {
+          "answered": true,
+          "assignments": 2,
+          "attempts": {
+           "one": 1,
+           "unlimited": 1
+          },
+          "fields": {
+           "allowed_attempts": 2,
+           "description": 2,
+           "due_at": 2,
+           "external_tool_tag_attributes": 1,
+           "grading_type": 2,
+           "id": 2,
+           "locked_for_user": 2,
+           "name": 2,
+           "points_possible": 2,
+           "rubric": 1,
+           "submission": 2,
+           "submission_types": 2
+          },
+          "grading_types": {
+           "points": 2
+          },
+          "group_fields": {
+           "assignments": 1,
+           "group_weight": 1,
+           "id": 1,
+           "name": 1,
+           "position": 1,
+           "rules": 1
+          },
+          "groups": 1,
+          "instructions": {
+           "lengths": {
+            "0": 1,
+            "1-200": 1,
+            "200-2k": 0,
+            "20k+": 0,
+            "2k-20k": 0
+           },
+           "links": {
+            "looked_through": 1,
+            "outside": {},
+            "to_files": 0,
+            "to_pages": 0,
+            "with_links": 0
+           },
+           "with_text": 1
+          },
+          "locked": 1,
+          "locked_with_text": 0,
+          "outside_tools": {
+           "canvas_own_quizzes": 0,
+           "count": 1,
+           "kinds": {
+            "gradescope": 1
+           },
+           "with_text": 0
+          },
+          "status": 200,
+          "submission_types": {
+           "external_tool": 1,
+           "online_upload": 1
+          },
+          "submissions": {
+           "fields": {
+            "late": 1,
+            "missing": 1,
+            "score": 2,
+            "workflow_state": 2
+           },
+           "present": 2,
+           "score_field": 2,
+           "score_value": 1,
+           "states": {
+            "graded": 1,
+            "unsubmitted": 1
+           }
+          },
+          "weighted": 1,
+          "with_due": 1,
+          "with_points": 2,
+          "with_rubric": 1,
+          "with_rules": 1
+         },
+         "chosen": {
+          "dated": true,
+          "from": "current",
+          "the_tabs": false
+         },
+         "files": {
+          "answered": false,
+          "status": 403
+         },
+         "grading_standards": {
+          "answered": true,
+          "count": 0,
+          "fields": {},
+          "status": 200
+         },
+         "modules": {
+          "answered": true,
+          "count": 1,
+          "fields": {
+           "id": 1,
+           "items": 1,
+           "name": 1,
+           "state": 1
+          },
+          "item_fields": {
+           "content_id": 1,
+           "external_url": 2,
+           "id": 3,
+           "title": 3,
+           "type": 3
+          },
+          "items": 3,
+          "items_withheld": 0,
+          "outside_links": {
+           "youtube": 1
+          },
+          "outside_tools": {
+           "panopto": 1
+          },
+          "status": 200,
+          "types": {
+           "ExternalTool": 1,
+           "ExternalUrl": 1,
+           "File": 1
+          }
+         },
+         "pages": {
+          "answered": true,
+          "body": {
+           "field": 1,
+           "lengths": {
+            "0": 0,
+            "1-200": 1,
+            "200-2k": 0,
+            "20k+": 0,
+            "2k-20k": 0
+           },
+           "with_text": 1
+          },
+          "count": 1,
+          "fields": {
+           "body": 1,
+           "page_id": 1,
+           "published": 1,
+           "title": 1,
+           "url": 1
+          },
+          "status": 200
+         },
+         "quizzes": {
+          "answered": true,
+          "count": 0,
+          "fields": {},
+          "status": 200
+         },
+         "tabs": {
+          "answered": true,
+          "count": 4,
+          "fields": {
+           "id": 4,
+           "label": 4,
+           "type": 4
+          },
+          "hidden": 0,
+          "other_own": 0,
+          "outside_tools": {
+           "count": 2,
+           "kinds": {
+            "gradescope": 1,
+            "panopto": 1
+           },
+           "told_by": {
+            "address": 2,
+            "label": 0,
+            "neither": 0
+           }
+          },
+          "own": [
+           "home",
+           "grades"
+          ],
+          "status": 200
+         }
+        }
+       ],
+       "courses": {
+        "answered": true,
+        "closed_by_date": 0,
+        "count": 2,
+        "fields": {
+         "apply_assignment_group_weights": 2,
+         "course_code": 2,
+         "enrollments": 2,
+         "grading_scheme": 2,
+         "grading_standard_id": 2,
+         "hide_final_grades": 2,
+         "id": 2,
+         "name": 2,
+         "syllabus_body": 2,
+         "term": 2,
+         "workflow_state": 2
+        },
+        "grading_scheme": {
+         "field": 2,
+         "with_rows": 2
+        },
+        "grading_standard_set": 0,
+        "scores": {
+         "enrolled": 2,
+         "field": 2,
+         "fields": {
+          "computed_current_grade": 2,
+          "computed_current_score": 2,
+          "enrollment_state": 2,
+          "role": 2,
+          "type": 2
+         },
+         "hidden": 0,
+         "value": 2
+        },
+        "states": {
+         "available": 2
+        },
+        "status": 200,
+        "syllabus": {
+         "field": 2,
+         "lengths": {
+          "0": 0,
+          "1-200": 2,
+          "200-2k": 0,
+          "20k+": 0,
+          "2k-20k": 0
+         },
+         "links": {
+          "looked_through": 2,
+          "outside": {},
+          "to_files": 2,
+          "to_pages": 0,
+          "with_links": 2
+         },
+         "with_text": 2
+        },
+        "term": {
+         "fields": {
+          "end_at": 2,
+          "id": 2,
+          "name": 2,
+          "start_at": 2
+         },
+         "present": 2
+        },
+        "weighted_groups": 2
+       },
+       "looked_into": 2,
+       "planner": {
+        "answered": true,
+        "count": 2,
+        "fields": {
+         "plannable": 2,
+         "plannable_date": 2,
+         "plannable_id": 2,
+         "plannable_type": 2,
+         "submissions": 2
+        },
+        "status": 200,
+        "types": {
+         "assignment": 1,
+         "quiz": 1
+        },
+        "with_handed_in_state": 1
+       },
+       "self": {
+        "fields": {
+         "avatar_url": 1,
+         "effective_locale": 1,
+         "id": 1,
+         "name": 1,
+         "permissions": 1,
+         "short_name": 1,
+         "sortable_name": 1
+        }
+       }
+      },
+      "check": "noir check",
+      "outcome": "read",
+      "recognised_by": "the page",
+      "requests": [
+       {
+        "address": "/api/v1/users/self",
+        "guard": true,
+        "kind": "data",
+        "length": "200-2k",
+        "ms": 3,
+        "next_page": false,
+        "rate_limit": {
+         "cost": true,
+         "remaining": true
+        },
+        "status": 200
+       },
+       {
+        "address": "/api/v1/courses",
+        "guard": true,
+        "kind": "data",
+        "length": "200-2k",
+        "ms": 2,
+        "next_page": false,
+        "rate_limit": {
+         "cost": true,
+         "remaining": true
+        },
+        "status": 200
+       },
+       {
+        "address": "/api/v1/courses/:id/assignment_groups",
+        "guard": true,
+        "kind": "data",
+        "length": "200-2k",
+        "ms": 2,
+        "next_page": false,
+        "rate_limit": {
+         "cost": true,
+         "remaining": true
+        },
+        "status": 200
+       },
+       {
+        "address": "/api/v1/courses/:id/grading_standards",
+        "guard": true,
+        "kind": "data",
+        "length": "1-200",
+        "ms": 2,
+        "next_page": false,
+        "rate_limit": {
+         "cost": true,
+         "remaining": true
+        },
+        "status": 200
+       },
+       {
+        "address": "/api/v1/courses/:id/modules",
+        "guard": true,
+        "kind": "data",
+        "length": "200-2k",
+        "ms": 2,
+        "next_page": false,
+        "rate_limit": {
+         "cost": true,
+         "remaining": true
+        },
+        "status": 200
+       },
+       {
+        "address": "/api/v1/courses/:id/tabs",
+        "guard": true,
+        "kind": "data",
+        "length": "200-2k",
+        "ms": 2,
+        "next_page": false,
+        "rate_limit": {
+         "cost": true,
+         "remaining": true
+        },
+        "status": 200
+       },
+       {
+        "address": "/api/v1/courses/:id/pages",
+        "guard": true,
+        "kind": "data",
+        "length": "1-200",
+        "ms": 2,
+        "next_page": false,
+        "rate_limit": {
+         "cost": true,
+         "remaining": true
+        },
+        "status": 200
+       },
+       {
+        "address": "/api/v1/courses/:id/files",
+        "guard": true,
+        "kind": "data",
+        "length": "200-2k",
+        "ms": 2,
+        "next_page": false,
+        "rate_limit": {
+         "cost": true,
+         "remaining": true
+        },
+        "status": 200
+       },
+       {
+        "address": "/api/v1/courses/:id/quizzes",
+        "guard": true,
+        "kind": "data",
+        "length": "1-200",
+        "ms": 1,
+        "next_page": false,
+        "rate_limit": {
+         "cost": true,
+         "remaining": true
+        },
+        "status": 200
+       },
+       {
+        "address": "/api/v1/courses/:id/assignment_groups",
+        "guard": true,
+        "kind": "data",
+        "length": "200-2k",
+        "ms": 1,
+        "next_page": false,
+        "rate_limit": {
+         "cost": true,
+         "remaining": true
+        },
+        "status": 200
+       },
+       {
+        "address": "/api/v1/courses/:id/grading_standards",
+        "guard": true,
+        "kind": "data",
+        "length": "1-200",
+        "ms": 1,
+        "next_page": false,
+        "rate_limit": {
+         "cost": true,
+         "remaining": true
+        },
+        "status": 200
+       },
+       {
+        "address": "/api/v1/courses/:id/modules",
+        "guard": true,
+        "kind": "data",
+        "length": "200-2k",
+        "ms": 2,
+        "next_page": false,
+        "rate_limit": {
+         "cost": true,
+         "remaining": true
+        },
+        "status": 200
+       },
+       {
+        "address": "/api/v1/courses/:id/tabs",
+        "guard": true,
+        "kind": "data",
+        "length": "200-2k",
+        "ms": 1,
+        "next_page": false,
+        "rate_limit": {
+         "cost": true,
+         "remaining": true
+        },
+        "status": 200
+       },
+       {
+        "address": "/api/v1/courses/:id/pages",
+        "guard": true,
+        "kind": "data",
+        "length": "1-200",
+        "ms": 1,
+        "next_page": false,
+        "rate_limit": {
+         "cost": true,
+         "remaining": true
+        },
+        "status": 200
+       },
+       {
+        "address": "/api/v1/courses/:id/files",
+        "kind": "data",
+        "length": "1-200",
+        "ms": 2,
+        "next_page": false,
+        "rate_limit": {
+         "cost": true,
+         "remaining": true
+        },
+        "status": 403
+       },
+       {
+        "address": "/api/v1/courses/:id/quizzes",
+        "guard": true,
+        "kind": "data",
+        "length": "1-200",
+        "ms": 2,
+        "next_page": false,
+        "rate_limit": {
+         "cost": true,
+         "remaining": true
+        },
+        "status": 200
+       },
+       {
+        "address": "/api/v1/announcements",
+        "guard": true,
+        "kind": "data",
+        "length": "1-200",
+        "ms": 2,
+        "next_page": false,
+        "rate_limit": {
+         "cost": true,
+         "remaining": true
+        },
+        "status": 200
+       },
+       {
+        "address": "/api/v1/planner/items",
+        "guard": true,
+        "kind": "data",
+        "length": "200-2k",
+        "ms": 2,
+        "next_page": false,
+        "rate_limit": {
+         "cost": true,
+         "remaining": true
+        },
+        "status": 200
+       }
+      ],
+      "site": "canvas",
+      "version": 1,
+      "browser": "edge"
+     },
+     "asked": [
+      "GET /api/v1/users/self sign-in=came from=same-origin mode=same-origin",
+      "GET /api/v1/courses sign-in=came from=same-origin mode=same-origin",
+      "GET /api/v1/courses/41777/assignment_groups sign-in=came from=same-origin mode=same-origin",
+      "GET /api/v1/courses/41777/grading_standards sign-in=came from=same-origin mode=same-origin",
+      "GET /api/v1/courses/41777/modules sign-in=came from=same-origin mode=same-origin",
+      "GET /api/v1/courses/41777/tabs sign-in=came from=same-origin mode=same-origin",
+      "GET /api/v1/courses/41777/pages sign-in=came from=same-origin mode=same-origin",
+      "GET /api/v1/courses/41777/files sign-in=came from=same-origin mode=same-origin",
+      "GET /api/v1/courses/41777/quizzes sign-in=came from=same-origin mode=same-origin",
+      "GET /api/v1/courses/42777/assignment_groups sign-in=came from=same-origin mode=same-origin",
+      "GET /api/v1/courses/42777/grading_standards sign-in=came from=same-origin mode=same-origin",
+      "GET /api/v1/courses/42777/modules sign-in=came from=same-origin mode=same-origin",
+      "GET /api/v1/courses/42777/tabs sign-in=came from=same-origin mode=same-origin",
+      "GET /api/v1/courses/42777/pages sign-in=came from=same-origin mode=same-origin",
+      "GET /api/v1/courses/42777/files sign-in=came from=same-origin mode=same-origin",
+      "GET /api/v1/courses/42777/quizzes sign-in=came from=same-origin mode=same-origin",
+      "GET /api/v1/announcements sign-in=came from=same-origin mode=same-origin",
+      "GET /api/v1/planner/items sign-in=came from=same-origin mode=same-origin"
+     ],
+     "saved_as": "noir-check-canvas.json",
+     "background_press": {
+      "little_window_still_open": false,
+      "school_asked": 0
+     }
+    },
+    "gradescope": {
+     "first_screen": "This tab is on Gradescope, so Gradescope is what gets checked.",
+     "lines": [
+      "yes: You are signed in, and Gradescope's page of courses came.",
+      "yes: Courses: 2 found under 1 term heading. 2 say how many assignments they have.",
+      "yes: The course looked into: its list of assignments is there, with 3 rows and 4 columns.",
+      "yes: Rows built the way Noir's own reader takes them: 3 of 3.",
+      "yes: Due times a program can read: on 3 of 3.",
+      "Where each one stands: 1 no submission, 1 submitted, 1 a score.",
+      "2 names lead to what you handed in.",
+      "2 questions asked, one at a time. 2 answered."
+     ],
+     "report": {
+      "check": "noir check",
+      "gradescope": {
+       "account": {
+        "answered": true,
+        "boxes_as_read": 2,
+        "boxes_by_class": 2,
+        "boxes_saying_how_many": 2,
+        "boxes_saying_some": 1,
+        "boxes_with_full_name": 2,
+        "boxes_with_short_name": 2,
+        "course_boxes": 2,
+        "elements_named_like_a_box": 8,
+        "links_to_a_course": 2,
+        "page": "signed in",
+        "status": 200,
+        "taught_boxes": 0,
+        "term_headings": 1,
+        "term_headings_season_year": 1
+       },
+       "course": {
+        "answered": true,
+        "chosen_by": "a box that says it has assignments",
+        "columns": 4,
+        "due_stamps": {
+         "date time +hhmm": 3
+        },
+        "known_columns": [
+         "name",
+         "status",
+         "released",
+         "due"
+        ],
+        "list": true,
+        "names": {
+         "buttons": 0,
+         "buttons_as_read": 0,
+         "other_links": 0,
+         "plain": 1,
+         "to_a_submission": 2
+        },
+        "other_columns": 0,
+        "rows": 3,
+        "rows_as_read": 3,
+        "rows_first_cell_th": 3,
+        "rows_with_due_mark": 3,
+        "rows_with_due_time": 3,
+        "rows_with_late_due": 0,
+        "rows_with_time": 3,
+        "standing_as_read": {
+         "handed in": 2,
+         "not handed in": 1
+        },
+        "status": 200,
+        "status_found_in": {
+         "first_cell": 0,
+         "status_class": 0,
+         "text_class": 3
+        },
+        "statuses": {
+         "a score": 1,
+         "no submission": 1,
+         "submitted": 1
+        }
+       }
+      },
+      "outcome": "read",
+      "recognised_by": "the page",
+      "requests": [
+       {
+        "address": "/account",
+        "kind": "page",
+        "length": "200-2k",
+        "ms": 2,
+        "next_page": false,
+        "rate_limit": {
+         "cost": false,
+         "remaining": false
+        },
+        "status": 200
+       },
+       {
+        "address": "/courses/:id",
+        "kind": "page",
+        "length": "200-2k",
+        "ms": 2,
+        "next_page": false,
+        "rate_limit": {
+         "cost": false,
+         "remaining": false
+        },
+        "status": 200
+       }
+      ],
+      "site": "gradescope",
+      "version": 1,
+      "browser": "edge"
+     },
+     "asked": [
+      "GET /account sign-in=came from=same-origin mode=same-origin",
+      "GET /courses/41777 sign-in=came from=same-origin mode=same-origin"
+     ],
+     "saved_as": "noir-check-gradescope.json"
+    },
+    "panopto": {
+     "first_screen": "This tab is on Panopto, so Panopto is what gets checked.",
+     "lines": [
+      "yes: Lectures you've watched: 2 listed.",
+      "no: Captions: an address for them came with 0 of 2 of those, and with 0 of 3 in the first lecture's folder.",
+      "yes: The first lecture's captions: they came as a captions file. Nothing of them was kept.",
+      "3 questions asked, one at a time. 3 answered."
+     ],
+     "report": {
+      "check": "noir check",
+      "outcome": "read",
+      "panopto": {
+       "caption": {
+        "asked": true,
+        "by": "the usual address, for the first lecture",
+        "kind": "srt",
+        "length": "200-2k",
+        "status": 200
+       },
+       "folder": {
+        "answered": true,
+        "asked": true,
+        "count": 3,
+        "first_address_fields": {
+         "CaptionDownloadUrl": 1,
+         "ViewerUrl": 1
+        },
+        "status": 200,
+        "with_caption_address": 0
+       },
+       "viewed": {
+        "answered": true,
+        "count": 2,
+        "first_address_fields": {
+         "CaptionDownloadUrl": 1,
+         "ViewerUrl": 1
+        },
+        "first_fields": {
+         "Duration": 1,
+         "FolderDetails": 1,
+         "Id": 1,
+         "Name": 1,
+         "StartTime": 1,
+         "Urls": 1
+        },
+        "status": 200,
+        "with_caption_address": 0,
+        "wrapper_fields": {
+         "Results": 1
+        }
+       }
+      },
+      "recognised_by": "the page",
+      "requests": [
+       {
+        "address": "/Panopto/api/v1/users/me/sessions/viewed",
+        "kind": "data",
+        "length": "200-2k",
+        "ms": 2,
+        "next_page": false,
+        "rate_limit": {
+         "cost": false,
+         "remaining": false
+        },
+        "status": 200
+       },
+       {
+        "address": "/Panopto/api/v1/folders/:id/sessions",
+        "kind": "data",
+        "length": "200-2k",
+        "ms": 1,
+        "next_page": false,
+        "rate_limit": {
+         "cost": false,
+         "remaining": false
+        },
+        "status": 200
+       },
+       {
+        "address": "/Panopto/Pages/Transcription/GenerateSRT.ashx",
+        "kind": "other",
+        "length": "200-2k",
+        "ms": 3,
+        "next_page": false,
+        "rate_limit": {
+         "cost": false,
+         "remaining": false
+        },
+        "status": 200
+       }
+      ],
+      "site": "panopto",
+      "version": 1,
+      "browser": "edge"
+     },
+     "asked": [
+      "GET /Panopto/api/v1/users/me/sessions/viewed sign-in=came from=same-origin mode=same-origin",
+      "GET /Panopto/api/v1/folders/a7770000-0000-4000-8000-000000001900/sessions sign-in=came from=same-origin mode=same-origin",
+      "GET /Panopto/Pages/Transcription/GenerateSRT.ashx sign-in=came from=same-origin mode=same-origin"
+     ],
+     "saved_as": "noir-check-panopto.json"
+    },
+    "left_standing": []
+   },
+   "with_the_site_named": {
+    "first_outcome": "read",
+    "background": {
+     "allowed": true,
+     "asked": true,
+     "answered": true,
+     "status": 200,
+     "sent_elsewhere": false,
+     "data": true,
+     "guard": true,
+     "signed_in": true,
+     "ms": 4,
+     "worked": true,
+     "permission_given_back": false,
+     "allowed_before": true
+    },
+    "asked": [
+     "GET /api/v1/users/self sign-in=came from=none origin=none referer=none"
+    ],
+    "line": "yes: Reading in the background: it worked."
+   }
+  },
+  "chrome": {
+   "browser": "Chrome/159.0.8154.113",
+   "as_it_is": {
+    "canvas": {
+     "first_screen": "This tab is on Canvas, so Canvas is what gets checked. Gradescope or Panopto showing inside a Canvas page doesn't count: open it in a tab of its own to check it.",
+     "lines": [
+      "yes: You are signed in, and Canvas answered.",
+      "yes: Courses: 2 found.",
+      "yes: Syllabus: text came for 2 of 2.",
+      "yes: Where you stand: a score came for 2 of 2. The report doesn't hold it.",
+      "Grading: 2 of 2 weigh their parts, 0 of 2 have a grading scale set, and the letter cut-offs came for 2 of 2.",
+      "yes: Course 1 (the one in this tab): 2 assignments in 1 group. Instructions came for 1, and 1 is done on another site.",
+      "yes: Course 1: also 1 module, 4 menu entries, 1 page, 1 file, 0 quizzes, 1 announcement, 0 grading scales.",
+      "yes: Course 2: 2 assignments in 1 group. Instructions came for 1, and 1 is done on another site.",
+      "no: Course 2: also 1 module, 4 menu entries, 1 page, 0 quizzes, 0 announcements, 0 grading scales. Did not come: files.",
+      "yes: Four weeks back and four ahead: 2 things listed.",
+      "18 questions asked, one at a time. 17 answered."
+     ],
+     "report": {
+      "canvas": {
+       "announcement_fields": {
+        "context_code": 1,
+        "id": 1,
+        "message": 1,
+        "posted_at": 1,
+        "title": 1
+       },
+       "course": [
+        {
+         "about": {
+          "as": [
+           "student"
+          ],
+          "hidden": false,
+          "scheme_rows": true,
+          "score": "came",
+          "standard_set": false,
+          "syllabus": "1-200",
+          "weighted": true
+         },
+         "announcements": {
+          "answered": true,
+          "count": 1,
+          "status": 200
+         },
+         "assignment_groups": {
+          "answered": true,
+          "assignments": 2,
+          "attempts": {
+           "one": 1,
+           "unlimited": 1
+          },
+          "fields": {
+           "allowed_attempts": 2,
+           "description": 2,
+           "due_at": 2,
+           "external_tool_tag_attributes": 1,
+           "grading_type": 2,
+           "id": 2,
+           "locked_for_user": 2,
+           "name": 2,
+           "points_possible": 2,
+           "rubric": 1,
+           "submission": 2,
+           "submission_types": 2
+          },
+          "grading_types": {
+           "points": 2
+          },
+          "group_fields": {
+           "assignments": 1,
+           "group_weight": 1,
+           "id": 1,
+           "name": 1,
+           "position": 1,
+           "rules": 1
+          },
+          "groups": 1,
+          "instructions": {
+           "lengths": {
+            "0": 1,
+            "1-200": 1,
+            "200-2k": 0,
+            "20k+": 0,
+            "2k-20k": 0
+           },
+           "links": {
+            "looked_through": 1,
+            "outside": {},
+            "to_files": 0,
+            "to_pages": 0,
+            "with_links": 0
+           },
+           "with_text": 1
+          },
+          "locked": 1,
+          "locked_with_text": 0,
+          "outside_tools": {
+           "canvas_own_quizzes": 0,
+           "count": 1,
+           "kinds": {
+            "gradescope": 1
+           },
+           "with_text": 0
+          },
+          "status": 200,
+          "submission_types": {
+           "external_tool": 1,
+           "online_upload": 1
+          },
+          "submissions": {
+           "fields": {
+            "late": 1,
+            "missing": 1,
+            "score": 2,
+            "workflow_state": 2
+           },
+           "present": 2,
+           "score_field": 2,
+           "score_value": 1,
+           "states": {
+            "graded": 1,
+            "unsubmitted": 1
+           }
+          },
+          "weighted": 1,
+          "with_due": 1,
+          "with_points": 2,
+          "with_rubric": 1,
+          "with_rules": 1
+         },
+         "chosen": {
+          "dated": true,
+          "from": "current",
+          "the_tabs": true
+         },
+         "files": {
+          "answered": true,
+          "count": 1,
+          "fields": {
+           "(other)": 1,
+           "display_name": 1,
+           "id": 1,
+           "locked_for_user": 1,
+           "mime_class": 1,
+           "url": 1
+          },
+          "kinds": {
+           "pdf": 1
+          },
+          "locked": 0,
+          "status": 200,
+          "with_download_address": 1
+         },
+         "grading_standards": {
+          "answered": true,
+          "count": 0,
+          "fields": {},
+          "status": 200
+         },
+         "modules": {
+          "answered": true,
+          "count": 1,
+          "fields": {
+           "id": 1,
+           "items": 1,
+           "name": 1,
+           "state": 1
+          },
+          "item_fields": {
+           "content_id": 1,
+           "external_url": 2,
+           "id": 3,
+           "title": 3,
+           "type": 3
+          },
+          "items": 3,
+          "items_withheld": 0,
+          "outside_links": {
+           "youtube": 1
+          },
+          "outside_tools": {
+           "panopto": 1
+          },
+          "status": 200,
+          "types": {
+           "ExternalTool": 1,
+           "ExternalUrl": 1,
+           "File": 1
+          }
+         },
+         "pages": {
+          "answered": true,
+          "body": {
+           "field": 1,
+           "lengths": {
+            "0": 0,
+            "1-200": 1,
+            "200-2k": 0,
+            "20k+": 0,
+            "2k-20k": 0
+           },
+           "with_text": 1
+          },
+          "count": 1,
+          "fields": {
+           "body": 1,
+           "page_id": 1,
+           "published": 1,
+           "title": 1,
+           "url": 1
+          },
+          "status": 200
+         },
+         "quizzes": {
+          "answered": true,
+          "count": 0,
+          "fields": {},
+          "status": 200
+         },
+         "tabs": {
+          "answered": true,
+          "count": 4,
+          "fields": {
+           "id": 4,
+           "label": 4,
+           "type": 4
+          },
+          "hidden": 0,
+          "other_own": 0,
+          "outside_tools": {
+           "count": 2,
+           "kinds": {
+            "gradescope": 1,
+            "panopto": 1
+           },
+           "told_by": {
+            "address": 2,
+            "label": 0,
+            "neither": 0
+           }
+          },
+          "own": [
+           "home",
+           "grades"
+          ],
+          "status": 200
+         }
+        },
+        {
+         "about": {
+          "as": [
+           "student"
+          ],
+          "hidden": false,
+          "scheme_rows": true,
+          "score": "came",
+          "standard_set": false,
+          "syllabus": "1-200",
+          "weighted": true
+         },
+         "announcements": {
+          "answered": true,
+          "count": 0,
+          "status": 200
+         },
+         "assignment_groups": {
+          "answered": true,
+          "assignments": 2,
+          "attempts": {
+           "one": 1,
+           "unlimited": 1
+          },
+          "fields": {
+           "allowed_attempts": 2,
+           "description": 2,
+           "due_at": 2,
+           "external_tool_tag_attributes": 1,
+           "grading_type": 2,
+           "id": 2,
+           "locked_for_user": 2,
+           "name": 2,
+           "points_possible": 2,
+           "rubric": 1,
+           "submission": 2,
+           "submission_types": 2
+          },
+          "grading_types": {
+           "points": 2
+          },
+          "group_fields": {
+           "assignments": 1,
+           "group_weight": 1,
+           "id": 1,
+           "name": 1,
+           "position": 1,
+           "rules": 1
+          },
+          "groups": 1,
+          "instructions": {
+           "lengths": {
+            "0": 1,
+            "1-200": 1,
+            "200-2k": 0,
+            "20k+": 0,
+            "2k-20k": 0
+           },
+           "links": {
+            "looked_through": 1,
+            "outside": {},
+            "to_files": 0,
+            "to_pages": 0,
+            "with_links": 0
+           },
+           "with_text": 1
+          },
+          "locked": 1,
+          "locked_with_text": 0,
+          "outside_tools": {
+           "canvas_own_quizzes": 0,
+           "count": 1,
+           "kinds": {
+            "gradescope": 1
+           },
+           "with_text": 0
+          },
+          "status": 200,
+          "submission_types": {
+           "external_tool": 1,
+           "online_upload": 1
+          },
+          "submissions": {
+           "fields": {
+            "late": 1,
+            "missing": 1,
+            "score": 2,
+            "workflow_state": 2
+           },
+           "present": 2,
+           "score_field": 2,
+           "score_value": 1,
+           "states": {
+            "graded": 1,
+            "unsubmitted": 1
+           }
+          },
+          "weighted": 1,
+          "with_due": 1,
+          "with_points": 2,
+          "with_rubric": 1,
+          "with_rules": 1
+         },
+         "chosen": {
+          "dated": true,
+          "from": "current",
+          "the_tabs": false
+         },
+         "files": {
+          "answered": false,
+          "status": 403
+         },
+         "grading_standards": {
+          "answered": true,
+          "count": 0,
+          "fields": {},
+          "status": 200
+         },
+         "modules": {
+          "answered": true,
+          "count": 1,
+          "fields": {
+           "id": 1,
+           "items": 1,
+           "name": 1,
+           "state": 1
+          },
+          "item_fields": {
+           "content_id": 1,
+           "external_url": 2,
+           "id": 3,
+           "title": 3,
+           "type": 3
+          },
+          "items": 3,
+          "items_withheld": 0,
+          "outside_links": {
+           "youtube": 1
+          },
+          "outside_tools": {
+           "panopto": 1
+          },
+          "status": 200,
+          "types": {
+           "ExternalTool": 1,
+           "ExternalUrl": 1,
+           "File": 1
+          }
+         },
+         "pages": {
+          "answered": true,
+          "body": {
+           "field": 1,
+           "lengths": {
+            "0": 0,
+            "1-200": 1,
+            "200-2k": 0,
+            "20k+": 0,
+            "2k-20k": 0
+           },
+           "with_text": 1
+          },
+          "count": 1,
+          "fields": {
+           "body": 1,
+           "page_id": 1,
+           "published": 1,
+           "title": 1,
+           "url": 1
+          },
+          "status": 200
+         },
+         "quizzes": {
+          "answered": true,
+          "count": 0,
+          "fields": {},
+          "status": 200
+         },
+         "tabs": {
+          "answered": true,
+          "count": 4,
+          "fields": {
+           "id": 4,
+           "label": 4,
+           "type": 4
+          },
+          "hidden": 0,
+          "other_own": 0,
+          "outside_tools": {
+           "count": 2,
+           "kinds": {
+            "gradescope": 1,
+            "panopto": 1
+           },
+           "told_by": {
+            "address": 2,
+            "label": 0,
+            "neither": 0
+           }
+          },
+          "own": [
+           "home",
+           "grades"
+          ],
+          "status": 200
+         }
+        }
+       ],
+       "courses": {
+        "answered": true,
+        "closed_by_date": 0,
+        "count": 2,
+        "fields": {
+         "apply_assignment_group_weights": 2,
+         "course_code": 2,
+         "enrollments": 2,
+         "grading_scheme": 2,
+         "grading_standard_id": 2,
+         "hide_final_grades": 2,
+         "id": 2,
+         "name": 2,
+         "syllabus_body": 2,
+         "term": 2,
+         "workflow_state": 2
+        },
+        "grading_scheme": {
+         "field": 2,
+         "with_rows": 2
+        },
+        "grading_standard_set": 0,
+        "scores": {
+         "enrolled": 2,
+         "field": 2,
+         "fields": {
+          "computed_current_grade": 2,
+          "computed_current_score": 2,
+          "enrollment_state": 2,
+          "role": 2,
+          "type": 2
+         },
+         "hidden": 0,
+         "value": 2
+        },
+        "states": {
+         "available": 2
+        },
+        "status": 200,
+        "syllabus": {
+         "field": 2,
+         "lengths": {
+          "0": 0,
+          "1-200": 2,
+          "200-2k": 0,
+          "20k+": 0,
+          "2k-20k": 0
+         },
+         "links": {
+          "looked_through": 2,
+          "outside": {},
+          "to_files": 2,
+          "to_pages": 0,
+          "with_links": 2
+         },
+         "with_text": 2
+        },
+        "term": {
+         "fields": {
+          "end_at": 2,
+          "id": 2,
+          "name": 2,
+          "start_at": 2
+         },
+         "present": 2
+        },
+        "weighted_groups": 2
+       },
+       "looked_into": 2,
+       "planner": {
+        "answered": true,
+        "count": 2,
+        "fields": {
+         "plannable": 2,
+         "plannable_date": 2,
+         "plannable_id": 2,
+         "plannable_type": 2,
+         "submissions": 2
+        },
+        "status": 200,
+        "types": {
+         "assignment": 1,
+         "quiz": 1
+        },
+        "with_handed_in_state": 1
+       },
+       "self": {
+        "fields": {
+         "avatar_url": 1,
+         "effective_locale": 1,
+         "id": 1,
+         "name": 1,
+         "permissions": 1,
+         "short_name": 1,
+         "sortable_name": 1
+        }
+       }
+      },
+      "check": "noir check",
+      "outcome": "read",
+      "recognised_by": "the page",
+      "requests": [
+       {
+        "address": "/api/v1/users/self",
+        "guard": true,
+        "kind": "data",
+        "length": "200-2k",
+        "ms": 2,
+        "next_page": false,
+        "rate_limit": {
+         "cost": true,
+         "remaining": true
+        },
+        "status": 200
+       },
+       {
+        "address": "/api/v1/courses",
+        "guard": true,
+        "kind": "data",
+        "length": "200-2k",
+        "ms": 2,
+        "next_page": false,
+        "rate_limit": {
+         "cost": true,
+         "remaining": true
+        },
+        "status": 200
+       },
+       {
+        "address": "/api/v1/courses/:id/assignment_groups",
+        "guard": true,
+        "kind": "data",
+        "length": "200-2k",
+        "ms": 1,
+        "next_page": false,
+        "rate_limit": {
+         "cost": true,
+         "remaining": true
+        },
+        "status": 200
+       },
+       {
+        "address": "/api/v1/courses/:id/grading_standards",
+        "guard": true,
+        "kind": "data",
+        "length": "1-200",
+        "ms": 1,
+        "next_page": false,
+        "rate_limit": {
+         "cost": true,
+         "remaining": true
+        },
+        "status": 200
+       },
+       {
+        "address": "/api/v1/courses/:id/modules",
+        "guard": true,
+        "kind": "data",
+        "length": "200-2k",
+        "ms": 2,
+        "next_page": false,
+        "rate_limit": {
+         "cost": true,
+         "remaining": true
+        },
+        "status": 200
+       },
+       {
+        "address": "/api/v1/courses/:id/tabs",
+        "guard": true,
+        "kind": "data",
+        "length": "200-2k",
+        "ms": 1,
+        "next_page": false,
+        "rate_limit": {
+         "cost": true,
+         "remaining": true
+        },
+        "status": 200
+       },
+       {
+        "address": "/api/v1/courses/:id/pages",
+        "guard": true,
+        "kind": "data",
+        "length": "1-200",
+        "ms": 1,
+        "next_page": false,
+        "rate_limit": {
+         "cost": true,
+         "remaining": true
+        },
+        "status": 200
+       },
+       {
+        "address": "/api/v1/courses/:id/files",
+        "guard": true,
+        "kind": "data",
+        "length": "200-2k",
+        "ms": 1,
+        "next_page": false,
+        "rate_limit": {
+         "cost": true,
+         "remaining": true
+        },
+        "status": 200
+       },
+       {
+        "address": "/api/v1/courses/:id/quizzes",
+        "guard": true,
+        "kind": "data",
+        "length": "1-200",
+        "ms": 1,
+        "next_page": false,
+        "rate_limit": {
+         "cost": true,
+         "remaining": true
+        },
+        "status": 200
+       },
+       {
+        "address": "/api/v1/courses/:id/assignment_groups",
+        "guard": true,
+        "kind": "data",
+        "length": "200-2k",
+        "ms": 1,
+        "next_page": false,
+        "rate_limit": {
+         "cost": true,
+         "remaining": true
+        },
+        "status": 200
+       },
+       {
+        "address": "/api/v1/courses/:id/grading_standards",
+        "guard": true,
+        "kind": "data",
+        "length": "1-200",
+        "ms": 1,
+        "next_page": false,
+        "rate_limit": {
+         "cost": true,
+         "remaining": true
+        },
+        "status": 200
+       },
+       {
+        "address": "/api/v1/courses/:id/modules",
+        "guard": true,
+        "kind": "data",
+        "length": "200-2k",
+        "ms": 1,
+        "next_page": false,
+        "rate_limit": {
+         "cost": true,
+         "remaining": true
+        },
+        "status": 200
+       },
+       {
+        "address": "/api/v1/courses/:id/tabs",
+        "guard": true,
+        "kind": "data",
+        "length": "200-2k",
+        "ms": 1,
+        "next_page": false,
+        "rate_limit": {
+         "cost": true,
+         "remaining": true
+        },
+        "status": 200
+       },
+       {
+        "address": "/api/v1/courses/:id/pages",
+        "guard": true,
+        "kind": "data",
+        "length": "1-200",
+        "ms": 1,
+        "next_page": false,
+        "rate_limit": {
+         "cost": true,
+         "remaining": true
+        },
+        "status": 200
+       },
+       {
+        "address": "/api/v1/courses/:id/files",
+        "kind": "data",
+        "length": "1-200",
+        "ms": 2,
+        "next_page": false,
+        "rate_limit": {
+         "cost": true,
+         "remaining": true
+        },
+        "status": 403
+       },
+       {
+        "address": "/api/v1/courses/:id/quizzes",
+        "guard": true,
+        "kind": "data",
+        "length": "1-200",
+        "ms": 1,
+        "next_page": false,
+        "rate_limit": {
+         "cost": true,
+         "remaining": true
+        },
+        "status": 200
+       },
+       {
+        "address": "/api/v1/announcements",
+        "guard": true,
+        "kind": "data",
+        "length": "1-200",
+        "ms": 2,
+        "next_page": false,
+        "rate_limit": {
+         "cost": true,
+         "remaining": true
+        },
+        "status": 200
+       },
+       {
+        "address": "/api/v1/planner/items",
+        "guard": true,
+        "kind": "data",
+        "length": "200-2k",
+        "ms": 1,
+        "next_page": false,
+        "rate_limit": {
+         "cost": true,
+         "remaining": true
+        },
+        "status": 200
+       }
+      ],
+      "site": "canvas",
+      "version": 1,
+      "browser": "chrome"
+     },
+     "asked": [
+      "GET /api/v1/users/self sign-in=came from=same-origin mode=same-origin",
+      "GET /api/v1/courses sign-in=came from=same-origin mode=same-origin",
+      "GET /api/v1/courses/41777/assignment_groups sign-in=came from=same-origin mode=same-origin",
+      "GET /api/v1/courses/41777/grading_standards sign-in=came from=same-origin mode=same-origin",
+      "GET /api/v1/courses/41777/modules sign-in=came from=same-origin mode=same-origin",
+      "GET /api/v1/courses/41777/tabs sign-in=came from=same-origin mode=same-origin",
+      "GET /api/v1/courses/41777/pages sign-in=came from=same-origin mode=same-origin",
+      "GET /api/v1/courses/41777/files sign-in=came from=same-origin mode=same-origin",
+      "GET /api/v1/courses/41777/quizzes sign-in=came from=same-origin mode=same-origin",
+      "GET /api/v1/courses/42777/assignment_groups sign-in=came from=same-origin mode=same-origin",
+      "GET /api/v1/courses/42777/grading_standards sign-in=came from=same-origin mode=same-origin",
+      "GET /api/v1/courses/42777/modules sign-in=came from=same-origin mode=same-origin",
+      "GET /api/v1/courses/42777/tabs sign-in=came from=same-origin mode=same-origin",
+      "GET /api/v1/courses/42777/pages sign-in=came from=same-origin mode=same-origin",
+      "GET /api/v1/courses/42777/files sign-in=came from=same-origin mode=same-origin",
+      "GET /api/v1/courses/42777/quizzes sign-in=came from=same-origin mode=same-origin",
+      "GET /api/v1/announcements sign-in=came from=same-origin mode=same-origin",
+      "GET /api/v1/planner/items sign-in=came from=same-origin mode=same-origin"
+     ],
+     "saved_as": "noir-check-canvas.json",
+     "background_press": {
+      "little_window_still_open": false,
+      "school_asked": 0
+     }
+    },
+    "gradescope": {
+     "first_screen": "This tab is on Gradescope, so Gradescope is what gets checked.",
+     "lines": [
+      "yes: You are signed in, and Gradescope's page of courses came.",
+      "yes: Courses: 2 found under 1 term heading. 2 say how many assignments they have.",
+      "yes: The course looked into: its list of assignments is there, with 3 rows and 4 columns.",
+      "yes: Rows built the way Noir's own reader takes them: 3 of 3.",
+      "yes: Due times a program can read: on 3 of 3.",
+      "Where each one stands: 1 no submission, 1 submitted, 1 a score.",
+      "2 names lead to what you handed in.",
+      "2 questions asked, one at a time. 2 answered."
+     ],
+     "report": {
+      "check": "noir check",
+      "gradescope": {
+       "account": {
+        "answered": true,
+        "boxes_as_read": 2,
+        "boxes_by_class": 2,
+        "boxes_saying_how_many": 2,
+        "boxes_saying_some": 1,
+        "boxes_with_full_name": 2,
+        "boxes_with_short_name": 2,
+        "course_boxes": 2,
+        "elements_named_like_a_box": 8,
+        "links_to_a_course": 2,
+        "page": "signed in",
+        "status": 200,
+        "taught_boxes": 0,
+        "term_headings": 1,
+        "term_headings_season_year": 1
+       },
+       "course": {
+        "answered": true,
+        "chosen_by": "a box that says it has assignments",
+        "columns": 4,
+        "due_stamps": {
+         "date time +hhmm": 3
+        },
+        "known_columns": [
+         "name",
+         "status",
+         "released",
+         "due"
+        ],
+        "list": true,
+        "names": {
+         "buttons": 0,
+         "buttons_as_read": 0,
+         "other_links": 0,
+         "plain": 1,
+         "to_a_submission": 2
+        },
+        "other_columns": 0,
+        "rows": 3,
+        "rows_as_read": 3,
+        "rows_first_cell_th": 3,
+        "rows_with_due_mark": 3,
+        "rows_with_due_time": 3,
+        "rows_with_late_due": 0,
+        "rows_with_time": 3,
+        "standing_as_read": {
+         "handed in": 2,
+         "not handed in": 1
+        },
+        "status": 200,
+        "status_found_in": {
+         "first_cell": 0,
+         "status_class": 0,
+         "text_class": 3
+        },
+        "statuses": {
+         "a score": 1,
+         "no submission": 1,
+         "submitted": 1
+        }
+       }
+      },
+      "outcome": "read",
+      "recognised_by": "the page",
+      "requests": [
+       {
+        "address": "/account",
+        "kind": "page",
+        "length": "200-2k",
+        "ms": 3,
+        "next_page": false,
+        "rate_limit": {
+         "cost": false,
+         "remaining": false
+        },
+        "status": 200
+       },
+       {
+        "address": "/courses/:id",
+        "kind": "page",
+        "length": "200-2k",
+        "ms": 1,
+        "next_page": false,
+        "rate_limit": {
+         "cost": false,
+         "remaining": false
+        },
+        "status": 200
+       }
+      ],
+      "site": "gradescope",
+      "version": 1,
+      "browser": "chrome"
+     },
+     "asked": [
+      "GET /account sign-in=came from=same-origin mode=same-origin",
+      "GET /courses/41777 sign-in=came from=same-origin mode=same-origin"
+     ],
+     "saved_as": "noir-check-gradescope.json"
+    },
+    "panopto": {
+     "first_screen": "This tab is on Panopto, so Panopto is what gets checked.",
+     "lines": [
+      "yes: Lectures you've watched: 2 listed.",
+      "no: Captions: an address for them came with 0 of 2 of those, and with 0 of 3 in the first lecture's folder.",
+      "yes: The first lecture's captions: they came as a captions file. Nothing of them was kept.",
+      "3 questions asked, one at a time. 3 answered."
+     ],
+     "report": {
+      "check": "noir check",
+      "outcome": "read",
+      "panopto": {
+       "caption": {
+        "asked": true,
+        "by": "the usual address, for the first lecture",
+        "kind": "srt",
+        "length": "200-2k",
+        "status": 200
+       },
+       "folder": {
+        "answered": true,
+        "asked": true,
+        "count": 3,
+        "first_address_fields": {
+         "CaptionDownloadUrl": 1,
+         "ViewerUrl": 1
+        },
+        "status": 200,
+        "with_caption_address": 0
+       },
+       "viewed": {
+        "answered": true,
+        "count": 2,
+        "first_address_fields": {
+         "CaptionDownloadUrl": 1,
+         "ViewerUrl": 1
+        },
+        "first_fields": {
+         "Duration": 1,
+         "FolderDetails": 1,
+         "Id": 1,
+         "Name": 1,
+         "StartTime": 1,
+         "Urls": 1
+        },
+        "status": 200,
+        "with_caption_address": 0,
+        "wrapper_fields": {
+         "Results": 1
+        }
+       }
+      },
+      "recognised_by": "the page",
+      "requests": [
+       {
+        "address": "/Panopto/api/v1/users/me/sessions/viewed",
+        "kind": "data",
+        "length": "200-2k",
+        "ms": 2,
+        "next_page": false,
+        "rate_limit": {
+         "cost": false,
+         "remaining": false
+        },
+        "status": 200
+       },
+       {
+        "address": "/Panopto/api/v1/folders/:id/sessions",
+        "kind": "data",
+        "length": "200-2k",
+        "ms": 1,
+        "next_page": false,
+        "rate_limit": {
+         "cost": false,
+         "remaining": false
+        },
+        "status": 200
+       },
+       {
+        "address": "/Panopto/Pages/Transcription/GenerateSRT.ashx",
+        "kind": "other",
+        "length": "200-2k",
+        "ms": 2,
+        "next_page": false,
+        "rate_limit": {
+         "cost": false,
+         "remaining": false
+        },
+        "status": 200
+       }
+      ],
+      "site": "panopto",
+      "version": 1,
+      "browser": "chrome"
+     },
+     "asked": [
+      "GET /Panopto/api/v1/users/me/sessions/viewed sign-in=came from=same-origin mode=same-origin",
+      "GET /Panopto/api/v1/folders/a7770000-0000-4000-8000-000000001900/sessions sign-in=came from=same-origin mode=same-origin",
+      "GET /Panopto/Pages/Transcription/GenerateSRT.ashx sign-in=came from=same-origin mode=same-origin"
+     ],
+     "saved_as": "noir-check-panopto.json"
+    },
+    "left_standing": []
+   },
+   "with_the_site_named": {
+    "first_outcome": "read",
+    "background": {
+     "allowed": true,
+     "asked": true,
+     "answered": true,
+     "status": 200,
+     "sent_elsewhere": false,
+     "data": true,
+     "guard": true,
+     "signed_in": true,
+     "ms": 3,
+     "worked": true,
+     "permission_given_back": false,
+     "allowed_before": true
+    },
+    "asked": [
+     "GET /api/v1/users/self sign-in=came from=none origin=none referer=none"
+    ],
+    "line": "yes: Reading in the background: it worked."
+   }
+  }
+ },
+ "not_shown": [
+  "a real school's answers: only the user's own run shows those",
+  "a yes to the browser's own permission question: no program can give one, so the background question was asked from a copy whose manifest names the made-up site",
+  "Brave, and any browser not installed here"
+ ],
+ "checks": [
+  {
+   "browser": "edge",
+   "check": "the helper loads as it is, the way Load unpacked loads it",
+   "holds": true
+  },
+  {
+   "browser": "edge",
+   "check": "the browser reads the helper as asking for the tab in front and nothing else",
+   "holds": true,
+   "saw": {
+    "permissions": [
+     "activeTab",
+     "scripting"
+    ],
+    "host": [],
+    "optional": [
+     "https://*/*"
+    ]
+   }
+  },
+  {
+   "browser": "edge",
+   "check": "canvas: before anything is read, the little window says which site it takes the tab for",
+   "holds": true,
+   "saw": "This tab is on Canvas, so Canvas is what gets chec"
+  },
+  {
+   "browser": "edge",
+   "check": "canvas: nothing is asked of the site before Check this site is pressed",
+   "holds": true
+  },
+  {
+   "browser": "edge",
+   "check": "canvas: the check ran from the real little window and ended as read",
+   "holds": true,
+   "saw": "read"
+  },
+  {
+   "browser": "edge",
+   "check": "canvas: every question was a GET to that site, from its own page, with the sign-in the page already had",
+   "holds": true,
+   "saw": 18
+  },
+  {
+   "browser": "edge",
+   "check": "canvas: no more questions than its ceiling",
+   "holds": true,
+   "saw": "18 of 20"
+  },
+  {
+   "browser": "edge",
+   "check": "canvas: the report holds nothing of what was read",
+   "holds": true
+  },
+  {
+   "browser": "edge",
+   "check": "canvas: the page's own scripts never see the helper",
+   "holds": true
+  },
+  {
+   "browser": "edge",
+   "check": "canvas: Save the report writes the report that was shown, under its own name",
+   "holds": true,
+   "saw": "noir-check-canvas.json"
+  },
+  {
+   "browser": "edge",
+   "check": "canvas: with nobody to say yes to the browser's question, the background asks the school nothing",
+   "holds": true
+  },
+  {
+   "browser": "edge",
+   "check": "gradescope: before anything is read, the little window says which site it takes the tab for",
+   "holds": true,
+   "saw": "This tab is on Gradescope, so Gradescope is what g"
+  },
+  {
+   "browser": "edge",
+   "check": "gradescope: nothing is asked of the site before Check this site is pressed",
+   "holds": true
+  },
+  {
+   "browser": "edge",
+   "check": "gradescope: the check ran from the real little window and ended as read",
+   "holds": true,
+   "saw": "read"
+  },
+  {
+   "browser": "edge",
+   "check": "gradescope: every question was a GET to that site, from its own page, with the sign-in the page already had",
+   "holds": true,
+   "saw": 2
+  },
+  {
+   "browser": "edge",
+   "check": "gradescope: no more questions than its ceiling",
+   "holds": true,
+   "saw": "2 of 2"
+  },
+  {
+   "browser": "edge",
+   "check": "gradescope: the report holds nothing of what was read",
+   "holds": true
+  },
+  {
+   "browser": "edge",
+   "check": "gradescope: the page's own scripts never see the helper",
+   "holds": true
+  },
+  {
+   "browser": "edge",
+   "check": "gradescope: Save the report writes the report that was shown, under its own name",
+   "holds": true,
+   "saw": "noir-check-gradescope.json"
+  },
+  {
+   "browser": "edge",
+   "check": "panopto: before anything is read, the little window says which site it takes the tab for",
+   "holds": true,
+   "saw": "This tab is on Panopto, so Panopto is what gets ch"
+  },
+  {
+   "browser": "edge",
+   "check": "panopto: nothing is asked of the site before Check this site is pressed",
+   "holds": true
+  },
+  {
+   "browser": "edge",
+   "check": "panopto: the check ran from the real little window and ended as read",
+   "holds": true,
+   "saw": "read"
+  },
+  {
+   "browser": "edge",
+   "check": "panopto: every question was a GET to that site, from its own page, with the sign-in the page already had",
+   "holds": true,
+   "saw": 3
+  },
+  {
+   "browser": "edge",
+   "check": "panopto: no more questions than its ceiling",
+   "holds": true,
+   "saw": "3 of 3"
+  },
+  {
+   "browser": "edge",
+   "check": "panopto: the report holds nothing of what was read",
+   "holds": true
+  },
+  {
+   "browser": "edge",
+   "check": "panopto: the page's own scripts never see the helper",
+   "holds": true
+  },
+  {
+   "browser": "edge",
+   "check": "panopto: Save the report writes the report that was shown, under its own name",
+   "holds": true,
+   "saw": "noir-check-panopto.json"
+  },
+  {
+   "browser": "edge",
+   "check": "when it is done the helper is let reach no site at all",
+   "holds": true,
+   "saw": []
+  },
+  {
+   "browser": "edge",
+   "check": "the background's one question reaches the school with the sign-in, and the helper says it worked",
+   "holds": true,
+   "saw": [
+    "GET /api/v1/users/self sign-in=came from=none origin=none referer=none"
+   ]
+  },
+  {
+   "browser": "edge",
+   "check": "the background's answer holds nothing of what was read",
+   "holds": true
+  },
+  {
+   "browser": "chrome",
+   "check": "the helper loads as it is, the way Load unpacked loads it",
+   "holds": true
+  },
+  {
+   "browser": "chrome",
+   "check": "the browser reads the helper as asking for the tab in front and nothing else",
+   "holds": true,
+   "saw": {
+    "permissions": [
+     "activeTab",
+     "scripting"
+    ],
+    "host": [],
+    "optional": [
+     "https://*/*"
+    ]
+   }
+  },
+  {
+   "browser": "chrome",
+   "check": "canvas: before anything is read, the little window says which site it takes the tab for",
+   "holds": true,
+   "saw": "This tab is on Canvas, so Canvas is what gets chec"
+  },
+  {
+   "browser": "chrome",
+   "check": "canvas: nothing is asked of the site before Check this site is pressed",
+   "holds": true
+  },
+  {
+   "browser": "chrome",
+   "check": "canvas: the check ran from the real little window and ended as read",
+   "holds": true,
+   "saw": "read"
+  },
+  {
+   "browser": "chrome",
+   "check": "canvas: every question was a GET to that site, from its own page, with the sign-in the page already had",
+   "holds": true,
+   "saw": 18
+  },
+  {
+   "browser": "chrome",
+   "check": "canvas: no more questions than its ceiling",
+   "holds": true,
+   "saw": "18 of 20"
+  },
+  {
+   "browser": "chrome",
+   "check": "canvas: the report holds nothing of what was read",
+   "holds": true
+  },
+  {
+   "browser": "chrome",
+   "check": "canvas: the page's own scripts never see the helper",
+   "holds": true
+  },
+  {
+   "browser": "chrome",
+   "check": "canvas: Save the report writes the report that was shown, under its own name",
+   "holds": true,
+   "saw": "noir-check-canvas.json"
+  },
+  {
+   "browser": "chrome",
+   "check": "canvas: with nobody to say yes to the browser's question, the background asks the school nothing",
+   "holds": true
+  },
+  {
+   "browser": "chrome",
+   "check": "gradescope: before anything is read, the little window says which site it takes the tab for",
+   "holds": true,
+   "saw": "This tab is on Gradescope, so Gradescope is what g"
+  },
+  {
+   "browser": "chrome",
+   "check": "gradescope: nothing is asked of the site before Check this site is pressed",
+   "holds": true
+  },
+  {
+   "browser": "chrome",
+   "check": "gradescope: the check ran from the real little window and ended as read",
+   "holds": true,
+   "saw": "read"
+  },
+  {
+   "browser": "chrome",
+   "check": "gradescope: every question was a GET to that site, from its own page, with the sign-in the page already had",
+   "holds": true,
+   "saw": 2
+  },
+  {
+   "browser": "chrome",
+   "check": "gradescope: no more questions than its ceiling",
+   "holds": true,
+   "saw": "2 of 2"
+  },
+  {
+   "browser": "chrome",
+   "check": "gradescope: the report holds nothing of what was read",
+   "holds": true
+  },
+  {
+   "browser": "chrome",
+   "check": "gradescope: the page's own scripts never see the helper",
+   "holds": true
+  },
+  {
+   "browser": "chrome",
+   "check": "gradescope: Save the report writes the report that was shown, under its own name",
+   "holds": true,
+   "saw": "noir-check-gradescope.json"
+  },
+  {
+   "browser": "chrome",
+   "check": "panopto: before anything is read, the little window says which site it takes the tab for",
+   "holds": true,
+   "saw": "This tab is on Panopto, so Panopto is what gets ch"
+  },
+  {
+   "browser": "chrome",
+   "check": "panopto: nothing is asked of the site before Check this site is pressed",
+   "holds": true
+  },
+  {
+   "browser": "chrome",
+   "check": "panopto: the check ran from the real little window and ended as read",
+   "holds": true,
+   "saw": "read"
+  },
+  {
+   "browser": "chrome",
+   "check": "panopto: every question was a GET to that site, from its own page, with the sign-in the page already had",
+   "holds": true,
+   "saw": 3
+  },
+  {
+   "browser": "chrome",
+   "check": "panopto: no more questions than its ceiling",
+   "holds": true,
+   "saw": "3 of 3"
+  },
+  {
+   "browser": "chrome",
+   "check": "panopto: the report holds nothing of what was read",
+   "holds": true
+  },
+  {
+   "browser": "chrome",
+   "check": "panopto: the page's own scripts never see the helper",
+   "holds": true
+  },
+  {
+   "browser": "chrome",
+   "check": "panopto: Save the report writes the report that was shown, under its own name",
+   "holds": true,
+   "saw": "noir-check-panopto.json"
+  },
+  {
+   "browser": "chrome",
+   "check": "when it is done the helper is let reach no site at all",
+   "holds": true,
+   "saw": []
+  },
+  {
+   "browser": "chrome",
+   "check": "the background's one question reaches the school with the sign-in, and the helper says it worked",
+   "holds": true,
+   "saw": [
+    "GET /api/v1/users/self sign-in=came from=none origin=none referer=none"
+   ]
+  },
+  {
+   "browser": "chrome",
+   "check": "the background's answer holds nothing of what was read",
+   "holds": true
+  }
+ ],
+ "all_hold": true
+}

@@ -55,6 +55,43 @@ def the_internet_kept_out(monkeypatch):
 
 
 @pytest.fixture(autouse=True)
+def the_browsers_kept_out(monkeypatch):
+    """No test names a program to the real browsers. Setting the browser helper up writes where Chrome, Edge and Brave look
+    for the programs an extension may start: on a developer's computer that is their own browser. A test's helper writes to
+    a stand-in kept in memory instead, unless it brings its own."""
+    from concierge import browser
+
+    monkeypatch.setattr(browser, "Registry", browser.MemoryRegistry)
+
+
+@pytest.fixture(autouse=True)
+def the_desktop_kept_out(monkeypatch):
+    """No test puts an icon by the clock, shows a notice of Windows', or writes what Windows starts as the user signs in: on a
+    developer's computer that is their own desktop. A test of those brings a stand-in for the desk they go through."""
+    from concierge.ui.workspace import background
+
+    def absent(*told, **more):
+        raise AssertionError("a test reached for the real desktop, and tests have none")
+
+    for name in ("icon", "notify", "show", "hold", "read", "write", "erase"):
+        monkeypatch.setattr(background.Desk, name, absent)
+
+
+@pytest.fixture(autouse=True)
+def the_users_browser_kept_out(monkeypatch):
+    """No test opens a page in the real default browser, shows a folder, or starts a browser to print a PDF. A test of handing in
+    brings a stand-in for each."""
+    from concierge import hand_in
+
+    def absent(*told, **more):
+        raise AssertionError("a test reached for the user's own browser or folders, and tests have none")
+
+    monkeypatch.setattr(hand_in, "_open", absent)
+    monkeypatch.setattr(hand_in, "_show", absent)
+    monkeypatch.setattr(hand_in.Printer, "make", absent)
+
+
+@pytest.fixture(autouse=True)
 def the_plans_apps_kept_out(monkeypatch):
     """No test starts Codex or Claude Code. They are real programs on a developer's computer,
     signed in to a real plan: a test that forgot its stand-in would spend it, and send its

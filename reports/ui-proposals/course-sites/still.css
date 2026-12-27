@@ -1,0 +1,14 @@
+*, *::before, *::after { animation: none !important; transition: none !important; }
+/* What the design would add to the app's own stylesheet. */
+.web-list { display: grid; border-top: 1px solid var(--hair); }
+.web-row { display: grid; grid-template-columns: 22px 92px 1fr auto; align-items: center; gap: 10px; padding: 11px 0; border-bottom: 1px solid var(--hair); font-size: 14.5px; }
+.web-row > b { color: var(--white); font-weight: 600; } .web-row > .host { color: var(--white); } .web-row > small { color: var(--text-3); font-size: 13px; }
+.web-row.off > b, .web-row.off > .host { color: var(--text-2); font-weight: 400; }
+.web-head { margin-top: 4px; color: var(--text-2); font-size: 13.5px; }
+.web-facts { display: grid; gap: 7px; } .web-facts p { color: var(--text-2); font-size: 13.5px; line-height: 1.5; } .web-facts b { color: var(--white); font-weight: 600; }
+.web-found { display: grid; gap: 14px; padding: 18px 20px; border: 1px solid var(--border-2, var(--border)); border-radius: var(--r); background: var(--raised); }
+.web-found > p { color: var(--text-2); font-size: 14px; line-height: 1.5; } .web-found > p b { color: var(--white); font-weight: 600; }
+.web-find { display: grid; grid-template-columns: 22px 1fr 118px minmax(0, 1.25fr); align-items: baseline; gap: 10px; padding: 10px 0; border-top: 1px solid var(--hair); font-size: 14.5px; }
+.web-find > b { color: var(--white); font-weight: 600; } .web-find > q { color: var(--text-3); font-size: 13px; } .web-find > .when { color: var(--white); } .web-find input { align-self: center; }
+.web-differs { display: grid; grid-template-columns: 1fr auto; gap: 12px; align-items: center; padding: 11px 0 0; border-top: 1px solid var(--hair); color: var(--text-2); font-size: 14px; } .web-differs b { color: var(--white); font-weight: 600; }
+.web-acts { display: flex; gap: 8px; align-items: center; } .web-acts small { flex: 1; color: var(--text-3); font-size: 13px; line-height: 1.45; }

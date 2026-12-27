@@ -1,0 +1,15 @@
+*, *::before, *::after { animation: none !important; transition: none !important; }
+/* What the design would add to the app's own stylesheet. */
+.btn.primary.mine { border-color: var(--attention); background: var(--attention); color: var(--attention-ink); }
+.hin-facts { color: var(--text-2); font-size: 14px; line-height: 1.55; } .hin-facts b { color: var(--white); font-weight: 600; }
+.hin-part { display: grid; gap: 9px; } .hin-head { display: flex; justify-content: space-between; align-items: baseline; font-size: 14px; font-weight: 600; } .hin-head .btn-link { font-weight: 400; }
+.hin-paper { display: grid; gap: 11px; padding: 15px 18px; border: 1px solid var(--border); border-radius: var(--r); background: var(--raised); color: var(--white); font-size: 14.5px; line-height: 1.6; }
+.hin-goods { display: grid; gap: 7px; } .hin-good { display: flex; gap: 9px; align-items: center; color: var(--text-2); font-size: 13.5px; } .hin-good .icon { color: var(--white); }
+.hin-ways { display: flex; gap: 8px; } .hin-way { flex: 1; padding: 9px 12px; border: 1px solid var(--border); border-radius: var(--r-s); background: none; color: var(--text-2); font: inherit; font-size: 14px; } .hin-way[aria-pressed="true"] { border-color: var(--white); background: var(--raised); color: var(--white); font-weight: 600; }
+.hin-says { color: var(--text-2); font-size: 13.5px; line-height: 1.55; }
+.hin-steps { display: grid; border-top: 1px solid var(--hair); } .hin-step { display: grid; grid-template-columns: 26px 1fr; padding: 13px 0; border-bottom: 1px solid var(--hair); font-size: 15px; } .hin-step > b { color: var(--text-3); font: 14px/1.6 var(--mono); } .hin-step span b { color: var(--white); } .hin-step kbd { padding: 2px 8px; font-size: 13px; color: var(--white); }
+.hin-acts { display: flex; gap: 8px; }
+.hin-offer { display: flex; align-items: center; gap: 18px; padding: 14px 16px; border: 1px solid var(--border); border-radius: var(--r); background: var(--raised); } .hin-offer > div { display: grid; flex: 1; gap: 3px; } .hin-offer b { font-size: 14px; } .hin-offer span { color: var(--text-2); font-size: 13px; line-height: 1.5; }
+.hin-leaves { display: grid; grid-template-columns: repeat(4, 1fr); gap: 12px; } .hin-leaf { aspect-ratio: 8.5 / 11; padding: 13px 12px; border-radius: 3px; background: #fbfaf7; color: #1b1b1f; font: 8.5px/1.5 Georgia, serif; } .hin-leaf b { display: block; margin-bottom: 6px; font-size: 9.5px; } .hin-leaf p { margin-bottom: 6px; } .hin-leaf .mid { text-align: center; } .hin-leaf.empty { background: none; border: 1px dashed var(--attention); color: var(--attention); }
+.hin-page { display: grid; gap: 7px; } .hin-page > span { color: var(--text-2); font-size: 12.5px; text-align: center; } .hin-page > .need { color: var(--attention); }
+.hin-q { display: grid; grid-template-columns: auto 1fr auto auto; align-items: center; gap: 7px; padding: 11px 14px; border: 1px solid var(--attention); border-radius: var(--r-s); font-size: 14px; } .hin-q .btn { margin-left: 4px; }

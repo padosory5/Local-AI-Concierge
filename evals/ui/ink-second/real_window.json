@@ -1,0 +1,1619 @@
+{
+ "pictures": {
+  "1-home-nothing-connected.png": {
+   "drawn by the window": true,
+   "size": [
+    2303,
+    1242
+   ],
+   "share in the page's own colours": 0.96,
+   "kept": true
+  },
+  "2-home.png": {
+   "drawn by the window": true,
+   "size": [
+    2303,
+    1242
+   ],
+   "share in the page's own colours": 0.94,
+   "kept": true
+  },
+  "3-assignments-what-it-asks.png": {
+   "drawn by the window": true,
+   "size": [
+    2303,
+    1242
+   ],
+   "share in the page's own colours": 0.95,
+   "kept": true
+  },
+  "4-workflow-while-it-is-written.png": {
+   "drawn by the window": true,
+   "size": [
+    2303,
+    1242
+   ],
+   "share in the page's own colours": 0.95,
+   "kept": true
+  },
+  "5-workflow-the-draft-ready.png": {
+   "drawn by the window": true,
+   "size": [
+    2303,
+    1242
+   ],
+   "share in the page's own colours": 0.9,
+   "kept": true
+  },
+  "6-assignments-the-draft.png": {
+   "drawn by the window": true,
+   "size": [
+    2303,
+    1242
+   ],
+   "share in the page's own colours": 0.88,
+   "kept": true
+  },
+  "7-home-with-a-draft-ready.png": {
+   "drawn by the window": true,
+   "size": [
+    2303,
+    1242
+   ],
+   "share in the page's own colours": 0.9,
+   "kept": true
+  },
+  "8-settings.png": {
+   "drawn by the window": true,
+   "size": [
+    2303,
+    1242
+   ],
+   "share in the page's own colours": 0.96,
+   "kept": true
+  },
+  "9-agents.png": {
+   "drawn by the window": true,
+   "size": [
+    2303,
+    1242
+   ],
+   "share in the page's own colours": 0.96,
+   "kept": true
+  },
+  "10-skills.png": {
+   "drawn by the window": true,
+   "size": [
+    2303,
+    1242
+   ],
+   "share in the page's own colours": 0.95,
+   "kept": true
+  },
+  "11-history.png": {
+   "drawn by the window": true,
+   "size": [
+    2303,
+    1242
+   ],
+   "share in the page's own colours": 0.96,
+   "kept": true
+  },
+  "12-connections.png": {
+   "drawn by the window": true,
+   "size": [
+    2303,
+    1242
+   ],
+   "share in the page's own colours": 0.95,
+   "kept": true
+  },
+  "13-workspace.png": {
+   "drawn by the window": true,
+   "size": [
+    2303,
+    1242
+   ],
+   "share in the page's own colours": 0.96,
+   "kept": true
+  },
+  "14-home-1100x760.png": {
+   "drawn by the window": true,
+   "size": [
+    1375,
+    950
+   ],
+   "share in the page's own colours": 0.83,
+   "kept": true
+  },
+  "14-coursework-1100x760.png": {
+   "drawn by the window": true,
+   "size": [
+    1375,
+    950
+   ],
+   "share in the page's own colours": 0.84,
+   "kept": true
+  },
+  "14-operations-1100x760.png": {
+   "drawn by the window": true,
+   "size": [
+    1375,
+    950
+   ],
+   "share in the page's own colours": 0.92,
+   "kept": true
+  },
+  "14-settings-1100x760.png": {
+   "drawn by the window": true,
+   "size": [
+    1375,
+    950
+   ],
+   "share in the page's own colours": 0.93,
+   "kept": true
+  },
+  "14-home-640x560.png": {
+   "drawn by the window": true,
+   "size": [
+    800,
+    700
+   ],
+   "share in the page's own colours": 0.73,
+   "kept": true
+  },
+  "14-coursework-640x560.png": {
+   "drawn by the window": true,
+   "size": [
+    800,
+    700
+   ],
+   "share in the page's own colours": 0.93,
+   "kept": true
+  },
+  "14-operations-640x560.png": {
+   "drawn by the window": true,
+   "size": [
+    800,
+    700
+   ],
+   "share in the page's own colours": 0.9,
+   "kept": true
+  },
+  "14-settings-640x560.png": {
+   "drawn by the window": true,
+   "size": [
+    800,
+    700
+   ],
+   "share in the page's own colours": 0.91,
+   "kept": true
+  }
+ },
+ "checks": {
+  "the page is ready": {
+   "holds": true
+  },
+  "it opens on Home, and the side list is five tabs with Workspace among them": {
+   "holds": true,
+   "seen": {
+    "route": "home",
+    "tabs": [
+     "Home",
+     "Assignments",
+     "Workflow",
+     "Workspace",
+     "Settings"
+    ],
+    "lit": [
+     "Home"
+    ]
+   }
+  },
+  "Home says the week under its headline, lists what is due, and has where the user stands at its side": {
+   "holds": true,
+   "seen": {
+    "say": "Nothing needs you.\nThis week: 4 to hand in, 1 exam, 1 overdue.",
+    "week": "Problem set 9 is due today at 23:59, Pre-lab questions 4 tomorrow at 17:00, Essay draft on Sunday at 23:59, and 1 more this week. Quiz 6 is on Saturday at 14:00. Lab report 3 is overdue.",
+    "rows": 8,
+    "news": [
+     "Grade posted: Midterm 1\nBIO 201 · 41.5 / 50 · seen today 00:17",
+     "Grade posted: Problem set 8\nMATH 240 · 9 / 10 · seen today 00:17"
+    ],
+    "stand": [
+     "BIO 201\n91.4%\nA-",
+     "ENGL 110\n88.0%\nB+",
+     "MATH 240\n93.5%\nA",
+     "Problem set 8\nMATH 240\n9 / 10",
+     "Midterm 1\nBIO 201\n41.5 / 50"
+    ],
+    "fine": [
+     "by each course's own sum · from Canvas 00:17"
+    ]
+   }
+  },
+  "the Assignments page lists each course with the user's grade in it, and one thing open with its tabs and its questions beside": {
+   "holds": true,
+   "seen": {
+    "courses": [
+     "BIO 201\n91.4% A-",
+     "ENGL 110\n88.0% B+",
+     "MATH 240\n93.5% A"
+    ],
+    "cwRows": 10,
+    "title": "Lab report 3",
+    "crumb": "BIO 201 · CANVAS · GRADESCOPE",
+    "cwTabs": [
+     "What it asks",
+     "The draft"
+    ],
+    "cwOn": [
+     "What it asks"
+    ],
+    "ask": "YOUR QUESTIONS",
+    "errors": []
+   }
+  },
+  "Workflow lists the job and has it open, its steps as rows: code's steps marked as code, the Writer's with its face": {
+   "holds": true,
+   "seen": {
+    "jobs": [
+     "Problem set 9\nMATH 240 · working, started 00:17"
+    ],
+    "jobOn": [
+     "Problem set 9\nMATH 240 · working, started 00:17"
+    ],
+    "steps": [
+     "Collect what it asks",
+     "Choose what it rests on",
+     "Plan and draft",
+     "Check what code can",
+     "Your review"
+    ],
+    "whose": [
+     "code",
+     "code",
+     "face",
+     "code",
+     "you"
+    ],
+    "errors": []
+   }
+  },
+  "when the draft is written the job waits for the user, who is a step of their own": {
+   "holds": true,
+   "seen": {
+    "jobs": [
+     "Problem set 9\nMATH 240 · result to review, 00:17"
+    ],
+    "steps": [
+     "Collect what it asks",
+     "Choose what it rests on",
+     "Plan and draft",
+     "Check what code can",
+     "Your review"
+    ],
+    "whose": [
+     "code",
+     "code",
+     "face",
+     "code",
+     "you"
+    ],
+    "errors": []
+   }
+  },
+  "the open assignment is on its draft's tab, part by part": {
+   "holds": true,
+   "seen": {
+    "title": "Problem set 9",
+    "cwOn": [
+     "The draft"
+    ],
+    "parts": [
+     "PART 1",
+     "PART 2",
+     "PART 3"
+    ],
+    "errors": []
+   }
+  },
+  "Settings' own pages are words across its top, Settings first, and each opens under the Settings tab": {
+   "holds": true,
+   "seen": {
+    "settings": true,
+    "agents": true,
+    "skills": true,
+    "activity": true,
+    "connections": true
+   }
+  },
+  "Settings says the school, what does the work and what is kept": {
+   "holds": true,
+   "seen": [
+    "Your school",
+    "The AI that does the work",
+    "Kept on this computer"
+   ]
+  },
+  "Workspace is a tab of the side list, with the Spaces in it": {
+   "holds": true,
+   "seen": {
+    "lit": [
+     "Workspace"
+    ],
+    "back": "",
+    "errors": []
+   }
+  },
+  "in a smaller window nothing runs off the side": {
+   "holds": true,
+   "seen": {
+    "home at 1100 by 760": true,
+    "coursework at 1100 by 760": true,
+    "operations at 1100 by 760": true,
+    "settings at 1100 by 760": true,
+    "home at the smallest it can be": true,
+    "coursework at the smallest it can be": true,
+    "operations at the smallest it can be": true,
+    "settings at the smallest it can be": true
+   }
+  },
+  "no error on the page, and nothing was opened in a browser": {
+   "holds": true,
+   "seen": {
+    "links": []
+   }
+  }
+ },
+ "seen": {
+  "opened": {
+   "route": "home",
+   "tabs": [
+    "Home",
+    "Assignments",
+    "Workflow",
+    "Workspace",
+    "Settings"
+   ],
+   "lit": [
+    "Home"
+   ],
+   "foot": [
+    "Practice run: nothing is kept"
+   ],
+   "page": "page home",
+   "back": "",
+   "words": [],
+   "open": [],
+   "say": "Nothing needs you.",
+   "week": "",
+   "first": "Start with your school\n\nConnect the place your school lists its work, and what is due shows here: what to hand in, exams, and grades as they are posted.\n\nConnect your school",
+   "rows": 0,
+   "news": [],
+   "stand": [],
+   "fine": [],
+   "courses": [],
+   "cwRows": 0,
+   "title": "",
+   "crumb": "",
+   "cwTabs": [],
+   "cwOn": [],
+   "parts": [],
+   "ask": "",
+   "jobs": [],
+   "jobOn": [],
+   "steps": [],
+   "whose": [],
+   "sets": [],
+   "errors": [],
+   "wide": false,
+   "size": [
+    1828,
+    956
+   ],
+   "drawnSerif": true,
+   "ground": "rgb(14, 14, 16)"
+  },
+  "home": {
+   "route": "home",
+   "tabs": [
+    "Home",
+    "Assignments",
+    "Workflow",
+    "Workspace",
+    "Settings"
+   ],
+   "lit": [
+    "Home"
+   ],
+   "foot": [
+    "Practice run: nothing is kept"
+   ],
+   "page": "page home",
+   "back": "",
+   "words": [],
+   "open": [],
+   "say": "Nothing needs you.\nThis week: 4 to hand in, 1 exam, 1 overdue.",
+   "week": "Problem set 9 is due today at 23:59, Pre-lab questions 4 tomorrow at 17:00, Essay draft on Sunday at 23:59, and 1 more this week. Quiz 6 is on Saturday at 14:00. Lab report 3 is overdue.",
+   "first": "",
+   "rows": 8,
+   "news": [
+    "Grade posted: Midterm 1\nBIO 201 · 41.5 / 50 · seen today 00:17",
+    "Grade posted: Problem set 8\nMATH 240 · 9 / 10 · seen today 00:17"
+   ],
+   "stand": [
+    "BIO 201\n91.4%\nA-",
+    "ENGL 110\n88.0%\nB+",
+    "MATH 240\n93.5%\nA",
+    "Problem set 8\nMATH 240\n9 / 10",
+    "Midterm 1\nBIO 201\n41.5 / 50"
+   ],
+   "fine": [
+    "by each course's own sum · from Canvas 00:17"
+   ],
+   "courses": [],
+   "cwRows": 0,
+   "title": "",
+   "crumb": "",
+   "cwTabs": [],
+   "cwOn": [],
+   "parts": [],
+   "ask": "",
+   "jobs": [],
+   "jobOn": [],
+   "steps": [],
+   "whose": [],
+   "sets": [],
+   "errors": [],
+   "wide": false,
+   "size": [
+    1828,
+    956
+   ],
+   "drawnSerif": true,
+   "ground": "rgb(14, 14, 16)"
+  },
+  "assignments": {
+   "route": "coursework",
+   "tabs": [
+    "Home",
+    "Assignments",
+    "Workflow",
+    "Workspace",
+    "Settings"
+   ],
+   "lit": [
+    "Assignments"
+   ],
+   "foot": [
+    "Practice run: nothing is kept"
+   ],
+   "page": "page coursework",
+   "back": "",
+   "words": [],
+   "open": [],
+   "say": "",
+   "week": "",
+   "first": "",
+   "rows": 0,
+   "news": [],
+   "stand": [],
+   "fine": [],
+   "courses": [
+    "BIO 201\n91.4% A-",
+    "ENGL 110\n88.0% B+",
+    "MATH 240\n93.5% A"
+   ],
+   "cwRows": 10,
+   "title": "Lab report 3",
+   "crumb": "BIO 201 · CANVAS · GRADESCOPE",
+   "cwTabs": [
+    "What it asks",
+    "The draft"
+   ],
+   "cwOn": [
+    "What it asks"
+   ],
+   "parts": [],
+   "ask": "YOUR QUESTIONS",
+   "jobs": [],
+   "jobOn": [],
+   "steps": [],
+   "whose": [],
+   "sets": [],
+   "errors": [],
+   "wide": false,
+   "size": [
+    1828,
+    956
+   ],
+   "drawnSerif": true,
+   "ground": "rgb(14, 14, 16)"
+  },
+  "workflow, while it is written": {
+   "route": "operations",
+   "tabs": [
+    "Home",
+    "Assignments",
+    "Workflow",
+    "Workspace",
+    "Settings"
+   ],
+   "lit": [
+    "Workflow"
+   ],
+   "foot": [
+    "Practice run: nothing is kept"
+   ],
+   "page": "page operations",
+   "back": "",
+   "words": [],
+   "open": [],
+   "say": "",
+   "week": "",
+   "first": "",
+   "rows": 0,
+   "news": [],
+   "stand": [],
+   "fine": [],
+   "courses": [],
+   "cwRows": 0,
+   "title": "",
+   "crumb": "",
+   "cwTabs": [],
+   "cwOn": [],
+   "parts": [],
+   "ask": "",
+   "jobs": [
+    "Problem set 9\nMATH 240 · working, started 00:17"
+   ],
+   "jobOn": [
+    "Problem set 9\nMATH 240 · working, started 00:17"
+   ],
+   "steps": [
+    "Collect what it asks",
+    "Choose what it rests on",
+    "Plan and draft",
+    "Check what code can",
+    "Your review"
+   ],
+   "whose": [
+    "code",
+    "code",
+    "face",
+    "code",
+    "you"
+   ],
+   "sets": [],
+   "errors": [],
+   "wide": false,
+   "size": [
+    1828,
+    956
+   ],
+   "drawnSerif": true,
+   "ground": "rgb(14, 14, 16)"
+  },
+  "workflow, the draft ready": {
+   "route": "operations",
+   "tabs": [
+    "Home",
+    "Assignments",
+    "Workflow",
+    "Workspace",
+    "Settings"
+   ],
+   "lit": [
+    "Workflow"
+   ],
+   "foot": [
+    "Practice run: nothing is kept"
+   ],
+   "page": "page operations",
+   "back": "",
+   "words": [],
+   "open": [],
+   "say": "",
+   "week": "",
+   "first": "",
+   "rows": 0,
+   "news": [],
+   "stand": [],
+   "fine": [],
+   "courses": [],
+   "cwRows": 0,
+   "title": "",
+   "crumb": "",
+   "cwTabs": [],
+   "cwOn": [],
+   "parts": [],
+   "ask": "",
+   "jobs": [
+    "Problem set 9\nMATH 240 · result to review, 00:17"
+   ],
+   "jobOn": [
+    "Problem set 9\nMATH 240 · result to review, 00:17"
+   ],
+   "steps": [
+    "Collect what it asks",
+    "Choose what it rests on",
+    "Plan and draft",
+    "Check what code can",
+    "Your review"
+   ],
+   "whose": [
+    "code",
+    "code",
+    "face",
+    "code",
+    "you"
+   ],
+   "sets": [],
+   "errors": [],
+   "wide": false,
+   "size": [
+    1828,
+    956
+   ],
+   "drawnSerif": true,
+   "ground": "rgb(14, 14, 16)"
+  },
+  "assignments, the draft": {
+   "route": "coursework",
+   "tabs": [
+    "Home",
+    "Assignments",
+    "Workflow",
+    "Workspace",
+    "Settings"
+   ],
+   "lit": [
+    "Assignments"
+   ],
+   "foot": [
+    "Practice run: nothing is kept"
+   ],
+   "page": "page coursework",
+   "back": "",
+   "words": [],
+   "open": [],
+   "say": "",
+   "week": "",
+   "first": "",
+   "rows": 0,
+   "news": [],
+   "stand": [],
+   "fine": [],
+   "courses": [
+    "BIO 201\n91.4% A-",
+    "ENGL 110\n88.0% B+",
+    "MATH 240\n93.5% A"
+   ],
+   "cwRows": 10,
+   "title": "Problem set 9",
+   "crumb": "MATH 240 · CANVAS · GRADESCOPE",
+   "cwTabs": [
+    "What it asks",
+    "The draft"
+   ],
+   "cwOn": [
+    "The draft"
+   ],
+   "parts": [
+    "PART 1",
+    "PART 2",
+    "PART 3"
+   ],
+   "ask": "YOUR QUESTIONS",
+   "jobs": [],
+   "jobOn": [],
+   "steps": [],
+   "whose": [],
+   "sets": [],
+   "errors": [],
+   "wide": false,
+   "size": [
+    1828,
+    956
+   ],
+   "drawnSerif": true,
+   "ground": "rgb(14, 14, 16)"
+  },
+  "home, with a draft ready": {
+   "route": "home",
+   "tabs": [
+    "Home",
+    "Assignments",
+    "Workflow",
+    "Workspace",
+    "Settings"
+   ],
+   "lit": [
+    "Home"
+   ],
+   "foot": [
+    "Practice run: nothing is kept"
+   ],
+   "page": "page home",
+   "back": "",
+   "words": [],
+   "open": [],
+   "say": "1 thing needs you.\nThis week: 4 to hand in, 1 exam, 1 overdue.",
+   "week": "Problem set 9 is due today at 23:59, Pre-lab questions 4 tomorrow at 17:00, Essay draft on Sunday at 23:59, and 1 more this week. Quiz 6 is on Saturday at 14:00. Lab report 3 is overdue.",
+   "first": "",
+   "rows": 8,
+   "news": [
+    "Grade posted: Midterm 1\nBIO 201 · 41.5 / 50 · seen today 00:17",
+    "Grade posted: Problem set 8\nMATH 240 · 9 / 10 · seen today 00:17"
+   ],
+   "stand": [
+    "BIO 201\n91.4%\nA-",
+    "ENGL 110\n88.0%\nB+",
+    "MATH 240\n93.5%\nA",
+    "Problem set 8\nMATH 240\n9 / 10",
+    "Midterm 1\nBIO 201\n41.5 / 50"
+   ],
+   "fine": [
+    "by each course's own sum · from Canvas 00:17"
+   ],
+   "courses": [],
+   "cwRows": 0,
+   "title": "",
+   "crumb": "",
+   "cwTabs": [],
+   "cwOn": [],
+   "parts": [],
+   "ask": "",
+   "jobs": [],
+   "jobOn": [],
+   "steps": [],
+   "whose": [],
+   "sets": [],
+   "errors": [],
+   "wide": false,
+   "size": [
+    1828,
+    956
+   ],
+   "drawnSerif": true,
+   "ground": "rgb(14, 14, 16)"
+  },
+  "settings": {
+   "route": "settings",
+   "tabs": [
+    "Home",
+    "Assignments",
+    "Workflow",
+    "Workspace",
+    "Settings"
+   ],
+   "lit": [
+    "Settings"
+   ],
+   "foot": [
+    "Practice run: nothing is kept"
+   ],
+   "page": "page settings tabbed",
+   "back": "",
+   "words": [
+    "Settings",
+    "Agents",
+    "Skills",
+    "History",
+    "Connections"
+   ],
+   "open": [
+    "Settings"
+   ],
+   "say": "",
+   "week": "",
+   "first": "",
+   "rows": 0,
+   "news": [],
+   "stand": [],
+   "fine": [],
+   "courses": [],
+   "cwRows": 0,
+   "title": "",
+   "crumb": "",
+   "cwTabs": [],
+   "cwOn": [],
+   "parts": [],
+   "ask": "",
+   "jobs": [],
+   "jobOn": [],
+   "steps": [],
+   "whose": [],
+   "sets": [
+    "Your school",
+    "The AI that does the work",
+    "Kept on this computer"
+   ],
+   "errors": [],
+   "wide": false,
+   "size": [
+    1828,
+    956
+   ],
+   "drawnSerif": true,
+   "ground": "rgb(14, 14, 16)"
+  },
+  "agents": {
+   "route": "agents",
+   "tabs": [
+    "Home",
+    "Assignments",
+    "Workflow",
+    "Workspace",
+    "Settings"
+   ],
+   "lit": [
+    "Settings"
+   ],
+   "foot": [
+    "Practice run: nothing is kept"
+   ],
+   "page": "page agents tabbed",
+   "back": "",
+   "words": [
+    "Settings",
+    "Agents",
+    "Skills",
+    "History",
+    "Connections"
+   ],
+   "open": [
+    "Agents"
+   ],
+   "say": "",
+   "week": "",
+   "first": "",
+   "rows": 0,
+   "news": [],
+   "stand": [],
+   "fine": [],
+   "courses": [],
+   "cwRows": 0,
+   "title": "",
+   "crumb": "",
+   "cwTabs": [],
+   "cwOn": [],
+   "parts": [],
+   "ask": "",
+   "jobs": [],
+   "jobOn": [],
+   "steps": [],
+   "whose": [],
+   "sets": [],
+   "errors": [],
+   "wide": false,
+   "size": [
+    1828,
+    956
+   ],
+   "drawnSerif": true,
+   "ground": "rgb(14, 14, 16)"
+  },
+  "skills": {
+   "route": "skills",
+   "tabs": [
+    "Home",
+    "Assignments",
+    "Workflow",
+    "Workspace",
+    "Settings"
+   ],
+   "lit": [
+    "Settings"
+   ],
+   "foot": [
+    "Practice run: nothing is kept"
+   ],
+   "page": "page skills tabbed",
+   "back": "",
+   "words": [
+    "Settings",
+    "Agents",
+    "Skills",
+    "History",
+    "Connections"
+   ],
+   "open": [
+    "Skills"
+   ],
+   "say": "",
+   "week": "",
+   "first": "",
+   "rows": 0,
+   "news": [],
+   "stand": [],
+   "fine": [],
+   "courses": [],
+   "cwRows": 0,
+   "title": "",
+   "crumb": "",
+   "cwTabs": [],
+   "cwOn": [],
+   "parts": [],
+   "ask": "",
+   "jobs": [],
+   "jobOn": [],
+   "steps": [],
+   "whose": [],
+   "sets": [],
+   "errors": [],
+   "wide": false,
+   "size": [
+    1828,
+    956
+   ],
+   "drawnSerif": true,
+   "ground": "rgb(14, 14, 16)"
+  },
+  "activity": {
+   "route": "activity",
+   "tabs": [
+    "Home",
+    "Assignments",
+    "Workflow",
+    "Workspace",
+    "Settings"
+   ],
+   "lit": [
+    "Settings"
+   ],
+   "foot": [
+    "Practice run: nothing is kept"
+   ],
+   "page": "page activity tabbed",
+   "back": "",
+   "words": [
+    "Settings",
+    "Agents",
+    "Skills",
+    "History",
+    "Connections"
+   ],
+   "open": [
+    "History"
+   ],
+   "say": "",
+   "week": "",
+   "first": "",
+   "rows": 0,
+   "news": [],
+   "stand": [],
+   "fine": [],
+   "courses": [],
+   "cwRows": 0,
+   "title": "",
+   "crumb": "",
+   "cwTabs": [],
+   "cwOn": [],
+   "parts": [],
+   "ask": "",
+   "jobs": [],
+   "jobOn": [],
+   "steps": [],
+   "whose": [],
+   "sets": [],
+   "errors": [],
+   "wide": false,
+   "size": [
+    1828,
+    956
+   ],
+   "drawnSerif": true,
+   "ground": "rgb(14, 14, 16)"
+  },
+  "connections": {
+   "route": "connections",
+   "tabs": [
+    "Home",
+    "Assignments",
+    "Workflow",
+    "Workspace",
+    "Settings"
+   ],
+   "lit": [
+    "Settings"
+   ],
+   "foot": [
+    "Practice run: nothing is kept"
+   ],
+   "page": "page connections tabbed",
+   "back": "",
+   "words": [
+    "Settings",
+    "Agents",
+    "Skills",
+    "History",
+    "Connections"
+   ],
+   "open": [
+    "Connections"
+   ],
+   "say": "",
+   "week": "",
+   "first": "",
+   "rows": 0,
+   "news": [],
+   "stand": [],
+   "fine": [],
+   "courses": [],
+   "cwRows": 0,
+   "title": "",
+   "crumb": "",
+   "cwTabs": [],
+   "cwOn": [],
+   "parts": [],
+   "ask": "",
+   "jobs": [],
+   "jobOn": [],
+   "steps": [],
+   "whose": [],
+   "sets": [],
+   "errors": [],
+   "wide": false,
+   "size": [
+    1828,
+    956
+   ],
+   "drawnSerif": true,
+   "ground": "rgb(14, 14, 16)"
+  },
+  "workspace": {
+   "route": "spaces",
+   "tabs": [
+    "Home",
+    "Assignments",
+    "Workflow",
+    "Workspace",
+    "Settings"
+   ],
+   "lit": [
+    "Workspace"
+   ],
+   "foot": [
+    "Practice run: nothing is kept"
+   ],
+   "page": "page spaces",
+   "back": "",
+   "words": [],
+   "open": [],
+   "say": "",
+   "week": "",
+   "first": "",
+   "rows": 0,
+   "news": [],
+   "stand": [],
+   "fine": [],
+   "courses": [],
+   "cwRows": 0,
+   "title": "",
+   "crumb": "",
+   "cwTabs": [],
+   "cwOn": [],
+   "parts": [],
+   "ask": "",
+   "jobs": [],
+   "jobOn": [],
+   "steps": [],
+   "whose": [],
+   "sets": [],
+   "errors": [],
+   "wide": false,
+   "size": [
+    1828,
+    956
+   ],
+   "drawnSerif": true,
+   "ground": "rgb(14, 14, 16)"
+  },
+  "home at 1100 by 760": {
+   "route": "home",
+   "tabs": [
+    "Home",
+    "Assignments",
+    "Workflow",
+    "Workspace",
+    "Settings"
+   ],
+   "lit": [
+    "Home"
+   ],
+   "foot": [
+    "Practice run: nothing is kept"
+   ],
+   "page": "page home",
+   "back": "",
+   "words": [],
+   "open": [],
+   "say": "1 thing needs you.\nThis week: 4 to hand in, 1 exam, 1 overdue.",
+   "week": "Problem set 9 is due today at 23:59, Pre-lab questions 4 tomorrow at 17:00, Essay draft on Sunday at 23:59, and 1 more this week. Quiz 6 is on Saturday at 14:00. Lab report 3 is overdue.",
+   "first": "",
+   "rows": 8,
+   "news": [
+    "Grade posted: Midterm 1\nBIO 201 · 41.5 / 50 · seen today 00:17",
+    "Grade posted: Problem set 8\nMATH 240 · 9 / 10 · seen today 00:17"
+   ],
+   "stand": [
+    "BIO 201\n91.4%\nA-",
+    "ENGL 110\n88.0%\nB+",
+    "MATH 240\n93.5%\nA",
+    "Problem set 8\nMATH 240\n9 / 10",
+    "Midterm 1\nBIO 201\n41.5 / 50"
+   ],
+   "fine": [
+    "by each course's own sum · from Canvas 00:17"
+   ],
+   "courses": [],
+   "cwRows": 0,
+   "title": "",
+   "crumb": "",
+   "cwTabs": [],
+   "cwOn": [],
+   "parts": [],
+   "ask": "",
+   "jobs": [],
+   "jobOn": [],
+   "steps": [],
+   "whose": [],
+   "sets": [],
+   "errors": [],
+   "wide": false,
+   "size": [
+    1086,
+    723
+   ],
+   "drawnSerif": true,
+   "ground": "rgb(14, 14, 16)"
+  },
+  "coursework at 1100 by 760": {
+   "route": "coursework",
+   "tabs": [
+    "Home",
+    "Assignments",
+    "Workflow",
+    "Workspace",
+    "Settings"
+   ],
+   "lit": [
+    "Assignments"
+   ],
+   "foot": [
+    "Practice run: nothing is kept"
+   ],
+   "page": "page coursework",
+   "back": "",
+   "words": [],
+   "open": [],
+   "say": "",
+   "week": "",
+   "first": "",
+   "rows": 0,
+   "news": [],
+   "stand": [],
+   "fine": [],
+   "courses": [
+    "BIO 201\n91.4% A-",
+    "ENGL 110\n88.0% B+",
+    "MATH 240\n93.5% A"
+   ],
+   "cwRows": 10,
+   "title": "Problem set 9",
+   "crumb": "MATH 240 · CANVAS · GRADESCOPE",
+   "cwTabs": [
+    "What it asks",
+    "The draft"
+   ],
+   "cwOn": [
+    "The draft"
+   ],
+   "parts": [
+    "PART 1",
+    "PART 2",
+    "PART 3"
+   ],
+   "ask": "YOUR QUESTIONS",
+   "jobs": [],
+   "jobOn": [],
+   "steps": [],
+   "whose": [],
+   "sets": [],
+   "errors": [],
+   "wide": false,
+   "size": [
+    1086,
+    723
+   ],
+   "drawnSerif": true,
+   "ground": "rgb(14, 14, 16)"
+  },
+  "operations at 1100 by 760": {
+   "route": "operations",
+   "tabs": [
+    "Home",
+    "Assignments",
+    "Workflow",
+    "Workspace",
+    "Settings"
+   ],
+   "lit": [
+    "Workflow"
+   ],
+   "foot": [
+    "Practice run: nothing is kept"
+   ],
+   "page": "page operations",
+   "back": "",
+   "words": [],
+   "open": [],
+   "say": "",
+   "week": "",
+   "first": "",
+   "rows": 0,
+   "news": [],
+   "stand": [],
+   "fine": [],
+   "courses": [],
+   "cwRows": 0,
+   "title": "",
+   "crumb": "",
+   "cwTabs": [],
+   "cwOn": [],
+   "parts": [],
+   "ask": "",
+   "jobs": [
+    "Problem set 9\nMATH 240 · result to review, 00:17"
+   ],
+   "jobOn": [
+    "Problem set 9\nMATH 240 · result to review, 00:17"
+   ],
+   "steps": [
+    "Collect what it asks",
+    "Choose what it rests on",
+    "Plan and draft",
+    "Check what code can",
+    "Your review"
+   ],
+   "whose": [
+    "code",
+    "code",
+    "face",
+    "code",
+    "you"
+   ],
+   "sets": [],
+   "errors": [],
+   "wide": false,
+   "size": [
+    1086,
+    723
+   ],
+   "drawnSerif": true,
+   "ground": "rgb(14, 14, 16)"
+  },
+  "settings at 1100 by 760": {
+   "route": "settings",
+   "tabs": [
+    "Home",
+    "Assignments",
+    "Workflow",
+    "Workspace",
+    "Settings"
+   ],
+   "lit": [
+    "Settings"
+   ],
+   "foot": [
+    "Practice run: nothing is kept"
+   ],
+   "page": "page settings tabbed",
+   "back": "",
+   "words": [
+    "Settings",
+    "Agents",
+    "Skills",
+    "History",
+    "Connections"
+   ],
+   "open": [
+    "Settings"
+   ],
+   "say": "",
+   "week": "",
+   "first": "",
+   "rows": 0,
+   "news": [],
+   "stand": [],
+   "fine": [],
+   "courses": [],
+   "cwRows": 0,
+   "title": "",
+   "crumb": "",
+   "cwTabs": [],
+   "cwOn": [],
+   "parts": [],
+   "ask": "",
+   "jobs": [],
+   "jobOn": [],
+   "steps": [],
+   "whose": [],
+   "sets": [
+    "Your school",
+    "The AI that does the work",
+    "Kept on this computer"
+   ],
+   "errors": [],
+   "wide": false,
+   "size": [
+    1086,
+    723
+   ],
+   "drawnSerif": true,
+   "ground": "rgb(14, 14, 16)"
+  },
+  "home at the smallest it can be": {
+   "route": "home",
+   "tabs": [
+    "",
+    "",
+    "",
+    "",
+    ""
+   ],
+   "lit": [
+    ""
+   ],
+   "foot": [
+    ""
+   ],
+   "page": "page home",
+   "back": "",
+   "words": [],
+   "open": [],
+   "say": "1 thing needs you.\nThis week: 4 to hand in, 1 exam, 1 overdue.",
+   "week": "Problem set 9 is due today at 23:59, Pre-lab questions 4 tomorrow at 17:00, Essay draft on Sunday at 23:59, and 1 more this week. Quiz 6 is on Saturday at 14:00. Lab report 3 is overdue.",
+   "first": "",
+   "rows": 8,
+   "news": [
+    "Grade posted: Midterm 1\nBIO 201 · 41.5 / 50 · seen today 00:17",
+    "Grade posted: Problem set 8\nMATH 240 · 9 / 10 · seen today 00:17"
+   ],
+   "stand": [
+    "BIO 201\n91.4%\nA-",
+    "ENGL 110\n88.0%\nB+",
+    "MATH 240\n93.5%\nA",
+    "Problem set 8\nMATH 240\n9 / 10",
+    "Midterm 1\nBIO 201\n41.5 / 50"
+   ],
+   "fine": [
+    "by each course's own sum · from Canvas 00:17"
+   ],
+   "courses": [],
+   "cwRows": 0,
+   "title": "",
+   "crumb": "",
+   "cwTabs": [],
+   "cwOn": [],
+   "parts": [],
+   "ask": "",
+   "jobs": [],
+   "jobOn": [],
+   "steps": [],
+   "whose": [],
+   "sets": [],
+   "errors": [],
+   "wide": false,
+   "size": [
+    626,
+    523
+   ],
+   "drawnSerif": true,
+   "ground": "rgb(14, 14, 16)"
+  },
+  "coursework at the smallest it can be": {
+   "route": "coursework",
+   "tabs": [
+    "",
+    "",
+    "",
+    "",
+    ""
+   ],
+   "lit": [
+    ""
+   ],
+   "foot": [
+    ""
+   ],
+   "page": "page coursework",
+   "back": "",
+   "words": [],
+   "open": [],
+   "say": "",
+   "week": "",
+   "first": "",
+   "rows": 0,
+   "news": [],
+   "stand": [],
+   "fine": [],
+   "courses": [
+    "BIO 201\n91.4% A-",
+    "ENGL 110\n88.0% B+",
+    "MATH 240\n93.5% A"
+   ],
+   "cwRows": 10,
+   "title": "Problem set 9",
+   "crumb": "MATH 240 · CANVAS · GRADESCOPE",
+   "cwTabs": [
+    "What it asks",
+    "The draft"
+   ],
+   "cwOn": [
+    "The draft"
+   ],
+   "parts": [
+    "PART 1",
+    "PART 2",
+    "PART 3"
+   ],
+   "ask": "YOUR QUESTIONS",
+   "jobs": [],
+   "jobOn": [],
+   "steps": [],
+   "whose": [],
+   "sets": [],
+   "errors": [],
+   "wide": false,
+   "size": [
+    626,
+    523
+   ],
+   "drawnSerif": true,
+   "ground": "rgb(14, 14, 16)"
+  },
+  "operations at the smallest it can be": {
+   "route": "operations",
+   "tabs": [
+    "",
+    "",
+    "",
+    "",
+    ""
+   ],
+   "lit": [
+    ""
+   ],
+   "foot": [
+    ""
+   ],
+   "page": "page operations",
+   "back": "",
+   "words": [],
+   "open": [],
+   "say": "",
+   "week": "",
+   "first": "",
+   "rows": 0,
+   "news": [],
+   "stand": [],
+   "fine": [],
+   "courses": [],
+   "cwRows": 0,
+   "title": "",
+   "crumb": "",
+   "cwTabs": [],
+   "cwOn": [],
+   "parts": [],
+   "ask": "",
+   "jobs": [
+    "Problem set 9\nMATH 240 · result to review, 00:17"
+   ],
+   "jobOn": [
+    "Problem set 9\nMATH 240 · result to review, 00:17"
+   ],
+   "steps": [
+    "Collect what it asks",
+    "Choose what it rests on",
+    "Plan and draft",
+    "Check what code can",
+    "Your review"
+   ],
+   "whose": [
+    "code",
+    "code",
+    "face",
+    "code",
+    "you"
+   ],
+   "sets": [],
+   "errors": [],
+   "wide": false,
+   "size": [
+    626,
+    523
+   ],
+   "drawnSerif": true,
+   "ground": "rgb(14, 14, 16)"
+  },
+  "settings at the smallest it can be": {
+   "route": "settings",
+   "tabs": [
+    "",
+    "",
+    "",
+    "",
+    ""
+   ],
+   "lit": [
+    ""
+   ],
+   "foot": [
+    ""
+   ],
+   "page": "page settings tabbed",
+   "back": "",
+   "words": [
+    "Settings",
+    "Agents",
+    "Skills",
+    "History",
+    "Connections"
+   ],
+   "open": [
+    "Settings"
+   ],
+   "say": "",
+   "week": "",
+   "first": "",
+   "rows": 0,
+   "news": [],
+   "stand": [],
+   "fine": [],
+   "courses": [],
+   "cwRows": 0,
+   "title": "",
+   "crumb": "",
+   "cwTabs": [],
+   "cwOn": [],
+   "parts": [],
+   "ask": "",
+   "jobs": [],
+   "jobOn": [],
+   "steps": [],
+   "whose": [],
+   "sets": [
+    "Your school",
+    "The AI that does the work",
+    "Kept on this computer"
+   ],
+   "errors": [],
+   "wide": false,
+   "size": [
+    626,
+    523
+   ],
+   "drawnSerif": true,
+   "ground": "rgb(14, 14, 16)"
+  }
+ },
+ "set up": {
+  "canvas": true,
+  "gradescope": true,
+  "spaces": [
+   "Personal Workspace",
+   "BIO 201",
+   "ENGL 110",
+   "MATH 240"
+  ]
+ },
+ "draft": {
+  "ok": true,
+  "why": ""
+ },
+ "ran to its end": true,
+ "every check holds": true
+}

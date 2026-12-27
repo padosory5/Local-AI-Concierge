@@ -1,0 +1,24 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Noir helper</title>
+<link rel="stylesheet" href="popup.css">
+</head>
+<body>
+<header><h1>Noir helper</h1><span id="version"></span></header>
+<p id="noir" class="line"></p>
+<section id="tab"></section>
+<section id="others"></section>
+<label id="pause"><input type="checkbox" id="paused"> Pause: do nothing until I switch this off</label>
+<details>
+<summary>What it does, and what it leaves</summary>
+<p>The helper asks a school site for its own lists: your courses, each course's assignments with where yours stand, and its modules. It uses the sign-in this browser already has. It never sees your password, never signs in for you, and never gets past a check for a person.</p>
+<p>Reading changes nothing there: it opens no quiz and posts nothing. The site's own record shows your account asked for those lists, as when you open the course yourself.</p>
+<p>A file an assignment links to is fetched only when Noir asks for that file, and the site then shows it as opened by you.</p>
+<p>If you switch that on in Noir, and press "Open the hand-in page" there, it opens that assignment and puts your answer in its box, once. The site may keep it there as a draft. It never presses Submit: handing in is always you.</p>
+<p>What it reads goes to Noir on this computer and nowhere else. Nothing of your courses is kept in the browser.</p>
+</details>
+<script src="popup.js"></script>
+</body>
+</html>

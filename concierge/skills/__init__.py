@@ -16,7 +16,8 @@ plain strings:
     noir-keeps    "file": the result is one to keep as a file, in a folder the user chooses
     noir-gather   a line for each list to gather from every part and put at the end,
                   "Heading: what belongs under it"
-    noir-starts   "due": the skill "Start on it" opens the task form with, on a thing that is due
+    noir-starts   "due": the skill "Start on it" opens the task form with, on a thing that is due;
+                  "lecture": the one "Make notes" starts from, on one of a course's lectures
 
 Those are mechanics the engine has, and none of them says what a skill is for: the one that
 comes with the app turns a lecture into study notes, and nothing but its own words knows it.
@@ -48,7 +49,8 @@ MAX_ID, MAX_NAME, MAX_ABOUT, MAX_ASK = 64, 60, 400, 2000
 MAX_FILE_BYTES = 40_000
 MAX_SKILLS = 60
 MAX_GATHERS, GATHER_HEAD, GATHER_WHAT = 3, 80, 400
-READS_ALL, KEEPS_FILE, STARTS_DUE = "all", "file", "due"
+READS_ALL, KEEPS_FILE, STARTS_DUE, STARTS_LECTURE = "all", "file", "due", "lecture"
+STARTS = {STARTS_DUE: "Offered on Start on it", STARTS_LECTURE: "Used by Make notes, on a course's lectures"}  # where each is used, in words for the Skills page
 FRONT = re.compile(r"\A\ufeff?---[ \t]*\r?\n(.*?)\r?\n---[ \t]*\r?\n?(.*)\Z", re.S)
 
 
@@ -62,11 +64,11 @@ class Skill:
     keeps: str = ""          # KEEPS_FILE, or nothing
     gather: tuple[tuple[str, str], ...] = ()
     shipped: bool = False
-    starts: str = ""         # STARTS_DUE, or nothing
+    starts: str = ""         # one of STARTS, or nothing
 
     def told(self) -> dict:
         return {"id": self.id, "name": self.name, "about": self.about, "ask": self.ask, "reads": self.reads, "keeps": self.keeps,
-                "gather": [{"heading": heading, "what": what} for heading, what in self.gather], "shipped": self.shipped, "starts": self.starts}
+                "gather": [{"heading": heading, "what": what} for heading, what in self.gather], "shipped": self.shipped, "starts": self.starts, "used": STARTS.get(self.starts, "")}
 
 
 def skills_dir() -> Path:
@@ -105,7 +107,7 @@ def read(folder: Path, shipped: bool = False) -> Skill | None:
     return Skill(id=name, name=_line(extra.get("noir-title"), MAX_NAME) or name.replace("-", " ").capitalize(), about=_line(front.get("description"), MAX_ABOUT), ask=ask,
                  reads=READS_ALL if _line(extra.get("noir-reads"), 20).lower() == READS_ALL else "",
                  keeps=KEEPS_FILE if _line(extra.get("noir-keeps"), 20).lower() == KEEPS_FILE else "", gather=tuple(gather), shipped=shipped,
-                 starts=STARTS_DUE if _line(extra.get("noir-starts"), 20).lower() == STARTS_DUE else "")
+                 starts=next((one for one in STARTS if _line(extra.get("noir-starts"), 20).lower() == one), ""))
 
 
 def load(own: Path | None = None, shipped_only: bool = False) -> list[Skill]:
@@ -212,7 +214,7 @@ def save(told: dict, own: Path | None = None) -> dict:
         taken = shipped | mine | {path.name for path in own.iterdir()} if own.is_dir() else shipped | mine
         ident = _id_from(name, taken)
     skill = Skill(id=ident, name=name, about=about, ask=ask, reads=READS_ALL if told.get("reads") else "", keeps=KEEPS_FILE if told.get("keeps") else "",
-                  gather=tuple(gather), starts=STARTS_DUE if told.get("starts") else "")
+                  gather=tuple(gather), starts=next((one for one in STARTS if told.get("starts") == one), ""))
     try:
         _write(own / ident, _text(skill))
     except OSError:

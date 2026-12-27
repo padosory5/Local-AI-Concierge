@@ -1,0 +1,105 @@
+{
+ "what": "A helper of the probe's own filling made-up hand-in pages in throwaway browsers",
+ "browsers": {
+  "chrome": {
+   "browser": "Chrome/159.0.8154.113",
+   "said": {
+    "/older": "filled",
+    "/newer": "filled",
+    "/written": "something is written there already",
+    "/other": "another assignment",
+    "/someone": "another person signed in",
+    "/timed": "it is timed"
+   },
+   "sent": [
+    {
+     "page": "/newer",
+     "what": "file uploaded",
+     "name": "Discussion 2.pdf",
+     "size": 16
+    },
+    {
+     "page": "/newer",
+     "what": "draft saved",
+     "text": "<p>I'd keep the <strong>late hours</strong>. About 310 people a night come in after 11.</p><p>Who lost the Saturday hours?</p>"
+    }
+   ]
+  },
+  "edge": {
+   "browser": "Edg/159.0.4402.78",
+   "said": {
+    "/older": "filled",
+    "/newer": "filled",
+    "/written": "something is written there already",
+    "/other": "another assignment",
+    "/someone": "another person signed in",
+    "/timed": "it is timed"
+   },
+   "sent": [
+    {
+     "page": "/newer",
+     "what": "file uploaded",
+     "name": "Discussion 2.pdf",
+     "size": 16
+    },
+    {
+     "page": "/newer",
+     "what": "draft saved",
+     "text": "<p>I'd keep the <strong>late hours</strong>. About 310 people a night come in after 11.</p><p>Who lost the Saturday hours?</p>"
+    }
+   ]
+  }
+ },
+ "checks": [
+  {
+   "browser": "chrome",
+   "check": "both pages were filled",
+   "holds": true
+  },
+  {
+   "browser": "chrome",
+   "check": "the older page sent nothing by itself",
+   "holds": true
+  },
+  {
+   "browser": "chrome",
+   "check": "the newer page saved a draft with its bold kept, and uploaded the file, by itself",
+   "holds": true
+  },
+  {
+   "browser": "chrome",
+   "check": "nothing was submitted anywhere",
+   "holds": true
+  },
+  {
+   "browser": "chrome",
+   "check": "a box with something in it, another assignment, another person's page and timed work were left alone",
+   "holds": true
+  },
+  {
+   "browser": "edge",
+   "check": "both pages were filled",
+   "holds": true
+  },
+  {
+   "browser": "edge",
+   "check": "the older page sent nothing by itself",
+   "holds": true
+  },
+  {
+   "browser": "edge",
+   "check": "the newer page saved a draft with its bold kept, and uploaded the file, by itself",
+   "holds": true
+  },
+  {
+   "browser": "edge",
+   "check": "nothing was submitted anywhere",
+   "holds": true
+  },
+  {
+   "browser": "edge",
+   "check": "a box with something in it, another assignment, another person's page and timed work were left alone",
+   "holds": true
+  }
+ ]
+}

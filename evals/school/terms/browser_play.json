@@ -1,0 +1,1460 @@
+{
+ "what": "Noir's helper played in real, throwaway browsers against a made-up Canvas on this computer, through the real program to Noir's own reader",
+ "node": "v24.18.0",
+ "browsers": {
+  "chrome": {
+   "browser": "Chrome/159.0.8154.113",
+   "window_says": "Connected to Noir on this computer.",
+   "asked_for_a_reading": [
+    "GET /api/v1/users/self sign-in=came from=none",
+    "GET /api/v1/courses sign-in=came from=none",
+    "GET /api/v1/courses sign-in=came from=none",
+    "GET /api/v1/courses/1/assignment_groups sign-in=came from=none",
+    "GET /api/v1/courses/1/modules sign-in=came from=none",
+    "GET /api/v1/courses/2/assignment_groups sign-in=came from=none",
+    "GET /api/v1/courses/2/modules sign-in=came from=none"
+   ],
+   "noir_first": {
+    "there": true,
+    "version": "0.3.0",
+    "sites": [
+     [
+      "canvas.made-up-school.test",
+      "read"
+     ]
+    ],
+    "courses": [
+     [
+      "BIO 201",
+      "Autumn term (made up)",
+      true,
+      "",
+      1,
+      "<h3>BIO 201</h3><p>L"
+     ],
+     [
+      "MATH 240",
+      "Autumn term (made up)",
+      false,
+      "",
+      1,
+      "<p>Problem sets are "
+     ],
+     [
+      "CHEM 142",
+      "Spring term (made up)",
+      false,
+      "past",
+      0,
+      ""
+     ],
+     [
+      "PHYS 151",
+      "Spring term (made up)",
+      false,
+      "past",
+      0,
+      ""
+     ]
+    ],
+    "items": [
+     [
+      "Problem set 8",
+      "MATH 240",
+      "handed_in",
+      "19 / 20"
+     ],
+     [
+      "Lab report 3",
+      "BIO 201",
+      "not_handed_in",
+      ""
+     ],
+     [
+      "Problem set 9",
+      "MATH 240",
+      "not_handed_in",
+      ""
+     ],
+     [
+      "Quiz 6",
+      "BIO 201",
+      "not_handed_in",
+      ""
+     ]
+    ],
+    "standing": [
+     [
+      "BIO 201",
+      "91.4",
+      "A-",
+      ""
+     ],
+     [
+      "MATH 240",
+      "95.0",
+      "",
+      "sum"
+     ],
+     [
+      "CHEM 142",
+      "85.0",
+      "B",
+      "final"
+     ],
+     [
+      "PHYS 151",
+      "91.0",
+      "A-",
+      "final"
+     ]
+    ],
+    "terms": [
+     {
+      "name": "Autumn term (made up)",
+      "start": "2026-10-04T22:45:20Z",
+      "end": "2027-01-02T22:45:20Z"
+     },
+     {
+      "name": "Spring term (made up)",
+      "start": "2026-03-28T22:45:20Z",
+      "end": "2026-06-16T22:45:20Z"
+     }
+    ],
+    "sheet": {
+     "shares": [
+      {
+       "name": "Problem sets",
+       "weight": "40"
+      },
+      {
+       "name": "Exams",
+       "weight": "60"
+      }
+     ],
+     "shares_from": "the syllabus",
+     "hides": true
+    },
+    "worth": "about 20% of the grade so far, by the syllabus's shares",
+    "group": {
+     "name": "Problem sets",
+     "weight": "40",
+     "by": "syllabus"
+    },
+    "set9": {
+     "found": "list",
+     "questions": [
+      [
+       "1",
+       "Find the derivative of x3 sin x."
+      ],
+      [
+       "2",
+       "A tank holds 500 m3 and drains at 12 m3 an hour. How long until it holds 140 m3?"
+      ],
+      [
+       "3",
+       "Explain why the chain rule is needed for composite functions."
+      ]
+     ]
+    },
+    "lab": {
+     "found": "",
+     "from": "page",
+     "files": [
+      [
+       "Lab 3 handout.txt",
+       "waiting"
+      ]
+     ],
+     "questions": [
+      [
+       "",
+       "Answer the questions in the handout: Lab 3 handout.txt."
+      ]
+     ]
+    },
+    "kept": []
+   },
+   "asked_for_a_file": [
+    "canvas GET /api/v1/courses/1/files/5 sign-in=came",
+    "canvas GET /files/5/download sign-in=came",
+    "store GET /files/5/handout.txt sign-in=missing"
+   ],
+   "noir_with_the_file": {
+    "there": true,
+    "version": "0.3.0",
+    "sites": [
+     [
+      "canvas.made-up-school.test",
+      "read"
+     ]
+    ],
+    "courses": [
+     [
+      "BIO 201",
+      "Autumn term (made up)",
+      true,
+      "",
+      1,
+      "<h3>BIO 201</h3><p>L"
+     ],
+     [
+      "MATH 240",
+      "Autumn term (made up)",
+      false,
+      "",
+      1,
+      "<p>Problem sets are "
+     ],
+     [
+      "CHEM 142",
+      "Spring term (made up)",
+      false,
+      "past",
+      0,
+      ""
+     ],
+     [
+      "PHYS 151",
+      "Spring term (made up)",
+      false,
+      "past",
+      0,
+      ""
+     ]
+    ],
+    "items": [
+     [
+      "Problem set 8",
+      "MATH 240",
+      "handed_in",
+      "19 / 20"
+     ],
+     [
+      "Lab report 3",
+      "BIO 201",
+      "not_handed_in",
+      ""
+     ],
+     [
+      "Problem set 9",
+      "MATH 240",
+      "not_handed_in",
+      ""
+     ],
+     [
+      "Quiz 6",
+      "BIO 201",
+      "not_handed_in",
+      ""
+     ]
+    ],
+    "standing": [
+     [
+      "BIO 201",
+      "91.4",
+      "A-",
+      ""
+     ],
+     [
+      "MATH 240",
+      "95.0",
+      "",
+      "sum"
+     ],
+     [
+      "CHEM 142",
+      "85.0",
+      "B",
+      "final"
+     ],
+     [
+      "PHYS 151",
+      "91.0",
+      "A-",
+      "final"
+     ]
+    ],
+    "terms": [
+     {
+      "name": "Autumn term (made up)",
+      "start": "2026-10-04T22:45:20Z",
+      "end": "2027-01-02T22:45:20Z"
+     },
+     {
+      "name": "Spring term (made up)",
+      "start": "2026-03-28T22:45:20Z",
+      "end": "2026-06-16T22:45:20Z"
+     }
+    ],
+    "sheet": {
+     "shares": [
+      {
+       "name": "Problem sets",
+       "weight": "40"
+      },
+      {
+       "name": "Exams",
+       "weight": "60"
+      }
+     ],
+     "shares_from": "the syllabus",
+     "hides": true
+    },
+    "worth": "about 20% of the grade so far, by the syllabus's shares",
+    "group": {
+     "name": "Problem sets",
+     "weight": "40",
+     "by": "syllabus"
+    },
+    "set9": {
+     "found": "list",
+     "questions": [
+      [
+       "1",
+       "Find the derivative of x3 sin x."
+      ],
+      [
+       "2",
+       "A tank holds 500 m3 and drains at 12 m3 an hour. How long until it holds 140 m3?"
+      ],
+      [
+       "3",
+       "Explain why the chain rule is needed for composite functions."
+      ]
+     ]
+    },
+    "lab": {
+     "found": "named",
+     "from": "Lab 3 handout.txt",
+     "files": [
+      [
+       "Lab 3 handout.txt",
+       "read"
+      ]
+     ],
+     "questions": [
+      [
+       "1",
+       "State your hypothesis about osmosis in the potato cores."
+      ],
+      [
+       "2",
+       "Plot mass change against concentration."
+      ],
+      [
+       "3",
+       "Where does the line cross zero, and what does that mean?"
+      ]
+     ]
+    },
+    "kept": [
+     "5-Lab 3 handout.txt"
+    ]
+   },
+   "asked_signed_out": [
+    "GET /api/v1/users/self sign-in=missing"
+   ]
+  },
+  "edge": {
+   "browser": "Edg/159.0.4402.78",
+   "window_says": "Connected to Noir on this computer.",
+   "asked_for_a_reading": [
+    "GET /api/v1/users/self sign-in=came from=none",
+    "GET /api/v1/courses sign-in=came from=none",
+    "GET /api/v1/courses sign-in=came from=none",
+    "GET /api/v1/courses/1/assignment_groups sign-in=came from=none",
+    "GET /api/v1/courses/1/modules sign-in=came from=none",
+    "GET /api/v1/courses/2/assignment_groups sign-in=came from=none",
+    "GET /api/v1/courses/2/modules sign-in=came from=none"
+   ],
+   "noir_first": {
+    "there": true,
+    "version": "0.3.0",
+    "sites": [
+     [
+      "canvas.made-up-school.test",
+      "read"
+     ]
+    ],
+    "courses": [
+     [
+      "BIO 201",
+      "Autumn term (made up)",
+      true,
+      "",
+      1,
+      "<h3>BIO 201</h3><p>L"
+     ],
+     [
+      "MATH 240",
+      "Autumn term (made up)",
+      false,
+      "",
+      1,
+      "<p>Problem sets are "
+     ],
+     [
+      "CHEM 142",
+      "Spring term (made up)",
+      false,
+      "past",
+      0,
+      ""
+     ],
+     [
+      "PHYS 151",
+      "Spring term (made up)",
+      false,
+      "past",
+      0,
+      ""
+     ]
+    ],
+    "items": [
+     [
+      "Problem set 8",
+      "MATH 240",
+      "handed_in",
+      "19 / 20"
+     ],
+     [
+      "Lab report 3",
+      "BIO 201",
+      "not_handed_in",
+      ""
+     ],
+     [
+      "Problem set 9",
+      "MATH 240",
+      "not_handed_in",
+      ""
+     ],
+     [
+      "Quiz 6",
+      "BIO 201",
+      "not_handed_in",
+      ""
+     ]
+    ],
+    "standing": [
+     [
+      "BIO 201",
+      "91.4",
+      "A-",
+      ""
+     ],
+     [
+      "MATH 240",
+      "95.0",
+      "",
+      "sum"
+     ],
+     [
+      "CHEM 142",
+      "85.0",
+      "B",
+      "final"
+     ],
+     [
+      "PHYS 151",
+      "91.0",
+      "A-",
+      "final"
+     ]
+    ],
+    "terms": [
+     {
+      "name": "Autumn term (made up)",
+      "start": "2026-10-04T22:45:20Z",
+      "end": "2027-01-02T22:45:20Z"
+     },
+     {
+      "name": "Spring term (made up)",
+      "start": "2026-03-28T22:45:20Z",
+      "end": "2026-06-16T22:45:20Z"
+     }
+    ],
+    "sheet": {
+     "shares": [
+      {
+       "name": "Problem sets",
+       "weight": "40"
+      },
+      {
+       "name": "Exams",
+       "weight": "60"
+      }
+     ],
+     "shares_from": "the syllabus",
+     "hides": true
+    },
+    "worth": "about 20% of the grade so far, by the syllabus's shares",
+    "group": {
+     "name": "Problem sets",
+     "weight": "40",
+     "by": "syllabus"
+    },
+    "set9": {
+     "found": "list",
+     "questions": [
+      [
+       "1",
+       "Find the derivative of x3 sin x."
+      ],
+      [
+       "2",
+       "A tank holds 500 m3 and drains at 12 m3 an hour. How long until it holds 140 m3?"
+      ],
+      [
+       "3",
+       "Explain why the chain rule is needed for composite functions."
+      ]
+     ]
+    },
+    "lab": {
+     "found": "",
+     "from": "page",
+     "files": [
+      [
+       "Lab 3 handout.txt",
+       "waiting"
+      ]
+     ],
+     "questions": [
+      [
+       "",
+       "Answer the questions in the handout: Lab 3 handout.txt."
+      ]
+     ]
+    },
+    "kept": []
+   },
+   "asked_for_a_file": [
+    "canvas GET /api/v1/courses/1/files/5 sign-in=came",
+    "canvas GET /files/5/download sign-in=came",
+    "store GET /files/5/handout.txt sign-in=missing"
+   ],
+   "noir_with_the_file": {
+    "there": true,
+    "version": "0.3.0",
+    "sites": [
+     [
+      "canvas.made-up-school.test",
+      "read"
+     ]
+    ],
+    "courses": [
+     [
+      "BIO 201",
+      "Autumn term (made up)",
+      true,
+      "",
+      1,
+      "<h3>BIO 201</h3><p>L"
+     ],
+     [
+      "MATH 240",
+      "Autumn term (made up)",
+      false,
+      "",
+      1,
+      "<p>Problem sets are "
+     ],
+     [
+      "CHEM 142",
+      "Spring term (made up)",
+      false,
+      "past",
+      0,
+      ""
+     ],
+     [
+      "PHYS 151",
+      "Spring term (made up)",
+      false,
+      "past",
+      0,
+      ""
+     ]
+    ],
+    "items": [
+     [
+      "Problem set 8",
+      "MATH 240",
+      "handed_in",
+      "19 / 20"
+     ],
+     [
+      "Lab report 3",
+      "BIO 201",
+      "not_handed_in",
+      ""
+     ],
+     [
+      "Problem set 9",
+      "MATH 240",
+      "not_handed_in",
+      ""
+     ],
+     [
+      "Quiz 6",
+      "BIO 201",
+      "not_handed_in",
+      ""
+     ]
+    ],
+    "standing": [
+     [
+      "BIO 201",
+      "91.4",
+      "A-",
+      ""
+     ],
+     [
+      "MATH 240",
+      "95.0",
+      "",
+      "sum"
+     ],
+     [
+      "CHEM 142",
+      "85.0",
+      "B",
+      "final"
+     ],
+     [
+      "PHYS 151",
+      "91.0",
+      "A-",
+      "final"
+     ]
+    ],
+    "terms": [
+     {
+      "name": "Autumn term (made up)",
+      "start": "2026-10-04T22:45:20Z",
+      "end": "2027-01-02T22:45:20Z"
+     },
+     {
+      "name": "Spring term (made up)",
+      "start": "2026-03-28T22:45:20Z",
+      "end": "2026-06-16T22:45:20Z"
+     }
+    ],
+    "sheet": {
+     "shares": [
+      {
+       "name": "Problem sets",
+       "weight": "40"
+      },
+      {
+       "name": "Exams",
+       "weight": "60"
+      }
+     ],
+     "shares_from": "the syllabus",
+     "hides": true
+    },
+    "worth": "about 20% of the grade so far, by the syllabus's shares",
+    "group": {
+     "name": "Problem sets",
+     "weight": "40",
+     "by": "syllabus"
+    },
+    "set9": {
+     "found": "list",
+     "questions": [
+      [
+       "1",
+       "Find the derivative of x3 sin x."
+      ],
+      [
+       "2",
+       "A tank holds 500 m3 and drains at 12 m3 an hour. How long until it holds 140 m3?"
+      ],
+      [
+       "3",
+       "Explain why the chain rule is needed for composite functions."
+      ]
+     ]
+    },
+    "lab": {
+     "found": "named",
+     "from": "Lab 3 handout.txt",
+     "files": [
+      [
+       "Lab 3 handout.txt",
+       "read"
+      ]
+     ],
+     "questions": [
+      [
+       "1",
+       "State your hypothesis about osmosis in the potato cores."
+      ],
+      [
+       "2",
+       "Plot mass change against concentration."
+      ],
+      [
+       "3",
+       "Where does the line cross zero, and what does that mean?"
+      ]
+     ]
+    },
+    "kept": [
+     "5-Lab 3 handout.txt"
+    ]
+   },
+   "asked_signed_out": [
+    "GET /api/v1/users/self sign-in=missing"
+   ]
+  }
+ },
+ "not_shown": [
+  "a real school's answers, and a real school's file store: only the user's own browser shows those",
+  "a yes to the browser's own permission question: no program can give one, so the copy's manifest names the made-up sites",
+  "the user's own Noir and browser: the program was named under a play-only name, taken back when the play ended",
+  "a PDF: the made-up linked file is plain text",
+  "Brave, and any browser not installed here"
+ ],
+ "checks": [
+  {
+   "browser": "chrome",
+   "check": "the helper loads, and its identity is the one Noir's program answers to",
+   "holds": true,
+   "saw": "maccbjcnjhjglijfiicjhfdobldaiodk"
+  },
+  {
+   "browser": "chrome",
+   "check": "the browser starts Noir's program for the helper, and the helper says hello through it",
+   "holds": true,
+   "saw": {
+    "version": "0.3.0",
+    "sites": [],
+    "paused": false,
+    "seen": "2026-12-23T22:45:21Z"
+   }
+  },
+  {
+   "browser": "chrome",
+   "check": "before any site is allowed, nothing is asked of the school",
+   "holds": true,
+   "saw": 0
+  },
+  {
+   "browser": "chrome",
+   "check": "the helper's own window says it is connected to Noir",
+   "holds": true,
+   "saw": "Connected to Noir on this computer."
+  },
+  {
+   "browser": "chrome",
+   "check": "a reading arrives whole in Noir's folder",
+   "holds": true,
+   "saw": 4
+  },
+  {
+   "browser": "chrome",
+   "check": "the courses that are over are asked for once, as one list, and nothing of their work is asked for",
+   "holds": true,
+   "saw": [
+    "/api/v1/users/self",
+    "/api/v1/courses?enrollment_state=active&include[]=term&include[]=total_scores&include[]=syllabus_body&per_page=50",
+    "/api/v1/courses?enrollment_state=completed&include[]=term&include[]=total_scores&per_page=50",
+    "/api/v1/courses/1/assignment_groups?include[]=assignments&include[]=submission&per_page=50",
+    "/api/v1/courses/1/modules?include[]=items&per_page=50",
+    "/api/v1/courses/2/assignment_groups?include[]=assignments&include[]=submission&per_page=50",
+    "/api/v1/courses/2/modules?include[]=items&per_page=50"
+   ]
+  },
+  {
+   "browser": "chrome",
+   "check": "it asked who is signed in, then the courses, then each course's work and materials, one after another",
+   "holds": true,
+   "saw": [
+    "/api/v1/users/self",
+    "/api/v1/courses",
+    "/api/v1/courses",
+    "/api/v1/courses/1/assignment_groups",
+    "/api/v1/courses/1/modules",
+    "/api/v1/courses/2/assignment_groups",
+    "/api/v1/courses/2/modules"
+   ]
+  },
+  {
+   "browser": "chrome",
+   "check": "every question was a GET of one of the site's own lists, with the sign-in the browser already had",
+   "holds": true,
+   "saw": [
+    "GET /api/v1/users/self sign-in=came from=none",
+    "GET /api/v1/courses sign-in=came from=none",
+    "GET /api/v1/courses sign-in=came from=none",
+    "GET /api/v1/courses/1/assignment_groups sign-in=came from=none",
+    "GET /api/v1/courses/1/modules sign-in=came from=none",
+    "GET /api/v1/courses/2/assignment_groups sign-in=came from=none",
+    "GET /api/v1/courses/2/modules sign-in=came from=none"
+   ]
+  },
+  {
+   "browser": "chrome",
+   "check": "no assignment was asked for by itself",
+   "holds": true
+  },
+  {
+   "browser": "chrome",
+   "check": "only named fields were handed on, and nothing of a course is kept in the browser",
+   "holds": true
+  },
+  {
+   "browser": "chrome",
+   "check": "Noir says the helper is there and the site read",
+   "holds": true,
+   "saw": [
+    [
+     "canvas.made-up-school.test",
+     "read"
+    ]
+   ]
+  },
+  {
+   "browser": "chrome",
+   "check": "Noir lists the work with where each stands, and the user's standing in each course",
+   "holds": true,
+   "saw": {
+    "items": [
+     [
+      "Problem set 8",
+      "MATH 240",
+      "handed_in",
+      "19 / 20"
+     ],
+     [
+      "Lab report 3",
+      "BIO 201",
+      "not_handed_in",
+      ""
+     ],
+     [
+      "Problem set 9",
+      "MATH 240",
+      "not_handed_in",
+      ""
+     ],
+     [
+      "Quiz 6",
+      "BIO 201",
+      "not_handed_in",
+      ""
+     ]
+    ],
+    "standing": [
+     [
+      "BIO 201",
+      "91.4",
+      "A-",
+      ""
+     ],
+     [
+      "MATH 240",
+      "95.0",
+      "",
+      "sum"
+     ],
+     [
+      "CHEM 142",
+      "85.0",
+      "B",
+      "final"
+     ],
+     [
+      "PHYS 151",
+      "91.0",
+      "A-",
+      "final"
+     ]
+    ]
+   }
+  },
+  {
+   "browser": "chrome",
+   "check": "the courses of the term that is over arrive by name, term and grade alone",
+   "holds": true,
+   "saw": [
+    [
+     "BIO 201",
+     "Autumn term (made up)",
+     true,
+     "",
+     1,
+     "<h3>BIO 201</h3><p>L"
+    ],
+    [
+     "MATH 240",
+     "Autumn term (made up)",
+     false,
+     "",
+     1,
+     "<p>Problem sets are "
+    ],
+    [
+     "CHEM 142",
+     "Spring term (made up)",
+     false,
+     "past",
+     0,
+     ""
+    ],
+    [
+     "PHYS 151",
+     "Spring term (made up)",
+     false,
+     "past",
+     0,
+     ""
+    ]
+   ]
+  },
+  {
+   "browser": "chrome",
+   "check": "each course says its term with the term's dates",
+   "holds": true,
+   "saw": [
+    {
+     "name": "Autumn term (made up)",
+     "start": "2026-10-04T22:45:20Z",
+     "end": "2027-01-02T22:45:20Z"
+    },
+    {
+     "name": "Spring term (made up)",
+     "start": "2026-03-28T22:45:20Z",
+     "end": "2026-06-16T22:45:20Z"
+    }
+   ]
+  },
+  {
+   "browser": "chrome",
+   "check": "where the site shows no total, Noir's sum of the scores it shows is said as Noir's; a course that is over shows its final grade",
+   "holds": true,
+   "saw": [
+    [
+     "BIO 201",
+     "91.4",
+     "A-",
+     ""
+    ],
+    [
+     "MATH 240",
+     "95.0",
+     "",
+     "sum"
+    ],
+    [
+     "CHEM 142",
+     "85.0",
+     "B",
+     "final"
+    ],
+    [
+     "PHYS 151",
+     "91.0",
+     "A-",
+     "final"
+    ]
+   ]
+  },
+  {
+   "browser": "chrome",
+   "check": "the syllabus's own shares are read and used where the site keeps none",
+   "holds": true,
+   "saw": {
+    "sheet": {
+     "shares": [
+      {
+       "name": "Problem sets",
+       "weight": "40"
+      },
+      {
+       "name": "Exams",
+       "weight": "60"
+      }
+     ],
+     "shares_from": "the syllabus",
+     "hides": true
+    },
+    "group": {
+     "name": "Problem sets",
+     "weight": "40",
+     "by": "syllabus"
+    },
+    "worth": "about 20% of the grade so far, by the syllabus's shares"
+   }
+  },
+  {
+   "browser": "chrome",
+   "check": "an assignment's own numbered questions come out as its questions",
+   "holds": true,
+   "saw": {
+    "found": "list",
+    "questions": [
+     [
+      "1",
+      "Find the derivative of x3 sin x."
+     ],
+     [
+      "2",
+      "A tank holds 500 m3 and drains at 12 m3 an hour. How long until it holds 140 m3?"
+     ],
+     [
+      "3",
+      "Explain why the chain rule is needed for composite functions."
+     ]
+    ]
+   }
+  },
+  {
+   "browser": "chrome",
+   "check": "a linked file is not fetched by itself: Noir shows it as waiting",
+   "holds": true,
+   "saw": [
+    [
+     "Lab 3 handout.txt",
+     "waiting"
+    ]
+   ]
+  },
+  {
+   "browser": "chrome",
+   "check": "the file is asked of the site by its number, fetched from where the site says it is, and kept in Noir's folder",
+   "holds": true,
+   "saw": {
+    "index": {
+     "1/5": {
+      "name": "Lab 3 handout.txt",
+      "path": "files/1/5-Lab 3 handout.txt",
+      "size": 210,
+      "type": "text/plain",
+      "got": "2026-12-23T22:45:26Z"
+     }
+    },
+    "asked": [
+     "canvas GET /api/v1/courses/1/files/5 sign-in=came",
+     "canvas GET /files/5/download sign-in=came",
+     "store GET /files/5/handout.txt sign-in=missing"
+    ]
+   }
+  },
+  {
+   "browser": "chrome",
+   "check": "with the file there, its questions are the assignment's questions",
+   "holds": true,
+   "saw": {
+    "found": "named",
+    "from": "Lab 3 handout.txt",
+    "files": [
+     [
+      "Lab 3 handout.txt",
+      "read"
+     ]
+    ],
+    "questions": [
+     [
+      "1",
+      "State your hypothesis about osmosis in the potato cores."
+     ],
+     [
+      "2",
+      "Plot mass change against concentration."
+     ],
+     [
+      "3",
+      "Where does the line cross zero, and what does that mean?"
+     ]
+    ]
+   }
+  },
+  {
+   "browser": "chrome",
+   "check": "signed out, Noir's order to read is one question, and the helper tells Noir it needs the sign-in",
+   "holds": true,
+   "saw": [
+    "GET /api/v1/users/self sign-in=missing"
+   ]
+  },
+  {
+   "browser": "chrome",
+   "check": "what was read before stays in Noir's folder",
+   "holds": true
+  },
+  {
+   "browser": "edge",
+   "check": "the helper loads, and its identity is the one Noir's program answers to",
+   "holds": true,
+   "saw": "maccbjcnjhjglijfiicjhfdobldaiodk"
+  },
+  {
+   "browser": "edge",
+   "check": "the browser starts Noir's program for the helper, and the helper says hello through it",
+   "holds": true,
+   "saw": {
+    "version": "0.3.0",
+    "sites": [],
+    "paused": false,
+    "seen": "2026-12-23T22:45:29Z"
+   }
+  },
+  {
+   "browser": "edge",
+   "check": "before any site is allowed, nothing is asked of the school",
+   "holds": true,
+   "saw": 0
+  },
+  {
+   "browser": "edge",
+   "check": "the helper's own window says it is connected to Noir",
+   "holds": true,
+   "saw": "Connected to Noir on this computer."
+  },
+  {
+   "browser": "edge",
+   "check": "a reading arrives whole in Noir's folder",
+   "holds": true,
+   "saw": 4
+  },
+  {
+   "browser": "edge",
+   "check": "the courses that are over are asked for once, as one list, and nothing of their work is asked for",
+   "holds": true,
+   "saw": [
+    "/api/v1/users/self",
+    "/api/v1/courses?enrollment_state=active&include[]=term&include[]=total_scores&include[]=syllabus_body&per_page=50",
+    "/api/v1/courses?enrollment_state=completed&include[]=term&include[]=total_scores&per_page=50",
+    "/api/v1/courses/1/assignment_groups?include[]=assignments&include[]=submission&per_page=50",
+    "/api/v1/courses/1/modules?include[]=items&per_page=50",
+    "/api/v1/courses/2/assignment_groups?include[]=assignments&include[]=submission&per_page=50",
+    "/api/v1/courses/2/modules?include[]=items&per_page=50"
+   ]
+  },
+  {
+   "browser": "edge",
+   "check": "it asked who is signed in, then the courses, then each course's work and materials, one after another",
+   "holds": true,
+   "saw": [
+    "/api/v1/users/self",
+    "/api/v1/courses",
+    "/api/v1/courses",
+    "/api/v1/courses/1/assignment_groups",
+    "/api/v1/courses/1/modules",
+    "/api/v1/courses/2/assignment_groups",
+    "/api/v1/courses/2/modules"
+   ]
+  },
+  {
+   "browser": "edge",
+   "check": "every question was a GET of one of the site's own lists, with the sign-in the browser already had",
+   "holds": true,
+   "saw": [
+    "GET /api/v1/users/self sign-in=came from=none",
+    "GET /api/v1/courses sign-in=came from=none",
+    "GET /api/v1/courses sign-in=came from=none",
+    "GET /api/v1/courses/1/assignment_groups sign-in=came from=none",
+    "GET /api/v1/courses/1/modules sign-in=came from=none",
+    "GET /api/v1/courses/2/assignment_groups sign-in=came from=none",
+    "GET /api/v1/courses/2/modules sign-in=came from=none"
+   ]
+  },
+  {
+   "browser": "edge",
+   "check": "no assignment was asked for by itself",
+   "holds": true
+  },
+  {
+   "browser": "edge",
+   "check": "only named fields were handed on, and nothing of a course is kept in the browser",
+   "holds": true
+  },
+  {
+   "browser": "edge",
+   "check": "Noir says the helper is there and the site read",
+   "holds": true,
+   "saw": [
+    [
+     "canvas.made-up-school.test",
+     "read"
+    ]
+   ]
+  },
+  {
+   "browser": "edge",
+   "check": "Noir lists the work with where each stands, and the user's standing in each course",
+   "holds": true,
+   "saw": {
+    "items": [
+     [
+      "Problem set 8",
+      "MATH 240",
+      "handed_in",
+      "19 / 20"
+     ],
+     [
+      "Lab report 3",
+      "BIO 201",
+      "not_handed_in",
+      ""
+     ],
+     [
+      "Problem set 9",
+      "MATH 240",
+      "not_handed_in",
+      ""
+     ],
+     [
+      "Quiz 6",
+      "BIO 201",
+      "not_handed_in",
+      ""
+     ]
+    ],
+    "standing": [
+     [
+      "BIO 201",
+      "91.4",
+      "A-",
+      ""
+     ],
+     [
+      "MATH 240",
+      "95.0",
+      "",
+      "sum"
+     ],
+     [
+      "CHEM 142",
+      "85.0",
+      "B",
+      "final"
+     ],
+     [
+      "PHYS 151",
+      "91.0",
+      "A-",
+      "final"
+     ]
+    ]
+   }
+  },
+  {
+   "browser": "edge",
+   "check": "the courses of the term that is over arrive by name, term and grade alone",
+   "holds": true,
+   "saw": [
+    [
+     "BIO 201",
+     "Autumn term (made up)",
+     true,
+     "",
+     1,
+     "<h3>BIO 201</h3><p>L"
+    ],
+    [
+     "MATH 240",
+     "Autumn term (made up)",
+     false,
+     "",
+     1,
+     "<p>Problem sets are "
+    ],
+    [
+     "CHEM 142",
+     "Spring term (made up)",
+     false,
+     "past",
+     0,
+     ""
+    ],
+    [
+     "PHYS 151",
+     "Spring term (made up)",
+     false,
+     "past",
+     0,
+     ""
+    ]
+   ]
+  },
+  {
+   "browser": "edge",
+   "check": "each course says its term with the term's dates",
+   "holds": true,
+   "saw": [
+    {
+     "name": "Autumn term (made up)",
+     "start": "2026-10-04T22:45:20Z",
+     "end": "2027-01-02T22:45:20Z"
+    },
+    {
+     "name": "Spring term (made up)",
+     "start": "2026-03-28T22:45:20Z",
+     "end": "2026-06-16T22:45:20Z"
+    }
+   ]
+  },
+  {
+   "browser": "edge",
+   "check": "where the site shows no total, Noir's sum of the scores it shows is said as Noir's; a course that is over shows its final grade",
+   "holds": true,
+   "saw": [
+    [
+     "BIO 201",
+     "91.4",
+     "A-",
+     ""
+    ],
+    [
+     "MATH 240",
+     "95.0",
+     "",
+     "sum"
+    ],
+    [
+     "CHEM 142",
+     "85.0",
+     "B",
+     "final"
+    ],
+    [
+     "PHYS 151",
+     "91.0",
+     "A-",
+     "final"
+    ]
+   ]
+  },
+  {
+   "browser": "edge",
+   "check": "the syllabus's own shares are read and used where the site keeps none",
+   "holds": true,
+   "saw": {
+    "sheet": {
+     "shares": [
+      {
+       "name": "Problem sets",
+       "weight": "40"
+      },
+      {
+       "name": "Exams",
+       "weight": "60"
+      }
+     ],
+     "shares_from": "the syllabus",
+     "hides": true
+    },
+    "group": {
+     "name": "Problem sets",
+     "weight": "40",
+     "by": "syllabus"
+    },
+    "worth": "about 20% of the grade so far, by the syllabus's shares"
+   }
+  },
+  {
+   "browser": "edge",
+   "check": "an assignment's own numbered questions come out as its questions",
+   "holds": true,
+   "saw": {
+    "found": "list",
+    "questions": [
+     [
+      "1",
+      "Find the derivative of x3 sin x."
+     ],
+     [
+      "2",
+      "A tank holds 500 m3 and drains at 12 m3 an hour. How long until it holds 140 m3?"
+     ],
+     [
+      "3",
+      "Explain why the chain rule is needed for composite functions."
+     ]
+    ]
+   }
+  },
+  {
+   "browser": "edge",
+   "check": "a linked file is not fetched by itself: Noir shows it as waiting",
+   "holds": true,
+   "saw": [
+    [
+     "Lab 3 handout.txt",
+     "waiting"
+    ]
+   ]
+  },
+  {
+   "browser": "edge",
+   "check": "the file is asked of the site by its number, fetched from where the site says it is, and kept in Noir's folder",
+   "holds": true,
+   "saw": {
+    "index": {
+     "1/5": {
+      "name": "Lab 3 handout.txt",
+      "path": "files/1/5-Lab 3 handout.txt",
+      "size": 210,
+      "type": "text/plain",
+      "got": "2026-12-23T22:45:35Z"
+     }
+    },
+    "asked": [
+     "canvas GET /api/v1/courses/1/files/5 sign-in=came",
+     "canvas GET /files/5/download sign-in=came",
+     "store GET /files/5/handout.txt sign-in=missing"
+    ]
+   }
+  },
+  {
+   "browser": "edge",
+   "check": "with the file there, its questions are the assignment's questions",
+   "holds": true,
+   "saw": {
+    "found": "named",
+    "from": "Lab 3 handout.txt",
+    "files": [
+     [
+      "Lab 3 handout.txt",
+      "read"
+     ]
+    ],
+    "questions": [
+     [
+      "1",
+      "State your hypothesis about osmosis in the potato cores."
+     ],
+     [
+      "2",
+      "Plot mass change against concentration."
+     ],
+     [
+      "3",
+      "Where does the line cross zero, and what does that mean?"
+     ]
+    ]
+   }
+  },
+  {
+   "browser": "edge",
+   "check": "signed out, Noir's order to read is one question, and the helper tells Noir it needs the sign-in",
+   "holds": true,
+   "saw": [
+    "GET /api/v1/users/self sign-in=missing"
+   ]
+  },
+  {
+   "browser": "edge",
+   "check": "what was read before stays in Noir's folder",
+   "holds": true
+  }
+ ],
+ "all_hold": true
+}

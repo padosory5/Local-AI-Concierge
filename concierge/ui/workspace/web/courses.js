@@ -21,7 +21,9 @@ window.noir.courses = (() => {
     const names = new Map((told.connections || []).map((one) => [one.key, one.name]));
     const pasted = new Set(((told.due && told.due.sources) || []).filter((one) => one.pasted).map((one) => one.key));
     const seen = new Map();
-    for (const item of told.due.items || []) {
+    // Work of this term from weeks ago, or with no date, is a course's as much: at the end of a term one had nothing else, and the
+    // way to make its Space said every course had one.
+    for (const item of [...(told.due.items || []), ...(told.due.undated || []), ...(told.due.rest || []).filter((one) => !one.past)]) {
       // One course however each place writes it and whichever lists it: by place, a course with a list pasted for it and later listed
       // by another place too was two courses, and its work split between two Spaces. Named as a place that reads it writes it.
       const source = connections().courseOf(item);  // the place it joined, while that place is connected
@@ -45,9 +47,12 @@ window.noir.courses = (() => {
 
   const names = (agents) => (agents.length < 3 ? agents.map((one) => one.name).join(" and ") : `${agents.slice(0, -1).map((one) => one.name).join(", ")} and ${agents[agents.length - 1].name}`);
 
-  function sheet() {
-    const open = missing();
-    if (!open.length) return toast("Every course already has a Space.");
+  function sheet(only = "", source = "") {
+    // `only`: the course whose page the press came from. The others are not offered ready-ticked beside it. `source`: the place that
+    // course is of, since one with nothing due is on no list of what is, and was said to have a Space.
+    let open = missing().filter((one) => !only || store.courseKey(one.name) === store.courseKey(only));
+    if (!open.length && only && !store.spaceFor(source, only)) open = [{ source, from: "", name: only, space: null }];
+    if (!open.length) return toast(only ? `${only} has a Space already.` : "Every course already has a Space.");
     const { reader, all } = crew();
     const picked = new Map(open.map((one) => [one, { on: true, folder: "" }]));
     const rows = el("div", "course-rows");
@@ -69,16 +74,16 @@ window.noir.courses = (() => {
     draw();
     const who = all.length ? `Each Space gets ${names(all)}.${reader ? ` ${reader.name} may read the course's folder there, and nowhere else.` : ""}` : "There is no agent to put in them yet: add agents to each Space afterwards.";
     dialog({
-      title: "A Space for each course",
+      title: only ? `A Space for ${open[0].name}` : "A Space for each course",
       wide: true,
       body: [
-        el("p", "", `These are the courses ${[...new Set(open.map((one) => one.from).filter(Boolean))].join(" and ") || "your connected place"} lists with something dated. Tick the ones you want a Space for.`),
+        only ? null : el("p", "", `These are the courses ${[...new Set(open.map((one) => one.from).filter(Boolean))].join(" and ") || "your connected place"} lists work for. Tick the ones you want a Space for.`),
         rows,
         el("p", "part-quiet", who),
         el("p", "part-quiet", "A course's folder is optional. Results you keep as a file go there, and an agent that reads documents can answer from it."),
       ],
       actions: [{ label: "Cancel" }, {
-        label: "Make the Spaces", kind: "primary", run() {
+        label: only ? "Make the Space" : "Make the Spaces", kind: "primary", run() {
           const chosen = open.filter((one) => picked.get(one).on);
           if (!chosen.length) { toast("Tick at least one course."); return false; }
           const made = chosen.map((one) => make(one, picked.get(one).folder));
@@ -100,6 +105,7 @@ window.noir.courses = (() => {
         if (reader) store.grant(kept.id, reader.id);
       }
     });
+    connections().fill();  // what a connected place already keeps for this course goes into its Space
     return made;
   }
 
@@ -108,7 +114,7 @@ window.noir.courses = (() => {
     const open = missing();
     if (!open.length) return null;
     return el("div", "due-courses", el("span", "", open.length === 1 ? `${open[0].name} has no Space yet.` : `${open.length} courses have no Space yet.`),
-      button("btn small", "Make a Space for each course", sheet));
+      button("btn small", "Make a Space for each course", () => sheet()));
   }
 
   function startOn(item) {
@@ -119,8 +125,8 @@ window.noir.courses = (() => {
     const where = store.spaceFor(connections().courseOf(item), item.course);
     const due = window.noir.due;
     const when = due.when(item, Date.now());
-    const words = [`${item.title}${item.course ? `, for ${item.course}` : ""}.`, when ? `Due ${when.replace(/^was due /, "")}${due.passed(item, Date.now()) ? ", which has passed" : ""}.` : ""].filter(Boolean).join(" ");
-    window.noir.brief.open({ space: where ? where.id : "", written: words, starts: "due",
+    const words = [`${item.title}${item.course ? `, for ${item.course}` : ""}.`, when ? `Due ${when.replace(/^was (?:due )?/, "")}${due.passed(item, Date.now()) ? ", which has passed" : ""}.` : ""].filter(Boolean).join(" ");
+    window.noir.brief.open({ space: where ? where.id : "", written: words, starts: "due", about: item,
       fetch: place ? { key: place.key, name: place.name, what: item.ref || "", gives: Boolean(place.state && place.state.gives), pasted: Boolean(place.pastes) } : null });
   }
 

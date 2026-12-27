@@ -1,0 +1,222 @@
+the tests pass in the copy with nothing planted
+caught  any site can be signed in to
+caught  a look-alike host is taken for Gradescope
+caught  plain http is taken
+caught  an address with a user name in it is taken
+caught  an address is Gradescope's when it only starts like it
+caught  no page counts as a sign-in page
+caught  a cookie that is no part of the sign-in is kept
+MISSED  a cookie no header can carry is kept
+caught  another site's cookie is taken
+caught  a cookie for every site of an ending is taken
+caught  a sign-in too large to keep is kept
+caught  a redirect is followed by itself
+caught  the check calls itself a browser
+caught  the check doesn't say what it is
+caught  a sign-in Gradescope changed is not sent on
+caught  a sign-in Gradescope changed is not kept
+caught  the sign-in is carried to another site
+caught  a redirect to the sign-in page is followed
+caught  a 401 is not signed out
+caught  a 429 is not busy
+caught  a 403 is not being turned away
+caught  a person check with a 503 is plain trouble
+caught  a page that is gone is plain trouble
+caught  redirects are followed without end
+caught  a link to a course in a menu is a course
+caught  a course listed twice is two
+caught  courses the user teaches are read
+caught  every term's courses are read
+caught  any number of courses is read at one check
+caught  the oldest terms are read first
+caught  a sign-in page is not told apart
+caught  a moment's own zone is passed over
+caught  a zone behind UTC is read as ahead
+caught  UTC is read as this computer's time
+caught  a year far from now is a moment
+caught  the release date is taken for the due date
+caught  no submission is not read
+caught  a score is not read as handed in
+caught  a name that leads to a submission is not read as handed in
+caught  a status nobody knows is guessed as handed in
+caught  a name with no due date is dropped unsaid
+caught  a row that is no assignment's is read
+caught  a sign-in page for the list of courses is plain trouble
+caught  a person check for the list of courses is plain trouble
+caught  any page of Gradescope's is a signed-in one for sure
+caught  the sign-in page is worth trying
+caught  another site's page is worth trying
+caught  with none of its cookies Gradescope is asked anyway
+caught  every cookie the window holds is tried and kept
+caught  with no sign-in kept Gradescope is asked anyway
+caught  two courses of one short name share their ids
+caught  one course that can't be read ends the check
+caught  a course's page that is the sign-in page is an empty course
+caught  a person check on a course's page is an unread course
+caught  no course readable at all is a good check
+caught  a changed sign-in is not written back
+caught  Open leads nowhere
+caught  a thing doesn't say which course's page it is from
+caught  the window opens on a page behind the sign-in
+caught  the way says nothing before it opens
+caught  nothing is ever told as new
+caught  its things are not put beside the course site's
+caught  a long sign-in is kept in one entry
+caught  an old sign-in's parts are left behind
+caught  half a sign-in is handed back
+caught  forgetting leaves the parts
+caught  nothing needs agreeing to
+caught  anything said counts as agreeing
+caught  with no window Noir waits anyway
+caught  the wait has no end
+caught  the window's address is handed to the page
+caught  asked for again, the address is handed to the page
+caught  asked for again, the window is not brought forward
+caught  closing the window leaves Noir waiting
+caught  a page that may not be signed in ends the wait
+caught  a sign-in Gradescope won't take is waited on for good
+caught  a page reached while one is tried is dropped
+caught  the window stays open once signed in
+caught  nothing is read once signed in
+caught  signing in again forgets what was read
+caught  signing in over a pasted list keeps the list's own time
+caught  when they agreed is not kept
+caught  the sign-in is written in the file
+caught  a place that wants a sign-in is asked on the timer
+caught  asked for, a place left alone is still not tried
+caught  signed out is not marked
+caught  turned away is not marked
+caught  a mark is never taken off
+caught  a course that couldn't be read loses what was read of it
+caught  a choice for a course no longer listed stays
+caught  everything is new at the first read
+caught  what was seen before is new at every read
+caught  a course read for the first time is all news
+caught  a course with nothing dated counts as never read
+caught  a pasted list is read on the timer
+caught  a course goes with any course another place names
+caught  a course's full name is not tried
+caught  a course of its own by the user's word is matched anyway
+caught  a place is its own other place for a course
+caught  a course the place doesn't list can be matched
+caught  which course is not kept
+caught  a matched course's things stay under its own name
+caught  a thing handed in can be ticked
+caught  a row both list loses the tick box
+caught  a new thing is not new on the row both list
+caught  Home is not told a place wants a sign-in
+caught  Home is not told a place stopped
+caught  a pasted list leaves the sign-in kept
+caught  a paste is not said to end the check
+caught  every place read again is tried as if each was asked about
+caught  pressed for, a place left alone is not tried
+caught  the sign-in window is handed the app's side
+caught  the title stays on the first address
+caught  the title shows what was asked of the address
+caught  the window keeps the sign-in when it closes
+caught  closing the window is not told
+caught  the real window has no sign-in window to open
+caught  the sheet goes on without the tick
+caught  the yes is not sent
+caught  the box starts ticked
+caught  the warning is not shown
+caught  what the way says is not shown
+caught  the window opening is a press
+caught  Check now is not the user asking
+caught  a refusal closes the sheet
+caught  the waiting card can't show the window
+caught  a card that wants a sign-in has no way to it
+caught  Home has no way to sign in again
+caught  Home names Check now and has none
+caught  stopped is not said on the card
+caught  needs your sign-in is not said on the card
+caught  a next check is promised while it is stopped
+caught  signing out doesn't ask
+caught  which place names the course is not sent
+caught  a matched course still asks
+caught  a course that couldn't be read doesn't say so
+caught  names with no due date are not counted on the card
+caught  a pasted list's card hides the other way
+caught  the paste sheet doesn't say what it ends
+caught  New is not marked on the row
+caught  first seen is not said
+caught  a checked thing can't be ticked
+caught  a checked place's things don't say where they are from
+caught  the summary doesn't know the places' names
+caught  what is handed in is news
+caught  a calendar event is news
+caught  news is news for good
+caught  yesterday's is no longer news
+caught  every new thing is named in the summary
+caught  first seen yesterday is said as today
+caught  a row both list is not the other place's news
+caught  the summary doesn't lead with what is new
+caught  no moment is said as a time
+caught  a backslash in a site's name is taken
+caught  a sign-in Gradescope doesn't take is tried once more with every cookie of its own
+caught  a cookie a page sets is added to the sign-in
+caught  a redirect to another page of Gradescope's is followed
+caught  the same page written another way is not followed
+caught  the list of courses is not read at the front page
+caught  no course listed is nothing due
+caught  what a sign-in page hands out is kept as the sign-in
+caught  a forgotten sign-in is put back in the password store
+caught  an asked try that fails another way takes the mark off
+caught  shown the sign-in page it is still called stopped
+caught  a page with no list on it empties its course
+MISSED  a course of undated names only is taken for an unread page
+caught  a course's own list with no row in it is called unread
+caught  a thing whose id moved is another thing
+caught  a tick does not follow a thing whose id moved
+caught  a thing whose id moved is told as new
+caught  a thing of another course's is taken for the same thing
+caught  a date that moved makes a thing another thing
+caught  a second thing of a name takes the first one's place
+caught  a pasted tick is guessed between two things
+caught  a pasted tick follows a name to another day
+caught  a course site's thing is followed by its name and due alone
+caught  what was ticked on a pasted list is not kept aside
+caught  what was kept aside stays once the check was read
+caught  what was kept aside goes at a first check that could not be read
+caught  ticks go when a pasted list takes the check's place
+caught  an address that is no address stops the listing
+caught  a school's own page is called the place's own
+caught  a long site's name is cut at its end
+caught  the sign-in window stays when Noir's own closes
+caught  asked about one place, every place is read and none asked
+caught  a wait given up on says the place is connected
+caught  a sign-in that came through is not said
+caught  the sheet doesn't say the pasted list goes
+caught  Read again is asking about a place
+caught  Home's Check now asks about no place
+caught  a kept sign-in with anything else in it is sent as it is
+caught  an address no reader can take is an error of its own
+caught  a port typed for Gradescope's own is kept
+caught  any port is taken for Gradescope's own
+caught  a course's box is not asked how many assignments it has
+caught  a box that says nothing is read as none
+caught  a page with no list is an empty course whatever its box says
+caught  rows Noir can't read are an empty course
+caught  a row outside the list counts as one Noir can't read
+caught  what a course's page hands out on the way to the sign-in is kept
+caught  a practice run has no sign-in to hold
+caught  what was kept aside is used at a check that read only some courses
+caught  what was kept aside is dropped at a check that read only some courses
+caught  a tick waiting for its course's page is forgotten
+caught  signing in again drops what was kept aside
+MISSED  what was kept aside is read as the file has it
+caught  a pasted thing is looked for only among what came at this read
+caught  the other courses' ticks go at the first list pasted over the check
+caught  a tick waiting for its course's list is forgotten at a paste
+caught  a tick that found its list is still kept aside
+caught  a tick waiting for its course's list is forgotten when another list goes
+caught  what is kept aside is kept as it was listed
+caught  the title ends in now on with nothing after it
+caught  step 5: a labelled release is not passed over
+caught  step 5: what was handed in can be ticked
+caught  step 5: a thing on another day says nothing of it
+caught  step 5: a pasted thing long past is listed
+caught  step 5: what a paste replaces isn't said
+caught  step 5: an odd field in a kept thing is listed
+
+216 of 219 caught; missed: ['a cookie no header can carry is kept', 'a course of undated names only is taken for an unread page', 'what was kept aside is read as the file has it']; not planted: none

@@ -1,0 +1,135 @@
+caught  the driven browser may be told anything
+caught  the driven browser may be asked for its cookies
+caught  a script that is none of the three may be run
+caught  an address that is no list address is asked
+caught  the reading browser has a window
+caught  the reading browser is driven by a port
+caught  the sign-in window can be driven
+caught  the tabs it had open are opened again
+caught  tabs are not forgotten before a reading
+caught  tabs are not forgotten before the window opens
+MISSED  tabs are not forgotten before the setting is made
+caught  a question follows a redirect
+caught  a question is not a GET
+MISSED  a page still loading is asked from
+MISSED  a page of nowhere is asked from
+caught  any address is opened in the driven browser
+caught  a next page at another site is followed
+caught  a next page that is no list address is followed
+caught  a redirect is not signed out
+caught  a 401 is not signed out
+MISSED  a 429 is not slow
+caught  a 403 that says rate limit is refused
+caught  a check for a person does not stop it
+MISSED  a list that mentions a captcha stops it
+caught  the site's guard is not taken off
+MISSED  a server's trouble is not unreached
+MISSED  a list that is no list is taken
+MISSED  a course restricted by its dates is read
+caught  a past course's work is asked for
+caught  a finished course already listed is handed on twice
+caught  a past course's syllabus is handed on
+caught  a stop at the finished courses goes on
+MISSED  a stop at a course's work goes on
+MISSED  a stop at a course's materials goes on
+caught  a course nothing could be read of is handed over empty
+caught  the reading lists only the courses read whole
+MISSED  someone the site doesn't name is signed in
+MISSED  a quiz by how it is handed in is not said
+caught  courses of the newest term begun are not read once it is over
+caught  a course's own dates come before its term's
+caught  a locked file is fetched
+caught  a file too big by its own record is fetched
+caught  a file is fetched without https
+caught  a file is fetched from any site
+MISSED  a file at the site itself is refused
+MISSED  an empty file is kept
+MISSED  a stop while a file is asked for goes on
+MISSED  a file that did not load is kept
+MISSED  a file's stream is left open
+caught  a file gone from the site is said as nothing
+MISSED  any address is opened in the sign-in window
+caught  two sign-ins at once
+caught  with no browser a sign-in begins
+caught  the site is asked though the sign-in was given up
+caught  a sign-in given up is said as one that failed
+caught  a browser that won't keep a sign-in is signed in to
+MISSED  the setting is taken as made on its word alone
+caught  the setting is made again at every sign-in
+caught  that the browser was set is not written down
+MISSED  the card is not told when the window has closed
+caught  a site whose address leads elsewhere is read
+MISSED  a first sign-in that didn't take leaves how it went
+caught  the site signed in to is not written down
+MISSED  giving up with no sign-in under way marks one given up
+MISSED  files are asked for after a reading that failed
+MISSED  a stop while files are fetched goes on
+caught  signed out or turned away, it reads by itself
+caught  it reads at every look
+caught  asked for fewer requests, it reads again in half an hour
+caught  it never reads by itself
+caught  files are asked for while signed out
+MISSED  another browser than the one signed in to is read with
+caught  a reading asked for stays asked for
+caught  files asked for stay asked for
+caught  a file is asked for by anything but numbers
+caught  a file already kept is asked for again
+caught  asking again does not forget that a file failed
+caught  disconnected, the browser's folder stays
+caught  with no browser left nothing says so
+MISSED  Noir closing leaves the sign-in window open
+caught  who read is not said with a reading
+caught  a second sign-in window where one is open
+caught  a sign-in given up on is kept when it comes back
+caught  not signed in, the place is connected
+caught  signed in again, what was kept is thrown away
+caught  why a sign-in came to nothing is not said in its own sentence
+caught  disconnected, Noir's browser keeps its sign-in
+MISSED  signing in again agrees a second time
+caught  signing in again is refused for this way
+caught  the window being waited for is not brought forward
+MISSED  asked about, Noir's browser is not told to read
+caught  the helper is asked in place of Noir's browser
+caught  how Noir's browser stands is not told to the page
+caught  signed out is not said where what is due is listed
+caught  turned away is not said as stopped
+caught  what it needs of the user is not said
+caught  the host of a kept link is not offered as the address
+caught  a kept link is told whole to the page
+MISSED  a kept link's host is looked up for the way before it
+MISSED  a window open does not start Noir's browser reading
+MISSED  Noir closing leaves its browser's sign-in window
+MISSED  what Noir's browser read is not picked up by itself
+MISSED  checking the sign-in is not said
+caught  giving up leaves the sign-in window open
+caught  this way is connected like one with a token
+caught  a waiting sign-in in Noir's browser is not said to be in a window
+caught  the way is no way that reads Canvas whole
+caught  a way with a browser of Noir's own is not one read whole
+caught  its own card is not drawn
+caught  Sign in again is offered where the site turned it away
+MISSED  Sign in again is offered while its window is open
+MISSED  signed out, the card says it reads by itself
+caught  turned away, the card says it reads by itself
+MISSED  the next reading is promised while signed out
+caught  what it needs is not on its card
+caught  a sign-in being waited for is not on its card
+caught  while the sign-in is checked the card offers buttons
+MISSED  Read now can be pressed while the sign-in window is open
+caught  the form asks for the address a second time
+caught  the address is not filled in from what is connected
+MISSED  a secret's box is filled in from the site
+caught  after the yes the toast is not the way's own words
+caught  another place's sheet says this way's words
+caught  signing in again another place says this way's words
+caught  the helper is offered before Noir's own browser
+caught  a fuller way is offered to a place read whole
+caught  the offer's button spells the way's name out
+caught  the offer's sentence is not the way's own
+MISSED  connected by this way the toast speaks of the user's browser
+MISSED  a reading by Noir's browser does not draw the Assignments page again
+caught  under What it asks the offer is not the way's own sentence
+91 of 131 caught
+missed: ['tabs are not forgotten before the setting is made', 'a page still loading is asked from', 'a page of nowhere is asked from', 'a 429 is not slow', 'a list that mentions a captcha stops it', "a server's trouble is not unreached", 'a list that is no list is taken', 'a course restricted by its dates is read', "a stop at a course's work goes on", "a stop at a course's materials goes on", "someone the site doesn't name is signed in", 'a quiz by how it is handed in is not said', 'a file at the site itself is refused', 'an empty file is kept', 'a stop while a file is asked for goes on', 'a file that did not load is kept', "a file's stream is left open", 'any address is opened in the sign-in window', 'the setting is taken as made on its word alone', 'the card is not told when the window has closed', "a first sign-in that didn't take leaves how it went", 'giving up with no sign-in under way marks one given up', 'files are asked for after a reading that failed', 'a stop while files are fetched goes on', 'another browser than the one signed in to is read with', 'Noir closing leaves the sign-in window open', 'signing in again agrees a second time', "asked about, Noir's browser is not told to read", "a kept link's host is looked up for the way before it", "a window open does not start Noir's browser reading", "Noir closing leaves its browser's sign-in window", "what Noir's browser read is not picked up by itself", 'checking the sign-in is not said', 'Sign in again is offered while its window is open', 'signed out, the card says it reads by itself', 'the next reading is promised while signed out', 'Read now can be pressed while the sign-in window is open', "a secret's box is filled in from the site", "connected by this way the toast speaks of the user's browser", "a reading by Noir's browser does not draw the Assignments page again"]
+not planted (the line isn't there once): []
+every file as it was: True

@@ -1,0 +1,19 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><title>Still</title>
+<link rel="stylesheet" href="../../../concierge/ui/workspace/web/noir.css"><link rel="stylesheet" href="still.css"></head><body>
+<aside id="sidebar"></aside><main id="content"></main>
+<div id="layer" hidden></div><div id="toast" hidden></div><div id="ghost" hidden></div>
+<script src="../../../concierge/ui/workspace/web/parts.js"></script><script src="../../../concierge/ui/workspace/web/cast.js"></script><script src="../../../concierge/ui/workspace/web/store.js"></script><script src="../../../concierge/ui/workspace/web/reading.js"></script><script src="../../../concierge/ui/workspace/web/due.js"></script><script src="../../../concierge/ui/workspace/web/kit.js"></script><script src="shared.js"></script>
+<script>
+side("settings");
+show(el("div", "page settings tabbed", tabs(), set("How you write", el("div", "set-row", el("p", "", "3 things you wrote."), button("btn", "See what Noir learned", no))), set("Your school", el("p", "", ""))));
+const one = (name, ...text) => el("div", "", el("p", "own-group", name), el("div", "", ...text.map((each) => el("p", "", each))), button("btn", "This one sounds like me", no));
+over(el("div", "dialog", el("div", "dialog-head", el("h2", "", "Which one sounds more like you?"), button("icon-btn", icon("close"), no)),
+  el("div", "dialog-body", el("p", "dialog-text", "Noir answered Discussion 6 twice: once with the work you picked, once without. It won't say which is which until you choose."),
+    el("div", "pair",
+      one("First", "I think Marlow Ridge should keep the fee, but only if the council fixes the way it protects low-income households. The strongest argument is that it worked on its own terms. The average household sent 338 kilograms of rubbish to landfill in the year after the fee, down from 412 kilograms before, a fall of 18 percent.",
+        "My hesitation is fairness. Households on a low income can apply for 52 free bags a year, yet only 31 percent of the households the council believes are eligible signed up. A four-page form that must be handed in at an office during working hours is a real barrier."),
+      one("Second", "I'm for keeping the fee, though not as it is. The main number is hard to argue with. The average household went from 412 kilograms of rubbish to 338, a fall of 18 percent, and the city came out ahead on money.",
+        "My problem is who it works for. The city says low income households can get 52 free bags, but only 31 percent of the households it thinks are eligible signed up. The form is four pages and has to be handed in at a council office during working hours. I don't see how that is a real protection."))),
+  el("div", "dialog-foot", el("span", "dialog-note", "If you pick the one without your work, Noir says so and leaves it off. This took 2 calls on your Claude plan."), el("span", "spacer", ""), button("btn", "I can't tell", no))));
+document.querySelector(".dialog").style.width = "min(1040px, 100%)";
+</script></body></html>

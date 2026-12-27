@@ -16,6 +16,7 @@ window.noir.asking = (() => {
   const SHOWN = 6;  // the newest answers shown; the rest fold under "and N more"
   const typed = {};  // what is half written in each Space's box, so a redraw never empties it
   const open = {};  // whether each Space's list shows every answer
+  const sending = {};  // the Spaces a question is on its way in
   const why = {};  // why the last question asked in a Space was not started
 
   const list = (names) => (names.length < 3 ? names.join(" and ") : `${names.slice(0, -1).join(", ")} and ${names[names.length - 1]}`);
@@ -24,17 +25,19 @@ window.noir.asking = (() => {
     const who = store.askers(space.id);
     const asked = store.questionsIn(space.id);
     if (!who.length && !asked.length) return null;
+    const off = space.course && window.noir.rules.off(space.course.name);
+    if (off && !asked.length) return null;
     const box = el("input", "input");
     Object.assign(box, { type: "text", value: typed[space.id] || "", placeholder: who.length ? `Ask about ${list([...new Set(who.flatMap((one) => one.folders.map((folder) => folder.name)))])}` : "" });
-    box.disabled = !who.length;
+    box.disabled = off || !who.length;
     box.addEventListener("input", () => { typed[space.id] = box.value; });
     const go = button("btn small primary", "Ask", () => send(space, box), `Answered by ${who.length ? who[0].agent.name : "nobody yet"} from this Space's folders`);
-    go.disabled = !who.length;
+    go.disabled = off || !who.length;
     box.addEventListener("keydown", (event) => { if (event.key === "Enter" && !event.isComposing) { event.preventDefault(); send(space, box); } });
     const shown = open[space.id] ? asked : asked.slice(0, SHOWN);
     return el("div", "panel asking", el("div", "panel-head", el("h2", "", `Ask ${space.name}`), asked.length ? el("span", "badge", String(asked.length)) : null),
       el("div", "ask-line", box, go),
-      el("p", "part-quiet", who.length ? `Answered from what is in this Space's ${who[0].folders.length === 1 ? "folder" : "folders"}, by ${who[0].agent.name}, with the sentence each answer rests on. Nothing to approve.`
+      el("p", "part-quiet", off ? window.noir.rules.OFF(space.course.name) : who.length ? `Answered from what is in this Space's ${who[0].folders.length === 1 ? "folder" : "folders"}, by ${who[0].agent.name}, with the sentence each answer rests on. Nothing to approve.`
         : store.NO_ASKER),
       why[space.id] ? el("p", "part-quiet bad", why[space.id]) : null,
       ...shown.map(answer),
@@ -44,10 +47,14 @@ window.noir.asking = (() => {
   async function send(space, box) {
     const words = box.value.trim();
     if (!words) return box.focus();
+    if (sending[space.id]) return;  // one press asks once, and what is typed next stays
+    sending[space.id] = true;
     why[space.id] = "";
-    const asked = await store.ask(space.id, words);
-    if (!asked.ok) { why[space.id] = asked.why || "That couldn't be asked."; return window.noir.app.render(); }
-    typed[space.id] = "";
+    typed[space.id] = box.value = "";
+    try {
+      const asked = await store.ask(space.id, words);
+      if (!asked.ok) { why[space.id] = asked.why || "That couldn't be asked."; typed[space.id] = typed[space.id] || words; }
+    } finally { sending[space.id] = false; }
     window.noir.app.render();
   }
 
@@ -63,7 +70,11 @@ window.noir.asking = (() => {
     if (run && run.approval) return el("div", "ask-item", head, blocks().question(run));
     if (run) return el("div", "ask-item", head, blocks().trail(run, "line"), button("btn small", "Stop", () => store.stopRun(run.id)));
     if (result) {
-      const sources = reading.sourcesOf(result).slice(0, 4).map((one) => el("div", "ask-source", el("span", "ask-quote", `“${one.title}”`), el("span", "block-meta", one.where),
+      // The same sentence of the same file is shown once: an answer that used two passages of one file named one sentence
+      // for both, and the row stood there twice (the real window, 21 Dec 2026).
+      const said = new Set();
+      const once = reading.sourcesOf(result).filter((one) => !said.has(`${one.where}\n${one.title}`) && said.add(`${one.where}\n${one.title}`));
+      const sources = once.slice(0, 4).map((one) => el("div", "ask-source", el("span", "ask-quote", `“${one.title}”`), el("span", "block-meta", one.where),
         one.open ? button("btn small", "Open", () => review().open(one.open), one.web ? "Open in your browser" : "Open the file in its own program") : null));
       return el("div", "ask-item", head, review().prose(result.text), ...sources);
     }
@@ -83,5 +94,5 @@ window.noir.asking = (() => {
     store.deleteTask(task.id);
   }
 
-  return { panel, SHOWN };
+  return { panel, answer, SHOWN };
 })();

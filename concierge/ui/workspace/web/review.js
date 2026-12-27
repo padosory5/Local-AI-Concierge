@@ -35,9 +35,14 @@ window.noir.review = (() => {
     // An address is something to press, opened by the app's side in the user's own browser:
     // it is never a link the window itself could follow.
     const address = (piece) => button("address", piece.text, () => open({ kind: "link", target: piece.link }), "Open in your browser");
-    const words = (line) => reading.inline(line).map((piece) => (piece.link ? address(piece) : piece.bold ? el("b", "", piece.text) : piece.text));
-    return el("div", "prose", ...reading.blocks(text).map((block) => {
+    // A formula is drawn by the maths library shipped beside the page, and shown as it was written where it can't be.
+    const { words: said, held } = reading.formulas(text);
+    const drawn = (part) => part.split(/\ue000(\d+)\ue001/).map((one, at) => (at % 2 ? window.noir.coursework.formula(held[one].text, held[one].block) : one)).filter((one) => one !== "");
+    const words = (line) => reading.inline(line).flatMap((piece) => (piece.link ? [address(piece)] : piece.code ? [el("code", "", piece.text)] : piece.bold ? [el("b", "", ...drawn(piece.text))] : drawn(piece.text)));
+    return el("div", "prose", ...reading.blocks(said).map((block) => {
       if (block.type === "ol" || block.type === "ul") return el(block.type, "", ...block.items.map((item) => el("li", "", ...words(item))));
+      if (block.type === "pre") return el("pre", "", block.text);
+      if (block.type === "table") return el("table", "", ...block.rows.map((row) => el("tr", "", ...row.map((cell) => el("td", "", ...words(cell))))));
       if (block.type === "h") return el(block.level <= 2 ? "h3" : "h4", "", ...words(block.text));
       return el("p", "", ...words(block.text));
     }));
@@ -128,7 +133,8 @@ window.noir.review = (() => {
     // Not keeping one is as much a choice, so Approve stays, without it.
     const api = store.api();
     const version = view.shown.artifact;
-    if (!(view.task.skill && view.task.skill.keeps === "file") || !api || !api.keep_result || !view.space) return null;
+    // A first draft of an assignment is one to keep as well: it is the file the user works on and hands in.
+    if (!((view.task.skill && view.task.skill.keeps === "file") || view.task.draft) || !api || !api.keep_result || !view.space) return null;
     if (version.kept) {
       const show = button("btn-link", "Open it", async () => { if (!(await api.open_file(version.kept.path))) toast("It isn't where it was written any more."); });
       return { line: el("p", "review-keep", `Kept as ${version.kept.path}`, show, askAbout(view, version.kept)), button: () => null };

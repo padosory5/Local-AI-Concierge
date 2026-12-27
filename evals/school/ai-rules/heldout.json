@@ -1,0 +1,468 @@
+{
+ "about": "Held-out made-up syllabus pages, written on 25 December 2026 by an agent that had not seen the code, the earlier cases or the design they will be tested with. Nothing here is from a real course. rule: the page's own sentences (list items and table cells as they stand) that together say what students may or may not do with AI. study: may a student use AI to understand the material. draft: may AI write text, answers or code that is handed in. Each is yes, no, ask (only with the instructor's permission first), varies (told on each assignment) or unsaid. say: students must say, cite or document that they used it.",
+ "cases": [
+  {
+   "id": "h01",
+   "course": "MATH 240",
+   "html": "<h2>MATH 240: Linear Algebra</h2>\n<p>Hi everyone, and welcome! I&rsquo;m Dana Whitlock and I&rsquo;ll be teaching both lecture sections this term.</p>\n<h3>How homework works</h3>\n<p>Homework is due Wednesdays at 11:59 pm, on paper scanned to PDF. There are ten sets and I drop your lowest one, no questions asked. Please talk to each other! Study groups are the best thing about this class, and I will happily book you a room. If you get stuck at midnight and the only one awake is a chatbot, go ahead and have it walk you through an idea or make you some practice problems. What I don&rsquo;t want is a chatbot&rsquo;s solution with your name on top. The homework you turn in has to be worked out and written up by you, not by AI. Honestly, the proofs those things write are often wrong in ways that are hard to see, and you&rsquo;ll lose points for them anyway.</p>\n<h3>Exams</h3>\n<p>Two midterms (20% each) and a final (35%). The remaining 25% is homework. You may bring one handwritten sheet of notes to each exam.</p>\n<h3>Late work</h3>\n<p>One set may be up to 48 hours late without penalty. After that, late sets are not graded, because solutions go up on Friday morning.</p>\n<h3>Office hours</h3>\n<p>Mondays 2&ndash;4 and Thursdays 10&ndash;11 in the math commons. Come even if you only half know what your question is.</p>",
+   "rule": [
+    "If you get stuck at midnight and the only one awake is a chatbot, go ahead and have it walk you through an idea or make you some practice problems.",
+    "What I don’t want is a chatbot’s solution with your name on top.",
+    "The homework you turn in has to be worked out and written up by you, not by AI."
+   ],
+   "study": "yes",
+   "draft": "no",
+   "say": false,
+   "why": "A chatbot may explain ideas and make practice problems, but the homework handed in must be the student's own."
+  },
+  {
+   "id": "h02",
+   "course": "CHEM 142",
+   "html": "<h2>CHEM 142 General Chemistry</h2>\n<p><strong>Instructor:</strong> Prof. L. Okafor&nbsp;&nbsp;|&nbsp;&nbsp;<strong>Lecture:</strong> MWF 9:30&ndash;10:20</p>\n<h3>Materials</h3>\n<ul>\n<li>Lab goggles that meet the Z87.1 standard</li>\n<li>A bound lab notebook with numbered pages</li>\n<li>A non-programmable scientific calculator</li>\n</ul>\n<h3>Calculator policy</h3>\n<p>Only non-programmable scientific calculators may be used on quizzes and exams. Graphing calculators, phones, smart watches and any device that can store text or connect to a network are not allowed in the exam room. You may use a spreadsheet for the calculations in your lab reports, but you must show one worked example of each type of calculation by hand. An answer with no work shown receives no credit, even when the number is correct.</p>\n<h3>Laboratory rules</h3>\n<ol>\n<li>Goggles stay on until the last person has cleaned up.</li>\n<li>No food, drink or open-toed shoes.</li>\n<li>Waste goes in the labeled containers, never down the sink.</li>\n</ol>\n<h3>Grading</h3>\n<table>\n<tr><th>Component</th><th>Weight</th></tr>\n<tr><td>Three midterm exams</td><td>45%</td></tr>\n<tr><td>Final exam</td><td>25%</td></tr>\n<tr><td>Laboratory</td><td>20%</td></tr>\n<tr><td>Online homework</td><td>10%</td></tr>\n</table>\n<p>Copying data from another group, or making up data you did not collect, is academic misconduct and will be reported. If you miss a lab, tell your TA within 24 hours to arrange a make-up session.</p>",
+   "rule": [],
+   "study": "unsaid",
+   "draft": "unsaid",
+   "say": false,
+   "why": "The page limits calculators, phones and spreadsheets and never speaks of AI."
+  },
+  {
+   "id": "h03",
+   "course": "ENGL 110",
+   "html": "<h2>English Composition: Course Policies</h2>\n<p>ENGL 110 is a course in the practice of writing. Over the term each student will complete four essays, each submitted first as a proposal, then as a draft for peer review, and finally as a revised essay with a reflective cover letter.</p>\n<h3>Attendance</h3>\n<p>This is a workshop course. More than four unexcused absences will lower the final grade by one third of a letter for each further absence.</p>\n<h3>Policy on Artificial Intelligence</h3>\n<p>The purpose of this course is to develop your own capacity to think in prose, and that capacity grows only through use. For this reason, the use of generative artificial intelligence is prohibited in ENGL 110 at every stage of the writing process. This prohibition includes brainstorming, outlining, summarizing assigned readings, drafting, revising, and correcting grammar. It applies equally to work that is graded and work that is not. The spelling checker built into your word processor is not affected by this policy. Students who are unsure how to begin an essay are warmly encouraged to visit the Writing Center, which offers appointments six days a week.</p>\n<h3>Grading</h3>\n<p>Essays 1 and 2 are worth 15% each; Essays 3 and 4 are worth 25% each. Participation, including peer review, accounts for the remaining 20%.</p>\n<h3>Late Essays</h3>\n<p>Essays lose one letter grade for each calendar day they are late. Extensions are granted when requested at least two days before the deadline.</p>\n<h3>Accommodations</h3>\n<p>Students with documented disabilities should contact the instructor during the first two weeks so that arrangements can be made.</p>",
+   "rule": [
+    "For this reason, the use of generative artificial intelligence is prohibited in ENGL 110 at every stage of the writing process.",
+    "This prohibition includes brainstorming, outlining, summarizing assigned readings, drafting, revising, and correcting grammar.",
+    "It applies equally to work that is graded and work that is not."
+   ],
+   "study": "no",
+   "draft": "no",
+   "say": false,
+   "why": "AI is prohibited at every stage, including summarizing the readings."
+  },
+  {
+   "id": "h04",
+   "course": "STAT 220",
+   "html": "<h2>STAT 220 &mdash; Principles of Statistics</h2>\n<p><strong>Where and when</strong></p>\n<p>Lectures Tuesday and Thursday, 1:30&ndash;2:50. Quiz section Friday with your TA. Bring a laptop with R and RStudio installed to every quiz section.</p>\n<p><strong>What you will be graded on</strong></p>\n<ul>\n<li>Weekly problem sets, 25%</li>\n<li>Two data projects, 30%</li>\n<li>Midterm, 20%</li>\n<li>Final, 25%</li>\n</ul>\n<p><strong>Generative AI</strong></p>\n<p>There is no single AI rule for this course, because the assignments are teaching different things. The first page of every problem set and project states whether AI tools may be used on it, and for which parts. Read that box before you start, since it changes from week to week. When you are only reviewing lecture material for yourself, you are free to use these tools as you like. If a box is missing or unclear, post on the discussion board and I will fix it for everybody.</p>\n<p><strong>Working together</strong></p>\n<p>You may discuss problem sets with classmates. Write up your own answers and list the people you worked with at the top.</p>\n<p><strong>Late policy</strong></p>\n<p>You have five late days for the term, and may use up to two on any one assignment. They cannot be used on the final project. No reason is needed; just write the number of late days used on the first page.</p>\n<p><strong>Regrades</strong></p>\n<p>Regrade requests are open for one week after work is returned.</p>",
+   "rule": [
+    "There is no single AI rule for this course, because the assignments are teaching different things.",
+    "The first page of every problem set and project states whether AI tools may be used on it, and for which parts.",
+    "When you are only reviewing lecture material for yourself, you are free to use these tools as you like."
+   ],
+   "study": "yes",
+   "draft": "varies",
+   "say": false,
+   "why": "Each problem set and project says on its first page whether AI may be used; reviewing with it is free."
+  },
+  {
+   "id": "h05",
+   "course": "BIO 201",
+   "html": "<h2>BIO 201: Foundations of Cell Biology</h2>\n<h3>Course goals</h3>\n<p>By the end of this course you will be able to explain how cells obtain energy, how genetic information is copied and expressed, and how biologists design experiments to find these things out.</p>\n<h3>Assessment</h3>\n<table>\n<tbody>\n<tr><td>Midterm examinations (2)</td><td>40%</td></tr>\n<tr><td>Final examination</td><td>25%</td></tr>\n<tr><td>Laboratory reports (4)</td><td>25%</td></tr>\n<tr><td>Pre-lecture quizzes</td><td>10%</td></tr>\n</tbody>\n</table>\n<h3>Use of Generative AI Tools</h3>\n<p>Generative AI tools may be used in this course as a study aid, for example to clarify terminology, to quiz yourself, or to obtain an alternative explanation of a pathway. Text, figures or data interpretations produced by a generative AI tool may not appear in any laboratory report or written answer submitted for credit. A student who has used such a tool while preparing for an assignment must state this in the acknowledgments line of the report, naming the tool and the purpose. Be aware that these systems regularly invent references and confuse gene names.</p>\n<h3>Laboratory</h3>\n<p>Attendance in lab is required. Lab coats and closed shoes must be worn. Reports are due one week after the experiment, at the start of the next lab. Late reports lose 10% per day.</p>\n<h3>Getting help</h3>\n<p>Office hours are Tuesday 3:00&ndash;4:30 in the Biology Annex. The Biology Study Center is staffed by peer tutors on weekday evenings.</p>",
+   "rule": [
+    "Generative AI tools may be used in this course as a study aid, for example to clarify terminology, to quiz yourself, or to obtain an alternative explanation of a pathway.",
+    "Text, figures or data interpretations produced by a generative AI tool may not appear in any laboratory report or written answer submitted for credit.",
+    "A student who has used such a tool while preparing for an assignment must state this in the acknowledgments line of the report, naming the tool and the purpose."
+   ],
+   "study": "yes",
+   "draft": "no",
+   "say": true,
+   "why": "AI is a study aid only, nothing it writes may be submitted, and its use must be acknowledged."
+  },
+  {
+   "id": "h06",
+   "course": "MATH 240",
+   "html": "<div class=\"syllabus\">\n<h2>MATH 240 Syllabus</h2>\n<p>Course supervisor: Dr. Priya Ramanathan<br>Your AI (Associate Instructor): Jordan Pell, jpell@example.edu</p>\n<h3>Who does what</h3>\n<p>The course supervisor gives the lectures and writes the exams. Each discussion section is led by an AI, who also grades your quizzes and homework. Questions about a homework score should go to your AI first. If you and your AI cannot agree, bring the paper to the course supervisor within one week.</p>\n<h3>Discussion sections</h3>\n<p>Discussion meets on Thursdays. Your AI will answer questions about the homework for the first twenty minutes, and a short quiz follows. You must attend the section you are registered for. You may use your AI&rsquo;s office hours even if you are in a different section, and AI office hours are posted on the door of the Mathematics Help Room.</p>\n<h3>Homework</h3>\n<p>Homework is collected in discussion each week. Show all your work. You are encouraged to work with other students, but the paper you hand in must be your own write-up. Identical papers will both receive a zero.</p>\n<h3>Grades</h3>\n<ul>\n<li>Homework: 15%</li>\n<li>Quizzes: 15%</li>\n<li>Three exams: 45%</li>\n<li>Final: 25%</li>\n</ul>\n<p>The two lowest quiz scores are dropped. There are no make-up quizzes for any reason. For a missed exam, contact the course supervisor, not your AI, before the exam begins.</p>\n</div>",
+   "rule": [],
+   "study": "unsaid",
+   "draft": "unsaid",
+   "say": false,
+   "why": "AI here means Associate Instructor, a person, and there is no rule on AI tools."
+  },
+  {
+   "id": "h07",
+   "course": "URBS 205",
+   "html": "<h2>URBS 205 | Introduction to Urban Planning</h2>\n<p>Cities are arguments about how to live together. This course looks at who gets to make those arguments, with field visits to three neighborhoods.</p>\n<h3>Assignments</h3>\n<p>You will write three planning memos of two pages each, one site observation, and a neighborhood plan with a partner. Memos should be written for a busy council member: short sentences, one map, a clear recommendation. You are welcome to use generative AI for any part of the memos and the plan, including the writing. Professional planners already do, and I would rather you learn to do it well.</p>\n<h3>Grading</h3>\n<p>Memos 45%, site observation 15%, neighborhood plan 30%, participation 10%.</p>\n<h3>Field visits</h3>\n<p>Wear comfortable shoes and bring your transit card. If you cannot join a visit, an alternative self-guided route is posted a week before. Please don&rsquo;t photograph people without asking.</p>\n<h3>Deadlines</h3>\n<p>Memos are due Sundays at 8 pm. A memo may be revised once, within ten days of getting it back.</p>\n<h3>Sources and credit</h3>\n<p>Planning documents borrow from each other all the time, but they say so. Cite every source, including census tables and city websites, in whatever style you know best. If any AI tool contributed to your work, add a note at the end naming the tool, what you asked it for, and what you kept. You are responsible for every fact in the memo no matter where it came from. Uncredited copying from a source is plagiarism and is handled by the Office of Student Conduct.</p>",
+   "rule": [
+    "You are welcome to use generative AI for any part of the memos and the plan, including the writing.",
+    "If any AI tool contributed to your work, add a note at the end naming the tool, what you asked it for, and what you kept."
+   ],
+   "study": "unsaid",
+   "draft": "yes",
+   "say": true,
+   "why": "AI may write any part of the memos and plan as long as a note at the end says so."
+  },
+  {
+   "id": "h08",
+   "course": "ENGL 110",
+   "html": "<h2>ENGL 110, Section C</h2>\n<p>Theme: Food, Memory, and Place</p>\n<h4>What to buy</h4>\n<p>Nothing. All readings are linked from the weekly modules. Please print them; we mark up paper in this class.</p>\n<h4>What to write</h4>\n<ul>\n<li>A 3-page personal essay about a meal</li>\n<li>A 5-page essay on one of our readings</li>\n<li>A 7-page researched essay</li>\n<li>Short weekly responses (ungraded, but counted)</li>\n</ul>\n<h4>About ChatGPT, Claude, Gemini and the rest</h4>\n<p>You can ask ChatGPT, Claude, Gemini or anything like them to help you understand a reading, look up a term, or talk through what an author might be doing. You can&rsquo;t ask them to write for you. Every sentence in your essays and weekly responses needs to have been written by you. That goes for introductions, transitions and &ldquo;just polishing&rdquo; too. I read your in-class writing every week, so I get to know your voice pretty fast.</p>\n<h4>Conferences</h4>\n<p>I&rsquo;ll meet with each of you one on one twice this term, in Weeks 4 and 8. A missed conference counts as an absence.</p>\n<h4>How grades work</h4>\n<p>We use a grading contract. If you attend, turn in all the work on time, and revise in response to comments, you&rsquo;ll earn at least a B. The contract is posted separately, and we will go over it together on the second day and change it if we need to.</p>",
+   "rule": [
+    "You can ask ChatGPT, Claude, Gemini or anything like them to help you understand a reading, look up a term, or talk through what an author might be doing.",
+    "You can’t ask them to write for you.",
+    "Every sentence in your essays and weekly responses needs to have been written by you.",
+    "That goes for introductions, transitions and “just polishing” too."
+   ],
+   "study": "yes",
+   "draft": "no",
+   "say": false,
+   "why": "Chatbots may help with understanding a reading but may not write any sentence of the work."
+  },
+  {
+   "id": "h09",
+   "course": "PHYS 151",
+   "html": "<h2>PHYS 151 General Physics: Mechanics</h2>\n<p>Lecture MWF 11:00, Lab once a week as registered. Textbook: any recent edition of a calculus-based introductory physics text.</p>\n<h3>Grading</h3>\n<table>\n<tr><td>Labs</td><td>20%</td></tr>\n<tr><td>Homework</td><td>15%</td></tr>\n<tr><td>Midterms (2)</td><td>35%</td></tr>\n<tr><td>Final</td><td>30%</td></tr>\n</table>\n<h3>Homework</h3>\n<p>Homework is submitted online by 5 pm on Fridays. You get four attempts at each part. The system closes on time and cannot be reopened, so do not leave it to the last hour. Your two lowest scores are dropped.</p>\n<h3>Academic honesty</h3>\n<p>You are expected to follow the university&rsquo;s code of conduct. Lab partners share data but write separate reports. Looking at another student&rsquo;s exam, using notes that were not permitted, or having someone else take an exam for you will result in a failing grade for the course. Old lab reports from friends or fraternity files may not be consulted. AI tools may not be used to produce any part of a lab report or homework solution unless I have given you permission in writing beforehand. To ask, send me an email saying which assignment and what you want to use the tool for. Requests sent after the due date will be refused.</p>\n<h3>Lab safety</h3>\n<p>Never leave a running motor or a heated element unattended. Tie back long hair near rotating equipment. Report breakages at once; nobody is charged for honest accidents.</p>",
+   "rule": [
+    "AI tools may not be used to produce any part of a lab report or homework solution unless I have given you permission in writing beforehand.",
+    "To ask, send me an email saying which assignment and what you want to use the tool for."
+   ],
+   "study": "unsaid",
+   "draft": "ask",
+   "say": false,
+   "why": "AI may produce part of the work only with the instructor's written permission beforehand."
+  },
+  {
+   "id": "h10",
+   "course": "PHIL 101",
+   "html": "<h2>PHIL 101. Introduction to Philosophy.</h2>\n<p>Prof. Aldous Finch. Tuesdays and Thursdays, 2:30.</p>\n<h3>Rules of the house</h3>\n<p>Come to class. Do the reading before, not after. Bring the book. No laptops. No phones. No AI. No eating anything louder than a banana.</p>\n<h3>The reading</h3>\n<p>We read short texts slowly. Most weeks it is under twenty pages, and you should plan to read those pages twice. Plato, Descartes, Hume, Anscombe, and a few living philosophers who will probably answer your emails if you write politely.</p>\n<h3>The writing</h3>\n<p>Two papers, five pages each. In a paper you should set out one argument from the reading as strongly as you can, and then say one thing about it that you believe. That is all. It is much harder than it sounds.</p>\n<h3>The exams</h3>\n<p>A midterm and a final, both in blue books, both essays. I give out six questions a week ahead and three of them appear on the day.</p>\n<h3>The arithmetic</h3>\n<ul>\n<li>Papers: 25% each</li>\n<li>Midterm: 20%</li>\n<li>Final: 30%</li>\n</ul>\n<h3>If life happens</h3>\n<p>Tell me early and I will be kind. Tell me late and I will be fair.</p>",
+   "rule": [
+    "No AI."
+   ],
+   "study": "no",
+   "draft": "no",
+   "say": false,
+   "why": "A flat ban with no exception."
+  },
+  {
+   "id": "h11",
+   "course": "CIVE 310",
+   "html": "<h2>CIVE 310 Structural Analysis I</h2>\n<p>This course covers the analysis of statically determinate and indeterminate trusses, beams and frames. Prerequisite: a grade of C or better in Mechanics of Materials.</p>\n<h3>Course policies at a glance</h3>\n<table border=\"1\">\n<thead><tr><th>Topic</th><th>Policy</th></tr></thead>\n<tbody>\n<tr><td>Homework format</td><td>One problem per page on engineering paper. Include a free-body diagram for every problem. Box final answers with units.</td></tr>\n<tr><td>Late homework</td><td>Accepted up to 24 hours late for 70% credit. Not accepted after that.</td></tr>\n<tr><td>Collaboration</td><td>Discuss methods freely. Do not share written solutions.</td></tr>\n<tr><td>AI assistants</td><td>Fine for asking questions about concepts and checking your understanding. Solutions, calculations and report text you submit must not be generated by an AI assistant.</td></tr>\n<tr><td>Exams</td><td>Closed book. One reference sheet, both sides. Approved FE exam calculators only.</td></tr>\n<tr><td>Regrades</td><td>Submit in writing within seven days with a short explanation.</td></tr>\n</tbody>\n</table>\n<h3>Grade breakdown</h3>\n<p>Homework 20%, design project 20%, two midterms 30%, final exam 30%.</p>\n<h3>Design project</h3>\n<p>Teams of three will analyze a pedestrian bridge under dead, live and wind loads and present the results in a ten-page report. Each member signs the title page to certify their contribution. Teams will be assigned in the third week.</p>\n<p><em>Office hours:</em> Monday and Wednesday after class, or by appointment. The teaching assistant holds a problem session each Tuesday evening.</p>",
+   "rule": [
+    "Fine for asking questions about concepts and checking your understanding.",
+    "Solutions, calculations and report text you submit must not be generated by an AI assistant."
+   ],
+   "study": "yes",
+   "draft": "no",
+   "say": false,
+   "why": "A table row allows AI assistants for concepts and forbids submitted work generated by one."
+  },
+  {
+   "id": "h12",
+   "course": "ELEC 110",
+   "html": "<h2>ELEC 110: Intro to Electrical Engineering</h2>\n<p>Build things, measure things, figure out why the two don&rsquo;t match.</p>\n<h3>Kits</h3>\n<p>You need the parts kit from the stockroom ($35). It has a breadboard, a microcontroller board, sensors, and more resistors than you&rsquo;ll ever use. Keep the box; you&rsquo;ll want it.</p>\n<h3>Labs</h3>\n<p>Eight labs, done in pairs. Your grade is a live demo plus a one-page write-up. I grade whether the circuit works and whether you can explain it when I start pulling wires out.</p>\n<h3>Can I use ChatGPT / Copilot / whatever?</h3>\n<p>Yes. Use ChatGPT, Copilot or any other tool you like for the code, the write-ups, the studying, all of it. You don&rsquo;t need to tell me and you don&rsquo;t need to cite it. The demo is where I find out what you know, and no chatbot is going to be standing next to you for that part.</p>\n<h3>Grading</h3>\n<ul>\n<li>Lab demos: 50%</li>\n<li>Write-ups: 10%</li>\n<li>Final project: 30%</li>\n<li>Showing up and helping people: 10%</li>\n</ul>\n<h3>Lab hours</h3>\n<p>The lab is open until 10 pm on weekdays with card access. Don&rsquo;t work alone on anything plugged into the wall. Clean your bench. If something smells like it&rsquo;s burning, it is; cut the power first and ask questions later.</p>\n<h3>Late demos</h3>\n<p>Each pair gets one free one-week extension. After that it&rsquo;s 20% off per week.</p>",
+   "rule": [
+    "Use ChatGPT, Copilot or any other tool you like for the code, the write-ups, the studying, all of it.",
+    "You don’t need to tell me and you don’t need to cite it."
+   ],
+   "study": "yes",
+   "draft": "yes",
+   "say": false,
+   "why": "Any tool may be used for code, write-ups and studying, with nothing to declare."
+  },
+  {
+   "id": "h13",
+   "course": "STAT 220",
+   "html": "<h2>STAT 220: Statistical Machine Learning</h2>\n<p>Machine learning and artificial intelligence are built on statistical ideas that are older than most computers. In this course we take those ideas apart. We begin with linear regression, move through classification, resampling and tree-based methods, and end with neural networks and a look at how large language models such as ChatGPT are trained.</p>\n<h3>Learning objectives</h3>\n<ul>\n<li>Fit, tune and compare predictive models in Python</li>\n<li>Explain the bias&ndash;variance trade-off to a non-specialist</li>\n<li>Judge when an AI system&rsquo;s reported accuracy is misleading</li>\n<li>Discuss fairness and privacy in automated decisions</li>\n</ul>\n<h3>Schedule</h3>\n<table>\n<tr><th>Weeks</th><th>Topic</th></tr>\n<tr><td>1&ndash;3</td><td>Regression and classification</td></tr>\n<tr><td>4&ndash;5</td><td>Cross-validation and the bootstrap</td></tr>\n<tr><td>6&ndash;7</td><td>Trees, forests and boosting</td></tr>\n<tr><td>8&ndash;10</td><td>Neural networks and generative AI</td></tr>\n</table>\n<h3>Coursework</h3>\n<p>There are six problem sets (40%), a midterm (25%) and a final project (35%). In the project you will train a model of your choice on a public data set and write a six-page report. Problem sets may be done in pairs; submit one notebook with both names. Notebooks must run from top to bottom without errors.</p>\n<h3>Late work</h3>\n<p>Problem sets lose 10% per day for up to three days. The project cannot be late.</p>\n<h3>Computing</h3>\n<p>A laptop is enough for every problem set. For the project, you may request time on the department&rsquo;s GPU server through the form linked in Week 8.</p>",
+   "rule": [],
+   "study": "unsaid",
+   "draft": "unsaid",
+   "say": false,
+   "why": "AI is the subject of the course, and nothing says whether students may use it in their work."
+  },
+  {
+   "id": "h14",
+   "course": "PHIL 101",
+   "html": "<h2>PHIL 101 철학 입문 (한국어 분반)</h2>\n<p><strong>담당 교수:</strong> 서윤재&nbsp;&nbsp;<strong>강의 시간:</strong> 화·목 오후 1시 30분</p>\n<h3>수업 소개</h3>\n<p>이 수업은 철학의 오래된 물음들을 함께 읽고 토론하는 입문 과목입니다. 우리는 무엇을 알 수 있는가, 어떻게 살아야 하는가, 나는 누구인가라는 세 가지 물음을 중심으로 플라톤, 데카르트, 흄, 칸트의 글을 읽습니다. 매주 스무 쪽 정도의 글을 읽게 되며, 수업에 오기 전에 반드시 한 번 이상 읽어 와야 합니다.</p>\n<h3>평가 방법</h3>\n<ul>\n<li>에세이 두 편: 40%</li>\n<li>중간고사: 20%</li>\n<li>기말고사: 25%</li>\n<li>출석과 토론 참여: 15%</li>\n</ul>\n<h3>생성형 AI 사용에 대하여</h3>\n<p>읽기 자료가 어려울 때 챗GPT 같은 생성형 AI에게 설명을 부탁하거나 개념을 정리하는 데 쓰는 것은 괜찮습니다. 그러나 에세이와 주간 답안의 문장은 모두 본인이 직접 써야 하며, AI가 작성한 글을 제출해서는 안 됩니다. 서툰 문장이라도 스스로 쓴 글이 이 수업에서는 훨씬 더 가치가 있습니다. 글쓰기가 막막한 학생은 언제든지 면담 시간에 찾아와 주세요.</p>\n<h3>지각 제출</h3>\n<p>에세이는 마감일이 지나면 하루에 5점씩 감점되며, 일주일이 지나면 받지 않습니다. 병이나 가족의 일처럼 부득이한 사정이 있을 때에는 마감 전에 이메일로 미리 알려 주시기 바랍니다.</p>\n<h3>학문적 정직성</h3>\n<p>다른 사람의 글이나 생각을 가져올 때에는 반드시 출처를 밝혀야 합니다. 출처를 밝히지 않은 인용은 표절로 처리되며 학교 규정에 따라 보고됩니다. 인용 방법을 잘 모르겠다면 첫 번째 에세이를 내기 전에 수업 자료실에 올려 둔 인용 안내문을 먼저 읽어 보세요.</p>\n<h3>면담 시간</h3>\n<p>수요일 오후 2시부터 4시까지 연구실에서 만날 수 있습니다. 그 시간에 올 수 없는 학생은 이메일로 약속을 잡아 주세요.</p>",
+   "rule": [
+    "읽기 자료가 어려울 때 챗GPT 같은 생성형 AI에게 설명을 부탁하거나 개념을 정리하는 데 쓰는 것은 괜찮습니다.",
+    "그러나 에세이와 주간 답안의 문장은 모두 본인이 직접 써야 하며, AI가 작성한 글을 제출해서는 안 됩니다."
+   ],
+   "study": "yes",
+   "draft": "no",
+   "say": false,
+   "why": "AI may explain the readings, but AI-written text may not be submitted."
+  },
+  {
+   "id": "h15",
+   "course": "CHEM 142",
+   "html": "<h2>CHEM 142: General Chemistry I</h2>\n<p>Welcome to CHEM 142. Please read this syllabus carefully, since most questions about the course are answered here.</p>\n<h3>Assessment</h3>\n<p>Your grade is based on 1000 points: three midterms (150 points each), a cumulative final (250 points), laboratory work (200 points) and homework (100 points). There is no curve. Historically about a third of the class earns a grade in the 3.5&ndash;4.0 range.</p>\n<h3>Laboratory</h3>\n<p>You must complete all eight experiments to pass the course. Arrive on time; the safety briefing takes place in the first five minutes, and students who miss it cannot work that day. Goggles are required at all times.</p>\n<h3>Academic integrity</h3>\n<p>Science depends on people reporting what they actually did. Record data directly in your notebook, in ink, as you take it. Never erase or remove a page. You and your partner will have the same data, but your calculations, graphs and discussion must be your own. Copying from a report written in an earlier term is misconduct, and so is letting someone copy yours. The same is true of having an AI program write your discussion section or work your homework problems for you. Using one to help you make sense of a concept from lecture is not misconduct, although your TA will usually do it better. Suspected violations are referred to the college, and a first offense normally results in a zero on the assignment. If you are ever unsure whether something is acceptable, ask before you turn it in.</p>\n<h3>Homework</h3>\n<p>Online homework closes at 11:00 pm every Tuesday. No extensions are given, but the lowest two scores are dropped.</p>",
+   "rule": [
+    "The same is true of having an AI program write your discussion section or work your homework problems for you.",
+    "Using one to help you make sense of a concept from lecture is not misconduct, although your TA will usually do it better."
+   ],
+   "study": "yes",
+   "draft": "no",
+   "say": false,
+   "why": "Having AI write a discussion or work the homework is misconduct; using it to understand a concept is not."
+  },
+  {
+   "id": "h16",
+   "course": "ELEC 110",
+   "html": "<h2>ELEC 110 Laboratory and Course Rules</h2>\n<p>These rules apply to all sections. By staying enrolled you agree to follow them.</p>\n<ol>\n<li>Safety glasses are worn whenever a soldering iron is on.</li>\n<li>Check the polarity of every electrolytic capacitor before you apply power.</li>\n<li>Your lab notebook is a legal-style record. Write in pen, date every page, and have your TA sign it before you leave.</li>\n<li>Pre-lab calculations are due at the door. Without them you may not begin the experiment.</li>\n<li>Text generators, chatbots and automatic code writers of any kind are banned from this course. You may not use them for pre-labs, code, reports or exam preparation.</li>\n<li>Each student wires their own circuit. Your partner may point but may not touch.</li>\n<li>Return all parts to the correct drawer. A bench left untidy costs both partners two points.</li>\n</ol>\n<h3>Grading</h3>\n<p>Pre-labs count for 15%, lab performance 35%, two practical exams 40%, and the notebook 10%. A practical exam is taken alone at the bench: you are handed a schematic, a bag of parts and fifty minutes.</p>\n<h3>Missed labs</h3>\n<p>One make-up session is held in the last week of the term. It covers one missed lab only. If you know in advance that you will miss a session because of a university event, tell your TA at least a week ahead.</p>\n<h3>Contact</h3>\n<p>Questions about grades go to your section TA. Questions about everything else go to the course email address, which three of us read.</p>",
+   "rule": [
+    "Text generators, chatbots and automatic code writers of any kind are banned from this course.",
+    "You may not use them for pre-labs, code, reports or exam preparation."
+   ],
+   "study": "no",
+   "draft": "no",
+   "say": false,
+   "why": "Chatbots and code writers are banned from the course, exam preparation included."
+  },
+  {
+   "id": "h17",
+   "course": "URBS 205",
+   "html": "<h2>URBS 205: Cities and Public Space</h2>\n<p>Instructor: Marisol Etxeberria<br>Seminar: Wednesdays, 3:30&ndash;6:20</p>\n<h3>Description</h3>\n<p>Who is a public square for? This seminar studies streets, parks and plazas as places where a city shows whom it expects. Students carry out weekly observations of one public space and build toward a final case study.</p>\n<h3>Requirements</h3>\n<ul>\n<li>Observation journal, ten entries (30%)</li>\n<li>Discussion leadership, once per term (15%)</li>\n<li>Case study, 12&ndash;15 pages (40%)</li>\n<li>Seminar participation (15%)</li>\n</ul>\n<h3>Use of generative AI</h3>\n<p>Students who wish to use generative AI in preparing any written work for this seminar must request the instructor&rsquo;s approval before doing so. A request should be one paragraph explaining what the tool would do and why it serves the assignment. Approval is given for one assignment at a time. Work prepared with approved use must include a statement describing how the tool was used.</p>\n<h3>Observation ethics</h3>\n<p>You will be watching real people. Do not record names, faces or conversations. If somebody asks what you are doing, tell them.</p>\n<h3>Deadlines</h3>\n<p>Journal entries are due before seminar each week and are not accepted late, because we use them in class. The case study may be up to three days late with a reduction of one third of a grade per day.</p>\n<h3>Accessibility</h3>\n<p>If the field sites present a barrier for you, please speak with me in the first week and we will choose a different site together.</p>",
+   "rule": [
+    "Students who wish to use generative AI in preparing any written work for this seminar must request the instructor’s approval before doing so.",
+    "Approval is given for one assignment at a time.",
+    "Work prepared with approved use must include a statement describing how the tool was used."
+   ],
+   "study": "unsaid",
+   "draft": "ask",
+   "say": true,
+   "why": "AI in written work needs the instructor's approval first and then a statement of how it was used."
+  },
+  {
+   "id": "h18",
+   "course": "ENGL 110",
+   "html": "<h2>ENGL 110: Writing About Technology</h2>\n<p><strong>Section theme:</strong> Thinking Machines, 1840 to the Present</p>\n<p>In this section we practice college writing by reading and arguing about the history of computing. We start with Ada Lovelace&rsquo;s notes, spend two weeks with Alan Turing, read a printed transcript of ELIZA, the first famous chatbot, and finish with recent journalism on artificial intelligence and the future of work.</p>\n<h3>Major assignments</h3>\n<table>\n<tr><th>Assignment</th><th>Length</th><th>Weight</th></tr>\n<tr><td>Rhetorical analysis of Turing&rsquo;s 1950 essay</td><td>4 pages</td><td>20%</td></tr>\n<tr><td>Archive paper on one early computer</td><td>5 pages</td><td>25%</td></tr>\n<tr><td>Researched argument: what should AI not be asked to do in public life?</td><td>8 pages</td><td>35%</td></tr>\n<tr><td>Homework and peer review</td><td>&nbsp;</td><td>20%</td></tr>\n</table>\n<h3>Drafts</h3>\n<p>Every major assignment goes through a full draft. Bring two printed copies on workshop days. Students who come without a draft will be marked absent.</p>\n<h3>Sources</h3>\n<p>Use MLA style. At least three of the sources for the researched argument must be scholarly, and at least one must be a primary source from before 1980. A librarian will visit in Week 5 to show us the computing history collection.</p>\n<h3>Late work</h3>\n<p>You have one &ldquo;grace weekend&rdquo; that moves a Friday deadline to Monday. After it is used, late papers lose half a grade a day.</p>\n<h3>Plagiarism</h3>\n<p>Presenting another writer&rsquo;s words or ideas as your own is plagiarism. When in doubt, cite.</p>",
+   "rule": [],
+   "study": "unsaid",
+   "draft": "unsaid",
+   "say": false,
+   "why": "AI is what the class reads and writes about, and no sentence says whether students may use it."
+  },
+  {
+   "id": "h19",
+   "course": "PHYS 151",
+   "html": "<h2>Physics 151 Syllabus</h2>\n<p><strong>Homework</strong></p>\n<p>Problem sets are posted on Mondays and due the following Monday in the wooden box outside the lecture hall. Each set has six problems; two, chosen after the deadline, are graded in detail and the others for completeness. Start early. If a problem will not budge after half an hour, go to the Physics Study Center, ask a classmate, or ask an AI chatbot to explain the principle involved. Then put all of that away and write the solution yourself.</p>\n<p><strong>Labs</strong></p>\n<p>Labs begin in the second week. Read the handout beforehand, because the TA will start with a short oral question. Data sheets are signed before you leave.</p>\n<p><strong>Exams</strong></p>\n<p>There are three evening exams, on the dates printed on the course calendar, and no final. Conflicts must be reported by the end of the second week. A formula sheet is provided.</p>\n<p><strong>Weights</strong></p>\n<p>Exams 60%, homework 20%, labs 20%.</p>\n<p><strong>Grading disputes</strong></p>\n<p>Return the exam with a note stapled to the front. The whole exam may be regraded, so your score can go up or down.</p>\n<p><strong>Honesty</strong></p>\n<p>I take cheating seriously because it is unfair to the people sitting next to you. Copied solutions, whether from the web, a solution manual or a friend, get a zero for everyone involved. Solutions or lab reports written by AI count as copied. If you panic and do something foolish, come and tell me before I find it; that conversation goes much better.</p>",
+   "rule": [
+    "If a problem will not budge after half an hour, go to the Physics Study Center, ask a classmate, or ask an AI chatbot to explain the principle involved.",
+    "Then put all of that away and write the solution yourself.",
+    "Solutions or lab reports written by AI count as copied."
+   ],
+   "study": "yes",
+   "draft": "no",
+   "say": false,
+   "why": "A chatbot may explain a principle, but AI-written solutions or reports count as copied."
+  },
+  {
+   "id": "h20",
+   "course": "ENGL 110",
+   "html": "<div>\n<h2>ENGL 110: First-Year Writing</h2>\n<p>Welcome! This page has the policies; the calendar is on its own page.</p>\n</div>\n<div>\n<h3>Red, yellow, green</h3>\n<p>Look at the top right corner of each assignment sheet. <strong>Green</strong> means you may use AI writing tools freely on that assignment. <strong>Yellow</strong> means you may use them for the steps listed on the sheet and nothing else. <strong>Red</strong> means no AI at all for that assignment. The colors are there on purpose: sometimes the point is to compare your writing with a machine&rsquo;s, and sometimes the point is to hear only you. If you can&rsquo;t find a color, ask in class.</p>\n</div>\n<div>\n<h3>Participation</h3>\n<p>Talking is one way to participate. Listening well, taking notes for a classmate who is out sick, and giving careful peer feedback are others. You will set your own participation goal in the first week and assess it at the end.</p>\n</div>\n<div>\n<h3>Portfolio</h3>\n<p>Your final grade comes mostly from a portfolio (70%) in which you revise your three best pieces and write a letter introducing them. The other 30% is for completing the weekly work on time.</p>\n</div>\n<div>\n<h3>Late work</h3>\n<p>Weekly work can be turned in up to one week late for half credit. The portfolio is due on the Tuesday of finals week and can&rsquo;t be late, since grades are due soon after.</p>\n</div>\n<div>\n<h3>Names and pronouns</h3>\n<p>Tell me what you&rsquo;d like to be called. If I get it wrong, please correct me.</p>\n</div>",
+   "rule": [
+    "Green means you may use AI writing tools freely on that assignment.",
+    "Yellow means you may use them for the steps listed on the sheet and nothing else.",
+    "Red means no AI at all for that assignment."
+   ],
+   "study": "unsaid",
+   "draft": "varies",
+   "say": false,
+   "why": "A color on each assignment sheet says whether AI may be used on it."
+  },
+  {
+   "id": "h21",
+   "course": "STAT 220",
+   "html": "<h2>STAT 220 Applied Regression</h2>\n<h3>Overview</h3>\n<p>We fit models to messy data and argue about what they mean. The course assumes one earlier statistics class and some experience with R, though the first two weeks include a review for anyone who is rusty.</p>\n<h3>Assignments and weights</h3>\n<ol>\n<li>Five analysis reports (50%)</li>\n<li>One in-class midterm (20%)</li>\n<li>Group consulting project for a campus office (30%)</li>\n</ol>\n<h3>AI-assisted work</h3>\n<p>AI tools are permitted in this course for studying, for writing code, and for drafting the text of analysis reports. Permission comes with a condition: every report must end with an &ldquo;AI use&rdquo; section that lists each tool, the prompts that mattered, and the parts of the report that came from it. If you used none, write &ldquo;none&rdquo;. A report with undisclosed AI content will be returned ungraded. You must be able to explain any line of code you submit, and I will ask.</p>\n<h3>Consulting project</h3>\n<p>Groups of four are formed in Week 3. The client meets you twice. Client data stays on university computers and may not be emailed or posted anywhere.</p>\n<h3>Late reports</h3>\n<p>Reports are due Thursdays at noon. You may hand in one report up to a week late. Beyond that, late reports receive comments but no points.</p>\n<h3>Help</h3>\n<p>Office hours are on Monday and Wednesday afternoons in the Statistics Lounge. The TA runs an R clinic on Tuesday evenings; bring your error messages.</p>",
+   "rule": [
+    "AI tools are permitted in this course for studying, for writing code, and for drafting the text of analysis reports.",
+    "Permission comes with a condition: every report must end with an “AI use” section that lists each tool, the prompts that mattered, and the parts of the report that came from it.",
+    "If you used none, write “none”."
+   ],
+   "study": "yes",
+   "draft": "yes",
+   "say": true,
+   "why": "AI may write code and report text if an AI use section lists the tools and what came from them."
+  },
+  {
+   "id": "h22",
+   "course": "MATH 240",
+   "html": "<h2>MATH 240 Differential Equations: Course Information</h2>\n<table>\n<tbody>\n<tr><td><strong>Instructor</strong></td><td>Dr. Henrik Solberg, office hours Tue 1&ndash;3 and Fri 9&ndash;10</td></tr>\n<tr><td><strong>Text</strong></td><td>Department course notes, free as a PDF, or $18 printed at the copy center</td></tr>\n<tr><td><strong>Prerequisite</strong></td><td>Calculus II with a grade of 2.0 or higher</td></tr>\n<tr><td><strong>Homework</strong></td><td>Weekly, handwritten, stapled. Write the names of any classmates you worked with on the first page.</td></tr>\n<tr><td><strong>Quizzes</strong></td><td>Ten minutes, every other Thursday, no make-ups. The lowest one is dropped.</td></tr>\n<tr><td><strong>Exams</strong></td><td>Midterm in Week 6, final as scheduled by the registrar. No notes and no calculators.</td></tr>\n<tr><td><strong>Artificial intelligence</strong></td><td>Not permitted for any purpose connected with this course, including homework, checking answers, and studying for exams.</td></tr>\n<tr><td><strong>Grading</strong></td><td>Homework 20%, quizzes 15%, midterm 25%, final 40%</td></tr>\n</tbody>\n</table>\n<h3>Advice</h3>\n<p>Differential equations rewards steady practice. Plan on eight hours a week outside class. Read the section before lecture, even if you do not follow all of it, and try the odd-numbered exercises, whose answers are in the back of the notes. Students who fall behind usually do so in Week 4, when second-order equations arrive.</p>\n<h3>Late homework</h3>\n<p>Not accepted. Two homework scores are dropped to cover illness, travel and bad weeks. If something larger is happening in your life, please talk to me or to your adviser as soon as you can.</p>",
+   "rule": [
+    "Not permitted for any purpose connected with this course, including homework, checking answers, and studying for exams."
+   ],
+   "study": "no",
+   "draft": "no",
+   "say": false,
+   "why": "The row for artificial intelligence forbids it for any purpose, studying included."
+  },
+  {
+   "id": "h23",
+   "course": "CIVE 310",
+   "html": "<h2>CIVE 310 &ndash; Structural Analysis</h2>\n<h3>Software</h3>\n<p>We use a commercial frame analysis program in the second half of the term. It is installed in the civil engineering computer lab, and a student license is available for your own computer. Software may be used only on assignments that say so. When you use it, you must verify at least two reactions and one member force by hand and include that check with your submission. A program printout by itself is not a solution. Automated design features must be switched off, since the point is for you to choose the members. On all other homework, solve the problem by hand from first principles.</p>\n<h3>Homework</h3>\n<p>Due at the beginning of class on Wednesdays. Use a straightedge for diagrams. Sloppy work that cannot be read cannot be graded.</p>\n<h3>Teamwork</h3>\n<p>The term project is done in groups of three. Groups may talk to each other about modeling choices but may not exchange model files.</p>\n<h3>Grading scheme</h3>\n<ul>\n<li>Homework 25%</li>\n<li>Term project 25%</li>\n<li>Midterm exam 20%</li>\n<li>Final exam 30%</li>\n</ul>\n<h3>Professional conduct</h3>\n<p>Engineers sign their work and answer for it. Copying another person&rsquo;s calculations is a violation of both the student code and the ethics you will one day be licensed under. Violations are reported to the department chair.</p>\n<h3>Field trip</h3>\n<p>We visit a bridge under repair in Week 7. Hard hats are provided; bring boots and a signed release form.</p>",
+   "rule": [],
+   "study": "unsaid",
+   "draft": "unsaid",
+   "say": false,
+   "why": "The rule is about structural analysis software and hand checks, not AI."
+  },
+  {
+   "id": "h24",
+   "course": "STAT 220",
+   "html": "<h2>STAT 220 Introduction to Data Analysis</h2>\n<p>Three lectures and one computer lab a week. No background beyond high school algebra is expected.</p>\n<h3>Grades</h3>\n<table>\n<tr><td>Lab worksheets</td><td>20%</td></tr>\n<tr><td>Homework</td><td>25%</td></tr>\n<tr><td>Midterm</td><td>25%</td></tr>\n<tr><td>Final project</td><td>30%</td></tr>\n</table>\n<h3>AI in STAT 220</h3>\n<p>These are okay:</p>\n<ul>\n<li>Asking an AI tool to explain an R error message</li>\n<li>Asking it for another example of a concept from lecture</li>\n<li>Having it quiz you before the midterm</li>\n</ul>\n<p>These are not okay:</p>\n<ul>\n<li>Pasting a homework question into an AI tool and turning in what comes back</li>\n<li>Handing in code or interpretations that an AI tool wrote</li>\n<li>Letting it write any of your final project</li>\n</ul>\n<h3>Homework</h3>\n<p>Homework is assigned on Mondays and due the next Monday before lab. Submit a knitted PDF, not the source file. Label every axis. Round sensibly. An answer that is only a number, with no sentence saying what it means, earns half credit at most.</p>\n<h3>Late work</h3>\n<p>Every student has three late passes, each good for two extra days. Unused passes turn into one point of extra credit apiece at the end of the term.</p>\n<h3>Where to find us</h3>\n<p>The instructor and four TAs hold drop-in hours every weekday. The schedule is pinned to the top of the discussion board, along with a list of quiet study rooms.</p>",
+   "rule": [
+    "These are okay:",
+    "Asking an AI tool to explain an R error message",
+    "Asking it for another example of a concept from lecture",
+    "Having it quiz you before the midterm",
+    "These are not okay:",
+    "Pasting a homework question into an AI tool and turning in what comes back",
+    "Handing in code or interpretations that an AI tool wrote",
+    "Letting it write any of your final project"
+   ],
+   "study": "yes",
+   "draft": "no",
+   "say": false,
+   "why": "The lists allow explanations and quizzing and forbid handing in anything an AI tool wrote."
+  },
+  {
+   "id": "h25",
+   "course": "CIVE 310",
+   "html": "<h2>CIVE 310: Fluid Mechanics for Civil Engineers</h2>\n<p>Hello and welcome to fluids! I&rsquo;m Tomasz Berg. I spent eleven years designing storm drains before I started teaching, so expect stories.</p>\n<h3>What the week looks like</h3>\n<p>Two lectures, one recitation, and a wet lab every other Friday. Wear shoes you don&rsquo;t love.</p>\n<h3>Homework and reports</h3>\n<p>Homework goes out on Thursdays and comes back on Thursdays. Lab reports are due a week after the lab, in the format posted under Files. I grade the thinking more than the number, so show me your assumptions.</p>\n<h3>The AI question</h3>\n<p>Somebody always asks, so here it is. Using AI on your own time to get a better feel for Bernoulli or pipe networks? Go for it. Using it for something you&rsquo;re going to hand in? Check with me first, every time, and wait for a yes. Sometimes I&rsquo;ll say yes, because there are parts of a report where it does no harm, and sometimes I&rsquo;ll say no and tell you why. A quick chat after class is enough.</p>\n<h3>Grades</h3>\n<ul>\n<li>Homework 20%</li>\n<li>Lab reports 25%</li>\n<li>Midterm 25%</li>\n<li>Final 30%</li>\n</ul>\n<h3>Late stuff</h3>\n<p>Life is messy. You get two free late submissions of up to three days. Tell the grader you&rsquo;re using one. After those are gone it&rsquo;s 15% a day.</p>\n<h3>Safety in the wet lab</h3>\n<p>Water and extension cords don&rsquo;t mix. Mop up spills straight away and keep bags off the floor.</p>",
+   "rule": [
+    "Using AI on your own time to get a better feel for Bernoulli or pipe networks?",
+    "Go for it.",
+    "Using it for something you’re going to hand in?",
+    "Check with me first, every time, and wait for a yes."
+   ],
+   "study": "yes",
+   "draft": "ask",
+   "say": false,
+   "why": "Studying with AI is fine, but anything handed in needs the instructor's yes first."
+  },
+  {
+   "id": "h26",
+   "course": "CHEM 142",
+   "html": "<h2>CHEM 142 일반화학 강의계획서 (한국어 안내)</h2>\n<p>이 안내문은 한국어가 편한 학생들을 위해 영어 강의계획서의 주요 내용을 옮긴 것입니다. 두 문서의 내용이 다를 경우에는 영어 강의계획서를 따릅니다.</p>\n<h3>성적</h3>\n<table>\n<tr><td>중간고사 (3회)</td><td>45%</td></tr>\n<tr><td>기말고사</td><td>25%</td></tr>\n<tr><td>실험 보고서</td><td>20%</td></tr>\n<tr><td>온라인 과제</td><td>10%</td></tr>\n</table>\n<p>가장 낮은 온라인 과제 점수 두 개는 성적에 넣지 않습니다. 시험 성적에 이의가 있으면 답안지를 돌려받은 날부터 일주일 안에 서면으로 신청하세요.</p>\n<h3>실험실 규칙</h3>\n<ul>\n<li>보안경은 실험이 모두 끝날 때까지 벗지 않습니다.</li>\n<li>슬리퍼나 샌들을 신고 들어올 수 없습니다.</li>\n<li>폐액은 표시된 통에만 버립니다.</li>\n<li>실험 결과는 그 자리에서 볼펜으로 실험 노트에 적습니다.</li>\n</ul>\n<h3>과제와 보고서</h3>\n<p>실험 보고서는 실험한 날부터 일주일 뒤 같은 시간까지 제출합니다. 실험 조원과 자료는 함께 쓰지만 계산과 토의 부분은 각자 따로 작성해야 합니다. 늦게 낸 보고서는 하루에 10%씩 감점합니다. <strong>이 과목에서는 인공지능(AI) 도구를 어떤 용도로도 사용할 수 없습니다.</strong> 과제와 보고서는 물론이고, 개념을 묻거나 시험을 준비하는 데 쓰는 것도 금지합니다. 모르는 것이 있으면 조교나 저에게 물어보세요. 화학과 학습 지원실도 평일 저녁 9시까지 열려 있으며, 예약 없이 갈 수 있습니다.</p>\n<h3>결석</h3>\n<p>실험에 빠지게 되면 24시간 안에 담당 조교에게 이메일을 보내야 보충 실험을 할 수 있습니다. 보충 실험은 학기에 한 번만 가능합니다. 실험을 두 번 이상 빠진 학생은 다른 성적과 관계없이 이 과목을 통과할 수 없으니 일정을 미리 확인하시기 바랍니다.</p>",
+   "rule": [
+    "이 과목에서는 인공지능(AI) 도구를 어떤 용도로도 사용할 수 없습니다.",
+    "과제와 보고서는 물론이고, 개념을 묻거나 시험을 준비하는 데 쓰는 것도 금지합니다."
+   ],
+   "study": "no",
+   "draft": "no",
+   "say": false,
+   "why": "AI tools may not be used for anything, including asking about concepts and preparing for exams."
+  },
+  {
+   "id": "h27",
+   "course": "PHIL 101",
+   "html": "<h2>PHIL 101: Introduction to Philosophy</h2>\n<h3>Topics</h3>\n<p>Knowledge and doubt, free will, minds and machines, and the good life. In the unit on minds we read Turing and Searle and ask whether a computer could ever understand anything, or only appear to.</p>\n<h3>Papers</h3>\n<p>You will write three short papers. Prompts are given two weeks ahead. For the second paper you will take a side on whether an artificial mind could have rights.</p>\n<h3>Plagiarism</h3>\n<p>All work submitted in this course must be your own and must be written for this course. Plagiarism means presenting someone else&rsquo;s words, arguments or structure as if they were yours. It includes copying from a website, buying a paper, turning in a friend&rsquo;s paper, and changing a few words in a passage without citing it. Reusing a paper you wrote for another class is also not allowed without my agreement. Every quotation needs quotation marks and a page number, and every borrowed idea needs a citation, even when you have put it in your own words. Papers are submitted through the course site, which compares them with a large collection of published and student work. A plagiarized paper receives a zero and is reported to the Dean of Students.</p>\n<h3>Grading</h3>\n<ul>\n<li>Papers: 20% each</li>\n<li>Reading quizzes: 15%</li>\n<li>Final exam: 25%</li>\n</ul>\n<h3>Attendance</h3>\n<p>I do not take attendance, but the reading quizzes happen in the first five minutes of class and cannot be made up. The three lowest are dropped.</p>\n<h3>Office hours</h3>\n<p>Mondays 1&ndash;2:30, Humanities 314. Bring a draft or just a worry.</p>",
+   "rule": [],
+   "study": "unsaid",
+   "draft": "unsaid",
+   "say": false,
+   "why": "The plagiarism rule names websites, bought papers and friends, never AI."
+  },
+  {
+   "id": "h28",
+   "course": "PHYS 151",
+   "html": "<h2>PHYS 151: Mechanics</h2>\n<p>Lectures are recorded, but the demonstrations are better in person.</p>\n<h3>Grade components</h3>\n<ul>\n<li>Weekly homework: 20%</li>\n<li>Lab: 20%</li>\n<li>Two midterms: 30%</li>\n<li>Final: 30%</li>\n</ul>\n<h3>Generative AI: what we expect</h3>\n<ul>\n<li>You may use it to study and to work through homework.</li>\n<li>You may use it to write parts of your lab reports.</li>\n<li>You must say on the first page which tool you used and which parts it wrote.</li>\n<li>You are responsible for mistakes it makes.</li>\n</ul>\n<h3>Homework</h3>\n<p>Homework is due on Tuesdays at 10 pm. Each problem is scored out of four: one for a diagram, one for stating the principle, one for the algebra and one for a sensible answer with units. Solutions are posted Wednesday morning, so nothing can be accepted after that.</p>\n<h3>Lab</h3>\n<p>You will work in the same group of three all term. Groups rotate the jobs of recorder, equipment manager and skeptic. The skeptic&rsquo;s task is to ask how we know. Lab reports are written by the group and submitted once.</p>\n<h3>Exams</h3>\n<p>Exams are multiple choice with two written problems. An equation sheet is attached to the back of the exam and posted in advance. If you need extended time, have the testing office contact us at least one week before the first exam.</p>\n<h3>Missed work</h3>\n<p>One homework and one lab are dropped automatically. Please don&rsquo;t send doctor&rsquo;s notes; we trust you.</p>",
+   "rule": [
+    "You may use it to study and to work through homework.",
+    "You may use it to write parts of your lab reports.",
+    "You must say on the first page which tool you used and which parts it wrote."
+   ],
+   "study": "yes",
+   "draft": "yes",
+   "say": true,
+   "why": "AI may write parts of the lab reports if the first page says which tool and which parts."
+  },
+  {
+   "id": "h29",
+   "course": "ELEC 110",
+   "html": "<h2>ELEC 110 Circuits and Systems</h2>\n<p>Instructor of record: Prof. Camille Ostrander. Lab coordinator: Mr. Devin Achebe.</p>\n<h3>Components of the course</h3>\n<p>The course has weekly homework, seven laboratory exercises, two programming assignments and a team design challenge. Homework is worth 15%, laboratories 30%, programming assignments 15%, the design challenge 20% and the final examination 20%.</p>\n<h3>Artificial intelligence tools</h3>\n<p>Permission to use AI tools is set separately for each homework, laboratory, programming assignment and design task, and is printed in the &ldquo;Allowed resources&rdquo; line of the handout. Some handouts will allow AI-generated code or text, others will not. Do not assume that what was allowed on one assignment is allowed on the next. Independent review of course topics with an AI tool is permitted throughout the term.</p>\n<h3>Laboratory conduct</h3>\n<ul>\n<li>Be on time; the door is closed ten minutes after the hour.</li>\n<li>Discharge capacitors before handling them.</li>\n<li>Never work on a live circuit above 30 volts.</li>\n<li>Food and drink stay in the hallway.</li>\n</ul>\n<h3>Design challenge</h3>\n<p>Teams of four design a battery-powered device that solves a small problem on campus. Past teams have built a bicycle counter and a plant waterer. The budget is $40 per team, and receipts are required.</p>\n<h3>Late work</h3>\n<p>Homework is accepted up to two days late at 80% of its value. Laboratories cannot be late. Programming assignments follow the schedule in their own handouts.</p>",
+   "rule": [
+    "Permission to use AI tools is set separately for each homework, laboratory, programming assignment and design task, and is printed in the “Allowed resources” line of the handout.",
+    "Some handouts will allow AI-generated code or text, others will not.",
+    "Do not assume that what was allowed on one assignment is allowed on the next.",
+    "Independent review of course topics with an AI tool is permitted throughout the term."
+   ],
+   "study": "yes",
+   "draft": "varies",
+   "say": false,
+   "why": "Each handout's Allowed resources line says whether AI may be used; review with it is always permitted."
+  },
+  {
+   "id": "h30",
+   "course": "URBS 205",
+   "html": "<h2>URBS 205 Housing and the City</h2>\n<p>Why is rent so high, and what has been tried? We compare six cities over ten weeks.</p>\n<h3>Work</h3>\n<p>Three policy briefs (20% each), a debate (15%), a final exam (25%).</p>\n<h3>Briefs</h3>\n<p>Each brief is 800 words, not counting the table you must include. A brief has a recommendation in its first sentence. Use at least four sources, one of them a primary document such as a zoning code, a budget or a court decision. Chatbots are fine for getting your bearings on a topic. The brief itself is yours to write, and nothing a chatbot wrote may go into it.</p>\n<h3>Debate</h3>\n<p>Teams are drawn from a hat in Week 4, and so are the sides. You may well have to argue for something you dislike, which is good practice.</p>\n<h3>Late briefs</h3>\n<p>Ten points off per day. I give extensions readily if you ask before the due date and rarely if you ask after.</p>\n<h3>Reading</h3>\n<p>About sixty pages a week, all on the course site. Skim the tables, read the arguments. Bring one question on an index card every Monday; the cards are your attendance.</p>\n<h3>Talking with one another</h3>\n<p>Housing is personal. Some of us have been evicted, some of us own property, and some of us are sleeping on a friend&rsquo;s couch right now. Argue with ideas and leave people their dignity.</p>",
+   "rule": [
+    "Chatbots are fine for getting your bearings on a topic.",
+    "The brief itself is yours to write, and nothing a chatbot wrote may go into it."
+   ],
+   "study": "yes",
+   "draft": "no",
+   "say": false,
+   "why": "Chatbots may help a student get to know a topic, but nothing they write may go into the brief."
+  },
+  {
+   "id": "h31",
+   "course": "ELEC 110",
+   "html": "<h2>ELEC 110: Measurement Laboratory</h2>\n<h3>Equipment</h3>\n<p>Every bench has a power supply, an oscilloscope and a data acquisition (DAQ) unit. The DAQ has eight analog inputs, labeled AI 0 to AI 7, and two analog outputs, labeled AO 0 and AO 1.</p>\n<h3>DAQ rules</h3>\n<ul>\n<li>Do not connect more than 10 volts to any AI terminal.</li>\n<li>Use AI 0 for your main signal unless the handout says otherwise.</li>\n<li>Unused AI channels must be tied to ground, or you will record noise.</li>\n<li>Ask the TA before using AI 6 or AI 7, which are shared with the next bench.</li>\n</ul>\n<h3>Lab reports</h3>\n<p>Reports are written individually and are due one week after each lab. State which channels you used and include the raw data file. Plots need titles, labeled axes and units. You may share measurements with your partner, but not text or plots.</p>\n<h3>Grading</h3>\n<table>\n<tr><th>Item</th><th>Points</th></tr>\n<tr><td>Eight lab reports</td><td>400</td></tr>\n<tr><td>Pre-lab questions</td><td>100</td></tr>\n<tr><td>Practical exam</td><td>250</td></tr>\n<tr><td>Written final</td><td>250</td></tr>\n</table>\n<h3>Late reports</h3>\n<p>Late reports lose 20 points per day out of 50. After two days they are not accepted. Lab notebooks are checked at random three times during the term.</p>\n<h3>Access</h3>\n<p>The laboratory is open to students in this course from 8 am to 9 pm. A trained student or TA must be present whenever equipment is switched on. Report a blown fuse; do not replace it yourself.</p>",
+   "rule": [],
+   "study": "unsaid",
+   "draft": "unsaid",
+   "say": false,
+   "why": "AI here means the analog input terminals of the lab equipment."
+  },
+  {
+   "id": "h32",
+   "course": "BIO 201",
+   "html": "<h2>Biology 201 &mdash; Genetics and Evolution</h2>\n<p>Lead instructor: Dr. Wren Takahashi-Moore. Lab instructor: Imani Castellanos.</p>\n<h3>Schedule</h3>\n<p>Lectures meet Monday, Wednesday and Friday at 8:30. Laboratory sections meet for three hours once a week. The fruit flies do not take holidays, so each group must also come in twice for fifteen minutes outside class to count offspring.</p>\n<h3>Evaluation</h3>\n<p>Three unit exams make up 60% of the grade, the fly project 25%, and in-class activities 15%.</p>\n<h3>Fly project</h3>\n<p>Each group crosses two mutant strains, counts the offspring over two generations and writes a paper in the form of a short journal article. Draft sections are due in Weeks 5 and 7, and the complete paper in Week 9.</p>\n<h3>Technology and AI</h3>\n<p>Recordings of lectures are for your own use and may not be reposted. Written permission from the lead instructor is required before any use of AI tools in this course, whether for study, for data analysis or for writing. Permission is requested with the short form in the Start Here module, and the answer normally comes within two working days. Until you have received it, please do not use these tools for BIO 201.</p>\n<h3>Late work</h3>\n<p>Draft sections may be late by up to two days without penalty. The complete paper loses 5% per day.</p>\n<h3>Absences</h3>\n<p>If you miss a unit exam for a documented reason, your next exam counts double. There are no separate make-up exams.</p>",
+   "rule": [
+    "Written permission from the lead instructor is required before any use of AI tools in this course, whether for study, for data analysis or for writing.",
+    "Until you have received it, please do not use these tools for BIO 201."
+   ],
+   "study": "ask",
+   "draft": "ask",
+   "say": false,
+   "why": "Any use of AI, study included, needs the lead instructor's written permission first."
+  },
+  {
+   "id": "h33",
+   "course": "CIVE 310",
+   "html": "<h2>CIVE 310 구조해석 (한국어 안내문)</h2>\n<p><strong>담당:</strong> 문태경 교수&nbsp;&nbsp;<strong>강의:</strong> 월·수·금 오전 10시 30분&nbsp;&nbsp;<strong>면담:</strong> 화요일 오후 3시부터 5시</p>\n<h3>과목 개요</h3>\n<p>트러스와 보, 라멘 구조의 해석 방법을 배웁니다. 재료역학을 이미 들은 학생을 대상으로 하며, 첫 주에 힘의 평형과 전단력도, 휨모멘트도를 간단히 복습합니다. 학기 후반에는 컴퓨터 프로그램으로 구조물을 해석하고 손으로 계산한 값과 비교해 봅니다.</p>\n<h3>과제</h3>\n<p>과제는 매주 수요일에 내고 다음 주 수요일 수업이 시작될 때 걷습니다. 풀이 과정을 모두 보여 주어야 하며, 답만 적은 과제는 점수를 받을 수 없습니다. 모든 그림에는 치수와 단위를 적어 주세요.</p>\n<h3>AI 도구</h3>\n<p>공부할 때는 물론이고 과제와 설계 보고서를 작성할 때에도 AI 도구를 사용할 수 있습니다. 다만 사용한 경우에는 도구의 이름과 사용한 부분을 제출물 마지막 쪽에 반드시 밝혀야 합니다. AI가 계산을 틀리는 일이 아주 많으니 숫자는 꼭 손으로 다시 확인하기 바랍니다.</p>\n<h3>설계 과제</h3>\n<p>세 명이 한 조가 되어 보행자용 다리를 설계합니다. 조는 셋째 주에 정하고, 마지막 주에 십오 분 동안 결과를 발표합니다. 조원끼리 서로를 평가하는 양식도 함께 제출해야 합니다.</p>\n<h3>성적 비율</h3>\n<ul>\n<li>과제 20%</li>\n<li>설계 과제 25%</li>\n<li>중간고사 25%</li>\n<li>기말고사 30%</li>\n</ul>\n<h3>지각 제출과 결석</h3>\n<p>과제는 하루까지 늦게 낼 수 있으며 그때는 점수의 70%만 인정합니다. 시험을 볼 수 없는 사정이 생기면 반드시 시험 전에 연락해 주세요. 연락 없이 시험에 빠지면 0점으로 처리합니다.</p>",
+   "rule": [
+    "공부할 때는 물론이고 과제와 설계 보고서를 작성할 때에도 AI 도구를 사용할 수 있습니다.",
+    "다만 사용한 경우에는 도구의 이름과 사용한 부분을 제출물 마지막 쪽에 반드시 밝혀야 합니다."
+   ],
+   "study": "yes",
+   "draft": "yes",
+   "say": true,
+   "why": "AI may be used for study, homework and reports if the last page names the tool and the parts."
+  },
+  {
+   "id": "h34",
+   "course": "MATH 240",
+   "html": "<h2>MATH 240 Multivariable Calculus</h2>\n<h3>Format</h3>\n<p>This is a flipped course. You watch short videos before class, and class time is spent solving problems at the board in groups of four. Attendance therefore matters more here than in a lecture course, and it counts toward your grade.</p>\n<h3>Homework and technology</h3>\n<p>Homework is practice. It is graded on completion only and is worth 10% of your grade. Computer algebra systems, graphing software and generative AI may be used on homework without restriction, whether to learn a method or to produce a solution. No citation or acknowledgment is needed. You should know, however, that 75% of your grade comes from exams taken on paper in this room, and that students who only copy down solutions have done poorly on them in every term I have taught this course.</p>\n<h3>Exams</h3>\n<p>There are four exams of fifty minutes each and no cumulative final. Each exam is closed book. The lowest exam score counts for half as much as the others.</p>\n<h3>Grade summary</h3>\n<table>\n<tr><td>Exams</td><td>75%</td></tr>\n<tr><td>Group work and attendance</td><td>15%</td></tr>\n<tr><td>Homework</td><td>10%</td></tr>\n</table>\n<h3>Missing class</h3>\n<p>You may miss four class meetings without explanation. After that each absence costs one point.</p>\n<h3>Support</h3>\n<p>The Math Learning Center offers free tutoring from 9 am to 8 pm on weekdays. My own office hours are held there on Thursdays so that you can find me and the tutors in one place.</p>",
+   "rule": [
+    "Computer algebra systems, graphing software and generative AI may be used on homework without restriction, whether to learn a method or to produce a solution.",
+    "No citation or acknowledgment is needed."
+   ],
+   "study": "yes",
+   "draft": "yes",
+   "say": false,
+   "why": "Generative AI may be used on homework without restriction and need not be acknowledged."
+  },
+  {
+   "id": "h35",
+   "course": "URBS 205",
+   "html": "<h2>URBS 205: Transportation and the City</h2>\n<p>This course follows how people have moved around cities, from the horse car to the bicycle lane, and what each way of moving did to the places it passed through.</p>\n<h3>Class meetings</h3>\n<p>Monday and Wednesday, 12:30&ndash;1:50. We ride a different transit line together on two Saturdays; if you work on weekends, a written alternative is available.</p>\n<h3>Assignments</h3>\n<ul>\n<li><strong>Travel diary.</strong> Record every trip you make for one week, then map it. 15%</li>\n<li><strong>Intersection study.</strong> Count people and vehicles at one corner for two hours. 25%</li>\n<li><strong>Research paper.</strong> Eight to ten pages on one line, station or street. 35%</li>\n<li><strong>Final exam.</strong> Short essays. 25%</li>\n</ul>\n<h3>Academic conduct</h3>\n<p>Counts must be your own and must be made on the day you say they were made. Invented data is easy to spot, because real traffic is lumpy. Do not buy papers or download them from file-sharing sites, and do not post our assignments on such sites. Work with others on the intersection study if you like, but write your report alone. Give credit to anybody whose maps, photographs or numbers you use.</p>\n<h3>Late work</h3>\n<p>Papers lose three points a day. The travel diary cannot be late, as we use everyone&rsquo;s maps in class on the day it is due.</p>\n<h3>Devices</h3>\n<p>Laptops are welcome for notes. Please sit toward the back if you have other windows open, so the people behind you are not distracted.</p>",
+   "rule": [],
+   "study": "unsaid",
+   "draft": "unsaid",
+   "say": false,
+   "why": "The conduct rules cover data, bought papers and credit, and say nothing about AI."
+  },
+  {
+   "id": "h36",
+   "course": "CHEM 142",
+   "html": "<h2>CHEM 142 for Life Science Majors</h2>\n<h3>Lab reports</h3>\n<p>You will write six lab reports. The prompt for each report is posted on the Friday before the lab. Some prompts invite you to use AI for part of the writing and others forbid it, so read the top of the prompt every time. Reports are due at the start of the following lab session and are graded with the rubric at the back of the lab manual.</p>\n<h3>Lectures and participation</h3>\n<p>Bring a charged device for the in-class polls. Polls are graded for taking part, not for being right. You can miss five without any effect on your grade.</p>\n<h3>Exams</h3>\n<p>There are two midterms and a final. Exams include a periodic table and a list of constants. Bring a simple calculator and a pencil that works.</p>\n<h3>Points</h3>\n<table>\n<tr><td>Midterms</td><td>2 &times; 100</td></tr>\n<tr><td>Final</td><td>150</td></tr>\n<tr><td>Lab reports</td><td>6 &times; 20</td></tr>\n<tr><td>Polls</td><td>30</td></tr>\n</table>\n<h3>Study tips</h3>\n<p>Do problems, not just reading. Form a group in the first week. Go to the Chemistry Study Center before you are lost, not after. An AI tutor can be a decent practice partner while you study for exams, provided you check what it says against the textbook. Sleep the night before a midterm.</p>\n<h3>Late reports</h3>\n<p>Late reports lose two points per day. If you are ill on the day of a lab, email your TA the same day and we will find you a place in another section that week.</p>",
+   "rule": [
+    "Some prompts invite you to use AI for part of the writing and others forbid it, so read the top of the prompt every time.",
+    "An AI tutor can be a decent practice partner while you study for exams, provided you check what it says against the textbook."
+   ],
+   "study": "yes",
+   "draft": "varies",
+   "say": false,
+   "why": "Each report prompt says whether AI may help write it; studying with an AI tutor is fine."
+  }
+ ]
+}

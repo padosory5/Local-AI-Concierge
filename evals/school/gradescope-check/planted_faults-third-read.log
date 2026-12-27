@@ -1,0 +1,27 @@
+caught  a row that is no assignment's is read
+caught  a page with no list on it empties its course
+caught  a course of undated names only is taken for an unread page
+caught  a course's own list with no row in it is called unread
+caught  a page with no list is an empty course whatever its box says
+caught  rows Noir can't read are an empty course
+caught  a row outside the list counts as one Noir can't read
+caught  the other courses' ticks go at the first list pasted over the check
+caught  what is kept aside is kept as it was listed
+caught  every table's rows are read as the course's list
+caught  any table is the course's own list
+MISSED  a nameless row outside the list counts as one Noir can't read
+caught  any table makes a page a signed-in one
+MISSED  a page with the course's list is not known for a course's page
+caught  with no list of that name any named row is an assignment
+caught  with no list of that name nothing is read
+caught  a list with no row is an empty course though its box says it has some
+caught  a box that says a course has none is not believed
+caught  a box that says nothing counts as one that says none
+caught  what was kept aside is dropped when the check takes a pasted list's place again
+caught  what was kept aside is dropped when a list is pasted over the check
+caught  a tick is never carried to a list pasted under another name
+caught  a tick is carried by name and hour though another course had its twin
+caught  a tick carried under another name still waits aside
+MISSED  a thing ticked in its own course loses its pasted thing to one of another
+
+22 of 25 caught; missed: ["a nameless row outside the list counts as one Noir can't read", "a page with the course's list is not known for a course's page", 'a thing ticked in its own course loses its pasted thing to one of another']; not planted: none

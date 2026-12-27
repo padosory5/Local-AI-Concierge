@@ -1,0 +1,17 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><title>Still</title>
+<link rel="stylesheet" href="../../../concierge/ui/workspace/web/noir.css"><link rel="stylesheet" href="still.css"></head><body>
+<aside id="sidebar"></aside><main id="content"></main>
+<div id="layer" hidden></div><div id="toast" hidden></div><div id="ghost" hidden></div>
+<script src="../../../concierge/ui/workspace/web/parts.js"></script><script src="../../../concierge/ui/workspace/web/cast.js"></script><script src="../../../concierge/ui/workspace/web/store.js"></script><script src="../../../concierge/ui/workspace/web/reading.js"></script><script src="../../../concierge/ui/workspace/web/due.js"></script><script src="../../../concierge/ui/workspace/web/kit.js"></script><script src="shared.js"></script><script src="list.js"></script>
+<script>
+side("coursework");
+page(list("Problem set 2", "CIVE 310"), el("div", "cw-detail", headed("Urban Water Systems", "CIVE 310 \u00b7 Winter 2027 \u00b7 Canvas", "")));
+const pick = (what, then, on = false) => { const one = el("button", "air-pick", el("b", "", what), el("span", "", then)); one.setAttribute("aria-pressed", String(on)); return one; };
+over(el("div", "dialog wide", el("div", "dialog-head", el("h2", "", "What does CIVE 310 let you use AI for?"), button("icon-btn", icon("close"), no)),
+  el("div", "dialog-body", el("div", "air", ...quote("What you may use AI for changes from one problem set to the next. The top of each sheet says what is allowed that week. If it says nothing, ask me before you assume it is fine.", "From its syllabus at Canvas, read today 14:05")),
+    el("p", "dialog-text", "Noir isn't sure what this means for drafts. You read it and say."),
+    el("div", "air-picks", pick("Not in what I hand in", "Noir explains and quizzes you. It never drafts."), pick("It differs by assignment", "Before each first draft, Noir shows you that assignment's own words."),
+      pick("Only if I ask first", "No drafts until you say your instructor agreed."), pick("Fine, if I say how I used it", "Noir drafts, and has the line you need to add ready."),
+      pick("Fine", "Noir drafts when you press Draft it."), pick("No AI at all", "Noir only shows dates, files and grades here."))),
+  el("div", "dialog-foot", el("span", "dialog-note", "Only you can say this. You can change it on the course's page."), el("span", "spring"), button("btn", "Not now", no), Object.assign(button("btn primary", "Save", no), { disabled: true }))));
+</script></body></html>

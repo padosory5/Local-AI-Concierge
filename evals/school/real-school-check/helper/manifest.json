@@ -1,0 +1,15 @@
+{
+  "manifest_version": 3,
+  "name": "Noir check",
+  "version": "0.1.0",
+  "description": "A one-time check for Noir. On your press it reads a few of the open site's own data addresses once and makes a report of counts and field names. Nothing is sent anywhere.",
+  "action": {
+    "default_title": "Noir check",
+    "default_popup": "popup.html"
+  },
+  "background": {
+    "service_worker": "background.js"
+  },
+  "permissions": ["activeTab", "scripting"],
+  "optional_host_permissions": ["https://*/*"]
+}

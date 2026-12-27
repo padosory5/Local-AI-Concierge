@@ -45,6 +45,7 @@ window.noir.kit = (() => {
     play: "M5 3.5v9l7-4.5Z",
     pause: "M5.5 3.5v9M10.5 3.5v9",
     check: "M3.5 8.5l3 3 6-7",
+    code: "M5.5 4.5 2.5 8l3 3.5M10.5 4.5l3 3.5-3 3.5",  // Noir's own code did this step: no model
     grip: "M6 4h.01M10 4h.01M6 8h.01M10 8h.01M6 12h.01M10 12h.01",
     task: "M3 3h10v10H3ZM5.5 8l2 2 3-4",
     output: "M2.5 5.5 8 2.5l5.5 3v5L8 13.5l-5.5-3ZM2.5 5.5 8 8.5l5.5-3M8 8.5v5",
@@ -60,6 +61,8 @@ window.noir.kit = (() => {
     refresh: "M13 8a5 5 0 1 1-1.6-3.7M13 2.5v2.5h-2.5",
     due: "M3 4h10v9.5H3ZM3 7h10M5.5 2.5v3M10.5 2.5v3",
     skills: "M4 2.5h8v11H4ZM6 5.5h4M6 8h4M6 10.5h2.5",
+    coursework: "M5.5 3.5h5v2h-5ZM5.5 4.5H3.5v9h9v-9h-2M5.5 8.5l1.2 1.2 2-2.4M5.5 11.5h5",
+    bell: "M4 11V7.5a4 4 0 0 1 8 0V11l1 1.5H3ZM6.8 14h2.4",
   };
 
   function icon(name, size = 16) {
@@ -262,10 +265,12 @@ window.noir.kit = (() => {
     toastTimer = setTimeout(() => { box.hidden = true; }, 3800);
   }
 
-  function dialog({ title, body, actions, wide = false, note = "" }) {
+  function dialog({ title, body, actions, wide = false, note = "", closed = null }) {
+    // An action is a label with what it runs, or a button of the caller's own. `closed`: told when the dialog goes, however it went.
     const layer = document.getElementById("layer");
-    const close = () => { pane.remove(); layer.hidden = !layer.children.length; };
+    const close = () => { if (!pane.isConnected) return; pane.remove(); layer.hidden = !layer.children.length; if (closed) closed(); };
     const foot = el("div", "dialog-foot", note ? el("span", "dialog-note", note) : null, el("span", "spring"), ...actions.map((action) => {
+      if (action.nodeType) return action;
       const node = button(`btn ${action.kind || ""}`, action.label, async () => {
         if ((await action.run?.()) !== false) close();
       });

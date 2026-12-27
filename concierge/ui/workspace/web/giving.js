@@ -93,8 +93,30 @@ window.noir.giving = (() => {
   const stem = (name) => String(name || "").replace(/\.[A-Za-z0-9]{1,5}$/, "");
   const lastPart = (place) => String(place || "").replace(/[\\/]+$/, "").split(/[\\/]/).pop() || String(place || "");
 
+  // A draft's parts go by their labels as the engine's own text of a draft has them (concierge/drafting.py, `heading`).
+  const partName = (label) => (/^(?:[\divxlc]{1,6}[.)]?|[a-z][.)]?)$/i.test(String(label).trim()) ? `Part ${label}` : String(label).trim());
+
+  function draftText(draft) {
+    // A draft as plain text, as the engine writes one (`as_text` there, which a test keeps the same as this): what a
+    // version the user changed shows wherever a result is read as text, and what is kept as a file.
+    const flags = draft.flags || [];
+    const out = draft.note ? [draft.note] : [];
+    for (const part of draft.parts || []) {
+      const lines = [`## ${partName(part.part)}${part.by === "you" || part.by === "changed" ? " (yours)" : ""}`, part.answer || "(nothing written yet)"];
+      if (part.rests_on) lines.push(`Rests on: ${part.rests_on}`);
+      if (part.needs) lines.push(`Needs from you: ${part.needs}`);
+      if (part.unsure) lines.push(`Unsure: ${part.why || "the model could not tell whether this is right"}`);
+      for (const flag of flags) if (flag.part === part.part) lines.push(`Flagged: ${flag.says}`);
+      out.push(lines.join("\n\n"));
+    }
+    const loose = flags.filter((flag) => !flag.part).map((flag) => flag.says);
+    if (loose.length) out.push(`## To look at\n\n${loose.map((says) => `- ${says}`).join("\n")}`);
+    return out.join("\n\n");
+  }
+
   function keptName(task) {
     // What a result's file goes by: the first file it was made from, then what the skill is called; with no file, the task's own title.
+    if (task.draft) return `${task.title} - Draft`;
     const file = store.attached(task.id).find((one) => one.kind === "file");
     const called = task.skill ? task.skill.name : "";
     return file && called ? `${stem(file.name)} - ${called}` : file ? `${stem(file.name)} - result` : task.title;
@@ -121,7 +143,8 @@ window.noir.giving = (() => {
     return store.createResource({ space: spaceId, name: lastPart(folder), kind: "folder", where: folder });
   }
 
-  async function give({ space, text, agent = "", materials = [], start = false, skill = null, folder = "" }) {
+  async function give({ space, text, agent = "", materials = [], start = false, skill = null, folder = "", about = null }) {
+    // `about`: the thing a course site lists that the task was started on. The task, and what is added with it, are kept with that thing.
     // Make the task, with what goes with it, and give it to its agent. Starting is a
     // separate wish: without it, everything is saved and nothing runs. If the engine will
     // not start it, the task is still there, saved, with the reason handed back.
@@ -131,10 +154,10 @@ window.noir.giving = (() => {
     let task = null;
     const { title, description } = titleOf(whole);
     store.quietly(() => {
-      task = store.createTask({ space, title, description, brief: whole, skill });
+      task = store.createTask({ space, title, description, brief: whole, skill, about });
       // Where this Space keeps results as files is chosen once, and said in the Brief before this.
       if (folder && store.space(space).keeps !== folder) store.updateSpace(space, { keeps: folder });
-      const with_ = materials.map((one) => (one.source === "space" ? store.resource(one.resource) : store.createResource({ space, name: one.name, kind: one.kind, where: one.where })))
+      const with_ = materials.map((one) => (one.source === "space" ? store.resource(one.resource) : store.createResource({ space, name: one.name, kind: one.kind, where: one.where, about })))
         .filter((one) => one && one.space === space);
       for (const one of with_) store.attach(one.id, task.id);
       if (who) {
@@ -149,5 +172,5 @@ window.noir.giving = (() => {
     return { task, started: Boolean(result.ok), why: result.ok ? "" : result.why || "" };
   }
 
-  return { MAX_TITLE, LONG_PASTE, LONG_LINES, titleOf, isLong, words, pasted, fromSpace, fromComputer, fromPlace, add, briefFor, busy, rank, grants, give, fromSkill, keptName, beside, fileText, keptIn, lastPart };
+  return { MAX_TITLE, LONG_PASTE, LONG_LINES, titleOf, isLong, words, pasted, fromSpace, fromComputer, fromPlace, add, briefFor, busy, rank, grants, give, fromSkill, keptName, beside, fileText, keptIn, lastPart, draftText, partName };
 })();

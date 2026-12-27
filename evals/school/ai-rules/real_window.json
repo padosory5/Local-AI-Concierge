@@ -1,0 +1,1180 @@
+{
+ "pictures": {
+  "1-home.png": {
+   "drawn by the window": true,
+   "size": [
+    1800,
+    1125
+   ],
+   "share in the page's own colours": 0.84,
+   "kept": true
+  },
+  "2-the-rule.png": {
+   "drawn by the window": true,
+   "size": [
+    1800,
+    1125
+   ],
+   "share in the page's own colours": 0.9,
+   "kept": true
+  },
+  "3-noir-isnt-sure.png": {
+   "drawn by the window": true,
+   "size": [
+    1800,
+    1125
+   ],
+   "share in the page's own colours": 0.26,
+   "kept": true
+  },
+  "4-not-allowed.png": {
+   "drawn by the window": true,
+   "size": [
+    1800,
+    1125
+   ],
+   "share in the page's own colours": 0.91,
+   "kept": true
+  },
+  "4b-asked.png": {
+   "drawn by the window": true,
+   "size": [
+    1800,
+    1125
+   ],
+   "share in the page's own colours": 0.9,
+   "kept": true
+  },
+  "5-say-how-you-used-it.png": {
+   "drawn by the window": true,
+   "size": [
+    1800,
+    1125
+   ],
+   "share in the page's own colours": 0.9,
+   "kept": true
+  },
+  "6-smaller.png": {
+   "drawn by the window": true,
+   "size": [
+    1375,
+    950
+   ],
+   "share in the page's own colours": 0.87,
+   "kept": true
+  },
+  "7-smallest.png": {
+   "drawn by the window": true,
+   "size": [
+    800,
+    875
+   ],
+   "share in the page's own colours": 0.89,
+   "kept": true
+  },
+  "8-smallest-question.png": {
+   "drawn by the window": true,
+   "size": [
+    800,
+    875
+   ],
+   "share in the page's own colours": 0.73,
+   "kept": true
+  }
+ },
+ "checks": {
+  "Home tells each course's rule, and asks only about the one Noir can't tell": {
+   "holds": true,
+   "seen": {
+    "CIVE 310": "Read it with Noir",
+    "ENGL 110": "Not in what you hand in",
+    "MATH 240": "Its syllabus doesn't say",
+    "URBS 205": "Fine, if you say how"
+   }
+  },
+  "Its page leads with the instructor's own words and what they mean": {
+   "holds": true,
+   "seen": [
+    "You are welcome to use AI tools to talk through a reading or to test yourself. Anything you hand in has to be written by you, start to finish. From its syllabus at Canvas, read today 16:43Open the syllabus Ask Noir about a reading, or have it quiz you Fine Have Noir draft what you hand in Not allowed, so Noir won't Did Noir read that right? It says something else That's right"
+   ]
+  },
+  "Said to be right, it is kept with the day": {
+   "holds": true
+  },
+  "The question has six answers, none picked, Save off, and fits the window": {
+   "holds": true,
+   "seen": {
+    "title": "What does CIVE 310 let you use AI for?",
+    "quote": "No AI on problem sets. The quizzes are on paper.",
+    "text": "Noir isn't sure what this means for drafts. You read it and say.",
+    "picks": [
+     [
+      "Not in what I hand in",
+      "false"
+     ],
+     [
+      "It differs by assignment",
+      "false"
+     ],
+     [
+      "Only if I ask first",
+      "false"
+     ],
+     [
+      "Fine, if I say how I used it",
+      "false"
+     ],
+     [
+      "Fine",
+      "false"
+     ],
+     [
+      "No AI at all",
+      "false"
+     ]
+    ],
+    "foot": [
+     [
+      "Not now",
+      false
+     ],
+     [
+      "Save",
+      true
+     ]
+    ],
+    "inside": true
+   }
+  },
+  "Saved, nothing needs them": {
+   "holds": true,
+   "seen": "Nothing needs you. This week: 3 to hand in."
+  },
+  "Draft it is offered only where it may be": {
+   "holds": true,
+   "seen": {
+    "Reading response 2": [
+     "ENGL 110",
+     "Start on it",
+     "Open"
+    ],
+    "Problem set 2": [
+     "CIVE 310",
+     "Draft it",
+     "Open"
+    ],
+    "Discussion 2": [
+     "URBS 205",
+     "Draft it",
+     "Open"
+    ]
+   }
+  },
+  "Got it puts the list away": {
+   "holds": true
+  },
+  "Where drafts aren't allowed it says so, with what Noir can do instead and no way to draft it anyway": {
+   "holds": true,
+   "seen": [
+    "Explain what it wants",
+    "Quiz me on it",
+    "change it for ENGL 110"
+   ]
+  },
+  "Asked to write it for them, it isn't asked at all, and that is said": {
+   "holds": true,
+   "seen": [
+    "If the rule changed, or your instructor told you something else, change it for ENGL 110.",
+    "You said ENGL 110 doesn't allow AI in what you hand in, so Noir won't write it for you. Ask it to explain, or to quiz you.",
+    "Answers come from what you added here. Writer runs on this computer. Asking is fine in this course."
+   ]
+  },
+  "Ordinary questions are answered on this computer, with no lecture on the rule": {
+   "holds": true,
+   "seen": [
+    "The task asks you to write a short paragraph of about 150 words describing how the narrator's perspective or experience shifts after visiting the lighthouse twice. You must identify specific changes i",
+    "To answer this, you must first summarize how the narrator's perspective or experience shifts after returning to the lighthouse compared to their initial visit. Then, identify a specific sentence from ",
+    "A narrator is the voice telling a story, which can be a character within the story or an outside observer. In your task, you are asked to analyze how this voice changes between two specific events: th"
+   ]
+  },
+  "A start that goes around the page is refused by the app's own side": {
+   "holds": true,
+   "seen": {
+    "ok": false,
+    "why": "You said ENGL 110 doesn't allow AI in what you hand in, so Noir doesn't draft there. If that changed, change it on the course's page."
+   }
+  },
+  "Draft it asks what the course allows first, then the question it always asked": {
+   "holds": true,
+   "seen": [
+    "What does URBS 205 let you use AI for?",
+    [
+     "Draft Discussion 2?",
+     "Writer will be given, in URBS 205: its instructions as Canvas shows them. They go to Anthropic, where Claude Sonnet 5.5 writes the draft in one call, through your Claude plan. You said AI is fine here if you say how you used it. Nothing is handed in. The draft waits here for you to check. After this, Draft it starts at once in URBS 205."
+    ],
+    "review"
+   ]
+  },
+  "The line that says how AI was used is true to the draft's record": {
+   "holds": true,
+   "seen": [
+    "I used Claude Sonnet 5.5, through Noir, for a first draft of this. I edited “The post” and kept “Your question” as drafted."
+   ]
+  },
+  "Added, it is a part of the draft and the card is gone": {
+   "holds": true,
+   "seen": [
+    [
+     [
+      "The post",
+      "changed"
+     ],
+     [
+      "Your question",
+      "noir"
+     ],
+     [
+      "How I used AI",
+      "you"
+     ]
+    ]
+   ]
+  },
+  "With no AI at all the ask box is off and nothing is offered": {
+   "holds": true,
+   "seen": [
+    "If the rule changed, or your instructor told you something else, change it for CIVE 310.",
+    "You said CIVE 310 allows no AI at all, so Noir answers nothing here. If that changed, change it on the course's page."
+   ]
+  },
+  "It is kept on this computer, and opened again it stands": {
+   "holds": true,
+   "seen": {
+    "CIVE 310": "none",
+    "ENGL 110": "study",
+    "MATH 240": "",
+    "URBS 205": "say"
+   }
+  },
+  "Nothing runs off the side at 1100 by 760": {
+   "holds": true,
+   "seen": [
+    1086,
+    723
+   ]
+  },
+  "Nothing runs off the side at 640 by 700": {
+   "holds": true,
+   "seen": [
+    626,
+    663
+   ]
+  },
+  "The question fits the smallest window": {
+   "holds": true,
+   "seen": [
+    626,
+    663
+   ]
+  },
+  "No error on the page, and nothing opened in a browser": {
+   "holds": true,
+   "seen": []
+  }
+ },
+ "seen": {
+  "seconds until every rule was read": 5.3,
+  "home, first": {
+   "route": "home",
+   "head": "1 thing needs you. This week: 3 to hand in.",
+   "lines": [
+    [
+     "CIVE 310",
+     "Read it with Noir"
+    ],
+    [
+     "ENGL 110",
+     "Not in what you hand in"
+    ],
+    [
+     "MATH 240",
+     "Its syllabus doesn't say"
+    ],
+    [
+     "URBS 205",
+     "Fine, if you say how"
+    ]
+   ],
+   "needs": [
+    "CIVE 310: read its rule on AI with Noir Noir found the lines and isn't sure what they mean. It won't draft there until you say. Read it"
+   ],
+   "title": "",
+   "heads": [],
+   "air": [],
+   "quote": [],
+   "tabs": [],
+   "buttons": [],
+   "quiet": [],
+   "ask": [],
+   "answers": [],
+   "rows": [
+    [
+     "Reading response 2",
+     [
+      "ENGL 110",
+      "Draft it",
+      "Open"
+     ]
+    ],
+    [
+     "Problem set 2",
+     [
+      "CIVE 310",
+      "Draft it",
+      "Open"
+     ]
+    ],
+    [
+     "Discussion 2",
+     [
+      "URBS 205",
+      "Draft it",
+      "Open"
+     ]
+    ]
+   ],
+   "dialog": null,
+   "credit": [],
+   "errors": [],
+   "wide": false,
+   "size": [
+    1426,
+    863
+   ]
+  },
+  "ENGL 110's page": {
+   "route": "coursework",
+   "head": "",
+   "lines": [],
+   "needs": [],
+   "title": "Writing and the Short Story",
+   "heads": [
+    "AI IN THIS COURSE",
+    "HOW THE GRADE IS MADE UP",
+    "WHAT THIS COURSE USES",
+    "SYLLABUS",
+    "ALL ITS WORK"
+   ],
+   "air": [
+    "You are welcome to use AI tools to talk through a reading or to test yourself. Anything you hand in has to be written by you, start to finish. From its syllabus at Canvas, read today 16:43Open the syllabus Ask Noir about a reading, or have it quiz you Fine Have Noir draft what you hand in Not allowed, so Noir won't Did Noir read that right? It says something else That's right"
+   ],
+   "quote": [
+    "You are welcome to use AI tools to talk through a reading or to test yourself. Anything you hand in has to be written by you, start to finish."
+   ],
+   "tabs": [],
+   "buttons": [
+    "Open the syllabus",
+    "It says something else",
+    "That's right",
+    "Set the shares",
+    "Mon 28 Dec Reading response 2 Work",
+    "Sat 2 Jan Essay 1 outline Work"
+   ],
+   "quiet": [
+    "Noir found no list of this course's parts with their shares. Canvas's own total stands.",
+    "Canvas counts points here, not weighted parts.",
+    "Its work is handed in: 2 pieces at Canvas.",
+    "As Canvas shows it, read 16:43."
+   ],
+   "ask": [],
+   "answers": [],
+   "rows": [],
+   "dialog": null,
+   "credit": [],
+   "errors": [],
+   "wide": false,
+   "size": [
+    1426,
+    863
+   ]
+  },
+  "ENGL 110, said": {
+   "route": "coursework",
+   "head": "",
+   "lines": [],
+   "needs": [],
+   "title": "Writing and the Short Story",
+   "heads": [
+    "AI IN THIS COURSE",
+    "HOW THE GRADE IS MADE UP",
+    "WHAT THIS COURSE USES",
+    "SYLLABUS",
+    "ALL ITS WORK"
+   ],
+   "air": [
+    "You are welcome to use AI tools to talk through a reading or to test yourself. Anything you hand in has to be written by you, start to finish. From its syllabus at Canvas, read today 16:43Open the syllabus Ask Noir about a reading, or have it quiz you Fine Have Noir draft what you hand in Not allowed, so Noir won't You said Noir read it right on 25 Dec. Change it"
+   ],
+   "quote": [
+    "You are welcome to use AI tools to talk through a reading or to test yourself. Anything you hand in has to be written by you, start to finish."
+   ],
+   "tabs": [],
+   "buttons": [
+    "Open the syllabus",
+    "Change it",
+    "Set the shares",
+    "Mon 28 Dec Reading response 2 Work",
+    "Sat 2 Jan Essay 1 outline Work"
+   ],
+   "quiet": [
+    "Noir found no list of this course's parts with their shares. Canvas's own total stands.",
+    "Canvas counts points here, not weighted parts.",
+    "Its work is handed in: 2 pieces at Canvas.",
+    "As Canvas shows it, read 16:43."
+   ],
+   "ask": [],
+   "answers": [],
+   "rows": [],
+   "dialog": null,
+   "credit": [],
+   "errors": [],
+   "wide": false,
+   "size": [
+    1426,
+    863
+   ]
+  },
+  "the question": {
+   "route": "home",
+   "head": "1 thing needs you. This week: 3 to hand in.",
+   "lines": [
+    [
+     "CIVE 310",
+     "Read it with Noir"
+    ],
+    [
+     "ENGL 110",
+     "Not in what you hand in"
+    ],
+    [
+     "MATH 240",
+     "Its syllabus doesn't say"
+    ],
+    [
+     "URBS 205",
+     "Fine, if you say how"
+    ]
+   ],
+   "needs": [
+    "CIVE 310: read its rule on AI with Noir Noir found the lines and isn't sure what they mean. It won't draft there until you say. Read it"
+   ],
+   "title": "",
+   "heads": [],
+   "air": [],
+   "quote": [],
+   "tabs": [],
+   "buttons": [],
+   "quiet": [],
+   "ask": [],
+   "answers": [],
+   "rows": [
+    [
+     "Reading response 2",
+     [
+      "ENGL 110",
+      "Start on it",
+      "Open"
+     ]
+    ],
+    [
+     "Problem set 2",
+     [
+      "CIVE 310",
+      "Draft it",
+      "Open"
+     ]
+    ],
+    [
+     "Discussion 2",
+     [
+      "URBS 205",
+      "Draft it",
+      "Open"
+     ]
+    ]
+   ],
+   "dialog": {
+    "title": "What does CIVE 310 let you use AI for?",
+    "quote": "No AI on problem sets. The quizzes are on paper.",
+    "text": "Noir isn't sure what this means for drafts. You read it and say.",
+    "picks": [
+     [
+      "Not in what I hand in",
+      "false"
+     ],
+     [
+      "It differs by assignment",
+      "false"
+     ],
+     [
+      "Only if I ask first",
+      "false"
+     ],
+     [
+      "Fine, if I say how I used it",
+      "false"
+     ],
+     [
+      "Fine",
+      "false"
+     ],
+     [
+      "No AI at all",
+      "false"
+     ]
+    ],
+    "foot": [
+     [
+      "Not now",
+      false
+     ],
+     [
+      "Save",
+      true
+     ]
+    ],
+    "inside": true
+   },
+   "credit": [],
+   "errors": [],
+   "wide": false,
+   "size": [
+    1426,
+    863
+   ]
+  },
+  "home, once said": {
+   "route": "home",
+   "head": "Nothing needs you. This week: 3 to hand in.",
+   "lines": [
+    [
+     "CIVE 310",
+     "It differs by assignment"
+    ],
+    [
+     "ENGL 110",
+     "Not in what you hand in"
+    ],
+    [
+     "MATH 240",
+     "Its syllabus doesn't say"
+    ],
+    [
+     "URBS 205",
+     "Fine, if you say how"
+    ]
+   ],
+   "needs": [],
+   "title": "",
+   "heads": [],
+   "air": [],
+   "quote": [],
+   "tabs": [],
+   "buttons": [],
+   "quiet": [],
+   "ask": [],
+   "answers": [],
+   "rows": [
+    [
+     "Reading response 2",
+     [
+      "ENGL 110",
+      "Start on it",
+      "Open"
+     ]
+    ],
+    [
+     "Problem set 2",
+     [
+      "CIVE 310",
+      "Draft it",
+      "Open"
+     ]
+    ],
+    [
+     "Discussion 2",
+     [
+      "URBS 205",
+      "Draft it",
+      "Open"
+     ]
+    ]
+   ],
+   "dialog": null,
+   "credit": [],
+   "errors": [],
+   "wide": false,
+   "size": [
+    1426,
+    863
+   ]
+  },
+  "home, after Got it": {
+   "route": "home",
+   "head": "Nothing needs you. This week: 3 to hand in.",
+   "lines": [],
+   "needs": [],
+   "title": "",
+   "heads": [],
+   "air": [],
+   "quote": [],
+   "tabs": [],
+   "buttons": [],
+   "quiet": [],
+   "ask": [],
+   "answers": [],
+   "rows": [
+    [
+     "Reading response 2",
+     [
+      "ENGL 110",
+      "Start on it",
+      "Open"
+     ]
+    ],
+    [
+     "Problem set 2",
+     [
+      "CIVE 310",
+      "Draft it",
+      "Open"
+     ]
+    ],
+    [
+     "Discussion 2",
+     [
+      "URBS 205",
+      "Draft it",
+      "Open"
+     ]
+    ]
+   ],
+   "dialog": null,
+   "credit": [],
+   "errors": [],
+   "wide": false,
+   "size": [
+    1426,
+    863
+   ]
+  },
+  "where a draft isn't allowed": {
+   "route": "coursework",
+   "head": "",
+   "lines": [],
+   "needs": [],
+   "title": "Reading response 2",
+   "heads": [
+    "What it asks",
+    "Your answer",
+    "YOUR QUESTIONS"
+   ],
+   "air": [
+    "You are welcome to use AI tools to talk through a reading or to test yourself. Anything you hand in has to be written by you, start to finish. ENGL 110's rule, from its syllabus · you said Noir read it right on 25 Dec So Noir doesn't draft this one. It can still help you get ready to write it: Explain what it wants Quiz me on it"
+   ],
+   "quote": [
+    "You are welcome to use AI tools to talk through a reading or to test yourself. Anything you hand in has to be written by you, start to finish."
+   ],
+   "tabs": [
+    "What it asks",
+    "Your answer"
+   ],
+   "buttons": [
+    "Explain what it wants",
+    "Quiz me on it",
+    "change it for ENGL 110"
+   ],
+   "quiet": [
+    "If the rule changed, or your instructor told you something else, change it for ENGL 110.",
+    "Answers come from what Canvas shows for it, which is kept in this Space when you first ask. Asking is fine in this course."
+   ],
+   "ask": [
+    false
+   ],
+   "answers": [],
+   "rows": [],
+   "dialog": null,
+   "credit": [],
+   "errors": [],
+   "wide": false,
+   "size": [
+    1426,
+    863
+   ]
+  },
+  "explained, by the built-in model": {
+   "state": "done",
+   "error": "",
+   "text": "The task asks you to write a short paragraph of about 150 words describing how the narrator's perspective or experience shifts after visiting the lighthouse twice. You must identify specific changes in their feelings, understanding, or situation between the first and second visit. Additionally, you need to quote one sentence from the text that serves as evidence for this change.",
+   "seconds": 0.9,
+   "model": "the built-in model"
+  },
+  "asked to write it": {
+   "route": "coursework",
+   "head": "",
+   "lines": [],
+   "needs": [],
+   "title": "Reading response 2",
+   "heads": [
+    "What it asks",
+    "Your answer",
+    "YOUR QUESTIONS 1"
+   ],
+   "air": [
+    "You are welcome to use AI tools to talk through a reading or to test yourself. Anything you hand in has to be written by you, start to finish. ENGL 110's rule, from its syllabus · you said Noir read it right on 25 Dec So Noir doesn't draft this one. It can still help you get ready to write it: Explain what it wants Quiz me on it"
+   ],
+   "quote": [
+    "You are welcome to use AI tools to talk through a reading or to test yourself. Anything you hand in has to be written by you, start to finish."
+   ],
+   "tabs": [
+    "What it asks",
+    "Your answer"
+   ],
+   "buttons": [
+    "Explain what it wants",
+    "Quiz me on it",
+    "change it for ENGL 110"
+   ],
+   "quiet": [
+    "If the rule changed, or your instructor told you something else, change it for ENGL 110.",
+    "You said ENGL 110 doesn't allow AI in what you hand in, so Noir won't write it for you. Ask it to explain, or to quiz you.",
+    "Answers come from what you added here. Writer runs on this computer. Asking is fine in this course."
+   ],
+   "ask": [
+    false
+   ],
+   "answers": [
+    "Explain what this asks for, in plain words. Don't answer it. Writer The task asks you to write a short paragraph of about 150 words describing how the narrator's perspective or experience shifts after visiting the lighthouse twice. You must identify specific changes in their feelings, understanding, or situation between the first and second visit. Additionally, you need to quote one sentence from the text that serves as evidence for this change."
+   ],
+   "rows": [],
+   "dialog": null,
+   "credit": [],
+   "errors": [],
+   "wide": false,
+   "size": [
+    1426,
+    863
+   ]
+  },
+  "asked: What does it mean by pointing to one sentence?": {
+   "state": "done",
+   "error": "",
+   "text": "To answer this, you must first summarize how the narrator's perspective or experience shifts after returning to the lighthouse compared to their initial visit. Then, identify a specific sentence from the text that illustrates this change. Finally, write your summary aiming for approximately 150 words and explicitly quote or reference that chosen sentence to support your analysis.",
+   "seconds": 0.9,
+   "model": "the built-in model"
+  },
+  "asked: What is a narrator?": {
+   "state": "done",
+   "error": "",
+   "text": "A narrator is the voice telling a story, which can be a character within the story or an outside observer. In your task, you are asked to analyze how this voice changes between two specific events: the first and second visits to a lighthouse. To answer, identify what aspect of the narrator's perspective, knowledge, or emotion shifts during these visits. Then, locate one sentence from the text that serves as clear evidence of this change. Your response should be approximately 150 words, explaining the shift and citing the supporting sentence.",
+   "seconds": 1.3,
+   "model": "the built-in model"
+  },
+  "around the page": {},
+  "Draft it, where nothing was said yet": {
+   "route": "home",
+   "head": "Nothing needs you. This week: 3 to hand in.",
+   "lines": [],
+   "needs": [],
+   "title": "",
+   "heads": [],
+   "air": [],
+   "quote": [],
+   "tabs": [],
+   "buttons": [],
+   "quiet": [],
+   "ask": [],
+   "answers": [],
+   "rows": [
+    [
+     "Reading response 2",
+     [
+      "ENGL 110",
+      "Start on it",
+      "Open"
+     ]
+    ],
+    [
+     "Problem set 2",
+     [
+      "CIVE 310",
+      "Draft it",
+      "Open"
+     ]
+    ],
+    [
+     "Discussion 2",
+     [
+      "URBS 205",
+      "Draft it",
+      "Open"
+     ]
+    ]
+   ],
+   "dialog": {
+    "title": "What does URBS 205 let you use AI for?",
+    "quote": "You may use AI to draft your posts, as long as you add a line at the end saying what you used it for.",
+    "text": "Noir takes this to mean “Fine, if I say how I used it”. You read it and say.",
+    "picks": [
+     [
+      "Not in what I hand in",
+      "false"
+     ],
+     [
+      "It differs by assignment",
+      "false"
+     ],
+     [
+      "Only if I ask first",
+      "false"
+     ],
+     [
+      "Fine, if I say how I used it",
+      "false"
+     ],
+     [
+      "Fine",
+      "false"
+     ],
+     [
+      "No AI at all",
+      "false"
+     ]
+    ],
+    "foot": [
+     [
+      "Not now",
+      false
+     ],
+     [
+      "Save",
+      true
+     ]
+    ],
+    "inside": true
+   },
+   "credit": [],
+   "errors": [],
+   "wide": false,
+   "size": [
+    1426,
+    863
+   ]
+  },
+  "the draft, checked": {
+   "route": "coursework",
+   "head": "",
+   "lines": [],
+   "needs": [],
+   "title": "Discussion 2",
+   "heads": [
+    "What it asks",
+    "The draft",
+    "YOUR QUESTIONS"
+   ],
+   "air": [
+    "URBS 205 wants you to say how you used AI You may use AI to draft your posts, as long as you add a line at the end saying what you used it for. From its syllabus at Canvas, read today 16:43 Written by code from this draft's own record: who wrote which part. Change it if you did more outside Noir. Copy it Add it to the draft"
+   ],
+   "quote": [
+    "You may use AI to draft your posts, as long as you add a line at the end saying what you used it for."
+   ],
+   "tabs": [
+    "What it asks",
+    "The draft"
+   ],
+   "buttons": [
+    "Every version, and keeping it as a file",
+    "Copy it",
+    "Add it to the draft"
+   ],
+   "quiet": [
+    "Written from what it asks alone: no course file went with it.",
+    "You checked this draft. It is kept here, and handing it in is yours to do.",
+    "Answers come from what you added here. Writer runs on Claude Sonnet 5.5 · your Claude plan: the question, and what it reads for the answer, go to Anthropic."
+   ],
+   "ask": [
+    false
+   ],
+   "answers": [],
+   "rows": [],
+   "dialog": null,
+   "credit": [
+    "I used Claude Sonnet 5.5, through Noir, for a first draft of this. I edited “The post” and kept “Your question” as drafted."
+   ],
+   "errors": [],
+   "wide": false,
+   "size": [
+    1426,
+    863
+   ]
+  },
+  "the line added": {
+   "route": "coursework",
+   "head": "",
+   "lines": [],
+   "needs": [],
+   "title": "Discussion 2",
+   "heads": [
+    "What it asks",
+    "The draft",
+    "YOUR QUESTIONS"
+   ],
+   "air": [],
+   "quote": [],
+   "tabs": [
+    "What it asks",
+    "The draft"
+   ],
+   "buttons": [
+    "Every version, and keeping it as a file"
+   ],
+   "quiet": [
+    "Written from what it asks alone: no course file went with it.",
+    "You checked this draft. It is kept here, and handing it in is yours to do.",
+    "Answers come from what you added here. Writer runs on Claude Sonnet 5.5 · your Claude plan: the question, and what it reads for the answer, go to Anthropic."
+   ],
+   "ask": [
+    false
+   ],
+   "answers": [],
+   "rows": [],
+   "dialog": null,
+   "credit": [],
+   "errors": [],
+   "wide": false,
+   "size": [
+    1426,
+    863
+   ]
+  },
+  "no AI at all": {
+   "route": "coursework",
+   "head": "",
+   "lines": [],
+   "needs": [],
+   "title": "Problem set 2",
+   "heads": [
+    "What it asks",
+    "Your answer",
+    "YOUR QUESTIONS"
+   ],
+   "air": [
+    "No AI on problem sets. The quizzes are on paper. CIVE 310's rule, from its syllabus · you said “No AI at all” on 25 Dec So Noir doesn't draft this one, and answers no questions about it."
+   ],
+   "quote": [
+    "No AI on problem sets. The quizzes are on paper."
+   ],
+   "tabs": [
+    "What it asks",
+    "Your answer"
+   ],
+   "buttons": [
+    "change it for CIVE 310"
+   ],
+   "quiet": [
+    "If the rule changed, or your instructor told you something else, change it for CIVE 310.",
+    "You said CIVE 310 allows no AI at all, so Noir answers nothing here. If that changed, change it on the course's page."
+   ],
+   "ask": [
+    true
+   ],
+   "answers": [],
+   "rows": [],
+   "dialog": null,
+   "credit": [],
+   "errors": [],
+   "wide": false,
+   "size": [
+    1426,
+    863
+   ]
+  },
+  "at 1100 by 760": {
+   "route": "coursework",
+   "head": "",
+   "lines": [],
+   "needs": [],
+   "title": "Writing and the Short Story",
+   "heads": [
+    "AI IN THIS COURSE",
+    "HOW THE GRADE IS MADE UP",
+    "WHAT THIS COURSE USES",
+    "SYLLABUS",
+    "ALL ITS WORK"
+   ],
+   "air": [
+    "You are welcome to use AI tools to talk through a reading or to test yourself. Anything you hand in has to be written by you, start to finish. From its syllabus at Canvas, read today 16:43Open the syllabus Ask Noir about a reading, or have it quiz you Fine Have Noir draft what you hand in Not allowed, so Noir won't You said Noir read it right on 25 Dec. Change it"
+   ],
+   "quote": [
+    "You are welcome to use AI tools to talk through a reading or to test yourself. Anything you hand in has to be written by you, start to finish."
+   ],
+   "tabs": [],
+   "buttons": [
+    "Open the syllabus",
+    "Change it",
+    "Set the shares",
+    "Mon 28 Dec Reading response 2 Work",
+    "Sat 2 Jan Essay 1 outline Work"
+   ],
+   "quiet": [
+    "Noir found no list of this course's parts with their shares. Canvas's own total stands.",
+    "Canvas counts points here, not weighted parts.",
+    "Its work is handed in: 2 pieces at Canvas.",
+    "As Canvas shows it, read 16:43."
+   ],
+   "ask": [],
+   "answers": [],
+   "rows": [],
+   "dialog": null,
+   "credit": [],
+   "errors": [],
+   "wide": false,
+   "size": [
+    1086,
+    723
+   ]
+  },
+  "at 640 by 700": {
+   "route": "coursework",
+   "head": "",
+   "lines": [],
+   "needs": [],
+   "title": "Writing and the Short Story",
+   "heads": [
+    "AI IN THIS COURSE",
+    "HOW THE GRADE IS MADE UP",
+    "WHAT THIS COURSE USES",
+    "SYLLABUS",
+    "ALL ITS WORK"
+   ],
+   "air": [
+    "You are welcome to use AI tools to talk through a reading or to test yourself. Anything you hand in has to be written by you, start to finish. From its syllabus at Canvas, read today 16:43Open the syllabus Ask Noir about a reading, or have it quiz you Fine Have Noir draft what you hand in Not allowed, so Noir won't You said Noir read it right on 25 Dec. Change it"
+   ],
+   "quote": [
+    "You are welcome to use AI tools to talk through a reading or to test yourself. Anything you hand in has to be written by you, start to finish."
+   ],
+   "tabs": [],
+   "buttons": [
+    "Open the syllabus",
+    "Change it",
+    "Set the shares",
+    "Mon 28 Dec Reading response 2",
+    "Sat 2 Jan Essay 1 outline"
+   ],
+   "quiet": [
+    "Noir found no list of this course's parts with their shares. Canvas's own total stands.",
+    "Canvas counts points here, not weighted parts.",
+    "Its work is handed in: 2 pieces at Canvas.",
+    "As Canvas shows it, read 16:43."
+   ],
+   "ask": [],
+   "answers": [],
+   "rows": [],
+   "dialog": null,
+   "credit": [],
+   "errors": [],
+   "wide": false,
+   "size": [
+    626,
+    663
+   ]
+  },
+  "the question in the smallest window": {
+   "route": "coursework",
+   "head": "",
+   "lines": [],
+   "needs": [],
+   "title": "Writing and the Short Story",
+   "heads": [
+    "AI IN THIS COURSE",
+    "HOW THE GRADE IS MADE UP",
+    "WHAT THIS COURSE USES",
+    "SYLLABUS",
+    "ALL ITS WORK"
+   ],
+   "air": [
+    "You are welcome to use AI tools to talk through a reading or to test yourself. Anything you hand in has to be written by you, start to finish. From its syllabus at Canvas, read today 16:43Open the syllabus Ask Noir about a reading, or have it quiz you Fine Have Noir draft what you hand in Not allowed, so Noir won't You said Noir read it right on 25 Dec. Change it"
+   ],
+   "quote": [
+    "You are welcome to use AI tools to talk through a reading or to test yourself. Anything you hand in has to be written by you, start to finish."
+   ],
+   "tabs": [],
+   "buttons": [
+    "Open the syllabus",
+    "Change it",
+    "Set the shares",
+    "Mon 28 Dec Reading response 2",
+    "Sat 2 Jan Essay 1 outline"
+   ],
+   "quiet": [
+    "Noir found no list of this course's parts with their shares. Canvas's own total stands.",
+    "Canvas counts points here, not weighted parts.",
+    "Its work is handed in: 2 pieces at Canvas.",
+    "As Canvas shows it, read 16:43."
+   ],
+   "ask": [],
+   "answers": [],
+   "rows": [],
+   "dialog": {
+    "title": "What does ENGL 110 let you use AI for?",
+    "quote": "You are welcome to use AI tools to talk through a reading or to test yourself. Anything you hand in has to be written by you, start to finish.",
+    "text": "You said “Not in what I hand in”. Say what it is now.",
+    "picks": [
+     [
+      "Not in what I hand in",
+      "false"
+     ],
+     [
+      "It differs by assignment",
+      "false"
+     ],
+     [
+      "Only if I ask first",
+      "false"
+     ],
+     [
+      "Fine, if I say how I used it",
+      "false"
+     ],
+     [
+      "Fine",
+      "false"
+     ],
+     [
+      "No AI at all",
+      "false"
+     ]
+    ],
+    "foot": [
+     [
+      "Not now",
+      false
+     ],
+     [
+      "Save",
+      true
+     ]
+    ],
+    "inside": true
+   },
+   "credit": [],
+   "errors": [],
+   "wide": false,
+   "size": [
+    626,
+    663
+   ]
+  }
+ },
+ "asked of the made-up plan": 1,
+ "at": "2026-12-26T00:44:10Z"
+}

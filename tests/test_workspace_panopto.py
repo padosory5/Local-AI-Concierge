@@ -29,6 +29,7 @@ PLAY = Path(__file__).with_name("workspace_panopto.js")
 WEB = Path(workspace.__file__).parent / "web"
 PLACE = CATALOG["panopto"]
 WAY = PLACE.way("client")
+LABELLED = [one.label if at == 0 else f"{at + 1}. Paste the {one.label}" for at, one in enumerate(WAY.settings)]  # the steps of making it are numbered, the making itself first
 AT = "13:05"  # when it was connected or read, by the stand-in clock in workspace_panopto.js
 WAITING = "Waiting for you to sign in to Panopto in your browser."
 ADDERS = ["Choose files", "Choose a folder", "From this Space", "Paste text"]
@@ -60,6 +61,8 @@ def told(tmp_path_factory):
         out["refusedWhy"] = home.places.connect("panopto", "client", dict(TYPED, address="not an address"))["why"]
         _, state = home.begin()
         out["waiting"] = home.places.listing()
+        home.places._answered("panopto", {"error": "unauthorized_client"})  # sent back with an error, and without this sign-in's mark
+        out["sentBack"] = home.places.listing()
         home.come_back(port, state, more="&error=access_denied")
         out["failed"] = home.places.listing()
         home.places.stop_connecting("panopto")
@@ -108,16 +111,19 @@ def test_the_page_is_told_how_a_sign_in_stands_and_never_its_address_or_a_secret
 
     assert state("before")["connected"] is False and state("before")["signing"] is None and state("before")["gives"] is False
     assert state("waiting")["connected"] is False and state("waiting")["signing"] == {"way": "client", "waiting": True, "why": ""}
-    assert state("failed")["signing"] == {"way": "client", "waiting": False, "why": "Panopto didn't sign you in. Nothing was kept."}
+    assert state("failed")["signing"] == {"way": "client", "waiting": False, "why": f"Panopto didn't sign you in. Nothing was kept. {panopto.PUTS_RIGHT}"}
+    back = state("sentBack")["signing"]
+    assert set(back) == {"way", "waiting", "why", "back"} and back["waiting"] is True and "Server-side Web Application" in back["back"]
     assert state("connected")["connected"] is True and state("connected")["gives"] is True and state("connected")["due"] is False and state("connected")["signs_in"] is True
     assert state("signedOut")["error"] == panopto.SIGN_IN_AGAIN and state("signedOut")["connected"] is True and state("signedOut")["signing"] is None
     assert state("signingAgain")["signing"]["waiting"] is True and state("signingAgain")["connected"] is True
-    for name in ("before", "waiting", "failed", "connected", "signedOut", "signingAgain", "both", "material", "fetched", "second", "noCaptions"):
+    for name in ("before", "waiting", "sentBack", "failed", "connected", "signedOut", "signingAgain", "both", "material", "fetched", "second", "noCaptions"):
         text = json.dumps(told[name])
         assert CLIENT_SECRET not in text and "oauth2" not in text and "made-up-pass" not in text and "made-up-renewing" not in text and "state=" not in text, name
     # What a place hands a task is declared, so the page needs no word of its own for it.
     declared = next(one for one in told["connected"]["connections"] if one["key"] == "panopto")
-    assert declared["gives"] == {"what": "Captions", "listed": PLACE.gives.listed, "paste": PLACE.gives.paste, "placeholder": PLACE.gives.placeholder}
+    assert declared["gives"] == {"what": "Captions", "listed": PLACE.gives.listed, "paste": PLACE.gives.paste, "placeholder": PLACE.gives.placeholder,
+                                 "grouped": "Panopto folder", "follows": PLACE.gives.follows, "finds": PLACE.gives.finds, "find": PLACE.gives.find}
     assert told["both"]["due"]["sources"] and [one["key"] for one in told["both"]["due"]["sources"]] == ["canvas"]
 
 
@@ -126,13 +132,13 @@ def test_the_page_is_told_how_a_sign_in_stands_and_never_its_address_or_a_secret
 
 def test_the_form_is_the_places_own_declaration_and_says_what_to_make_there_above_the_box_that_needs_it(played):
     form = played["signingIn"]["form"]
-    assert form["title"] == "Connect Panopto" and form["picker"] == 0 and form["actions"] == [["Cancel", ""], ["Sign in to Panopto", "primary"]]
-    assert [(field["label"], field["hint"], field["placeholder"]) for field in form["fields"]] == [(setting.label, setting.where, setting.placeholder) for setting in WAY.settings]
+    assert form["title"] == WAY.title == "Read my lectures from Panopto" and form["picker"] == 0 and form["actions"] == [["Cancel", ""], ["Sign in to Panopto", "primary"]]
+    assert [(field["label"], field["hint"], field["placeholder"]) for field in form["fields"]] == [(label, setting.where, setting.placeholder) for label, setting in zip(LABELLED, WAY.settings, strict=True)]
     # Only the secret is typed into a box that hides it and that the browser is told not to remember.
     assert [(field["type"], field["autocomplete"], field["value"]) for field in form["fields"]] == [("text", "", ""), ("text", "", ""), ("password", "off", "")]
     client = WAY.settings[1]
-    assert form["make"] == [{"words": [client.before], "copy": [[label, value, "Copy", f"Copy “{value}”"] for label, value in client.copy]}]
-    assert form["order"] == [WAY.settings[0].label, "conn-make", client.label, WAY.settings[2].label, "conn-told", "part-quiet"]
+    assert form["make"] == [{"words": [f"1. {client.before}"], "copy": [[label, value, "Copy", f"Copy “{value}”"] for label, value in client.copy]}]
+    assert form["order"] == [WAY.settings[0].label, "conn-make", *LABELLED[1:], "conn-finds", "conn-told", "part-quiet"]  # what pressing it also does is said before what is read
     assert form["told"] == [["Noir reads", WAY.reads], ["Leaves this computer", PLACE.leaves]] and form["quiet"] == [["part-quiet", WAY.note]]
 
 
@@ -174,12 +180,12 @@ def test_when_the_browser_has_come_back_the_card_is_connected_and_it_is_said_onc
     assert facts(card) == {"Connected by": "API client · school.panopto.test", "Noir reads": WAY.reads, "Leaves this computer": PLACE.leaves, "Connected": AT,
                            "For a task": "Captions: add them with “From Panopto” when you give an agent work."}
     # It has no dates: nothing to read again, nothing read behind the page, and nothing said to be due.
-    assert card["buttons"] == [["Change", "on"], ["Disconnect", "on"]] and back["checked"] == 0 and back["duePanel"] is None and back["dueCount"] is None
+    assert card["buttons"] == [["Stop reading lectures", "on"], ["Change", "on"], ["Disconnect", "on"]] and back["checked"] == 0 and back["duePanel"] is None and back["dueCount"] is None
 
 
 def test_changing_it_fills_in_what_is_no_secret_and_never_the_secret(played):
     change = played["signingIn"]["change"]
-    assert [(field["label"], field["value"]) for field in change["fields"]] == [(WAY.settings[0].label, "school.panopto.test"), ("Client ID", CLIENT_ID), ("Client Secret", "")]
+    assert [(field["label"], field["value"]) for field in change["fields"]] == [(WAY.settings[0].label, "school.panopto.test"), (LABELLED[1], CLIENT_ID), (LABELLED[2], "")]
     assert change["actions"][1] == ["Sign in to Panopto", "primary"] and played["signingIn"]["secretSeen"] is False
 
 
@@ -195,8 +201,13 @@ def test_a_sign_in_that_came_to_nothing_says_why_on_the_card_with_the_way_to_try
     # A window opened while a sign-in waits shows the wait, and reads nothing behind it.
     assert went["opened"]["card"]["status"] == ["status wait", "Waiting for your sign-in"] and went["opened"]["checked"] == 0
     failed = went["failed"]["card"]
-    assert failed["status"] == ["status off", "Not connected"] and failed["bad"] == ["Panopto didn't sign you in. Nothing was kept."] and failed["notices"] == []
+    assert failed["status"] == ["status off", "Not connected"] and failed["bad"] == [f"Panopto didn't sign you in. Nothing was kept. {panopto.PUTS_RIGHT}"] and failed["notices"] == []
     assert failed["buttons"] == [["Connect Panopto", "on"]] and went["failed"]["toasts"] == []  # never said to be connected
+    # Come back with something else while Noir waits: still waiting, with the same two buttons, and what to check in the app's side's words.
+    sent = went["sentBack"]
+    assert sent["card"]["status"] == ["status wait", "Waiting for your sign-in"] and sent["card"]["notices"] == [f"{WAITING} Nothing is kept until you have."] and sent["toasts"] == []
+    assert sent["card"]["bad"] == [f"Panopto sent your browser back without signing you in. {panopto.PUTS_RIGHT} To type anything again, press Stop waiting first."]
+    assert sent["card"]["buttons"] == went["opened"]["card"]["buttons"] == [["Open the sign-in again", "on"], ["Stop waiting", "on"]] and went["opened"]["card"]["bad"] == []
     stopped = went["stopped"]
     assert stopped["calls"] == [["stop_connecting", "panopto"]] and stopped["card"]["buttons"] == [["Connect Panopto", "on"]] and stopped["card"]["notices"] == [] and stopped["toasts"] == []
 
@@ -217,8 +228,8 @@ def test_a_sign_in_the_place_no_longer_takes_is_said_on_the_card_with_its_own_si
 def test_beside_a_place_that_knows_what_is_due_this_one_is_no_source_of_it(played):
     both = played["signedOut"]["both"]
     assert both["source"] == f"Canvas · read {AT}" and both["checks"] == 1
-    assert both["cards"] == [["Canvas", "Connected", ["Read again", "Change", "Disconnect"]], ["Panopto", "Connected", ["Change", "Disconnect"]],
-                             ["Gradescope", "Nothing added", ["Paste a course's list"]]]
+    assert both["cards"] == [["Canvas", "Connected", ["Read again", "Change", "Disconnect"]], ["Panopto", "Connected", ["See them", "Choose a folder", "Choose", "Look now", "Stop reading lectures", "Change", "Disconnect"]],
+                             ["Gradescope", "Not connected", ["Sign in to Gradescope", "Paste a course's list"]]]
 
 
 # ---------------------------------------------------------------- the Brief
@@ -299,13 +310,14 @@ def test_in_a_practice_run_what_is_fetched_is_words_kept_as_a_note(played, told)
 
 def test_the_pages_know_no_place_by_name_and_keep_nothing_of_one():
     brief, giving, page = ((WEB / name).read_text(encoding="utf-8") for name in ("brief.js", "giving.js", "connections.js"))
-    for text in (brief, giving, page):
+    for text in (brief, giving, page.replace("window.noir.lectures", "")):  # (the part of the page that draws what such a place keeps goes by that name)
         assert not re.search(r"canvas|panopto|instructure|gradescope|caption|lecture", text, re.I)  # a place, and what it gives, are its declaration
     assert not re.search(r"localStorage|sessionStorage|document\.cookie|indexedDB", brief + giving)
     # Of a place, the Brief asks the app's side three things and nothing else.
     assert set(re.findall(r"api\(?\)?\.(connections|material|fetch_material|connect|disconnect|sign_in_place|stop_connecting|check_connections)\b", brief)) == {"connections", "material", "fetch_material"}
     # What is typed into the form is read out of the boxes only inside the call that hands it over, and the sign-in's address is never the page's.
-    assert page.count(".value]") == 1 and "done.open" not in page.replace("done.opened", "") and 'setting.kind === "secret"' in page and SECRET == "secret"
+    # (Twice: the form, and the sheet on which a way says what it is before it opens anything.)
+    assert page.count(".value]") == 2 and "done.open" not in page.replace("done.opened", "") and 'setting.kind === "secret"' in page and SECRET == "secret"
 
 
 def test_the_stylesheet_has_what_the_form_and_the_list_are_drawn_with():

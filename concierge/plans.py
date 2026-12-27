@@ -20,6 +20,7 @@ that can't be used fails the task with the reason.
 
 from __future__ import annotations
 
+import base64
 import json
 import os
 import queue
@@ -39,6 +40,7 @@ from .ollama import BROKEN_FORM, MALFORMED, UNREACHED, OllamaError
 LOCAL = "local"            # what an agent's `model` says when it runs on this computer
 FILE_NAME = "plans.json"   # which plans the user switched on, in the data folder
 ANSWER_SECONDS = 300       # the longest one answer may take before the task is told it took too long
+MOST_PICTURES = 20  # shown with one question
 POLL_SECONDS = 0.2         # how often a waiting call looks whether Stop was pressed
 END_SECONDS = 10           # for the app to leave once its last line is read
 SAID_CHARS = 300
@@ -57,7 +59,7 @@ AS_ASSISTANT = "Answer as this assistant, and with nothing but its answer:"
 IN_WORDS = "Reply with one JSON object and nothing else, matching this JSON Schema exactly:"
 
 LEAVES = ("When an agent runs on it, the task and what goes with the task are sent to {company}, through {app}. "
-          "Search words, page notes and everything else stay on this computer.")
+          "For a web search that includes Noir's notes of the pages it read. Nothing else is sent to {company}.")
 NOT_KNOWN = "This agent is set to run on something Noir doesn't know ({key}). Choose what it runs on again, on its form."
 NOT_INSTALLED = "{app} isn't installed on this computer, so {plan} can't be used. Get it on Connections, or set the agent to run on this computer."
 NOT_SIGNED_IN = "{app} isn't signed in, so {plan} can't be used. Sign in on Connections, or set the agent to run on this computer."
@@ -139,6 +141,11 @@ def as_one(messages: list[dict]) -> str:
     return f"{AS_ASSISTANT}\n{system}\n\n{said}" if system else said
 
 
+def pictures_in(messages: list[dict]) -> list[str]:
+    """The pictures that go with a question, in order: each a PNG written as base64, kept on its message as `images`."""
+    return [one for message in messages for one in (message.get("images") or []) if isinstance(one, str) and one][:MOST_PICTURES]
+
+
 def _json_in(text: str):
     """The JSON object in a reply, with or without words or a code fence around it; None when there is none."""
     start, end = text.find("{"), text.rfind("}")
@@ -165,9 +172,21 @@ def _said(message: str) -> str:
     return message if message.endswith((".", "!", "?")) else message + "."
 
 
+_going: list = []  # the apps that are answering now, for the program's end
+
+
+def end_started() -> None:
+    """End every app that is still answering: Noir is closing, and nobody is left to read what it writes."""
+    for process in list(_going):
+        if process.poll() is None:
+            PlanModel._end(process)
+
+
 class PlanModel:
     """One model of one plan, asked where the runtime would ask Ollama. One is made for each
     run, with that run's Stop."""
+
+    sees = True  # both apps' models can be shown pictures with a question
 
     def __init__(self, accounts: Accounts, app: str, model: str, name: str = "", stopped: threading.Event | None = None,
                  popen=None, clock=time.monotonic):
@@ -189,7 +208,7 @@ class PlanModel:
         """The answer in pieces as they come (Claude Code), or whole (Codex). Stop ends it at
         once, and what came before it is all that is given."""
         try:
-            for kind, value in self._ask(as_one(messages)):
+            for kind, value in self._ask(as_one(messages), pictures=pictures_in(messages)):
                 if kind == "text" and value:
                     yield value
         except Stopped:
@@ -198,9 +217,9 @@ class PlanModel:
     def chat_json(self, model: str, messages: list[dict], schema: dict, think=None, **more) -> dict:
         """One form, filled through the app's own way of forcing a shape. An app that refuses
         that is asked once more in words. A reply that is no form is a broken form, kept whole."""
-        prompt = as_one(messages)
+        prompt, pictures = as_one(messages), pictures_in(messages)
         try:
-            text, filled = self._filled(prompt, schema)
+            text, filled = self._filled(prompt, schema, pictures)
         except PlanTrouble as error:
             # Only an app that answered with a refusal is asked again: one that is missing, would not start or took
             # too long would do the same a second time, and the second wait would be as long as the first.
@@ -208,37 +227,64 @@ class PlanModel:
                 raise
             if self.stopped.is_set():
                 raise Stopped from None
-            text, filled = self._filled(f"{prompt}\n\n{IN_WORDS}\n{json.dumps(schema)}", None)
+            text, filled = self._filled(f"{prompt}\n\n{IN_WORDS}\n{json.dumps(schema)}", None, pictures)
         if not isinstance(filled, dict):
             raise OllamaError(BROKEN_FORM, MALFORMED, content=text, reason=self.last_reason, tokens=self.last_tokens)
         return filled
 
     # ------------------------------------------------------------ the apps
 
-    def _filled(self, prompt: str, schema: dict | None) -> tuple[str, dict | None]:
+    def _filled(self, prompt: str, schema: dict | None, pictures: list[str] | None = None) -> tuple[str, dict | None]:
         text, filled = "", None
-        for kind, value in self._ask(prompt, schema):
+        for kind, value in self._ask(prompt, schema, pictures):
             if kind == "text":
                 text += value
             elif kind == "form":
                 filled = value
         return text, filled if isinstance(filled, dict) else _json_in(text)
 
-    def _command(self, program: str, folder: str, schema: dict | None) -> list[str]:
+    @staticmethod
+    def _end(process) -> None:
+        """End the app and whatever it started. One installed through npm is a small program that starts the real one: ended by itself,
+        the real one went on answering, and using the plan, after Stop."""
+        pid = getattr(process, "pid", None)
+        if sys.platform == "win32" and isinstance(pid, int):
+            try:
+                subprocess.run(["taskkill", "/T", "/F", "/PID", str(pid)], stdin=subprocess.DEVNULL, stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL, timeout=END_SECONDS, creationflags=NO_WINDOW, check=False)
+            except (OSError, subprocess.SubprocessError):
+                pass
+        if process.poll() is None:
+            process.kill()
+
+    def _command(self, program: str, folder: str, schema: dict | None, pictures: list[str] | None = None) -> list[str]:
         if self.app == CODEX:
-            command = [program, "exec", "--json", "-m", self.model, "-s", "read-only", "--skip-git-repo-check", "--ephemeral", "-C", folder]
+            shown = []
+            for at, one in enumerate(pictures or [], 1):  # Codex takes a picture as a file: beside the form, in the folder that is cleared when it is done
+                place = Path(folder) / f"page-{at}.png"
+                place.write_bytes(base64.b64decode(one))
+                shown += ["-i", str(place)]
+            command = [program, "exec", "--json", *shown, "-m", self.model, "-s", "read-only", "--skip-git-repo-check", "--ephemeral", "-C", folder]
             if schema is not None:
                 form = Path(folder) / "form.json"
                 form.write_text(json.dumps(strict(schema)), encoding="utf-8")
                 command += ["--output-schema", str(form)]
             return command + ["-"]
         command = [program, "-p", "--output-format", "stream-json", "--verbose", "--include-partial-messages", "--model", self.model,
-                   "--disallowedTools", CLAUDE_NO_TOOLS, "--system-prompt", WRITER]
+                   "--disallowedTools", CLAUDE_NO_TOOLS, "--system-prompt", WRITER, "--no-session-persistence"]  # as Codex's --ephemeral: no copy of the question is left on this computer
+        if pictures:
+            command += ["--input-format", "stream-json"]  # the question then goes in as one message, with its pictures in it
         if schema is not None:
             command += ["--json-schema", json.dumps(schema)]
         return command
 
-    def _ask(self, prompt: str, schema: dict | None = None) -> Iterator[tuple[str, object]]:
+    def _question(self, prompt: str, pictures: list[str] | None) -> str:
+        """What the app is given to read: the question as it is, or, for Claude Code with pictures, one message that holds both."""
+        if not pictures or self.app == CODEX:
+            return prompt
+        shown = [{"type": "image", "source": {"type": "base64", "media_type": "image/png", "data": one}} for one in pictures]
+        return json.dumps({"type": "user", "message": {"role": "user", "content": [{"type": "text", "text": prompt}, *shown]}}) + "\n"
+
+    def _ask(self, prompt: str, schema: dict | None = None, pictures: list[str] | None = None) -> Iterator[tuple[str, object]]:
         """One question to the app: ("text", a piece of the answer) and, for a form the app
         filled itself, ("form", it). What it read and wrote and why it stopped are kept."""
         self.last_tokens, self.last_reason, self.last_content = (0, 0), "", ""
@@ -255,8 +301,8 @@ class PlanModel:
             if self.app == CLAUDE_CODE and schema is not None and program.lower().endswith((".cmd", ".bat")):
                 # Claude Code's form goes on the command line, which a program started through a .cmd file mangles: asked in words.
                 prompt, schema = f"{prompt}\n\n{IN_WORDS}\n{json.dumps(schema)}", None
-            command = self._command(program, empty, schema)
-            lines = self._lines(command, prompt, empty, about)
+            command = self._command(program, empty, schema, pictures)
+            lines = self._lines(command, self._question(prompt, pictures), empty, about)
             try:
                 for event in lines:
                     for kind, value in (self._codex(event) if self.app == CODEX else self._claude(event, bool(written))):
@@ -318,6 +364,7 @@ class PlanModel:
                                   errors="replace", cwd=folder, creationflags=NO_WINDOW if sys.platform == "win32" else 0)
         except OSError as error:
             raise PlanTrouble(NOT_STARTED.format(**about), said=str(error)) from error
+        _going.append(process)
         heard: queue.Queue = queue.Queue()
         complaints: list[str] = []
 
@@ -374,7 +421,8 @@ class PlanModel:
                 pass
         finally:
             if process.poll() is None:
-                process.kill()
+                self._end(process)
+            _going[:] = [one for one in _going if one is not process]
             self._exit = process.poll()
             self._last_error = complaints[-1] if complaints else ""
 

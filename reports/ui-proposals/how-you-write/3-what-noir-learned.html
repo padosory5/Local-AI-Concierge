@@ -1,0 +1,25 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><title>Still</title>
+<link rel="stylesheet" href="../../../concierge/ui/workspace/web/noir.css"><link rel="stylesheet" href="still.css"></head><body>
+<aside id="sidebar"></aside><main id="content"></main>
+<div id="layer" hidden></div><div id="toast" hidden></div><div id="ghost" hidden></div>
+<script src="../../../concierge/ui/workspace/web/parts.js"></script><script src="../../../concierge/ui/workspace/web/cast.js"></script><script src="../../../concierge/ui/workspace/web/store.js"></script><script src="../../../concierge/ui/workspace/web/reading.js"></script><script src="../../../concierge/ui/workspace/web/due.js"></script><script src="../../../concierge/ui/workspace/web/kit.js"></script><script src="shared.js"></script>
+<script>
+side("settings");
+const own = (says, from) => el("div", "learn", el("q", "", says), button("btn small", "Take it off", no), el("small", "", from));
+const habit = (what, from, act = "Not me") => el("div", "learn", el("b", "", what), button("btn small", act, no), el("small", "", ...from));
+show(el("div", "page settings learned", button("back", [icon("right", 12), "Settings"], no),
+  el("div", "page-head", el("div", "page-title", el("h1", "", "How you write"), el("p", "", "Drafts follow this. Take off anything that isn't you.")),
+    el("label", "own-add", el("span", "", "Use it in drafts"), box(true))),
+  set("What you keep changing", el("div", "",
+      habit("Leave out \u201cmoreover\u201d and \u201ccrucial\u201d", ["You took them out twice: Discussion 6, Reading response 2"]),
+      habit("Put the answer first, then the working", ["You moved it twice: Problem set 1, Problem set 2"]),
+      habit("Write the unit after every number", ["You added them twice: Problem set 1, Lab report 1"]),
+      habit("\u201cKeep it shorter\u201d", ["You told Noir this on 2 drafts"])),
+    el("p", "set-fine", "Learned the second time you make the same change. A corrected number, a fixed typo and pasted text don't count.")),
+  set("Your own words", el("div", "",
+      own("I take the 44 to campus most days, so the bus lane reading hit close to home.", "Discussion 3, URBS 205 \u00b7 93 words"),
+      own("My street has two trees and one of them is dead, so I kind of laughed at the canopy goal.", "Discussion 5, URBS 205 \u00b7 92 words"),
+      own("The narrator says she forgives him, but I don't buy it. She keeps bringing up the watch.", "Reading response 1, ENGL 110 \u00b7 186 words")),
+    el("div", "set-row", el("p", "set-fine", "These go to Anthropic with each post or essay Noir drafts. Problem sets get only the list above."), button("btn small", "Add more", no))),
+  el("div", "own-foot", el("span", "set-fine", "Kept on this computer. It leaves only with a draft you ask for."), button("btn small", "Compare two drafts again", no), button("btn small danger-quiet", "Forget all of it", no))));
+</script></body></html>

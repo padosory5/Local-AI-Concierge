@@ -1,0 +1,24 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><title>Still</title>
+<link rel="stylesheet" href="../../../concierge/ui/workspace/web/noir.css"><link rel="stylesheet" href="still.css"></head><body>
+<aside id="sidebar"></aside><main id="content"></main>
+<div id="layer" hidden></div><div id="toast" hidden></div><div id="ghost" hidden></div>
+<script src="../../../concierge/ui/workspace/web/parts.js"></script><script src="../../../concierge/ui/workspace/web/cast.js"></script><script src="../../../concierge/ui/workspace/web/store.js"></script><script src="../../../concierge/ui/workspace/web/reading.js"></script><script src="../../../concierge/ui/workspace/web/due.js"></script><script src="../../../concierge/ui/workspace/web/kit.js"></script><script src="shared.js"></script>
+<script>
+side("settings");
+show(el("div", "page settings tabbed", tabs(),
+  set("How you write", el("div", "set-row", el("p", "", "Noir doesn't know how you write yet, so drafts sound like the AI."), button("btn primary", "Show Noir how", no)),
+    el("p", "set-fine", "It learns from work you pick, and from what you change in its drafts.")),
+  set("Your school", el("div", "set-row", el("p", "", "Noir reads 3 places for you."), button("btn", "Connections", no)), el("ul", "set-sites", ...["Canvas \u00b7 Noir's own browser", "Gradescope \u00b7 Check it for me", "Panopto \u00b7 API client"].map((one) => el("li", "", icon("check", 12), one)))),
+  set("The AI that does the work", el("p", "", ""))));
+const row = (on, name, course, words, says) => el("label", "own-row", box(on), el("b", "", name, " ", el("span", "", course)), el("span", "n", words), el("p", "", says));
+over(el("div", "dialog wide", el("div", "dialog-head", el("h2", "", "Which of these did you write yourself?"), button("icon-btn", icon("close"), no)),
+  el("div", "dialog-body",
+    el("p", "dialog-text", "Noir's drafts will follow the way you wrote these. Leave out anything a friend or an AI helped with."),
+    el("div", "", el("p", "own-group", "You typed these at Canvas"), el("div", "own-rows",
+      row(true, "Discussion 3", "URBS 205", "93 words", "\u201cI take the 44 to campus most days, so the bus lane reading hit close to home. Honestly I didn't expect\u2026\u201d"),
+      row(true, "Discussion 5", "URBS 205", "92 words", "\u201cMy street has two trees and one of them is dead, so I kind of laughed at the canopy goal\u2026\u201d"),
+      row(true, "Reading response 1", "ENGL 110", "186 words", "\u201cThe narrator says she forgives him, but I don't buy it. She keeps bringing up the watch\u2026\u201d"),
+      row(false, "Group proposal", "CIVE 310", "240 words", "\u201cOur team proposes a two-stage approach to the culvert at Mill Creek\u2026\u201d"))),
+    el("div", "own-add", button("btn small", "Add a file", no), button("btn small", "Paste something", no))),
+  el("div", "dialog-foot", el("span", "dialog-note", "Up to 3 of the ones you tick go to Anthropic with each post or essay Noir drafts."), el("span", "spacer", ""), button("btn", "Cancel", no), button("btn primary", "Use these 3", no))));
+</script></body></html>

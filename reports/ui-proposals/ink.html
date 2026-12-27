@@ -1,0 +1,671 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Noir · Ink</title>
+<style>
+@font-face { font-family: "Instrument Serif"; src: url("../../concierge/ui/web/fonts/InstrumentSerif-Regular.woff2") format("woff2"); font-style: normal; }
+@font-face { font-family: "Instrument Serif"; src: url("../../concierge/ui/web/fonts/InstrumentSerif-Italic.woff2") format("woff2"); font-style: italic; }
+
+:root {
+  --ink: #0e0e10;          /* the ground */
+  --ink-deep: #0a0a0c;     /* the side list */
+  --lift: #151518;         /* a sheet on the ground */
+  --lift2: #1d1d22;        /* the one that is open */
+  --line: rgba(255, 255, 255, .09);
+  --line2: rgba(255, 255, 255, .18);
+  --white: #f6f4f7;
+  --text: #e4e1e7;
+  --dim: #b7b4bc;          /* second lines and labels: about 9 to 1 on the ground */
+  --faint: #9d9aa3;        /* the quietest print, still about 7 to 1 */
+  --lilac: #cdb2de;        /* needs you, and nothing else */
+  --lilac-ink: #1b1422;    /* words on a lilac button */
+  --serif: "Instrument Serif", Georgia, serif;
+  --sans: "Segoe UI Variable Text", "Segoe UI", system-ui, sans-serif;
+  --mono: "Cascadia Mono", Consolas, monospace;
+}
+
+* { box-sizing: border-box; }
+html, body { margin: 0; width: 100vw; height: 100vh; overflow: hidden; }
+body {
+  display: grid; grid-template-columns: 212px minmax(0, 1fr);
+  background: var(--ink); color: var(--text);
+  font: 14px/1.45 var(--sans); -webkit-font-smoothing: antialiased;
+}
+p, h1, h2, ul, ol, dl, dd { margin: 0; padding: 0; }
+ul, ol { list-style: none; }
+a { color: inherit; text-decoration: none; }
+button { font: inherit; color: inherit; background: none; border: 0; padding: 0; cursor: pointer; }
+b { font-weight: 600; }
+
+/* the small labels: mono, in capitals, never under 13 px */
+.label { font: 400 13px/1 var(--mono); letter-spacing: .07em; text-transform: uppercase; color: var(--dim); }
+.sep { color: var(--faint); margin: 0 7px; font-style: normal; }
+.tag { font: 400 13px/1 var(--mono); letter-spacing: .05em; text-transform: uppercase; font-style: normal; color: var(--dim); border: 1px solid var(--line2); border-radius: 6px; padding: 2px 6px; }
+.tick { width: 12px; height: 12px; flex: none; fill: none; stroke: currentColor; stroke-width: 1.7; stroke-linecap: round; stroke-linejoin: round; }
+
+/* buttons: quiet outlines, and one filled with the needs-you colour where only you can press */
+.btn {
+  display: inline-flex; align-items: center; justify-content: center; gap: 8px;
+  height: 36px; padding: 0 16px; border-radius: 10px;
+  border: 1px solid var(--line2); color: var(--text); font-weight: 500; font-size: 13.5px; white-space: nowrap;
+}
+.btn.you { background: var(--lilac); border-color: var(--lilac); color: var(--lilac-ink); font-weight: 600; }
+.btn.you-line { border-color: rgba(205, 178, 222, .6); color: var(--lilac); font-weight: 600; }
+.btn.plain { border-color: transparent; color: var(--dim); }
+
+/* ---------------------------------------------------------------- the side list */
+.side { background: var(--ink-deep); border-right: 1px solid var(--line); padding: 30px 16px 0; overflow: hidden; }
+.name { font: 400 40px/1 var(--serif); color: var(--white); padding: 0 14px; margin-bottom: 34px; letter-spacing: -.01em; }
+.tab {
+  display: flex; align-items: center; gap: 12px; height: 40px; padding: 0 14px; margin-bottom: 4px;
+  border-radius: 10px; color: var(--dim); font-size: 14.5px;
+}
+.tab svg { width: 16px; height: 16px; flex: none; fill: none; stroke: currentColor; stroke-width: 1.4; stroke-linecap: round; stroke-linejoin: round; }
+body.home .tab[data-tab="home"],
+body.assignments .tab[data-tab="assignments"],
+body.workflow .tab[data-tab="workflow"],
+body.settings .tab[data-tab="settings"] { color: var(--white); background: rgba(255, 255, 255, .08); font-weight: 600; }
+
+/* ---------------------------------------------------------------- the big area */
+.main { position: relative; overflow: hidden; min-width: 0; }
+.screen { position: absolute; inset: 0; display: none; }
+body.home .s-home, body.workflow .s-workflow { display: flex; }
+body.assignments .s-assignments { display: grid; }
+body.settings .s-settings { display: block; }
+.headline { font: 400 48px/1.04 var(--serif); color: var(--white); letter-spacing: -.005em; }
+
+.askbox {
+  display: flex; align-items: center; justify-content: space-between; gap: 12px;
+  border: 1px solid var(--line2); background: var(--lift); border-radius: 15px;
+  padding: 0 14px 0 22px; color: var(--dim); font-size: 15px;
+}
+.askbox .go { width: 32px; height: 32px; border-radius: 50%; border: 1px solid var(--line2); display: grid; place-items: center; color: var(--dim); flex: none; }
+.askbox .go svg { width: 14px; height: 14px; fill: none; stroke: currentColor; stroke-width: 1.5; stroke-linecap: round; stroke-linejoin: round; }
+
+/* ---------------------------------------------------------------- Home */
+.s-home { flex-direction: column; padding: 30px 48px 30px; }
+.h-day { flex: none; display: flex; justify-content: space-between; align-items: baseline; gap: 6px 24px; flex-wrap: wrap; }
+.h-day .day { font-size: 15.5px; color: var(--text); }
+.h-day .day b { color: var(--white); }
+.h-day .read { font-size: 13.5px; color: var(--dim); }
+.h-body { flex: 1; min-height: 0; overflow-y: auto; margin-top: 22px; }
+.h-grid { display: grid; grid-template-columns: minmax(0, 1fr) 344px; grid-template-areas: "lead aside" "week week"; column-gap: 56px; row-gap: 30px; }
+.h-lead { grid-area: lead; min-width: 0; }
+.h-aside { grid-area: aside; min-width: 0; display: flex; flex-direction: column; justify-content: space-between; gap: 24px; padding-top: 9px; }
+.week { grid-area: week; min-width: 0; }
+.h-say { font: 400 52px/1 var(--serif); color: var(--white); letter-spacing: -.01em; }
+.h-say span { display: block; font-size: 27px; line-height: 1.25; color: var(--dim); margin-top: 10px; letter-spacing: 0; }
+
+.needs { margin-top: 26px; border: 1px solid rgba(205, 178, 222, .5); background: rgba(205, 178, 222, .09); border-radius: 16px; padding: 4px 22px 4px 24px; }
+.needs .label { color: var(--lilac); height: 42px; display: flex; align-items: center; justify-content: space-between; }
+.need { display: grid; grid-template-columns: 16px minmax(0, 1fr) auto; column-gap: 6px; align-items: center; min-height: 78px; padding: 12px 0; border-top: 1px solid rgba(205, 178, 222, .22); }
+.need::before { content: ""; width: 7px; height: 7px; border-radius: 50%; background: var(--lilac); align-self: start; margin-top: 12px; }
+.need b { display: block; font-size: 15.5px; color: var(--white); }
+.need small { display: block; font-size: 13px; color: #c6c0cb; margin-top: 2px; }
+.need .btn { min-width: 116px; height: 38px; margin-left: 16px; }
+
+.sec-label { display: block; padding-bottom: 12px; }
+.nw { min-height: 57px; padding: 7px 0; display: flex; flex-direction: column; justify-content: center; border-top: 1px solid var(--line); }
+.nw b { display: block; font-weight: 400; font-size: 14.5px; color: var(--white); }
+.nw small { display: block; font-size: 13px; color: var(--dim); margin-top: 1px; }
+
+.gr { display: grid; grid-template-columns: minmax(0, 1fr) auto 38px; align-items: center; height: 40px; border-top: 1px solid var(--line); font-size: 14.5px; }
+.gr span { color: var(--text); }
+.gr b { color: var(--white); font-variant-numeric: tabular-nums; }
+.gr i { font-style: normal; text-align: right; color: var(--dim); }
+.fine { font-size: 13px; color: var(--faint); }
+.stand .fine { border-top: 1px solid var(--line); padding-top: 10px; }
+
+.wk { display: grid; grid-template-columns: 150px minmax(0, 1.15fr) minmax(0, 1fr) minmax(0, .8fr) minmax(0, .8fr);align-items: center; min-height: 48px; border-top: 1px solid var(--line); font-size: 14.5px; }
+.wk .when { color: var(--text); }
+.wk .when.today { color: var(--white); font-weight: 600; }
+.wk .what { color: var(--white); display: flex; align-items: center; gap: 10px; }
+.wk .of, .wk .worth { color: var(--dim); }
+.wk .stands { color: var(--text); }
+
+.h-ask { flex: none; margin-top: 18px; height: 56px; }
+
+/* ---------------------------------------------------------------- Assignments */
+.s-assignments { grid-template-columns: 318px minmax(0, 1fr); }
+.a-list { padding: 32px 18px 20px 28px; border-right: 1px solid var(--line); overflow-y: auto; min-height: 0; }
+.a-list > .label { display: block; padding-left: 12px; }
+.course { margin-top: 24px; }
+.course-h { display: flex; justify-content: space-between; align-items: baseline; padding: 0 12px; }
+.course-h b { font-size: 15px; color: var(--white); }
+.course-h span { font-size: 13.5px; color: var(--text); }
+.about { display: inline-block; margin: 2px 12px 8px; font-size: 13px; color: var(--dim); text-decoration: underline; text-underline-offset: 3px; text-decoration-color: rgba(255, 255, 255, .34); }
+.item { position: relative; display: grid; grid-template-columns: minmax(0, 1fr) auto; column-gap: 10px; padding: 7px 12px 8px; border-radius: 10px; font-size: 14.5px; }
+.item .n { color: var(--text); }
+.item .w { color: var(--dim); font-size: 13px; align-self: center; }
+.item .st { grid-column: 1 / -1; font-size: 13px; color: var(--dim); display: flex; align-items: center; gap: 6px; margin-top: 2px; }
+.item .st .tag { margin-top: 2px; }
+.item.open { background: var(--lift2); }
+.item.open::before, .job.open::before { content: ""; position: absolute; left: 0; top: 10px; bottom: 10px; width: 2px; border-radius: 1px; background: var(--white); }
+.item.open .n { color: var(--white); font-weight: 600; }
+.item.open .w, .item.open .st { color: var(--text); }
+
+.a-pane { display: flex; flex-direction: column; min-height: 0; min-width: 0; padding: 32px 46px 20px 44px; }
+.a-body { flex: 1; min-height: 0; overflow-y: auto; }
+.a-pane .headline { margin-top: 10px; }
+.facts { margin-top: 10px; font-size: 14px; color: var(--text); }
+.facts b { color: var(--white); }
+.rule { margin-top: 18px; padding: 11px 0 12px; border-top: 1px solid var(--line); border-bottom: 1px solid var(--line); display: flex; align-items: baseline; justify-content: space-between; flex-wrap: wrap; gap: 8px 28px; }
+.rule p { display: flex; align-items: baseline; gap: 12px; }
+.rule .k { font-size: 13.5px; color: var(--dim); }
+.rule .quote { font: italic 20px/1.1 var(--serif); color: var(--white); }
+.rule .level { font-size: 13.5px; font-weight: 600; color: var(--white); border: 1px solid var(--line2); border-radius: 8px; padding: 4px 10px; }
+
+.a-cols { display: grid; grid-template-columns: minmax(0, 1fr) 272px; grid-template-areas: "tabs head" "sheet ask" "picked ."; column-gap: 28px; margin-top: 12px; }
+.tabs { grid-area: tabs; display: flex; align-items: flex-end; gap: 26px; height: 38px; border-bottom: 1px solid var(--line); }
+.tabs a { padding-bottom: 10px; font-size: 14.5px; color: var(--dim); }
+.tabs a.on { color: var(--white); font-weight: 600; box-shadow: inset 0 -2px 0 var(--white); }
+.tabs .ver { margin-left: auto; padding-bottom: 11px; font-size: 13px; color: var(--dim); }
+.tabs .ver b { color: var(--white); }
+.a-head { grid-area: head; height: 38px; display: flex; align-items: flex-end; padding-bottom: 13px; border-bottom: 1px solid var(--line); }
+
+.sheet { grid-area: sheet; margin-top: 14px; background: var(--lift); border: 1px solid var(--line2); border-radius: 16px; overflow: hidden; }
+.part { display: grid; grid-template-columns: 88px minmax(0, 1fr); column-gap: 10px; padding: 19px 24px 20px; border-top: 1px solid var(--line); }
+.part:first-child { border-top: 0; }
+.part .k .label { display: block; margin-top: 7px; }
+.sure { display: inline-flex; align-items: center; gap: 5px; margin-top: 10px; font-size: 13px; color: var(--dim); }
+.part p { font-size: 16.5px; line-height: 1.5; color: var(--white); }
+.part cite { display: block; font-style: normal; font-size: 13px; color: var(--dim); margin-top: 5px; }
+.part.slim { padding: 15px 24px; align-items: center; }
+.part.slim .k .label { margin-top: 0; }
+.part.slim .sure { margin-top: 0; }
+.part.unsure { background: rgba(205, 178, 222, .11); box-shadow: inset 3px 0 0 var(--lilac); }
+.part.unsure .sure { color: var(--lilac); font-weight: 600; gap: 7px; }
+.part.unsure .sure::before { content: ""; width: 7px; height: 7px; border-radius: 50%; background: var(--lilac); }
+.picked { grid-area: picked; margin-top: 13px; padding: 0 24px; font-size: 13.5px; line-height: 1.5; color: var(--dim); text-wrap: balance; }
+.picked b { color: var(--text); font-weight: 400; }
+
+.a-ask { grid-area: ask; margin-top: 14px; border: 1px solid var(--line2); border-radius: 16px; padding: 19px 14px 14px 18px; display: flex; flex-direction: column; }
+.a-ask .label { display: block; margin-bottom: 8px; }
+.a-ask p { font-size: 14.5px; line-height: 1.5; color: var(--white); padding-right: 4px; }
+.a-ask p + .label { margin-top: 18px; }
+.a-ask .src { display: block; font-size: 13px; color: var(--dim); margin-top: 6px; }
+.a-ask .askbox { margin-top: auto; height: 42px; border-radius: 12px; padding: 0 7px 0 14px; font-size: 14px; background: var(--ink); }
+.a-ask .askbox .go { width: 27px; height: 27px; }
+.a-ask .src + .askbox { margin-top: auto; }
+
+.a-actions { flex: none; margin-top: 14px; padding-top: 16px; border-top: 1px solid var(--line); }
+.a-actions .bar { display: flex; flex-wrap: wrap; gap: 12px; align-items: center; }
+.a-actions .askbox { flex: 1 1 240px; height: 48px; font-size: 14.5px; border-radius: 13px; padding-left: 20px; }
+.a-actions .btn { height: 48px; padding: 0 22px; border-radius: 13px; font-size: 14.5px; font-weight: 400; }
+.a-actions .btn.you { padding: 0 32px; font-weight: 600; }
+.a-actions .says { text-align: right; margin-top: 10px; font-size: 13.5px; color: var(--text); }
+.a-actions .says b { color: var(--white); }
+
+/* ---------------------------------------------------------------- Workflow */
+.s-workflow { flex-direction: column; padding: 32px 48px 26px; }
+.w-ask { flex: none; height: 60px; font-size: 15.5px; }
+.w-ask em { font-style: normal; font-size: 13.5px; color: var(--dim); margin-left: auto; margin-right: 6px; }
+.w-grid { flex: 1; min-height: 0; display: grid; grid-template-columns: 318px minmax(0, 1fr); margin-top: 28px; }
+.w-jobs { min-height: 0; overflow-y: auto; border-right: 1px solid var(--line); padding-right: 24px; }
+.w-jobs > .label { display: block; padding-left: 14px; padding-bottom: 14px; }
+.job { position: relative; display: grid; grid-template-columns: 14px minmax(0, 1fr); column-gap: 12px; padding: 15px 14px 16px; border-radius: 12px; }
+.job + .job { margin-top: 6px; }
+.job .g { margin-top: 6px; width: 9px; height: 9px; border-radius: 50%; justify-self: center; }
+.job .g.now { width: 12px; height: 12px; margin-top: 5px; border: 1.5px solid var(--white); background: radial-gradient(circle, var(--white) 2.4px, transparent 3px); }
+.job .g.ready { background: var(--lilac); }
+.job .g.done { width: 12px; height: 12px; margin-top: 5px; border-radius: 0; color: var(--dim); }
+.job .g.done svg { display: block; }
+.job b { display: block; font-size: 14.5px; color: var(--text); font-weight: 400; }
+.job small { display: block; font-size: 13px; color: var(--dim); margin-top: 2px; text-wrap: balance; }
+.job small .you { color: var(--lilac); font-weight: 600; }
+.job.open { background: var(--lift2); }
+.job.open b { color: var(--white); font-weight: 600; }
+.job.open small { color: var(--text); }
+
+/* the one thing on the page that moves: the step that is working */
+.live { width: 8px; height: 8px; border-radius: 50%; background: var(--white); box-shadow: 0 0 0 3px rgba(255, 255, 255, .16); animation: live 1.8s ease-in-out infinite; flex: none; }
+@keyframes live { 50% { box-shadow: 0 0 0 6px rgba(255, 255, 255, .05); } }
+
+.w-open { display: flex; flex-direction: column; min-height: 0; min-width: 0; padding-left: 40px; }
+.w-open > .label { flex: none; }
+.w-open .headline { flex: none; margin-top: 11px; }
+.steps { flex: 1; min-height: 0; overflow-y: auto; display: flex; flex-direction: column; margin-top: 20px; }
+.step { flex: none; display: grid; grid-template-columns: 84px 172px minmax(0, 1fr) 190px; column-gap: 20px; align-items: center; padding: 8px 20px; border: 1px solid transparent; border-radius: 18px; }
+.step .who { display: grid; place-items: center; height: 62px; }
+.step .nm b { display: block; font-size: 16px; color: var(--white); }
+.step .nm .label { display: block; margin-top: 8px; }
+.step .did { font-size: 14px; line-height: 1.45; color: var(--text); }
+.step .st { font-size: 14px; color: var(--text); }
+.step .st span { display: flex; align-items: center; gap: 8px; }
+.step .st small { display: block; font-size: 13px; color: var(--dim); margin-top: 3px; }
+.step.working { background: var(--lift); border-color: rgba(255, 255, 255, .3); padding: 20px 20px; }
+.step.working .who { height: 84px; background: radial-gradient(circle, rgba(255, 255, 255, .1), transparent 68%); }
+.step.working .nm b { font-size: 17px; }
+.step.working .did { color: var(--white); font-size: 15px; }
+.step.working .st span { color: var(--white); font-weight: 600; gap: 11px; padding-left: 3px; }
+.step.waiting .who .face { opacity: .45; }
+.step.waiting .nm b { color: var(--dim); font-weight: 400; }
+.step.waiting .did { color: var(--dim); }
+.step.waiting .st small { margin-top: 0; }
+/* A face is only where a model worked: a step Noir's own code did has a plain mark. */
+.step.own .who { height: 46px; }
+.step .who i.own { width: 30px; height: 30px; border-radius: 50%; border: 1.5px solid rgba(255, 255, 255, .6); background: radial-gradient(circle, var(--text) 3.4px, transparent 4px); }
+.step.waiting .who i.own { opacity: .45; }
+.step .did small { display: block; font-size: 13.5px; color: var(--text); margin-top: 5px; }
+.step.then { padding-top: 0; padding-bottom: 0; }
+.step.then .who { height: 40px; }
+.step.then .who i { width: 30px; height: 30px; border-radius: 50%; border: 1.5px dashed rgba(255, 255, 255, .38); }
+
+.link { flex: 1 1 24px; min-height: 20px; max-height: 40px; padding: 4px 0 4px 62px; }
+.link i { display: block; position: relative; width: 2px; height: 100%; background: #6a6871; border-radius: 1px; }
+.link:not(.dots) i::after { content: ""; position: absolute; left: -3px; bottom: 1px; width: 8px; height: 8px; border-right: 2px solid #6a6871; border-bottom: 2px solid #6a6871; transform: rotate(45deg); }
+.link.dots i { width: 4px; margin-left: -1px; background: radial-gradient(circle, rgba(255, 255, 255, .4) 1.5px, transparent 2px) 0 1px / 4px 7.3px repeat-y; border-radius: 0; }
+
+.w-foot { flex: none; margin-top: 12px; border-top: 1px solid var(--line); padding-top: 16px; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 10px 20px; }
+.w-foot p { font-size: 14px; color: var(--dim); }
+.w-foot p b { color: var(--white); font-weight: 600; }
+.w-foot .btn { height: 40px; padding: 0 22px; font-weight: 600; }
+.w-foot .btn i { width: 9px; height: 9px; border-radius: 2px; background: var(--text); }
+
+/* ---------------------------------------------------------------- Settings */
+.s-settings { padding: 32px 48px 26px; overflow-y: auto; }
+.s-settings .headline { margin-bottom: 24px; }
+.set { display: grid; grid-template-columns: 262px minmax(0, 1fr); column-gap: 26px; padding: 33px 0 34px; border-top: 1px solid var(--line); }
+.set h2 { font: 400 25px/1.15 var(--serif); color: var(--white); }
+.set .body { font-size: 14.5px; min-width: 0; }
+.set .row { display: flex; align-items: center; justify-content: space-between; gap: 12px 28px; }
+.set .row p { color: var(--text); line-height: 1.5; }
+.set .row .acts { display: flex; gap: 6px; flex: none; }
+.sites { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 14px; }
+.sites li { display: inline-flex; align-items: center; gap: 8px; height: 32px; padding: 0 13px 0 11px; border: 1px solid var(--line2); border-radius: 9px; font-size: 13.5px; color: var(--text); }
+.sites .tick { color: var(--text); }
+.sites li.you { border-color: var(--lilac); background: rgba(205, 178, 222, .16); color: var(--lilac); font-weight: 600; }
+.sites li.you::before { content: ""; width: 7px; height: 7px; border-radius: 50%; background: var(--lilac); }
+.set .fine { margin-top: 13px; color: var(--dim); }
+.pairs { display: grid; grid-template-columns: 222px 190px minmax(0, 1fr); column-gap: 26px; }
+.pairs dt { margin-bottom: 10px; }
+.pairs dd { font-size: 14.5px; color: var(--white); }
+.pairs dd span { color: var(--dim); }
+.lvl { display: grid; grid-template-columns: 104px 336px minmax(0, 1fr); align-items: center; min-height: 48px; }
+.lvl + .lvl { border-top: 1px solid var(--line); }
+.lvl:first-child { margin-top: -8px; }
+.lvl:last-child { margin-bottom: -8px; }
+.lvl > b { color: var(--white); }
+.seg { display: inline-grid; grid-template-columns: 78px 126px 92px; height: 34px; border: 1px solid var(--line2); border-radius: 10px; padding: 3px; justify-self: start; }
+.seg span { display: grid; place-items: center; border-radius: 7px; font-size: 13.5px; color: var(--dim); }
+.seg span.on { background: var(--white); color: #0e0e10; font-weight: 600; }
+.lvl .syl { font-size: 13.5px; color: var(--dim); }
+.lvl .syl em { font: italic 18px/1 var(--serif); color: var(--white); margin-left: 4px; }
+.toggles { display: flex; flex-wrap: wrap; gap: 14px 60px; }
+.toggles span { display: inline-flex; align-items: center; gap: 14px; color: var(--text); }
+.sw { position: relative; width: 44px; height: 24px; border-radius: 12px; background: var(--white); flex: none; }
+.sw::before { content: ""; position: absolute; left: 9px; top: 5px; width: 5px; height: 10px; border-right: 2px solid #0e0e10; border-bottom: 2px solid #0e0e10; transform: rotate(45deg); }
+.sw::after { content: ""; position: absolute; right: 3px; top: 3px; width: 18px; height: 18px; border-radius: 50%; background: #0e0e10; }
+.toggles em { font-style: normal; font-size: 13.5px; font-weight: 600; color: var(--white); margin-left: -4px; }
+.adv { border-top: 1px solid var(--line); padding-top: 20px; font-size: 13px; color: var(--faint); }
+.adv a { text-decoration: underline; text-underline-offset: 3px; text-decoration-color: rgba(255, 255, 255, .28); }
+
+/* ---------------------------------------------------------------- a smaller window */
+/* Nothing is pinned by a measured offset: columns give way, the bars stay in the flow, and what
+   no longer fits scrolls inside its own pane. */
+@media (max-width: 1320px) {
+  .a-cols { grid-template-columns: minmax(0, 1fr); grid-template-areas: "tabs" "sheet" "picked" "head" "ask"; }
+  .a-head { margin-top: 14px; }
+  .a-ask .askbox, .a-ask .src + .askbox { margin-top: 18px; }
+}
+@media (max-width: 1180px) {
+  body { grid-template-columns: 176px minmax(0, 1fr); }
+  .side { padding-left: 10px; padding-right: 10px; }
+  .s-home, .s-workflow, .s-settings { padding-left: 28px; padding-right: 28px; }
+
+  .h-grid { grid-template-columns: minmax(0, 1fr); grid-template-areas: "lead" "week" "aside"; }
+  .h-aside { flex-direction: row; justify-content: flex-start; gap: 36px; padding-top: 0; }
+  .h-aside > section { flex: 1 1 0; min-width: 0; }
+  .h-say { font-size: 46px; }
+  .h-say span { font-size: 24px; }
+  .need .btn { min-width: 104px; }
+  .wk { grid-template-columns: 112px minmax(0, 1.5fr) 88px 52px minmax(0, 1.2fr); }
+
+  .s-assignments { grid-template-columns: 232px minmax(0, 1fr); }
+  .a-list { padding-left: 12px; padding-right: 10px; }
+  .a-pane { padding-left: 26px; padding-right: 26px; }
+  .headline { font-size: 42px; }
+  .part { grid-template-columns: 78px minmax(0, 1fr); padding-left: 18px; padding-right: 18px; }
+  .a-actions .says { text-align: left; }
+
+  .w-grid { display: block; overflow-y: auto; }
+  .w-jobs { overflow: visible; border-right: 0; padding-right: 0; border-bottom: 1px solid var(--line); padding-bottom: 16px; }
+  .w-open { display: block; padding-left: 0; margin-top: 24px; }
+  .steps { overflow: visible; }
+  .step { grid-template-columns: 68px 150px minmax(0, 1fr) 164px; column-gap: 14px; padding-left: 12px; padding-right: 12px; }
+  .link { padding-left: 46px; height: 26px; flex: none; }
+
+  .set { grid-template-columns: minmax(0, 1fr); row-gap: 14px; padding: 24px 0 25px; }
+  .set .row { flex-wrap: wrap; }
+  .pairs { grid-template-columns: repeat(2, minmax(0, 1fr)); row-gap: 18px; }
+  .lvl { grid-template-columns: 92px auto minmax(0, 1fr); column-gap: 14px; padding: 6px 0; }
+  .lvl:first-child { margin-top: 0; }
+  .lvl:last-child { margin-bottom: 0; }
+}
+</style>
+</head>
+<body>
+<script>
+  // Which screen shows is the address's hash, and nothing else: no sizes are read here.
+  (function () {
+    var screens = ["home", "assignments", "workflow", "settings"];
+    function show() {
+      var asked = location.hash.replace("#", "");
+      document.body.className = screens.indexOf(asked) < 0 ? "home" : asked;
+    }
+    show();
+    addEventListener("hashchange", show);
+  })();
+</script>
+
+<nav class="side">
+  <div class="name">Noir</div>
+  <a class="tab" data-tab="home" href="#home">
+    <svg viewBox="0 0 16 16"><path d="M2.5 7.4 8 2.8l5.5 4.6v5.3a.6.6 0 0 1-.6.6H3.1a.6.6 0 0 1-.6-.6z"/><path d="M6.4 13.2V9.6h3.2v3.6"/></svg>Home</a>
+  <a class="tab" data-tab="assignments" href="#assignments">
+    <svg viewBox="0 0 16 16"><rect x="3" y="2" width="10" height="12" rx="1.6"/><path d="M5.6 5.6h4.8M5.6 8h4.8M5.6 10.4h2.8"/></svg>Assignments</a>
+  <a class="tab" data-tab="workflow" href="#workflow">
+    <svg viewBox="0 0 16 16"><circle cx="3.6" cy="4.4" r="1.7"/><circle cx="12.1" cy="11.7" r="1.7"/><path d="M5.3 4.4h4.2a2.6 2.6 0 0 1 2.6 2.6V10"/></svg>Workflow</a>
+  <a class="tab" data-tab="settings" href="#settings">
+    <svg viewBox="0 0 16 16"><path d="M2.5 5h5.2M11.3 5h2.2M2.5 11h2.2M8.3 11h5.2"/><circle cx="9.5" cy="5" r="1.8"/><circle cx="6.5" cy="11" r="1.8"/></svg>Settings</a>
+</nav>
+
+<main class="main">
+
+  <!-- ============================================================ Home -->
+  <section class="screen s-home">
+    <header class="h-day">
+      <p class="day"><b>Tuesday 12 January</b><i class="sep">·</i>week 2 of winter quarter</p>
+      <p class="read">Canvas read 14:05<i class="sep">·</i>next 14:35</p>
+    </header>
+
+    <div class="h-body">
+      <div class="h-grid">
+        <div class="h-lead">
+          <h1 class="h-say">3 things need you. <span>5 due this week, 1 of them a quiz. Nothing is overdue.</span></h1>
+
+          <section class="needs">
+            <p class="label"><span>Needs you</span><span>3</span></p>
+            <div class="need">
+              <div><b>Problem set 2 is ready to look at</b><small>CIVE 310<i class="sep">·</i>due Thu 23:59<i class="sep">·</i>4% of your grade</small></div>
+              <button class="btn you-line">Open</button>
+            </div>
+            <div class="need">
+              <div><b>Reading response 2 is finished. Hand it in by today 23:59</b><small>ENGL 110</small></div>
+              <button class="btn you">Hand it in</button>
+            </div>
+            <div class="need">
+              <div><b>Pearson MyLab wants you to sign in</b><small>MATH 240's homework is there</small></div>
+              <button class="btn you-line">Sign in</button>
+            </div>
+          </section>
+        </div>
+
+        <div class="h-aside">
+          <section class="new">
+            <p class="label sec-label">New since yesterday</p>
+            <div class="nw"><b>Lab 2 was posted</b><small>CIVE 310<i class="sep">·</i>Noir is preparing it</small></div>
+            <div class="nw"><b>Grade posted: Quiz 1</b><small>MATH 240<i class="sep">·</i>18 / 20</small></div>
+            <div class="nw"><b>Midterm 1 moved to Fri 5 Feb</b><small>MATH 240</small></div>
+          </section>
+
+          <section class="stand">
+            <p class="label sec-label">Where you stand</p>
+            <div class="gr"><span>CIVE 310</span><b>91.4%</b><i>A-</i></div>
+            <div class="gr"><span>ENGL 110</span><b>88.0%</b><i>B+</i></div>
+            <div class="gr"><span>MATH 240</span><b>93.5%</b><i>A</i></div>
+            <p class="fine">by each course's own scale · from Canvas 14:05</p>
+          </section>
+        </div>
+
+        <section class="week">
+          <p class="label sec-label">This week</p>
+          <div class="wk"><span class="when today">Today 23:59</span><span class="what">Reading response 2</span><span class="of">ENGL 110</span><span class="worth">2%</span><span class="stands">Ready to hand in</span></div>
+          <div class="wk"><span class="when">Wed 17:00</span><span class="what">Homework 3</span><span class="of">MATH 240</span><span class="worth">1.5%</span><span class="stands">Do it on Pearson</span></div>
+          <div class="wk"><span class="when">Thu 23:59</span><span class="what">Problem set 2</span><span class="of">CIVE 310</span><span class="worth">4%</span><span class="stands">Draft ready</span></div>
+          <div class="wk"><span class="when">Fri 14:00</span><span class="what">Quiz 2 <i class="tag">Quiz</i></span><span class="of">MATH 240</span><span class="worth">3%</span><span class="stands">Study guide ready</span></div>
+          <div class="wk"><span class="when">Sun 23:59</span><span class="what">Lab 2</span><span class="of">CIVE 310</span><span class="worth">5%</span><span class="stands">Being prepared</span></div>
+        </section>
+      </div>
+    </div>
+
+    <div class="askbox h-ask">Ask Noir anything about your courses
+      <span class="go"><svg viewBox="0 0 14 14"><path d="M7 11.5v-9M3.2 6.2 7 2.4l3.8 3.8"/></svg></span>
+    </div>
+  </section>
+
+  <!-- ============================================================ Assignments -->
+  <section class="screen s-assignments">
+    <div class="a-list">
+      <p class="label">Assignments</p>
+
+      <div class="course">
+        <div class="course-h"><b>CIVE 310</b><span>91.4% A-</span></div>
+        <a class="about">About this course</a>
+        <div class="item open"><span class="n">Problem set 2</span><span class="w">Thu 23:59</span><span class="st">Draft ready</span></div>
+        <div class="item"><span class="n">Lab 2</span><span class="w">Sun 23:59</span><span class="st">Being prepared</span></div>
+        <div class="item"><span class="n">Midterm 1</span><span class="w">Fri 5 Feb</span><span class="st"><i class="tag">Exam</i></span></div>
+        <div class="item"><span class="n">Problem set 1</span><span class="w">47 / 50</span><span class="st"><svg class="tick" viewBox="0 0 12 12"><path d="M2.4 6.4l2.4 2.4 4.8-5.4"/></svg>Handed in</span></div>
+      </div>
+
+      <div class="course">
+        <div class="course-h"><b>ENGL 110</b><span>88.0% B+</span></div>
+        <a class="about">About this course</a>
+        <div class="item"><span class="n">Reading response 2</span><span class="w">Today 23:59</span><span class="st">Ready to hand in</span></div>
+        <div class="item"><span class="n">Essay 1</span><span class="w">Mon 25 Jan</span><span class="st">Not started</span></div>
+      </div>
+
+      <div class="course">
+        <div class="course-h"><b>MATH 240</b><span>93.5% A</span></div>
+        <a class="about">About this course</a>
+        <div class="item"><span class="n">Homework 3</span><span class="w">Wed 17:00</span><span class="st">On Pearson</span></div>
+        <div class="item"><span class="n">Quiz 2</span><span class="w">Fri 14:00</span><span class="st"><i class="tag">Quiz</i></span></div>
+        <div class="item"><span class="n">Quiz 1</span><span class="w">18 / 20</span></div>
+      </div>
+    </div>
+
+    <div class="a-pane">
+      <div class="a-body">
+        <p class="label">CIVE 310</p>
+        <h1 class="headline">Problem set 2</h1>
+        <p class="facts"><b>Due Thu 14 Jan, 23:59</b><i class="sep">·</i>Worth 4% (homework is 30% of the grade)<i class="sep">·</i>Hand in on Gradescope, one PDF</p>
+
+        <div class="rule">
+          <p><span class="k">The course's rule on AI, from the syllabus</span><span class="quote">“Allowed if you say how you used it.”</span></p>
+          <p><span class="k">Noir's level here</span><span class="level">Draft it</span></p>
+        </div>
+
+        <div class="a-cols">
+          <div class="tabs">
+            <a>What it asks</a><a class="on">Draft</a>
+            <span class="ver"><b>Version 3</b><i class="sep">·</i>you edited version 2</span>
+          </div>
+          <div class="a-head"><span class="label">Ask about it</span></div>
+
+          <div class="sheet">
+            <div class="part">
+              <div class="k"><span class="label">Part 1</span><span class="sure"><svg class="tick" viewBox="0 0 12 12"><path d="M2.4 6.4l2.4 2.4 4.8-5.4"/></svg>Sure</span></div>
+              <div><p>Average day demand is 18,000 m³.</p><cite>from Lecture 9 and the problem's table</cite></div>
+            </div>
+            <div class="part">
+              <div class="k"><span class="label">Part 2</span><span class="sure"><svg class="tick" viewBox="0 0 12 12"><path d="M2.4 6.4l2.4 2.4 4.8-5.4"/></svg>Sure</span></div>
+              <div><p>Equalising storage is 22% of that: 0.22 × 18,000 = 3,960 m³.</p><cite>from Lecture 9</cite></div>
+            </div>
+            <div class="part slim">
+              <div class="k"><span class="label">Part 3</span></div>
+              <div><span class="sure"><svg class="tick" viewBox="0 0 12 12"><path d="M2.4 6.4l2.4 2.4 4.8-5.4"/></svg>Sure</span></div>
+            </div>
+            <div class="part unsure">
+              <div class="k"><span class="label">Part 4</span><span class="sure">Unsure</span></div>
+              <div><p>The lecture sized this on the average day. The problem says peak day. Check which one your instructor means.</p><cite>from Lecture 10</cite></div>
+            </div>
+            <div class="part slim">
+              <div class="k"><span class="label">Part 5</span></div>
+              <div><span class="sure"><svg class="tick" viewBox="0 0 12 12"><path d="M2.4 6.4l2.4 2.4 4.8-5.4"/></svg>Sure</span></div>
+            </div>
+          </div>
+
+          <aside class="a-ask">
+            <span class="label">You</span>
+            <p>why 22 percent in part 2?</p>
+            <span class="label">Noir</span>
+            <p>Lecture 9 sizes equalising storage as 22% of the average day's demand.</p>
+            <span class="src">source: Lecture 9</span>
+            <div class="askbox">Ask Noir
+              <span class="go"><svg viewBox="0 0 14 14"><path d="M7 11.5v-9M3.2 6.2 7 2.4l3.8 3.8"/></svg></span>
+            </div>
+          </aside>
+
+          <p class="picked">You changed 3 sentences in version 2. <b>Noir picked up: shorter sentences, units after every number.</b></p>
+        </div>
+      </div>
+
+      <div class="a-actions">
+        <div class="bar">
+          <div class="askbox">Tell Noir what to change</div>
+          <button class="btn">Keep as a file</button>
+          <button class="btn you">Hand it in</button>
+        </div>
+        <p class="says">Opens Gradescope in your browser with the file ready. <b>You press Submit.</b></p>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============================================================ Workflow -->
+  <section class="screen s-workflow">
+    <div class="askbox w-ask">Ask Noir to do something
+      <em>for example: Make flashcards for MATH 240, week 2</em>
+      <span class="go"><svg viewBox="0 0 14 14"><path d="M7 11.5v-9M3.2 6.2 7 2.4l3.8 3.8"/></svg></span>
+    </div>
+
+    <div class="w-grid">
+      <div class="w-jobs">
+        <p class="label">Jobs</p>
+        <div class="job open"><i class="g now"></i><div><b>Preparing Lab 2</b><small>CIVE 310<i class="sep">·</i>working, started 14:06</small></div></div>
+        <div class="job"><i class="g ready"></i><div><b>Problem set 2</b><small>CIVE 310<i class="sep">·</i><span class="you">ready for you, 11:40</span></small></div></div>
+        <div class="job"><i class="g ready"></i><div><b>Study guide for Quiz 2</b><small>MATH 240<i class="sep">·</i><span class="you">ready for you, 09:15</span></small></div></div>
+        <div class="job"><i class="g done"><svg class="tick" viewBox="0 0 12 12"><path d="M2.4 6.4l2.4 2.4 4.8-5.4"/></svg></i><div><b>Flashcards, MATH 240 week 2</b><small>you asked<i class="sep">·</i>done yesterday</small></div></div>
+        <div class="job"><i class="g done"><svg class="tick" viewBox="0 0 12 12"><path d="M2.4 6.4l2.4 2.4 4.8-5.4"/></svg></i><div><b>Reading the quarter</b><small>3 courses<i class="sep">·</i>done Monday</small><small>3 syllabi, 41 assignments, 58 files, 12 lectures</small></div></div>
+      </div>
+
+      <div class="w-open">
+        <p class="label">CIVE 310 · working, started 14:06</p>
+        <h1 class="headline">Preparing Lab 2</h1>
+
+        <ol class="steps">
+          <li class="step done own">
+            <div class="who"><i class="own"></i></div>
+            <div class="nm"><b>Noir</b><span class="label">Collect</span></div>
+            <p class="did">The instructions, the rubric and 2 attached files</p>
+            <div class="st"><span><svg class="tick" viewBox="0 0 12 12"><path d="M2.4 6.4l2.4 2.4 4.8-5.4"/></svg>Done · 0:03</span><small>code on this computer, no AI</small></div>
+          </li>
+          <li class="link"><i></i></li>
+          <li class="step done own">
+            <div class="who"><i class="own"></i></div>
+            <div class="nm"><b>Noir</b><span class="label">Choose the lectures</span></div>
+            <p class="did">Lectures 10 and 11, whole: the two since Lab 1</p>
+            <div class="st"><span><svg class="tick" viewBox="0 0 12 12"><path d="M2.4 6.4l2.4 2.4 4.8-5.4"/></svg>Done · 0:01</span><small>code on this computer, no AI</small></div>
+          </li>
+          <li class="link"><i></i></li>
+          <li class="step working">
+            <div class="who"><span data-face="Writer" data-pose="work" data-scale="2"></span></div>
+            <div class="nm"><b>Writer</b><span class="label">Plan and draft</span></div>
+            <div class="did">Writing the whole draft in one call<small>It comes back all at once, as parts</small></div>
+            <div class="st"><span><i class="live"></i>Working · 0:14 so far</span><small>on your Claude plan, Sonnet 5.5</small></div>
+          </li>
+          <li class="link dots"><i></i></li>
+          <li class="step waiting own">
+            <div class="who"><i class="own"></i></div>
+            <div class="nm"><b>Noir</b><span class="label">Check</span></div>
+            <p class="did">Sums, dates, figures no source holds, the word limit. It flags, and never rewrites</p>
+            <div class="st"><small>waiting its turn<br>code on this computer, no AI</small></div>
+          </li>
+          <li class="link dots"><i></i></li>
+          <li class="step waiting then">
+            <div class="who"><i></i></div>
+            <div class="nm"><b>Then</b></div>
+            <p class="did">For you to look at. A second look by a Checker is a button on the draft</p>
+            <div class="st"><small>not reached yet</small></div>
+          </li>
+        </ol>
+
+        <div class="w-foot">
+          <p>So far <b>1 call</b> on your Claude plan, counted when it comes back<i class="sep">·</i><b>2 steps</b> done on this computer</p>
+          <button class="btn"><i></i>Stop</button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============================================================ Settings -->
+  <section class="screen s-settings">
+    <h1 class="headline">Settings</h1>
+
+    <div class="set">
+      <h2>Your school</h2>
+      <div class="body">
+        <div class="row">
+          <p>Reading through your browser (Chrome)<i class="sep">·</i>signed in as you<i class="sep">·</i>read 14:05, next 14:35</p>
+          <button class="btn">Read now</button>
+        </div>
+        <ul class="sites">
+          <li><svg class="tick" viewBox="0 0 12 12"><path d="M2.4 6.4l2.4 2.4 4.8-5.4"/></svg>Canvas</li>
+          <li><svg class="tick" viewBox="0 0 12 12"><path d="M2.4 6.4l2.4 2.4 4.8-5.4"/></svg>Gradescope</li>
+          <li><svg class="tick" viewBox="0 0 12 12"><path d="M2.4 6.4l2.4 2.4 4.8-5.4"/></svg>Panopto</li>
+          <li class="you">Pearson MyLab: needs your sign-in</li>
+        </ul>
+        <p class="fine">Noir only reads. It never hands anything in or changes anything.</p>
+      </div>
+    </div>
+
+    <div class="set">
+      <h2>The AI that does the work</h2>
+      <div class="body">
+        <dl class="pairs">
+          <div><dt class="label">Planning and drafting</dt><dd>Your Claude plan <span>· Sonnet 5.5</span></dd></div>
+          <div><dt class="label">Small jobs</dt><dd>On this computer</dd></div>
+          <div><dt class="label">This week</dt><dd>212,000 tokens on your plan <span>· by its own count</span></dd></div>
+        </dl>
+      </div>
+    </div>
+
+    <div class="set">
+      <h2>How you write</h2>
+      <div class="body">
+        <div class="row">
+          <p>Learned from 14 edits and 3 things you wrote: short sentences, the answer first, units after every number.</p>
+          <span class="acts"><button class="btn">See what Noir learned</button><button class="btn plain">Forget it</button></span>
+        </div>
+      </div>
+    </div>
+
+    <div class="set">
+      <h2>How much Noir does</h2>
+      <div class="body">
+        <div class="lvl"><b>CIVE 310</b><div class="seg"><span>Guide</span><span>Draft with me</span><span class="on">Draft it</span></div><span class="syl">syllabus: <em>“allowed if you say how you used it”</em></span></div>
+        <div class="lvl"><b>ENGL 110</b><div class="seg"><span class="on">Guide</span><span>Draft with me</span><span>Draft it</span></div><span class="syl">syllabus: <em>“your own writing only”</em></span></div>
+        <div class="lvl"><b>MATH 240</b><div class="seg"><span>Guide</span><span class="on">Draft with me</span><span>Draft it</span></div><span class="syl">syllabus: no rule found</span></div>
+      </div>
+    </div>
+
+    <div class="set">
+      <h2>In the background</h2>
+      <div class="body">
+        <div class="toggles">
+          <span>Start with Windows <i class="sw"></i><em>On</em></span>
+          <span>Notifications <i class="sw"></i><em>On</em></span>
+        </div>
+      </div>
+    </div>
+
+    <p class="adv">Advanced: <a>skills</a> · <a>other ways to connect</a></p>
+  </section>
+
+</main>
+
+<script src="../../concierge/ui/workspace/web/parts.js"></script>
+<script src="../../concierge/ui/workspace/web/cast.js"></script>
+<script src="shared/faces.js"></script>
+</body>
+</html>

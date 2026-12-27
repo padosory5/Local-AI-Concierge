@@ -1,0 +1,23 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><title>Still</title>
+<link rel="stylesheet" href="../../../concierge/ui/workspace/web/noir.css"><link rel="stylesheet" href="still.css"></head><body>
+<aside id="sidebar"></aside><main id="content"></main>
+<div id="layer" hidden></div><div id="toast" hidden></div><div id="ghost" hidden></div>
+<script src="../../../concierge/ui/workspace/web/parts.js"></script><script src="../../../concierge/ui/workspace/web/cast.js"></script><script src="../../../concierge/ui/workspace/web/store.js"></script><script src="../../../concierge/ui/workspace/web/reading.js"></script><script src="../../../concierge/ui/workspace/web/due.js"></script><script src="../../../concierge/ui/workspace/web/kit.js"></script><script src="shared.js"></script><script src="list.js"></script>
+<script>
+side("home");
+const line = (when, what, name, status, cls = "", act = "") => el("div", "due-row link", el("div", "due-what", el("div", "due-title", el("span", "", what)), el("div", "due-sub", el("span", "due-course", name), el("span", "due-sep", " \u00b7 "), el("span", "due-when", when)), el("div", "due-status", el("span", `due-tag ${cls}`, status))));
+const label = (words, more = null) => el("p", "side-label", el("span", "", words), more);
+const rule = (name, says, need) => el("button", "air-line", el("b", "", name), el("span", need ? "need" : "", says));
+const news = (what, sub, act) => el("div", "news-with", el("button", "news-row", el("span", "news-what", what), el("span", "news-sub", sub)), act ? button("btn small", act, no) : null);
+const stand = (name, score, grade) => el("div", "stand-row", el("span", "stand-course", name), el("span", "stand-score", score), el("span", "stand-grade", grade));
+show(el("div", "page home", el("div", "home-cols",
+  el("div", "home-main", el("p", "h-day", "Tuesday 12 January"), el("h1", "h-say", "1 thing needs you.", el("br", ""), el("span", "", "This week: 3 to hand in.")),
+    el("section", "needs", el("div", "needs-head", el("span", "", "Needs you"), el("span", "", "1")),
+      el("div", "row link attention need", el("span", "need-dot"), el("div", "row-two", el("span", "row-words", "CIVE 310: read its rule on AI with Noir"), el("span", "row-why", "Noir found the lines and isn't sure what they mean. It won't draft there until you say.")), button("btn small primary", "Read it", no))),
+    el("div", "panel due", el("div", "due-group", "Next 7 days"), line("Thu 23:59", "Reading response 2", "ENGL 110", "Not handed in"), line("Fri 23:59", "Problem set 2", "CIVE 310", "Not handed in"), line("Sun 23:59", "Discussion 2", "URBS 205", "Draft checked"))),
+  el("aside", "home-side",
+    el("section", "home-news", label("AI in your courses", button("btn-link", "Got it", no)), rule("CIVE 310", "Read it with Noir", true), rule("ENGL 110", "Not in what you hand in"), rule("MATH 240", "Its syllabus doesn't say"), rule("URBS 205", "Fine, if you say how"),
+      el("p", "side-fine", "Read from your syllabuses today. After this it is on each course's page.")),
+    el("section", "home-news", label("New since yesterday"), news("Problem set 2 was posted", "CIVE 310 \u00b7 Canvas \u00b7 due Fri 23:59")),
+    el("section", "home-stand", label("Where you stand"), stand("CIVE 310", "88.4%", "B+"), stand("ENGL 110", "93.0%", "A"), stand("MATH 240", "91.2%", "A-"), stand("URBS 205", "96.1%", "A"))))));
+</script></body></html>

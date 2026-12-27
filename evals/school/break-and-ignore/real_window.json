@@ -1,0 +1,611 @@
+{
+ "pictures": {
+  "1-ignore-on-a-row.png": {
+   "drawn by the window": true,
+   "size": [
+    1800,
+    1125
+   ],
+   "share in the page's own colours": 0.9,
+   "kept": true
+  },
+  "2-ignored.png": {
+   "drawn by the window": true,
+   "size": [
+    1800,
+    1125
+   ],
+   "share in the page's own colours": 0.89,
+   "kept": true
+  },
+  "3-under-ignored.png": {
+   "drawn by the window": true,
+   "size": [
+    1800,
+    1125
+   ],
+   "share in the page's own colours": 0.91,
+   "kept": true
+  },
+  "4-a-break.png": {
+   "drawn by the window": true,
+   "size": [
+    1800,
+    1125
+   ],
+   "share in the page's own colours": 0.9,
+   "kept": true
+  },
+  "5-a-break-assignments.png": {
+   "drawn by the window": true,
+   "size": [
+    1800,
+    1125
+   ],
+   "share in the page's own colours": 0.92,
+   "kept": true
+  },
+  "6-looking-back.png": {
+   "drawn by the window": true,
+   "size": [
+    1800,
+    1125
+   ],
+   "share in the page's own colours": 0.92,
+   "kept": true
+  },
+  "7-winter.png": {
+   "drawn by the window": true,
+   "size": [
+    1800,
+    1125
+   ],
+   "share in the page's own colours": 0.92,
+   "kept": true
+  },
+  "8-smaller.png": {
+   "drawn by the window": true,
+   "size": [
+    1125,
+    875
+   ],
+   "share in the page's own colours": 0.9,
+   "kept": true
+  }
+ },
+ "checks": {
+  "While autumn goes on, what was missed is overdue on Home, with Ignore on its row": {
+   "holds": true,
+   "seen": [
+    "2 things are overdue. This week: 4 to hand in, 2 overdue.",
+    [
+     "Problem set 9",
+     "Lab report 3",
+     "Final essay",
+     "Pre-lab questions 4",
+     "Problem set 10",
+     "Syllabus questions"
+    ]
+   ]
+  },
+  "One press takes it off Home and out of the counts, and says where it went": {
+   "holds": true,
+   "seen": [
+    "1 thing is overdue. This week: 4 to hand in, 1 overdue.",
+    "Noir ignores Problem set 9. It stays on the Assignments page, under Ignored."
+   ]
+  },
+  "It stands under Ignored in its course, and its own page says so": {
+   "holds": true,
+   "seen": [
+    [
+     "To do2",
+     "Homework1",
+     "To do1",
+     "Homework1",
+     "To do1",
+     "Homework1",
+     "Ignored1",
+     "To do2",
+     "To do1"
+    ],
+    [
+     "Open in Canvas",
+     "Ignored"
+    ]
+   ]
+  },
+  "One press takes it back": {
+   "holds": true,
+   "seen": [
+    "To do2",
+    "Homework1",
+    "To do1",
+    "Homework1",
+    "To do2",
+    "Homework1",
+    "To do2",
+    "To do1"
+   ]
+  },
+  "In the break Home lists no assignment, says autumn is over and when winter's courses show": {
+   "holds": true,
+   "seen": [
+    "Nothing needs you. Autumn 2026 is over.",
+    "Winter 2027 begins on Sunday 3 Jan, and its courses show here then.",
+    []
+   ]
+  },
+  "What is due before long all the same is a number with a way there": {
+   "holds": true,
+   "seen": "No assignments are listed between terms. 1 thing is still due in the next 7 days"
+  },
+  "The Assignments page has only what winter has posted, under winter's name": {
+   "holds": true,
+   "seen": [
+    [
+     "ELEC 110",
+     "2 to do · next Thu 23:59",
+     ""
+    ],
+    [
+     "PHIL 101",
+     "1 to do · next Tue 5 Jan",
+     ""
+    ]
+   ]
+  },
+  "Autumn is one press away, with each course's grade": {
+   "holds": true,
+   "seen": [
+    [
+     "BIO 201",
+     "Finished · 1 new grade",
+     "91.4% A-FINAL"
+    ],
+    [
+     "ENGL 110",
+     "Finished · 1 new grade",
+     "93.0% A"
+    ],
+    [
+     "MATH 240",
+     "Finished · 1 new grade",
+     "89.9% B+FINAL"
+    ]
+   ]
+  },
+  "Once winter begins only winter's work is listed": {
+   "holds": true,
+   "seen": [
+    "Nothing needs you. This week: 1 to hand in.",
+    [
+     "Syllabus questions"
+    ]
+   ]
+  },
+  "Nothing runs off the side at a smaller size, and no error on the page": {
+   "holds": true,
+   "seen": [
+    886,
+    663
+   ]
+  }
+ },
+ "seen": {
+  "autumn going": {
+   "say": "2 things are overdue. This week: 4 to hand in, 2 overdue.",
+   "week": "Final essay is due today at 23:59, Pre-lab questions 4 tomorrow at 23:59, Problem set 10 on Tuesday at 23:59, and 1 more this week. Problem set 9 and Lab report 3 are overdue.",
+   "rows": [
+    "Problem set 9",
+    "Lab report 3",
+    "Final essay",
+    "Pre-lab questions 4",
+    "Problem set 10",
+    "Syllabus questions"
+   ],
+   "empty": "",
+   "badge": "6 to do",
+   "side": "WHERE YOU STAND BIO 201 91.4% A- ENGL 110 93.0% A MATH 240 89.9% B+ by each course's own sum · from Canvas 03:47 LATEST SCORES Lab report 2 BIO 201 18 / 20 Problem set 8 MATH 240 19 / 20",
+   "news": [],
+   "term": "",
+   "heads": [],
+   "courses": [],
+   "groups": [],
+   "names": [],
+   "title": "",
+   "acts": [],
+   "detail": [],
+   "toast": "",
+   "errors": [],
+   "wide": false,
+   "cut": false,
+   "size": [
+    1426,
+    863
+   ]
+  },
+  "one ignored": {
+   "say": "1 thing is overdue. This week: 4 to hand in, 1 overdue.",
+   "week": "Final essay is due today at 23:59, Pre-lab questions 4 tomorrow at 23:59, Problem set 10 on Tuesday at 23:59, and 1 more this week. Lab report 3 is overdue.",
+   "rows": [
+    "Lab report 3",
+    "Final essay",
+    "Pre-lab questions 4",
+    "Problem set 10",
+    "Syllabus questions"
+   ],
+   "empty": "",
+   "badge": "5 to do",
+   "side": "WHERE YOU STAND BIO 201 91.4% A- ENGL 110 93.0% A MATH 240 89.9% B+ by each course's own sum · from Canvas 03:47 LATEST SCORES Lab report 2 BIO 201 18 / 20 Problem set 8 MATH 240 19 / 20",
+   "news": [],
+   "term": "",
+   "heads": [],
+   "courses": [],
+   "groups": [],
+   "names": [],
+   "title": "",
+   "acts": [],
+   "detail": [],
+   "toast": "Noir ignores Problem set 9. It stays on the Assignments page, under Ignored.",
+   "errors": [],
+   "wide": false,
+   "cut": false,
+   "size": [
+    1426,
+    863
+   ]
+  },
+  "under Ignored": {
+   "say": "",
+   "week": "",
+   "rows": [],
+   "empty": "",
+   "badge": "",
+   "side": "",
+   "news": [],
+   "term": "",
+   "heads": [
+    "Winter 2027coming up"
+   ],
+   "courses": [
+    [
+     "BIO 201",
+     "1 overdue · 2 to do",
+     "91.4% A-"
+    ],
+    [
+     "ENGL 110",
+     "1 to do · next today 23:59",
+     "93.0% A"
+    ],
+    [
+     "MATH 240",
+     "1 to do · next Tue 23:59",
+     "89.9% B+"
+    ],
+    [
+     "ELEC 110",
+     "2 to do · next Thu 23:59",
+     ""
+    ],
+    [
+     "PHIL 101",
+     "1 to do · next Tue 5 Jan",
+     ""
+    ]
+   ],
+   "groups": [
+    "To do2",
+    "Homework1",
+    "To do1",
+    "Homework1",
+    "To do1",
+    "Homework1",
+    "Ignored1",
+    "To do2",
+    "To do1"
+   ],
+   "names": [
+    "Lab report 3",
+    "Pre-lab questions 4",
+    "Final essay",
+    "Problem set 10",
+    "Problem set 9",
+    "Syllabus questions",
+    "Homework 1",
+    "Reading response 1"
+   ],
+   "title": "Problem set 9",
+   "acts": [
+    "Open in Canvas",
+    "Ignored"
+   ],
+   "detail": [
+    "Under Homework in Canvas.",
+    "20 points · handed in as a file · about 33% of the grade so far",
+    "As in class.",
+    "As Canvas shows it, read 03:47.",
+    "Answers come from what Canvas shows for it, which is kept in this Space when you first ask."
+   ],
+   "toast": "Noir ignores Problem set 9. It stays on the Assignments page, under Ignored.",
+   "errors": [],
+   "wide": false,
+   "cut": false,
+   "size": [
+    1426,
+    863
+   ]
+  },
+  "taken back": {
+   "say": "",
+   "week": "",
+   "rows": [],
+   "empty": "",
+   "badge": "",
+   "side": "",
+   "news": [],
+   "term": "",
+   "heads": [
+    "Winter 2027coming up"
+   ],
+   "courses": [
+    [
+     "BIO 201",
+     "1 overdue · 2 to do",
+     "91.4% A-"
+    ],
+    [
+     "ENGL 110",
+     "1 to do · next today 23:59",
+     "93.0% A"
+    ],
+    [
+     "MATH 240",
+     "1 overdue · 2 to do",
+     "89.9% B+"
+    ],
+    [
+     "ELEC 110",
+     "2 to do · next Thu 23:59",
+     ""
+    ],
+    [
+     "PHIL 101",
+     "1 to do · next Tue 5 Jan",
+     ""
+    ]
+   ],
+   "groups": [
+    "To do2",
+    "Homework1",
+    "To do1",
+    "Homework1",
+    "To do2",
+    "Homework1",
+    "To do2",
+    "To do1"
+   ],
+   "names": [
+    "Lab report 3",
+    "Pre-lab questions 4",
+    "Final essay",
+    "Problem set 9",
+    "Problem set 10",
+    "Syllabus questions",
+    "Homework 1",
+    "Reading response 1"
+   ],
+   "title": "Problem set 9",
+   "acts": [
+    "Open in Canvas",
+    "Start on it",
+    "Ignore"
+   ],
+   "detail": [
+    "Under Homework in Canvas.",
+    "20 points · handed in as a file · about 33% of the grade so far",
+    "As in class.",
+    "As Canvas shows it, read 03:47.",
+    "Answers come from what Canvas shows for it, which is kept in this Space when you first ask."
+   ],
+   "toast": "Noir ignores Problem set 9. It stays on the Assignments page, under Ignored.",
+   "errors": [],
+   "wide": false,
+   "cut": false,
+   "size": [
+    1426,
+    863
+   ]
+  },
+  "a break": {
+   "say": "Nothing needs you. Autumn 2026 is over.",
+   "week": "Winter 2027 begins on Sunday 3 Jan, and its courses show here then.",
+   "rows": [],
+   "empty": "No assignments are listed between terms. 1 thing is still due in the next 7 days",
+   "badge": "",
+   "side": "WHERE YOU STAND Your Autumn 2026 courses are over. See your Autumn 2026 grades",
+   "news": [
+    "Grade posted: Final essay",
+    "Grade posted: Pre-lab questions 4",
+    "Grade posted: Problem set 10"
+   ],
+   "term": "",
+   "heads": [],
+   "courses": [],
+   "groups": [],
+   "names": [],
+   "title": "",
+   "acts": [],
+   "detail": [],
+   "toast": "Grades posted today: Final essay in ENGL 110, Pre-lab questions 4 in BIO 201 and Problem set 10 in MATH 240.",
+   "errors": [],
+   "wide": false,
+   "cut": false,
+   "size": [
+    1426,
+    863
+   ]
+  },
+  "a break, the assignments": {
+   "say": "",
+   "week": "",
+   "rows": [],
+   "empty": "",
+   "badge": "",
+   "side": "",
+   "news": [],
+   "term": "Winter 2027",
+   "heads": [
+    "Winter 2027coming up"
+   ],
+   "courses": [
+    [
+     "ELEC 110",
+     "2 to do · next Thu 23:59",
+     ""
+    ],
+    [
+     "PHIL 101",
+     "1 to do · next Tue 5 Jan",
+     ""
+    ]
+   ],
+   "groups": [
+    "To do2",
+    "To do1"
+   ],
+   "names": [
+    "Syllabus questions",
+    "Homework 1",
+    "Reading response 1"
+   ],
+   "title": "Syllabus questions",
+   "acts": [
+    "Open in Canvas",
+    "Start on it",
+    "Ignore"
+   ],
+   "detail": [
+    "Under Homework in Canvas.",
+    "20 points · handed in as a file · about 50% of the grade so far",
+    "As in class.",
+    "As Canvas shows it, read 03:47.",
+    "Answers come from what Canvas shows for it, which is kept in this Space when you first ask."
+   ],
+   "toast": "Grades posted today: Final essay in ENGL 110, Pre-lab questions 4 in BIO 201 and Problem set 10 in MATH 240.",
+   "errors": [],
+   "wide": false,
+   "cut": false,
+   "size": [
+    1426,
+    863
+   ]
+  },
+  "looking back": {
+   "say": "",
+   "week": "",
+   "rows": [],
+   "empty": "",
+   "badge": "",
+   "side": "",
+   "news": [],
+   "term": "Autumn 2026",
+   "heads": [],
+   "courses": [
+    [
+     "BIO 201",
+     "Finished · 1 new grade",
+     "91.4% A-FINAL"
+    ],
+    [
+     "ENGL 110",
+     "Finished · 1 new grade",
+     "93.0% A"
+    ],
+    [
+     "MATH 240",
+     "Finished · 1 new grade",
+     "89.9% B+FINAL"
+    ]
+   ],
+   "groups": [],
+   "names": [],
+   "title": "Lab report 3",
+   "acts": [
+    "Open in Canvas"
+   ],
+   "detail": [
+    "Under Homework in its course site.",
+    "20 points · handed in as a file · about 33% of the grade so far",
+    "As in class.",
+    "As Canvas shows it, read 03:47.",
+    "Answers come from what Canvas shows for it, which is kept in this Space when you first ask."
+   ],
+   "toast": "Grades posted today: Final essay in ENGL 110, Pre-lab questions 4 in BIO 201 and Problem set 10 in MATH 240.",
+   "errors": [],
+   "wide": false,
+   "cut": false,
+   "size": [
+    1426,
+    863
+   ]
+  },
+  "winter": {
+   "say": "Nothing needs you. This week: 1 to hand in.",
+   "week": "Syllabus questions is due on Thursday at 23:59.",
+   "rows": [
+    "Syllabus questions"
+   ],
+   "empty": "",
+   "badge": "1 to do",
+   "side": "WHERE YOU STAND Canvas shows no grade in your courses yet.",
+   "news": [],
+   "term": "",
+   "heads": [],
+   "courses": [],
+   "groups": [],
+   "names": [],
+   "title": "",
+   "acts": [],
+   "detail": [],
+   "toast": "Grades posted today: Final essay in ENGL 110, Pre-lab questions 4 in BIO 201 and Problem set 10 in MATH 240.",
+   "errors": [],
+   "wide": false,
+   "cut": false,
+   "size": [
+    1426,
+    863
+   ]
+  },
+  "smaller": {
+   "say": "Nothing needs you. This week: 1 to hand in.",
+   "week": "Syllabus questions is due on Thursday at 23:59.",
+   "rows": [
+    "Syllabus questions"
+   ],
+   "empty": "",
+   "badge": "1 to do",
+   "side": "WHERE YOU STAND Canvas shows no grade in your courses yet.",
+   "news": [],
+   "term": "",
+   "heads": [],
+   "courses": [],
+   "groups": [],
+   "names": [],
+   "title": "",
+   "acts": [],
+   "detail": [],
+   "toast": "Grades posted today: Final essay in ENGL 110, Pre-lab questions 4 in BIO 201 and Problem set 10 in MATH 240.",
+   "errors": [],
+   "wide": false,
+   "cut": false,
+   "size": [
+    886,
+    663
+   ]
+  }
+ },
+ "asked of the made-up plan": 0,
+ "at": "2026-12-27T11:47:33Z"
+}

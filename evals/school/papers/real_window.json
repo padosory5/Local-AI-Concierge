@@ -1,0 +1,664 @@
+{
+ "pictures": {
+  "1-each-question-as-it-looks.png": {
+   "drawn by the window": true,
+   "size": [
+    2303,
+    1242
+   ],
+   "share in the page's own colours": 0.8,
+   "kept": true
+  },
+  "2-answered-under-each-question.png": {
+   "drawn by the window": true,
+   "size": [
+    2303,
+    1242
+   ],
+   "share in the page's own colours": 0.83,
+   "kept": true
+  },
+  "3-the-circuit-and-its-answer.png": {
+   "drawn by the window": true,
+   "size": [
+    2303,
+    1242
+   ],
+   "share in the page's own colours": 0.79,
+   "kept": true
+  },
+  "4-what-it-asks.png": {
+   "drawn by the window": true,
+   "size": [
+    2303,
+    1242
+   ],
+   "share in the page's own colours": 0.75,
+   "kept": true
+  },
+  "5-at-1100-by-760.png": {
+   "drawn by the window": true,
+   "size": [
+    1375,
+    950
+   ],
+   "share in the page's own colours": 0.78,
+   "kept": true
+  },
+  "5-at-720-by-640.png": {
+   "drawn by the window": true,
+   "size": [
+    900,
+    800
+   ],
+   "share in the page's own colours": 0.5,
+   "kept": true
+  },
+  "6-home-offers-to-bring-them-in.png": {
+   "drawn by the window": true,
+   "size": [
+    2303,
+    1242
+   ],
+   "share in the page's own colours": 0.89,
+   "kept": true
+  }
+ },
+ "checks": {
+  "the page is ready": {
+   "holds": true
+  },
+  "both places connect": {
+   "holds": true
+  },
+  "it opens on its questions, each a picture of the PDF with an empty box under it": {
+   "holds": true,
+   "seen": [
+    {
+     "pictures": 1,
+     "says": "2 1 0 (4 points) Find the determinant of A = 1 3 1 and say w",
+     "answer": "Noir hasn't answered this yet.",
+     "sure": ""
+    },
+    {
+     "pictures": 1,
+     "says": "(8 points) The network below is made of a 12 V source and th",
+     "answer": "Noir hasn't answered this yet.",
+     "sure": ""
+    },
+    {
+     "pictures": 1,
+     "says": "(6 points) Let T : R2 → R2 be the projection onto the line y",
+     "answer": "Noir hasn't answered this yet.",
+     "sure": ""
+    },
+    {
+     "pictures": 1,
+     "says": "(4 points) Explain in two or three sentences why a matrix wi",
+     "answer": "Noir hasn't answered this yet.",
+     "sure": ""
+    }
+   ]
+  },
+  "every picture is inside its column": {
+   "holds": true,
+   "seen": [
+    [
+     752,
+     301,
+     542,
+     76
+    ],
+    [
+     752,
+     487,
+     542,
+     260
+    ],
+    [
+     752,
+     858,
+     542,
+     129
+    ],
+    [
+     752,
+     1097,
+     542,
+     61
+    ]
+   ]
+  },
+  "the yes said the pages go as pictures": {
+   "holds": true,
+   "seen": "Draft Problem set 10?Writer will be given, in MATH 240: problem-set-10.pdf. They go to OpenAI, where A made-up model writes the draft in one call, through your ChatGPT plan. The pages of problem-set-10.pdf go as pictures too, so its formulas and drawings are seen. Nothing is handed in. The draft waits here for you to check.CancelDraft it"
+  },
+  "each answer stands under its own question": {
+   "holds": true,
+   "seen": [
+    {
+     "pictures": 1,
+     "says": "2 1 0 (4 points) Find the determinant of A = 1 3 1 and say w",
+     "answer": "det A = 2(3 · 2 − 1 · 1) − 1(1 · 2 − 1 · 0) + 0 = 2 · 5 − 2 = 8.The determinant ",
+     "sure": "Sure"
+    },
+    {
+     "pictures": 1,
+     "says": "(8 points) The network below is made of a 12 V source and th",
+     "answer": "(a) Loop 1: 2I₁ + 6(I₁ − I₂) = 12. Loop 2: 6(I₂ − I₁) + 3I₂ = 0. So M has the ro",
+     "sure": "Sure"
+    },
+    {
+     "pictures": 1,
+     "says": "(6 points) Let T : R2 → R2 be the projection onto the line y",
+     "answer": "The line's direction is u = (2, 1), so uᵀu = 5 and P has the rows (4/5, 2/5) and",
+     "sure": "Sure"
+    },
+    {
+     "pictures": 1,
+     "says": "(4 points) Explain in two or three sentences why a matrix wi",
+     "answer": "Two equal rows make the determinant 0, because swapping them changes its sign an",
+     "sure": "Unsure"
+    }
+   ]
+  },
+  "what it asks shows the paper whole, and says which file it is and who attached it": {
+   "holds": true,
+   "seen": {
+    "files": [
+     "problem-set-10.pdfread, 170 wordsOpen"
+    ],
+    "quiet": [
+     "The questions are from problem-set-10.pdf, which your instructor attached on Gradescope.",
+     "As Gradescope shows it, read 02:40. These aren't separate questions"
+    ]
+   }
+  },
+  "in a smaller window a question is drawn smaller and nothing runs off the side": {
+   "holds": true,
+   "seen": {
+    "1100x760": true,
+    "720x640": true
+   }
+  },
+  "Home says once what Noir can now also bring in, with one button": {
+   "holds": true,
+   "seen": [
+    "Noir can now bring in the PDFs your instructors attach to assignments, so their questions show here. It downloads each one from the link on the course's own page, and still opens no assignment or submission.Bring them in"
+   ]
+  },
+  "pressed, it is gone, and the card says what was brought in": {
+   "holds": true,
+   "seen": [
+    "Noir readsYour list of courses, and each assignment's name, due date, whether it's handed in, its score once a grade is posted, and the PDF your instructor attached to it. Never a submission.",
+    "PDFs brought in1 assignment's own PDF, shown on Assignments"
+   ]
+  },
+  "no error on the page, and nothing was opened in a browser": {
+   "holds": true,
+   "seen": {
+    "links": [],
+    "errors": []
+   }
+  }
+ },
+ "seen": {
+  "questions": {
+   "route": "coursework",
+   "open": "Problem set 10",
+   "tabs": [
+    "What it asks",
+    "Questions (on)"
+   ],
+   "questions": [
+    {
+     "pictures": 1,
+     "says": "2 1 0 (4 points) Find the determinant of A = 1 3 1 and say w",
+     "answer": "Noir hasn't answered this yet.",
+     "sure": ""
+    },
+    {
+     "pictures": 1,
+     "says": "(8 points) The network below is made of a 12 V source and th",
+     "answer": "Noir hasn't answered this yet.",
+     "sure": ""
+    },
+    {
+     "pictures": 1,
+     "says": "(6 points) Let T : R2 → R2 be the projection onto the line y",
+     "answer": "Noir hasn't answered this yet.",
+     "sure": ""
+    },
+    {
+     "pictures": 1,
+     "says": "(4 points) Explain in two or three sentences why a matrix wi",
+     "answer": "Noir hasn't answered this yet.",
+     "sure": ""
+    }
+   ],
+   "images": [
+    [
+     752,
+     301,
+     542,
+     76
+    ],
+    [
+     752,
+     487,
+     542,
+     260
+    ],
+    [
+     752,
+     858,
+     542,
+     129
+    ],
+    [
+     752,
+     1097,
+     542,
+     61
+    ]
+   ],
+   "whole": true,
+   "across": true,
+   "waiting": 0,
+   "files": [],
+   "quiet": [
+    "Noir hasn't answered this yet.",
+    "Noir hasn't answered this yet.",
+    "Noir hasn't answered this yet.",
+    "Noir hasn't answered this yet.",
+    "A draft is written by a model that can read the whole assignment and its lectures at once. Writer runs on this computer, where the model can't. Set its “Runs on” to a model of one of your plans."
+   ],
+   "offers": [],
+   "card": [],
+   "errors": [],
+   "wide": false,
+   "size": [
+    1828,
+    956
+   ]
+  },
+  "what the yes says": "Draft Problem set 10?Writer will be given, in MATH 240: problem-set-10.pdf. They go to OpenAI, where A made-up model writes the draft in one call, through your ChatGPT plan. The pages of problem-set-10.pdf go as pictures too, so its formulas and drawings are seen. Nothing is handed in. The draft waits here for you to check.CancelDraft it",
+  "the brief": {
+   "resources": [
+    {
+     "name": "problem-set-10.pdf",
+     "kind": "file",
+     "where": "kspace\\samples\\papers\\problem-set-10.pdf",
+     "allowed": "True"
+    }
+   ],
+   "draft": {
+    "since": "2026-12-24",
+    "until": "2026-12-31",
+    "questions": [
+     "1",
+     "2",
+     "3",
+     "4"
+    ]
+   }
+  },
+  "answered": {
+   "route": "coursework",
+   "open": "Problem set 10",
+   "tabs": [
+    "What it asks",
+    "Questions (on)"
+   ],
+   "questions": [
+    {
+     "pictures": 1,
+     "says": "2 1 0 (4 points) Find the determinant of A = 1 3 1 and say w",
+     "answer": "det A = 2(3 · 2 − 1 · 1) − 1(1 · 2 − 1 · 0) + 0 = 2 · 5 − 2 = 8.The determinant ",
+     "sure": "Sure"
+    },
+    {
+     "pictures": 1,
+     "says": "(8 points) The network below is made of a 12 V source and th",
+     "answer": "(a) Loop 1: 2I₁ + 6(I₁ − I₂) = 12. Loop 2: 6(I₂ − I₁) + 3I₂ = 0. So M has the ro",
+     "sure": "Sure"
+    },
+    {
+     "pictures": 1,
+     "says": "(6 points) Let T : R2 → R2 be the projection onto the line y",
+     "answer": "The line's direction is u = (2, 1), so uᵀu = 5 and P has the rows (4/5, 2/5) and",
+     "sure": "Sure"
+    },
+    {
+     "pictures": 1,
+     "says": "(4 points) Explain in two or three sentences why a matrix wi",
+     "answer": "Two equal rows make the determinant 0, because swapping them changes its sign an",
+     "sure": "Unsure"
+    }
+   ],
+   "images": [
+    [
+     752,
+     361,
+     542,
+     76
+    ],
+    [
+     752,
+     635,
+     542,
+     260
+    ],
+    [
+     752,
+     1117,
+     542,
+     129
+    ],
+    [
+     752,
+     1461,
+     542,
+     61
+    ]
+   ],
+   "whole": true,
+   "across": true,
+   "waiting": 0,
+   "files": [],
+   "quiet": [
+    "Written from what it asks alone: no course file went with it.",
+    "Sent with a change, the whole draft is written again in one more call, and your own parts come back word for word."
+   ],
+   "offers": [],
+   "card": [],
+   "errors": [],
+   "wide": false,
+   "size": [
+    1828,
+    956
+   ]
+  },
+  "what it asks": {
+   "route": "coursework",
+   "open": "Problem set 10",
+   "tabs": [
+    "What it asks (on)",
+    "Questions"
+   ],
+   "questions": [],
+   "images": [
+    [
+     752,
+     37,
+     542,
+     56
+    ],
+    [
+     752,
+     125,
+     542,
+     76
+    ],
+    [
+     752,
+     233,
+     542,
+     260
+    ],
+    [
+     752,
+     524,
+     542,
+     129
+    ],
+    [
+     752,
+     685,
+     542,
+     61
+    ]
+   ],
+   "whole": true,
+   "across": true,
+   "waiting": 0,
+   "files": [
+    "problem-set-10.pdfread, 170 wordsOpen"
+   ],
+   "quiet": [
+    "The questions are from problem-set-10.pdf, which your instructor attached on Gradescope.",
+    "As Gradescope shows it, read 02:40. These aren't separate questions"
+   ],
+   "offers": [],
+   "card": [],
+   "errors": [],
+   "wide": false,
+   "size": [
+    1828,
+    956
+   ]
+  },
+  "sizes 1100x760": {
+   "route": "coursework",
+   "open": "Problem set 10",
+   "tabs": [
+    "What it asks",
+    "Questions (on)"
+   ],
+   "questions": [
+    {
+     "pictures": 1,
+     "says": "2 1 0 (4 points) Find the determinant of A = 1 3 1 and say w",
+     "answer": "det A = 2(3 · 2 − 1 · 1) − 1(1 · 2 − 1 · 0) + 0 = 2 · 5 − 2 = 8.The determinant ",
+     "sure": "Sure"
+    },
+    {
+     "pictures": 1,
+     "says": "(8 points) The network below is made of a 12 V source and th",
+     "answer": "(a) Loop 1: 2I₁ + 6(I₁ − I₂) = 12. Loop 2: 6(I₂ − I₁) + 3I₂ = 0. So M has the ro",
+     "sure": "Sure"
+    },
+    {
+     "pictures": 1,
+     "says": "(6 points) Let T : R2 → R2 be the projection onto the line y",
+     "answer": "The line's direction is u = (2, 1), so uᵀu = 5 and P has the rows (4/5, 2/5) and",
+     "sure": "Sure"
+    },
+    {
+     "pictures": 1,
+     "says": "(4 points) Explain in two or three sentences why a matrix wi",
+     "answer": "Two equal rows make the determinant 0, because swapping them changes its sign an",
+     "sure": "Unsure"
+    }
+   ],
+   "images": [
+    [
+     619,
+     -270,
+     378,
+     53
+    ],
+    [
+     619,
+     29,
+     378,
+     181
+    ],
+    [
+     619,
+     455,
+     378,
+     90
+    ],
+    [
+     619,
+     783,
+     378,
+     43
+    ]
+   ],
+   "whole": true,
+   "across": true,
+   "waiting": 0,
+   "files": [],
+   "quiet": [
+    "Written from what it asks alone: no course file went with it.",
+    "Sent with a change, the whole draft is written again in one more call, and your own parts come back word for word."
+   ],
+   "offers": [],
+   "card": [],
+   "errors": [],
+   "wide": false,
+   "size": [
+    1086,
+    723
+   ]
+  },
+  "sizes 720x640": {
+   "route": "coursework",
+   "open": "Problem set 10",
+   "tabs": [
+    "What it asks",
+    "Questions (on)"
+   ],
+   "questions": [
+    {
+     "pictures": 1,
+     "says": "2 1 0 (4 points) Find the determinant of A = 1 3 1 and say w",
+     "answer": "det A = 2(3 · 2 − 1 · 1) − 1(1 · 2 − 1 · 0) + 0 = 2 · 5 − 2 = 8.The determinant ",
+     "sure": "Sure"
+    },
+    {
+     "pictures": 1,
+     "says": "(8 points) The network below is made of a 12 V source and th",
+     "answer": "(a) Loop 1: 2I₁ + 6(I₁ − I₂) = 12. Loop 2: 6(I₂ − I₁) + 3I₂ = 0. So M has the ro",
+     "sure": "Sure"
+    },
+    {
+     "pictures": 1,
+     "says": "(6 points) Let T : R2 → R2 be the projection onto the line y",
+     "answer": "The line's direction is u = (2, 1), so uᵀu = 5 and P has the rows (4/5, 2/5) and",
+     "sure": "Sure"
+    },
+    {
+     "pictures": 1,
+     "says": "(4 points) Explain in two or three sentences why a matrix wi",
+     "answer": "Two equal rows make the determinant 0, because swapping them changes its sign an",
+     "sure": "Unsure"
+    }
+   ],
+   "images": [
+    [
+     117,
+     -244,
+     526,
+     73
+    ],
+    [
+     117,
+     29,
+     526,
+     252
+    ],
+    [
+     117,
+     503,
+     526,
+     125
+    ],
+    [
+     117,
+     843,
+     526,
+     60
+    ]
+   ],
+   "whole": true,
+   "across": true,
+   "waiting": 0,
+   "files": [],
+   "quiet": [
+    "Written from what it asks alone: no course file went with it.",
+    "Sent with a change, the whole draft is written again in one more call, and your own parts come back word for word."
+   ],
+   "offers": [],
+   "card": [],
+   "errors": [],
+   "wide": false,
+   "size": [
+    706,
+    603
+   ]
+  },
+  "home, offered": {
+   "route": "home",
+   "open": "",
+   "tabs": [],
+   "questions": [],
+   "images": [],
+   "whole": true,
+   "across": true,
+   "waiting": 0,
+   "files": [],
+   "quiet": [],
+   "offers": [
+    "Noir can now bring in the PDFs your instructors attach to assignments, so their questions show here. It downloads each one from the link on the course's own page, and still opens no assignment or submission.Bring them in"
+   ],
+   "card": [],
+   "errors": [],
+   "wide": false,
+   "size": [
+    1828,
+    956
+   ]
+  },
+  "after the yes": {
+   "route": "connections",
+   "open": "",
+   "tabs": [],
+   "questions": [],
+   "images": [],
+   "whole": true,
+   "across": true,
+   "waiting": 0,
+   "files": [],
+   "quiet": [],
+   "offers": [],
+   "card": [
+    "Connected byThrough your browser",
+    "Noir readsEvery course's assignments with their instructions and questions, whether you handed each in and your score, your grade in each course where Canvas shows it, the syllabus, how the grade is made up and the course's materials by name. Read by a helper in your browser, about every half hour while the browser is open.",
+    "Leaves this computerRequests go to your school's Canvas and nowhere else. Nothing of yours is sent to it, and nothing there is changed.",
+    "The helperIn your browser now, version 0.4.0",
+    "canvas.practice.exampleRead · 02:40",
+    "Last read02:40 · 9 pieces of work",
+    "Leaves this computerRequests go to your school's Panopto and nowhere else: the sign-in, the list of lectures you've watched, and the captions of the one you pick. Nothing of yours is sent to it, and nothing there is changed.",
+    "Connected byCheck it for me · www.gradescope.com",
+    "Noir readsYour list of courses, and each assignment's name, due date, whether it's handed in, its score once a grade is posted, and the PDF your instructor attached to it. Never a submission.",
+    "Leaves this computerChecked for you: Noir asks Gradescope for your course pages, with the sign-in you made on its own page. A pasted list: nothing, Noir reads only what you paste.",
+    "Last checked02:40 · next check about 05:40 · 3 courses, 9 assignments",
+    "PDFs brought in1 assignment's own PDF, shown on Assignments",
+    "BIO 2013 assignments · 1 with no due dategoes withBIO 201CHEM 238ENGL 110MATH 240A course of its own",
+    "MATH 2403 assignments · 2 with no due dategoes withBIO 201CHEM 238ENGL 110MATH 240A course of its own",
+    "CHEM 1423 assignments · 1 with no due dategoes withCHEM 142BIO 201CHEM 238ENGL 110MATH 240A course of its own",
+    "Leaves this computerNothing",
+    "Used byResearch Analyst, Web Scout",
+    "ThroughCodex, OpenAI's own app",
+    "Leaves this computerWhen an agent runs on it, the task and what goes with the task are sent to OpenAI, through Codex. Search words, page notes and everything else stay on this computer.",
+    "OffersA made-up model",
+    "Used byWriter",
+    "Used todayNothing yet",
+    "ThroughClaude Code, Anthropic's own app",
+    "Leaves this computerWhen an agent runs on it, the task and what goes with the task are sent to Anthropic, through Claude Code. Search words, page notes and everything else stay on this computer."
+   ],
+   "errors": [],
+   "wide": false,
+   "size": [
+    1828,
+    956
+   ]
+  }
+ },
+ "seconds until its pictures stood there": 0.52,
+ "ran to its end": true,
+ "every check holds": true
+}

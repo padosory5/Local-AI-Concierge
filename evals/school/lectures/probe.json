@@ -1,0 +1,62 @@
+{
+ "Chrome": {
+  "signed out, the line leads to": "canvas/login",
+  "whole page: it ends at": "panopto/Panopto/Pages/Sessions/List.aspx?embedded=1#folderID=%220a1b2c3d-0000-4000-8000-00000000f001%22",
+  "whole page: seconds": 0.12,
+  "whole page: the folder is told": true,
+  "whole page: what was asked": [
+   "canvas GET /courses/1/external_tools/594",
+   "panopto POST /Panopto/oidc/login",
+   "canvas GET /api/lti/authorize_redirect",
+   "panopto POST /Panopto/LTI/LTI.aspx",
+   "panopto GET /Panopto/Pages/Sessions/List.aspx"
+  ],
+  "its lectures, asked from there": [
+   "Lecture 9: Water supply networks",
+   "Lecture 8: Pumps"
+  ],
+  "a lecture's captions, asked from there": [
+   200,
+   "basic",
+   "1\r\n00:00:00,000 --> 00:00:04,000\r\nGood morning. A made-up lecture.\r\n"
+  ],
+  "in a frame: a frame ends at the folder": false,
+  "in a frame: signed in to the recordings site afterwards": "The course's recordings",
+  "signed out there: its lectures": [],
+  "signed out there: captions": [
+   0,
+   "opaqueredirect",
+   ""
+  ]
+ },
+ "Edge": {
+  "signed out, the line leads to": "canvas/login",
+  "whole page: it ends at": "panopto/Panopto/Pages/Sessions/List.aspx?embedded=1#folderID=%220a1b2c3d-0000-4000-8000-00000000f001%22",
+  "whole page: seconds": 0.12,
+  "whole page: the folder is told": true,
+  "whole page: what was asked": [
+   "canvas GET /courses/1/external_tools/594",
+   "panopto POST /Panopto/oidc/login",
+   "canvas GET /api/lti/authorize_redirect",
+   "panopto POST /Panopto/LTI/LTI.aspx",
+   "panopto GET /Panopto/Pages/Sessions/List.aspx"
+  ],
+  "its lectures, asked from there": [
+   "Lecture 9: Water supply networks",
+   "Lecture 8: Pumps"
+  ],
+  "a lecture's captions, asked from there": [
+   200,
+   "basic",
+   "1\r\n00:00:00,000 --> 00:00:04,000\r\nGood morning. A made-up lecture.\r\n"
+  ],
+  "in a frame: a frame ends at the folder": false,
+  "in a frame: signed in to the recordings site afterwards": "The course's recordings",
+  "signed out there: its lectures": [],
+  "signed out there: captions": [
+   0,
+   "opaqueredirect",
+   ""
+  ]
+ }
+}

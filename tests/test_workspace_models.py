@@ -5,6 +5,7 @@ by concierge.plans.Plans and a run's events by the real Runtime, each with a com
 by a stand-in. Where Node isn't installed these tests are skipped."""
 
 import json
+import re
 import shutil
 import subprocess
 from pathlib import Path
@@ -87,7 +88,7 @@ def test_the_page_lists_this_computer_and_then_each_plan_as_the_engine_says_it_s
         assert page["groups"] == ["Where your work lives", "What your agents run on"]
         assert [card["name"] for card in page["cards"]] == ["Canvas", "Panopto", "Gradescope", "This computer", "Your ChatGPT plan", "Your Claude plan"]
         here = cards(page)["This computer"]
-        assert here["facts"] == {"Leaves this computer": "Nothing", "Used by": "Writer, Research Analyst, Web Scout"} and here["buttons"] == []
+        assert here["facts"] == {"Leaves this computer": "Nothing but the words of a web search", "Used by": "Writer, Research Analyst, Web Scout"} and here["buttons"] == []
     at = lambda name: cards(played["pages"][name])["Your ChatGPT plan"]  # noqa: E731
     assert at("not_installed")["status"] == ["status off", "Codex isn't installed"] and at("not_installed")["buttons"] == [["Get Codex", "on"], ["Look again", "on"]]
     assert at("signed_out")["status"] == ["status off", "Not signed in"] and at("signed_out")["buttons"] == [["Sign in", "on"], ["Look again", "on"]]
@@ -159,7 +160,8 @@ def test_stopping_a_plan_asks_first_names_who_runs_on_it_and_leaves_them_as_they
 # ---------------------------------------------------------------- an agent's form
 
 
-LOCAL = ["local", "This computer", "The built-in model. Nothing leaves this computer."]
+LOCAL = ["local", "This computer", "The built-in model."]
+STAYS = "Nothing leaves this computer but the words of a web search, where it makes one."
 PLAN = [KEY, "GPT Made-up", "Your ChatGPT plan. Its answers are written at OpenAI."]
 
 
@@ -169,7 +171,7 @@ def test_runs_on_is_asked_on_the_form_itself_and_offers_only_this_computer_and_p
     assert form["before"]["labels"].index("Runs on") < form["before"]["labels"].index("Standing instructions")
     assert form["before"]["options"] == [LOCAL] and form["before"]["value"] == "local"
     # The plans arrive after the form was opened: the choice is drawn again with them, and what was picked stays.
-    assert form["known"] == {"options": [LOCAL, PLAN], "value": "local", "says": "Nothing leaves this computer."}
+    assert form["known"] == {"options": [LOCAL, PLAN], "value": "local", "says": STAYS}
     # With no plan on, only this computer, and the way to a plan is said.
     assert form["off"]["options"] == [LOCAL] and form["off"]["says"].endswith("switch the plan on under Connections.")
 
@@ -177,7 +179,7 @@ def test_runs_on_is_asked_on_the_form_itself_and_offers_only_this_computer_and_p
 def test_choosing_a_plan_says_it_is_the_yes_for_every_task_of_that_agent_and_keeps_who_the_model_is(played):
     form = played["form"]
     assert form["chosen"] == ("Choosing this is your yes for every task of this agent: the task and what goes with it are sent to OpenAI through your ChatGPT plan, "
-                              "with no question each time. Searching, reading pages and checking stay on this computer.")
+                              "with no question each time. Searching and reading pages are done on this computer; for a web search, the notes made of those pages go with the task.")
     assert form["made"] == {"model": KEY, "on": ON} and form["label"] == "GPT Made-up · your ChatGPT plan" and form["again"] == KEY
     # Set back to this computer: who the plan's model was goes with it, in the store and on the disk.
     assert form["backToLocal"] == "Nothing leaves this computer." and form["local"] == {"model": "local", "on": "none"} and form["kept"] is True
@@ -200,7 +202,7 @@ def test_what_an_agent_runs_on_is_read_in_one_place_and_auto_reads_as_this_compu
     assert on["local"] == here and on["auto"] == here and on["nobody"] == here
     assert on["plan"] == {"plan": True, "key": KEY, "name": "GPT Made-up", "through": "your ChatGPT plan", "company": "OpenAI", "label": "GPT Made-up · your ChatGPT plan"}
     assert on["bare"]["plan"] is True and on["bare"]["label"] == "gpt-made-up"  # a key with nothing kept beside it still reads as a plan
-    assert played["running"]["leaves"] == ["The task and what goes with it, to OpenAI through your ChatGPT plan", "Nothing"]
+    assert played["running"]["leaves"] == ["The task and what goes with it, to OpenAI through your ChatGPT plan", "The words of a web search"]
     # A workspace saved while "Auto" was offered starts on this computer, and says nothing of a plan.
     assert played["running"]["auto"] == {"runsOn": here, "startRow": "Start", "brief": "auto"}
 
@@ -218,7 +220,9 @@ def test_a_result_says_who_wrote_it_and_what_was_sent_as_the_engine_wrote_it_dow
     assert went["run"] == {"state": "review", "model": "GPT Made-up", "plan": finished["plan"]}
     review = " ".join(went["review"].split())
     assert "Sent to OpenAI the task, and who the agent is Draft Codex read 13,482 tokens and wrote 393, by its own count." in review
-    assert "GPT Made-up · wrote through your ChatGPT plan" in review and "on this computer" not in review
+    # How long it took is said between the two only when it comes to a tenth of a second: on a busy computer the made-up run did
+    # (22 December 2026), and this line failed once in the whole suite. Who wrote it is what is held here.
+    assert re.search(r"GPT Made-up( · [\d.]+ s)? · wrote through your ChatGPT plan", review) and "on this computer" not in review
     assert "Writing the answer at OpenAI: GPT Made-up, through your ChatGPT plan" in review  # the engine's own step, in the trail
     # What the plan used today is the engine's count: asked for again once after a run the plan wrote, however often the page is drawn.
     assert went["askedAfterARun"] == [["models", False]]
