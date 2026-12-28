@@ -31,7 +31,7 @@ from pathlib import Path
 from urllib.parse import urlsplit
 
 from . import ai_lines, asked, grading, markup, paper, questions, sorts, terms
-from .shape import DONE, EXCUSED, FIRST_YEAR, HANDED_IN, LAST_YEAR, MAX_COURSE, MAX_TITLE, MISSING, NOT_HANDED_IN, NOTHING, ConnectionProblem, item, standing_lines
+from .shape import DONE, EXCUSED, FIRST_YEAR, HANDED_IN, LAST_YEAR, MAX_COURSE, MAX_TITLE, MISSING, NOT_HANDED_IN, NOTHING, ConnectionProblem, item, own_name, standing_lines
 
 KEY = "canvas"
 BROWSER = "browser"
@@ -54,6 +54,7 @@ ELSEWHERE = "This one is done at {site}, not in Canvas."
 HOW = {"online_upload": "a file", "online_text_entry": "text typed into Canvas", "online_url": "a web address", "media_recording": "a recording", "on_paper": "on paper",
        "external_tool": "at another site", "discussion_topic": "a discussion post", "online_quiz": "a quiz in Canvas", "student_annotation": "notes on a file"}
 NOTHING_OWED = {"none", "not_graded", "wiki_page"}
+MOST_PERCENT = 200  # a total past this is no percentage anyone could mean: one old course of the user's said 970
 STILL_WAITS = 0.08  # of the whole grade: what waits for a mark is worth this much, or the course's final score is its final score
 NOT_HANDED_IN_THERE = NOTHING_OWED | {"on_paper"}  # nothing is handed in at the site for it: an exam's score, a line in the gradebook
 PAST = "past"  # a course of a term that is over: the helper hands over its name, term and grade, and reads none of its work
@@ -100,8 +101,8 @@ def _courses(handed) -> list[dict]:
 
 
 def course_name(course: dict) -> str:
-    """A course by the short name Canvas shows for it, as every other way in names it."""
-    return _text(course.get("code"), MAX_COURSE) or _text(course.get("name"), MAX_COURSE)
+    """A course by the short name Canvas shows for it, as every other way in names it, without the school's word that it is archived."""
+    return own_name(_text(course.get("code"), MAX_COURSE)) or own_name(_text(course.get("name"), MAX_COURSE))
 
 
 def term_of(course: dict) -> dict | None:
@@ -188,6 +189,14 @@ def read_at(handed) -> str:
     return when.astimezone(timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ") if when else ""
 
 
+def _says_nothing(one: dict, base: str) -> bool:
+    """Whether the site has only this thing's name and date: no words, no picture and nothing to play, and no rubric."""
+    said = one.get("description") if isinstance(one.get("description"), str) else ""
+    if one.get("rubric"):
+        return False
+    return not said.strip() or not markup.text_of(markup.blocks_of(said, base)).strip()
+
+
 def items_of(handed, now: datetime) -> dict:
     """Everything the reading lists as items: what has a date, what has none (`loose`), and where the user stands."""
     if not usable(handed):
@@ -204,7 +213,7 @@ def items_of(handed, now: datetime) -> dict:
             types = _types(one)
             made = item(KEY, f"assignment:{_id(one['id'])}", _text(one.get("name")), due, course=name, kind=_kind(one), link=_link(one.get("html_url"), base),
                         state=_state(one), ref=f"{_id(course['id'])}/assignments/{_id(one['id'])}", graded=graded, score=score, term=term,
-                        group=_text(group.get("name"), MAX_COURSE), nothing=bool(types) and set(types) <= NOT_HANDED_IN_THERE)
+                        group=_text(group.get("name"), MAX_COURSE), nothing=bool(types) and set(types) <= NOT_HANDED_IN_THERE, bare=_says_nothing(one, base))
             (items if due is not None else loose).append(made)
     return {"items": sorted(items, key=lambda one: (one["due"][:10], one["due"], one["title"])), "loose": loose, "standing": _standing(_courses(handed)), "terms": terms_of(handed)}
 
@@ -245,7 +254,7 @@ def _stand(course: dict) -> dict | None:
     if mine is None or not name:
         return None
     over = course.get("skipped") == PAST or course.get("over") is True  # over by the site's own word, whether or not its work was read
-    said = lambda score: f"{score:.1f}" if score is not None and 0 <= score < 1000 else ""  # noqa: E731
+    said = lambda score: f"{score:.1f}" if score is not None and 0 <= score <= MOST_PERCENT else ""  # noqa: E731
     word = lambda grade: grade.strip() if isinstance(grade, str) else ""  # noqa: E731
     score, grade = said(_number(mine.get("computed_current_score"))), word(mine.get("computed_current_grade"))
     # A site's final score counts what nobody has marked yet as nothing. While work it holds still waits for a mark, the grade so far
@@ -695,10 +704,10 @@ def listed(handed, now: datetime, most: int = 12) -> list[dict]:
     return [{"id": one["ref"], "name": one["title"], "when": one["due"], "minutes": 0, "folder": one["course"]} for one in found][:most]
 
 
-def wanted_files(handed, now: datetime, got: dict | None = None) -> list[dict]:
+def wanted_files(handed, now: datetime, got: dict | None = None, apart=None) -> list[dict]:
     """The files Noir asks the helper for after a reading: those the instructions of work still to hand in link to, due
     from two weeks back to three weeks on, of a kind Noir reads, not asked for before. Never a course's files as such: fetching
-    one shows at Canvas as opened by the student."""
+    one shows at Canvas as opened by the student. `apart`: whether a course, by its name and term, is one the student hid: none of its is asked for."""
     if not usable(handed):
         return []
     site, wanted, got = site_of(handed), [], got if isinstance(got, dict) else {}
@@ -709,8 +718,9 @@ def wanted_files(handed, now: datetime, got: dict | None = None) -> list[dict]:
         # Only a file at the school's own address, and by its name one Noir can read; a name that says nothing is tried.
         return f"{where.scheme}://{where.netloc}" == site and not ("." in named[-6:] and not named.endswith(READABLE))
 
+    courses = [course for course in _courses(handed) if apart is None or not apart(course_name(course), _text(course.get("term"), 60))]
     # A syllabus that is a file: where its page gives no breakdown of the grade, the file it links to is read for one.
-    for course in _courses(handed):
+    for course in courses:
         if course.get("skipped") == PAST:
             continue
         shown = markup.without_hidden(markup.blocks_of(course.get("syllabus") if isinstance(course.get("syllabus"), str) else "", site))
@@ -720,7 +730,7 @@ def wanted_files(handed, now: datetime, got: dict | None = None) -> list[dict]:
             key = f"{link['course'] or _id(course['id'])}/{link['file']}"
             if key not in got and key not in {f"{w['course']}/{w['file']}" for w in wanted}:
                 wanted.append({"site": site, "course": link["course"] or _id(course["id"]), "file": link["file"]})
-    for course in _courses(handed):
+    for course in courses:
         for _, one in _assignments(course):
             due = _when(one.get("due_at"))
             if due is None or not first <= due <= last or _state(one) in (HANDED_IN, EXCUSED, DONE, NOTHING):
@@ -830,7 +840,7 @@ def course_sheet(handed, name: str, same=None, got: dict | None = None, fits=Non
         where[at] = where.get(at, 0) + 1
     handed_in = [{"at": at, "host": host, "count": count} for (at, host), count in sorted(where.items(), key=lambda pair: -pair[1])]
     trouble = [{"list": _text(what, 40), "why": _text(str(why), 120)} for what, why in course["trouble"].items()] if isinstance(course.get("trouble"), dict) else []
-    return {"ok": True, "name": course_name(course), "full": _text(course.get("name"), 200), "term": _text(course.get("term"), 80), "standing": stands[0] if stands else None,
+    return {"ok": True, "name": course_name(course), "full": own_name(_text(course.get("name"), 200)), "term": _text(course.get("term"), 80), "standing": stands[0] if stands else None,
             "syllabus": markup.without_hidden(read), "hidden": markup.hidden_in(read), "weighted": course.get("weighted") is True, "groups": groups, "work": work[:MAX_SHEET],
             # What the syllabus itself says of the grade's parts, where code found them coming to a hundred, and where that was read.
             "shares": shares, "shares_from": shares_from, **({"schemes": several["schemes"], "rule": several["rule"]} if several else {}), "syllabus_files": [{name: value for name, value in line.items() if not name.startswith("_")} for line in syllabus_files], "papers": papers,
@@ -847,7 +857,7 @@ def courses_of(handed, whole: bool = False) -> list[str]:
 def named_in(handed) -> list[dict]:
     """The courses a reading holds the work of, each with the name the site gives it whole and its term: what a course's
     own folder at another place is told by."""
-    return [{"course": course_name(course), "full": _text(course.get("name"), MAX_TITLE), "term": _text(course.get("term"), 60)} for course in _courses(handed) if course_name(course) and course.get("skipped") != PAST]
+    return [{"course": course_name(course), "full": own_name(_text(course.get("name"), MAX_TITLE)), "term": _text(course.get("term"), 60)} for course in _courses(handed) if course_name(course) and course.get("skipped") != PAST]
 
 
 A_HOST = re.compile(r"https?://([a-z0-9][a-z0-9-]*(?:\.[a-z0-9-]+)+)", re.IGNORECASE)

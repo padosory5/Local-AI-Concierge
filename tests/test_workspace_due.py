@@ -329,7 +329,7 @@ def test_the_page_knows_no_place_by_name_keeps_nothing_and_has_no_clock_of_its_o
     # nothing of a connection can reach workspace.json from this page.
     assert set(re.findall(r"\bstore\.(\w+)", page)) == {"api", "inApp", "spaceFor", "courseKey", "draftsOf", "runOf", "inReview", "isAbout"} and "store" not in sums
     assert set(re.findall(r"\bapi\(\)\.(\w+)", page)) == {"connections", "check_connections", "connect", "disconnect", "open_link", "sign_in_place", "stop_connecting",
-                                                          "agree_place", "mark_done", "ignore_thing", "choose_series", "paste_list", "remove_list", "match_course", "sort_thing",
+                                                          "agree_place", "mark_done", "ignore_thing", "hide_course", "choose_series", "paste_list", "remove_list", "match_course", "sort_thing",
                                                           # the card of a place read by the helper in the user's browser: read now, and show its folder
                                                           "read_place_now", "show_helper",
                                                           # which part of its course's grade a thing is, when the user says so

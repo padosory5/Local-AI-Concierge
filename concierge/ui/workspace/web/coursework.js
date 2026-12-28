@@ -35,6 +35,7 @@ window.noir.coursework = (() => {
   let narrowed = false;  // a filter was just chosen: what it doesn't hold is no longer the thing open
   let picked = false;  // whether the user chose it (a press on its row, or a way in from elsewhere), so its course opens for it
   const folds = {};  // each course's fold where the user chose: true folded, false open
+  let awayOpen = false;  // whether the courses the user hid are shown, at the end of the list
   const groupsOpen = {};  // each of a course's groups the user opened or closed, by "course:group"
   const typed = {};  // what is half written in each thing's box, so a redraw never empties it
   const sending = {};  // the things a question is on its way about
@@ -228,14 +229,14 @@ window.noir.coursework = (() => {
 
   async function again(item, read, file) {
     const done = await api().fetch_file_again(read.id, file.course, file.file);
-    toast(done && done.ok ? "Asked the helper in your browser for it again." : (done && done.why) || "That couldn't be asked.");
+    toast(done && done.ok ? "Asked for it again. It shows here once it is fetched." : (done && done.why) || "That couldn't be asked.");
     turned += 1;
     app().render();
   }
 
   function fileRow(item, read, file) {
     // A file the instructions link to, and how it stands: read, on its way through the browser, or why it couldn't be.
-    const says = { read: `read, ${count(file.words || 0, "word", "words")}`, waiting: "being fetched through your browser", unreadable: "fetched, but it has no words Noir can read (a scan, or pictures)",
+    const says = { read: `read, ${count(file.words || 0, "word", "words")}`, waiting: "being fetched", unreadable: "fetched, but it has no words Noir can read (a scan, or pictures)",
       pictured: `a scan of ${count(file.pages || 0, "page", "pages")}: shown here, and it has no words Noir's own code can read`,
       failed: `couldn't be fetched: ${file.why || "the site didn't hand it over"}` }[file.state] || "";
     // Every page of a PDF, as it looks, on the user's press; its questions are shown by themselves already where it has them.
@@ -244,7 +245,7 @@ window.noir.coursework = (() => {
     const row = el("div", "cw-file", icon("file", 14), el("span", "cw-file-name", file.name), el("span", `block-meta${file.state === "failed" ? " bad" : ""}`, [file.from ? `on ${file.from}` : "", says].filter(Boolean).join(", ")),
       all ? button("btn small", pagesOpen[key] ? "Hide its pages" : "Show its pages", () => { pagesOpen[key] = !pagesOpen[key]; app().render(); }) : null,
       file.path && store.inApp() ? button("btn small", "Open", () => api().open_file(file.path), "Open the fetched file in its own program") : null,
-      file.state === "failed" ? button("btn small", "Try again", () => again(item, read, file), "Ask the helper in your browser for it once more") : null,
+      file.state === "failed" ? button("btn small", "Try again", () => again(item, read, file), "Have Noir fetch it once more") : null,
       file.href ? button("btn small", `Open in ${read.place}`, () => api().open_link(file.href), "Open it where it is, in your browser") : null);
     return all && pagesOpen[key] ? el("div", "cw-pages", row, el("div", "site paper", paperPiece({ kind: "paper", pic: file.pic, runs: [] }), file.more ? el("p", "part-quiet", `and ${count(file.more, "more page", "more pages")}, not shown here`) : null)) : row;
   }
@@ -256,7 +257,8 @@ window.noir.coursework = (() => {
     // What its place read of it, as the site shows it: what it is worth and how it is handed in, what Noir can't read of
     // it, the instructions with the page's own numbering, and the files they link to.
     if (!read || !read.place) return [];
-    const facts = [read.points ? `${read.points} points` : "", read.how.length ? `handed in as ${names(read.how)}` : read.nothing_owed ? "nothing to hand in" : "",
+    const at = read.how.filter((one) => /^(?:at|on) /.test(one)), as = read.how.filter((one) => !at.includes(one));
+    const facts = [read.points ? `${read.points} ${read.points === "1" ? "point" : "points"}` : "", read.how.length ? `handed in ${[as.length ? `as ${names(as)}` : "", ...at].filter(Boolean).join(", or ")}` : read.nothing_owed ? "nothing to hand in" : "",
       read.group && read.group.name && !item.part ? `${read.group.name}${read.group.weight ? `, ${read.group.weight}% of the grade${read.group.by === "syllabus" ? " by the syllabus" : ""}` : ""}` : "", read.worth, read.attempts ? count(read.attempts, "attempt", "attempts") : ""].filter(Boolean);
     const hidden = read.hidden.length ? el("div", "site-hidden", el("b", "", "What it asks holds words it shows to nobody."),
       el("p", "", "Words hidden like this are often put there for an AI to trip over. Noir leaves them out of what it drafts from, and shows them to you:"),
@@ -455,6 +457,9 @@ window.noir.coursework = (() => {
     const key = `${quarter}|${filter}|${store.courseKey(group.name)}`;
     const stand = group.stand || (told.due.standing || []).find((one) => store.courseKey(one.course) === store.courseKey(group.name) && (one.past || "") === quarter) || null;
     const over = overOf(stand) || Boolean(quarter);
+    // In a term that is over every course is finished and nearly every number a final one: said once on the course's own line, in
+    // words, and not as a tag beside each number as well.
+    const last = Boolean(quarter && stand) && places().standWord(stand) === "final";
     const kinds = groupsFor(group.items, quarter ? null : listOf(told, group.name));
     const by = new Map(kinds.map(([name]) => [name, []]));
     for (const item of ordered(group.items, now)) by.get(groupOf(item, now, over)).push(item);
@@ -470,14 +475,14 @@ window.noir.coursework = (() => {
     // filter, wherever the filter found something, since that is what was asked to be seen. Else as the user left it.
     const open = group.items.length > 0 && (key in folds ? !folds[key] : filter !== "all" || Boolean(todo.length || holds || group.only));
     // One short line: what there is to do, or that there is nothing; and a grade just posted, which is news.
-    const says = [late.length ? count(late.length, "overdue", "overdue") : "", todo.length ? `${todo.length} to do` : over ? "Finished" : every.length && !lacks && !unsaid ? "Nothing to do" : "",
+    const says = [late.length ? count(late.length, "overdue", "overdue") : "", todo.length ? `${todo.length} to do` : last ? "Final grade" : over ? "Finished" : every.length && !lacks && !unsaid ? "Nothing to do" : "",
       lacks ? `${lacks} not handed in` : "", !todo.length && !lacks && unsaid ? `${unsaid} not ticked` : "",
       !late.length && !news && next ? `next ${shortWhen(next, now).split(",")[0].replace(/^Today /, "today ")}` : "", news ? count(news, "new grade", "new grades") : ""].filter(Boolean).join(" \u00b7 ");
     // A course with nothing under it here (its grade alone, or nothing the filter finds) is its name, not a line that opens onto nothing.
     const name = group.items.length
       ? fold("cw-course-fold", open, [el("span", "cw-course", group.name)], () => { folds[key] = open; app().render(); }, open ? "Fold this course away" : "Show this course's work")
       : el("div", "cw-fold cw-course-fold none", el("span", "cw-course", group.name));
-    const head = courseHead(group, told, stand, name, says, late.length > 0);
+    const head = courseHead(group, told, stand, name, says, late.length > 0, last);
     if (!open) return [head];
     const rows = [];
     for (const [name, label, share] of kinds) {
@@ -493,10 +498,10 @@ window.noir.coursework = (() => {
     return [head, el("div", "cw-course-body", ...rows)];
   }
 
-  function courseHead(group, told, stand, toggle, says, need) {
+  function courseHead(group, told, stand, toggle, says, need, last) {
     // The course, with where the user stands in it where a place tells that, and the way to the course's own Space.
     const space = group.items[0] && group.items[0].course ? store.spaceFor(places().courseOf(group.items[0]), group.items[0].course) : null;
-    const grade = stand ? el("span", "cw-grade", [stand.score ? `${stand.score}%` : "", stand.grade].filter(Boolean).join(" "), places().standWord(stand) ? el("span", "cw-grade-by", places().standWord(stand)) : null) : null;
+    const grade = stand ? el("span", "cw-grade", [stand.score ? `${stand.score}%` : "", stand.grade].filter(Boolean).join(" "), places().standWord(stand) && !last ? el("span", "cw-grade-by", places().standWord(stand)) : null) : null;
     if (grade) grade.title = places().standTitle(stand);
     // "About this course" opens what Noir read of it (its syllabus, how the grade is made up, all its work), where the app's
     // side can say; else the course's own Space, as before.
@@ -539,14 +544,21 @@ window.noir.coursework = (() => {
       ...mine.flatMap((group) => courseBlock(group, told, now)),
       ...ahead.flatMap((term) => [el("div", "cw-term-head", term.name, el("span", "cw-term-note", "coming up")), ...groups.filter((group) => group.coming === term.key).flatMap((group) => courseBlock(group, told, now))]),
     ];
-    const chips = el("div", "cw-filters", ...FILTERS.map(([key, label]) => {
+    // Of a term long over a course site's courses are here by their grade alone: with no work listed there is nothing to filter.
+    const chips = quarter && !all.length ? null : el("div", "cw-filters", ...FILTERS.map(([key, label]) => {
       const node = button(`cw-chip${filter === key ? " on" : ""}`, label, () => { filter = key; narrowed = true; app().render(); });
       node.setAttribute("aria-pressed", String(filter === key));
       return node;
-    }), termChoice(told));
+    }));
+    // The courses the user hid stand at the end, folded into one line, each with its way back. Only in the whole list: a filter is for things.
+    const away = filter === "all" ? (told.due.away || []).filter((one) => (one.past || "") === quarter) : [];
+    const hidden = away.length ? [fold("cw-group cw-hidden", awayOpen, [el("span", "cw-group-name", "Hidden"), el("span", "cw-group-n", String(away.length))], () => { awayOpen = !awayOpen; app().render(); }, awayOpen ? "Fold them away" : "Show the courses you hid"),
+      ...(awayOpen ? away.map((one) => el("div", "cw-away", el("span", "cw-course", one.course), button("btn-link cw-about", "Show again", () => places().hideCourse(one.course, one.past, false), "List this course again, here and on Home"))) : [])] : [];
     const between = quarter ? null : places().gap();
-    const empty = between && !all.length ? `${between.over.name} is over.` : quarter && !all.length ? "Nothing of that term is listed here." : { all: "Nothing is listed yet.", hand_in: "Nothing is left to hand in.", exam: "No exam is listed.", grades: "No grade has been posted on what is listed." }[filter];
-    return el("div", "cw-list", chips, ...blocks, groups.length ? null : el("p", "part-quiet", empty));
+    const empty = away.length && !all.length ? "You hid every course listed here." : between && !all.length ? `${between.over.name} is over.` : quarter && !all.length ? "Nothing of that term is listed here." : { all: "Nothing is listed yet.", hand_in: "Nothing is left to hand in.", exam: "No exam is listed.", grades: "No grade has been posted on what is listed." }[filter];
+    // The chooser is the list's first line, whichever term is chosen: at the end of the filters' row it fell to a line of its own at
+    // the right, and moved when the filters went.
+    return el("div", "cw-list", termChoice(told), chips, ...blocks, groups.length ? null : el("p", "part-quiet", empty), ...hidden);
   }
 
   // ------------------------------------------------------------ one thing, open
@@ -707,25 +719,40 @@ window.noir.coursework = (() => {
     // The questions asked about this thing, newest first, each with its answer and what the answer rests on; and the box to ask one.
     const every = store.answerers(space.id, item);
     // Nothing added here yet, and its place read what it asks: that is brought into the Space when the first question is asked.
-    const fetches = !every.length && bringable(item, place, read) && store.members(space.id).some((one) => one.capabilities.includes("text"));
-    // Two ways to be answered, where there are both: from what was added for this thing, or from the folders an agent reads
-    // here. The user says which a question is for; each is answered by the agent that reads that well.
-    const ways = [...new Set(every.map((one) => one.from))];
-    const way = ways.includes(wayOf[item.id]) ? wayOf[item.id] : ways[0] || "";
+    const helper = store.members(space.id).find((one) => one.capabilities.includes("text"));
+    const brings = !every.some((one) => one.from === "added") && Boolean(helper) && bringable(item, place, read) && (!every.length || Boolean(body(read).length || papersOf(read).length));
+    // Two ways to be answered, where there are both: from what was added for this thing (or what its place shows of it), or from the
+    // folders an agent reads here; each is answered by the agent that reads that well. The user may say which a question is for. Until
+    // they do, what they added themselves comes first; what the place shows of it, only for a question about the work itself.
+    const ways = [...new Set([...(brings ? ["added"] : []), ...every.map((one) => one.from)])];
+    const theirs = every.some((one) => one.from === "added" && (one.material || []).some((each) => !each.from));
+    const wayFor = (words) => (ways.includes(wayOf[item.id]) ? wayOf[item.id] : theirs || ways.length < 2 ? ways[0] || "" : reading.ofTheWork(words) ? "added" : "folders");
+    const way = wayFor(typed[item.id] || "");
+    const fetchesFor = (one) => brings && one === "added";
     const who = every.filter((one) => one.from === way);
+    const fetches = fetchesFor(way);
     const asked = store.questionsAbout(item).filter((task) => task.space === space.id);
     const label = (one) => (one === "added" ? cap(asks(item).name) : names([...new Set(every.filter((each) => each.from === one).flatMap((each) => each.folders.map((folder) => folder.name)))]));
-    const chips = ways.length > 1 ? el("div", "cw-from", el("span", "block-meta", "Answer from"), ...ways.map((one) => {
+    const buttons = ways.length < 2 ? [] : ways.map((one) => {
       const node = button(`cw-chip${one === way ? " on" : ""}`, label(one), () => { wayOf[item.id] = one; app().render(); },
-        one === "added" ? "From what you added for this, by an agent that works on text" : "From the folders an agent may read in this Space");
+        one !== "added" ? "From the folders an agent may read in this Space" : brings ? "From what it asks, as its place shows it, by an agent that works on text" : "From what you added for this, by an agent that works on text");
       node.setAttribute("aria-pressed", String(one === way));
       return node;
-    })) : null;
+    });
+    const chips = buttons.length ? el("div", "cw-from", el("span", "block-meta", "Answer from"), ...buttons) : null;
+    const told = el("p", "part-quiet");
+    const says = (one) => {
+      // Where an answer would come from, said as the question is typed.
+      const mine = every.filter((each) => each.from === one);
+      told.replaceChildren(off ? rules().OFF(item.course) : [fetchesFor(one) ? `Answers come from what ${read.at_host || read.place} shows for it, which is kept in this Space when you first ask. ${ran(helper)}` : mine.length ? from(store.answererFor(space.id, item, one) || mine[0]) : store.NOTHING_TO_ANSWER_FROM,
+        rules().verdict(item, read || undefined).state === "no" ? " Asking is fine in this course." : ""].join(""));
+      buttons.forEach((chip, at) => { chip.className = `cw-chip${ways[at] === one ? " on" : ""}`; chip.setAttribute("aria-pressed", String(ways[at] === one)); });
+    };
     const off = rules().off(item.course);
     const box = el("input", "input");
     Object.assign(box, { type: "text", value: typed[item.id] || "", placeholder: !off && (who.length || fetches) ? `Ask about ${item.title}` : "" });
     box.disabled = off || (!who.length && !fetches);
-    box.addEventListener("input", () => { typed[item.id] = box.value; });
+    box.addEventListener("input", () => { typed[item.id] = box.value; if (!off) says(wayFor(box.value)); });
     const send = async () => {
       // One press asks once, and the box is the user's again from the press on: what was typed while it was on its way was wiped.
       const words = box.value.trim();
@@ -735,8 +762,9 @@ window.noir.coursework = (() => {
       why[item.id] = "";
       typed[item.id] = box.value = "";
       try {
-        const trouble = fetches ? await bring(item, space, place, read) : "";
-        const done = trouble ? { ok: false, why: trouble } : await store.ask(space.id, words, "", item, fetches ? "added" : way);
+        const by = wayFor(words);
+        const trouble = fetchesFor(by) ? await bring(item, space, place, read) : "";
+        const done = trouble ? { ok: false, why: trouble } : await store.ask(space.id, words, "", item, by);
         if (!done.ok) { why[item.id] = done.why || "That couldn't be asked."; typed[item.id] = typed[item.id] || words; }
       } finally { sending[item.id] = false; }
       app().render();
@@ -745,15 +773,14 @@ window.noir.coursework = (() => {
     go.disabled = box.disabled;
     box.addEventListener("keydown", (event) => { if (event.key === "Enter" && !event.isComposing) { event.preventDefault(); send(); } });
     const shown = open[item.id] ? asked : asked.slice(0, SHOWN);
+    says(way);
     return [el("div", "cw-head", "Your questions", asked.length ? el("span", "badge", String(asked.length)) : null),
       ...shown.map((task) => asking().answer(task)),
       asked.length > SHOWN ? button("btn-link due-more", open[item.id] ? "Show less" : `and ${asked.length - SHOWN} more`, () => { open[item.id] = !open[item.id]; app().render(); }) : null,
       off ? null : chips,
       el("div", "ask-line", box, go),
       why[item.id] ? el("p", "part-quiet bad", why[item.id]) : null,
-      el("p", "part-quiet", off ? rules().OFF(item.course) : [who.length ? from(store.answererFor(space.id, item, way) || who[0])
-        : fetches ? `Answers come from what ${read.at_host || read.place} shows for it, which is kept in this Space when you first ask.` : store.NOTHING_TO_ANSWER_FROM,
-      rules().verdict(item, read || undefined).state === "no" ? " Asking is fine in this course." : ""].join(""))];
+      told];
   }
 
   function helps(item, space, place, read) {
@@ -776,10 +803,13 @@ window.noir.coursework = (() => {
   function from(one) {
     // What an answer here is made from, who writes it, and where: said before anything is asked.
     const sources = one.from === "added" ? ["what you added here"] : one.folders.map((folder) => folder.name);
-    const runs = store.runsOn(one.agent);
-    const where = runs.plan ? `${one.agent.name} runs on ${runs.label || runs.name}: the question, and what it reads for the answer, go to ${runs.company || "that company"}.` : `${one.agent.name} runs on this computer.`;
     // An answer from folders shows the sentence each of its points rests on; one from pasted words has only those words to rest on.
-    return `Answers come from ${names(sources)}${one.from === "added" ? "" : ", with the sentence each rests on"}. ${where}`;
+    return `Answers come from ${names(sources)}${one.from === "added" ? "" : ", with the sentence each rests on"}. ${ran(one.agent)}`;
+  }
+
+  function ran(agent) {
+    const runs = store.runsOn(agent);
+    return runs.plan ? `${agent.name} runs on ${runs.label || runs.name}: the question, and what it reads for the answer, go to ${runs.company || "that company"}.` : `${agent.name} runs on this computer.`;
   }
 
   // ------------------------------------------------------------ the draft
@@ -803,7 +833,10 @@ window.noir.coursework = (() => {
     const day = store.dayOfThing(item);
     if (!day) return "";
     const key = store.courseKey(item.course);
-    const before = things(told).filter((one) => one.id !== item.id && one.sort === item.sort && store.courseKey(one.course) === key)
+    // Of its kind: of the same part of the grade, where its course says the parts. By any work to hand in, a lab report's lectures were
+    // those of the one day since the last reading quiz.
+    const kin = (one) => one.sort === item.sort && (!item.part || Boolean(one.part && one.part.name === item.part.name));
+    const before = things(told).filter((one) => one.id !== item.id && kin(one) && store.courseKey(one.course) === key)
       .map((one) => store.dayOfThing(one)).filter((other) => other && other < day).sort();
     return before.length ? before[before.length - 1] : "";
   }
@@ -860,7 +893,7 @@ window.noir.coursework = (() => {
     if (store.draftsOf(item).some((one) => one.status !== "cancelled" && (store.runOf(one.id) || reading.versions(one.id).length))) return false;
     const place = (told.connections || []).find((one) => one.key === item.source);
     const space = store.spaceFor(places().courseOf(item), item.course);
-    return Boolean((place && place.state && place.state.gives && item.ref) || item.paper || item.sheet || (space && store.materialOf(space.id, item).some((one) => one.kind !== "folder")));
+    return Boolean((place && place.state && place.state.gives && item.ref && !item.bare) || item.paper || item.sheet || (space && store.materialOf(space.id, item).some((one) => one.kind !== "folder")));
   }
 
   function toDraft(item, tab = "draft") {
@@ -1097,7 +1130,10 @@ window.noir.coursework = (() => {
   }
 
   function resting(told, now) {
-    // Nothing to have open. Between two terms, why, and the way back to the one that is over.
+    // Nothing to have open. Of a term that is over whose work is not here, that; between two terms, why, and the way back to the
+    // one that is over. "Nothing to show here" beside four courses read as something broken (the user, 27 December 2026).
+    const old = quarter && !things(told).length ? pastTerms(told).find((term) => term.key === quarter) : null;
+    if (old) return el("div", "cw-detail", el("p", "part-quiet", `${old.name} is over. Noir keeps your grade in each of its courses, and not their work.`));
     const between = quarter ? null : places().gap();
     if (!between) return el("div", "cw-detail", el("p", "part-quiet", "Nothing to show here."));
     const back = pastTerms(told).some((term) => term.key === between.over.key);
@@ -1122,6 +1158,7 @@ window.noir.coursework = (() => {
     if (asked && !things(told).some((item) => item.id === sought)) quarter = asked.past;
     sought = "";
     const all = things(told);
+    if (quarter && !all.length) filter = "all";  // its filters are not drawn, so one left on would hide its courses with no way to take it off
     const shown = all.filter(shows);
     // The one open: the one chosen while it is still listed; else the first there is to do (what is overdue, then the
     // soonest), else the first listed.
@@ -1283,7 +1320,8 @@ window.noir.coursework = (() => {
         pics.length ? el("div", "site paper", ...(all ? pics : pics.slice(0, 1)).map((pic) => paperPiece({ kind: "paper", pic, runs: [] }))) : (file.blocks || []).length ? el("div", "site", ...site(all ? file.blocks : file.blocks.slice(0, 40))) : null,
         pics.length > 1 || (file.blocks || []).length > 40 ? button("btn small", all ? "Show less of it" : pics.length ? `Show all ${pics.length} pages` : "Show all of it", () => { pagesOpen[key] = !all; app().render(); }) : null);
     });
-    return [page, ...rows, page || rows.length ? null : el("p", "part-quiet", `${read.place} has no syllabus for this course that Noir could find: not on its syllabus page, its other pages or its materials.`)];
+    // Of a course handed over by its name and grade alone nothing was looked for, so nothing is said to be missing.
+    return [page, ...rows, page || rows.length || read.past ? null : el("p", "part-quiet", `${read.place} has no syllabus for this course that Noir could find: not on its syllabus page, its other pages or its materials.`)];
   }
 
   function usesOf(read) {
@@ -1296,11 +1334,27 @@ window.noir.coursework = (() => {
     const rows = outside.map((one) => el("div", "cw-file", icon("note", 14), el("span", "cw-file-name", one.label), el("span", `block-meta${one.place && !one.place.connected ? " need" : ""}`, one.place ? stands(one.place) : "another site"),
       one.place && !one.place.connected ? button("btn small", "Open Connections", () => app().go("connections"), `Connect ${one.place.name}, so its work and scores are read too`) : null));
     // And the other sites its materials and pages send students to, each by its own name there.
-    const own_ = sites().uses(read);  // the course's own websites, with whether Noir reads each
+    const own_ = sites().uses(read, Boolean(read.past || read.over || quarter));  // the course's own websites, with whether Noir reads each
     const linked = (read.links || []).filter((one) => !own_.hosts.has(one.host)).filter((one) => !outside.some((line) => line.place && one.host.includes(line.place.key))).map((one) => el("div", "cw-file", icon("note", 14), el("span", "cw-file-name", one.name), el("span", "block-meta", one.host),
       button("btn small", "Open", () => api().open_link(one.href), "Open it in your browser")));
     return [own.length ? el("p", "part-quiet", `Its menu at ${read.place}: ${own.join(", ")}.`) : null, ...own_.rows, ...rows,
       where.length ? el("p", "part-quiet cw-handed", `Its work is handed in: ${names(where)}.`) : null, ...linked];
+  }
+
+  function hider(told, now) {
+    // On a course's own page, the one press that hides it: a course site lists what is no class at all, and nothing it says tells one from
+    // the other. Where something of it is still to do, that is said first, since it leaves Home with the course.
+    if (!store.inApp() || !api().hide_course) return null;
+    const { name, past } = { name: course.name, past: course.past || "" };
+    const over = Boolean(past) || overOf((told.due.standing || []).find((one) => !one.past && store.courseKey(one.course) === store.courseKey(name)) || null);
+    const todo = past ? 0 : things(told).filter((item) => !item.past && store.courseKey(item.course) === store.courseKey(name) && groupOf(item, now, over) === "todo").length;
+    return button("btn small", "Hide this course", async () => {
+      if (todo && !(await confirm({ title: `Hide ${name}?`, text: `${count(todo, "thing", "things")} to do in it ${todo === 1 ? "leaves" : "leave"} Home too, and Noir won't tell you of new ones. Nothing changes where the course is listed, and you can show it again.`, yes: "Hide it" }))) return;
+      if (!(await places().hideCourse(name, past, true))) return;
+      if (course && store.courseKey(course.name) === store.courseKey(name)) course = null;
+      toast(`${name} is hidden. It's at the end of the list, under Hidden.`);
+      app().render();
+    }, "Take it off this list and off Home. Nothing changes where the course is listed.");
   }
 
   function coursePage(told, now) {
@@ -1322,8 +1376,8 @@ window.noir.coursework = (() => {
     if (!read) {
       const its = lectures().section(course, told, now);  // a course known by its dates alone can have its lectures read all the same
       return el("div", "cw-detail", el("div", "cw-top", el("div", "cw-top-what", el("h2", "", course.name))),
-        el("p", "part-quiet", read === null ? "Reading what Noir has of this course." : "Noir hasn't read this course whole: only its dates. Reading a course whole takes the helper in your browser."),
-        el("div", "cw-acts", read === false ? button("btn small", "Open Connections", () => app().go("connections")) : null, toSpace),
+        el("p", "part-quiet", read === null ? "Reading what Noir has of this course." : "Noir hasn't read this course whole: only its dates. Connections lists the ways to have it read whole."),
+        el("div", "cw-acts", read === false ? button("btn small", "Open Connections", () => app().go("connections")) : null, toSpace, hider(told, now)),
         el("div", "cw-main", ...sites().section(course), ...ruled(null), ...(its.length ? [el("div", "cw-head", "Lectures"), ...its] : [])));
     }
     const listed = new Map(things(told).flatMap((item) => [item.id, ...(item.merged || [])].map((id) => [id, item])));
@@ -1340,7 +1394,7 @@ window.noir.coursework = (() => {
       read.standing && read.standing.sum ? el("p", "part-quiet", `${read.place} shows each score and no total for this course, so Noir added them up the way ${read.place} does. A rule only your instructor keeps is not in it.`) : null,
       !read.standing && read.hides ? el("p", "part-quiet", `${read.place} shows no total for this course, and nothing has been graded yet for Noir to add up.`) : null,
       read.past ? el("p", "part-quiet", read.why) : null));
-    const acts = el("div", "cw-acts", read.link ? button("btn small", `Open in ${read.place}`, () => api().open_link(read.link), "Open the course where it is, in your browser") : null, toSpace);
+    const acts = el("div", "cw-acts", read.link ? button("btn small", `Open in ${read.place}`, () => api().open_link(read.link), "Open the course where it is, in your browser") : null, toSpace, hider(told, now));
     const hidden = read.hidden && read.hidden.length ? el("div", "site-hidden", el("b", "", "The syllabus holds words it shows to nobody."), ...read.hidden.map((line) => el("p", "site-hid", `“${line}”`))) : null;
     const weights = read.groups.filter((group) => group.weight || group.count);
     const work = read.work.map((one) => {
@@ -1396,5 +1450,5 @@ window.noir.coursework = (() => {
     app().render();
   }
 
-  return { formula, page, show, open: openThing, toDraft, readOf, canDraft, draftNow, about, toCourse, toTerm, things, ordered, standing, labelOf, isUnder, takeFor, isLongPaste, SHOWN };
+  return { formula, page, show, sinceOf, open: openThing, toDraft, readOf, canDraft, draftNow, about, toCourse, toTerm, things, ordered, standing, labelOf, isUnder, takeFor, isLongPaste, SHOWN };
 })();

@@ -418,7 +418,7 @@ def schemes_in_text(text) -> dict | None:
 
 
 # How a course's own names are shortened: "MT1" is a midterm, "HW 4" homework. Only short forms that are not words of their own.
-SHORT = {"mt": "midterm", "hw": "homework", "hwk": "homework", "pset": "problem set", "proj": "project", "wksht": "worksheet", "tut": "tutorial", "lec": "lecture"}
+SHORT = {"mt": "midterm", "hw": "homework", "hwk": "homework", "pset": "problem set", "ps": "problem set", "proj": "project", "wksht": "worksheet", "tut": "tutorial", "lec": "lecture"}
 A_WORD = re.compile(r"[^\W\d_]+|\d+")
 # Words for the sheet something is handed in on: a syllabus's "Lab reports" are what its site calls "Labs", and a list "Lab 3".
 A_SHEET = {"report", "notebook", "writeup", "exercise", "sheet", "worksheet", "handout", "post", "response", "submission", "entry", "problem", "set"}

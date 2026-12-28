@@ -61,7 +61,7 @@ function kit(rec) {
     el, button: (cls, label, run, title = "") => { const node = new Fake("button", cls, flat([label])); node.run = run; node.title = title; return node; },
     icon: (name) => new Fake("icon", String(name), []), glyph: plain("glyph"), avatar: plain("avatar"), resourceIcon: plain("icon"), since: plain("since"), status: (kind, key) => new Fake("span", `status ${key}`, [key]),
     seconds: (n) => `${n} s`, time: () => "a time", day: () => "a day", ago: () => "a while ago", count: (n, one, many) => `${n} ${n === 1 ? one : many}`,
-    toast: (text) => rec.toasts.push(text), input: box("input"), textarea: box("textarea"), select: plain("select"), field: plain("field"), choices: plain("choices"), menu: (anchor, items) => { rec.menus.push(items.filter(Boolean)); }, confirm: async () => true,
+    toast: (text) => rec.toasts.push(text), input: box("input"), textarea: box("textarea"), select: plain("select"), field: plain("field"), choices: plain("choices"), menu: (anchor, items) => { rec.menus.push(items.filter(Boolean)); }, confirm: async (spec) => (rec.confirm ? rec.confirm(spec) : true),
     dialog: (spec) => { rec.dialogs.push(spec); return { close() {}, pane: new Fake("div", "", []) }; }, draggable: (node) => node, droppable: (node) => node, sync() {}, wear: () => ({}),
   };
 }
@@ -161,8 +161,8 @@ async function main() {
   await w.press("Make a Space for each course"); out.each = { title: (w.rec.dialogs.slice(-1)[0] || {}).title, said: w.rec.toasts.slice() };
   w.noir.courses.sheet("CHEM 142", "canvas"); out.each.lectures = { title: w.rec.dialogs.slice(-1)[0].title, said: w.rec.toasts.slice() };
   w.rec.dialogs.slice(-1)[0].actions[1].run(); await w.settle(); w.noir.courses.sheet("CHEM 142", "canvas"); out.each.then = w.rec.toasts.slice(-1)[0];
-  { const page = new Fake("div", "", [w.noir.review.prose("Use `x**2` here.\n\n```\nfor n in range(3):\n    print(n)\n```\n\n| a | b |\n| --- | --- |\n| 1 | 2 |")]), tags = (tag) => find(page, (one) => one.tag === tag).map(words);
-    out.drawn = { code: tags("code"), pre: tags("pre"), cells: tags("td"), rows: tags("tr").length };
+  { const page = new Fake("div", "", [w.noir.review.prose("Use `x**2` *here*.\n\n```\nfor n in range(3):\n    print(n)\n```\n\n| a | b |\n| --- | --- |\n| 1 | 2 |")]), tags = (tag) => find(page, (one) => one.tag === tag).map(words);
+    out.drawn = { slanted: tags("i"), code: tags("code"), pre: tags("pre"), cells: tags("td"), rows: tags("tr").length };
     const says = (item) => words(w.noir.sites.dates(item)); const site = { source: "websites", due: PLAY.three[0].due, day: false, title: "HW 3", course: "MATH 240", said: "HW 3 due Fri" };
     out.siteWords = [says(site), says({ ...site, unsure: true }), says({ ...site, source: "canvas", site_dated: true })]; }
   w = await open(PLAY.unmarked); out.unmarked = find(w.content(), has("side-fine")).map(words);

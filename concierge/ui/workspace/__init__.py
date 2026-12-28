@@ -208,6 +208,10 @@ class Bridge:
         """Put an assignment away (off Home, and no longer to do), or take it back. Nothing at the place changes."""
         return self._places().ignore(ident, bool(on))
 
+    def hide_course(self, course: str, past: str = "", on: bool = True) -> dict:
+        """Hide a course that is listed (an advising page, say), or show it again. Nothing at the place changes."""
+        return self._places().hide_course(course, past, bool(on))
+
     def place_groups(self, key: str, course: str = "") -> dict:
         """The groups a connected place keeps its things in (a lecture site's folders), the ones named for a course first: asked for when the user opens the list."""
         return self._places().groups(key, str(course or ""))

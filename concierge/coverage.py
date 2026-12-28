@@ -151,6 +151,7 @@ class Ledger:
         self.picked = 0                   # and how many of them were chosen to be opened
         self.fewer = 0                    # lines of each page's note that went into the answer, where that was fewer than were kept
         self.limit = 0                    # the most lines a page's note may hold
+        self.question = False             # a question asked of the course's own files: each answer stands beside the sentences it rests on
         self._shown: list[str] = []       # what of each source reached the step that wrote the answer: the basis of `traced`, kept off the record
 
     def add(self, name: str, kind: str, read: str, shown: str = "", **more) -> dict:
@@ -267,7 +268,7 @@ class Ledger:
                                            it="it" if one else "they", rests="rests" if one else "rest", It="It" if one else "They", is_="is" if one else "are"))
         checked = [entry for entry in self.sources if entry.get("traced") is not None and entry["read"] != NONE]
         lost = [entry for entry in checked if not entry["traced"]]
-        if lost and len(lost) < len(checked):  # the check found another source in this answer, so it can be read; where it found none, it tells nothing
+        if lost and len(lost) < len(checked) and not self.question:  # the check found another source in this answer, so it can be read; where it found none, it tells nothing
             one = len(lost) == 1
             out.append(UNTRACED.format(count=len(lost), total=len(checked), names=_names(lost), it="it" if one else "they", was="was" if one else "were"))
         if any(entry["read"] != WHOLE and entry["kind"] != RESULT and not entry.get("quiet") and not entry.get("covered") for entry in self.sources):

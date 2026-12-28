@@ -38,7 +38,7 @@ import re
 from datetime import datetime, timedelta, timezone
 from urllib.parse import parse_qs, urlencode, urlsplit
 
-from .shape import ADDRESS, SECRET, TEXT, Connection, ConnectionProblem, Gives, NothingThere, Reach, Setting, SignedOut, Way, moment
+from .shape import ADDRESS, SECRET, TEXT, Connection, ConnectionProblem, Gives, NothingThere, Reach, Setting, SignedOut, Way, moment, own_day
 
 KEY = "panopto"
 CLIENT = "client"
@@ -304,7 +304,7 @@ def _lecture(row: dict) -> dict:
     folder = row.get("FolderDetails") if isinstance(row.get("FolderDetails"), dict) else {}
     group = str(folder.get("Id") or "").lower()
     return {"id": str(row.get("Id") or "").lower(), "name": " ".join(str(row.get("Name") or "").split())[:MAX_NAME] or "(no name)",
-            "when": _when(row.get("StartTime") or row.get("CreatedDate")), "minutes": minutes, "folder": " ".join(str(folder.get("Name") or "").split())[:MAX_NAME],
+            "when": own_day(str(row.get("Name") or ""), _when(row.get("StartTime") or row.get("CreatedDate"))), "minutes": minutes, "folder": " ".join(str(folder.get("Name") or "").split())[:MAX_NAME],
             **({"group": group} if GUID.fullmatch(group) else {})}
 
 

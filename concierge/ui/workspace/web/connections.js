@@ -599,8 +599,18 @@ window.noir.connections = (() => {
     return Boolean(done && done.ok);
   }
 
+  // The courses the user hid, as the listing says: `past` is the term that is over one is listed under, or "" for one that isn't.
+  const isAway = (name, past = "") => Boolean(told && (told.due.away || []).some((one) => (one.past || "") === past && store.courseKey(one.course) === store.courseKey(name)));
+  async function hideCourse(name, past, on) {
+    const done = await api().hide_course(name, past || "", on);
+    if (done && done.listing) take(done.listing);
+    if (done && !done.ok && done.why) toast(done.why);
+    return Boolean(done && done.ok);
+  }
+
   function letGo(about) {
-    // Whether what a task is about is a thing the user put away, or of a term that is over: Home says no more of it.
+    // Whether what a task is about is a thing the user put away, of a course they hid, or of a term that is over: Home says no more of it.
+    if (about && about.course && isAway(about.course)) return true;
     const thing = told && about ? [...told.due.items, ...(told.due.undated || []), ...(told.due.rest || [])].find((item) => store.isAbout(about, item)) : null;
     return Boolean(thing && (thing.ignored || thing.past));
   }
@@ -902,6 +912,6 @@ window.noir.connections = (() => {
   // How many places want the user: their sign-in again, or a word after they turned the app away.
   const wants = () => (told ? told.due.sources.filter((one) => one.error && (one.out || one.stopped)).length + window.noir.lectures.waiting(told).length : 0);
 
-  return { page, fill, connect: (one) => start(one, one.ways[0]), wants, duePanel, week, dueCount, homeSide, standing, noirWord, heard: take, told: () => told, unread, courseOf, tick, tickable, ignore, ignorable, letGo, gap, sortAs, partAs, whereOf, placeName, gradeTag, check, agree, grown, reading: () => reading,
+  return { page, fill, connect: (one) => start(one, one.ways[0]), wants, duePanel, week, dueCount, homeSide, standing, noirWord, heard: take, told: () => told, unread, courseOf, tick, tickable, ignore, ignorable, isAway, hideCourse, letGo, gap, sortAs, partAs, whereOf, placeName, gradeTag, check, agree, grown, reading: () => reading,
     offers: fuller, turned: () => turns, begin, offerWords, offerSays, standWord, standTitle, sharesWord, siteShows };
 })();

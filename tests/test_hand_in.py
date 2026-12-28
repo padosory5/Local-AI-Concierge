@@ -92,6 +92,9 @@ def test_a_price_for_each_unit_is_no_formula_and_a_dollar_written_to_open_nothin
 
 def test_bold_words_with_code_among_them_and_bold_ones_slanted_too_leave_no_stars():
     assert as_text(pieces_of([{"text": "**Use `print` here** then stop, ***both***."}])) == "Use `print` here then stop, both."
+    assert markup("*Example*: 5 * 3 * 2, 2*x*3, a*b* c and *p = *q") == "<p><em>Example</em>: 5 * 3 * 2, 2*x*3, a*b* c and *p = *q</p>"
+    assert as_text(pieces_of([{"text": "*Example*: $x^*$ and $y^*$, 5 * 3."}])) == "Example: $x^*$ and $y^*$, 5 * 3."
+    assert "<em>" not in markup("$x^*$ and $y^*$")
     assert markup("***both*** and a***b***c") == "<p><strong>both</strong> and a***b***c</p>"
 
 

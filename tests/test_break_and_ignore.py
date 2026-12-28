@@ -437,7 +437,7 @@ def test_home_lists_no_assignment_in_a_break_and_says_which_term_is_over(played)
 
 def test_the_term_that_is_over_is_one_press_away_with_its_grades_and_the_one_to_come_is_listed_by_itself(played):
     back, ahead, soon = played["rest"]["back"], played["rest"]["ahead"], played["rest"]["soon"]
-    assert back["route"] == "coursework" and back["term"] == "Autumn 2026" and back["courses"] == ["BIO 201", "ENGL 110", "MATH 240"] and set(back["says"]) == {"Finished"}
+    assert back["route"] == "coursework" and back["term"] == "Autumn 2026" and back["courses"] == ["BIO 201", "ENGL 110", "MATH 240"] and set(back["says"]) == {"Final grade", "Finished"}
     assert "Ignore" not in back["acts"] and "Mark done" not in back["acts"]
     assert played["rest"]["menu"] == [["Winter 2027", "coming up", False], ["-", "", False], ["Autumn 2026", "", True], ["Spring 2026", "", False]]
     for one in (ahead, soon):
@@ -453,7 +453,7 @@ def test_the_term_that_is_over_is_one_press_away_with_its_grades_and_the_one_to_
 def test_a_last_grade_posted_in_the_break_is_said_once_and_leads_to_its_thing(played):
     grade = played["rest"]["grade"]
     assert grade["toasts"] == ["Grade posted today: Lab report 2 in BIO 201."] and grade["home"] == ["Grade posted: Lab report 2"]
-    assert "Finished · 1 new grade" in grade["opened"]["says"] and grade["opened"]["term"] == "Autumn 2026" and grade["opened"]["open"] == "Lab report 2"
+    assert "Final grade · 1 new grade" in grade["opened"]["says"] and grade["opened"]["term"] == "Autumn 2026" and grade["opened"]["open"] == "Lab report 2"
 
 
 def test_home_says_no_more_of_work_about_a_thing_that_was_put_away(played):

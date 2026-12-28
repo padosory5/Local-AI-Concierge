@@ -35,6 +35,10 @@ CHOICES = (TO_HAND_IN, EXAM, QUIZ, OTHER)  # what the user may say a thing is
 OTHER_WORDS = re.compile(
     r"regrade|re-grade|attendance|\bsurvey\b|\bparticipation\b|acknowledg|sign[- ]?up|check[- ]?in|\bpoll\b|team formation|integrity form|"
     r"course evaluation|\bfeedback form\b|출석|설문|강의 ?평가", re.I)
+# A roll call by its name that some courses hand in and grade ("Group Check-in 3"): which it is, the grade says (`Connections._due`).
+CHECK_IN = re.compile(r"check[- ]?in", re.I)
+# What a course itself says nobody owes: said on the thing, or on the part of the course site it is kept in ("Practice problems (optional)").
+OPTIONAL = re.compile(r"\boptional\b|\bnot required\b|선택 ?(?:과제|사항)", re.I)
 # An exam, a test or a quiz the student sits. Never a pre-test, whose name has the word in it.
 EXAM_WORDS = re.compile(
     # (A digit may follow at once: "Midterm1".)

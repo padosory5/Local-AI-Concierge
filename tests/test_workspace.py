@@ -174,7 +174,7 @@ def test_the_page_asks_this_side_only_for_what_it_has(tmp_path):
     bridge = Bridge(SavedWorkspace(tmp_path / "workspace.json"))
     has = {name for name in dir(bridge) if not name.startswith("_")}
     assert has == {"load", "save", "pick", "pick_files", "describe", "fit", "samples", "open_link", "open_file", "runtime", "start", "answer", "stop",
-                   "connections", "connect", "disconnect", "check_connections", "sign_in_place", "stop_connecting", "material", "fetch_material", "hand_in", "mark_done", "ignore_thing", "choose_series", "paste_list", "remove_list", "match_course", "sort_thing", "place_groups", "follow_course", "unfollow_course", "gather_course", "writing", "ai_rules", "find_lectures", "course_lectures", "lecture_material",
+                   "connections", "connect", "disconnect", "check_connections", "sign_in_place", "stop_connecting", "material", "fetch_material", "hand_in", "mark_done", "ignore_thing", "hide_course", "choose_series", "paste_list", "remove_list", "match_course", "sort_thing", "place_groups", "follow_course", "unfollow_course", "gather_course", "writing", "ai_rules", "find_lectures", "course_lectures", "lecture_material",
                    "thing_asks", "split_thing", "course_whole", "read_place_now", "fetch_file_again", "show_helper", "thing_pictures", "thing_material", "agree_place", "set_shares", "place_score", "part_thing", "course_pictures", "course_sites",
                    "background", "set_background", "close_answer",
                    "models", "use_plan", "sign_in_plan", "get_plan",

@@ -56,9 +56,9 @@ from urllib.parse import parse_qs, urlsplit
 
 from ..browser import FOLDER as SCHOOL, Helper, PracticeHelper
 from ..browser.own import FOLDER as OWN_FOLDER, NO_BROWSER as OWN_NO_BROWSER, WHY_NOT as OWN_WHY_NOT, OwnBrowser, PracticeOwn
-from . import ai_lines, asked, canvas, finding, grading, gradescope, labels, markup, panopto, paper, questions, sorts, taken, terms, websites
+from . import ai_lines, alike, asked, canvas, finding, grading, gradescope, hiding, labels, markup, panopto, paper, questions, sorts, taken, terms, websites
 from .course_sites import CourseSites, sound as sound_sites
-from .shape import ADDRESS, DONE, EXCUSED, HANDED_IN, MAX_COURSE, MAX_TITLE, SECRET, Connection, ConnectionProblem, NothingThere, Reach, SignedOut, TurnedAway, makeup_lines, moment, standing_lines
+from .shape import ADDRESS, DONE, EXCUSED, HANDED_IN, MAX_COURSE, MAX_TITLE, SECRET, Connection, ConnectionProblem, NothingThere, Reach, SignedOut, TurnedAway, makeup_lines, moment, own_day, standing_lines
 
 # Every place Noir can be connected to. A place is added by its declaration and the code that reads it.
 CATALOG: dict[str, Connection] = {one.key: one for one in (canvas.DECLARATION, panopto.DECLARATION, gradescope.DECLARATION, websites.DECLARATION)}
@@ -79,7 +79,7 @@ REPEATS = 3  # calendar events of one name in one course before Noir offers to h
 MAX_MARKS = 500  # Done ticks kept; the oldest go first
 MAX_RULES = 100  # series hidden, or kept on purpose
 SETTLED = (HANDED_IN, EXCUSED, DONE)  # nothing left to do about it, by a place's own word
-WORKED_OUT = ("merged", "also", "twin", "ticked", "hidden", "merged_with", "ticks", "sort", "sorted", "links", "graded_at", "score_at", "other_score", "sort_by", "no_draft", "part", "unlisted", "ungraded", "site_due", "own_due", "site_dated", "ignored")  # put on a thing at each listing, never kept
+WORKED_OUT = ("merged", "also", "twin", "ticked", "hidden", "merged_with", "ticks", "sort", "sorted", "links", "graded_at", "score_at", "other_score", "sort_by", "no_draft", "part", "unlisted", "ungraded", "site_due", "own_due", "site_dated", "ignored", "optional")  # put on a thing at each listing, never kept
 SAID = ("done", "ignored", "sorts", "placed")  # what the user said of one thing, by its id: each goes where the thing goes
 SOON_DAYS = 14  # work of a term due this many days ahead says that the term isn't over
 LATELY_DAYS = 7  # and work due this many days back, of a term told by its name alone
@@ -585,8 +585,44 @@ def _across(lists: dict, beside: set, names: dict, on, placed: dict | None = Non
         if to != at:
             lists[at][:] = [row for row in lists[at] if row is not match]
             lists[to].append(match)
+    # Then one piece of work each place names or dates in its own way, whichever list each half stands on.
+    left = [row for name in ("items", "older") for row in lists[name] if row["source"] in beside]
+    for one, match in _near(left, [row for name in ("items", "older") for row in lists[name] if row["source"] not in beside], names, placed):
+        for name in ("items", "older"):
+            lists[name][:] = [row for row in lists[name] if row is not one and row is not match]
+        lists["items" if on(match) else "older"].append(match)
     for name in ("items", "older"):
         lists[name].sort(key=lambda item: (item["due"][:10], item["due"], item["title"]))
+
+
+def _near(alone: list[dict], others: list[dict], names: dict, placed: dict | None = None) -> list[tuple[dict, dict]]:
+    """What the same name on the same day leaves apart: one piece of work both places list, each in its own way (alike.py). Two are one
+    only within a day of each other, and only where each is the only one of its place that fits: never a guess between two. The row both
+    make goes by the earlier time, and says the other place's where that is another day (27 December 2026: 27 pieces of work of the user's
+    own courses stood twice, a place's quarter of an hour past midnight being another day than the course site's 23:59)."""
+    by_course: dict[str, list] = {}
+    for other in others:
+        if other.get("kind") != "event" and other.get("due"):
+            by_course.setdefault(course_key(other.get("course", "")), []).append(other)
+    fits: list[tuple[dict, list]] = []
+    for one in alone:
+        if one.get("due") and one.get("kind") != "event":
+            fits.append((one, [other for other in by_course.get(course_key(one.get("course", "")), [])
+                               if (not one.get("of") or other["source"] == one["of"]) and names.get(one["source"], "") not in other.get("also", []) and abs(_by(other) - _by(one)) < alike.WITHIN_HOURS * 3600
+                               and _same_term(one, other, placed) and alike.alike(one["title"], other["title"], one.get("course", ""))]))
+    wanted = Counter((one["source"], id(other)) for one, found in fits for other in found)
+    pairs = []
+    for one, found in fits:
+        if len(found) != 1 or wanted[(one["source"], id(found[0]))] != 1:
+            continue
+        match = found[0]
+        later = max((one, match), key=_by)
+        apart = {"name": names.get(later["source"], ""), "due": later["due"], "day": later["day"]} if _day(one) != _day(match) else None
+        _join(one, match, names)
+        if apart:
+            match["twin"] = apart
+        pairs.append((one, match))
+    return pairs
 
 
 def _readable(item: dict, key: str) -> bool:
@@ -757,7 +793,7 @@ class Connections(CourseSites):
     # ------------------------------------------------------------ what is kept
 
     def _read_file(self) -> dict:
-        self._marks = {"done": {}, "ignored": {}, "hidden": [], "kept": [], "sorts": {}, "whole": [], "shares": {}, "placed": {}, "sites": [], "dates": {}, "gone": {}}
+        self._marks = {"done": {}, "ignored": {}, "hidden": [], "kept": [], "sorts": {}, "whole": [], "shares": {}, "placed": {}, "sites": [], "dates": {}, "gone": {}, "away": []}
         if self._path is None:
             return {}
         for tried in range(READ_TRIES):
@@ -821,6 +857,7 @@ class Connections(CourseSites):
             self._marks["ignored"] = {key: when for key, when in left.items() if isinstance(key, str) and isinstance(when, str)}
             chosen = marks.get("sorts") if isinstance(marks.get("sorts"), dict) else {}
             self._marks["sorts"] = {key: sort for key, sort in chosen.items() if isinstance(key, str) and sort in (*sorts.CHOICES, sorts.EVENT)}
+            self._marks["away"] = hiding.sound(marks.get("away"))  # the courses the user hid
             for name in ("hidden", "kept"):
                 rules = marks.get(name) if isinstance(marks.get(name), list) else []
                 self._marks[name] = [list(rule) for rule in rules if isinstance(rule, list) and len(rule) == 3 and all(isinstance(part, str) for part in rule)]
@@ -851,7 +888,7 @@ class Connections(CourseSites):
             draft = self._path.with_name(self._path.name + ".writing")
             kept = {"version": VERSION, "connections": self._state}
             if any(self._marks.values()):  # only once the user has chosen something: a file with none is as it always was
-                kept["marks"] = {name: value for name, value in self._marks.items() if name not in ("ignored", "sorts", "whole", "shares", "placed", "sites", "dates", "gone") or value}
+                kept["marks"] = {name: value for name, value in self._marks.items() if name not in ("ignored", "sorts", "whole", "shares", "placed", "sites", "dates", "gone", "away") or value}
             draft.write_text(json.dumps(kept), encoding="utf-8")
             os.replace(draft, self._path)
         except OSError:
@@ -920,7 +957,7 @@ class Connections(CourseSites):
                       **({"follows": [{"course": told["course"], "groups": [group["name"] for group in told["groups"]], "count": len(told["got"]), "none": len(told["none"]),
                                        "checked": told["checked"], "error": told["error"], "partly": told["partly"], "left": told["left"], "auto": bool(told.get("auto")),
                                        # What was first listed there in the last days, for a page to say what is new.
-                                       "fresh": [{"id": ident, "name": line["name"], "at": line["at"], "seen": line["seen"], "words": ident in told["got"]} for ident, line in told.get("rows", {}).items() if line["seen"] and line["seen"] >= fresh][:MAX_GROUPS * 4],
+                                       "fresh": [] if self._apart(told["course"], told.get("term") or "") else [{"id": ident, "name": line["name"], "at": line["at"], "seen": line["seen"], "words": ident in told["got"]} for ident, line in told.get("rows", {}).items() if line["seen"] and line["seen"] >= fresh][:MAX_GROUPS * 4],
                                        "folder": str(self._course_dir(place.key, told["course"])) if self._path else "", "busy": (place.key, ckey) in self._gathering or (place.key, ckey) in self._waiting}
                                       for ckey, told in sorted(one["follows"].items())]} if one and one.get("follows") else {}),
                       # Whether each course's own group is looked for here on the user's one yes, and the courses none was found for,
@@ -1207,7 +1244,17 @@ class Connections(CourseSites):
             sources = [{"key": one["key"], "name": one["name"], "way": one["state"]["label"], "states": one["state"]["states"], "checked": one["state"]["checked"], "error": one["state"]["error"],
                         "pasted": one["state"]["pasted"], "beside": CATALOG[one["key"]].beside, **({"out": True} if one["state"]["out"] else {}), **({"stopped": True} if one["state"]["stopped"] else {})}
                        for one in told if one["state"]["connected"] and one["state"]["due"] and one["key"] != websites.KEY]  # a place with no dates is no source of what is due
-            return {"practice": self.practice, "note": PRACTICE if self.practice else HELD_SHUT if self._held_shut else "", "connections": told, "due": {**due, "sources": sources}, "sites": self.sites_told(due)}
+            return {"practice": self.practice, "note": PRACTICE if self.practice else HELD_SHUT if self._held_shut else "", "connections": told,
+                    "due": {**hiding.without(due, self._marks["away"], self._gone()), "sources": sources}, "sites": hiding.sites_without(self.sites_told(due), self._marks["away"], self._gone())}
+
+    def _gone(self) -> set:
+        """The keys of the terms that are over, where the user hid a course and it is asked whether a row is of it."""
+        return terms.past_keys(self._terms(), self._now()) if self._marks["away"] else set()
+
+    def _apart(self, course: str, term: str = "") -> bool:
+        """Whether a course is one the user hid: nothing new is looked for in it, and no file of it is opened."""
+        with self._lock:
+            return hiding.hides(self._marks["away"], {"course": course, "term": term if isinstance(term, str) else ""}, self._gone()) is not None
 
     # ------------------------------------------------------------ what is due, put together
 
@@ -1228,11 +1275,11 @@ class Connections(CourseSites):
         today = moment(self._now())[:10]
         ahead, back = moment(self._now() + timedelta(days=SOON_DAYS))[:10], moment(self._now() - timedelta(days=LATELY_DAYS))[:10]
         busy, soon, lately = set(), set(), set()
-        for one in self._state.values():
+        for name, one in self._state.items():
             # A place checked course by course keeps the term with the course, not with each thing: read off the thing alone, its work never
             # held a term open, and a quarter told by it alone would have been over with a final still to hand in.
             of_course = {course["id"]: course.get("term") for course in one.get("courses") or [] if isinstance(course, dict) and course.get("id")}
-            for item in one.get("items") or []:
+            for item in (self._listed(name, one) if self._marks["away"] else one.get("items") or []):  # by the user's own name for its course, where they hid one
                 term = (item.get("term") or of_course.get(item.get("own") or "")) if isinstance(item, dict) else None
                 if not isinstance(term, str) or not term or item.get("kind") == "event":
                     continue
@@ -1240,7 +1287,7 @@ class Connections(CourseSites):
                 if day >= today:
                     busy.add(key)
                     # Nothing is still to come in what was handed in already, or what the user ticked or put away.
-                    if day <= ahead and item.get("state") not in SETTLED and not any(item.get("id") in self._marks[name] for name in ("done", "ignored")):
+                    if day <= ahead and item.get("state") not in SETTLED and not any(item.get("id") in self._marks[name] for name in ("done", "ignored")) and not hiding.hides(self._marks["away"], item, set()):
                         soon.add(key)
                 elif day >= back:
                     lately.add(key)
@@ -1336,8 +1383,10 @@ class Connections(CourseSites):
                 one["sort_by"] = {"by": how["by"], "words": how["words"]}  # what of the syllabus settled it, for a page to say
             # Counted as homework or not, what is answered in a site's quiz tool, or is a quiz by its name, is the student's to
             # answer: Noir drafts nothing for it. The user's own word that it is work to hand in stands for one that is only named so.
-            if one["sort"] == sorts.TO_HAND_IN and (one.get("kind") == "quiz" or (not mine and taken.A_QUIZ.search(one["title"]))):
+            if one["sort"] == sorts.TO_HAND_IN and (one.get("kind") == "quiz" or (not mine and (taken.A_QUIZ.search(one["title"]) or self._quizzes(one, one.get("group", ""))))):
                 one["no_draft"] = True
+            if not mine and one["sort"] != sorts.EVENT and (sorts.OPTIONAL.search(one["title"]) or sorts.OPTIONAL.search(one.get("group", ""))):
+                one["optional"] = True  # its course's own word: listed on its day, and never owed
         # What the lists call each: the part of the grade it is, in the course's own words, or nothing where the course lists no part
         # for it, which is the user's to say. A class meeting is no part of a grade.
         for one in [*items, *undated, *rest]:
@@ -1353,6 +1402,12 @@ class Connections(CourseSites):
                 # Work by its name in a part that is the exams' own by its name: what it is can't be told, so nothing is drafted for it.
                 if one["sort"] == sorts.TO_HAND_IN and not one.get("sorted") and not one.get("sort_by") and sorts.exams_part(found["label"]) and not sorts.NOT_AN_EXAM.search(one["title"]):
                     one["no_draft"] = True
+                # A quiz by the syllabus's own name for it ("RQ 25", of the "Reading quizzes"), counted as homework or not, is theirs to answer.
+                if one["sort"] == sorts.TO_HAND_IN and not one.get("sorted") and self._quizzes(one, found["label"]):
+                    one["no_draft"] = True
+                # "Check-in" is a roll call by its name, but one that is handed in and is a share of the grade is work ("Group Check in 9", 10%).
+                if one["sort"] == sorts.OTHER and not one.get("sorted") and not one.get("nothing") and one.get("kind") != "event" and found["weight"] and sorts.CHECK_IN.search(one["title"]):
+                    one["sort"] = sorts.TO_HAND_IN
             else:
                 one["unlisted"] = True
         # Calendar events of one name in one course, enough of them to be a class that repeats. Never what is to be handed in:
@@ -1394,6 +1449,11 @@ class Connections(CourseSites):
         lists = [{"source": each["source"], "place": names.get(each["source"], ""), "course": each["course"], "by": each["by"], "from": each["from"], "parts": labels.listed(each)} for told in parts.values() for each in told]
         return {"items": items, "undated": undated, "rest": rest, "terms": listed, "standing": standing, "parts": lists, "repeats": [rule_of(rule, n) for rule, n in sorted(repeats.items(), key=lambda pair: (-pair[1], pair[0])) if n >= REPEATS],
                 "hidden": [rule_of(tuple(rule), counted.get(tuple(rule), 0)) for rule in self._marks["hidden"]], **({"between": between} if between else {})}
+
+    @staticmethod
+    def _quizzes(one: dict, part: str) -> bool:
+        """Whether a part of the grade is quizzes by its name and this thing says nothing else of itself ("Homework 3" in "Homework and quizzes" does)."""
+        return bool(isinstance(part, str) and taken.A_QUIZ.search(part)) and not taken.WORK.search(one["title"]) and not sorts.NOT_AN_EXAM.search(one["title"])
 
     def _grade(self, line: dict, rows: list[dict], names: dict) -> dict | None:
         """One course's grade with every place's scores in it (24 December 2026: a course whose exams were marked at another
@@ -1622,6 +1682,24 @@ class Connections(CourseSites):
             self._write_file()
             return {"ok": True, "listing": self.listing()}
 
+    def hide_course(self, course: str, past: str = "", on: bool = True) -> dict:
+        """Hide a course from everything Noir shows by itself, or show it again (hiding.py). `past`: the term that is over it is listed under,
+        or "" for one that isn't. Kept in Noir only: nothing at the place changes."""
+        course, past = str(course or ""), str(past or "")
+        with self._lock:
+            due, rules = self._due(), self._marks["away"]
+            made = hiding.named(due, course, past)
+            if made is None:
+                return {"ok": False, "why": hiding.NOT_THERE, "listing": self.listing()}
+            gone = terms.past_keys(self._terms(), self._now())
+            mine = [row for row in hiding.rows_of(due) if course_key(row.get("course", "")) == course_key(course) and (row.get("past") or "") == past]
+            said = [rule for rule in (hiding.hides(rules, row, gone) for row in mine) if rule]  # every word of theirs that hides it now
+            self._marks["away"] = [rule for rule in rules if rule not in said]
+            if on:
+                self._marks["away"] = [*self._marks["away"], {**made, "when": moment(self._now())}][-hiding.MAX_HIDDEN:]
+            self._write_file()
+            return {"ok": True, "listing": self.listing()}
+
     def sort_as(self, ident: str, sort: str = "") -> dict:
         """Say what sort of thing one is (work to hand in, an exam, a quiz, something else; a calendar event, for one that is on a
         calendar), or with no word, leave it to its name again. Kept in Noir only: nothing at the place knows of it."""
@@ -1782,6 +1860,8 @@ class Connections(CourseSites):
             recent = [item for item in found if _day(item) >= since]
             others = [dict(item) for name, one in self._state.items() if name not in self._beside() for item in one.get("items", []) if _day(item) >= since]
             pairs, alone = _pair([dict(item) for item in recent], others, names)
+            near = _near(alone, others, names)  # as the list itself will put them together
+            pairs, alone = pairs + near, [one for one in alone if not any(one is each for each, _ in near)]
             held = self._state.get(place.key) or {}
             # Connected another way until now (checked for the user): a pasted list takes that way's place, and its sign-in is forgotten.
             other = place.way(held["way"]) if held and not place.way(held["way"]).pasted else None
@@ -2507,7 +2587,7 @@ class Connections(CourseSites):
         if way.whole:  # what a browser last read of this place, the user's own with the helper in it or Noir's own: on this computer already
             handed = place.practice_handed(self._now()) if self.practice and place.practice_handed else self._reader(way).handed(place.key)
             handed = self._with_sites(place.key, handed)  # and each course's own website beside it, where the user let Noir read that
-        return Reach(values=values, now=self._now(), door=self._stand_in(place), held=held, keep=keep, handed=handed)
+        return Reach(values=values, now=self._now(), door=self._stand_in(place), held=held, keep=keep, handed=handed, apart=self._apart)
 
     def _host_kept(self, place: Connection, way, one: dict) -> str:
         """The host of a link kept for a connected place (a calendar's): only the host is ever said. Looked at once, and
@@ -2757,7 +2837,7 @@ class Connections(CourseSites):
         for row in [*due["items"], *due["undated"], *due["rest"], *due["standing"]]:
             if not row.get("past"):
                 add(row.get("course"), row.get("term") or "")
-        return list(found.values())
+        return [one for one in found.values() if not self._apart(one["name"], one["term"])]
 
     def _over(self, told: dict, gone: set) -> bool:
         """Whether a course Noir found is of a term that is over: its things stay listed, and nothing new is looked for."""
@@ -2865,7 +2945,7 @@ class Connections(CourseSites):
                 if not held:
                     continue
                 rows = {**{ident: {"name": line["name"], "at": line["file"][:10] if re.match(r"\d{4}-\d{2}-\d{2} ", line["file"]) else "", "minutes": 0} for ident, line in held["got"].items()}, **held.get("rows", {})}
-                lines = [{"id": ident, "name": line["name"], "at": line["at"], "minutes": line["minutes"], "seen": line.get("seen", ""), "state": "read" if ident in held["got"] else "none" if ident in held["none"] else "waiting",
+                lines = [{"id": ident, "name": line["name"], "at": own_day(line["name"], line["at"]), "minutes": line["minutes"], "seen": line.get("seen", ""), "state": "read" if ident in held["got"] else "none" if ident in held["none"] else "waiting",
                           "why": held["none"].get(ident, {}).get("why", "")} for ident, line in rows.items()]
                 told.append({"key": key, "name": CATALOG[key].name, "items": sorted(lines, key=lambda line: (line["at"], line["name"]), reverse=True)[:MAX_LISTED]})
         return {"ok": True, "places": told}
@@ -2924,7 +3004,7 @@ class Connections(CourseSites):
         for key, ckey in wanted:
             for name, one in self._state.items():
                 if (not key or name == key) and CATALOG[name].within:
-                    todo += [(name, each) for each, told in (one.get("follows") or {}).items() if (not ckey or each == ckey) and (name, each) not in todo and not self._over(told, gone)]
+                    todo += [(name, each) for each, told in (one.get("follows") or {}).items() if (not ckey or each == ckey) and (name, each) not in todo and not self._over(told, gone) and not self._apart(told["course"], told.get("term") or "")]
         return todo
 
     def _still(self, key: str, ckey: str, since, told: dict) -> bool:
@@ -3246,7 +3326,7 @@ class Connections(CourseSites):
             if not one or not way or not way.consent or self._grew(way, one):
                 return
             since, had = one.get("since"), dict(one.get("papers") or {})
-            due = {item["paper"]: item for item in one["items"] if item.get("paper") and item.get("due")}
+            due = {item["paper"]: item for item in self._listed(place.key, one) if item.get("paper") and item.get("due") and not self._apart(item["course"], item.get("term") or "")}
         first = (self._now().astimezone() - timedelta(days=PAPER_BACK_DAYS)).date().isoformat()
         wanted = [told for told in papers if (item := due.get(told["key"])) and item["state"] not in (HANDED_IN, EXCUSED, DONE) and _day(item) >= first
                   and not (had.get(told["key"], {}).get("file") and had[told["key"]].get("mark") == told["mark"] and Path(had[told["key"]]["file"]).is_file())]
@@ -3529,7 +3609,8 @@ class Connections(CourseSites):
                 words = f"{line.get('label', '')} {line.get('host', '')}".lower()
                 known = next((place for place in CATALOG.values() if place.key != found[0].key and (place.name.lower() in words or place.key in words)), None)
                 if known and (line.get("outside") or line.get("host")):
-                    line["place"] = {"key": known.key, "name": known.name, "connected": known.key in self._state, "count": under.get(known.key, 0) + also.get(known.name, 0)}
+                    kept = ((self._state.get(known.key) or {}).get("follows") or {}).get(course_key(told["name"])) or {}  # a place that hands over lectures lists no work: they are what it has here
+                    line["place"] = {"key": known.key, "name": known.name, "connected": known.key in self._state, "count": under.get(known.key, 0) + also.get(known.name, 0) + len(kept.get("rows") or kept.get("got") or {})}
         return {**told, "place": found[0].name, "source": found[0].key}
 
     def course_pictures(self, source: str, name: str, which, past: str = "") -> dict:

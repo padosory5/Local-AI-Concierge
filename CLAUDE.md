@@ -6454,7 +6454,7 @@ Known and left:
   share a part. A sentence about something else near two such lists would be taken for it. The words are English.
 - "Best 2 of 3" is by each score's share of its points; a syllabus that means something else by "best" is not known.
 - The first way is used where the syllabus doesn't say; that may not be the one the instructor uses.
-- Near-alike names are still two rows on the lists ("Homework 3" and "Homework 3: Limits"); only the grade no longer
+- Near-alike names were still two rows on the lists ("Homework 3" and "Homework 3: Limits") until 27 December 2026; only the grade no longer
   counts both.
 - An open course with nothing to do shows only its groups' lines, each needing one more press.
 - What was folded is forgotten when the window closes.
@@ -7362,6 +7362,106 @@ Known and left:
 - A term whose first day can't be believed begins by its name (winter on 1 January), so its courses may show a few days before classes do.
 - Nobody read this but me. Code's lines are English. No real mouse or keys were used.
 
+## Every button and feature, on the user's own courses (27 December 2026)
+
+After the break was committed the user asked: "can you run a debugging test and test on every single button and feature on the app by running it with my actual canvas log in." It is on
+`feature/gradescope-check`, uncommitted. `events.py` was not touched, and `execution.py` in one line that changes no prompt. Where this section and an earlier one disagree, this one says how things stand now.
+
+**How it was run.**
+- Noir was started on their own data with their own sign-in, and only looked: Canvas read whole in about 20 seconds, Gradescope and Panopto in a few, every page opened, no error.
+- Then every button was pressed on a copy of that data, set back to 1 December, when there was work to do. The copy could reach no school, held made-up keys, and wrote down what it would have opened.
+  The courses' own websites, the lectures already on the computer, web search and the built-in model were real. A plan's answers were made up.
+- No button was broken. What was wrong was what Noir said of the work, in ways no made-up course had shown.
+- Nothing of theirs is kept: no picture, title, course or score is in the repository, and the copies were deleted.
+
+**What changed.**
+- *One assignment listed twice.* A place that takes hand-ins gives a quarter of an hour's grace past midnight, so its day is the next one, and it names work its own way. `alike.py` says whether two names are
+  one piece of work's (one is the other with something added that says no other piece: never "Lab 3" and "Lab 3 prelab"), and `_near` joins two rows only where they are also due less than a day apart and each
+  is the only one that fits the other. The earlier time stands, and the other place's day is said. On their quarter this joined 27 rows, each looked at, and no course grade moved.
+- *Optional work* (`sorts.OPTIONAL`, by its name or its part) is listed with "Optional" and is never overdue or counted.
+- *No draft* is offered of a quiz by the part of the grade it is in, or of a thing whose place gives nothing but its name and date (`bare`).
+- A check-in that is handed in and is a share of the grade is work, and no roll call (`sorts.CHECK_IN`).
+- A lecture goes by the day in its name where its place's record is a day off (`shape.own_day`).
+- *A question about an assignment* is answered from what its place shows where it asks about the work ("What do I have to submit?", `reading.ofTheWork`), and from the lectures otherwise. The line under the box
+  says which as it is typed, and a pressed chip stands. An answer to a question no longer opens with the ledger's "could not be traced to" line.
+- *A draft's lectures* begin at the last thing of its own part of the grade (`sinceOf`). A reading quiz due the day before had left a lab report one day of lectures.
+- *Courses' own websites.*
+  - A site that only assignments lead to is read from its own start page (`websites._is_home`). It was agreed to and then never read. Places where code is run are left alone (`SHUT_HOSTS`).
+  - "HW3", in one word, was read on no page. So was a row that says the sort, the name and "Due Tue, Oct 6" in cells of their own, and "Mon Oct, 19". On ten public course pages the dates went from 39 to 52,
+    every new one right by eye.
+  - A row is called by its name and not its sort ("Exam", then "Final Exam"), and "Final" and "Final Exam" on one day are one (`dated.same`).
+  - A site in line behind a slow one says it waits its turn.
+- *Said wrongly, or not at all*: a total of several hundred percent is not shown, a plan's window that has started again is not "0% used", Panopto's line counts the course's lectures, no Space is offered for a course
+  that is over, and no sentence speaks of the helper where Noir's own browser does the reading.
+- `*slanted*` words are drawn, copied and printed slanted. A product's and a formula's stars stay stars.
+
+**Checked** (27 December 2026):
+- `tests/test_real_courses.py` (114 with their cases), with the page's own scripts played by `tests/workspace_real.js`. Older tests were changed only where the rule changed.
+- 100 faults planted one at a time (`evals/school/real-courses/planted_faults.py`). The first play, of 79, caught 63. Of the 16 missed, 14 became tests and two showed lines that did nothing, now gone. All 100 are
+  caught on the final code (`planted_faults-first.log`, `planted_faults.log`).
+- The copy was played again on the fixed code, from Home to the hand-in page, with the features the first round had not reached: a skill made, changed and deleted; a grade's shares and parts; How you write; a result
+  kept as a file; a pasted list; the switches in Settings; every disconnect; Delete everything.
+- The whole suite: 4,590 passed and 1 strict xfail (R0's redirect finding). Both prompt pins hold. The replay of the 1,942 kept runs is byte for byte the review's (`evals/reliability/replay-real-courses/`).
+
+Known and left:
+- Real drafting was not tried: in the user's own Noir no plan is switched on, and Writer runs on this computer. Those two clicks are theirs.
+- Nothing was handed in, no real hand-in page was opened, and Sign in again was not pressed on a real school.
+- Much of their homework is on publishers' sites, in printed books or where code is run. Noir shows such a thing's name, date and score, and not its questions.
+- A course's rule on AI is quoted at length under every assignment and draft of it.
+- After Gradescope's check is ended by pasting a list, scores only the check had read leave the grade, and the line says nothing of it.
+- Two names that share too little stay two rows. A site that asks for ten seconds between pages holds the next one up for a minute or more.
+- Nobody read these fixes but me. No real mouse or keys were used.
+
+## An old quarter on the Assignments page (27 December 2026)
+
+The user chose a quarter of years ago and sent a picture: "once I click a different quarter why is it showing it weird". It is on
+`feature/gradescope-check`, uncommitted. `events.py` and `execution.py` were not touched. Where this section and an earlier one disagree, this one
+says how things stand now: where the term chooser stands, how a course's line is drawn, and what a course of a term that is over is called.
+
+**The cause.** The list is a grid, and a grid grows to its widest line that can't break. One long course name beside its grade pushed every row over the
+line beside it. Any quarter could have done it. No play saw it, since each only asked whether the whole page got wider.
+
+**What holds now.**
+- The list keeps to its column. A long name takes a second line, and long words about a grade ("final · 2 scores elsewhere") go under the name.
+- The chooser is the list's first line, whichever term is chosen, so it doesn't move from under the hand.
+- A term that lists no work draws no filters, and one left on is taken off. The rest of the page says that the term is over and that only the grades are kept.
+- In a term that is over a course's line says "Final grade", once, in place of "Finished" with a tag beside the number.
+- A school's own stamp is no part of a course's name (`shape.own_name`: "ARCHIVED: BIO 201 C", "[Archived] ..."), so what the user set for a course stays with it.
+- The page of a course whose work was never read says nothing of a missing syllabus, and asks for no website. Nor does that of any course that is over.
+
+**Checked**: the page as it was, reproduced with made-up courses; 16 new cases of tests; 31 faults planted, all caught in the end (three were gaps in the
+tests); the real window (`evals/school/past-quarter/real_window.py`, six pictures; 11 checks, all holding), which now looks for what runs out of the list itself.
+The whole suite: 4,606 passed and 1 strict xfail (R0's redirect finding). The replay is byte for byte `replay-real-courses`'. No model and no plan was asked anything.
+
+Known and left:
+- Not seen on the user's own courses: they must restart Noir.
+- A course site may list something that is no class (an advising page) with a grade, and it stands among the courses. Nothing tells it from one:
+  hiding it is the user's (the next section).
+- The word is English ("archived"). Nobody read this but me.
+
+## A course hidden (27 December 2026)
+
+Told that an advising page stood among their courses with a grade, and asked "Should I add a way to hide a course that isn't a real class?", the user said
+"Add it". It is on `feature/gradescope-check`, uncommitted. `events.py` and `execution.py` were not touched.
+
+- *Hide this course* is on a course's own page (About). Where something of it is still to do, that is said first. The course then leaves the Assignments page,
+  Home with its counts, grades and "Needs you", what is new, and the notices. No Space is offered for it.
+- *Hidden*, one folded line at the end of the list, holds each with *Show again*. One of an old quarter stands under that quarter.
+- The user's word is kept as `marks.away` (`concierge/connections/hiding.py`): the course's name and the terms it was listed under. So the same course taken
+  again in another term is listed. A row whose place names no term is the current term's.
+- It is taken out where a listing is handed over (`Connections.listing`), so every page and the notices go by it. `_due` itself stays whole: grades and rules still hold.
+- Nothing new is done for it either: no file of it is opened at its site, no PDF brought in, no lecture looked for, its website asked no more, and its work
+  holds no term open. The readers still read its lists with the rest.
+- A course's rule on AI still holds a draft in a hidden course's Space (`AIRules.hold`). Only Home stops asking about it.
+
+**Checked**: `tests/test_hiding.py` (31, with the page's scripts played by `tests/workspace_hide.js` on the real `Connections`' own answers). 71 faults planted: 57 of 72
+caught at first, two guards that did nothing taken out, the rest made tests, and all caught on the final code. The real window
+(`evals/school/hide-a-course/real_window.py`, six pictures; 11 checks, all holding). The whole suite: 4,637 passed and 1 strict xfail (R0's redirect finding). The replay is
+byte for byte `replay-real-courses`'. No model and no plan was asked anything.
+
+Known and left: not seen on the user's own courses (they must restart Noir). A course hidden while no place named its term stays hidden in every term. A Space made for it
+stays in Workspace. Disconnecting a place forgets no hidden course. Nobody read this but me.
+
 ## UI technology
 
 The UI technology is the UI developer's choice. A UI not written in Python
@@ -7657,3 +7757,8 @@ variables inside a function do not need listing.
 | `evals/school/review-dec-26/` | Both | the review of 26 December 2026: `findings.md` by hand, `reports/` (A to G, and the two fresh readers' H and I), `fixes.json` with `planted_faults.py` (every fix taken out one at a time; `[log] [part/parts]` or `again=LOG`) and its four logs, `fuzz.py`, `real_window.py` with `real_window.json` and its pictures, `whole-after.json`; the replay in `evals/reliability/replay-review-dec-26/` |
 | `concierge/connections/` (a break, and an assignment put away, 27 December 2026) | Engine | in `terms.py` `ENDS`, `ended`, `lull`, and a term's `closed`, `soon` and `lately` (a break's newest term is past, and none is `current`); in `__init__.py` `SAID`, `SOON_DAYS`, `LATELY_DAYS`, `Connections.ignore`, `_by_its_day`, `_touched`, `_hand_on`, the user's `marks.ignored`, an item's `ignored`, and a listing's `due.between` (only in a break: `over` with `key`, `name`; `next` with `key`, `name`, `begins`, or nothing) |
 | `concierge/ui/workspace/` (a break, and an assignment put away) | UI | the Bridge's `ignore_thing`; `due.lull`; `connections.gap`, `ignore`, `ignorable` and `letGo`; `coursework.toTerm`, the group `AWAY`, `putAway` and `resting`; the stylesheet's `side-go`; tested in `tests/test_break_and_ignore.py` (`OVER`, `AUTUMN`, `WINTER`, `TRAINING`, `at`, `how`, `ended`, `by_title`, `moved`, `played`) with `tests/workspace_break.js`, which borrows the stand-ins of `workspace_found.js`; evidence in `evals/school/break-and-ignore/` (`real_window.py` with `real_window.json` and its eight pictures, `planted_faults.py` with its two logs) |
+| `concierge/connections/alike.py` | Engine | whether two places' names are one piece of work's (27 December 2026): `WITHIN_HOURS`, `A_TOKEN`, `alike`; tested in `tests/test_real_courses.py` (`WORK`, `TAUGHT`, `LECTURES`, `ITSELF`, `ADDED`, `row_of`, `played`) |
+| `concierge/connections/` (what the user's own courses showed, 27 December 2026) | Engine | in `__init__.py` `_near`, `Connections._quizzes`, and an item's `optional`; in `sorts.py` `CHECK_IN`, `OPTIONAL`; in `shape.py` `A_DAY_IN`, `own_day` and `item(bare=)`; in `canvas_whole.py` `MOST_PERCENT`; in `websites.py` `SHUT_HOSTS`; in `dated.py` `ONLY_SORT`, `ONLY_WORK`, `CELL_DUE`, `A_PIECE`, `WHICH_EXAM`; in `coverage.py` `Ledger.question`; in `hand_in.py` `SLANTED` |
+| `concierge/ui/workspace/web/` (what the user's own courses showed) | UI | `reading.ofTheWork`, a piece's `slanted`, and `coursework.sinceOf`; played by `tests/workspace_real.js`; evidence in `evals/school/real-courses/` (`planted_faults.py` with its two logs) and the replay in `evals/reliability/replay-real-courses/` |
+| `concierge/connections/shape.py` (an old quarter, 27 December 2026) | Engine | `STAMPED`, `own_name`; evidence in `evals/school/past-quarter/` (`real_window.py` with `real_window.json` and its six pictures, `planted_faults.py` with its three logs) |
+| `concierge/connections/hiding.py` | Engine | a course the user hid (27 December 2026): `MAX_HIDDEN`, `NOT_THERE`, `sound`, `hides`, `rows_of`, `named`, `without`, `sites_without`; in `__init__.py` `Connections.hide_course`, `_gone`, `_apart`, the user's `marks.away` (each `course`, `terms`, `when`) and a listing's `due.away` (each `course`, `past`; only where one is hidden); `Reach.apart` in `shape.py` and `canvas_whole.wanted_files(apart=)`; the Bridge's `hide_course`; in the window `connections.isAway` and `hideCourse`, `coursework.js`'s `hider`, and the stylesheet's `cw-hidden`, `cw-away`; tested in `tests/test_hiding.py` with `tests/workspace_hide.js`; evidence in `evals/school/hide-a-course/` (`real_window.py` with `real_window.json` and its six pictures, `planted_faults.py` with its two logs) |

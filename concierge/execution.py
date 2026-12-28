@@ -432,6 +432,7 @@ class _Run:
         self.taken: list[dict] = []  # each result handed over, as far as it was read: step, read, words, cut
         # What became of every source (concierge/coverage.py): written down by the code that handled each, and never by a model.
         self.ledger = coverage.Ledger()
+        self.ledger.question = bool(brief.get("question"))  # which lectures an answer didn't use is no news to who asked
         self.answer = ""  # the model's own words, apart from every line code wrote around them: what the ledger's check is run against
         self.lead = ""    # the sentence a way of working says first, where it has one: what the ledger adds comes after it
         self.spans: list[tuple[dict, int, int]] = []  # each note or file that was read, with where its words stand in `given`

@@ -1,0 +1,607 @@
+{
+ "pictures": {
+  "1-this-quarter.png": {
+   "drawn by the window": true,
+   "size": [
+    1800,
+    1125
+   ],
+   "share in the page's own colours": 0.93,
+   "kept": true
+  },
+  "2-an-old-quarter.png": {
+   "drawn by the window": true,
+   "size": [
+    1800,
+    1125
+   ],
+   "share in the page's own colours": 0.94,
+   "kept": true
+  },
+  "3-about-an-old-course.png": {
+   "drawn by the window": true,
+   "size": [
+    1800,
+    1125
+   ],
+   "share in the page's own colours": 0.93,
+   "kept": true
+  },
+  "4-longer-words.png": {
+   "drawn by the window": true,
+   "size": [
+    1800,
+    1125
+   ],
+   "share in the page's own colours": 0.93,
+   "kept": true
+  },
+  "5-at-1100.png": {
+   "drawn by the window": true,
+   "size": [
+    1375,
+    950
+   ],
+   "share in the page's own colours": 0.91,
+   "kept": true
+  },
+  "6-at-900.png": {
+   "drawn by the window": true,
+   "size": [
+    1125,
+    875
+   ],
+   "share in the page's own colours": 0.92,
+   "kept": true
+  }
+ },
+ "checks": {
+  "This quarter's courses keep to their column": {
+   "holds": true,
+   "seen": [
+    [],
+    [
+     [
+      "ELEC 110",
+      "91.0% A-",
+      "1 overdue · 2 to do"
+     ],
+     [
+      "PHIL 101",
+      "91.0% A-",
+      "1 to do · next Fri 23:59"
+     ]
+    ]
+   ]
+  },
+  "An old quarter's list keeps to its column, with no name cut": {
+   "holds": true,
+   "seen": [
+    [],
+    []
+   ]
+  },
+  "Its courses go by their own names, each with its grade, and what is true of all of them is said once": {
+   "holds": true,
+   "seen": [
+    [
+     "BIO 201 C",
+     "88.4%",
+     "Final grade"
+    ],
+    [
+     "Careers Noticeboard for Geographers and Planners",
+     "66.7%",
+     "Final grade"
+    ],
+    [
+     "THEA 130 G and H",
+     "79.6% 3.1",
+     "Final grade"
+    ],
+    [
+     "URBS 205",
+     "93.1%",
+     "Final grade"
+    ]
+   ]
+  },
+  "The chooser stands where it stood, and there is nothing to filter": {
+   "holds": true,
+   "seen": [
+    [
+     8,
+     0
+    ],
+    [
+     8,
+     0
+    ],
+    []
+   ]
+  },
+  "The rest of the page says why there is no work here": {
+   "holds": true,
+   "seen": [
+    "Spring 2024 is over. Noir keeps your grade in each of its courses, and not their work."
+   ]
+  },
+  "About an old course is its own name and grade, and says its work isn't read": {
+   "holds": true,
+   "seen": [
+    "Stagecraft",
+    [
+     "This course is of a term that is over, so Noir doesn't read its work: only its name and your grade in it.",
+     "As Canvas shows it, read 19:43."
+    ]
+   ]
+  },
+  "Back to this quarter, it is as it was": {
+   "holds": true,
+   "seen": [
+    [
+     [
+      "ELEC 110",
+      "91.0% A-",
+      "1 overdue · 2 to do"
+     ],
+     [
+      "PHIL 101",
+      "91.0% A-",
+      "1 to do · next Fri 23:59"
+     ]
+    ],
+    "Homework 1"
+   ]
+  },
+  "What a grade is said to be, however long, keeps to the column and cuts no name": {
+   "holds": true,
+   "seen": [
+    [],
+    [],
+    [
+     [
+      "ELEC 110",
+      "91.0% A-NOIR’S ESTIMATE",
+      "1 overdue · 2 to do"
+     ],
+     [
+      "PHIL 101",
+      "91.0% A-LEAVES OUT 12 SCORES",
+      "1 to do · next Fri 23:59"
+     ]
+    ],
+    [
+     "THEA 130 G and H",
+     "79.6% 3.1FINAL · 12 SCORES ELSEWHERE",
+     "Finished"
+    ]
+   ]
+  },
+  "At 1100 by 760 nothing runs over": {
+   "holds": true,
+   "seen": [
+    [],
+    []
+   ]
+  },
+  "At 900 by 700 nothing runs over": {
+   "holds": true,
+   "seen": [
+    [],
+    []
+   ]
+  },
+  "No error on the page, and nothing opened": {
+   "holds": true,
+   "seen": []
+  }
+ },
+ "seen": {
+  "this quarter": {
+   "term": "Winter 2027",
+   "termAt": [
+    8,
+    0
+   ],
+   "chips": [
+    "ALL",
+    "TO HAND IN",
+    "EXAMS",
+    "GRADES"
+   ],
+   "courses": [
+    [
+     "ELEC 110",
+     "91.0% A-",
+     "1 overdue · 2 to do"
+    ],
+    [
+     "PHIL 101",
+     "91.0% A-",
+     "1 to do · next Fri 23:59"
+    ]
+   ],
+   "over": [],
+   "cut": [],
+   "beside": [
+    true,
+    true
+   ],
+   "title": "Homework 1",
+   "detail": [
+    "Under Homework in Canvas.",
+    "ELEC 110 has no Space yet. A Space keeps this assignment's instructions and the questions you ask about it, and says which agent may read what."
+   ],
+   "heads": [],
+   "acts": [
+    "Homework",
+    "Open in Canvas",
+    "Start on it",
+    "Ignore",
+    "Make a Space for it"
+   ],
+   "errors": [],
+   "wide": false,
+   "size": [
+    1426,
+    863
+   ]
+  },
+  "an old quarter": {
+   "term": "Spring 2024",
+   "termAt": [
+    8,
+    0
+   ],
+   "chips": [],
+   "courses": [
+    [
+     "BIO 201 C",
+     "88.4%",
+     "Final grade"
+    ],
+    [
+     "Careers Noticeboard for Geographers and Planners",
+     "66.7%",
+     "Final grade"
+    ],
+    [
+     "THEA 130 G and H",
+     "79.6% 3.1",
+     "Final grade"
+    ],
+    [
+     "URBS 205",
+     "93.1%",
+     "Final grade"
+    ]
+   ],
+   "over": [],
+   "cut": [],
+   "beside": [
+    true,
+    true,
+    true,
+    true
+   ],
+   "title": "",
+   "detail": [
+    "Spring 2024 is over. Noir keeps your grade in each of its courses, and not their work."
+   ],
+   "heads": [],
+   "acts": [],
+   "errors": [],
+   "wide": false,
+   "size": [
+    1426,
+    863
+   ]
+  },
+  "about an old course": {
+   "term": "Spring 2024",
+   "termAt": [
+    8,
+    0
+   ],
+   "chips": [],
+   "courses": [
+    [
+     "BIO 201 C",
+     "88.4%",
+     "Final grade"
+    ],
+    [
+     "Careers Noticeboard for Geographers and Planners",
+     "66.7%",
+     "Final grade"
+    ],
+    [
+     "THEA 130 G and H",
+     "79.6% 3.1",
+     "Final grade"
+    ],
+    [
+     "URBS 205",
+     "93.1%",
+     "Final grade"
+    ]
+   ],
+   "over": [],
+   "cut": [],
+   "beside": [
+    true,
+    true,
+    true,
+    true
+   ],
+   "title": "Stagecraft",
+   "detail": [
+    "This course is of a term that is over, so Noir doesn't read its work: only its name and your grade in it.",
+    "As Canvas shows it, read 19:43."
+   ],
+   "heads": [],
+   "acts": [
+    "Open in Canvas"
+   ],
+   "errors": [],
+   "wide": false,
+   "size": [
+    1426,
+    863
+   ]
+  },
+  "back again": {
+   "term": "Winter 2027",
+   "termAt": [
+    8,
+    0
+   ],
+   "chips": [
+    "ALL",
+    "TO HAND IN",
+    "EXAMS",
+    "GRADES"
+   ],
+   "courses": [
+    [
+     "ELEC 110",
+     "91.0% A-",
+     "1 overdue · 2 to do"
+    ],
+    [
+     "PHIL 101",
+     "91.0% A-",
+     "1 to do · next Fri 23:59"
+    ]
+   ],
+   "over": [],
+   "cut": [],
+   "beside": [
+    true,
+    true
+   ],
+   "title": "Homework 1",
+   "detail": [
+    "Under Homework in Canvas.",
+    "ELEC 110 has no Space yet. A Space keeps this assignment's instructions and the questions you ask about it, and says which agent may read what."
+   ],
+   "heads": [],
+   "acts": [
+    "Homework",
+    "Open in Canvas",
+    "Start on it",
+    "Ignore",
+    "Make a Space for it"
+   ],
+   "errors": [],
+   "wide": false,
+   "size": [
+    1426,
+    863
+   ]
+  },
+  "longer words, this quarter": {
+   "term": "Winter 2027",
+   "termAt": [
+    8,
+    0
+   ],
+   "chips": [
+    "ALL",
+    "TO HAND IN",
+    "EXAMS",
+    "GRADES"
+   ],
+   "courses": [
+    [
+     "ELEC 110",
+     "91.0% A-NOIR’S ESTIMATE",
+     "1 overdue · 2 to do"
+    ],
+    [
+     "PHIL 101",
+     "91.0% A-LEAVES OUT 12 SCORES",
+     "1 to do · next Fri 23:59"
+    ]
+   ],
+   "over": [],
+   "cut": [],
+   "beside": [
+    true,
+    false
+   ],
+   "title": "Homework 1",
+   "detail": [
+    "Under Homework in Canvas.",
+    "ELEC 110 has no Space yet. A Space keeps this assignment's instructions and the questions you ask about it, and says which agent may read what."
+   ],
+   "heads": [],
+   "acts": [
+    "Homework",
+    "Open in Canvas",
+    "Start on it",
+    "Ignore",
+    "Make a Space for it"
+   ],
+   "errors": [],
+   "wide": false,
+   "size": [
+    1426,
+    863
+   ]
+  },
+  "longer words, an old quarter": {
+   "term": "Spring 2024",
+   "termAt": [
+    8,
+    0
+   ],
+   "chips": [],
+   "courses": [
+    [
+     "BIO 201 C",
+     "88.4%",
+     "Final grade"
+    ],
+    [
+     "Careers Noticeboard for Geographers and Planners",
+     "66.7%",
+     "Final grade"
+    ],
+    [
+     "THEA 130 G and H",
+     "79.6% 3.1FINAL · 12 SCORES ELSEWHERE",
+     "Finished"
+    ],
+    [
+     "URBS 205",
+     "93.1%",
+     "Final grade"
+    ]
+   ],
+   "over": [],
+   "cut": [],
+   "beside": [
+    true,
+    true,
+    false,
+    true
+   ],
+   "title": "",
+   "detail": [
+    "Spring 2024 is over. Noir keeps your grade in each of its courses, and not their work."
+   ],
+   "heads": [],
+   "acts": [],
+   "errors": [],
+   "wide": false,
+   "size": [
+    1426,
+    863
+   ]
+  },
+  "1100 wide": {
+   "term": "Spring 2024",
+   "termAt": [
+    8,
+    0
+   ],
+   "chips": [],
+   "courses": [
+    [
+     "BIO 201 C",
+     "88.4%",
+     "Final grade"
+    ],
+    [
+     "Careers Noticeboard for Geographers and Planners",
+     "66.7%",
+     "Final grade"
+    ],
+    [
+     "THEA 130 G and H",
+     "79.6% 3.1",
+     "Final grade"
+    ],
+    [
+     "URBS 205",
+     "93.1%",
+     "Final grade"
+    ]
+   ],
+   "over": [],
+   "cut": [],
+   "beside": [
+    true,
+    true,
+    true,
+    true
+   ],
+   "title": "",
+   "detail": [
+    "Spring 2024 is over. Noir keeps your grade in each of its courses, and not their work."
+   ],
+   "heads": [],
+   "acts": [],
+   "errors": [],
+   "wide": false,
+   "size": [
+    1086,
+    723
+   ]
+  },
+  "900 wide": {
+   "term": "Spring 2024",
+   "termAt": [
+    8,
+    0
+   ],
+   "chips": [],
+   "courses": [
+    [
+     "BIO 201 C",
+     "88.4%",
+     "Final grade"
+    ],
+    [
+     "Careers Noticeboard for Geographers and Planners",
+     "66.7%",
+     "Final grade"
+    ],
+    [
+     "THEA 130 G and H",
+     "79.6% 3.1",
+     "Final grade"
+    ],
+    [
+     "URBS 205",
+     "93.1%",
+     "Final grade"
+    ]
+   ],
+   "over": [],
+   "cut": [],
+   "beside": [
+    true,
+    true,
+    true,
+    true
+   ],
+   "title": "",
+   "detail": [
+    "Spring 2024 is over. Noir keeps your grade in each of its courses, and not their work."
+   ],
+   "heads": [],
+   "acts": [],
+   "errors": [],
+   "wide": false,
+   "size": [
+    886,
+    663
+   ]
+  }
+ },
+ "asked of the made-up plan": 0,
+ "at": "2026-12-28T03:43:59Z"
+}

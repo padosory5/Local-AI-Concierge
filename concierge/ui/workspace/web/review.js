@@ -38,7 +38,7 @@ window.noir.review = (() => {
     // A formula is drawn by the maths library shipped beside the page, and shown as it was written where it can't be.
     const { words: said, held } = reading.formulas(text);
     const drawn = (part) => part.split(/\ue000(\d+)\ue001/).map((one, at) => (at % 2 ? window.noir.coursework.formula(held[one].text, held[one].block) : one)).filter((one) => one !== "");
-    const words = (line) => reading.inline(line).flatMap((piece) => (piece.link ? [address(piece)] : piece.code ? [el("code", "", piece.text)] : piece.bold ? [el("b", "", ...drawn(piece.text))] : drawn(piece.text)));
+    const words = (line) => reading.inline(line).flatMap((piece) => (piece.link ? [address(piece)] : piece.code ? [el("code", "", piece.text)] : piece.bold ? [el("b", "", ...drawn(piece.text))] : piece.slanted ? [el("i", "", ...drawn(piece.text))] : drawn(piece.text)));
     return el("div", "prose", ...reading.blocks(said).map((block) => {
       if (block.type === "ol" || block.type === "ul") return el(block.type, "", ...block.items.map((item) => el("li", "", ...words(item))));
       if (block.type === "pre") return el("pre", "", block.text);

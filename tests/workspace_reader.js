@@ -399,6 +399,7 @@ async function play() {
     { const { all, detail: drawn } = await page(w); out.terms.pastOwed = { title: said(drawn, "cw-top-what")[0] || "", quiet: find(drawn, (one) => one.tag === "p" && has("part-quiet")(one) && !has("cw-placed")(one)).map(words), buttons: labels(drawn),
       row: listOf(all).rows.find((row) => row.title === "Extra credit reflection") }; }
     out.terms.pastHand = await filterTo(w, "To hand in");
+    out.terms.pastHandDetail = find((await page(w)).detail, (one) => one.tag === "p").map(words);
     out.terms.pastGrades = await filterTo(w, "Grades");
     out.terms.menuBack = await choose(w, termed.now);
     out.terms.back = listOf((await page(w)).all).courses;
@@ -417,7 +418,7 @@ async function play() {
     // The course of the term that is over, opened: its name, its final grade, and that its work is not read.
     w.coursework.open("");
     out.terms.menuAgain = await choose(w, termed.before);
-    { const { all } = await page(w); const about = find(all, has("cw-about"))[0]; about.run(); const drawn = (await page(w)).detail; out.terms.pastCourse = { asked: copy(w.kept.sheets[w.kept.sheets.length - 1]), says: said(drawn, "cw-top-what")[0] || "", quiet: find(drawn, (one) => one.tag === "p" && has("part-quiet")(one) && !has("cw-placed")(one)).map(words) }; }
+    { const { all } = await page(w); const about = find(all, has("cw-about"))[0]; about.run(); const drawn = (await page(w)).detail; out.terms.pastCourse = { asked: copy(w.kept.sheets[w.kept.sheets.length - 1]), says: said(drawn, "cw-top-what")[0] || "", quiet: find(drawn, (one) => one.tag === "p" && has("part-quiet")(one) && !has("cw-placed")(one)).map(words), heads: find(drawn, has("cw-head")).map(words), buttons: labels(drawn) }; }
     // A course's older work: on the page, said as it stands, and never as what needs the user now.
     const real = await open({ listing: termed.real, sheets: termed.sheets });
     out.terms.whole = listOf((await page(real)).all);
@@ -428,6 +429,16 @@ async function play() {
     // The term before, where only the course site told of it: its course with the final grade, and none of this term's older work under it.
     out.terms.realMenu = await choose(real, termed.before);
     out.terms.realPast = listOf((await page(real)).all);
+    const order = (all) => find(all, has("cw-list"))[0].kids.filter((one) => one instanceof Fake).map((one) => ["cw-term", "cw-filters", "cw-course-head"].find((cls) => has(cls)(one)) || "").filter(Boolean);
+    out.terms.realOrder = order((await page(real)).all);
+    out.terms.realPastDetail = find((await page(real)).detail, (one) => one.tag === "p").map(words);
+    await choose(real, termed.now);
+    out.terms.order = order((await page(real)).all);
+    await filterTo(real, "Exams");
+    await choose(real, termed.before);
+    out.terms.realPastExams = listOf((await page(real)).all);
+    await choose(real, termed.now);
+    out.terms.realAfter = listOf((await page(real)).all);
     await choose(real, termed.now);
     // Work of this term from longer ago that was never handed in: listed, still to hand in, and not said as what needs the user now.
     { const made = copy(termed.real); const like = made.due.items.find((item) => item.sort === "hand_in" && item.state === "not_handed_in");
