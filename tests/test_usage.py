@@ -73,10 +73,10 @@ def test_codex_limits_are_read_when_they_come():
     assert limits[1]["resets_at"] > time.time()
 
 
-def test_a_window_that_started_again_shows_empty_not_stale():
-    usage.record_limits(CLAUDE_CODE, [{"id": "five_hour", "used": 0.9, "resets_at": 1000}])
-    window = usage.summary(now=2000)[CLAUDE_CODE]["limits"][0]
-    assert window["used"] == 0 and window["resets_at"] == 0 and not window["nearly_full"]
+def test_a_window_that_started_again_is_not_known_until_the_next_answer():
+    """It said "0% used" of a plan the user had been at work on all day in the plan's own app (27 December 2026)."""
+    usage.record_limits(CLAUDE_CODE, [{"id": "five_hour", "used": 0.9, "resets_at": 1000}, {"id": "seven_day", "used": 0.4, "resets_at": 9000}])
+    assert [(one["id"], one["used"]) for one in usage.summary(now=2000)[CLAUDE_CODE]["limits"]] == [("seven_day", 0.4)]
 
 
 def test_nearly_full_is_marked():

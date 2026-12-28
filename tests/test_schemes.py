@@ -214,7 +214,7 @@ def kept_whole():
             {"id": "22", "name": "Exams", "weight": 60, "assignments": [hw(85, "Midterm 1, part A", 30, points=40, days=-30), hw(86, "Midterm 1, part B", 45, points=60, days=-30)]}]
 
 
-COPIES = [scored("Midterm 1", "75 / 100"), scored("Homework 1: Limits", "19 / 20", "2026-12-03T20:00:00Z"), scored("Reflection", "8 / 10", "2026-12-01T20:00:00Z")]
+COPIES = [scored("Midterm 1", "75 / 100"), scored("Limits, first set", "19 / 20", "2026-12-03T20:00:00Z"), scored("Reflection", "8 / 10", "2026-12-01T20:00:00Z")]
 
 
 def test_a_score_the_other_place_holds_of_a_part_the_site_keeps_is_not_added_and_nothing_is_asked(tmp_path):
@@ -225,7 +225,7 @@ def test_a_score_the_other_place_holds_of_a_part_the_site_keeps_is_not_added_and
     line, told = stands(mine), detail(mine)
     assert line["score"] == "99.0" and line["grade"] == "A" and not any(name in line for name in ("estimate", "leaves_out", "unplaced", "outside"))  # the site's own total stands, and nothing is asked
     assert told["estimate"] == "" and told["unplaced"] == [] and [(one["name"], one["count"]) for one in told["parts"]] == [("Homework", 2), ("Exams", 2)]
-    assert [(row["title"], row["score"], row["at"], row["how"]) for row in told["held"]] == [("Reflection", "8 / 10", "Gradescope", "held"), ("Homework 1: Limits", "19 / 20", "Gradescope", "held"), ("Midterm 1", "75 / 100", "Gradescope", "held")]
+    assert [(row["title"], row["score"], row["at"], row["how"]) for row in told["held"]] == [("Reflection", "8 / 10", "Gradescope", "held"), ("Limits, first set", "19 / 20", "Gradescope", "held"), ("Midterm 1", "75 / 100", "Gradescope", "held")]
     assert not any(row.get("outside") for one in told["parts"] for row in one["rows"])
     # A score with no part of its own, where the site keeps every part: it is a mark the site has, and is not asked about.
     three = [*kept_whole(), {"id": "23", "name": "Labs", "weight": 0, "assignments": [hw(87, "Lab 1", 9, points=10)]}]
@@ -243,7 +243,7 @@ def test_the_users_word_that_a_held_score_is_one_the_site_lacks_counts_it_and_ca
     line, told = stands(mine), detail(mine)
     assert line["estimate"] is True and line["score"] == "84.0" and line["outside"] == 1 and line["site_score"] == "99.0"  # 40 x 97.5% + 60 x (30 + 45 + 75) / 200
     assert line["unplaced"] == 0  # the two still held are not "in no part yet": nothing is asked about them
-    assert [row["title"] for row in told["parts"][1]["rows"] if row.get("outside")] == ["Midterm 1"] and [row["title"] for row in told["held"]] == ["Reflection", "Homework 1: Limits"]
+    assert [row["title"] for row in told["parts"][1]["rows"] if row.get("outside")] == ["Midterm 1"] and [row["title"] for row in told["held"]] == ["Reflection", "Limits, first set"]
     assert mine.place_score("canvas", "MATH 240", "gradescope:math240:midterm 1:nodate", "")["ok"] and "estimate" not in stands(mine)
 
 

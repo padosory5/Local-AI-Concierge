@@ -41,13 +41,15 @@ MONTH = r"(?:jan(?:uary)?|feb(?:ruary)?|mar(?:ch)?|apr(?:il)?|may|june?|july?|au
 WEEKDAY = r"(?:mon|tues?|wed(?:nes)?|thu(?:rs?)?|fri|sat(?:ur)?|sun)(?:day)?(?![a-z])\.?"
 DATE = re.compile(
     rf"(?i)(?:\b(?P<before>{WEEKDAY}),?\s+)?"
-    rf"(?:\b(?P<y0>20\d\d)-(?P<m0>\d\d)-(?P<d0>\d\d)\b|\b(?P<n1>{MONTH})\s*(?P<d1>\d{{1,2}})(?:st|nd|rd|th)?(?!\d)(?!\s*(?:[ap]\.?m\b|:\d))|"
+    # "Mon Oct, 19" is how some pages write it. Only after a weekday, which the day must then be: "due in October, 10 problems" has none.
+    rf"(?:\b(?P<y0>20\d\d)-(?P<m0>\d\d)-(?P<d0>\d\d)\b|\b(?P<n1>{MONTH})(?(before),?)\s*(?P<d1>\d{{1,2}})(?:st|nd|rd|th)?(?!\d)(?!\s*(?:[ap]\.?m\b|:\d))|"
     # "2 March" is no date where a day follows the month: "Exam 2 March 17" is the 17th.
     rf"\b(?P<d2>\d{{1,2}})(?:st|nd|rd|th)?\s+(?:of\s+)?(?P<n2>{MONTH})(?!\s+\d{{1,2}}(?!\d)(?!\s*(?:[ap]\.?m\b|:\d)))|"
     rf"(?<![\d/.])(?P<a>\d{{1,2}})/(?P<b>\d{{1,2}})(?:/(?P<y3>\d{{4}}|\d\d))?(?![\d/]))(?:,?\s+(?P<y1>20\d\d)\b)?(?:,?\s*\(?(?P<after>{WEEKDAY})\)?)?")
 TIME = re.compile(r"(?i)\b(?:(?P<h>\d{1,2})(?::(?P<m>\d\d))?\s*(?P<half>[ap])\.?m\b|(?P<h2>[01]?\d|2[0-3]):(?P<m2>[0-5]\d)\b|(?P<word>midnight|noon)\b)")
 
-WORK_WORDS = r"(?:homework|home work|hwk?|assignment|problem set|problem sheet|pset|proj(?:ect)?|lab(?: report| write-?up)?|essay|(?:\w+ )?paper|task|worksheet|reading response|response|discussion(?: post)?|report|proposal|milestone|draft|portfolio|write-?up|exercise|checkpoint)"
+# "HW3" and "PS3", written as one word, are how many courses write them.
+WORK_WORDS = r"(?:(?:homework|hwk?|lab|ps|pset|proj|project)\d{1,2}(?!\d)|homework|home work|hwk?|assignment|problem set|problem sheet|pset|proj(?:ect)?|lab(?: report| write-?up)?|essay|(?:\w+ )?paper|task|worksheet|reading response|response|discussion(?: post)?|report|proposal|milestone|draft|portfolio|write-?up|exercise|checkpoint)"
 WORK = re.compile(rf"(?i)\b{WORK_WORDS}(?:s\b|\b)")
 A_KIND = r"(?:\d{1,2}(?:st|nd|rd|th)|written|programming|coding|team|group|individual|final|weekly|online|take-home|midterm|reading|lab|class|extra credit|optional|first|second|third)"
 NAMED_WORK = rf"(?:{A_KIND} ){{0,2}}{WORK_WORDS}s?"
@@ -82,6 +84,14 @@ NOT_DUE = re.compile(r"(?i)\b(?:no|not|nothing|isn.t|never|without|was|were)\b(?
 SAT = re.compile(r"(?i)^\W*(?:(?:the|our|your) )?(?P<what>(?:in-class |take-home |final |first |second |third )?(?:mid-?term|final|exam(?:ination)?|quiz|test|prelim)(?: exam(?:ination)?)?(?:\s*#?\s*\d{1,2}|\s+[IVX]{1,3})?)(?![\w-])")
 # About an exam, or called final and no exam at all: a project, a talk, the week it is all in.
 NOT_SAT = re.compile(r"(?i)\b(?:reviews?|solutions?|practice|sample|mock|covers?|topics?|overview|prep|no|projects?|presentations?|posters?|papers?|reports?|essays?|drafts?|demos?|portfolios?|grades?|weeks?|stud(?:y|ies)|sessions?|make-?ups?|format|info(?:rmation)?|conflicts?|regrades?|returned|discuss(?:ion)?|begins?|period|drop|withdraw|posted|released|out|sign-?\s?ups?|last|request|accommodations?|regist(?:er|ration)|closes?|opens?|deadlines?|available|assigned|cancel(?:l?ed|s)?|postponed|moved|rescheduled|was|no longer|weights?|worth|percent)\b")
+# What sort of thing a row is, in a column of its own beside the one that names it: "Exam", then "Final Exam".
+ONLY_SORT = re.compile(r"(?i)^\W*(?:exam(?:ination)?|quiz|test|midterm|final)\W*$")
+ONLY_WORK = re.compile(rf"(?i)^\W*{WORK_WORDS}s?\W*$")
+# "Due Tue, Oct 6" in a cell of its own, and what is due in the ones beside it, with no heads over the columns to say so.
+CELL_DUE = re.compile(r"(?i)^\W*due\b")
+A_PIECE = re.compile(r"(?i)^\W*(?:part|phase|stage|step|milestone|checkpoint)\s*#?\d")
+# An exam with nothing in its name but which one it is: "Final", "Final Exam" and "The final examination" are one, sat on one day.
+WHICH_EXAM = {"exam", "examination", "midterm", "final", "the", "course"}
 HEAD_DUE = re.compile(r"(?i)^\W*(?:date\s+)?(?:due(?:\s+(?:dates?|by|on|today|in class|this week))?|deadlines?|(?:homework|hw|assignments?|work|problem sets?|labs?)\s+due)\W*$")
 HEAD_NAME = re.compile(r"(?i)^\W*(?:assignments?|homeworks?|hw|names?|titles?|what|work|items?|tasks?|deliverables?|problem sets?|psets?|labs?|projects?|essays?|exams?)\s*(?:#|no\.?|number)?\W*$")
 # A sentence ends at a stop before a capital, and not after "Jan." or "Fri.".
@@ -307,6 +317,19 @@ class _Page:
             return
         self._add(due[0] if due else sat, days[0], "due" if due else "on", words, line, links)
 
+    @staticmethod
+    def _called(row: list, due: int) -> tuple[str, list] | None:
+        """What a row's thing is called, in the cells beside its day: by the one that names it, before one that only says what sort it is.
+        "Project", then "Part 1 - Outline", is the project's part."""
+        beside = [(text, links) for nth, (text, links) in enumerate(row) if nth != due and text]
+        named = [one for one in beside if _named(one[0]) or SAT.match(one[0])]
+        whole = [one for one in named if not ONLY_SORT.match(one[0]) and not ONLY_WORK.match(one[0])]
+        piece = next((one for one in beside if A_PIECE.match(one[0])), None)
+        sort = next((one for one in named if ONLY_WORK.match(one[0])), None)
+        if piece and sort and whole in ([], [piece]):
+            return f"{sort[0].strip()} {piece[0]}", piece[1]
+        return (whole or named or [None])[0]
+
     def _table(self, rows: list) -> None:
         cells = [_cells(row) for row in rows]
         head = next((at for at, row in enumerate(cells[:3]) if any(HEAD_DUE.match(text) for text, _ in row)), None)
@@ -325,11 +348,13 @@ class _Page:
             handled = set()
             of_a_week = named_days or weekly or any(_hits(text) and (WEEKS.match(text) or (weeks and re.match(r"^\W*\d{1,2}\W*\(", text))) for text, _ in row) or \
                 any(_hits(text) and nth < len(cells[0]) and WEEKS.match(cells[0][nth][0]) for nth, (text, _) in enumerate(row))
-            if len(due_at) == 1 and due_at[0] < len(row):
-                text, links = row[due_at[0]]
-                handled.add(due_at[0])
+            own_due = [nth for nth, (text, _) in enumerate(row) if CELL_DUE.match(text) and _hits(text) and not _named(text)] if head is None and len(row) > 1 else []
+            due = due_at[0] if len(due_at) == 1 and due_at[0] < len(row) else own_due[0] if len(own_due) == 1 else None
+            if due is not None:
+                text, links = row[due]
+                handled.add(due)
                 if _hits(text):  # a column of due dates: the thing is named in another
-                    named = row[name_at] if name_at is not None and name_at < len(row) else next(((words, inside) for nth, (words, inside) in enumerate(row) if nth != due_at[0] and (_named(words) or SAT.match(words))), None)
+                    named = row[name_at] if name_at is not None and name_at < len(row) else self._called(row, due)
                     title = named[0].split("\n")[0].strip() if named else ""
                     if title and re.fullmatch(r"#?\d{1,2}", title):  # "3", under a column called Homework
                         title = f"{cells[head][name_at][0].strip(' #:').rstrip('s')} {title.strip('#')}"
@@ -349,6 +374,8 @@ class _Page:
                         else:
                             self.passed += 1
             row_dates = self._dates(line) if len(handled) < len(row) and not of_a_week else []
+            if any(SAT.match(text) and not ONLY_SORT.match(text) and not NOT_SAT.search(text) for text, _ in row):
+                handled |= {nth for nth, (text, _) in enumerate(row) if ONLY_SORT.match(text)}
             for nth, (text, links) in enumerate(row):
                 if nth not in handled:
                     # A line without a day of its own goes by its cell's, as in a page laid out like a calendar, and then by its row's.
@@ -479,9 +506,19 @@ def _kindred(title: str) -> tuple[str, str] | None:
     return found[0], " ".join([found[1], *pieces])
 
 
+def _which_exam(title: str) -> set | None:
+    words = set(_words(title))
+    return words - {"exam", "examination", "the", "course"} if words and words <= WHICH_EXAM else None
+
+
 def same(one: str, other: str, same_day: bool) -> bool:
     """Whether a thing a course's website names is one its course site lists: the same kind and number; or, on the same day, both the
-    course's weekly work with one number, whichever of its names each uses ("Homework 3", "Problem set 3")."""
+    course's weekly work with one number, whichever of its names each uses ("Homework 3", "Problem set 3"), or an exam one of them only
+    calls an exam ("Final" and "Final exam")."""
+    if same_day:
+        this, that = _which_exam(one), _which_exam(other)
+        if this is not None and that is not None:
+            return this <= that or that <= this
     mine, theirs = kindred(one), kindred(other)
     if not mine or not theirs or mine[1] != theirs[1]:
         return False

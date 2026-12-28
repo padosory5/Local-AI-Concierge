@@ -82,6 +82,8 @@ SHUT = {
     "a shared reading": ("perusall.com", "hypothes.is"),
     "where work is checked": ("turnitin.com", "crowdmark.com", "codio.com", "prairielearn.com", "prairielearn.org", "hackerrank.com"),
 }
+# Where code is run in the browser: always behind a sign-in, whatever its address says of the course.
+SHUT_HOSTS = {"where code is run": re.compile(r"(?i)^(?:[\w-]*jupyter[\w-]*|rstudio|posit|notebooks?|datahub)\.|^colab\.research\.google\.com$|(?:^|\.)(?:replit\.com|datacamp\.com|deepnote\.com)$")}
 SHUT_NAMES = re.compile(r"(?i)\b(?:mylab|mastering(?: \w+)?|webassign|cengage|mindtap|mcgraw|connect math|wileyplus|achieve|sapling|aleks|zybooks|piazza|ed discussion|iclicker|top ?hat|perusall|webwork)\b")
 # Not a course's website, whatever a link calls it: places people meet, watch, share files or look things up; and the places Noir reaches its own way.
 ELSEWHERE = ("youtube.com", "youtu.be", "vimeo.com", "zoom.us", "teams.microsoft.com", "webex.com", "meet.google.com", "docs.google.com", "drive.google.com", "forms.gle", "calendar.google.com", "calendly.com", "dropbox.com", "box.com", "sharepoint.com",
@@ -231,6 +233,12 @@ def _of_course(course: dict, base: str) -> list[dict]:
     return out
 
 
+def _is_home(url: str) -> bool:
+    """Whether an address is a page of a site, and not a sheet on it: a folder's, or one that names no file."""
+    last = urlsplit(url).path.rsplit("/", 1)[-1]
+    return not last or "." not in last or last.lower().startswith(("index.", "home.", "default."))
+
+
 HOW = {"home": "its home page in {place} leads there", "syllabus": "its syllabus leads there", "module": "its materials lead there", "page": "one of its pages leads there"}
 
 
@@ -249,7 +257,7 @@ def found(handed, place: str = "") -> dict:
         had = set()
         for link in links:
             host = urlsplit(link["url"]).netloc
-            what = next((what for what, ends in SHUT.items() if _is(host, ends)), "publisher homework" if link["where"] == "tool" and SHUT_NAMES.search(link["words"]) else "")
+            what = next((what for what, ends in SHUT.items() if _is(host, ends)), "") or next((what for what, names in SHUT_HOSTS.items() if names.search(host)), "") or ("publisher homework" if link["where"] == "tool" and SHUT_NAMES.search(link["words"]) else "")
             if what and host not in had:
                 had.add(host)
                 shut.append({"course": name, "host": host, "what": what})
@@ -268,9 +276,14 @@ def found(handed, place: str = "") -> dict:
             # The page to start from: one the course calls its website before one only its address names, and of those the shortest address.
             start = min(own, key=lambda link: (not OWN_WORDS.search(link["words"]), ["home", "syllabus", "module", "page"].index(link["where"]), len(link["url"]))) if own else None
             leading = {link["id"] for link in mine if link["leads"]}
+            if start is None:
+                # Its own page may be named nowhere but in its assignments ("Visit the course website for the writeup: ..."): of the addresses
+                # there that hold the course's code, the shortest that is a page and no file. Without one the user's yes read nothing.
+                pages = [link for link in mine if link["code"] and _is_home(link["url"])]
+                start = min(pages, key=lambda link: len(link["url"])) if pages else None
             if not start and not leading:
                 continue
-            how = HOW[start["where"]].format(place=place or "the course site") if start else f"{len(leading)} assignment{'s lead' if len(leading) != 1 else ' leads'} there"
+            how = HOW[start["where"]].format(place=place or "the course site") if start and start["where"] in HOW else f"{len(leading)} assignment{'s lead' if len(leading) != 1 else ' leads'} there"
             sites.append({"key": f"{''.join(name.lower().split())}@{host}", "course": name, "term": term["name"] if term else "", "host": host, "root": _common([_root(link["url"], code) for link in mine]),
                           "start": start["url"] if start else "", "how": how})
     return {"sites": sites[:MOST_SITES], "shut": shut[:MOST_SITES]}

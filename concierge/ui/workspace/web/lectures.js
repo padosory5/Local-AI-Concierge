@@ -241,7 +241,7 @@ window.noir.lectures = (() => {
       const fed = space && store.resourcesIn(space.id).some((one) => one.from && one.from.key === place.key);
       const total = all ? all.length : known(follow);
       const says = [`${count(total, "lecture", "lectures")} from ${place.name}${follow.partly ? ", only the ones you've watched: it won't list the whole folder" : ""}.`,
-        !total ? "" : fed ? "Noir uses them when it answers your questions and writes your drafts." : space ? "" : `${course.name} has no Space yet: with one, Noir uses them when it answers your questions and writes your drafts.`,
+        !total ? "" : fed ? "Noir uses them when it answers your questions and writes your drafts." : space || past ? "" : `${course.name} has no Space yet: with one, Noir uses them when it answers your questions and writes your drafts.`,
         follow.busy ? "Fetching their captions now." : !follow.checked ? "Not looked yet." : total ? "" : `Looked ${due.at(follow.checked, now)}: nothing has been recorded there this term.`].filter(Boolean).join(" ");
       const open = Boolean(whole[`${place.key}:${course.name}`]);
       const rows = (all || []).slice(0, open ? undefined : SHOWN).map((one) => el("div", "lec", el("span", "lec-when", dayWords(one.at, now)), el("span", "lec-what", one.name), el("span", "lec-long", one.minutes ? `${one.minutes} min` : ""),

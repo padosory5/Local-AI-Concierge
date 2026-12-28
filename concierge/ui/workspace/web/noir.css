@@ -1194,7 +1194,9 @@ select.input { cursor: pointer; }
 .page.coursework > .page-head h1 { font: 400 12px/1 var(--mono); letter-spacing: 0.1em; text-transform: uppercase; color: var(--text-2); }
 .cw-source { margin: 0; }
 .cw { grid-template-columns: 292px minmax(0, 1fr); gap: 0; align-items: stretch; min-height: calc(100vh - 170px); }
-.cw-list { align-content: start; padding: 0 20px 0 0; border-right: 1px solid var(--hair); }
+/* Its one column is told it may be narrower than what stands in it: left to itself a grid grows to its widest line that can't break,
+   and one long course name pushed every row over the line beside the list (27 December 2026). */
+.cw-list { grid-template-columns: minmax(0, 1fr); align-content: start; padding: 0 20px 0 0; border-right: 1px solid var(--hair); }
 .cw-filters { gap: 4px 16px; padding: 0 0 4px 8px; }
 .cw-filters .cw-chip { height: auto; padding: 5px 0; border-radius: 0; box-shadow: none; font: 400 11.5px/1 var(--mono); letter-spacing: 0.07em; text-transform: uppercase; color: var(--text-3); }
 .cw-filters .cw-chip:hover { color: var(--text); }
@@ -1394,9 +1396,9 @@ select.input { cursor: pointer; }
   .cw-work-part { display: none; }
 }
 
-/* Which term is listed (23 December 2026): this one by default, a past one by its name. It sits at the end of the
-   filters' row, and is there only when a place lists courses of a term that is over. */
-.cw-term { display: inline-flex; align-items: center; gap: 5px; margin-left: auto; padding: 4px 9px; border: 0; border-radius: 999px; background: none; box-shadow: inset 0 0 0 1px var(--border); color: var(--text-2); font: 400 11.5px/1 var(--mono); letter-spacing: 0.04em; }
+/* Which term is listed (23 December 2026): this one by default, a past one by its name. It is the list's first line, and is
+   there only when a place lists courses of a term that is over. */
+.cw-term { display: inline-flex; justify-self: start; align-items: center; gap: 5px; margin: 0 0 10px 8px; padding: 4px 9px; border: 0; border-radius: 999px; background: none; box-shadow: inset 0 0 0 1px var(--border); color: var(--text-2); font: 400 11.5px/1 var(--mono); letter-spacing: 0.04em; }
 .cw-term:hover { color: var(--white); box-shadow: inset 0 0 0 1px var(--border-strong, rgba(255, 255, 255, 0.18)); }
 .cw-term svg { opacity: 0.7; }
 /* Whose number a grade is, where it is not the course site's own running total: Noir's sum, or a final grade. */
@@ -1442,19 +1444,21 @@ button.stand-row.go:hover .stand-course { color: var(--white); }
 .cw-term-head { display: flex; align-items: baseline; gap: 8px; margin: 22px 8px 0; padding-bottom: 6px; border-bottom: 1px solid var(--hair); color: var(--text-3); font: 400 11px/1 var(--mono); letter-spacing: 0.07em; text-transform: uppercase; }
 .cw-term-note { color: var(--text-3); opacity: 0.8; text-transform: none; letter-spacing: 0.02em; }
 .cw-course-head { margin: 14px 0 0; padding: 0 8px 0 2px; }
-.cw-course-head .cw-course-row { margin: 0; align-items: center; }
+/* A long name takes a second line before it is cut, and what a grade is said to be goes under the name where both can't stand on one line. */
+.cw-course-head .cw-course-row { flex-wrap: wrap; gap: 0 10px; margin: 0; align-items: center; }
+.cw-course-head .cw-grade { margin-left: auto; }
 .cw-fold { display: inline-flex; align-items: center; gap: 6px; min-width: 0; padding: 4px 6px 4px 2px; border: 0; border-radius: 6px; background: none; color: inherit; text-align: left; cursor: pointer; }
 .cw-fold:hover { background: var(--hair); }
 .cw-fold.none { padding-left: 20px; cursor: default; }
 .cw-fold.none:hover { background: none; }
 .cw-fold > svg { flex: none; opacity: 0.6; }
-.cw-course-fold { flex: 1 1 auto; }
-.cw-course-fold .cw-course { min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.cw-course-fold { flex: 1 1 80px; }  /* as narrow as a short name: "Noir's estimate" still stands beside one */
+.cw-course-fold .cw-course { display: -webkit-box; min-width: 0; overflow: hidden; overflow-wrap: anywhere; -webkit-box-orient: vertical; -webkit-line-clamp: 2; }
 .cw-course-line { display: flex; align-items: baseline; justify-content: space-between; gap: 10px; margin: 0 0 0 20px; }
 .cw-course-says { min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; color: var(--text-3); font-size: 12px; }
 .cw-course-says.need { color: var(--attention); }
 .cw-course-line .cw-about { flex: none; font-size: 12px; }
-.cw-course-body { display: grid; gap: 1px; margin: 4px 0 2px 10px; padding-left: 8px; border-left: 1px solid var(--hair); }
+.cw-course-body { display: grid; grid-template-columns: minmax(0, 1fr); gap: 1px; margin: 4px 0 2px 10px; padding-left: 8px; border-left: 1px solid var(--hair); }
 .cw-group { width: 100%; margin-top: 4px; padding: 5px 6px 5px 2px; color: var(--text-3); font: 400 11px/1 var(--mono); letter-spacing: 0.06em; text-transform: uppercase; }
 .cw-group.todo { color: var(--text-2); }
 .cw-group-n::before { content: "\B7\A0"; }  /* "Midterm 1 · 1": without it, a part's own number and how many are under it read as one */
@@ -1464,6 +1468,10 @@ button.stand-row.go:hover .stand-course { color: var(--white); }
 .cw-when.need { color: var(--attention); }
 .cw-new { flex: none; padding: 1px 6px; border-radius: 999px; box-shadow: inset 0 0 0 1px var(--border); color: var(--text); font: 400 10px/1.4 var(--mono); letter-spacing: 0.05em; text-transform: uppercase; }
 .cw-name > .cw-made { flex: none; }
+.cw-hidden { justify-content: flex-start; margin-top: 18px; }
+.cw-away { display: flex; align-items: baseline; justify-content: space-between; gap: 10px; padding: 3px 0 3px 20px; }
+.cw-away .cw-course { min-width: 0; overflow-wrap: anywhere; color: var(--text-2); font-weight: 400; }
+.cw-away .cw-about { flex: none; }
 .cw-schemes { margin: 0 0 10px; padding: 10px 12px; border-radius: 8px; background: var(--raised); color: var(--text); font-size: 13px; line-height: 1.5; }
 .cw-score-row.dropped .cw-score-what, .cw-score-row.dropped .cw-score-n { color: var(--text-3); }
 .cw-score-dropped { color: var(--text-3); font: 400 10.5px/1 var(--mono); letter-spacing: 0.05em; text-transform: uppercase; }

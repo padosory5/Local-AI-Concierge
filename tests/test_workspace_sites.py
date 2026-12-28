@@ -60,6 +60,10 @@ def played(tmp_path_factory):
     moved.read_sites(True)  # the same day, so that what is new and what moved are new by the page's clock
     keep("moved", moved)
     keep("signin", agreed(root / "d", web(**{f"https://{MATH}/": Reply(401, "")}), *COURSES))
+    waits = home(root / "g", web(), *COURSES)
+    waits._sites_soon = lambda asked=False, only="": None  # two sites were agreed to, and the first is still being read
+    waits.sites_agree([KEYS["MATH 240"]], list(KEYS.values()))
+    keep("waits", waits)
     keep("gone", agreed(root / "e", web(**{f"https://{MATH}/": Reply(301, "", {"Location": "https://new.college.example/"})}), *COURSES))
     dropped = agreed(root / "f", web(), *COURSES)
     dropped.sites_dates(KEYS["MATH 240"])
@@ -106,6 +110,7 @@ def test_an_answer_of_not_now_is_kept_and_the_way_back_is_on_the_courses_page(pl
 
 def test_a_course_with_no_known_website_can_be_told_one(played):
     assert len(played["bare"]) == 1
+    assert played["ended"] == {"asked": 0, "title": "College Writing"}  # nor is an address asked for of a course that is over
     assert played["added"]["call"] == ["add", {"course": "ENGL 110", "link": "essays.college.example"}] and played["added"]["closed"] is False and "isn't a web address" in played["added"]["toast"]
 
 
@@ -160,6 +165,7 @@ def test_what_is_new_there_and_what_moved_are_home_news(played):
 
 def test_how_a_site_that_isnt_read_stands_is_said_with_the_way_on(played):
     assert played["signin"]["sites"][0].startswith(f"{MATH}It wants a sign-in of its own, so Noir leaves it to you.") and played["signin"]["need"][0] == 1
+    assert played["waits"]["sites"][0].startswith(f"{MATH}waiting its turn to be read") and played["waits"]["need"][0] == 0  # it said nothing at all
     assert "It now leads to new.college.example" in played["gone"]["sites"][0] and played["follow"] == [["follow", {"key": KEYS["MATH 240"]}]]
     assert "its dates aren't on your lists" in played["dropped"]["sites"][0] and played["again"] == [["again", {"key": KEYS["MATH 240"]}]] and played["dropped"]["need"][0] == 0
 

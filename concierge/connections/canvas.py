@@ -30,7 +30,7 @@ from urllib.parse import urlsplit
 from . import canvas_whole
 from .canvas_whole import BROWSER
 from .shape import (ADDRESS, DONE, EXCUSED, FIRST_YEAR, HANDED_IN, LAST_YEAR, MAX_TITLE, MISSING, NOT_HANDED_IN, NOTHING, SECRET, Connection, ConnectionProblem, Consent, Gives, Reach,
-                    Setting, Way, item, standing_lines)
+                    Setting, Way, item, own_name, standing_lines)
 
 KEY = "canvas"
 TOKEN = "token"
@@ -212,7 +212,7 @@ def _course_rows(get, base: str, token: str, totals: bool = False) -> list:
 
 def _named(rows: list) -> dict:
     """Each course by the short name Canvas shows for it."""
-    return {str(row.get("id")): str(row.get("course_code") or row.get("name") or "") for row in rows}
+    return {str(row.get("id")): own_name(str(row.get("course_code") or row.get("name") or "")) for row in rows}
 
 
 def _courses(get, base: str, token: str) -> dict:
@@ -570,7 +570,7 @@ def course(way: str, name: str, reach: Reach, same=None, fits=None) -> dict:
 def wants(way: str, reach: Reach) -> list[dict]:
     """The files to ask the helper for after a reading: those the instructions of work still to hand in link to."""
     handed, got = reach.handed or (None, {})
-    return canvas_whole.wanted_files(handed, reach.now, got) if way in WHOLE else []
+    return canvas_whole.wanted_files(handed, reach.now, got, reach.apart) if way in WHOLE else []
 
 
 def same(ident: str) -> str:

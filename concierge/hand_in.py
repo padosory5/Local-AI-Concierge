@@ -104,6 +104,8 @@ HELD = re.compile("\ue000(\\d+)\ue001")  # where a formula stood, while the word
 STARTS_AT = re.compile("\ue002(\\d+)\ue002")  # the number a list of a draft starts at, where that is not 1
 # Two stars are bold at the edge of a word and a power inside one ("x**2 + y**2"): taken for bold, the powers were gone from what was handed in.
 BOLD = re.compile(r"(?<![A-Za-z0-9_*])\*\*(?=\S)([^*\n]+?)(?:(?<=[:.!?])\*\*(?!\*)|(?<=\S)\*\*(?![A-Za-z0-9_*]))")
+# One star each side of a word or more is slanted; between spaces or figures it is a product, and in a formula the formula's.
+SLANTED = re.compile(r"(?<![\w*^$\\])\*(?=[^\s*$])([^*\n$]+?)(?<=[^\s*$^])\*(?![\w*$])")
 CODE = re.compile(r"`([^`\n]+)`")
 THREE_STARS = re.compile(r"(?<![\w*])\*\*\*(?=\S)([^*\n]+?)(?<=\S)\*\*\*(?![\w*])")  # bold and slanted both: bold is what is kept of it
 
@@ -160,7 +162,7 @@ def _line(text: str, held: list, maths: str) -> str:
     """One line's words as markup: everything escaped, then what a draft marks (**bold**, `code`) and its formulas."""
     code: list[str] = []  # held apart while the words around it are marked: two stars in code are code's
     said = CODE.sub(lambda hit: f"\ue003{code.append(hit.group(1)) or len(code) - 1}\ue003", html.escape(text, quote=False))
-    said = re.sub("\ue003(\\d+)\ue003", lambda hit: f"<code>{code[int(hit.group(1))]}</code>", BOLD.sub(r"<strong>\1</strong>", THREE_STARS.sub(r"**\1**", said)))
+    said = re.sub("\ue003(\\d+)\ue003", lambda hit: f"<code>{code[int(hit.group(1))]}</code>", SLANTED.sub(r"<em>\1</em>", BOLD.sub(r"<strong>\1</strong>", THREE_STARS.sub(r"**\1**", said))))
 
     def formula(hit) -> str:
         body, block = held[int(hit.group(1))]
@@ -249,7 +251,7 @@ def as_text(pieces: list[dict]) -> str:
     def plain(text: str) -> str:
         code: list[str] = []  # held apart, so that bold words with code among them lose their stars, and the code keeps its own
         said = re.sub(r"```.*?(?:```|\Z)|`[^`\n]+`", lambda hit: f"\ue003{code.append(hit.group(0)) or len(code) - 1}\ue003", re.sub("[\ue000-\ue003]", "", text), flags=re.S)
-        return re.sub("\ue003(\\d+)\ue003", lambda hit: code[int(hit.group(1))], BOLD.sub(r"\1", THREE_STARS.sub(r"**\1**", said)).replace("\\$", "$"))
+        return re.sub("\ue003(\\d+)\ue003", lambda hit: code[int(hit.group(1))], SLANTED.sub(r"\1", BOLD.sub(r"\1", THREE_STARS.sub(r"**\1**", said))).replace("\\$", "$"))
 
     return "\n\n".join((f"{one['head']}\n" if one["head"] else "") + plain(one["text"]) for one in pieces)
 

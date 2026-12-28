@@ -57,7 +57,7 @@ window.noir.due = (() => {
 
   // Settled by the place's own word, or by the user's tick in Noir.
   const settled = (item) => SETTLED.includes(item.state) || Boolean(item.ticked);
-  const owed = (item) => OWED.includes(item.state) && !item.ticked;
+  const owed = (item) => OWED.includes(item.state) && !item.ticked && !item.optional;  // what its course calls optional is never owed
   // A calendar event, by the app's side's word for what sort of thing it is; by its kind, for a listing that says none.
   const isEvent = (item) => (item.sort ? item.sort === "event" : item.kind === "event");
   const isExam = (item) => item.sort === "exam";
@@ -120,7 +120,7 @@ window.noir.due = (() => {
     // To do: what is overdue, and what comes up in the next seven days to hand in and is not settled.
     const coming = [...out.today, ...out.week].filter((item) => !passed(item, now));
     // Not what the list itself calls "Other": counted here, Home said one more to hand in than the Assignments page showed.
-    out.toHand = coming.filter((item) => !isEvent(item) && !isSat(item) && !isOther(item) && !settled(item)).length;
+    out.toHand = coming.filter((item) => !isEvent(item) && !isSat(item) && !isOther(item) && !item.optional && !settled(item)).length;
     out.others = coming.filter((item) => isOther(item) && !isEvent(item) && !settled(item)).length;
     out.exams = coming.filter((item) => isExam(item) && !settled(item)).length;  // an exam to sit is nothing to hand in, and is still to come
     out.quizzes = coming.filter((item) => isQuiz(item) && !settled(item)).length;
@@ -273,6 +273,7 @@ window.noir.due = (() => {
     // Where it stands, in the place's own word, and whether it needs the user: only what
     // was to be handed in and wasn't, after its time, does.
     if (item.ticked && !SETTLED.includes(item.state)) return { words: "Done", key: "ok" };  // ticked in Noir
+    if (item.optional && !settled(item)) return { words: "Optional", key: "" };
     if (!WORDS[item.state]) return null;
     return { words: WORDS[item.state], key: settled(item) ? "ok" : passed(item, now) ? "need" : "" };
   }

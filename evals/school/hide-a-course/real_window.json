@@ -1,0 +1,750 @@
+{
+ "pictures": {
+  "1-its-own-page.png": {
+   "drawn by the window": true,
+   "size": [
+    1800,
+    1125
+   ],
+   "share in the page's own colours": 0.91,
+   "kept": true
+  },
+  "2-the-question.png": {
+   "drawn by the window": true,
+   "size": [
+    1800,
+    1125
+   ],
+   "share in the page's own colours": 0.06,
+   "kept": true
+  },
+  "3-hidden.png": {
+   "drawn by the window": true,
+   "size": [
+    1800,
+    1125
+   ],
+   "share in the page's own colours": 0.92,
+   "kept": true
+  },
+  "4-home.png": {
+   "drawn by the window": true,
+   "size": [
+    1800,
+    1125
+   ],
+   "share in the page's own colours": 0.9,
+   "kept": true
+  },
+  "5-the-hidden-ones.png": {
+   "drawn by the window": true,
+   "size": [
+    1800,
+    1125
+   ],
+   "share in the page's own colours": 0.93,
+   "kept": true
+  },
+  "6-an-old-quarter.png": {
+   "drawn by the window": true,
+   "size": [
+    1800,
+    1125
+   ],
+   "share in the page's own colours": 0.92,
+   "kept": true
+  }
+ },
+ "checks": {
+  "The noticeboard stands on Home among the courses": {
+   "holds": true,
+   "seen": [
+    [
+     "Homework 1",
+     "Meet your adviser",
+     "Syllabus questions",
+     "Fill in the careers survey",
+     "Reading response 1"
+    ],
+    [
+     "ELEC 110",
+     "Geography Noticeboard",
+     "PHIL 101"
+    ]
+   ]
+  },
+  "Its own page has the one press": {
+   "holds": true,
+   "seen": [
+    "Open in Canvas",
+    "Hide this course",
+    "Say what it allows",
+    "Set the shares",
+    "Add its address",
+    "Tue 29 Dec Meet your adviser Reminders",
+    "Thu 31 Dec Fill in the careers survey Reminders"
+   ]
+  },
+  "With work still to do in it, that is said first": {
+   "holds": true,
+   "seen": "Hide Geography Noticeboard? 2 things to do in it leave Home too, and Noir won't tell you of new ones. Nothing changes where the course is listed, and you can show it again. Cancel Hide it"
+  },
+  "It is off the list, with one line at the end that holds it": {
+   "holds": true,
+   "seen": [
+    [
+     [
+      "ELEC 110",
+      "91.0% A-",
+      "1 overdue · 2 to do"
+     ],
+     [
+      "PHIL 101",
+      "91.0% A-",
+      "1 to do · next Fri 23:59"
+     ]
+    ],
+    [
+     "HIDDEN 1"
+    ]
+   ]
+  },
+  "And it says where it went": {
+   "holds": true,
+   "seen": "Geography Noticeboard is hidden. It's at the end of the list, under Hidden."
+  },
+  "Home has nothing of it, and all of the rest": {
+   "holds": true,
+   "seen": {
+    "say": "1 thing is overdue. This week: 2 to hand in, 1 overdue.",
+    "week": "Syllabus questions is due on Wednesday at 23:59, and Reading response 1 on Friday at 23:59. Homework 1 is overdue.",
+    "rows": [
+     "Homework 1",
+     "Syllabus questions",
+     "Reading response 1"
+    ],
+    "stands": [
+     "ELEC 110",
+     "PHIL 101"
+    ]
+   }
+  },
+  "Opened, it is there with its way back, inside the column": {
+   "holds": true,
+   "seen": [
+    [
+     "Geography Noticeboard Show again"
+    ],
+    []
+   ]
+  },
+  "One press shows it again": {
+   "holds": true,
+   "seen": [
+    [
+     "ELEC 110",
+     "91.0% A-",
+     "1 overdue · 2 to do"
+    ],
+    [
+     "Geography Noticeboard",
+     "71.0%",
+     "2 to do · next Tue 23:59"
+    ],
+    [
+     "PHIL 101",
+     "91.0% A-",
+     "1 to do · next Fri 23:59"
+    ]
+   ]
+  },
+  "One of an old quarter goes with one press, and stays under that quarter": {
+   "holds": true,
+   "seen": [
+    [
+     [
+      "BIO 201 C",
+      "88.4%",
+      "Final grade"
+     ],
+     [
+      "THEA 130 G and H",
+      "79.6% 3.1",
+      "Final grade"
+     ],
+     [
+      "URBS 205",
+      "93.1%",
+      "Final grade"
+     ]
+    ],
+    [
+     "HIDDEN 1"
+    ]
+   ]
+  },
+  "What is kept is its name and its quarter": {
+   "holds": true,
+   "seen": [
+    {
+     "course": "Careers Noticeboard for Geographers and Planners",
+     "terms": [
+      "2024-spring"
+     ],
+     "when": "2026-12-28T04:06:02Z"
+    }
+   ]
+  },
+  "Nothing runs over at a smaller size, no error on the page, and nothing opened": {
+   "holds": true,
+   "seen": []
+  }
+ },
+ "seen": {
+  "home before": {
+   "term": "",
+   "termAt": null,
+   "chips": [],
+   "courses": [],
+   "over": [],
+   "cut": [],
+   "beside": [],
+   "title": "",
+   "hidden": [],
+   "away": [],
+   "toast": "",
+   "dialog": "",
+   "home": {
+    "say": "1 thing is overdue. This week: 3 to hand in, 1 overdue.",
+    "week": "Meet your adviser is due on Tuesday at 23:59, Syllabus questions on Wednesday at 23:59, and Reading response 1 on Friday at 23:59. Homework 1 is overdue.",
+    "rows": [
+     "Homework 1",
+     "Meet your adviser",
+     "Syllabus questions",
+     "Fill in the careers survey",
+     "Reading response 1"
+    ],
+    "stands": [
+     "ELEC 110",
+     "Geography Noticeboard",
+     "PHIL 101"
+    ]
+   },
+   "detail": [],
+   "heads": [],
+   "acts": [],
+   "errors": [],
+   "wide": false,
+   "size": [
+    1426,
+    863
+   ]
+  },
+  "its own page": {
+   "term": "Winter 2027",
+   "termAt": [
+    8,
+    0
+   ],
+   "chips": [
+    "ALL",
+    "TO HAND IN",
+    "EXAMS",
+    "GRADES"
+   ],
+   "courses": [
+    [
+     "ELEC 110",
+     "91.0% A-",
+     "1 overdue · 2 to do"
+    ],
+    [
+     "Geography Noticeboard",
+     "71.0%",
+     "2 to do · next Tue 23:59"
+    ],
+    [
+     "PHIL 101",
+     "91.0% A-",
+     "1 to do · next Fri 23:59"
+    ]
+   ],
+   "over": [],
+   "cut": [],
+   "beside": [
+    true,
+    true,
+    true
+   ],
+   "title": "Geography Noticeboard",
+   "hidden": [],
+   "away": [],
+   "toast": "",
+   "dialog": "",
+   "home": {
+    "say": "",
+    "week": "",
+    "rows": [],
+    "stands": []
+   },
+   "detail": [
+    "Noir hasn't read a syllabus for this course.",
+    "If your instructor told you something, say it here.",
+    "Noir found no list of this course's parts with their shares. Canvas's own total stands.",
+    "Canvas counts points here, not weighted parts.",
+    "Canvas has no syllabus for this course that Noir could find: not on its syllabus page, its other pages or its materials.",
+    "Does it have a website of its own? Add its address",
+    "Its work is handed in: 2 pieces at Canvas.",
+    "As Canvas shows it, read 20:05."
+   ],
+   "heads": [
+    "AI IN THIS COURSE",
+    "HOW THE GRADE IS MADE UP",
+    "SYLLABUS",
+    "WHAT THIS COURSE USES",
+    "ALL ITS WORK"
+   ],
+   "acts": [
+    "Open in Canvas",
+    "Hide this course",
+    "Say what it allows",
+    "Set the shares",
+    "Add its address",
+    "Tue 29 Dec Meet your adviser Reminders",
+    "Thu 31 Dec Fill in the careers survey Reminders"
+   ],
+   "errors": [],
+   "wide": false,
+   "size": [
+    1426,
+    863
+   ]
+  },
+  "the question": {
+   "term": "Winter 2027",
+   "termAt": [
+    8,
+    0
+   ],
+   "chips": [
+    "ALL",
+    "TO HAND IN",
+    "EXAMS",
+    "GRADES"
+   ],
+   "courses": [
+    [
+     "ELEC 110",
+     "91.0% A-",
+     "1 overdue · 2 to do"
+    ],
+    [
+     "Geography Noticeboard",
+     "71.0%",
+     "2 to do · next Tue 23:59"
+    ],
+    [
+     "PHIL 101",
+     "91.0% A-",
+     "1 to do · next Fri 23:59"
+    ]
+   ],
+   "over": [],
+   "cut": [],
+   "beside": [
+    true,
+    true,
+    true
+   ],
+   "title": "Geography Noticeboard",
+   "hidden": [],
+   "away": [],
+   "toast": "",
+   "dialog": "Hide Geography Noticeboard? 2 things to do in it leave Home too, and Noir won't tell you of new ones. Nothing changes where the course is listed, and you can show it again. Cancel Hide it",
+   "home": {
+    "say": "",
+    "week": "",
+    "rows": [],
+    "stands": []
+   },
+   "detail": [
+    "Noir hasn't read a syllabus for this course.",
+    "If your instructor told you something, say it here.",
+    "Noir found no list of this course's parts with their shares. Canvas's own total stands.",
+    "Canvas counts points here, not weighted parts.",
+    "Canvas has no syllabus for this course that Noir could find: not on its syllabus page, its other pages or its materials.",
+    "Does it have a website of its own? Add its address",
+    "Its work is handed in: 2 pieces at Canvas.",
+    "As Canvas shows it, read 20:05."
+   ],
+   "heads": [
+    "AI IN THIS COURSE",
+    "HOW THE GRADE IS MADE UP",
+    "SYLLABUS",
+    "WHAT THIS COURSE USES",
+    "ALL ITS WORK"
+   ],
+   "acts": [
+    "Open in Canvas",
+    "Hide this course",
+    "Say what it allows",
+    "Set the shares",
+    "Add its address",
+    "Tue 29 Dec Meet your adviser Reminders",
+    "Thu 31 Dec Fill in the careers survey Reminders"
+   ],
+   "errors": [],
+   "wide": false,
+   "size": [
+    1426,
+    863
+   ]
+  },
+  "hidden": {
+   "term": "Winter 2027",
+   "termAt": [
+    8,
+    0
+   ],
+   "chips": [
+    "ALL",
+    "TO HAND IN",
+    "EXAMS",
+    "GRADES"
+   ],
+   "courses": [
+    [
+     "ELEC 110",
+     "91.0% A-",
+     "1 overdue · 2 to do"
+    ],
+    [
+     "PHIL 101",
+     "91.0% A-",
+     "1 to do · next Fri 23:59"
+    ]
+   ],
+   "over": [],
+   "cut": [],
+   "beside": [
+    true,
+    true
+   ],
+   "title": "Homework 1",
+   "hidden": [
+    "HIDDEN 1"
+   ],
+   "away": [],
+   "toast": "Geography Noticeboard is hidden. It's at the end of the list, under Hidden.",
+   "dialog": "",
+   "home": {
+    "say": "",
+    "week": "",
+    "rows": [],
+    "stands": []
+   },
+   "detail": [
+    "Under Homework in Canvas.",
+    "ELEC 110 has no Space yet. A Space keeps this assignment's instructions and the questions you ask about it, and says which agent may read what."
+   ],
+   "heads": [],
+   "acts": [
+    "Homework",
+    "Open in Canvas",
+    "Start on it",
+    "Ignore",
+    "Make a Space for it"
+   ],
+   "errors": [],
+   "wide": false,
+   "size": [
+    1426,
+    863
+   ]
+  },
+  "home after": {
+   "term": "",
+   "termAt": null,
+   "chips": [],
+   "courses": [],
+   "over": [],
+   "cut": [],
+   "beside": [],
+   "title": "",
+   "hidden": [],
+   "away": [],
+   "toast": "Geography Noticeboard is hidden. It's at the end of the list, under Hidden.",
+   "dialog": "",
+   "home": {
+    "say": "1 thing is overdue. This week: 2 to hand in, 1 overdue.",
+    "week": "Syllabus questions is due on Wednesday at 23:59, and Reading response 1 on Friday at 23:59. Homework 1 is overdue.",
+    "rows": [
+     "Homework 1",
+     "Syllabus questions",
+     "Reading response 1"
+    ],
+    "stands": [
+     "ELEC 110",
+     "PHIL 101"
+    ]
+   },
+   "detail": [],
+   "heads": [],
+   "acts": [],
+   "errors": [],
+   "wide": false,
+   "size": [
+    1426,
+    863
+   ]
+  },
+  "the hidden ones": {
+   "term": "Winter 2027",
+   "termAt": [
+    8,
+    0
+   ],
+   "chips": [
+    "ALL",
+    "TO HAND IN",
+    "EXAMS",
+    "GRADES"
+   ],
+   "courses": [
+    [
+     "ELEC 110",
+     "91.0% A-",
+     "1 overdue · 2 to do"
+    ],
+    [
+     "PHIL 101",
+     "91.0% A-",
+     "1 to do · next Fri 23:59"
+    ]
+   ],
+   "over": [],
+   "cut": [],
+   "beside": [
+    true,
+    true
+   ],
+   "title": "Homework 1",
+   "hidden": [
+    "HIDDEN 1"
+   ],
+   "away": [
+    "Geography Noticeboard Show again"
+   ],
+   "toast": "Geography Noticeboard is hidden. It's at the end of the list, under Hidden.",
+   "dialog": "",
+   "home": {
+    "say": "",
+    "week": "",
+    "rows": [],
+    "stands": []
+   },
+   "detail": [
+    "Under Homework in Canvas.",
+    "ELEC 110 has no Space yet. A Space keeps this assignment's instructions and the questions you ask about it, and says which agent may read what."
+   ],
+   "heads": [],
+   "acts": [
+    "Homework",
+    "Open in Canvas",
+    "Start on it",
+    "Ignore",
+    "Make a Space for it"
+   ],
+   "errors": [],
+   "wide": false,
+   "size": [
+    1426,
+    863
+   ]
+  },
+  "shown again": {
+   "term": "Winter 2027",
+   "termAt": [
+    8,
+    0
+   ],
+   "chips": [
+    "ALL",
+    "TO HAND IN",
+    "EXAMS",
+    "GRADES"
+   ],
+   "courses": [
+    [
+     "ELEC 110",
+     "91.0% A-",
+     "1 overdue · 2 to do"
+    ],
+    [
+     "Geography Noticeboard",
+     "71.0%",
+     "2 to do · next Tue 23:59"
+    ],
+    [
+     "PHIL 101",
+     "91.0% A-",
+     "1 to do · next Fri 23:59"
+    ]
+   ],
+   "over": [],
+   "cut": [],
+   "beside": [
+    true,
+    true,
+    true
+   ],
+   "title": "Homework 1",
+   "hidden": [],
+   "away": [],
+   "toast": "Geography Noticeboard is hidden. It's at the end of the list, under Hidden.",
+   "dialog": "",
+   "home": {
+    "say": "",
+    "week": "",
+    "rows": [],
+    "stands": []
+   },
+   "detail": [
+    "Under Homework in Canvas.",
+    "ELEC 110 has no Space yet. A Space keeps this assignment's instructions and the questions you ask about it, and says which agent may read what."
+   ],
+   "heads": [],
+   "acts": [
+    "Homework",
+    "Open in Canvas",
+    "Start on it",
+    "Ignore",
+    "Make a Space for it"
+   ],
+   "errors": [],
+   "wide": false,
+   "size": [
+    1426,
+    863
+   ]
+  },
+  "an old quarter": {
+   "term": "Spring 2024",
+   "termAt": [
+    8,
+    0
+   ],
+   "chips": [],
+   "courses": [
+    [
+     "BIO 201 C",
+     "88.4%",
+     "Final grade"
+    ],
+    [
+     "THEA 130 G and H",
+     "79.6% 3.1",
+     "Final grade"
+    ],
+    [
+     "URBS 205",
+     "93.1%",
+     "Final grade"
+    ]
+   ],
+   "over": [],
+   "cut": [],
+   "beside": [
+    true,
+    true,
+    true
+   ],
+   "title": "",
+   "hidden": [
+    "HIDDEN 1"
+   ],
+   "away": [
+    "Careers Noticeboard for Geographers and Planners Show again"
+   ],
+   "toast": "Careers Noticeboard for Geographers and Planners is hidden. It's at the end of the list, under Hidden.",
+   "dialog": "",
+   "home": {
+    "say": "",
+    "week": "",
+    "rows": [],
+    "stands": []
+   },
+   "detail": [
+    "Spring 2024 is over. Noir keeps your grade in each of its courses, and not their work."
+   ],
+   "heads": [],
+   "acts": [],
+   "errors": [],
+   "wide": false,
+   "size": [
+    1426,
+    863
+   ]
+  },
+  "smaller": {
+   "term": "Spring 2024",
+   "termAt": [
+    8,
+    0
+   ],
+   "chips": [],
+   "courses": [
+    [
+     "BIO 201 C",
+     "88.4%",
+     "Final grade"
+    ],
+    [
+     "THEA 130 G and H",
+     "79.6% 3.1",
+     "Final grade"
+    ],
+    [
+     "URBS 205",
+     "93.1%",
+     "Final grade"
+    ]
+   ],
+   "over": [],
+   "cut": [],
+   "beside": [
+    true,
+    true,
+    true
+   ],
+   "title": "",
+   "hidden": [
+    "HIDDEN 1"
+   ],
+   "away": [
+    "Careers Noticeboard for Geographers and Planners Show again"
+   ],
+   "toast": "Careers Noticeboard for Geographers and Planners is hidden. It's at the end of the list, under Hidden.",
+   "dialog": "",
+   "home": {
+    "say": "",
+    "week": "",
+    "rows": [],
+    "stands": []
+   },
+   "detail": [
+    "Spring 2024 is over. Noir keeps your grade in each of its courses, and not their work."
+   ],
+   "heads": [],
+   "acts": [],
+   "errors": [],
+   "wide": false,
+   "size": [
+    886,
+    663
+   ]
+  }
+ },
+ "asked of the made-up plan": 0,
+ "at": "2026-12-28T04:06:05Z"
+}

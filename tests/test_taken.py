@@ -227,7 +227,7 @@ def work(ident, name, group, days=2, quiz=False, **more):
 
 
 THINGS = (work(1, "Tut 12 Pretest", "Imported Assignments", quiz=True), work(2, "Tut 11 Pretest", "Imported Assignments", quiz=True), work(3, "Section quiz 2", "Quizzes", quiz=True), work(4, "Reading quiz 8", "Quizzes", quiz=True),
-          work(5, "Midterm 2", "Exams"), work(6, "Problem set 4", "Homework", quiz=True), work(7, "Lab report 3", "Labs"), work(8, "Warm-up 5", "Imported Assignments", quiz=True))
+          work(5, "Midterm 2", "Exams"), work(6, "Problem set 4", "Homework", quiz=True), work(7, "Lab report 3", "Labs", description="<p>Hand in one PDF with your graph.</p>"), work(8, "Warm-up 5", "Imported Assignments", quiz=True))
 
 
 def course(syllabus=SYLLABUS, things=THINGS, **more):

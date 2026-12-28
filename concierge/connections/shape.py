@@ -180,6 +180,7 @@ class Reach:
     held: dict = field(default_factory=dict)  # in memory only, while the app runs: a pass that runs out within the hour
     keep: Callable = lambda slot, value: None  # a secret the place changed, to the password store
     handed: Any = None  # for a way read by the browser's helper: (what it last read of this place, the files it fetched), already on this computer
+    apart: Callable = lambda course, term="": False  # whether a course, by its name and its term, is one the user hid: no file of it is asked for
 
 
 @dataclass(frozen=True)
@@ -288,6 +289,17 @@ def score_text(text) -> str:
     return f"{plain(found.group(1))} / {plain(found.group(2))}"
 
 
+# What a school writes on a course of a term that is over: "ARCHIVED: BIO 201 C", "[Archived] Stagecraft". Never a course whose own name begins
+# with the word ("Archived Voices"): it is taken for a stamp only where the name sets it apart.
+STAMPED = re.compile(r"^(?:\s*(?:\[\s*archived\s*\]|\(\s*archived\s*\)|archived\s*(?::|[-\u2013\u2014]\s))\s*)+|(?:\s*(?:\[\s*archived\s*\]|\(\s*archived\s*\)))+\s*$", re.IGNORECASE)
+
+
+def own_name(name: str) -> str:
+    """A course's name without the school's word that it is archived. Its term says that it is over, and under a new name a course the user
+    had set something for would be another course here."""
+    return STAMPED.sub("", name).strip() or name.strip()
+
+
 def standing_lines(told) -> list[dict]:
     """Where the user stands in each course, as a place told it or as it was kept: [{"course", "score", "grade"}].
     `score` is a percentage to one decimal ("91.4"), `grade` the course's own letter; one of the two may be missing.
@@ -352,8 +364,30 @@ def makeup_lines(told) -> list[dict]:
     return lines[:MAX_MAKEUP]
 
 
+A_DAY_IN = re.compile(r"(?<!\d)(20\d{2})[-_.](\d{1,2})[-_.](\d{1,2})(?!\d)")
+
+
+def own_day(name: str, at: str) -> str:
+    """When a recording was, by the day in its own name where that is within a few days of what its place says ("BIO 201 - 2026-12-11").
+    One real place gave every lecture of a course the day after it was held, and gives its own clock's hour as if it were another zone's
+    (27 December 2026). `at`: a moment, or a day, or ""; handed back as the same kind of thing."""
+    found = A_DAY_IN.search(name if isinstance(name, str) else "")
+    if not found or not at:
+        return at
+    try:
+        said = date(int(found[1]), int(found[2]), int(found[3]))
+        if len(at) == 10:
+            return said.isoformat() if abs((date.fromisoformat(at) - said).days) <= 3 else at
+        then = datetime.fromisoformat(at.replace("Z", "+00:00")).astimezone()
+        if then.date() == said or abs((then.date() - said).days) > 3:
+            return at
+        return moment(datetime(said.year, said.month, said.day, then.hour, then.minute, then.second).astimezone())
+    except (ValueError, OverflowError, OSError):
+        return at
+
+
 def item(source: str, ident: str, title: str, due: datetime | date | None, *, course: str = "", kind: str = "", link: str = "", state: str = NOTHING, ref: str = "", graded: bool = False,
-         score: str = "", term: str = "", group: str = "", nothing: bool = False) -> dict:
+         score: str = "", term: str = "", group: str = "", nothing: bool = False, bare: bool = False) -> dict:
     """One thing a place lists. `due` is a moment, or a day when the place gave no time
     (`day` is then true and the day is the user's own, whatever the time zone), or nothing
     for a thing the place lists with no date (`due` is then ""): such a thing is kept apart
@@ -363,7 +397,8 @@ def item(source: str, ident: str, title: str, due: datetime | date | None, *, co
     Until 22 December 2026 no score was kept; the user then said Noir may read their scores.
     `term`: the quarter or semester its course is of, by the place's own name for it. `group`: the place's own name
     for the part of the grade it is in ("Exams"). `nothing`: the place says nothing is handed in for it there (an
-    exam's score, a line in the gradebook), which is how an exam's grade is told from work to hand in."""
+    exam's score, a line in the gradebook), which is how an exam's grade is told from work to hand in. `bare`: its place
+    says nothing of what it asks, only its name and date, so there is nothing there to draft from."""
     score = score_text(score) if graded else ""
     whole_day = due is not None and not isinstance(due, datetime)
     return {
@@ -373,5 +408,5 @@ def item(source: str, ident: str, title: str, due: datetime | date | None, *, co
         "due": "" if due is None else due.isoformat() if whole_day else moment(due), "day": whole_day,
         "kind": str(kind or ""), "link": str(link or ""), "state": state if state in STATES else NOTHING,
         **({"ref": str(ref)} if ref else {}), **({"graded": True} if graded else {}), **({"score": score} if score else {}),
-        **({"term": " ".join(str(term).split())[:60]} if term else {}), **({"group": " ".join(str(group).split())[:MAX_COURSE]} if group else {}), **({"nothing": True} if nothing else {}),
+        **({"term": " ".join(str(term).split())[:60]} if term else {}), **({"group": " ".join(str(group).split())[:MAX_COURSE]} if group else {}), **({"nothing": True} if nothing else {}), **({"bare": True} if bare else {}),
     }

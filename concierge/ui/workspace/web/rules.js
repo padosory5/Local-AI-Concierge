@@ -166,7 +166,7 @@ window.noir.rules = (() => {
   function home() {
     // Told once, course by course: after "Got it" it is on each course's page, and only a rule that is new or changed comes back here.
     if (!asked) look();
-    const rows = told ? told.courses.filter((one) => one.fresh) : [];
+    const rows = told ? told.courses.filter((one) => one.fresh && !window.noir.connections.isAway(one.course)) : [];
     if (!rows.length) return null;
     const read = rows.map((one) => one.read).filter(Boolean).sort().pop();
     return el("section", "home-news", el("p", "side-label", el("span", "", "AI in your courses"), button("btn-link", "Got it", () => act("seen"), "It stays on each course's page")),
@@ -177,7 +177,7 @@ window.noir.rules = (() => {
   function needs() {
     // What Home says needs the user: a rule Noir can't tell the meaning of, and one whose words changed since they answered.
     if (!asked) look();
-    return (told ? told.courses : []).filter((row) => row.state === "found" && !row.answer && !row.reading && (row.was || !row.means)).map((row) => el("div", "row attention need",
+    return (told ? told.courses : []).filter((row) => !window.noir.connections.isAway(row.course) && row.state === "found" && !row.answer && !row.reading && (row.was || !row.means)).map((row) => el("div", "row attention need",
       el("span", "need-dot"), el("div", "row-two", el("span", "row-words", row.was ? `${row.course}: its rule on AI changed` : `${row.course}: read its rule on AI with Noir`),
         el("span", "row-why", row.was ? "It won't draft there until you say what the new words allow." : "Noir found the lines and isn't sure what they mean. It won't draft there until you say.")),
       button("btn small primary", "Read it", () => askCourse(row))));

@@ -129,7 +129,9 @@ def summary(now: float | None = None) -> dict:
         windows = []
         for window in (mine.get("limits") or {}).get("windows", []):
             resets = window.get("resets_at") or 0
-            used = 0.0 if resets and resets <= now else float(window.get("used") or 0)
+            if resets and resets <= now:
+                continue  # started again since: the plan's app was used for other work too, so what is used of it now isn't known until the next answer
+            used = float(window.get("used") or 0)
             windows.append({"id": window["id"], "name": WINDOWS.get(window["id"], window.get("name") or window["id"]),
                             "used": round(min(max(used, 0.0), 1.0), 3), "resets_at": resets if resets > now else 0,
                             "nearly_full": used >= NEARLY_FULL})

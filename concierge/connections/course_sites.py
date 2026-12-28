@@ -23,7 +23,7 @@ from datetime import date, datetime, timedelta
 from pathlib import Path
 from urllib.parse import urlsplit
 
-from . import canvas, canvas_whole, dated, websites
+from . import alike, canvas, canvas_whole, dated, websites
 from .shape import MAX_COURSE, MAX_TITLE, ConnectionProblem, item, moment
 
 KEY = websites.KEY
@@ -345,6 +345,8 @@ class CourseSites:
         courses = [canvas_whole.course_name(course) for course in websites.live(handed)] if handed else []
         if courses and one["course"] not in courses:
             return False  # its term is over: what it said stays, and it is asked no more
+        if not asked and self._apart(one["course"]):
+            return False  # the user hid its course
         if not courses and self._sites_course(one["course"]) is None:
             return False  # no place lists its course any more
         now, kept = self._now(), self._sites_kept.get(key)
@@ -469,6 +471,8 @@ class CourseSites:
         for beside in (False, True):
             theirs = [row for row in mine if CATALOG[row["source"]].beside is beside]
             fits = [row for row in theirs if _same_name(row["title"]) == _same_name(one["title"])] or [row for row in theirs if dated.same(row["title"], one["title"], bool(row.get("due")) and self._own_day(row) == self._own_day(one))]
+            if not fits:  # "Project Part 1 - Outline" there and "Part 1 - Outline" here, on one day
+                fits = [row for row in theirs if row.get("due") and self._own_day(row) == self._own_day(one) and alike.alike(one["title"], row["title"], one["course"])]
             if len(fits) == 1:
                 return fits[0]
         found = [row for row in rows if one["id"] in row.get("merged", [])]

@@ -122,6 +122,8 @@ def test_words_are_laid_out_as_paragraphs_and_lists_and_never_as_markup(played):
 def test_code_and_tables_are_drawn_as_they_are_handed_in(played):
     drawn = played["drawn"]
     assert drawn["blocks"] == [["p", "So:"], ["pre", "# the root\nd = (x**2 + y**2)**0.5"], ["table", [["t", "$/h"], ["1", "a | b"]]], ["p", "|x - 3| < 2 and so |x|"], ["p", "Done."]]
+    # A star each side of a word slants it, and a product's or a formula's star stays a star.
+    assert played["slanted"] == ["<Example>: 5 * 3 * 2 = 30", "2*x*3 and *p = *q", "$x^*$ and $y^*$", "(<see page 4>)", "a* b*", "a*b* c", "bold and <both ways>.", "*p*"]
     assert played["stars"] == [["both", True], [" and a***b***c", False]]  # as they are handed in
     assert [(one["text"], one["bold"], one.get("code", False)) for one in drawn["inline"]] == [("Use ", False, False), ("x**2", False, True), (" and ", False, False), ("that", True, False), (", not x**2 + y**2.", False, False)]
     assert drawn["lead"] == "```py\n# a note\nx = 1\n```\nThat is all."

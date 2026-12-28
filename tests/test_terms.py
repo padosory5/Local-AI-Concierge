@@ -12,7 +12,7 @@ from datetime import datetime, timezone
 import pytest
 
 from concierge.browser.host import Host
-from concierge.connections import NOT_LISTED, Connections, canvas_whole, grading, markup, sorts, terms
+from concierge.connections import NOT_LISTED, Connections, canvas, canvas_whole, grading, markup, shape, sorts, terms
 from tests.test_course_reader import home
 
 NOW = datetime(2026, 12, 23, 9, 0, tzinfo=timezone.utc)
@@ -476,3 +476,30 @@ def test_the_term_that_is_now_is_named_even_when_nothing_of_it_is_listed_yet(tmp
     due = read_whole(tmp_path, change=change).listing()["due"]
     assert [(one["name"], one["current"], one["count"]) for one in due["terms"]][0] == ("Winter 2027", True, 0)
     assert due["items"] == [] and due["undated"] == [] and all(one.get("past") for one in due["rest"])
+
+
+# ------------------------------------------------------------ a school's stamp on the courses of a term that is over (27 December 2026)
+
+@pytest.mark.parametrize("said, own", [
+    ("ARCHIVED: BIO 201 C", "BIO 201 C"), ("Archived - Stagecraft", "Stagecraft"), ("[Archived] URBS 205", "URBS 205"), ("THEA 130 (archived)", "THEA 130"), ("(ARCHIVED) ARCHIVED: PHIL 101", "PHIL 101"),
+    # A course whose own name begins or ends with the word, or holds it, keeps it; and a name that is nothing else is still a name.
+    ("Archived Voices of the City", "Archived Voices of the City"), ("Archived-print Conservation", "Archived-print Conservation"), ("Records: how they are archived", "Records: how they are archived"),
+    ("How ARCHIVED: a history", "How ARCHIVED: a history"), ("ARCHIVED:", "ARCHIVED:"), ("  MUS 130 ", "MUS 130"), ("", "")])
+def test_a_schools_word_that_a_course_is_archived_is_no_part_of_its_name(said, own):
+    assert shape.own_name(said) == own
+
+
+def test_a_course_goes_by_its_own_name_everywhere_once_its_school_has_archived_it(tmp_path):
+    def archived(made):
+        old = next(one for one in made["courses"] if one["code"] == "CHEM 142")
+        old.update(code="ARCHIVED: CHEM 142", name="ARCHIVED: General Chemistry")
+        next(one for one in made["courses"] if one["code"] == "ENGL 110").update(name="[Archived] College Writing")
+
+    made = read_whole(tmp_path, change=archived)
+    assert "CHEM 142" in [one["course"] for one in made.listing()["due"]["standing"]]
+    past = next(one["past"] for one in made.listing()["due"]["standing"] if one["course"] == "CHEM 142")
+    sheet = made.course("canvas", "CHEM 142", past)
+    assert sheet["ok"] and sheet["name"] == "CHEM 142" and sheet["full"] == "General Chemistry"
+    assert "College Writing" in [one["full"] for one in canvas_whole.named_in({"kind": canvas_whole.KEY, "site": "https://canvas.practice.example", "courses": [
+        {"id": "3", "code": "ENGL 110", "name": "[Archived] College Writing"}]})]  # what a course's own folder of lectures is looked for by
+    assert canvas._named([{"id": 7, "course_code": "ARCHIVED: BIO 201"}, {"id": 8, "name": "ARCHIVED: Cells"}]) == {"7": "BIO 201", "8": "Cells"}  # and by an access token

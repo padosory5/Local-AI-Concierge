@@ -296,11 +296,11 @@ def test_questions_in_a_linked_file_are_shown_from_it_and_the_file_says_how_it_s
     (file,) = read["files"]
     assert "Lab 3 handout.pdf" in file["says"] and "read, " in file["says"] and "Open in Canvas" in file["buttons"]
     (waiting,) = played["file waiting"]["files"]
-    assert "being fetched through your browser" in waiting["says"] and "Try again" not in waiting["buttons"]
+    assert "being fetched" in waiting["says"] and "Try again" not in waiting["buttons"]
     assert played["file waiting"]["tabs"] == ["What it asks (on)", "The draft"]  # no questions yet: nothing is guessed from the page's one line
     failed = played["file failed"]
     assert "couldn't be fetched: The file is locked for now." in failed["files"][0]["says"]
-    assert failed["again"] == [[played["ids"]["Lab report 3"], "1", "71"]] and failed["toasts"] == ["Asked the helper in your browser for it again."]  # by its numbers, never an address
+    assert failed["again"] == [[played["ids"]["Lab report 3"], "1", "71"]] and failed["toasts"] == ["Asked for it again. It shows here once it is fetched."]  # by its numbers, never an address
 
 
 def test_words_a_page_hides_are_shown_apart_and_are_not_among_what_it_asks(played):
@@ -568,7 +568,33 @@ def test_work_never_handed_in_long_ago_is_listed_without_being_said_as_what_need
     assert old["row"]["title"] == "Old worksheet" and not old["row"]["need"] and "Old worksheet" in old["hand"]
     # A term that only the course site told of: its course with the final grade, and none of this term's work under it.
     assert told["realMenu"][-1] == before and told["realPast"]["term"] == before and told["realPast"]["courses"] == ["CHEM 142"] and told["realPast"]["rows"] == []
-    assert told["realPast"]["grades"] == ["86.2% Bfinal"]
+    assert told["realPast"]["grades"] == ["86.2% B"] and told["realPast"]["by"] == [] and told["realPast"]["says"] == ["Final grade"]  # whose number it is, said once
+
+
+def test_a_term_long_over_lists_its_courses_and_their_grades_and_says_why_there_is_no_work(played):
+    """The user, 27 December 2026, of an old quarter they had chosen: "why is it showing it weird". Beside four courses it said "Nothing to
+    show here.", over filters that could find nothing."""
+    told, (now, before) = played["terms"], played["names"]
+    assert told["realPast"]["chips"] == [] and told["realPastDetail"] == [f"{before} is over. Noir keeps your grade in each of its courses, and not their work."]
+    assert told["realOrder"] == ["cw-term", "cw-course-head"] and told["order"][:2] == ["cw-term", "cw-filters"]  # the chooser is the first line in both, so it doesn't move from under the hand
+    # A filter left on from this term would have hidden them all, with nothing on the page to take it off.
+    assert told["realPastExams"]["courses"] == ["CHEM 142"] and told["realPastExams"]["chips"] == []
+    assert told["realAfter"]["chips"] == ["All (on)", "To hand in", "Exams", "Grades"]
+    # A term whose work a place does tell keeps its filters, and is not said to have none where one of them finds nothing.
+    assert told["past"]["chips"] == ["All (on)", "To hand in", "Exams", "Grades"] and told["pastHandDetail"] == ["Nothing to show here."]
+
+
+def test_the_page_of_a_course_of_a_term_long_over_says_nothing_of_what_was_never_looked_for(played):
+    course = played["terms"]["pastCourse"]
+    assert not any("no syllabus" in one or "website of its own" in one for one in course["quiet"]) and any("doesn't read its work" in one for one in course["quiet"])
+    assert course["heads"] == [] and course["buttons"] == ["Open in Canvas"]
+
+
+def test_the_lists_column_may_be_narrower_than_its_longest_course_name():
+    """How wide it is drawn is held by the real window (evals/school/past-quarter); here, that the rule it rests on stays."""
+    css = (WEB / "noir.css").read_text(encoding="utf-8")
+    assert ".cw-list { grid-template-columns: minmax(0, 1fr);" in css and ".cw-course-body { display: grid; grid-template-columns: minmax(0, 1fr);" in css
+    assert "-webkit-line-clamp: 2" in css.split(".cw-course-fold .cw-course {")[1].split("}")[0] and "nowrap" not in css.split(".cw-course-fold .cw-course {")[1].split("}")[0]
 
 
 def test_choosing_a_past_term_shows_all_of_it_and_a_term_no_longer_listed_gives_way_to_this_one(played):

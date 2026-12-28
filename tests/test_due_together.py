@@ -360,7 +360,7 @@ def test_a_series_hidden_from_home_is_marked_kept_and_shown_again_on_purpose(tmp
 def test_a_file_whose_marks_were_changed_by_hand_does_not_stop_the_window(tmp_path):
     (tmp_path / "connections.json").write_text(json.dumps({"version": 1, "connections": {}, "marks": {"done": {"a": 1, "b": "x"}, "hidden": [["a"], ["a", "b", "c"], "x"], "kept": "no"}}), encoding="utf-8")
     here = made(tmp_path)
-    assert here._marks == {"done": {"b": "x"}, "hidden": [["a", "b", "c"]], "kept": [], "ignored": {}, "sorts": {}, "whole": [], "shares": {}, "placed": {}, "sites": [], "dates": {}, "gone": {}}
+    assert here._marks == {"done": {"b": "x"}, "hidden": [["a", "b", "c"]], "kept": [], "ignored": {}, "sorts": {}, "whole": [], "shares": {}, "placed": {}, "sites": [], "dates": {}, "gone": {}, "away": []}
     (tmp_path / "connections.json").write_text(json.dumps({"version": 1, "connections": {"gradescope": {"way": "paste", "lists": "no", "items": []}}, "marks": []}), encoding="utf-8")
     assert made(tmp_path).listing()["connections"][2]["state"]["lists"] == []
 

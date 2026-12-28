@@ -97,7 +97,7 @@ def test_settings_says_noir_only_reads_there_until_it_also_puts_an_answer_in_a_p
 
 
 def test_code_and_a_table_in_an_answer_are_drawn_as_what_they_are(played):
-    assert played["drawn"] == {"code": ["x**2"], "pre": ["for n in range(3):\n    print(n)"], "cells": ["a", "b", "1", "2"], "rows": 2}
+    assert played["drawn"] == {"slanted": ["here"], "code": ["x**2"], "pre": ["for n in range(3):\n    print(n)"], "cells": ["a", "b", "1", "2"], "rows": 2}
 
 
 def test_what_a_website_says_of_a_day_is_said_with_how_sure_that_is(played):

@@ -117,6 +117,7 @@ window.noir.sites = (() => {
 
   function stands(site) {
     if (site.busy) return "being read now";
+    if (!site.state) return "waiting its turn to be read";
     if (site.state !== "read") return site.says;
     const dates = site.stale ? "its dates look like another term's, so none is used" : site.dates === "yes" ? `${count(site.listed, "thing", "things")} of it on your lists` : site.dates === "no" ? "its dates aren't on your lists" : "";
     return [`read ${due.at(site.checked, Date.now())}`, count(site.pages, "page", "pages"), dates].filter(Boolean).join(", ");
@@ -147,15 +148,16 @@ window.noir.sites = (() => {
       actions: [{ label: "Cancel" }, { label: "Read it", kind: "primary", async run() { const done = await act("add", { course: course.name, link: box.value }); return Boolean(done && done.ok); } }] });
   }
 
-  function uses(course) {
-    // Among what a course uses: its own websites, the ones that could be read, and the ones left to the user.
+  function uses(course, over = false) {
+    // Among what a course uses: its own websites, the ones that could be read, and the ones left to the user. Of a course that is
+    // over no address is asked for: nothing on it is still to come.
     const all = told();
     if (!all || !store.inApp() || !api().course_sites) return { rows: [], hosts: new Set() };
     const mine = all.sites.filter((one) => same(one.course, course.name)), more = all.offered.filter((one) => same(one.course, course.name)), shut = all.shut.filter((one) => same(one.course, course.name));
     const rows = [...mine.map(row), ...more.map(offered),
       ...shut.map((one) => el("div", "cw-file web-site", icon("note", 14), el("span", "cw-file-name", one.host), el("span", "block-meta", `${one.what}: it wants a sign-in of its own, so Noir leaves it to you`),
         el("span", "web-do", button("btn small", "Open", () => api().open_link(`https://${one.host}/`), "Open it in your browser")))),
-      mine.length || more.length ? null : el("p", "part-quiet", "Does it have a website of its own? ", button("btn-link", "Add its address", () => add(course)))];
+      mine.length || more.length || over ? null : el("p", "part-quiet", "Does it have a website of its own? ", button("btn-link", "Add its address", () => add(course)))];
     return { rows: rows.filter(Boolean), hosts: new Set([...mine, ...more, ...shut].map((one) => one.host)) };
   }
 

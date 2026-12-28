@@ -83,6 +83,13 @@ async function main() {
     out.added = { closed: await sheet.actions[1].run(), call: w.calls[w.calls.length - 1], toast: w.rec.toasts[w.rec.toasts.length - 1] };
   }
   {
+    // The same course once it is over: nothing on a website of its is still to come, so none is asked for.
+    PLAY.stages.ended = copy(PLAY.stages.later); PLAY.stages.ended.sheets["ENGL 110"].over = true;
+    const w = await stage("ended");
+    await w.course("ENGL 110");
+    out.ended = { asked: w.all("part-quiet").filter((one) => /website of its own/.test(one)).length, title: words(find(w.content(), (one) => one.tag === "h2")[0]) };
+  }
+  {
     const w = await stage("read");
     await w.course("MATH 240");
     out.found = { heads: w.all("cw-head"), said: find(w.content(), has("web-found")).map((one) => words(one.kids[0])), rows: w.all("web-find"), differs: w.all("web-differs"), sites: w.all("web-site"), syllabus: w.all("cw-syllabus").map((one) => one.slice(0, 60)), parts: w.all("cw-gpart-name") };
@@ -151,7 +158,7 @@ async function main() {
     await w.go("home");
     out.moved = said(w);
   }
-  for (const name of ["signin", "gone", "dropped"]) {
+  for (const name of ["signin", "waits", "gone", "dropped"]) {
     const w = await stage(name);
     await w.course("MATH 240");
     out[name] = { sites: w.all("web-site"), need: find(w.content(), has("web-site")).map((one) => find(one, has("need")).length), acts: buttons(find(w.content(), has("web-site"))[0]).map(words) };

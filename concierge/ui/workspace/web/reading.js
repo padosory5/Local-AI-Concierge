@@ -87,8 +87,11 @@ window.noir.reading = (() => {
     return { words, held };
   }
 
+  // One star each side of a word or more. Between spaces or figures it is a product, and in a formula the formula's own.
+  const SLANTED = /(?<![\w*^$\\])\*(?=[^\s*$])([^*\n$]+?)(?<=[^\s*$^])\*(?![\w*$])/;
+
   function inline(text) {
-    // **bold** and a web address are the marks kept; anything else stays as it was written.
+    // **bold**, *slanted* and a web address are the marks kept; anything else stays as it was written.
     // An address is a piece of its own so the page can make it something to press: a result
     // used to name its sources in words nobody could follow anywhere.
     const out = [];
@@ -98,7 +101,7 @@ window.noir.reading = (() => {
     for (const piece of whole.replace(/(?<![\w*])\*\*\*(?=\S)([^*\n]+?)(?<=\S)\*\*\*(?![\w*])/g, "**$1**").split(/((?<![A-Za-z0-9_*])\*\*(?=\S)[^*\n]+?(?:(?<=[:.!?])\*\*(?!\*)|(?<=\S)\*\*(?![A-Za-z0-9_*])))/).filter(Boolean)) {
       if (/^\*\*[^*\n]+\*\*$/.test(piece)) { out.push({ text: piece.slice(2, -2), bold: true }); continue; }
       for (const part of piece.split(ADDRESS).filter(Boolean)) {
-        if (!/^https?:\/\//i.test(part)) { out.push({ text: part, bold: false }); continue; }
+        if (!/^https?:\/\//i.test(part)) { part.split(SLANTED).forEach((words, at) => { if (words) out.push({ text: words, bold: false, ...(at % 2 ? { slanted: true } : {}) }); }); continue; }
         let address = part;
         for (;;) {  // a bracket that closes one opened inside the address belongs to it: .../Tower_(Paris)
           const last = address.slice(-1);
@@ -422,5 +425,10 @@ window.noir.reading = (() => {
     return [...runs.filter(first), ...runs.filter((run) => !first(run))].slice(0, max);
   }
 
-  return { blocks, formulas, inline, lead, diff, count, trail, flow, part, site, versions, of, shown, standing, word, STANDING, MAX_DIFF_WORDS, sourcesOf, yours };
+  // A question about the work itself (what to hand in, how it is marked, one of its own questions) and not about what was taught. Asked
+  // of the lectures, "What do I have to submit, and where?" was answered with six sentences about electric fields.
+  const OF_THE_WORK = /\b(?:submit\w*|submission|hand(?:ed|ing)?[ -](?:it |this )?in|turn(?:ed|ing)? (?:it |this )?in|upload\w*|due(?! to\b)|deadline|rubric|graded|worth|how (?:long|many (?:words|pages|problems|questions|parts))|word (?:count|limit)|instructions?|format(?:ted)?|(?:problem|question|part|exercise)s? #?\d+\w?|(?:this|the) (?:assignment|homework|lab|report|essay|paper|project|problem set|worksheet)|(?:do|should) i (?:have to|need to)? ?(?:write|include|attach|cite|bring)|supposed to)\b|\bpart \([a-z]\)|제출|마감|과제|분량|형식|몇 ?(?:장|쪽|번)/i;
+  const ofTheWork = (words) => OF_THE_WORK.test(String(words || ""));
+
+  return { ofTheWork, blocks, formulas, inline, lead, diff, count, trail, flow, part, site, versions, of, shown, standing, word, STANDING, MAX_DIFF_WORDS, sourcesOf, yours };
 })();
